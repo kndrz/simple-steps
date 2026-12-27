@@ -28,6 +28,8 @@ if (cover) {
   const built = { href: go?.getAttribute('href') ?? '', text: go?.textContent ?? '' };
   // Finished: said above the key (or above the device question), and the key goes through the steps again.
   const done = cover.querySelector<HTMLElement>('[data-cover-done]');
+  // … and changed since then: said under it, with the word that it stays finished.
+  const updated = cover.querySelector<HTMLElement>('[data-cover-updated]');
   // "Not checked on a real screen yet" is for who has the steps ahead: done, they saw the screen.
   const unverified = cover.querySelector<HTMLElement>('[data-unverified-note]');
   const choices = cover.querySelector<HTMLElement>('[data-device-choices]');
@@ -40,6 +42,7 @@ if (cover) {
       go.textContent = built.text;
     }
     if (done) done.hidden = status.state !== 'finished';
+    if (updated) updated.hidden = !status.updated;
     if (unverified) unverified.hidden = status.state === 'finished';
     // Under way: where they stopped; reached the end with a task skipped: that task.
     const goOn = status.state === 'end' || (status.state === 'started' && view.position > 1);

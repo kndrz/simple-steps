@@ -130,6 +130,7 @@ const unverified = Boolean(lesson.data.unverified);
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {/* Finished (src/scripts/cover.ts): said, also above "Which device do you have?"; the key goes through it again. */}
       {!draft && <p class="lesson-state lesson-state-done" data-cover-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</p>}
+      {!draft && <p data-cover-updated hidden lang={lang}>{t('lessons.updatedNote')}</p>}
       {draft && <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />}
       {/* Start first: the key to the steps, on a phone's first screen; the short version under it. */}
       {

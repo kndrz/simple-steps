@@ -63,6 +63,7 @@ describe('local progress store', () => {
       'steps-a-word': { ...good, seenSteps: 'x' },
       'ticks-a-number': { ...good, doneSteps: 4 },
       'time-a-number': { ...good, updatedAt: 5 },
+      'added-a-word': { ...good, added: 'x' },
     };
     const state = {
       version: 1,
@@ -419,6 +420,17 @@ describe('merge + resume', () => {
     expect(m.lessons.y?.seenSteps).toEqual([1]);
     expect(m.updatedAt).toBe('2026-01-03T00:00:00Z');
     expect(mergeProgress(b, a)).toEqual(m);
+  });
+
+  it('finished on either side is finished: the steps that came in after the end are a union', () => {
+    const at = '2026-01-02T00:00:00Z';
+    const side = (l: object) => ({ ...emptyProgress(at), lessons: { x: { seenSteps: [], updatedAt: at, ...l } } });
+    const old = side({ finishedAt: at, added: [4, 5] });
+    const fresh = side({ finishedAt: '2026-01-03T00:00:00Z', doneSteps: [4], added: [3] });
+    expect(mergeProgress(old, fresh).lessons.x).toMatchObject({ finishedAt: at, doneSteps: [4], added: [3, 4, 5] });
+    expect(mergeProgress(fresh, old)).toEqual(mergeProgress(old, fresh));
+    expect(mergeProgress(side({ seenSteps: [1] }), old).lessons.x).toMatchObject({ finishedAt: at, added: [4, 5] });
+    expect(mergeProgress(side({}), side({})).lessons.x).not.toHaveProperty('added');
   });
 
   it('resumes at the first unseen step', () => {

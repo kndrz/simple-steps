@@ -297,17 +297,22 @@ describe('cards keep the ticks (v3)', () => {
     // this made-up 7-step history only 6 and 7 stay, behind the new steps (and one more behind the
     // computer's step 3, row 2026-12-computer-05, and two more behind the computer's steps 5 and 7, row
     // 2026-12-devices-05); the end stays.
-    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [8, 9], finishedAt: now, updatedAt: now });
-    expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('end'); // its ticks were never printed
+    const rewritten = [1, 2, 3, 4, 5, 6, 7]; // the steps that came in with those rows: not asked for (decision 012)
+    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [8, 9], finishedAt: now, updatedAt: now, added: rewritten });
+    expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('finished');
     expect(state(v2['07-family-message'], '07-family-message').state).toBe('finished'); // no tasks: the end is enough
+    // A lesson never changed: its ticks were never printed, so the end was reached and its tasks are left.
+    const same = decodeProgress('v2~2=1-3!', ['02-search'], now, { '02-search': [2] })!.lessons['02-search'];
+    expect(lessonView(same, { steps: 3, ticks: [2] }).status.state).toBe('end');
     // A long v2 card's "f=" meant "end reached": no ticks come from it.
     expect(decodeProgress('v2~f=5-7', site, now, tasks)!.lessons['05-first-ai-question']).toEqual({
       seenSteps: [],
       finishedAt: now,
       updatedAt: now,
+      added: tasks['05-first-ai-question'],
     });
     const v1 = decodeProgress('v1~05-first-ai-question=1-2!', site, now, tasks)!.lessons;
-    expect(v1['05-first-ai-question']).toEqual({ seenSteps: [], finishedAt: now, updatedAt: now });
+    expect(v1['05-first-ai-question']).toEqual({ seenSteps: [], finishedAt: now, updatedAt: now, added: rewritten });
   });
 
   it('a long card lists only the lessons finished with every task done; they come back with their tasks ticked', () => {
@@ -325,6 +330,65 @@ describe('cards keep the ticks (v3)', () => {
     expect(state(back['07-family-message'], '07-family-message').state).toBe('finished');
     // Without being told, no lesson is put in the list (it would come back with every task ticked).
     expect(encodeCard(p, { easy: 0 }).text).toBe(`${HEAD}~5=1-7.2,4-7!~6=1-7!~7=1-7!`);
+  });
+
+  /** Decision 012: a finished lesson stays finished when we change it, on a card too. */
+  it('a lesson finished before it was rewritten: on the list and written out, it comes back finished with its own ticks', () => {
+    const p: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: {
+        '05-first-ai-question': { seenSteps: [1, 2], doneSteps: [2], finishedAt: at, added: [1, 2, 3, 4, 5, 6, 7], updatedAt: at },
+        '06-letter-photo': lesson([]), // reached its end, its task left
+        '07-family-message': lesson([]),
+      },
+    };
+    const complete = (id: string) => state(p.lessons[id], id).state === 'finished';
+    const { text } = encodeCard(p, { complete });
+    expect(text).toBe(`${HEAD}~f=5~5=1-2.2!~6=1-7!~7=1-7!`);
+    const back = decodeProgress(text, site, now, tasks)!.lessons;
+    expect(back['05-first-ai-question']).toEqual({
+      seenSteps: [1, 2],
+      doneSteps: [2],
+      finishedAt: now,
+      updatedAt: now,
+      added: [4, 5, 6, 7], // its tasks not done
+    });
+    expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'finished', ticked: 1, toDo: 5, updated: true });
+    expect(state(back['06-letter-photo'], '06-letter-photo').state).toBe('end');
+    // What a word code keeps: finished, its ticks, nothing only opened. The server takes both.
+    const copy = encodeCard(p, { complete, forServer: true }).text;
+    expect(copy).toBe(`${HEAD}~f=5~5=.2!~7=!`);
+    for (const card of [text, copy]) expect(server.cleanCardText(card)).toBe(card);
+    expect(server.cardWithoutVisits(text)).toBe(`${HEAD}~f=5~5=.2!~6=!~7=!`);
+    expect(state(decodeProgress(copy, site, now, tasks)!.lessons['05-first-ai-question'], '05-first-ai-question').state).toBe('finished');
+    // A long card has only the list: finished, its tasks ticked.
+    expect(encodeCard(p, { complete, easy: 0 }).text).toBe(`${HEAD}~f=5,7~6=1-7!`);
+    // Every new task done since: written like any finished lesson.
+    p.lessons['05-first-ai-question'] = { ...p.lessons['05-first-ai-question']!, seenSteps: [], doneSteps: [1, 2, 3, 4, 5, 6, 7] };
+    expect(encodeCard(p, { complete }).text).toBe(`${HEAD}~5=.1-7!~6=1-7!~7=1-7!`);
+    // Without being told what is finished, nothing is listed.
+    expect(encodeProgress(p)).toBe(`${HEAD}~5=.1-7!~6=1-7!~7=1-7!`);
+  });
+
+  it('a card printed before a lesson changed: finished then is finished now, a task skipped then stays skipped', () => {
+    const later: StepMove[] = [
+      ...STEP_MOVES,
+      { id: 'test-whole-05', lesson: '05-first-ai-question', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4, 5, 6, 7] },
+      { id: 'test-task-06', lesson: '06-letter-photo', inserted: [4] },
+    ];
+    const today = { ...tasks, '06-letter-photo': [3, 4] };
+    const open = (text: string) => decodeProgress(text, site, now, today, later)!.lessons;
+    const at6 = (text: string) => lessonView(open(text)['06-letter-photo'], { steps: 7, ticks: today['06-letter-photo'] }).status;
+    expect(state(open(`${HEAD}~5=1-7.2,4-7!`)['05-first-ai-question'], '05-first-ai-question')).toEqual({
+      state: 'finished',
+      ticked: 0,
+      toDo: 5,
+      updated: true,
+    });
+    expect(at6(`${HEAD}~6=1-3.3!`)).toEqual({ state: 'finished', ticked: 1, toDo: 2, updated: true });
+    expect(at6(`${HEAD}~6=1-3!`)).toEqual({ state: 'end', ticked: 0, toDo: 2 });
+    expect(at6(`${HEAD}~f=6`)).toEqual({ state: 'finished', ticked: 1, toDo: 2, updated: true });
   });
 
   it('the server takes every v3 card the site makes', () => {
@@ -432,7 +496,7 @@ describe('a card keeps meaning the same tasks after a later release', () => {
     // Its "f=" list ticks the tasks the lesson had then: every task of today came in with the rewrite,
     // after the card, so none is ticked; the end stays.
     const f = decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply'];
-    expect(f).toMatchObject({ finishedAt: now });
+    expect(f).toMatchObject({ finishedAt: now, added: [1, 2, 3] });
     expect(f?.doneSteps ?? []).toEqual([]);
   });
 

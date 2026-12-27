@@ -47,7 +47,7 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 Jei pasirenkate „Išsaugoti mano pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **atliktas užduotis (pažymėtas paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien tai, kad pasiekėte pabaigą, nesiunčiama) – kad savo pažangą matytumėte ir kitame įrenginyje. Jei žymą nuimate, įsimename, kad ji nuimta ir kada, kad ji būtų nuimta ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
+- **atliktas užduotis (pažymėtas paspaudus „Toliau“)** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien tai, kad pasiekėte pabaigą, nesiunčiama; jei pamoką perrašėme po to, kai pasiekėte jos pabaigą, ji laikoma baigta) – kad savo pažangą matytumėte ir kitame įrenginyje. Jei žymą nuimate, įsimename, kad ji nuimta ir kada, kad ji būtų nuimta ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 

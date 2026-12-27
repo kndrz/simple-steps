@@ -1,6 +1,7 @@
 /**
  * A list of lessons (by level, by topic, one level), in the browser: finished lessons (every task
- * done, src/lib/progress/state.ts) get the green tick, started ones a "Continue from step n" key
+ * done, src/lib/progress/state.ts) get the green tick, and "Updated" when we changed them since;
+ * started ones a "Continue from step n" key
  * (after the end with a task skipped: that task), and one lesson, the next one, gets the marker
  * key. The next one follows the site's one rule (src/lib/progress/state.ts › nextLessonId, over the
  * walking order of the whole site, the list's data-walk: every lesson with steps, with its steps,
@@ -74,6 +75,7 @@ function render(data: ProgressData) {
     if (status.state === 'finished') {
       card.classList.add('is-done');
       $<HTMLElement>('[data-done]', card).hidden = false;
+      $<HTMLElement>('[data-updated]', card).hidden = !status.updated;
       go.hidden = true;
       continue;
     }

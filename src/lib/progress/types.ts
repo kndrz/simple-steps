@@ -28,6 +28,13 @@ export interface LessonProgress {
   /** ISO time the learner reached the end of the lesson. */
   finishedAt?: string;
   /**
+   * Steps that came into the lesson after the learner reached its end (moves.ts › moveLesson), by
+   * today's numbers: a finished lesson stays finished when we rewrite it, whatever it asks for now
+   * (state.ts › lessonStatus), and says "Updated" until these steps were opened. On this device
+   * only: never sent, and a printed card says it in its own way (card.ts).
+   */
+  added?: number[];
+  /**
    * The quick look backs at this lesson's questions (look-back.ts › dueLookBack): how many were
    * opened (1 to 3) and when the last one was. On this device only: never in the sync payload, on a
    * printed card or under a word code; it does not change `updatedAt`. Older saved progress has none.

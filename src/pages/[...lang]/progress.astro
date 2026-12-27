@@ -6,7 +6,8 @@
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
  * "Tasks done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
- * is "Reached the end" (src/lib/progress/state.ts).
+ * is "Reached the end" (src/lib/progress/state.ts). A finished lesson that we changed since says
+ * "Updated" beside it, and one line under the summary says how many there are.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Download from '@lucide/astro/icons/download';
@@ -67,6 +68,8 @@ const lists = [
 
   <div data-progress-page hidden>
     <p class="progress-summary" data-summary></p>
+    <!-- Finished lessons that we changed since: how many, and that they stay finished. -->
+    <p class="measure" data-updated-count hidden></p>
     {
       lists.map(({ group, title }) => (
         <section class="progress-group" aria-labelledby={`list-${group}`} data-group={group} hidden={group !== 'new'}>
@@ -92,7 +95,10 @@ const lists = [
                     <Icon name="circle-question-mark" class="icon" data-icon="questions" />
                     <Icon name="circle-dashed" class="icon" data-icon="new" />
                     <span>
-                      <span data-state-text>{t('progress.notStarted')}</span>
+                      <span data-state-text>{t('progress.notStarted')}</span>{' '}
+                      <span class="lesson-updated" data-updated hidden>
+                        {t('lessons.updated')}
+                      </span>
                       <span class="progress-count" data-count-text hidden />
                     </span>
                   </span>
@@ -202,6 +208,7 @@ const lists = [
     const progress = progressStore().get();
     let done = 0;
     let questions = 0;
+    let updated = 0;
     const rows: { id: string; state: LessonState; el: HTMLElement }[] = [];
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
@@ -217,8 +224,10 @@ const lists = [
         questions: s.progress.checkLeft,
         new: s.progress.notStarted,
       }[status.state];
+      $('[data-updated]', li).hidden = !status.updated;
       if (status.state === 'finished') done++;
       if (status.state === 'questions') questions++;
+      if (status.updated) updated++;
       // Ticked tasks (steps to do); a lesson without any counts the steps seen.
       const line = countLine(status, view);
       count.hidden = !line;
@@ -227,6 +236,9 @@ const lists = [
     // Steps done, the questions left: said under the count, so a lesson all but finished is not a plain 0.
     const summary = fmt(s.progress.summary, { done, total: items.length });
     $('[data-summary]').textContent = questions ? `${summary} ${fmt(s.progress.checkCount, { n: questions })}` : summary;
+    const since = $('[data-updated-count]');
+    since.hidden = updated === 0;
+    since.textContent = updated ? fmt(s.progress.updatedCount, { n: updated }) : '';
     for (const [group, list] of Object.entries(progressGroups(rows, progress.lessons))) {
       const section = $(`[data-group="${group}"]`, page);
       $('ul', section).append(...list.map((r) => r.el));

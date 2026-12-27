@@ -10,6 +10,7 @@
  *                                            (src/lib/progress/devices.ts)
  *   [data-lesson-link]                       the lesson's address
  *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
+ *   [data-updated]                           beside "Done": we changed the lesson since (state.ts › updated)
  *   data-search                              the words the search box looks in (src/scripts/lesson-search.ts)
  *
  * Its icons come from the page's sprite: a page with cards passes `cardIcons()` (src/lib/icons.ts)
@@ -127,7 +128,10 @@ const search = [l.data.title, l.data.summary, ...l.data.short]
       <>
         <p class="lesson-state lesson-state-done" data-done hidden lang={lang}>
           <Icon name="circle-check" class="icon" />
-          {t('lessons.done')}
+          {t('lessons.done')}{' '}
+          <span class="lesson-updated" data-updated hidden>
+            {t('lessons.updated')}
+          </span>
         </p>
         <p class="lesson-state" data-next hidden lang={lang}>
           {t('lessons.next')}

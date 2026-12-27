@@ -5,7 +5,8 @@
  * for the server's rows, a migration in server/pb_migrations, both in the same pull request. This compares
  * every lesson live on the base (published, not a draft, shown whole there) with this checkout, and fails when:
  *   - its steps changed places and no new row names the lesson (steps added at the end move no number, unless a
- *     step before them now serves other devices: a new one may be its other version, which gets the tick too);
+ *     step before them now serves other devices: a new one may be its other version, which gets the tick too), or
+ *     a new task stands at its end without one: the row keeps the lesson finished for who had finished it;
  *   - its new rows, applied to the base's steps, don't give the steps here: their count; each step a row
  *     keeps, at the place it has here (a step is known by its title and devices where no other step has
  *     both); a step that turns into a task or stops being one, taken out and put back in;
@@ -91,9 +92,10 @@ function placesOfOnes(steps: readonly StepMark[]): Map<string, number> {
 
 /**
  * Why the steps `now` don't keep the numbers of `then`, or undefined: tasks where tasks were and no step found
- * elsewhere, with as many steps or more at the end. Steps added at the end move no number (lesson 31's
+ * elsewhere, with as many steps or more to read at the end. Steps added at the end move no number (lesson 31's
  * Chromebook steps, #162), unless a step before them now serves other devices: then a new one may be its other
- * version, whose row copies the tick (lesson 22, #255).
+ * version, whose row copies the tick (lesson 22, #255). A task at the end moves none either, but its row says
+ * that it came in later: a learner who had finished the lesson is not asked for it (moves.ts › moveLesson).
  */
 export function changedPlaces(then: readonly StepMark[], now: readonly StepMark[]): string | undefined {
   if (now.length < then.length) return `${then.length} steps there, ${now.length} here`;
@@ -107,6 +109,13 @@ export function changedPlaces(then: readonly StepMark[], now: readonly StepMark[
     const inPlace = then.filter((s, i) => s.title === now[i]?.title).length;
     if (inPlace * 2 < then.length) {
       return `${then.length} steps there, ${now.length} here, with most titles new (${inPlace} of ${then.length} in place), so where the new steps came in can't be told: a row says it (inserted: […]), even when they are at the end`;
+    }
+    const tasks = now.flatMap((s, i) => (i >= then.length && s.task ? [i + 1] : []));
+    if (tasks.length) {
+      return `${then.length} steps there, ${now.length} here, with a new task at the end (step ${tasks.join(', ')}): a row names it (inserted: [${now
+        .map((_, i) => i + 1)
+        .slice(then.length)
+        .join(', ')}]; no number moves), so the lesson stays finished for a learner who had finished it`;
     }
   }
   const flipped = then.findIndex((s, i) => s.task !== now[i]?.task);
@@ -327,13 +336,13 @@ export function lessonProblems(
   const problems: string[] = [];
   const looks = versions.map((v) => {
     const change = changedPlaces(v.before, v.now);
-    // Steps only added at the end need no row; a row that names them is checked all the same.
+    // Steps to read added at the end need no row; a row that names them is checked all the same.
     return { ...v, change, same: !change && v.before.length === v.now.length };
   });
   if (rows.length === 0) {
     for (const v of looks.filter((v) => v.change)) {
       problems.push(
-        `${v.lang}/${id}: against ${base}, ${v.change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and its server migration.`,
+        `${v.lang}/${id}: against ${base}, ${v.change}. No new row in STEP_MOVES names it: add one at the end (${MOVES}, "When to add a row") and, when a number moves, its server migration.`,
       );
     }
     return { problems, notes: [] };

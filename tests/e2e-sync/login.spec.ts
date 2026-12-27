@@ -107,6 +107,42 @@ test('a second device: ticks and finished lessons travel, steps only seen stay',
 });
 
 /**
+ * Decision 012: a lesson finished before we rewrote it has no tick for its new tasks, on this device
+ * or in the account. The learner's second device shows it finished all the same (merge.ts › fromAccount).
+ */
+test('a lesson finished before we rewrote it is finished on a second device too', async ({ browser }) => {
+  const email = newEmail('updated');
+  const a = await (await browser.newContext()).newPage();
+  const b = await (await browser.newContext()).newPage();
+  await a.goto(`${lesson0}1/`);
+  const lessons: { id: string; ticks: number[] }[] = JSON.parse(
+    await a.evaluate(() => JSON.parse(document.getElementById('site-settings')!.textContent!).lessons),
+  );
+  const { id, ticks } = lessons.find((l) => l.ticks.length > 0)!;
+  // As the step moves leave it on the first device (moves.ts › moveLesson): its end reached, its old
+  // ticks gone with the old steps, every task of today came in since.
+  await a.evaluate(
+    ({ key, id, added }) => {
+      const state = JSON.parse(localStorage.getItem(key)!);
+      const day = '2026-12-01T10:00:00.000Z';
+      state.progress[state.activeProfileId].lessons[id] = { seenSteps: [], finishedAt: day, updatedAt: day, added };
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    { key: `${config.siteId}:progress:v1`, id, added: ticks },
+  );
+  await logIn(a, email, 1);
+  await expect.poll(async () => (await accountLessons(a))[id]?.finishedAt).toBeTruthy();
+  expect((await accountLessons(a))[id]?.doneSteps ?? []).toEqual([]);
+  await logIn(b, email, 2);
+  for (const page of [a, b]) {
+    await page.goto('progress/');
+    const row = page.locator(`[data-progress-page] [data-lesson-id="${id}"]`);
+    await expect(row).toHaveAttribute('data-state', 'done');
+    await expect(row.locator('[data-updated]')).toBeVisible();
+  }
+});
+
+/**
  * The 2026-12-21 recheck: lesson 5 with all five tasks skipped reached the server as finished (a
  * step 0 row) while My progress said 0 of 5. Site and server use the one rule of done
  * (src/lib/progress/state.ts): an end with a task skipped stays on the device.

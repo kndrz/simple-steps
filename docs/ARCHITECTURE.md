@@ -108,7 +108,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `lessons-orders.ts` | `npm run lessons:orders` | Each lesson's `order:` here and in every open pull request (GitHub CLI): two lessons on one number in a language fail the content test once both are merged, though each pull request passes alone. Names each clash with the nearest free numbers; `--list` prints every order. Run before auto-merge of a lesson pull request |
 | `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, on a stamp that names no version of its source or cannot be checked (no whole git history; `--allow-shallow`), and on an outdated lesson of the template language. Stamps are git blob ids of the source's files (`scripts/lib/lessons.ts`), so a rebase never breaks them |
 | `step-moves-order.ts` | `npm run step-moves:order -- --base HEAD^1` | On a pull request (CI): main's step moves (`src/lib/progress/moves.ts`) come first in the merged list, each unchanged; the unit test `step-moves-shipped.test.ts` can only compare them with its own list |
-| `step-moves-needed.ts` | `npm run step-moves:needed -- --base HEAD^1` | On a pull request (CI): a lesson live on main whose steps changed places (one came in, went out or moved, or turned into a task or stopped being one) has new step moves that put each step where it is now, and a server migration that moves the server's ticks the same way (run on an in-memory copy of the progress table, `node:sqlite`) ([LESSONS.md](LESSONS.md#changing-a-published-lesson)); no live lesson is gone unless a new `changes/` file says it was removed, and `siteId`, the name learners' progress is saved under, stays |
+| `step-moves-needed.ts` | `npm run step-moves:needed -- --base HEAD^1` | On a pull request (CI): a lesson live on main whose steps changed places (one came in, went out or moved, or turned into a task or stopped being one), or that got a new task at its end, has new step moves that put each step where it is now and, where a number moves, a server migration that moves the server's ticks the same way (run on an in-memory copy of the progress table, `node:sqlite`) ([LESSONS.md](LESSONS.md#changing-a-published-lesson)); no live lesson is gone unless a new `changes/` file says it was removed, and `siteId`, the name learners' progress is saved under, stays |
 | `changelog.ts` | `npm run changelog` | The changelog pieces in `changes/` ([changes/README.md](../changes/README.md)): checks them and shows Unreleased as it will read; `-- --release <x.y.z>` gathers them into `CHANGELOG.md` and deletes them |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
@@ -194,13 +194,17 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     the device's `generation`, and a tab that saw an older one reloads instead of writing.
   - One definition of done (`state.ts` › `lessonView`): finished = the end reached with every task
     ("I did it" step) of the learner's device ticked. Lesson lists, cover, home, My progress, the
-    printed card (v3 and v4 keep the ticks) and sync all use it.
+    printed card (v3 and v4 keep the ticks) and sync all use it. A finished lesson stays finished when
+    we change it ([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): the
+    device notes the steps that came in after its end (`added`, from the step moves below) and does not
+    ask for them; the lists say "Updated" until they were opened.
   - Sync sends the ticks (with the time each changed, a tick taken away too) and the lessons
     finished by that rule, never the steps only seen nor the end of a lesson with a task skipped
-    (`merge.ts` › `syncPayload`, with the site's lessons from `site-settings`); the later change of
-    each tick wins on both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one
-    test table). A word code keeps the same of the card (`card.ts` › `forServer`, the server's
-    `cardWithoutVisits`).
+    (`merge.ts` › `syncPayload`, with the site's lessons from `site-settings`); a finished lesson
+    that comes back with a task of today not ticked was finished before that task came in
+    (`fromAccount`); the later change of each tick wins on both sides (`mergeProgress`,
+    `server/pb_hooks/lib/core.js` › `planMerge`, one test table). A word code keeps the same of
+    the card (`card.ts` › `forServer`, the server's `cardWithoutVisits`).
   - A tab keeps a ticket in `sessionStorage` (the generation it last saw and the learner it works
     for). A tab whose generation is not what is stored now (it loaded again by itself, or came back
     after a browser restart) writes nothing by itself until the learner presses something
@@ -212,15 +216,18 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     to offer (1, 7 and 30 days, fixed); the store keeps `lookBack: { count, at }` per lesson on the
     device only (never in `syncPayload` or on a card). The pages hand it the lessons with questions
     (`src/lib/practice-page.ts`, `src/components/LookBack.astro`, `src/scripts/look-back.ts`).
-  - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
-    **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
-    row and notes the row's id (a new device notes them all). A printed card names its revision (how
-    many rows it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card
-    printed today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
-    (`card.ts` › `tasksThen`), and a v3 card keeps what both of its possible histories agree on. A
-    step that becomes a task gets a row that takes it out and back in; a task's new version for other
-    devices gets the old tick copied (`copied`). The server doesn't know the rows; see `moves.ts` for
-    what such a row also needs there.
+  - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row
+    in **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times)
+    once per row and notes the row's id (a new device notes them all); in a lesson already
+    finished it also notes what the row brought in (`added`; `noteAdded` does it once for the
+    lessons rewritten before devices noted it). A printed card names its revision (how many rows
+    it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card printed
+    today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
+    (`card.ts` › `tasksThen`), a lesson in the list and written out as well keeps its own ticks,
+    and a v3 card keeps what both of its possible histories agree on. A step that becomes a task
+    gets a row that takes it out and back in; a task's new version for other devices gets the old
+    tick copied (`copied`). The server doesn't know the rows; see `moves.ts` for what such a row
+    also needs there.
 
 ## Addresses
 

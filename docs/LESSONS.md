@@ -1354,6 +1354,10 @@ request is merged, however long the rewrite takes. (Setting a live lesson back t
 takes it off the site; back to `review` leaves only its short version.) Translations of a changed lesson show up as outdated in
 `i18n:status`.
 
+A learner who had finished the lesson keeps it finished, whatever you change
+([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): the rows below say which steps
+came in, the lesson says "Updated" beside "Done" until those were opened, and no page asks for them.
+
 Learners' devices save steps by number. A step inserted into, removed from or moved within a live
 lesson changes the numbers of the steps after it, so the same pull request adds a row at the end of
 `src/lib/progress/moves.ts` (a new id; never edit a row that has shipped). Without it, a learner who
@@ -1369,8 +1373,9 @@ end of its list (a row without one still passes, as two pull requests that add
 rows may merge in either order). It fails when a listed row moves or changes; when a merge conflicts there,
 main's lines stay first. On a pull request, CI also checks that main's own rows come first,
 unchanged (`npm run step-moves:order`), and that every live lesson whose steps changed places has its rows and its migration
-(`npm run step-moves:needed`). Steps only added at the end move no number and need neither, unless a step
-before them now serves other devices (a new one may be its other version, which gets its tick). The same
+(`npm run step-moves:needed`). Steps to read added at the end move no number and need neither, unless a step
+before them now serves other devices (a new one may be its other version, which gets its tick). A **task**
+added at the end needs its row all the same (`inserted: [6]`; no migration, as no number moves). The same
 check fails when a live lesson is gone or shows no steps any more: its address and its ticks would lead
 nowhere. Meant? The pull request's note in `changes/` says so (`section: Removed`, the lesson's id in
 backticks). The rows

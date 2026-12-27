@@ -103,6 +103,48 @@ describe('one definition of done', () => {
 });
 
 /**
+ * Decision 012: a finished lesson stays finished when we change it later. The steps that came in
+ * after its end (`added`, src/lib/progress/moves.ts) are not asked for; until one of them was
+ * opened, the lists say "Updated" beside "Finished".
+ */
+describe('finished, and changed since', () => {
+  const lesson = { steps: 5, ticks: [2, 3, 5] };
+  const p: LessonProgress = { seenSteps: [1, 2, 3, 4], doneSteps: [2, 3], added: [5], finishedAt: at(5), updatedAt: at(5) };
+
+  it('a new task is not asked for: finished, "Updated" until it was opened', () => {
+    expect(lessonView(p, lesson).status).toEqual({ state: 'finished', ticked: 2, toDo: 3, updated: true });
+    expect(lessonView({ ...p, seenSteps: [1, 2, 3, 4, 5] }, lesson).status).toEqual({ state: 'finished', ticked: 2, toDo: 3 });
+    // Done on another device (sync brings the tick, never the visit): opened too.
+    expect(lessonView({ ...p, doneSteps: [2, 3, 5] }, lesson).status).toEqual({ state: 'finished', ticked: 3, toDo: 3 });
+  });
+
+  it('a task skipped before is still asked for, and "Continue" leads to it, not to the new one', () => {
+    const { status, view } = lessonView({ ...p, doneSteps: [2], added: [1, 5] }, { ...lesson, ticks: [1, 2, 3, 5] });
+    expect(status).toEqual({ state: 'end', ticked: 1, toDo: 4 });
+    expect(view.resume).toBe(3);
+    // The tick of an old task taken away: not finished, as ever.
+    expect(lessonView({ ...p, doneSteps: [3] }, lesson).status.state).toBe('end');
+  });
+
+  it('a lesson not reached to its end: `added` says nothing', () => {
+    const { finishedAt: _, ...going } = p;
+    expect(lessonView(going, lesson).status).toEqual({ state: 'started', ticked: 2, toDo: 3 });
+  });
+
+  it('steps per device: the device whose tasks are all done comes first, a new step of another device is not "Updated"', () => {
+    const split = { steps: { android: [1, 2, 4], windows: [1, 3, 4] }, ticks: [2, 3, 4] };
+    const phone: LessonProgress = { seenSteps: [1, 2, 4], doneSteps: [2, 4], added: [3], finishedAt: at(5), updatedAt: at(5) };
+    const own = lessonView(phone, split);
+    expect([own.view.device, own.status]).toEqual(['android', { state: 'finished', ticked: 2, toDo: 2 }]);
+    // Read on the computer, whose own step came in since: finished there too, with something new.
+    expect(lessonView(phone, split, 'windows').status).toEqual({ state: 'finished', ticked: 1, toDo: 2, updated: true });
+    // Rewritten whole, nothing done yet: finished on every device.
+    const whole: LessonProgress = { seenSteps: [], added: [1, 2, 3, 4], finishedAt: at(5), updatedAt: at(5) };
+    for (const d of [undefined, 'android', 'windows']) expect(lessonView(whole, split, d).status.state, d).toBe('finished');
+  });
+});
+
+/**
  * A lesson with questions at the end (practice.yaml `check:`): every step done but the questions
  * page left before "Finish the lesson" said "Finished: 0" and led back to the last step (walk of
  * 2026-12-24). It is "Steps done, the questions are left", and "Continue" opens the questions.

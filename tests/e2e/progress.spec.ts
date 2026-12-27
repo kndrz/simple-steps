@@ -554,21 +554,65 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
 });
 
 /**
- * Lesson 23 rewritten whole (step move 2026-12-rework-23, after the rows of clarity round 7 and
- * 2026-12-devices-23): a card printed before restores the lesson as reached to its end, its old ticks
- * gone with its old steps (src/lib/progress/moves.ts). The rows before it are tested in
- * tests/unit/step-moves.test.ts.
+ * Decision 012: a finished lesson stays finished when we change it. Lesson 23 was rewritten whole
+ * (step move 2026-12-rework-23, after the rows of clarity round 7 and 2026-12-devices-23): a card
+ * printed before brings it back finished, its old ticks gone with its old steps
+ * (src/lib/progress/moves.ts; what a device saved before does is in tests/unit/step-moves.test.ts).
+ * No screen leads back to it, and it says "Updated" until its new steps were opened.
  */
-test('a card printed before a lesson was rewritten restores it as reached to the end, its old ticks gone', async ({ page }) => {
+test('a lesson finished before it was rewritten stays finished: "Updated" beside it, and nothing leads back to it', async ({ page }) => {
+  const id = '23-type-text';
   // A card printed with round 7's rows (m15): steps 1-4, 6 and 8 seen, tasks 1, 4, 6 and 8 ticked, finished.
   await page.goto('restore/#p=v4~m15~23=1-4,6,8.1,4,6,8!');
   await page.getByRole('button', { name: t('restore.askYes') }).click();
   await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
-  // The new lesson has one version of steps 2 and 3 for phones and one for computers.
-  const response = await page.goto('lessons/23-type-text/windows/done/');
-  test.skip(response?.status() !== 200, 'this site has no lesson 23 with steps of its own for a computer');
-  await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
-  expect((await deviceProgress(page))['23-type-text'].doneSteps ?? []).toEqual([]);
+  const saved = (await deviceProgress(page))[id];
+  test.skip(!saved, 'this site has no lesson 23');
+  expect([saved.seenSteps, saved.doneSteps ?? []]).toEqual([[], []]);
+
+  // My progress: finished, "Updated", and one line says how many there are; no "Continue" on top.
+  const row = page.locator(`[data-progress-page] [data-lesson-id="${id}"]`);
+  const count = page.locator('[data-updated-count]');
+  await page.goto('progress/');
+  await expect(row).toHaveAttribute('data-state', 'done');
+  await expect(row.locator('.progress-state')).toHaveText(`${t('progress.done')} ${t('lessons.updated')}`);
+  await expect(row.locator('[data-updated]')).toBeVisible();
+  await expect(count).toHaveText(t('progress.updatedCount', { n: 1 }));
+  await expect(page.locator('[data-continue]')).toBeHidden();
+  const variants = JSON.parse((await row.getAttribute('data-variants')) ?? 'null') as Record<string, number[]> | null;
+  // The lists: done, "Updated", no key; home goes on to another lesson.
+  await page.goto('lessons/');
+  const card = page.locator(`[data-lesson-list] [data-lesson-id="${id}"]`).first();
+  await expect(card.locator('[data-done]')).toHaveText(`${t('lessons.done')} ${t('lessons.updated')}`);
+  await expect(card.locator('[data-updated]')).toBeVisible();
+  await expect(card.locator('[data-go]')).toBeHidden();
+  await page.goto('');
+  await expect(page.locator('[data-start]')).toHaveText(t('home.nextLesson'));
+  await expect(page.locator('[data-start]')).not.toHaveAttribute('href', new RegExp(id));
+  // Its own first page says that it changed, and that it stays done.
+  const note = page.locator('[data-cover-updated]');
+  await page.goto(`lessons/${id}/#choose`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toHaveText(t('lessons.updatedNote'));
+  await expect(note).toBeVisible();
+
+  // Its new steps looked at, no task done: finished as before, and nothing new in it any more.
+  const device = test.info().project.name === 'phone' ? 'android' : 'windows';
+  const own = variants ? `lessons/${id}/${device}/` : `lessons/${id}/`;
+  const steps = variants?.[device] ?? Array.from({ length: Number(await row.getAttribute('data-steps')) }, (_, i) => i + 1);
+  for (const n of steps) {
+    await page.goto(`${own}${n}/`);
+    await expect.poll(async () => (await deviceProgress(page))[id].seenSteps).toContain(n);
+  }
+  await page.goto(`${own}done/`);
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'finished');
+  await page.goto('progress/');
+  await expect(row).toHaveAttribute('data-state', 'done');
+  await expect(row.locator('[data-updated]')).toBeHidden();
+  await expect(count).toBeHidden();
+  await page.goto(own);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(note).toBeHidden();
 });
 
 // The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.

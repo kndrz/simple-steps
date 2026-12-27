@@ -75,7 +75,7 @@ Light is the first theme; dark follows `prefers-color-scheme` (no switch to find
 | `--marker` / `--marker-press` | amber-9 / 10 | amber-9 / 10 | the next key, "you are here" |
 | `--marker-line` | sand-12 | amber-8 | outline of the amber key |
 | `--done`, `--done-soft`, `--done-ink` | green-11, 3, 12 | same steps | done stones, ticked "I did it" |
-| `--info-soft`, `--info-ink` | blue-3, 12 | same steps | tips |
+| `--info-soft`, `--info-ink` | blue-3, 12 | same steps | tips, the label "Updated" |
 | `--warn-soft`, `--warn-ink`, `--warn-icon` | red-3, 12, 11 | same steps | "careful" notes |
 | `--link` | blue-12 | blue-11 | links (always underlined) |
 | `--focus` | blue-11 | blue-11 | focus ring |
@@ -586,8 +586,9 @@ there for in grey under it. A suggestion, never a lock and never a warning; the 
 still starts at once. Nothing to suggest: no block. Then the list of steps, and under it "Not yet
 checked on a real screen" (`unverified:`), last: read first under Start (and under Done) it sounded
 like a warning about the lesson (round 17 walk, lessons 01, 03 and 39). A finished lesson hides it
-(`tests/e2e/progress.spec.ts`). On a laptop (from 992px)
-the title runs across the top and the list of steps ("What you will do") stands right of the giant
+(`tests/e2e/progress.spec.ts`) and says "Done" above the giant key, with one line more when we
+changed the lesson since: "We have updated this lesson since you finished it. It still counts as
+done." On a laptop (from 992px) the title runs across the top and the list of steps ("What you will do") stands right of the giant
 key and the short version, with a thin line beside it, so the first screen holds the whole lesson
 and no half of it stands empty (`tests/e2e/look.spec.ts`). A lesson whose steps are not written yet
 (`draft: true`) shows its short version, an honest note, a plain key to the next lesson, a link back
@@ -721,7 +722,12 @@ amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of pag
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
-do is finished at its end). A lesson with questions at the end whose every step was seen and every
+do is finished at its end). A finished lesson stays finished when we change it
+([decision 012](decisions/DECISIONS.md#012-a-finished-lesson-stays-finished)): no page leads back to
+it for what came in since. Beside its state stands a flat label, "Updated" (`.lesson-updated`,
+`--info-ink` on `--info-soft`, no edge, so it does not look like a key), and under the summary one
+line says how many there are and that they stay finished; both go once the new steps were opened.
+A lesson with questions at the end whose every step was seen and every
 task ticked, left on its questions page before "Finish the lesson", is "Steps done, the questions
 are left": not finished, counted under the summary ("Lessons with only the questions left: 1"), and
 its "Continue" opens the questions ("Answer the questions" on its card and cover). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
@@ -799,8 +805,8 @@ level. Each level is a heading that links to its page, with one line on who it i
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
-it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked);
-started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
+it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked), and
+"Updated" beside it when the lesson changed since (as on My progress); started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
 has begun something: on a first visit nothing is pushed. It is the next lesson by the one rule
 above, the same one in every list, on home and at the end of a lesson; a level's page that does
 not hold it marks none. A lesson with only its short version says "Half a minute. Only the short version, for
