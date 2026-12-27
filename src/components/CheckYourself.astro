@@ -53,13 +53,16 @@ const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
 const total = questions.length;
 // The way back from the quick look back: one link per page that offers it, shown by `#from=` (the script below).
 const lookBack = loadConfig().features.lookBack;
-const wayBack = lookBack
-  ? [
-      { from: 'home', href: localeHref(lang) },
-      { from: 'progress', href: localeHref(lang, 'progress') },
-      { from: 'practice', href: localeHref(lang, 'practice') },
-    ]
-  : [];
+// The Practise page links here too, look back or not: its way back is always built.
+const wayBack = [
+  ...(lookBack
+    ? [
+        { from: 'home', href: localeHref(lang) },
+        { from: 'progress', href: localeHref(lang, 'progress') },
+      ]
+    : []),
+  { from: 'practice', href: localeHref(lang, 'practice') },
+];
 /**
  * The steps the learner walked: each device's own for a lesson with steps per device (the script
  * below shows the one of `#device=`, else the first), or every step. The test is one stone more,
@@ -148,7 +151,7 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
         wayBack.length > 0 && (
           <ul class="link-list">
             {wayBack.map((w) => (
-              <li data-look-back-way={w.from} hidden>
+              <li data-check-way={w.from} hidden>
                 <a href={w.href}>{t(`lookBack.back.${w.from}`)}</a>
               </li>
             ))}
@@ -252,8 +255,8 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
       });
   paint();
   let fromLookBack = false;
-  for (const li of document.querySelectorAll<HTMLElement>('[data-look-back-way]')) {
-    li.hidden = li.dataset.lookBackWay !== from;
+  for (const li of document.querySelectorAll<HTMLElement>('[data-check-way]')) {
+    li.hidden = li.dataset.checkWay !== from;
     fromLookBack ||= !li.hidden;
     // Back goes where the look back was offered (home, My progress, practice), not to the lesson's last step.
     const way = li.querySelector('a')?.getAttribute('href');

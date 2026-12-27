@@ -302,6 +302,24 @@ describe('two tabs on one device', () => {
     expect(orphan.isHeld()).toBe(true);
   });
 
+  /** PAGES-10 of the 2026-12-26 review: a tab that only showed progress had no ticket yet, so it followed the pick. */
+  it('a tab that has only shown progress keeps its learner when another tab picks someone else', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const first = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage());
+    first.markStepSeen('05-ai', 1); // Ana's progress, saved in a tab closed since
+    const ana = first.activeProfile();
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    expect(tabA().get().lessons['05-ai']?.seenSteps).toEqual([1]); // My progress opened: only read
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const ben = b.createProfile('Ben');
+    b.setActiveProfile(ben.id);
+    const reloaded = tabA(); // the first tab shown again
+    expect(reloaded.activeProfile().id).toBe(ana.id);
+    reloaded.adopt();
+    expect(reloaded.get().lessons['05-ai']?.seenSteps).toEqual([1]); // still Ana's page
+  });
+
   it('a tick is the learner acting; a new tab records as usual, the tab that deleted from the next press on', () => {
     const storage = new MemoryStorage();
     const session = { a: new MemoryStorage(), b: new MemoryStorage() };

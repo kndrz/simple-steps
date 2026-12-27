@@ -1,5 +1,5 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, guide, guideStepWith, guideUrl, lang, root, storedProgress, t } from './helpers';
 
@@ -464,4 +464,39 @@ test("the footer's links never stand right under Back / Next: a finger that slip
   const nav = (await page.locator('.player-nav').boundingBox())!;
   const first = (await page.locator('.site-footer a').first().boundingBox())!;
   expect(first.y - (nav.y + nav.height)).toBeGreaterThanOrEqual(64);
+});
+
+test('the lesson list: a hidden part of a card is hidden from a screen reader too (cards out of sight are not styled)', async ({
+  page,
+}) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveCount(1);
+  const parts = page.locator('.lesson-card :is([data-done], [data-updated], [data-next], [data-go])');
+  const wrong = await parts.evaluateAll(
+    (els) => els.filter((e) => (e as HTMLElement).hidden !== (e.getAttribute('aria-hidden') === 'true')).length,
+  );
+  expect(wrong).toBe(0);
+});
+
+test('the printed lesson has what the steps show beside their words: examples and comparisons; no lazy picture', async ({
+  page: _,
+}, info) => {
+  test.skip(info.project.name === 'phone', 'built pages, the same for every device');
+  const missing: string[] = [];
+  const other = (config.locales as string[]).find((l) => l !== lang);
+  for (const base of ['dist/lessons', ...(other ? [`dist/${other}/lessons`] : [])]) {
+    for (const slug of readdirSync(base)) {
+      const print = `${base}/${slug}/print/index.html`;
+      if (!existsSync(print)) continue;
+      const sheet = readFileSync(print, 'utf8');
+      if (!sheet.includes('print-steps')) continue; // asks for the device first
+      const steps = readdirSync(`${base}/${slug}`).filter((n) => /^\d+$/.test(n));
+      const pages = steps.map((n) => readFileSync(`${base}/${slug}/${n}/index.html`, 'utf8')).join('');
+      if (pages.includes('class="example-') && !sheet.includes('class="example-')) missing.push(`${print}: example`);
+      if (pages.includes('class="compare') && !sheet.includes('class="compare')) missing.push(`${print}: compare`);
+      if (/loading="lazy"/.test(sheet.split('print-steps')[1] ?? '')) missing.push(`${print}: a lazy picture (Safari prints it empty)`);
+    }
+  }
+  expect(missing).toEqual([]);
 });

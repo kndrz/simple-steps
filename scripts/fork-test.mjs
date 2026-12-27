@@ -681,7 +681,7 @@ must(
 );
 problems.push(
   ...scanDist(join(work, 'dist-preview'), ['.html'], (html) =>
-    /data-look-back(?:-way)?[=\s>]/.test(html) ? ['a quick look back while features.lookBack is false'] : [],
+    /data-look-back[=\s>]|data-check-way="(?:home|progress)"/.test(html) ? ['a quick look back while features.lookBack is false'] : [],
   ),
 );
 const previewPage = join(work, 'dist-preview', `lessons/${stillDraft}/index.html`);

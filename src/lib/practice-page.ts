@@ -39,7 +39,7 @@ async function rowOf(lang: string, lesson: LocalizedLesson): Promise<PracticeRow
     lesson,
     title: fill(lesson.data.title, lesson.lang, lesson.source),
     ...(tryStep !== undefined ? { tryHref: localeHref(lang, 'lessons', lesson.slug, tryStep) } : {}),
-    ...(questions ? { checkHref: localeHref(lang, 'lessons', lesson.slug, 'check') } : {}),
+    ...(questions ? { checkHref: `${localeHref(lang, 'lessons', lesson.slug, 'check')}#from=practice` } : {}),
   };
 }
 
