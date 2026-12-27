@@ -1,7 +1,7 @@
 import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
 import { LOOK_BACK_DAYS } from './look-back';
 import { emptyProgress, mergeProgress, tickTime } from './merge';
-import { applyMoves, pendingMoves, STEP_MOVES } from './moves';
+import { applyMoves, noteAdded, pendingMoves, STEP_MOVES } from './moves';
 import type { KeyValueStorage, LessonProgress, Profile, ProgressData, ProgressStore } from './types';
 
 interface DeviceState {
@@ -21,15 +21,20 @@ interface DeviceState {
 
 /**
  * Renumber every learner's steps by the step moves this device has not applied yet (moves.ts), and
- * note their ids, so a second read never moves them again. True when something changed.
+ * note their ids, so a second read never moves them again. First the moves it applied before devices
+ * noted what came into a finished lesson (noteAdded). True when something changed.
  */
 function migrateMoves(state: DeviceState): boolean {
   const applied = Array.isArray(state.moves) ? state.moves : [];
   const pending = pendingMoves(applied);
-  if (!pending.length) return false;
-  for (const [id, data] of Object.entries(state.progress ?? {})) state.progress[id] = applyMoves(data, applied);
-  state.moves = [...applied, ...pending.map((m) => m.id)];
-  return true;
+  let changed = pending.length > 0;
+  for (const [id, data] of Object.entries(state.progress ?? {})) {
+    const noted = noteAdded(data, applied);
+    changed ||= noted !== data;
+    state.progress[id] = pending.length ? applyMoves(noted, applied) : noted;
+  }
+  if (pending.length) state.moves = [...applied, ...pending.map((m) => m.id)];
+  return changed;
 }
 
 /**
@@ -70,7 +75,12 @@ function sound(stored: unknown): DeviceState | null {
   for (const [id, data] of Object.entries(isRecord(stored.progress) ? stored.progress : {})) {
     if (!isRecord(data) || !isRecord(data.lessons)) continue;
     const lessons = Object.entries(data.lessons).filter(
-      ([, l]) => isRecord(l) && Array.isArray(l.seenSteps) && Array.isArray(l.doneSteps ?? []) && typeof (l.updatedAt ?? '') === 'string',
+      ([, l]) =>
+        isRecord(l) &&
+        Array.isArray(l.seenSteps) &&
+        Array.isArray(l.doneSteps ?? []) &&
+        Array.isArray(l.added ?? []) &&
+        typeof (l.updatedAt ?? '') === 'string',
     );
     progress[id] = { ...data, lessons: Object.fromEntries(lessons) } as ProgressData;
   }

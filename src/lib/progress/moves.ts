@@ -5,7 +5,8 @@
  * went out), so the device's saved numbers move along with their steps, once.
  *
  * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
- * (published on `main`); CI fails a pull request that does so without one, or with rows or a migration
+ * (published on `main`), or a task is added at its end (no number moves then, and the server needs
+ * nothing); CI fails a pull request that does so without one, or with rows or a migration
  * that don't match the change (scripts/step-moves-needed.ts). Add a row at the END with a new id (date
  * + what + lesson), and its line at the end of SHIPPED in tests/unit/step-moves-shipped.test.ts, which
  * fails when a listed row moves.
@@ -21,6 +22,10 @@
  * computer before it had a computer's own step still finds it finished there. A fork that keeps its
  * own version of such a lesson (without the change) deletes the row, and its line in SHIPPED, before
  * its first deploy.
+ *
+ * A lesson the learner had finished stays finished (decision 012): each row notes the steps it
+ * brings in (`added`, types.ts), and those are not asked for. Lessons rewritten before devices noted
+ * them: noteAdded.
  *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
@@ -293,7 +298,11 @@ function movedAll(steps: readonly number[], move: StepMove): number[] {
   return [...out].sort((a, b) => a - b);
 }
 
-/** One lesson's progress with its seen and ticked steps (and tick times) renumbered by `move`. */
+/**
+ * One lesson's progress with its seen and ticked steps (and tick times) renumbered by `move`. A
+ * lesson whose end was reached notes the steps that come in now (`added`): the learner is not asked
+ * for them, so a lesson finished stays finished when it is rewritten (state.ts › lessonStatus).
+ */
 export function moveLesson(progress: LessonProgress, move: StepMove): LessonProgress {
   const next: LessonProgress = { ...progress, seenSteps: movedAll(progress.seenSteps ?? [], move) };
   if (progress.doneSteps) next.doneSteps = movedAll(progress.doneSteps, move);
@@ -305,6 +314,16 @@ export function moveLesson(progress: LessonProgress, move: StepMove): LessonProg
       if (m !== null) times[m] = at;
     }
     next.tickedAt = times;
+  }
+  if (progress.finishedAt) {
+    const added = new Set([...movedAll(progress.added ?? [], move), ...move.inserted]);
+    // Another device's version of a step (`copied`) is as new to the learner as the step itself.
+    for (const [from, to] of move.copied ?? []) {
+      if (added.has(from)) added.add(to);
+      else added.delete(to);
+    }
+    if (added.size) next.added = [...added].sort((a, b) => a - b);
+    else delete next.added;
   }
   return move.copied?.length ? copyTwins(next, move.copied) : next;
 }
@@ -345,4 +364,31 @@ export function applyMoves(
     if (progress) lessons[move.lesson] = moveLesson(progress, move);
   }
   return { ...data, lessons };
+}
+
+/** Before this moment the live site moved steps without noting what came in: the last whole rewrite was live by then. */
+const NOTED_SINCE = '2026-12-26T12:00:00.000Z';
+
+/**
+ * `data` with the steps that came into its finished lessons while devices did not note them yet
+ * (`added`, moveLesson). From 23 to 26 December 2026 twenty-six lessons were rewritten whole, and a
+ * learner who had finished one found it at "Reached the end", 0 tasks done. So a lesson finished
+ * before NOTED_SINCE gets every step that the rows this device follows (`applied`) brought in.
+ * Pure, and `data` itself when there is nothing to note, so it can run on every read.
+ */
+export function noteAdded(
+  data: ProgressData,
+  applied: readonly string[] | undefined,
+  moves: readonly StepMove[] = STEP_MOVES,
+): ProgressData {
+  let lessons: ProgressData['lessons'] | undefined;
+  for (const [id, l] of Object.entries(data.lessons)) {
+    if (!l.finishedAt || l.added || l.finishedAt >= NOTED_SINCE) continue;
+    let replay: LessonProgress = { seenSteps: [], finishedAt: l.finishedAt, updatedAt: l.updatedAt };
+    for (const move of moves) if (move.lesson === id && applied?.includes(move.id)) replay = moveLesson(replay, move);
+    if (!replay.added) continue;
+    lessons ??= { ...data.lessons };
+    lessons[id] = { ...l, added: replay.added };
+  }
+  return lessons ? { ...data, lessons } : data;
 }

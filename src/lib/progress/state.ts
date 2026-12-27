@@ -7,6 +7,9 @@
  * differ whenever a lesson has steps to read. A lesson is
  * finished only when every step to do on the learner's device is ticked; pressing Finish without
  * that is "Reached the end". A lesson without steps to do is finished at its end, as before.
+ * A finished lesson stays finished when we change it later (decision 012): the steps that came in
+ * after its end (`added`, moves.ts) are not asked for, so nobody is led back to a lesson they have
+ * learned. The lists then say "Updated" beside "Finished", until those steps were opened (`updated`).
  * A lesson with questions at the end (practice.yaml `check:`) whose every step was seen and every
  * task ticked, but whose questions page was left before "Finish the lesson", is "Steps done, the
  * questions are left" (`questions`): it is not finished, and "Continue" opens its questions.
@@ -26,6 +29,8 @@ export interface LessonStatus {
   /** Steps to do (with the tick) on the learner's device, and how many of them are ticked. */
   ticked: number;
   toDo: number;
+  /** Finished, and changed since: a step of the learner's device came in after its end and was not opened yet. */
+  updated?: true;
 }
 
 /**
@@ -37,7 +42,11 @@ export function lessonStatus(progress: LessonProgress | undefined, view: View, t
   const done = new Set(progress?.doneSteps ?? []);
   const ticked = toDo.filter((n) => done.has(n)).length;
   const count = { ticked, toDo: toDo.length };
-  if (progress?.finishedAt) return { state: ticked === toDo.length ? 'finished' : 'end', ...count };
+  if (progress?.finishedAt) {
+    if (skippedTask(progress, view, ticks) !== undefined) return { state: 'end', ...count };
+    const updated = view.list.some((n) => progress.added?.includes(n) && !progress.seenSteps.includes(n) && !done.has(n));
+    return { state: 'finished', ...count, ...(updated ? { updated } : {}) };
+  }
   if (check && view.allSeen && ticked === toDo.length) return { state: 'questions', ...count };
   if (progress?.seenSteps.length || ticked > 0) return { state: 'started', ...count };
   return { state: 'new', ...count };
@@ -72,13 +81,21 @@ export function lessonView(progress: LessonProgress | undefined, lesson: LessonF
 }
 
 /**
- * The device's view with "Continue" on the first task of its steps not ticked yet, or undefined
- * when every task is ticked (or the lesson has none). The end page leads there when the lesson is
- * not finished (src/components/LessonDone.astro).
+ * The first task of the device's steps that keeps a lesson from being finished: not ticked, and not
+ * one that came into the lesson after the learner reached its end (LessonProgress.added).
+ */
+function skippedTask(progress: LessonProgress | undefined, view: View, ticks: readonly number[]): number | undefined {
+  const settled = new Set([...(progress?.doneSteps ?? []), ...(progress?.added ?? [])]);
+  return view.list.find((n) => ticks.includes(n) && !settled.has(n));
+}
+
+/**
+ * The device's view with "Continue" on the first task they skipped, or undefined when none is left
+ * (or the lesson has none). The end page leads there when the lesson is not finished
+ * (src/components/LessonDone.astro).
  */
 export function missedTask(progress: LessonProgress | undefined, lesson: LessonFacts, view: View): View | undefined {
-  const done = new Set(progress?.doneSteps ?? []);
-  const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
+  const missed = skippedTask(progress, view, lesson.ticks);
   return missed === undefined ? undefined : { ...view, resume: missed, position: view.list.indexOf(missed) + 1 };
 }
 

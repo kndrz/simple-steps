@@ -384,6 +384,17 @@ describe('a finished lesson stays finished on another device’s page', () => {
     expect(lessonView(opened, facts, 'android').status).toEqual({ state: 'end', ticked: 6, toDo: 7 });
   });
 
+  it('and a task for every device that came in after its end (decision 012): still finished, still on Windows', () => {
+    const now = {
+      steps: Object.fromEntries(Object.entries(facts.steps).map(([device, list]) => [device, [...list, 9]])),
+      ticks: [...facts.ticks, 9],
+    };
+    const opened = { ...restored, seenSteps: [...restored.seenSteps, 7], added: [9] };
+    const { status, view } = lessonView(opened, now);
+    expect(status).toEqual({ state: 'finished', ticked: 7, toDo: 8, updated: true });
+    expect(view.device).toBe('windows');
+  });
+
   it('not finished: the old rule (most steps seen, then the first device)', () => {
     const under = { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8], doneSteps: [1, 2, 3, 4, 5, 6, 8], updatedAt: '2026-12-22T00:00:00.000Z' };
     expect(lessonView(under, facts).view.device).toBe('android');

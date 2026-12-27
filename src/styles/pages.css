@@ -752,6 +752,7 @@
 }
 .lesson-state {
   display: flex;
+  flex-wrap: wrap; /* "Done" and "Updated" one under the other with the text twice as big */
   align-items: center;
   gap: 0.4em;
   margin-top: var(--s-2);
@@ -774,6 +775,15 @@
 }
 .lesson-state-done {
   color: var(--done-ink);
+}
+/* Finished, and we changed the lesson since (src/lib/progress/state.ts › updated): a quiet label
+   beside "Done", flat, so it does not look like a key. */
+.lesson-updated {
+  padding: 0 0.5em;
+  border-radius: var(--r-1);
+  background: var(--info-soft);
+  color: var(--info-ink);
+  font-weight: 600;
 }
 .lesson-card .lesson-go {
   position: relative; /* above the card link */

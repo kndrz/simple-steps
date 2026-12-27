@@ -16,6 +16,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 009 | 2026-12-19 | Where a Try it may sit when a lesson's steps to do are separate tasks | **A Try it on the step it practises**: in a `how-to` (one task) it stays before every step to do; in an `app-tour` or a `stay-safe` lesson (each step to do a task of its own) it may sit on any step to do and practises that step. [Below](#009-a-try-it-on-the-step-it-practises). | Maintainer (the review council was not available; reversible) | Low: one condition in `lessons:check`; the practices can move or go |
 | 010 | 2026-12-20 | What to take from Duolingo, and what to leave | **The teaching loop, not the retention game**: Check yourself on every lesson, with answers in a mixed order and a reason on each; a missed practice task comes back once; one task "on your own" at a lesson's end; a first right answer within a minute of "Start here"; a Practise page with a quick look back after 1, 7 and 30 days. No streak, weekly count, points, lives, reminders or mascot. [Below](#010-the-teaching-loop-not-the-retention-game). | Maintainer, from two independent studies compared side by side (the review council was not available; reversible) | Low: each part is a page, a key in `practice.yaml` or one local field; the look back can be switched off without losing progress |
 | 011 | 2026-12-24 | Ask "Which device do you have?" on every lesson, or once | **Once**: the first lesson that needs it asks, the answer is kept on the device (one phone and one computer per learner) and later lessons open that device's steps; every lesson keeps "Not your device? Choose another". [Below](#011-ask-the-device-once). | Maintainer | Low: one local key; without it every lesson asks again |
+| 012 | 2026-12-26 | Does a finished lesson stay finished when we rewrite it | **Yes, with the label "Updated"**: a lesson once finished counts as learned whatever we change in it later, and no page leads back to it; the lists, its first page and My progress say that it changed, until its new steps were opened. [Below](#012-a-finished-lesson-stays-finished). | Maintainer | Low: one condition in `src/lib/progress/state.ts` |
 
 ## 004: levels, topics and devices
 
@@ -327,3 +328,32 @@ browser alone: someone may read about their phone on a computer, so the browser'
 hint and a tie-breaker.
 
 **Undo.** Low. Drop the script and the key: every lesson asks again, and nothing else reads it.
+
+## 012: a finished lesson stays finished
+
+Decided on 2026-12-26 by the maintainer, after the whole review of that day.
+
+**The question.** From 23 to 26 December twenty-six lessons were rewritten whole. Their old steps went
+out with the ticks on them (`src/lib/progress/moves.ts`), so whoever had finished such a lesson found
+it at "Reached the end" with no task done, and home, the lists and My progress led back to it. Progress
+of 23 finished lessons, saved by the site as it was on 22 December, showed 3.
+
+**What was picked.** A lesson once finished is learned. It stays finished whatever we change in it
+later: written anew, a step put in the middle, a task added at its end. The device notes which steps
+came in after its end (`added`, from the step moves) and does not ask for them, so no key leads back,
+and the printed card and the account say finished too. So that it can be seen that something is new,
+"Updated" stands beside "Done" in the lists and beside "Finished" on My progress, the lesson's first
+page says it in a sentence, and My progress says how many there are. All of it goes once the new steps
+were opened. Lessons changed before devices noted this came back as finished with the same change
+(`noteAdded`).
+
+**What stays.** A task skipped is still asked for while it is in the lesson: that lesson was never
+finished. After a whole rewrite its old tasks are gone and nobody can tell any more which one was
+skipped, so an end reached counts as finished there.
+
+**Left out.** Asking learners to do a rewritten lesson again: they came for the skill, and they have
+it. A list of what changed: opening the lesson shows it. The label on home and on the printed card:
+home has one sign per lesson, and paper cannot follow later changes.
+
+**Undo.** Low. `state.ts` › `skippedTask` is the one place that passes over the new steps. Without it
+such a lesson asks for its new tasks again; what devices noted stays unused.
