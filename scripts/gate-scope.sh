@@ -3,7 +3,8 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in two browser jobs instead of eight (ten lessons at most; more walk every lesson). Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in six browser jobs instead of eight: those pages in one part, refit, and
+# the others in the same four parts as every lesson (ten lessons at most; more walk every lesson). Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
@@ -20,7 +21,9 @@ set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
 full='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":3},{"tests":"pages","part":2,"of":3},{"tests":"pages","part":3,"of":3},{"tests":"others","part":1,"of":4},{"tests":"others","part":2,"of":4},{"tests":"others","part":3,"of":4},{"tests":"others","part":4,"of":4}]'
-one='[{"tests":"all","part":1,"of":2},{"tests":"all","part":2,"of":2}]'
+# The others take as long as for every lesson (about 0.33 min a lesson): all tests in two parts ran past the 40-minute cap
+# (PR 449, 2026-12-27), so a lesson's pull request keeps the same others parts as full.
+one='[{"tests":"refit","part":1,"of":1},{"tests":"pages","part":1,"of":1},{"tests":"others","part":1,"of":4},{"tests":"others","part":2,"of":4},{"tests":"others","part":3,"of":4},{"tests":"others","part":4,"of":4}]'
 
 whole() {
   echo "Every lesson: $1" >&2
@@ -64,7 +67,7 @@ for id in "${!ids[@]}"; do
   done < <(grep -rlE -- "^[^#]*\b$id\b" content/*/lessons/ 2>/dev/null || true) # not in a # comment: shown nowhere
 done
 
-# Two jobs walk a few lessons well inside the cap; 35 lessons in scope (PR 406) ran past it. More than ten: every job.
+# One pages part walks a few lessons well inside the cap; 35 lessons in scope (PR 406) ran past it. More than ten: every job.
 [ "${#ids[@]}" -le 10 ] || whole "${#ids[@]} lessons in scope, more than two jobs walk inside the cap"
 
 list=""
