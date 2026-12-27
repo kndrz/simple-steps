@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 281 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: The map card has several keys and photos. Which do you press to see the street?
+    answers:
+      - text: The key with a phone handset.
+        why: That one calls the place.
+      - text: The photo with the round arrow sign.
+        right: true
+        why: Right. It opens the street view.
+      - text: The blue key with an arrow.
+        why: That one gives you the way there.
+  - question: In the street photos you see a shop that closed long ago. Why?
+    answers:
+      - text: The photos were taken a few years ago.
+        right: true
+        why: Right. So signs or fences may look different now.
+      - text: The map is showing another town.
+        why: No. It's the same street; the photos are just older.
+      - text: The phone is broken.
+        why: No. The photos can simply be a few years old.
+  - question: How do you step forward in the street view?
+    answers:
+      - text: Shake the phone.
+        why: Nothing will change. Press the arrow on the street.
+      - text: Press the arrow on the street.
+        right: true
+        why: Right. Each press takes you a few steps forward.
+      - text: Press the back arrow at the top.
+        why: That takes you out of the street view.
