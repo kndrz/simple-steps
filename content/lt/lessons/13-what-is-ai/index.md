@@ -85,7 +85,7 @@ steps:
     there: Ten spustelėkite laukelį, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, prirašykite miestelį ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
-      alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
     tip: 'Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti

@@ -9,7 +9,7 @@ check:
       - text: Užsirašau kainas ant lapelio.
         why: Galima, bet ilgiau. Greta matysite iš karto.
       - text: Perjunginėju langus.
-        why: Lengva pamiršti, kas kur buvo.
+        why: Greitai pamiršite, kas kur buvo.
   - question: Laiškas kairėje, forma dešinėje. Spustelėjote formą. Kur atsiras tai, ką rašote?
     answers:
       - text: Formoje, dešinėje.

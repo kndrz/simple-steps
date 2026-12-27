@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Perrašant numerį ranka lengva praleisti ar sukeisti skaitmenį. Paspaustas numeris įsirašo pats, be klaidų.
+    text: Perrašydami numerį ranka galite praleisti ar sukeisti skaitmenį. Paspaustas numeris įsirašo pats, be klaidų.
     example:
       got:
         from: Registratūra

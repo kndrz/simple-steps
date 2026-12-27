@@ -18,7 +18,7 @@ check:
       - text: 1234 – kad nepamirščiau.
         why: Jį bando pirmiausia. Pasirinkite kitokį.
       - text: Savo gimimo metus.
-        why: Juos lengva sužinoti. Pasirinkite kitokį.
+        why: Juos nesunku sužinoti. Pasirinkite kitokį.
   - question: Įjungėte slaptažodį. Kada kompiuteris jo paprašys?
     answers:
       - text: Kai jį įjungsiu ar pažadinsiu.

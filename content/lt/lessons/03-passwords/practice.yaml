@@ -10,11 +10,11 @@ check:
     answers:
       - text: arbata-traukinys-pienas-lova
         right: true
-        why: Keturi nesusiję žodžiai – ilgas, sunkiai atspėjamas ir lengvai įsimenamas.
+        why: Keturi nesusiję žodžiai – ilgas, sunkiai atspėjamas ir gerai įsimenamas.
       - text: Petras1968Petras1968
-        why: Vardas ir gimimo metai, net ir du kartus – tai pirmiausia ir bandoma. Atspėti lengva.
+        why: Vardas ir gimimo metai, net ir du kartus – tai pirmiausia ir bandoma. Tokį greitai atspės.
       - text: Zalgiris123Zalgiris123
-        why: Mėgstama komanda ir „123“, net ir du kartus, – atspėti lengva. Ilgas dar nereiškia saugus.
+        why: Mėgstama komanda ir „123“, net ir du kartus, – tokį greitai atspės. Ilgas dar nereiškia saugus.
   - question: Parduotuvės svetainė prašo susikurti slaptažodį. Jūsų pašto slaptažodis labai geras. Ką rašote?
     answers:
       - text: Kitą, naują slaptažodį.
@@ -23,7 +23,7 @@ check:
       - text: Tą patį, juk jis geras.
         why: Pavogę jį iš parduotuvės, sukčiai bandys ir jūsų paštą. Sugalvokite kitą.
       - text: Tą patį su skaičiumi gale.
-        why: Toks beveik tas pats, atspėti lengva. Sugalvokite visai kitą.
+        why: Toks beveik tas pats, jį greitai atspės. Sugalvokite visai kitą.
   - question: Pametėte sąsiuvinį su slaptažodžiais. Kurį keičiate pirmiausia?
     answers:
       - text: 'El. pašto: per jį galima pakeisti visus kitus.'

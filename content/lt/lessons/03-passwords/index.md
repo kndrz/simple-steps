@@ -6,7 +6,7 @@ order: 3
 group: safe
 reviewed: 2026-12-24
 title: Saugūs slaptažodžiai
-summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti ir lengva prisiminti, ir kur jį laikyti.
+summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti, bet paprasta prisiminti, ir kur jį laikyti.
 minutes: 5
 recipe: stay-safe
 level: everyday
@@ -49,10 +49,10 @@ steps:
       Ilgas slaptažodis geriau nei gudrus.
     compare:
       - text: Rasa1975
-        why: Vardas ir metai – atspėti lengva.
+        why: Vardas ir metai – tokį greitai atspės.
         good: false
       - text: kibiras-debesis-ratas-stalas
-        why: Keturi nesusiję žodžiai – atspėti sunku, prisiminti lengva.
+        why: Keturi nesusiję žodžiai – atspėti sunku, prisiminti paprasta.
         good: true
       - text: Kibiras-debesis-ratas-stalas7
         why: Tinka, kai svetainė prašo didžiosios raidės ir skaičiaus.

@@ -7,7 +7,7 @@ check:
         right: true
         why: Telefonas numerį įrašys pats, be klaidų.
       - text: Užsirašau numerį ir surenku ranka.
-        why: Galima, bet lėčiau, ir lengva suklysti.
+        why: Galima, bet lėčiau, ir galite suklysti.
       - text: Ieškau numerio internete.
         why: Nereikia – numeris jau žinutėje.
   - question: Paspaudėte numerį. „Android“ telefone atsidarė skambinimas, „iPhone“ – juosta apačioje. Ar jau skambinate?

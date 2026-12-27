@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/pinch/pinch-open.svg
       alt: 'Telefonas su puslapiu. 1 – apibrėžti du pirštai ekrano viduryje, rodyklės rodo juos tolstant vienas nuo kito.'
-    tip: Nepadidėjo? Pirštais lieskite ekraną lengvai ir judinkite juos lėtai, neatitraukdami nuo ekrano.
+    tip: Nepadidėjo? Pirštais lieskite ekraną švelniai ir judinkite juos lėtai, neatitraukdami nuo ekrano.
   - title: Padidinkite ir pastumkite
     kind: do
     away: none

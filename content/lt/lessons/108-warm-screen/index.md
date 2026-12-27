@@ -47,7 +47,7 @@ steps:
         why: Raidės taps sunkiai įskaitomos.
         good: false
       - text: Kas vakarą perjunginėti ranka
-        why: Lengva pamiršti.
+        why: Greitai pamiršite.
         good: false
       - text: Įjungti šiltas spalvas pagal laiką
         why: Tinka. Ekranas pats pašiltės vakare ir grįš ryte.

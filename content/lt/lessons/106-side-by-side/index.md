@@ -43,7 +43,7 @@ steps:
         why: Greitai pasimesite, kuris langas kuris.
         good: false
       - text: Užsirašyti ant popieriaus
-        why: Ilgai, ir lengva suklysti.
+        why: Ilgai, ir galite suklysti.
         good: false
       - text: Padėti abu langus greta
         why: Tinka. Matysite abu iš karto.
