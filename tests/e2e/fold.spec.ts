@@ -1297,3 +1297,35 @@ test('320 × 568, lt: a step whose parts wait under Back / Next says "More below
   }
   expect(misses).toEqual([]);
 });
+
+test('320 × 640, lt: "More below" lies over no half line of the words to copy (lesson 35 step 2)', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  const context = await browser.newContext({
+    userAgent: agents.android,
+    viewport: { width: 320, height: 640 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+  await page.goto('/lessons/35-video-call/2/');
+  const half = await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    const nav = document.querySelector<HTMLElement>('.player-nav');
+    if (!nav?.hasAttribute('data-more-below')) return 'no "More below"';
+    const edge = nav.getBoundingClientRect().top;
+    const walker = document.createTreeWalker(document.querySelector('.player-say') ?? document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!node.textContent?.trim() || !parent?.checkVisibility() || parent.closest('button, .button, [hidden]')) continue;
+      const clip = parent.closest('.prompt-text:not(.is-open)')?.getBoundingClientRect().bottom ?? Number.POSITIVE_INFINITY;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const r of range.getClientRects())
+        if (r.height > 0 && r.top < clip - 0.5 && r.top < edge - 0.5 && r.bottom > edge + 0.5) return node.textContent.trim().slice(0, 40);
+    }
+    return '';
+  });
+  await context.close();
+  expect(half).toBe('');
+});
