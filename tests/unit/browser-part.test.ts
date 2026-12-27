@@ -1,7 +1,20 @@
 /** scripts/browser-part.ts: the browser jobs' parts, cut by time and run from a test list. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cut, fileOf, overlaps, SLOW_SECONDS, TIMES_FILE, type Times, testsOf, timesOf, weigh } from '../../scripts/browser-part';
+import {
+  cut,
+  fileOf,
+  finish,
+  overlaps,
+  projectOf,
+  SLOW_SECONDS,
+  startOrder,
+  TIMES_FILE,
+  type Times,
+  testsOf,
+  timesOf,
+  weigh,
+} from '../../scripts/browser-part';
 
 describe('browser-part', () => {
   it('names each test as a line of a test list: project, file, the titles of its describe blocks and its own', () => {
@@ -53,17 +66,81 @@ describe('browser-part', () => {
     ]);
   });
 
-  it('deals each test to one part, the heaviest first, each to the part with the least so far, in any order', () => {
-    const seconds: Record<string, number> = { a: 10, b: 9, c: 8, d: 1, e: 1, f: 1 };
-    const weight = (line: string) => seconds[line] ?? 0;
-    const parts = cut(Object.keys(seconds), 2, weight);
+  it('queues the tests as Playwright starts them: each project in turn, its files as listed, each file in the order it declares them', () => {
+    const both = [{ projectName: 'desktop' }, { projectName: 'phone' }];
+    const report = {
+      config: { projects: [{ name: 'desktop' }, { name: 'phone' }] },
+      suites: [
+        {
+          title: 'a.spec.ts',
+          file: 'a.spec.ts',
+          // The report lists a file's tests apart from its describe blocks: "block" stands between them.
+          specs: [
+            { title: 'first', line: 3, column: 1, tests: both },
+            { title: 'last', line: 20, column: 1, tests: both },
+          ],
+          suites: [
+            { title: 'block', line: 10, column: 1, specs: [{ title: 'inside', line: 11, column: 3, tests: [{ projectName: 'desktop' }] }] },
+          ],
+        },
+        {
+          title: 'b.spec.ts',
+          file: 'b.spec.ts',
+          // Made in a loop: one line, in the report's order.
+          specs: [
+            { title: 'page /x/', line: 5, column: 3, tests: [{ projectName: 'phone' }] },
+            { title: 'page /y/', line: 5, column: 3, tests: [{ projectName: 'phone' }] },
+          ],
+        },
+      ],
+    };
+    expect([...startOrder(report).keys()]).toEqual([
+      '[desktop] › a.spec.ts › first',
+      '[desktop] › a.spec.ts › block › inside',
+      '[desktop] › a.spec.ts › last',
+      '[phone] › a.spec.ts › first',
+      '[phone] › a.spec.ts › last',
+      '[phone] › b.spec.ts › page /x/',
+      '[phone] › b.spec.ts › page /y/',
+    ]);
+    expect(projectOf('[phone] › b.spec.ts › page /x/')).toBe('phone');
+  });
+
+  it('a part ends when its last test does, each test started in the queue on the first worker that is free', () => {
+    expect(finish([10, 1, 1, 1, 1], 2)).toBe(10);
+    // The same tests, the long one last: it starts once the others have.
+    expect(finish([1, 1, 1, 1, 10], 2)).toBe(12);
+    expect(finish([], 4)).toBe(0);
+  });
+
+  it('cuts every test into one part, and a long test late in the queue into a part where it starts at once', () => {
+    const long = '[phone] › z.spec.ts › every lesson';
+    const pages = Array.from({ length: 40 }, (_, i) => `[phone] › a.spec.ts › page ${i}`);
+    const weight = (line: string) => (line === long ? 100 : 5);
+    const place = (line: string) => (line === long ? 40 : Number(line.split(' ').pop()));
+    const parts = cut([long, ...pages], 2, weight, place, 2);
+    expect(parts.flatMap((part) => part.lines).sort()).toEqual([long, ...pages].sort());
+    // Cut by seconds alone, the long test's part would take some pages first and end at 125.
     expect(parts).toEqual([
-      { lines: ['a', 'd', 'e', 'f'], seconds: 13 },
-      { lines: ['b', 'c'], seconds: 17 },
+      { lines: [long], seconds: 100, ends: 100 },
+      { lines: pages, seconds: 200, ends: 100 },
     ]);
     // Every job of a run cuts the same list: the parts don't hang on the order Playwright lists it in.
-    expect(cut(Object.keys(seconds).reverse(), 2, weight)).toEqual(parts);
-    expect(cut(['a'], 3, weight).map((part) => part.lines)).toEqual([['a'], [], []]);
+    expect(cut([...pages].reverse().concat(long), 2, weight, place, 2)).toEqual(parts);
+    expect(cut([long], 3, weight, place, 2).map((part) => part.lines)).toEqual([[long], [], []]);
+  });
+
+  it('gives each project parts of its own, counted out by their seconds, so a phone test never waits behind laptop tests', () => {
+    const laptop = Array.from({ length: 30 }, (_, i) => `[desktop] › a.spec.ts › page ${i}`);
+    const phone = ['[phone] › a.spec.ts › every lesson', '[phone] › a.spec.ts › page 0'];
+    const weight = (line: string) => (line.endsWith('every lesson') ? 40 : 10);
+    const place = (line: string) =>
+      (line.startsWith('[phone]') ? 100 : 0) + (line.endsWith('every lesson') ? 50 : Number(line.split(' ').pop()));
+    const parts = cut([...phone, ...laptop], 4, weight, place, 2);
+    expect(parts.map((part) => new Set(part.lines.map(projectOf)).size)).toEqual([1, 1, 1, 1]);
+    // 300 laptop seconds in three parts, 50 phone seconds in one.
+    expect(parts.map((part) => part.seconds)).toEqual([100, 100, 100, 50]);
+    expect(Math.max(...parts.map((part) => part.ends))).toBe(50);
   });
 
   it("weighs a slow test by its own time, grown with the lessons it walks, any other by its file's mean", () => {
