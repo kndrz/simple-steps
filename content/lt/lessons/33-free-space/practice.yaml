@@ -16,7 +16,7 @@ check:
         why: Muzikos brūkšnys trumpas. Ją ištrynę, vietos beveik neatlaisvinsite.
   - question: Vakar ištrynėte gimtadienio vaizdo įrašą, o šiandien jo prireikė. Šiukšliadėžės netuštinote. Ką darote?
     answers:
-      - text: Nieko nebepadarysi, jis dingo.
+      - text: Nieko nebepadarysiu, jis dingo.
         why: Nedingo. Šiukšliadėžės netuštinote, todėl įrašas dar joje.
       - text: Atidarau ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
         right: true

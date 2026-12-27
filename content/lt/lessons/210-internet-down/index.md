@@ -54,7 +54,7 @@ uses: [connect-wifi]
 skills: {internet-down: 'Rasti, kodėl namuose neveikia internetas'}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Be interneto ši pamoka neatsidarys, todėl perskaitykite ją iš anksto. Prireikus ją atvers telefonas per mobiliuosius duomenis.
+  - Be interneto ši pamoka neatsidarys, todėl perskaitykite ją iš anksto. Prireikus ją atidarysite telefone per mobiliuosius duomenis.
   - Pabandykite kitą svetainę, tada kitą įrenginį. Taip sužinosite, kur bėda.
   - Neveikia tik viename? Patikrinkite, ar jame įjungtas „Wi-Fi“ ir išjungtas lėktuvo režimas.
   - Neveikia niekur? Ištraukite modemo kištuką, palaukite bent 30 sekundžių, įkiškite ir palaukite kelias minutes.
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitame to paties „Wi-Fi“ įrenginyje (2). Telefone tam išjunkite mobiliuosius duomenis, o paskui vėl įjunkite.
+    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, pabandykite kitą įrenginį tame pačiame „Wi-Fi“ (2). Telefone tam išjunkite mobiliuosius duomenis, o paskui vėl įjunkite.
     image:
       src: media/shared/internet/compare-phone.svg
       alt: 'Telefonas ir kompiuterio ekranas. 1 – telefono naršyklėje apibrėžta adreso juosta, po ja – įspėjimo ženklas, svetainė neatsidarė. 2 – apibrėžtas kompiuterio ekranas, jame svetainė atsidarė.'
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitame to paties „Wi-Fi“ įrenginyje (2). Jei tai telefonas, išjunkite jame mobiliuosius duomenis, o paskui vėl įjunkite.
+    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, pabandykite kitą įrenginį tame pačiame „Wi-Fi“ (2). Jei tai telefonas, išjunkite jame mobiliuosius duomenis, o paskui vėl įjunkite.
     image:
       src: media/shared/internet/compare-computer.svg
       alt: 'Kompiuterio ekranas ir telefonas. 1 – kompiuterio naršyklėje apibrėžta adreso juosta, po ja – įspėjimo ženklas, svetainė neatsidarė. 2 – apibrėžtas telefonas, jame svetainė atsidarė.'
@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo, jei reikia – du kartus. Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir jis išsijungs. Jei „Wi-Fi“ arba „Internetas“ (2) blankus, paspauskite ir įjunkite. Nepadeda – paleiskite telefoną iš naujo.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo, jei reikia – du kartus. Jei lėktuvo mygtukas (1) ryškus, paspauskite jį – jis išsijungs. Jei „Wi-Fi“ arba „Internetas“ (2) blankus, paspauskite jį. Nepadeda – paleiskite telefoną iš naujo.
     image:
       src: media/shared/internet/device-android.svg
       alt: 'Telefonas su rodykle žemyn nuo viršutinio dešiniojo kampo ir padidintas mygtukų skydelis. 1 – apibrėžtas įjungtas lėktuvo mygtukas. 2 – apibrėžtas išjungtas „Wi-Fi“ mygtukas.'
@@ -91,7 +91,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo (telefone su pradžios mygtuku – aukštyn nuo apačios). Jei lėktuvo mygtukas (1) ryškus, paspauskite, ir jis išsijungs. Jei „Wi-Fi“ (2) blankus, paspauskite ir jį. Nepadeda – paleiskite telefoną iš naujo.
+    text: Perbraukite žemyn nuo viršutinio dešiniojo kampo (telefone su pradžios mygtuku – aukštyn nuo apačios). Jei lėktuvo mygtukas (1) ryškus, paspauskite jį – jis išsijungs. Jei „Wi-Fi“ (2) blankus, paspauskite ir jį. Nepadeda – paleiskite telefoną iš naujo.
     image:
       src: media/shared/internet/device-iphone.svg
       alt: '„iPhone“ su rodykle žemyn nuo viršutinio dešiniojo kampo ir padidinti keturi apvalūs mygtukai. 1 – apibrėžtas įjungtas lėktuvo mygtukas. 2 – apibrėžtas išjungtas „Wi-Fi“ mygtukas.'
@@ -100,7 +100,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje dešinėje spustelėkite tinklo, garso ar akumuliatoriaus ženklą (1). Jei lėktuvo mygtukas (2) ryškus, spustelėkite, ir režimas išsijungs. Jei „Wi-Fi“ (3) blankus, spustelėkite, kad įsijungtų. Nepadeda – perkraukite kompiuterį.
+    text: Apačioje dešinėje spustelėkite tinklo, garso ar akumuliatoriaus ženklą (1). Jei lėktuvo mygtukas (2) ryškus, spustelėkite jį – režimas išsijungs. Jei „Wi-Fi“ (3) blankus, spustelėkite, kad įsijungtų. Nepadeda – perkraukite kompiuterį.
     image:
       src: media/shared/internet/device-windows.svg
       alt: '„Windows“ ekranas. 1 – užduočių juostos dešinėje apibrėžti tinklo, garso ir akumuliatoriaus ženklai. Virš jų: 2 – apibrėžtas įjungtas lėktuvo mygtukas, 3 – apibrėžtas išjungtas „Wi-Fi“.'
@@ -139,7 +139,7 @@ steps:
       src: media/shared/internet/router-restart.svg
       alt: 'Kairėje modemas nešviečia, 1 – apibrėžtas iš lizdo ištrauktas kištukas. Viduryje – laikmatis su skaičiumi 30. Dešinėje modemo lemputės šviečia, 2 – apibrėžtas lizdas su įkištu kištuku.'
     warning: Skylutės „Reset“ nelieskite – ji ištrina nustatymus.
-    tip: Antrą dėžutę įjunkite, kai pirmosios lemputės nustos mirksėti. Ištraukėte, o lemputės dar šviečia? Gal dėžutė turi bateriją – paklauskite tiekėjo.
+    tip: Antrą dėžutę įjunkite, kai pirmosios lemputės nustos mirksėti. Ištraukėte, o lemputės dar šviečia? Gal dėžutė turi akumuliatorių – paklauskite tiekėjo.
   - title: Vis tiek neveikia – skambinkite
     kind: read
     text: Skambinkite savo interneto tiekėjui, gali būti gedimas. Pasakykite, kad neveikia visuose įrenginiuose, kokios lemputės šviečia ir kad modemą jau perkrovėte. Štai mūsų sugalvotas pokalbis.
