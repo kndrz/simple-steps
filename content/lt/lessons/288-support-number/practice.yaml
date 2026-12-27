@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 288 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ieškote kurjerių įmonės telefono. Pirmas rezultatas pažymėtas kaip reklama, prie jo – numeris. Ką darote?
+    image:
+      src: media/shared/support/results.svg
+      alt: 'Telefone – paieškos rezultatai. Du viršutiniai pažymėti reklamos ženkleliu, juose – eilutės su ragelio ženklu. Žemiau – rezultatas su įmonės ženklu.'
+    answers:
+      - text: Slenku žemyn iki įmonės svetainės ir numerį randu ten.
+        right: true
+        why: Reklamą gali nusipirkti ir sukčiai. Įmonės svetainėje numeris tikras.
+      - text: Skambinu – jei jis pirmas, vadinasi, patikimas.
+        why: Pirmas jis tik todėl, kad kažkas už vietą sumokėjo.
+      - text: Skambinu, nes prie numerio parašytas įmonės vardas.
+        why: Sukčiai prie savo numerio rašo tikros įmonės vardą. Vardas nieko neįrodo.
+  - question: „Banko darbuotojas“, kurio numerį radote paieškoje, prašo įsidiegti programėlę, kad galėtų „padėti“. Ką darote?
+    answers:
+      - text: Padedu ragelį ir skambinu numeriu nuo kortelės.
+        right: true
+        why: Tikras bankas neprašo diegti programėlių. Taip sukčiai perima telefoną.
+      - text: Įsidiegiu – juk pats jiems paskambinau.
+        why: Skambinote, bet ne į banką. Numeris buvo sukčių.
+      - text: Įsidiegiu, bet kodų jiems nesakau.
+        why: Per programėlę jie mato jūsų ekraną ir kodus perskaito patys. Nediekite.
+  - question: Kur tikrai rasite tikrą banko numerį?
+    answers:
+      - text: Kortelės gale.
+        right: true
+        why: Jį išspausdino pats bankas.
+      - text: Komentaruose socialiniame tinkle.
+        why: Ten numerį gali parašyti bet kas, ir sukčiai.
+      - text: SMS žinutėje, kad kortelė užblokuota.
+        why: Tokias žinutes siunčia ir sukčiai. Numerį susiraskite patys.

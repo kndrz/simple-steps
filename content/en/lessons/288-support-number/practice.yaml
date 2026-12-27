@@ -1,0 +1,33 @@
+# Check yourself for lesson 288 (docs/LESSONS.md): each question gives a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're looking for a courier company's phone number. The first result is marked as an ad and shows a number. What do you do?
+    image:
+      src: media/shared/support/results.svg
+      alt: 'A phone with search results. The top two have an ad badge and lines with a phone icon. Below them is a result with the company logo.'
+    answers:
+      - text: I scroll down to the company's website and find the number there.
+        right: true
+        why: Scammers can buy ads too. The number on the company's website is the real one.
+      - text: I call it – if it's first, it must be trustworthy.
+        why: It's first only because someone paid for the spot.
+      - text: I call it, because the company's name is next to the number.
+        why: Scammers put a real company's name next to their own number. The name proves nothing.
+  - question: A “bank employee”, whose number you found in search, asks you to install an app so they can “help”. What do you do?
+    answers:
+      - text: I hang up and call the number on my card.
+        right: true
+        why: A real bank doesn't ask you to install apps. That's how scammers take over a phone.
+      - text: I install it – after all, I called them.
+        why: You did call, but not your bank. The number was a scammer's.
+      - text: I install it, but I don't tell them any codes.
+        why: With the app they can see your screen and read the codes themselves. Don't install it.
+  - question: Where can you be sure to find your bank's real number?
+    answers:
+      - text: On the back of my card.
+        right: true
+        why: The bank printed it there itself.
+      - text: In comments on social media.
+        why: Anyone can write a number there, scammers included.
+      - text: In a text saying my card is blocked.
+        why: Scammers send texts like that too. Look the number up yourself.
