@@ -1,0 +1,30 @@
+# Practice for lesson 254 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: It's a friend's birthday tomorrow. You want to send your wishes at exactly midnight, but you'll be asleep. What do you do?
+    answers:
+      - text: I set an alarm for midnight.
+        why: You can, but there's no need. A scheduled message goes out by itself.
+      - text: I write the message now and schedule it for 00:00.
+        right: true
+        why: The phone sends it for you while you sleep.
+      - text: I send my wishes today, a day early.
+        why: You can, but they'll arrive on the wrong day.
+  - question: You scheduled a message but changed your mind. What do you do?
+    answers:
+      - text: I change or delete the message.
+        right: true
+        why: Until the time comes, you can change or delete it.
+      - text: I keep my phone switched off that day.
+        why: No need. Just delete the message.
+      - text: Nothing; the message will go out anyway.
+        why: It won't. Until the message is sent, you can delete it.
+  - question: When does a scheduled message go out?
+    answers:
+      - text: Straight away; the person just sees it later.
+        why: No. It goes out only at the time you chose.
+      - text: The next time you unlock your phone.
+        why: No. You don't need to unlock it; it goes out by itself.
+      - text: At the time you chose.
+        right: true
+        why: The phone sends it for you.
