@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 294 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Pakeliui namo reikia užsukti į vaistinę, parduotuvę ir pas mamą. Kaip suplanuosite kelią?
+    answers:
+      - text: Visas tris vietas sudėsiu į vieną maršrutą.
+        right: true
+        why: Žemėlapis parodys visą kelią ir kiek jis truks.
+      - text: Kiekvienos vietos ieškosiu atskirai, jau važiuodamas.
+        why: Taip sugaišite laiko ir lengviau pasiklysite. Vienas maršrutas paprastesnis.
+      - text: Kelio paklausiu kiekvienoje vietoje.
+        why: Žemėlapis tai padarys už jus – sudėkite vietas į vieną maršrutą.
+  - question: Maršrute vietos sudėtos ne iš eilės. Ką darote?
+    answers:
+      - text: Tempiu vietą aukštyn ar žemyn, kol bus iš eilės.
+        right: true
+        why: Telefone laikykite pirštą ant dviejų brūkšnelių, kompiuteryje tempkite pele.
+      - text: Ištrinu visas vietas ir pradedu iš naujo.
+        why: Nereikia – vietas galima perstumti.
+      - text: Važiuoju, kaip parodė, net jei kelias ilgesnis.
+        why: Sudėlioję vietas iš eilės sutaupysite laiko.
+  - question: Per tris vietas norite važiuoti autobusu. Ar tiks maršrutas su keliomis vietomis?
+    answers:
+      - text: Ne, autobusui jis neveikia.
+        right: true
+        why: Jis tinka automobiliui, pėsčiomis ir dviračiu, bet ne viešajam transportui. Kelio į kiekvieną vietą ieškokite atskirai.
+      - text: Taip, bet tik iki trijų vietų.
+        why: Autobusui jis neveikia visai, o kitais būdais tinka iki devynių vietų.
+      - text: Taip, jei pasirinksite traukinį.
+        why: Nei autobusui, nei traukiniui jis neveikia.
