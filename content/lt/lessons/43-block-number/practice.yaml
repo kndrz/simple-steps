@@ -14,7 +14,7 @@ check:
   - question: Užblokavote numerį. Po dienos tas pats balsas skambina iš kito numerio. Ką darote?
     answers:
       - text: Atsiliepiu. Matyt, svarbu.
-        why: Tai tas pats žmogus. Svarbus reikalas neateina taip.
+        why: Tai tas pats žmogus, tik kitu numeriu. Užblokuokite ir jį.
       - text: Užblokuoju ir šį numerį.
         right: true
         why: Sukčiai keičia numerius. Kiekvieną naują galite užblokuoti taip pat.

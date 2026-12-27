@@ -47,13 +47,13 @@ steps:
       Daugiausia energijos naudoja ekranas ir programėlės, kuriomis naudojatės ilgai. Telefonas parodo, kuri sunaudojo daugiausia.
     compare:
       - text: Žemėlapiai po ilgos kelionės
-        why: Normalu. Kelią rodant ekranas dega, o telefonas vis tikrina, kur esate.
+        why: Normalu. Kai rodomas kelias, ekranas dega, o telefonas vis tikrina, kur esate.
         good: true
       - text: Vaizdo įrašai, kuriuos žiūrėjote vakare
         why: Normalu. Ekranas degė ilgai.
         good: true
       - text: Žaidimas, kurio seniai neatidarėte
-        why: Keista. Matyt, jis veikia fone – pašalinkite jį.
+        why: Keista. Matyt, jis veikia, net kai jo nematote. Pašalinkite jį.
         good: false
   - title: Atidarykite akumuliatorių
     kind: do
@@ -65,7 +65,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po procentais apibrėžta eilutė su stulpelių ženklu.'
       marked: [Akumuliatorius, Akumuliatoriaus energijos vartojimas]
       unmarked: {Nustatymai: earlier}
-    tip: Matote ne programėles? Paspauskite „Peržiūrėti pagal programas“. „Samsung“ telefone akumuliatorius yra skiltyje apie įrenginio priežiūrą.
+    tip: Matote ne programėlių sąrašą? Paspauskite „Peržiūrėti pagal programas“. „Samsung“ telefone akumuliatorius yra skiltyje apie įrenginio priežiūrą.
   - title: Atidarykite akumuliatorių
     kind: do
     only: [iphone]

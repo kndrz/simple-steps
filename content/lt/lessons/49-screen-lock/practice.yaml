@@ -8,12 +8,12 @@ check:
       alt: 'Telefono ekranas su skaičių mygtukais ir šešiais apskritimais kodui virš jų.'
     answers:
       - text: '258025 – vidurinis skaičių stulpelis.'
-        why: Tokias eiles bandys tarp pirmųjų. Rinkitės skaičius, kurių kitas neatspės.
+        why: Tokias eiles svetimas bandys pirmiausia. Rinkitės skaičius, kurių kitas neatspės.
       - text: Jūsų buto numeris ir gimimo diena.
-        why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurie nesusiję su jumis viešai.
+        why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurių kiti negali susieti su jumis.
       - text: Šeši atsitiktiniai skaitmenys.
         right: true
-        why: Taip. Užsirašykite juos ant lapelio ir laikykite namuose. Lengva jums, sunku kitiems.
+        why: Taip. Užsirašykite juos ant lapelio ir laikykite namuose. Jūs kodą žinosite, kiti – neatspės.
   - question: Kur geriausia laikyti užrašytą kodą?
     answers:
       - text: Ant lapelio telefono dėkle.
@@ -27,8 +27,8 @@ check:
     answers:
       - text: Pasakau kodą.
         why: Kodas – kaip namų raktas. Geriau patys atrakinkite ir parodykite.
-      - text: Atrakinu telefoną pats ir parodau nuotraukas.
+      - text: Atrakinu telefoną savo rankomis ir parodau nuotraukas.
         right: true
         why: Taip. Nuotraukas pamatys, o kodas liks jūsų.
       - text: Išjungiu kodą, kad nereikėtų jo sakyti.
-        why: Tada telefonas liktų neapsaugotas. Atrakinkite pats.
+        why: Tada telefonas liktų neapsaugotas. Atrakinkite patys.

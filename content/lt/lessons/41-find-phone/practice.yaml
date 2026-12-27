@@ -6,7 +6,7 @@ check:
     answers:
       - text: Dabar, kol telefonas rankoje.
         right: true
-        why: Pamestame telefone jos įjungti jau nebeišeis.
+        why: Pamestame telefone jos įjungti jau nebepavyks.
       - text: Kai telefoną pamesiu.
         why: Tada telefono rankoje nebus. Įjunkite iš anksto.
       - text: Kai pirksiu naują telefoną.
@@ -19,7 +19,7 @@ check:
       - text: Iškart perku naują telefoną.
         why: Pirma pabandykite jį rasti. Dažnai jis visai šalia.
       - text: Laukiu, kol kas nors man paskambins.
-        why: Galima ilgai laukti. Priverskite jį suskambėti patys.
+        why: Laukti galite ilgai. Priverskite jį suskambėti patys.
   - question: Telefono paieškos svetainė prašo prisijungti. Kokia paskyra?
     answers:
       - text: Bet kuri el. pašto paskyra.

@@ -87,10 +87,10 @@ steps:
     text: |
       Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna ir siūlys atblokuoti.
 
-      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – ji atblokuoja.
+      Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – numeris bus atblokuotas.
     image:
       src: media/shared/basics/block-confirm-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje iškilęs langas padidintas viršuje, jame apibrėžta raudona eilutė. Paskui puslapio apačioje ta eilutė – mėlyna.'
       marked: [Blokuoti adresatą]
 ---
-Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite tą numerį taip pat.
+Sukčiai kartais skambina iš kito numerio. Tada padėkite ragelį ir užblokuokite ir tą numerį.
