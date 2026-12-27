@@ -13,7 +13,7 @@
 id: 262-email-bcc
 status: published
 unverified: "the down arrow at the end of the To box in the Gmail app not seen on a real phone; the help only says recipients can also go in Cc and Bcc"
-translatedFrom: {lang: lt, source: "a4f204681537", practice: "fa2e021fbbe5"}
+translatedFrom: {lang: lt, source: "0b567d8714f4", practice: "fa2e021fbbe5"}
 order: 531
 group: talk
 reviewed: 2026-12-27
@@ -31,7 +31,6 @@ short:
   - In the Gmail app, press the down arrow at the end of the “To” box – “Cc” and “Bcc” appear.
   - On a computer, click **Bcc** at the end of the “To” box.
   - Each person sees only their own address and yours, and their reply to all reaches only you.
-open: {url: https://mail.google.com, name: Gmail}
 steps:
   - title: Why not “To”
     kind: read

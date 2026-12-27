@@ -33,7 +33,6 @@ short:
   - „Gmail“ programėlėje laukelio „Kam“ gale paspauskite rodyklę žemyn – atsiras „Cc“ ir „Bcc“.
   - Kompiuteryje laukelio „Kam“ gale spustelėkite **Bcc**.
   - Kiekvienas gavėjas matys tik savo ir jūsų adresą, o jo atsakymas visiems pasieks tik jus.
-open: {url: https://mail.google.com, name: Gmail}
 steps:
   - title: Kodėl ne „Kam“
     kind: read
