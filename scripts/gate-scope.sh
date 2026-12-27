@@ -3,11 +3,11 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in four browser jobs instead of eight (ten lessons at most; more walk every lesson). Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in six browser jobs instead of eleven (ten lessons at most; more walk every lesson). Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
-# in eight jobs.
+# in eleven jobs.
 #
 # A lesson also shows on other lessons' pages: the ones that name it (a detour, a link) are walked with it. Its
 # title, level, order or skills reach still more pages (the lists, "learn this first", the next lesson): the lists
@@ -19,8 +19,8 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":10},{"part":2,"of":10},{"part":3,"of":10},{"part":4,"of":10},{"part":5,"of":10},{"part":6,"of":10},{"part":7,"of":10},{"part":8,"of":10},{"part":9,"of":10},{"part":10,"of":10}]'
-one='[{"part":1,"of":5},{"part":2,"of":5},{"part":3,"of":5},{"part":4,"of":5},{"part":5,"of":5}]'
+full='[{"part":1,"of":11},{"part":2,"of":11},{"part":3,"of":11},{"part":4,"of":11},{"part":5,"of":11},{"part":6,"of":11},{"part":7,"of":11},{"part":8,"of":11},{"part":9,"of":11},{"part":10,"of":11},{"part":11,"of":11}]'
+one='[{"part":1,"of":6},{"part":2,"of":6},{"part":3,"of":6},{"part":4,"of":6},{"part":5,"of":6},{"part":6,"of":6}]'
 
 whole() {
   echo "Every lesson: $1" >&2

@@ -1,0 +1,33 @@
+# Check yourself for lesson 287 (docs/LESSONS.md): each question gives a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You message your builder every day, but their chat keeps slipping down. How do you keep it at the top?
+    answers:
+      - text: I pin the chat.
+        right: true
+        why: A pinned chat stays at the top, however many new messages arrive.
+      - text: I search for their name every time.
+        why: That works, but it takes longer. A pinned chat is always at the top.
+      - text: I ask the builder to write more often.
+        why: The chat will still slip down when others write. Pin it.
+  - question: The top three chats have a pin next to them. What does it mean?
+    image:
+      src: media/shared/pinchat/pinned.svg
+      alt: 'A phone with a list of chats. The top three chats have small pins on the right.'
+    answers:
+      - text: They're pinned and stay at the top.
+        right: true
+        why: The pin marks a pinned chat.
+      - text: They have messages you haven't read yet.
+        why: Unread messages are shown by a number in a green circle, not a pin.
+      - text: These people are blocked.
+        why: Blocked people aren't marked with a pin. It shows a pinned chat.
+  - question: You pinned your son's chat. Will he find out?
+    answers:
+      - text: No, only I can see it.
+        right: true
+        why: Pinning only arranges your own list. Nothing changes for your son.
+      - text: Yes, he'll get a notification.
+        why: No notification is sent. Only you can see the pinned chat.
+      - text: Yes, I'll be at the top of his list too.
+        why: His list doesn't change. It's just how your phone is arranged.
