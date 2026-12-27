@@ -16,7 +16,7 @@ status: published
 order: 119
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "02dc2b592147", practice: "7c7e3ca2956b"}
+translatedFrom: {lang: lt, source: "3f7facec7a0b", practice: "00689d2b484f"}
 title: Get ready to find a lost phone
 summary: A lost phone can show up on a map and ring on command. But only if phone finding was turned on beforehand.
 minutes: 3

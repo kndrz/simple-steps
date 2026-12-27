@@ -22,7 +22,7 @@ status: published
 order: 478
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "c175e3bcf76e", practice: "3a528c2a04bd"}
+translatedFrom: {lang: lt, source: "2cac4a1e9d4e", practice: "2dd69e4f7ffd"}
 unverified: "The words come from Google's and Apple's pages and the system's own strings, but nobody has seen Gboard's switch name, the suggestion strip with your own word or the Samsung Keyboard way on a real phone"
 title: Stop your phone changing your words
 summary: Your phone changes names and words into other ones? Undo the change, or turn auto-correction off.

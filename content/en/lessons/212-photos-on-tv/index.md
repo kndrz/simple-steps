@@ -31,7 +31,7 @@
 # Translating: take the button names from the same pages in your language.
 id: 212-photos-on-tv
 status: published
-translatedFrom: {lang: lt, source: "a00b708d2c80", practice: "03d751c5f7e1"}
+translatedFrom: {lang: lt, source: "65313e27723c", practice: "3215bd6912bb"}
 unverified: "nobody went through the steps on a real phone and TV: the words come from Google's, Samsung's and Apple's help pages; not seen: where in the window the AirPlay line stands, what the code window looks like, and whether a TV's settings always show its name"
 order: 482
 group: device
