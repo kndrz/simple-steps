@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 315 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Gavote 40 puslapių instrukciją PDF faile vokiečių kalba. Kaip greičiausiai ją perskaityti lietuviškai?
+    answers:
+      - text: Kopijuoju po pastraipą į vertėją.
+        why: Galima, bet ilgai. Išverskite visą failą skiltyje „Dokumentai“.
+      - text: Išverčiu visą failą skiltyje „Dokumentai“.
+        right: true
+        why: Teisingai. Vertėjas išvers visus puslapius iš karto.
+      - text: Perrašau tekstą į vertėją.
+        why: Per ilgai. Įkelkite visą failą.
+  - question: Telefone vertėjo skilties „Dokumentai“ nerandate. Kodėl?
+    answers:
+      - text: Reikia mokamos paskyros.
+        why: Nereikia. Atidarykite vertėją kompiuteryje.
+      - text: Ji veikia tik kompiuteryje.
+        right: true
+        why: Teisingai. Telefone dokumentų vertimo nėra.
+      - text: Telefonas per senas.
+        why: Ne. Dokumentus vertėjas verčia tik kompiuteryje.
+  - question: Išvertėte sutartį ir rengiatės ją pasirašyti. Ką darote?
+    answers:
+      - text: Pasirašau – vertimas visada tikslus.
+        why: Vertime gali būti klaidų. Parodykite sutartį žmogui, kuris moka tą kalbą.
+      - text: Parodau žmogui, kuris moka tą kalbą.
+        right: true
+        why: Teisingai. Jis pastebės, jei vertimas ką nors iškraipė.
+      - text: Ištrinu originalą – turiu vertimą.
+        why: Originalą pasilikite – pasirašote būtent jį.

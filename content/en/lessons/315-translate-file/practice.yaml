@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 315 (docs/LESSONS.md): every question gives a new example.
+# Translated from the Lithuanian practice; keep the order of the answers and right:.
+check:
+  - question: You got a 40-page manual as a PDF in German. What's the quickest way to read it in your language?
+    answers:
+      - text: I copy it into a translator a paragraph at a time.
+        why: It works, but it's slow. Translate the whole file under “Documents”.
+      - text: I translate the whole file under “Documents”.
+        right: true
+        why: Right. The translator does every page at once.
+      - text: I retype the text into a translator.
+        why: Far too slow. Upload the whole file.
+  - question: On your phone, you can't find the translator's “Documents” tab. Why?
+    answers:
+      - text: It needs a paid account.
+        why: It doesn't. Open the translator on a computer.
+      - text: It only works on a computer.
+        right: true
+        why: Right. Document translation isn't on phones.
+      - text: The phone is too old.
+        why: No. The translator does documents only on a computer.
+  - question: You've translated a contract and are about to sign it. What do you do?
+    answers:
+      - text: I sign it; translations are always exact.
+        why: Translations can have mistakes. Show the contract to someone who knows the language.
+      - text: I show it to someone who knows the language.
+        right: true
+        why: Right. They'll notice if the translation got something wrong.
+      - text: I delete the original; I have the translation.
+        why: Keep the original; that's the one you sign.
