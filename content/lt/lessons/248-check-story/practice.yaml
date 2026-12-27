@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 248 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Žinios sugalvotos.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Gavote žinią: „Rytoj visame mieste dings vanduo! Persiųskite visiems!“ Ką darote pirmiausia?'
+    answers:
+      - text: Persiunčiu – geriau perspėti.
+        why: Jei žinia netikra, išgąsdinsite kitus be reikalo. Pirmiausia patikrinkite.
+      - text: Kelis žodžius įrašau į paiešką.
+        right: true
+        why: Per minutę pamatysite, ar apie tai rašo naujienų svetainės.
+      - text: Skubiai pripilu vonią vandens.
+        why: Pirmiausia patikrinkite, ar tai tiesa.
+  - question: Įrašėte kelis žinios žodžius į paiešką. Kas rodo, kad žinia tikra?
+    image:
+      src: media/shared/search/search-phone.svg
+      alt: 'Telefonas su paieškos puslapiu. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. Dešinėje padidinta klaviatūros apačia: 2 – apibrėžtas klavišas su didinamuoju stiklu.'
+    answers:
+      - text: Tą patį tekstą persiuntė dar dešimt žmonių.
+        why: Daug persiuntimų nereiškia, kad tai tiesa.
+      - text: Apie tai šiandien rašo dvi žinomos svetainės.
+        right: true
+        why: Tada žinia greičiausiai tikra.
+      - text: Žinutėje daug šauktukų ir didžiųjų raidžių.
+        why: Tai veikiau melo ženklas.
+  - question: Paieška rado tą pačią žinią, bet ji parašyta prieš trejus metus. Ką darote?
+    answers:
+      - text: Persiunčiu – vadinasi, tiesa.
+        why: Gal tada tai ir buvo tiesa, bet ne šiandien.
+      - text: Nepersiunčiu – žinia sena.
+        right: true
+        why: Sena žinia apie šiandieną nieko nesako.
+      - text: Persiunčiu, tik pakeičiu datą.
+        why: Taip pats skleisite netiesą.
