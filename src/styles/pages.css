@@ -811,6 +811,19 @@
 .cover-group {
   margin: 0;
 }
+/* With the text twice as big on a 320px phone a topic or level name and its icon take two lines,
+   not the page's width: the icon above the name, a name longer than the line wraps. */
+.cover-place li,
+.cover-place a {
+  max-width: 100%;
+}
+.cover-place a {
+  flex-wrap: wrap;
+  overflow-wrap: break-word;
+}
+.cover-place a > span {
+  min-width: 0;
+}
 .cover-level a {
   display: inline-block;
   padding-block: 0.6rem;

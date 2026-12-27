@@ -519,6 +519,10 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       ...at('practice/'),
       'who/',
       guideUrl,
+      // A lesson's first page whose level has a long name ("Lygis: Pažengusiems" ran past a 320px phone).
+      ...pages
+        .filter((p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('/levels/advanced/'))
+        .slice(0, 1),
       ...(learnFirst ? [learnFirst] : []),
       `${guideUrl}${guideStepWith('data-zoom')}/`,
       ...Object.values(steps).filter((p) => p !== undefined),
