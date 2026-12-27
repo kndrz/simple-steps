@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 299 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI paklausė, kiek norite išleisti, o jūs dar nežinote. Ką rašote?
+    image:
+      src: media/shared/aiasks/asks.svg
+      alt: 'Kairėje – du debesėliai su klaustuku, dešinėje – du trumpi atsakymai. Apačioje – didesnis debesėlis su keliomis eilutėmis ir žalia varnele.'
+    answers:
+      - text: „Nežinau – pasiūlyk kelis variantus.“
+        right: true
+        why: DI pasiūlys pigesnį ir brangesnį variantą, o jūs pasirinksite.
+      - text: Nieko – uždarau pokalbį.
+        why: Nereikia. Parašykite, kad nežinote, ir DI padės.
+      - text: Parašau bet kokią sumą.
+        why: Tada ir patarimas bus bet koks. Geriau pasakykite, kad nežinote.
+  - question: Kada verta paprašyti, kad DI pirma paklaustų?
+    answers:
+      - text: Kai patarimas priklauso nuo jūsų.
+        right: true
+        why: Pavyzdžiui, renkantis pirkinį ar kelionę – DI sužinos, ko jums reikia.
+      - text: Kai klausiate, ką reiškia žodis.
+        why: Čia klausimų nereikia – atsakymas visiems tas pats.
+      - text: Niekada – DI viską žino pats.
+        why: Ko jums reikia, DI nežino, kol nepasakote.
+  - question: DI užduoda 10 klausimų iš karto. Ką rašote?
+    answers:
+      - text: „Klausk po vieną.“
+        right: true
+        why: Į vieną klausimą atsakyti lengviau nei į dešimt iš karto.
+      - text: Pradedu naują pokalbį.
+        why: 'Nebūtina. Užtenka parašyti: „Klausk po vieną.“'
+      - text: Atsakau tik į pirmą, kitus praleidžiu.
+        why: Tada DI spės, ko nežino. Geriau paprašykite klausti po vieną.
