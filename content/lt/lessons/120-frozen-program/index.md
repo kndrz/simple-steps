@@ -27,9 +27,9 @@ skills: {force-quit: Uždaryti užstrigusią programą}
 platforms: [windows, mac, chromebook]
 short:
   - Pirma palaukite minutę – kartais programa tik užsigalvoja.
-  - „Windows“ – kartu paspauskite „Ctrl“, „Shift“ ir „Esc“.
-  - „Mac“ – kartu paspauskite „Option“, „Command“ ir „Esc“.
-  - „Chromebook“ – kartu paspauskite paieškos klavišą ir „Esc“.
+  - „Windows“ – kartu paspauskite Ctrl, Shift ir Esc.
+  - „Mac“ – kartu paspauskite Option, Command ir Esc.
+  - „Chromebook“ – kartu paspauskite paieškos klavišą ir Esc.
   - Pasirinkite užstrigusią programą ir ją uždarykite. Kitos programos liks.
 steps:
   - title: Langas nebereaguoja
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Ctrl“, „Shift“ ir „Esc“ (1) – atsidarys užduočių tvarkytuvas. Kai programa užstrigs, dešiniuoju pelės mygtuku paspausite ją sąraše (2) ir pasirinksite užduoties baigimą (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkytuvą.
+    text: Kartu paspauskite Ctrl, Shift ir Esc (1) – atsidarys užduočių tvarkytuvas. Kai programa užstrigs, dešiniuoju pelės mygtuku paspausite ją sąraše (2) ir pasirinksite užduoties baigimą (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkytuvą.
     image:
       src: media/shared/frozen/frozen-windows.svg
       alt: 'Klaviatūra ir programų sąrašas. 1 – apibrėžti trys klavišai: viršuje kairėje, apačioje kairėje ir virš jo. 2 – sąraše apibrėžta pažymėta eilutė. 3 – šalia esančiame meniu apibrėžta trečioji eilutė.'
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Kartu paspauskite „Option“, „Command“ ir „Esc“ (1). Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite **Force Quit** (3). Dabar nieko nebaikite – tik uždarykite šį sąrašą.
+    text: Kartu paspauskite Option, Command ir Esc (1). Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite **Force Quit** (3). Dabar nieko nebaikite – tik uždarykite šį sąrašą.
     image:
       src: media/shared/frozen/frozen-mac.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti trys klavišai: viršuje kairėje ir du apačioje kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'
@@ -69,7 +69,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Kartu paspauskite paieškos klavišą ir „Esc“ (1) – atsidarys užduočių tvarkyklė. Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite proceso baigimo mygtuką (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkyklę.
+    text: Kartu paspauskite paieškos klavišą ir Esc (1) – atsidarys užduočių tvarkyklė. Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite proceso baigimo mygtuką (3). Dabar nieko nebaikite – tik uždarykite užduočių tvarkyklę.
     image:
       src: media/shared/frozen/frozen-chromebook.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti du klavišai: viršuje kairėje ir paieškos klavišas kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'

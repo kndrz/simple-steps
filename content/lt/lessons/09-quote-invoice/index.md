@@ -105,9 +105,9 @@ steps:
   - title: Dabar – jūsų pasiūlymas
     kind: do
     text: |
-      Tame pačiame pokalbyje, laukelyje (1), parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Tada paspauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Paspauskite rodyklę (2).
 
-      Skaičius palyginkite su užrašais. Tinka? Po atsakymu paspauskite du lapelius ir įklijuokite tekstą į laišką klientui.
+      Skaičius palyginkite su užrašais. Tinka? Po atsakymu paspauskite du lapelius ir įklijuokite į laišką klientui.
     image:
       src: media/shared/chatgpt/shorter-devices.svg
       alt: '„ChatGPT“ telefone ir kompiuteryje, viršuje – chatgpt.com. Abiejuose po atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'

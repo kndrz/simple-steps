@@ -5,7 +5,7 @@
 # Faktai (skaityta 2026-12-26):
 # - „Chrome“ pagalba „Skirtuko arba lango atkūrimas“ (https://support.google.com/chrome/answer/95622?hl=lt,
 #   kompiuteris): „Jei netyčia uždarėte skirtuką arba langą, galite jį vėl atidaryti naudodami toliau nurodytus
-#   sparčiuosius klavišus“ – „Windows“ ir „Linux“: „Ctrl“ + „Shift“ + t, „Mac“: ⌘ + „Shift“ + t. „Chromebook“
+#   sparčiuosius klavišus“ – „Windows“ ir „Linux“: Ctrl + Shift + t, „Mac“: ⌘ + Shift + t. „Chromebook“
 #   naršyklė – ta pati „Chrome“, todėl jo žingsnis bendras su „Windows“.
 # - „Chrome“ sparčiųjų klavišų sąrašas (https://support.google.com/chrome/answer/157179?hl=lt): „Iš naujo atidaryti
 #   anksčiau uždarytus skirtukus tokia tvarka, kokia jie buvo uždaryti“ – todėl „Paspauskite dar kartą“.
@@ -18,7 +18,7 @@
 #   skirtukų mygtukas priklauso nuo „Safari“ juostos išdėstymo. Tam tiktų atskira pamoka.
 # - Mokinys bando čia pat: 2 žingsnio mygtukas atidaro „Vikipediją“ naujame skirtuke (todėl be away: none),
 #   mokinys ją uždaro ir grįžta į pamoką, 3 žingsnis ją grąžina (away: none – klavišai šiame lange, ne kita
-#   programa). Klavišai rašomi kaip docs/TRANSLATING.md: „Kartu paspauskite „Ctrl“, „Shift“ ir „T““;
+#   programa). Klavišai rašomi kaip docs/TRANSLATING.md: „Kartu paspauskite Ctrl, Shift ir T“;
 #   „Laikykite …, tada …“ – tik tip'e, kai neveikia.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/browser/).
 id: 103-reopen-tab
@@ -36,9 +36,9 @@ skills: {reopen-tab: Grąžinti uždarytą skirtuką}
 platforms: [windows, mac, chromebook]
 phone: 110-reopen-tab-phone
 short:
-  - Kartu paspauskite „Ctrl“, „Shift“ ir „T“ – ką tik uždarytas skirtukas grįš.
+  - Kartu paspauskite Ctrl, Shift ir T – ką tik uždarytas skirtukas grįš.
   - Paspauskite dar kartą – grįš ir prieš jį uždarytas.
-  - „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - „Mac“ kompiuteryje vietoj Ctrl – Cmd.
   - Uždarėte visą langą? Tie patys klavišai grąžins ir jį.
 steps:
   - title: Kaip grąžinti uždarytą skirtuką?
@@ -67,20 +67,20 @@ steps:
     kind: do
     only: [windows, chromebook]
     away: none
-    text: Kartu paspauskite „Ctrl“, „Shift“ ir „T“ (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
+    text: Kartu paspauskite Ctrl, Shift ir T (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
     image:
       src: media/shared/browser/reopen-keys-windows.svg
       alt: 'Klaviatūra. 1 – apibrėžti trys klavišai: kairėje apačioje, virš jo su rodykle aukštyn ir su raide T.'
-    tip: Neveikia? Laikykite „Ctrl“ ir „Shift“, tada paspauskite „T“.
+    tip: Neveikia? Laikydami nuspaustus Ctrl ir Shift, paspauskite T.
   - title: Grąžinkite jį
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite „Cmd“, „Shift“ ir „T“ (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
+    text: Kartu paspauskite Cmd, Shift ir T (1) – Vikipedija grįš. Tada spustelėkite šios pamokos skirtuką.
     image:
       src: media/shared/browser/reopen-keys-mac.svg
       alt: 'Klaviatūra. 1 – apibrėžti trys klavišai: apačioje su keturlapiu ženklu, kairėje su rodykle aukštyn ir su raide T.'
-    tip: Neveikia? Laikykite „Cmd“ ir „Shift“, tada paspauskite „T“.
+    tip: Neveikia? Laikydami nuspaustus Cmd ir Shift, paspauskite T.
   - title: Dabar – jūsų svetainė
     kind: do
     away: true

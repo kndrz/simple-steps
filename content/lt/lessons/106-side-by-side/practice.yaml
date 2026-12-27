@@ -27,4 +27,4 @@ check:
       - text: Išjungiu ir vėl įjungiu kompiuterį.
         why: Nereikia. Užtenka patempti langą.
       - text: Nieko, jis taip liks visada.
-        why: Ne. Patempę langą grąžinsite įprastą dydį.
+        why: Ne. Patempę langą į ekrano vidurį, grąžinsite jo įprastą dydį.

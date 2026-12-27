@@ -92,7 +92,7 @@ steps:
     text: |
       Telefone surinkite numerį nuo banko kortelės. Paspauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir paspauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 
-      Abejojate? Paskambinkite patys: net jei ekrane rodo „Mano bankas“, gali skambinti sukčiai.
+      Abejojate? Paskambinkite patys: net jei ekrane – „Mano bankas“, gali skambinti sukčiai.
     image:
       src: media/shared/safety/save-number.svg
       alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.

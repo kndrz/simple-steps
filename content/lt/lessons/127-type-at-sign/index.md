@@ -2,15 +2,15 @@
 # Kompiuterio pamoka: ženklas @ (ir kiti ženklai virš skaičių) kompiuterio klaviatūroje. Ne mokinio tekstas.
 # Kodėl ši pamoka: el. pašto adresui reikia @, o pradedantieji jo ieško. 23 pamoka (rašyti laukelyje) – greta.
 # Faktai (skaityta 2026-12-26):
-# - Angliškame išdėstyme @ – „Shift“ ir 2 („Windows“, „Mac“ ir „Chromebook“).
-# - Lietuviškame išdėstyme skaičių eilė rašo ą, č, ę, ė, į, š, ų, ū, „ “; skaičiai – su dešiniuoju „Alt“ (AltGr),
-#   ženklai virš jų – su AltGr ir „Shift“: @ = AltGr + „Shift“ + 2. Patikrinta xkeyboard-config „lt“ basic
+# - Angliškame išdėstyme @ – Shift ir 2 („Windows“, „Mac“ ir „Chromebook“).
+# - Lietuviškame išdėstyme skaičių eilė rašo ą, č, ę, ė, į, š, ų, ū, „ “; skaičiai – su dešiniuoju Alt (AltGr),
+#   ženklai virš jų – su AltGr ir Shift: @ = AltGr + Shift + 2. Patikrinta xkeyboard-config „lt“ basic
 #   (https://ftp.riken.jp/NetBSD/NetBSD-current/xsrc/external/mit/xkeyboard-config/dist/symbols/lt; tą patį išdėstymą
 #   naudoja „Chromebook“). „Windows“ išdėstymas „Lithuanian“ – tikėtina tas pats, bet „Microsoft“ puslapyje nematyta;
 #   „Mac“ lietuviško išdėstymo nepatikrinome: todėl unverified.
-# - „Mac“ – vietoj dešiniojo „Alt“ – „Option“; „macOS“ iki 26 versijos lietuviškame išdėstyme skaičiai ir ženklai buvo
+# - „Mac“ – vietoj dešiniojo Alt – Option; „macOS“ iki 26 versijos lietuviškame išdėstyme skaičiai ir ženklai buvo
 #   už „mirusio“ klavišo, todėl ten gali skirtis.
-# - Klaviatūros perjungimas: „Windows“ – „Windows“ klavišas ir tarpas; „Mac“ – „Control“ ir tarpas; „Chromebook“ – „Ctrl“ ir tarpas.
+# - Klaviatūros perjungimas: „Windows“ – „Windows“ klavišas ir tarpas; „Mac“ – Control ir tarpas; „Chromebook“ – Ctrl ir tarpas.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/keyboard/at-*.svg).
 id: 127-type-at-sign
 status: published
@@ -29,9 +29,9 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - Ženklas @ nupieštas ant klavišo 2, viršuje.
-  - Laikykite „Shift“ ir paspauskite 2.
-  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite dar ir dešinįjį „Alt“ („Mac“ – „Option“).
-  - Lietuviškoje klaviatūroje skaičiai ir ženklai virš jų rašomi laikant dešinįjį „Alt“.
+  - Laikykite Shift ir paspauskite 2.
+  - Vietoj @ atsirado Č? Tai lietuviška klaviatūra – laikykite dar ir dešinįjį Alt („Mac“ – Option).
+  - Lietuviškoje klaviatūroje skaičiai ir ženklai virš jų rašomi laikant dešinįjį Alt.
 country:
   short 1: where this country's keyboards print @ (on the 2 key in Lithuania)
   short 2: the keys that type @ on this country's keyboards
@@ -42,26 +42,26 @@ steps:
   - title: Kur yra @
     kind: read
     text: |
-      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą rašo „Shift“ (1): laikykite jį ir paspauskite klavišą su @ ir 2 (2).
+      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą rašo Shift (1): laikykite jį ir paspauskite klavišą su @ ir 2 (2).
     image:
       src: media/shared/keyboard/at-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį „Alt“ (1) ir „Shift“ (2), tada paspauskite 2 (3). „Mac“ – vietoj „Alt“ antras klavišas į dešinę nuo tarpo, „Option“.
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikykite dešinįjį Alt (1) ir Shift (2), tada paspauskite 2 (3). „Mac“ – vietoj Alt antras klavišas į dešinę nuo tarpo, Option.
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
-    tip: Dešinysis „Alt“ kai kur vadinasi „Alt Gr“. Nepavyksta? Perjunkite į anglišką klaviatūrą – „Windows“ klavišas ir tarpas, „Mac“ – „Control“ ir tarpas, „Chromebook“ – „Ctrl“ ir tarpas.
+    tip: Dešinysis Alt kai kur vadinasi Alt Gr. Nepavyksta? Perjunkite į anglišką klaviatūrą – „Windows“ klavišas ir tarpas, „Mac“ – Control ir tarpas, „Chromebook“ – Ctrl ir tarpas.
   - title: Parašykite savo adresą
     kind: do
     away: true
     text: |
-      Atidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – „Shift“ (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis „Alt“ (1) („Mac“ – „Option“).
+      Atidarykite „Užrašinę“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @ – Shift (2) ir 2 (3), lietuviškoje klaviatūroje – ir dešinysis Alt (1) („Mac“ – Option).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
     tip: Nerandate, kur rašyti? 23 pamoka parodo, kaip atidaryti.
 ---
-Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo „Shift“.
+Taip pat rašomi ir kiti ženklai virš skaičių: ! virš 1, # virš 3, ? dažnai šalia dešiniojo Shift.

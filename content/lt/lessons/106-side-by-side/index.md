@@ -9,7 +9,7 @@
 # - „Mac“: užvedus žymeklį ant žalio mygtuko lango viršuje kairėje, meniu „Move & Resize“ siūlo išdėstymų
 #   paveikslėlius („Apple“ „Tile windows on Mac“, support.apple.com/guide/mac-help/mchlef287e5d). Senesnėse
 #   „macOS“ versijose meniu – žodžiai, todėl tip'as. Mygtukų žodžių tekstas nevartoja.
-# - „Chromebook“: „Alt“ + [ – langas kairėje, „Alt“ + ] – dešinėje (Google „Chromebook keyboard shortcuts“,
+# - „Chromebook“: Alt + [ – langas kairėje, Alt + ] – dešinėje (Google „Chromebook keyboard shortcuts“,
 #   support.google.com/chromebook/answer/183101).
 # - Mokinys bando su šiuo langu (away: none): pamokos langas pats atsiduria kairėje.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/sidebyside/).
@@ -29,10 +29,10 @@ uses: [copy-paste]
 skills: {side-by-side: Padėti du langus greta}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir rodyklę kairėn. Dešinėje spustelėkite kitą langą.
-  - „Mac“ – užveskite pelę ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
-  - „Chromebook“ – kartu paspauskite „Alt“ ir „[“, kitam langui – „Alt“ ir „]“.
-  - Abu langai matysis greta, ir kopijuoti bus lengviau.
+  - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą ir rodyklę kairėn. Dešinėje spustelėkite kitą langą.
+  - „Mac“ kompiuteryje užveskite pelę ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
+  - „Chromebook“ kompiuteryje kartu paspauskite Alt ir klavišą [, kitam langui – Alt ir klavišą ].
+  - Matysite abu langus greta – kopijuoti bus patogiau.
 steps:
   - title: Kaip kopijuoti iš vieno lango į kitą?
     kind: read
@@ -40,7 +40,7 @@ steps:
       Reikia perrašyti adresą iš laiško į parduotuvės formą.
     compare:
       - text: Šokinėti tarp langų
-        why: Lengva pasimesti, kuris langas kuris.
+        why: Greitai pasimesite, kuris langas kuris.
         good: false
       - text: Užsirašyti ant popieriaus
         why: Ilgai, ir lengva suklysti.
@@ -70,11 +70,11 @@ steps:
     kind: do
     only: [chromebook]
     away: none
-    text: Kartu paspauskite „Alt“ ir „[“ (1). Šis langas užims kairę ekrano pusę. Tada atidarykite kitą langą ir kartu paspauskite „Alt“ ir „]“ (2).
+    text: Kartu paspauskite Alt ir klavišą [ (1). Šis langas užims kairę ekrano pusę. Tada atidarykite kitą langą ir kartu paspauskite Alt ir klavišą ] (2).
     image:
       src: media/shared/sidebyside/sbs-chromebook.svg
-      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti du klavišai: „Alt“ apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
-    tip: Neveikia? Laikykite nuspaudę „Alt“ ir tik tada paspauskite skliaustą.
+      alt: 'Klaviatūra ir ekranas su dviem langais greta. 1 – apibrėžti du klavišai: Alt apačioje kairėje ir su kairiuoju laužtiniu skliaustu. 2 – apibrėžtas klavišas su dešiniuoju laužtiniu skliaustu.'
+    tip: Neveikia? Laikykite nuspaudę Alt ir tik tada paspauskite skliaustą.
   - title: Dabar – jūsų darbas
     kind: do
     away: true
@@ -83,4 +83,4 @@ steps:
       src: media/shared/sidebyside/sbs-two.svg
       alt: 'Ekranas su dviem langais greta. 1 – apibrėžtas kairysis langas. 2 – apibrėžtas dešinysis langas, rodyklė rodo iš kairės į dešinę.'
 ---
-Langą grąžinsite į įprastą dydį, kai patempsite jį už viršutinės juostos į ekrano vidurį.
+Norėdami grąžinti įprastą lango dydį, patempkite langą už viršutinės juostos į ekrano vidurį.

@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „I“. Atidarykite skiltį apie sistemą, tada apie ekraną. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
+    text: Kartu paspauskite „Windows“ klavišą ir I. Atidarykite skiltį apie sistemą, tada apie ekraną. Pasirinkite eilutę su mėnuliu (1). Įjunkite tvarkaraštį ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-computer.svg
       alt: 'Nustatymų langas. 1 – apibrėžta eilutė su mėnuliu. 2 – apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'

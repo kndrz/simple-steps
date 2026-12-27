@@ -4,13 +4,13 @@
 check:
   - question: Skaitėte straipsnį ir netyčia uždarėte jo skirtuką. Ką darote?
     answers:
-      - text: Paspaudžiu „Ctrl“, „Shift“ ir „T“.
+      - text: Paspaudžiu Ctrl, Shift ir T.
         right: true
-        why: Straipsnis grįš savo skirtuke. „Mac“ kompiuteryje – „Cmd“, „Shift“ ir „T“.
+        why: Straipsnis grįš savo skirtuke. „Mac“ kompiuteryje – Cmd, Shift ir T.
       - text: Spaudžiu rodyklę „Atgal“, kol jis grįš.
         why: Ji grąžina ankstesnį puslapį tame skirtuke, o uždarytas negrįš.
       - text: Uždarau ir vėl atidarau naršyklę.
-        why: Nepadės – uždarytas skirtukas taip negrįš. Paspauskite „Ctrl“, „Shift“ ir „T“.
+        why: Nepadės – uždarytas skirtukas taip negrįš. Paspauskite Ctrl, Shift ir T.
   - question: Uždarėte tris skirtukus iš eilės, o reikia pirmojo. Ką darote?
     answers:
       - text: Paspaudžiu klavišus vieną kartą.

@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „I“. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)** ir nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
+    text: Kartu paspauskite „Windows“ klavišą ir I. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)** ir nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
     image:
       src: media/shared/signin/signin-windows.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo langeliai.'

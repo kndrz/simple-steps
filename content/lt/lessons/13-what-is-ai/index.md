@@ -87,7 +87,7 @@ steps:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso juostoje – chatgpt.com. Rodyklė teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: '„Mac“ kompiuteryje – „Cmd“ ir „V“. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+    tip: '„Mac“ kompiuteryje – Cmd ir V. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
     text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'

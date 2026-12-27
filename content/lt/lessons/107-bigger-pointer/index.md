@@ -29,7 +29,7 @@ teaches: [bigger-pointer]
 skills: {bigger-pointer: Padidinti pelės žymiklį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir „U“, pasirinkite eilutę apie pelės žymiklį.
+  - „Windows“ – kartu paspauskite „Windows“ klavišą ir U, pasirinkite eilutę apie pelės žymiklį.
   - „Mac“ – atidarykite nustatymus (**System Settings**), tada pritaikymą (**Accessibility**) › ekraną (**Display**).
   - „Chromebook“ – nustatymuose atidarykite **Pritaikomumas** › **Žymeklis ir jutiklinė dalis** ir įjunkite didelį žymiklį.
   - Patempkite žymiklio dydžio slankiklį į dešinę.
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Kartu paspauskite „Windows“ klavišą ir „U“. Pasirinkite eilutę apie pelės žymiklį (1). Patempkite dydžio slankiklį į dešinę (2).
+    text: Kartu paspauskite „Windows“ klavišą ir U. Pasirinkite eilutę apie pelės žymiklį (1). Patempkite dydžio slankiklį į dešinę (2).
     image:
       src: media/shared/pointer/pointer-windows.svg
       alt: 'Du nustatymų langai. 1 – kairiajame apibrėžta viena eilutė. 2 – dešiniajame apibrėžtas slankiklis, šalia – mažas ir didelis žymiklis.'

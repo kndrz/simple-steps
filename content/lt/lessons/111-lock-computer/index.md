@@ -4,7 +4,7 @@
 # du ar trys klavišai jį užrakina, o darbas lieka atidarytas.
 # Faktai (skaityta 2026-12-26):
 # - „Windows“: „Windows“ klavišas + L (Microsoft „Keyboard shortcuts in Windows“, support.microsoft.com/help/12445).
-# - „Mac“: „Control“ + „Command“ + Q („Apple“ „Mac keyboard shortcuts“, support.apple.com/HT201236).
+# - „Mac“: Control + Command + Q („Apple“ „Mac keyboard shortcuts“, support.apple.com/HT201236).
 # - „Chromebook“: paieškos (arba paleidimo) klavišas + L (Google „Chromebook keyboard shortcuts“, answer/183101).
 # - Atrakinama įprastu slaptažodžiu ar PIN kodu; atidarytos programos ir langai lieka.
 # - Klavišai rašomi kaip docs/TRANSLATING.md („Kartu paspauskite“), kaip 94 ir 104 pamokose.
@@ -24,9 +24,9 @@ teaches: [lock-computer]
 skills: {lock-computer: Užrakinti kompiuterį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir „L“.
-  - „Mac“ – kartu paspauskite „Control“, „Command“ ir „Q“.
-  - „Chromebook“ – kartu paspauskite paieškos klavišą ir „L“.
+  - „Windows“ – kartu paspauskite „Windows“ klavišą ir L.
+  - „Mac“ – kartu paspauskite Control, Command ir Q.
+  - „Chromebook“ – kartu paspauskite paieškos klavišą ir L.
   - Grįžę įrašykite savo slaptažodį ar PIN kodą – viskas bus taip, kaip palikote.
 steps:
   - title: Atsitraukiate penkioms minutėms?
@@ -47,25 +47,25 @@ steps:
     kind: do
     only: [windows]
     away: none
-    text: Kartu paspauskite „Windows“ klavišą ir „L“ (1). Ekranas užsirakins. Įrašykite savo slaptažodį ar PIN kodą (2) – grįšite į šią pamoką.
+    text: Kartu paspauskite „Windows“ klavišą ir L (1). Ekranas užsirakins. Įrašykite savo slaptažodį ar PIN kodą (2) – grįšite į šią pamoką.
     image:
       src: media/shared/lockpc/lock-windows.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: su keturių kvadratėlių ženklu ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
-    tip: Neveikia? Laikykite nuspaudę „Windows“ klavišą ir tik tada paspauskite „L“.
+    tip: Neveikia? Laikykite nuspaudę „Windows“ klavišą ir tik tada paspauskite L.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [mac]
     away: none
-    text: Kartu paspauskite „Control“, „Command“ ir „Q“ (1). Ekranas užsirakins. Įrašykite savo slaptažodį (2) – grįšite į šią pamoką.
+    text: Kartu paspauskite Control, Command ir Q (1). Ekranas užsirakins. Įrašykite savo slaptažodį (2) – grįšite į šią pamoką.
     image:
       src: media/shared/lockpc/lock-mac.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti trys klavišai: du apačioje kairėje ir su raide Q. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
-    tip: Neveikia? Laikykite nuspaudę „Control“ ir „Command“, tada paspauskite „Q“.
+    tip: Neveikia? Laikykite nuspaudę Control ir Command, tada paspauskite Q.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [chromebook]
     away: none
-    text: Kartu paspauskite paieškos klavišą ir „L“ (1). Ekranas užsirakins. Įrašykite savo slaptažodį ar PIN kodą (2) – grįšite į šią pamoką.
+    text: Kartu paspauskite paieškos klavišą ir L (1). Ekranas užsirakins. Įrašykite savo slaptažodį ar PIN kodą (2) – grįšite į šią pamoką.
     image:
       src: media/shared/lockpc/lock-chromebook.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti du klavišai: paieškos klavišas kairėje ir su raide L. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'

@@ -6,8 +6,8 @@
 #   pvz., „Pastaroji valanda“ ar „Visas laikas“; „Slapukai ir kiti svetainių duomenys“; „Ištrinti duomenis“
 #   („Chrome“ pagalba lietuviškai, https://support.google.com/chrome/answer/2392709?hl=lt&co=GENIE.Platform%3DDesktop).
 #   Neištrinami: „Slaptažodžiai ir prieigos raktai“, „Paieškos istorija ir kita „Google“ veikla“ (ji „Google“
-#   paskyroje), atsisiųsti failai lieka kompiuteryje (ta pati pagalba). „Ctrl“ + „Shift“ + „Delete“ („Mac“ –
-#   „Command“ + „Shift“ + „Delete“) – „Chrome“ sparčiųjų klavišų sąrašas (answer/157179).
+#   paskyroje), atsisiųsti failai lieka kompiuteryje (ta pati pagalba). Ctrl + Shift + Delete („Mac“ –
+#   Command + Shift + Delete) – „Chrome“ sparčiųjų klavišų sąrašas (answer/157179).
 # - „Chrome“ „Android“: „Adreso juostos dešinėje palieskite „Daugiau“ › „Ištrinti naršymo duomenis“, „pasirinkite
 #   trukmę ir palieskite „Ištrinti duomenis“ (numatyta – penkiolika minučių; ta pati pagalba, Android).
 # - „iPhone“: „Nustatymai“ › „Programos“ › „Safari“ › „Clear History and Website Data“ › laikotarpis › „Clear
@@ -60,7 +60,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
-    tip: Greičiau – kartu paspauskite „Ctrl“, „Shift“ ir „Delete“ („Mac“ – „Command“, „Shift“ ir „Delete“). Kita naršyklė? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio „Safari“ – **[History]**, tada **[Clear History…]**.
+    tip: Greičiau – kartu paspauskite Ctrl, Shift ir Delete („Mac“ – Command, Shift ir Delete). Kita naršyklė? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio „Safari“ – **[History]**, tada **[Clear History…]**.
   - title: Ištrinkite
     kind: do
     only: [windows, mac, chromebook]

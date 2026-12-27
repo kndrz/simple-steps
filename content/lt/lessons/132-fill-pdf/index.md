@@ -27,7 +27,7 @@ uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
   - Dukart spustelėkite PDF – jis atsidarys.
-  - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite su „Tab“.
+  - Spustelėkite laukelį ir rašykite. Į kitą laukelį pereisite su Tab.
   - Baigę išsaugokite nauju vardu, su pavarde – tą ir siųsite.
   - Atidarykite naująjį failą ir patikrinkite, ar įrašai liko.
 steps:
@@ -46,7 +46,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą laukelį (1) ir rašykite. Į kitą laukelį pereisite su „Tab“ arba spustelėję jį.
+    text: Dukart spustelėkite PDF failą. Spustelėkite pirmą laukelį (1) ir rašykite. Į kitą laukelį pereisite su Tab arba spustelėję jį.
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
