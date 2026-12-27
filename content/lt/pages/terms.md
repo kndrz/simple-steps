@@ -11,7 +11,7 @@ Atnaujinta: {{legal.lastUpdated}}
 ## Nemokama ir be įsipareigojimų
 
 - Pamokos nemokamos. Paskyros nereikia.
-- Nėra reklamų, mokamų pamokų ar paslėptų mokesčių.
+- Nėra reklamos, mokamų pamokų ar paslėptų mokesčių.
 
 ## Tik mokymuisi
 

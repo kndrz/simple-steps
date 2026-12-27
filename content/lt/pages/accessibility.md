@@ -13,7 +13,7 @@ Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimu
 ## Ką jau padarėme
 
 - Didelės raidės (ne mažiau kaip 20 pikselių) ir ryškus kontrastas.
-- Dideli mygtukai, kuriuos lengva paspausti ir pirštu.
+- Dideli mygtukai, kuriuos patogu paspausti ir pirštu.
 - Viename ekrane – vienas žingsnis. Nėra laiko apribojimų ir nieko, kas judėtų savaime.
 - Svetainę galima valdyti klaviatūra.
 - Vaizdo įrašuose yra subtitrai, jie įjungti iš karto.
