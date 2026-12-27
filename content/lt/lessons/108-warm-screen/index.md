@@ -33,9 +33,9 @@ teaches: [warm-screen]
 skills: {warm-screen: Įjungti šiltesnes ekrano spalvas vakare}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Telefone ar kompiuteryje yra nakties režimas – vakare ekranas tampa gelsvesnis.
-  - Įjunkite jį ir nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
-  - Toliau jis įsijungs ir išsijungs pats.
+  - Telefone ir kompiuteryje yra nakties šviesa – vakare ekranas tampa gelsvesnis.
+  - Įjunkite ją ir nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
+  - Paskui ji įsijungs ir išsijungs pati.
   - Spalvos tik pašiltėja – viskas veikia kaip anksčiau.
 steps:
   - title: Kas vakare patogiau akims?
@@ -56,16 +56,16 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Du kartus braukite žemyn nuo ekrano viršaus. Paspauskite plytelę su mėnuliu (1). Palaikykite ant jos pirštą ir nustatykite laiką (2).
+    text: Du kartus perbraukite žemyn nuo ekrano viršaus. Paspauskite plytelę su mėnuliu (1). Palaikykite ant jos pirštą ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-android.svg
       alt: 'Du telefonai. 1 – tarp plytelių apibrėžta plytelė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
-    tip: „Samsung“ telefone braukite žemyn nuo viršutinio dešiniojo kampo, o plytelė pažymėta akies ženklu. Nerandate? Paslinkite plyteles į kairę.
+    tip: „Samsung“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo, o plytelė pažymėta akies ženklu. Nerandate? Paslinkite plyteles į kairę.
   - title: Įjunkite nakties šviesą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai**, tada **Ekranas ir šviesumas**. Pasirinkite **Night Shift** (1). Įjunkite **Suplanuota** ir nustatykite laiką (2).
+    text: Atidarykite programėlę **Nustatymai**, tada skiltį **Ekranas ir šviesumas**. Pasirinkite **Night Shift** (1). Įjunkite **Suplanuota** ir nustatykite laiką (2).
     image:
       src: media/shared/warm/warm-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'

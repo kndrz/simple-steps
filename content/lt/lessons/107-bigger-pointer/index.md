@@ -29,9 +29,9 @@ teaches: [bigger-pointer]
 skills: {bigger-pointer: Padidinti pelės žymiklį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – kartu paspauskite „Windows“ klavišą ir U, pasirinkite eilutę apie pelės žymiklį.
-  - „Mac“ – atidarykite nustatymus (**System Settings**), tada pritaikymą (**Accessibility**) › ekraną (**Display**).
-  - „Chromebook“ – nustatymuose atidarykite **Pritaikomumas** › **Žymeklis ir jutiklinė dalis** ir įjunkite didelį žymiklį.
+  - „Windows“ kompiuteryje kartu paspauskite „Windows“ klavišą ir U, tada pasirinkite eilutę apie pelės žymiklį.
+  - „Mac“ kompiuteryje atidarykite nustatymus (**System Settings**), tada pritaikymą (**Accessibility**) › ekraną (**Display**).
+  - „Chromebook“ kompiuteryje nustatymuose atidarykite **Pritaikomumas** › **Žymeklis ir jutiklinė dalis** ir įjunkite didelį žymiklį.
   - Patempkite žymiklio dydžio slankiklį į dešinę.
   - Žymiklis padidės iš karto, nieko išsaugoti nereikia.
 steps:
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite nustatymus (**System Settings**), tada **Accessibility**. Dešinėje pasirinkite **Display** (1). Patempkite slankiklį **Pointer size** į dešinę (2).
+    text: Atidarykite nustatymus (**System Settings**), tada pritaikymą (**Accessibility**). Dešinėje pasirinkite ekraną (**Display**) (1). Žymiklio dydžio slankiklį (**Pointer size**) patempkite į dešinę (2).
     image:
       src: media/shared/pointer/pointer-mac.svg
       alt: 'Du nustatymų langai. 1 – kairiajame apibrėžta viena eilutė. 2 – dešiniajame apibrėžtas slankiklis, šalia – mažas ir didelis žymiklis.'
@@ -80,4 +80,4 @@ steps:
       marked: [Žymeklis ir jutiklinė dalis]
       unmarked: {Pritaikomumas: earlier}
 ---
-Pametėte žymiklį „Mac“ kompiuteryje? Greitai pajudinkite pelę – jis trumpam padidės.
+Pametėte žymiklį „Mac“ kompiuteryje? Greitai pajudinkite pelę pirmyn ir atgal – jis trumpam padidės.

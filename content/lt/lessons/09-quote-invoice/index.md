@@ -105,7 +105,7 @@ steps:
   - title: Dabar – jūsų pasiūlymas
     kind: do
     text: |
-      Tame pačiame pokalbyje laukelyje (1) parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Paspauskite rodyklę (2).
+      Laukelyje (1) parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Paspauskite rodyklę (2).
 
       Skaičius palyginkite su užrašais. Tinka? Po atsakymu paspauskite du lapelius ir įklijuokite į laišką klientui.
     image:

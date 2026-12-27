@@ -15,7 +15,7 @@ check:
       - text: Patempiu jį dar toliau.
         right: true
         why: Kuo toliau dešinėn, tuo didesnis žymiklis.
-      - text: Perkraunu kompiuterį.
+      - text: Paleidžiu kompiuterį iš naujo.
         why: Nereikia. Žymiklis keičiasi iš karto.
       - text: Ieškau kitos programos.
         why: Nereikia. Užtenka patempti tą patį slankiklį.
