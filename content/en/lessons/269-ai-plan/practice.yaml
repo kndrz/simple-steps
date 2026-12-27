@@ -1,0 +1,30 @@
+# Check yourself for lesson 269 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner writes to a real AI.
+check:
+  - question: AI says to pack the dishes in week 1, but you'll need them until moving day. What do you do?
+    answers:
+      - text: I pack the dishes in week 1, as AI said.
+        why: AI doesn't know how you live. Tell it you'll need the dishes until the end.
+      - text: I ask AI to fix it; I need the dishes till the end.
+        right: true
+        why: AI will move that job to the last week.
+      - text: I throw out the plan and do without it.
+        why: No need; just ask it to fix one job.
+  - question: The plan has ten jobs for every week. What do you write to AI?
+    answers:
+      - text: “Wrong.”
+        why: AI won't know what to fix. Say what you want, for example 3 jobs a week.
+      - text: “Shorter, the 3 most important jobs a week.”
+        right: true
+        why: AI will shorten the plan and keep the most important jobs.
+      - text: Nothing; I'll try to do it all.
+        why: A plan like that is hard to stick to. Ask for a shorter one.
+  - question: You're planning a renovation. What's worth telling AI?
+    answers:
+      - text: Just the word “renovation”.
+        why: AI can't guess much from one word. Say how long you have and which jobs you'll hire someone for.
+      - text: My name, my home address and my phone number.
+        why: The plan doesn't need them. Say how long you have and which jobs you'll hire someone for.
+      - text: How long I have and which jobs I'll hire someone for.
+        right: true
+        why: The more AI knows about the job, the more realistic the plan.

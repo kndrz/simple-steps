@@ -1,0 +1,30 @@
+# Check yourself for lesson 270 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner writes to a real AI.
+check:
+  - question: AI wrote invoice no. 51 in the reminder, but the real number is 15. What do you do?
+    answers:
+      - text: I send it; the client will understand.
+        why: The client may look for the wrong invoice. Fix the number.
+      - text: I fix the number, and only then send it.
+        right: true
+        why: Always check the number, amount and date yourself.
+      - text: I rewrite the whole thing by hand.
+        why: No need; just fix the number.
+  - question: What's worth giving AI when you ask for a reminder?
+    answers:
+      - text: The client's name, address and ID number.
+        why: AI doesn't need them. The invoice number, amount and due date are enough.
+      - text: The invoice number, amount and due date.
+        right: true
+        why: That's enough. You'll add the client's name and the bank account number yourself.
+      - text: My bank account number.
+        why: AI doesn't need it; you'll add it yourself when you send the reminder.
+  - question: A week after a polite reminder, there's still no money. What do you do?
+    answers:
+      - text: I write an angry message with threats.
+        why: Threats push the client away. Call them instead.
+      - text: I keep waiting; maybe they'll remember.
+        why: They may not. Call them and talk calmly.
+      - text: I call the client and talk calmly.
+        right: true
+        why: A conversation often works faster than another email.

@@ -1,0 +1,30 @@
+# Check yourself for lesson 267 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner works in a real spreadsheet.
+check:
+  - question: You've listed five monthly bills in a spreadsheet. You want the total quickly. What do you do?
+    answers:
+      - text: I add them up one by one on a calculator.
+        why: You can, but it's slower and easy to get wrong. Select the amounts, and the sheet shows the total at the bottom right.
+      - text: I select the amounts and look at the bottom right.
+        right: true
+        why: The sheet shows the total of the selected numbers there straight away.
+      - text: I copy the amounts onto paper and add them up.
+        why: No need. Select the amounts, and the sheet shows the total at the bottom right.
+  - question: The adhesive went up from 35 to 40. There's already a formula under the prices. What do you do about the total?
+    answers:
+      - text: I delete the total and work it out again.
+        why: No need; the formula recalculates by itself. Just change the price.
+      - text: I change the price, and the total changes by itself.
+        right: true
+        why: The formula adds up what's in the cells, so the total is always right.
+      - text: I add 5 to the total by hand.
+        why: Then the total won't match the prices. Change the price, and the formula recalculates.
+  - question: You started a spreadsheet yesterday and can't find it today. Where do you look?
+    answers:
+      - text: It's gone because I didn't save it.
+        why: The spreadsheet saves itself. You'll find it at sheets.google.com.
+      - text: At sheets.google.com.
+        right: true
+        why: You'll see all your spreadsheets there.
+      - text: I start a new, empty spreadsheet.
+        why: That's a different spreadsheet. You'll find the old one at sheets.google.com.

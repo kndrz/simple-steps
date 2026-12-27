@@ -256,7 +256,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} path={family} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
-          wayBack?.site !== undefined && !step.prompt && (
+          wayBack?.site !== undefined && (
             <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} reopenSite={wayBack.opened} lang={lang} labelLang={labelLang} family={family} usual={usual} />
           )
         }

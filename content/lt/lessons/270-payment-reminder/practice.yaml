@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 270 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
+check:
+  - question: DI priminime parašė sąskaitą Nr. 51, nors iš tikrųjų jos numeris 15. Ką darote?
+    answers:
+      - text: Siunčiu – klientas supras.
+        why: Klientas gali ieškoti ne tos sąskaitos. Pataisykite numerį.
+      - text: Pataisau numerį ir tik tada siunčiu.
+        right: true
+        why: Numerį, sumą ir datą visada patikrinkite patys.
+      - text: Viską rašau iš naujo ranka.
+        why: Nereikia – užtenka pataisyti numerį.
+  - question: Ką verta duoti DI, kai prašote priminimo?
+    answers:
+      - text: Kliento vardą, adresą ir asmens kodą.
+        why: DI jų nereikia. Užtenka sąskaitos numerio, sumos ir termino.
+      - text: Sąskaitos numerį, sumą ir terminą.
+        right: true
+        why: To užtenka. Kliento vardą ir banko sąskaitos numerį įrašysite patys.
+      - text: Savo banko sąskaitos numerį.
+        why: DI jo nereikia – įrašysite patys, kai siųsite priminimą.
+  - question: Po mandagaus priminimo praėjo savaitė, o pinigų vis nėra. Ką darote?
+    answers:
+      - text: Parašau piktą žinutę su grasinimais.
+        why: Grasinimai klientą atstums. Geriau paskambinkite.
+      - text: Laukiu toliau – gal prisimins.
+        why: Gali ir neprisiminti. Paskambinkite ir ramiai pasikalbėkite.
+      - text: Paskambinu klientui ir ramiai pasikalbu.
+        right: true
+        why: Pokalbis dažnai padeda greičiau nei dar vienas laiškas.

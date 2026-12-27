@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 268 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: laišką mokinys pažymi savo pašte.
+check:
+  - question: Laiške – slaptažodis, kuriuo vis dar prisijungiate prie internetinės parduotuvės. Ką darote?
+    answers:
+      - text: Nieko – laiškas vis tiek apgaulė.
+        why: Laiškas – apgaulė, bet slaptažodis nutekėjęs. Pakeiskite jį.
+      - text: Pakeičiu tą slaptažodį.
+        right: true
+        why: Nutekėjusiu slaptažodžiu gali pasinaudoti ir kiti sukčiai.
+      - text: Parašau sukčiams, kad jį pakeičiau.
+        why: Neatsakinėkite – užtenka pakeisti slaptažodį.
+  - question: Grasinantis laiškas atėjo iš jūsų pačių el. pašto adreso. Ar tai įrodo, kad sukčiai įsilaužė?
+    answers:
+      - text: Taip – reikia mokėti.
+        why: Ne. Siuntėjo adresą suklastoti lengva, tai ne įrodymas.
+      - text: Ne – siuntėjo adresą lengva suklastoti.
+        right: true
+        why: Ant voko irgi galima užrašyti bet kokį siuntėjo adresą. Pažymėkite laišką kaip šlamštą.
+      - text: Nežinau – atsakysiu ir paklausiu.
+        why: Neatsakinėkite. Siuntėjo adresą suklastoti lengva.
+  - question: Draugas jau sumokėjo, o dabar sukčiai prašo dar. Ką jam patariate?
+    answers:
+      - text: Sumokėti paskutinį kartą.
+        why: Paskutinio karto nebus – prašys vėl. Daugiau nemokėkite ir praneškite policijai.
+      - text: Parašyti, kad daugiau pinigų nėra.
+        why: Neatsakinėkite. Nemokėkite ir praneškite policijai.
+      - text: Daugiau nemokėti ir pranešti policijai.
+        right: true
+        why: Taip. Policijai praneškite ir apie jau sumokėtus pinigus.
