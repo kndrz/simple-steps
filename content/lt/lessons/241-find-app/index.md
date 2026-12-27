@@ -39,7 +39,7 @@ short:
   - „Android“ telefone grįžkite į pradžios ekraną, perbraukite aukštyn ir paspauskite paieškos juostą viršuje.
   - „iPhone“ telefone pradžios ekrano apačioje paspauskite „Ieškoti“.
   - Įrašykite programėlės pavadinimą ar kelias pirmąsias jo raides. Paspauskite rastą piktogramą.
-  - Norite programėlę turėti po ranka? Palaikykite pirštą ant jos piktogramos ir nuvilkite ją į pradžios ekraną.
+  - Norite programėlę turėti čia pat? Palaikykite pirštą ant jos piktogramos ir nuvilkite ją į pradžios ekraną.
 steps:
   - title: Kur dingo programėlė?
     kind: read

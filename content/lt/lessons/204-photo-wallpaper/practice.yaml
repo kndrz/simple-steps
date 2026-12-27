@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 204 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kaimynas nori užrakinto telefono ekrane turėti banko kortelės nuotrauką, kad numeris būtų po ranka. Ką patartumėte?
+  - question: Kaimynas nori užrakinto telefono ekrane turėti banko kortelės nuotrauką, kad numeris visada būtų čia pat. Ką patartumėte?
     answers:
       - text: Gera mintis, juk telefonas užrakintas.
         why: Užraktas ekrano fono neslepia. Kortelės numerį matytų kiekvienas, kas paima telefoną.
