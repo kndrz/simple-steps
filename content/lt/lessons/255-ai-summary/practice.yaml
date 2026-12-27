@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 255 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI rašo, kad susirinkimas birželio 21 d., o laiške – birželio 20 d. Kuo tikėti?
+    answers:
+      - text: DI, nes jis skaito greičiau.
+        why: Greičiau nereiškia tiksliau. Datą rodo pats laiškas.
+      - text: Laišku.
+        right: true
+        why: DI gali suklysti. Tikslią datą rodo laiškas.
+      - text: Nueisiu abiem dienomis.
+        why: Nereikia. Užtenka pažiūrėti datą laiške.
+  - question: Laiške yra jūsų asmens kodas. Ką darote prieš įklijuodami?
+    answers:
+      - text: Asmens kodą ištrinu.
+        right: true
+        why: Santraukai jo nereikia, o asmens duomenų geriau niekur nesiųsti.
+      - text: Nieko, DI jį pamirš.
+        why: Nežinote, kur tekstas bus saugomas. Asmens kodą ištrinkite.
+      - text: Paprašau DI jo neskaityti.
+        why: Tai nepadės – tekstas vis tiek bus išsiųstas. Ištrinkite.
+  - question: Kada DI santrauka ypač pravers?
+    answers:
+      - text: Kai tekstas – du sakiniai.
+        why: Tokį tekstą greičiau perskaityti pačiam.
+      - text: Kai reikia pasirašyti sutartį.
+        why: Sutartį perskaitykite visą. DI padės ją suprasti, bet neperskaitys už jus.
+      - text: Kai laiškas ilgas, o reikia sužinoti datas.
+        right: true
+        why: DI greitai išrinks, kas svarbiausia.
