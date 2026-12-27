@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 259 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Gavote žinutę su kodu, nors nieko neprašėte. Po minutės kolega rašo per „WhatsApp“: „Atsiprašau, netyčia nusiunčiau tau kodą, persiųsk.“ Ką darote?'
+    image:
+      src: media/shared/wapin/code-sms.svg
+      alt: 'Užrakinto telefono ekranas: žinutė su šešiais skaitmenimis, po ja – žinutė iš pokalbių programėlės.'
+    answers:
+      - text: Kodo nesiunčiu ir paskambinu kolegai.
+        right: true
+        why: Kolegos paskyra tikriausiai jau perimta. Su jūsų kodu sukčius perimtų ir jūsų.
+      - text: Persiunčiu – juk kolega pažįstamas.
+        why: Rašo ne kolega, o sukčius iš jo paskyros.
+      - text: Persiunčiu, bet paprašau taip daugiau nedaryti.
+        why: Su kodu sukčius perims jūsų „WhatsApp“, ir prašymas nieko nepakeis.
+  - question: „WhatsApp“ paprašė įrašyti PIN, nors telefono nekeitėte. Ką darote?
+    answers:
+      - text: Įrašau savo PIN – taip programėlė padeda jo nepamiršti.
+        right: true
+        why: „WhatsApp“ kartais paprašo PIN, kad jį prisimintumėte. Kai klausia pati programėlė, tai saugu.
+      - text: Išjungiu PIN, kad daugiau neklaustų.
+        why: Be PIN sukčiui paskyrą perimti būtų daug lengviau.
+      - text: Nusiunčiu PIN artimam žmogui, kad primintų, jei pamiršiu.
+        why: PIN niekam nesakykite. Pamiršę atkursite jį per el. paštą.
+  - question: Kokį PIN sugalvosite?
+    answers:
+      - text: Šešis skaitmenis, kurių niekas neatspėtų.
+        right: true
+        why: Tokio PIN sukčius neatspės, net daug apie jus žinodamas.
+      - text: Savo gimimo datą – lengva prisiminti.
+        why: Gimimo datą sukčius lengvai sužinos, pavyzdžiui, iš socialinių tinklų.
+      - text: 123456 – tikrai nepamiršiu.
+        why: Tokius PIN sukčiai bando pirmiausia.
