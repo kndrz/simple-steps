@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 276 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A stranger added you to a group called “Work from home – 150 a day”. What do you do?
+    image:
+      src: media/shared/group/added.svg
+      alt: 'A group chat on a phone. A yellow notice at the top; below it, a message with a green rising chart and messages from several members.'
+    answers:
+      - text: I report the group and leave.
+        right: true
+        why: Groups like this are a common scam. Reporting it helps WhatsApp shut it down.
+      - text: I message the admin and ask for more details.
+        why: That's exactly what scammers are waiting for. Don't write anything.
+      - text: I stay and watch – maybe I'll earn something.
+        why: Whoever stays starts getting offered “tasks” and asked for money.
+  - question: Other members of the group show how much they earned. Does that prove it's real?
+    answers:
+      - text: No, the scammers may be running them.
+        right: true
+        why: Fake members boast about profits so that you'll believe them.
+      - text: Yes, if there are a lot of members.
+        why: A lot of members proves nothing. The scammers could have made them up.
+      - text: Yes, if they show screenshots.
+        why: A screenshot is easy to fake.
+  - question: You set it so only “My contacts” can add you to groups. Who can add you now?
+    answers:
+      - text: Only people in my contacts.
+        right: true
+        why: Others can only send an invite, and you decide for yourself.
+      - text: Anyone who knows my number.
+        why: That was before. Now only your contacts can.
+      - text: Nobody, not even family.
+        why: Family and friends can still add you if they're in your contacts.
