@@ -105,7 +105,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: Nieko neįsiklijavo? Pirmiausia šiame puslapyje paspauskite **Kopijuoti**. Prašo prisijungti? Tinka nemokama paskyra.
+    tip: Nieko neįsiklijavo? Pirmiausia šiame puslapyje paspauskite **Kopijuoti**. Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Dabar – jūsų skundas
     kind: do
     sensitive: false

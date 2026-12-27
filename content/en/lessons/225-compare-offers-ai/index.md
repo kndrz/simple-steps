@@ -31,7 +31,7 @@
 id: 225-compare-offers-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes a list and no table, writes “not stated”, recommends nothing and works out the 12-month cost correctly"
-translatedFrom: {lang: lt, source: "6a50aba54b85", practice: "90cc51329f72"}
+translatedFrom: {lang: lt, source: "d7c2561b6184", practice: "90cc51329f72"}
 order: 494
 group: talk
 reviewed: 2026-12-26

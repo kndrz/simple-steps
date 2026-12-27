@@ -30,7 +30,7 @@
 id: 213-ai-language
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI keeps to one sentence and explains mistakes in English. Voice was not tried: whether it works without an account, whether it carries on the written chat, and what its screen looks like"
-translatedFrom: {lang: lt, source: "61fd5a7871ef", practice: "da3f5c29d12d"}
+translatedFrom: {lang: lt, source: "407a143af51d", practice: "da3f5c29d12d"}
 order: 483
 group: talk
 reviewed: 2026-12-26
