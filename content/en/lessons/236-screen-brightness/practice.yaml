@@ -1,0 +1,33 @@
+# Check yourself for lesson 236 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In bed at night, the phone screen glares. What do you do?
+    answers:
+      - text: I cover my eyes with my hand.
+        why: That's awkward. Dimming the screen is enough.
+      - text: I dim the screen.
+        right: true
+        why: The screen gets darker and stops glaring.
+      - text: I turn off the phone.
+        why: No need. You can simply dim the screen.
+  - question: The sun is shining outdoors, and you can't see what's on the screen. What helps?
+    image:
+      src: media/shared/brightness/bright-android.svg
+      alt: 'Two Android phones. 1: on the home screen, an arrow from the top down. 2: at the top of the panel that opens, a wide slider with a sun is outlined.'
+    answers:
+      - text: Making the screen brighter.
+        right: true
+        why: You'll see a brighter screen better in the sun.
+      - text: Turning on dark mode.
+        why: A dark background is even harder to see in the sun. Make the screen brighter.
+      - text: Turning up the sound.
+        why: Sound doesn't make the screen brighter.
+  - question: You dimmed the screen last night. This morning by the window you can hardly see it. What do you do?
+    answers:
+      - text: I wait for the evening.
+        why: No need. You can change the brightness whenever you like.
+      - text: I restart the device.
+        why: The brightness stays the same. Move the slider.
+      - text: I make the screen brighter again.
+        right: true
+        why: You can change the brightness as often as you need.
