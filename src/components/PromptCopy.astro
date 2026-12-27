@@ -120,6 +120,20 @@ const t = makeT(lang);
       background: none;
     }
   }
+  /* Folded (src/scripts/prompt-copy.ts): two lines end in "…" and the key takes the third line,
+     so the box keeps its three-line height and no word is cut under the key (walk 320, item 7). */
+  .prompt[data-folded] .prompt-text:not(.is-open) {
+    -webkit-line-clamp: 2;
+    margin-bottom: 0;
+  }
+  .prompt[data-folded] .prompt-more[aria-expanded='false'] {
+    position: relative;
+    display: block;
+    margin: 0 0 var(--s-2);
+    padding: 0;
+    background: none;
+    text-align: start;
+  }
   .prompt-more[hidden] {
     display: none;
   }
