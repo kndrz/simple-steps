@@ -17,7 +17,7 @@ check:
         why: Kol laikas neatėjo, žinutę galima pakeisti ar ištrinti.
       - text: Tą dieną laikau telefoną išjungtą.
         why: Nereikia. Užtenka ištrinti žinutę.
-      - text: Nieko nebepakeisi, žinutė išeis.
+      - text: Nieko nebepakeisite, žinutė išeis.
         why: Pakeisite. Kol žinutė neišsiųsta, ją galima ištrinti.
   - question: Kada suplanuota žinutė išeis?
     answers:
