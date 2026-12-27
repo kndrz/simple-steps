@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 312 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Esate turguje kitame mieste ir norite grįžti namo. Ką rašote žemėlapių paieškoje?
+    answers:
+      - text: Visą namų adresą.
+        why: Galima, bet nebereikia. Užteks žodžio „namai“.
+      - text: Žodį „namai“.
+        right: true
+        why: Teisingai. Žemėlapiai ras išsaugotą adresą.
+      - text: Žodį „atgal“.
+        why: Tokio žodžio žemėlapiai nesupras. Parašykite „namai“.
+  - question: Kas mato jūsų išsaugotą namų adresą?
+    answers:
+      - text: Visi jūsų kontaktai.
+        why: Ne. Namų adresą matote tik jūs.
+      - text: Tik jūs.
+        right: true
+        why: Teisingai. Taip rašo „Google“ pagalba.
+      - text: Visi, kurie ieško jūsų vardo.
+        why: Ne. Jo nemato niekas, išskyrus jus.
+  - question: Persikraustėte. Kaip pakeisti namų adresą?
+    answers:
+      - text: Ištrinu žemėlapių programėlę.
+        why: Adresas liks paskyroje. Pakeiskite jį skiltyje „Namų adresas“.
+      - text: Nieko nedarau – žemėlapiai patys sužinos.
+        why: Patys nesužinos. Pakeiskite adresą „Google“ paskyroje.
+      - text: Paskyroje paspaudžiu „Namų adresas“.
+        right: true
+        why: Teisingai. Įrašykite naują adresą ir paspauskite „Išsaugoti“.
