@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 296 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're sharing your screen and a message with a bank code arrives. Can the other person see it?
+    image:
+      src: media/shared/screenshare/both.svg
+      alt: 'On the left, a phone with a notification showing a code. An arrow to the right: the other person''s video call, showing the same notification.'
+    answers:
+      - text: Yes – they see everything on the screen.
+        right: true
+        why: Notifications show too. So only share your screen with someone you trust.
+      - text: No – notifications are hidden.
+        why: They're not. The other person sees the whole screen, notifications too.
+      - text: Only if I open the notification.
+        why: They'll see it at the top of the screen even if you don't open it.
+  - question: A “bank employee” calls and asks you to share your screen to “protect your account”. What do you do?
+    answers:
+      - text: I hang up and call the bank on the number on my card.
+        right: true
+        why: It's a scam. Banks don't do this, and the real number is on the back of your card.
+      - text: I share it – it's the bank calling.
+        why: The scammers would see your codes and take your money.
+      - text: I share it, but only briefly while they check.
+        why: A few seconds is enough for them to see a code.
+  - question: A friend helped you sort out your phone. How do you stop sharing your screen?
+    answers:
+      - text: I stop sharing or end the call.
+        right: true
+        why: Either way, your friend no longer sees your screen.
+      - text: I turn off the microphone.
+        why: The microphone doesn't stop sharing – your screen still shows.
+      - text: I close the app I was showing.
+        why: Your friend will see whatever you open next.
