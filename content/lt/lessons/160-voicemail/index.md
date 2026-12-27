@@ -25,8 +25,8 @@ skills: {voicemail: Išklausyti balso pašto žinutę}
 uses: [phone-call]
 platforms: [android, iphone]
 short:
-  - Ženklas su dviem ratukais – jums paliko balso žinutę.
-  - Atidarykite „Telefonas“, tada klaviatūrą su skaičiais.
+  - Ženklas su dviem ratukais – kažkas paliko jums balso žinutę.
+  - Atidarykite programėlę „Telefonas“, tada klaviatūrą su skaičiais.
   - Palaikykite 1 – telefonas paskambins į balso paštą.
   - Klausykite. Balsas pasakys, kurį skaičių spausti.
   - „Telia“ žinutę atsiunčia MMS ar el. laišku – atidarykite ir paspauskite įrašą. „Bitė“ klientai skambina 1511, „Tele2“ – 1522.
@@ -44,7 +44,7 @@ steps:
   - title: Paskambinkite į balso paštą
     kind: do
     away: true
-    text: Atidarykite „Telefonas“, tada klaviatūrą su skaičiais. Palaikykite 1 (1), kol prasidės skambutis. Telefonas sako, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją. Jei ne, operatoriaus numerį rasite viršuje, po mygtuku „Įstrigote?“.
+    text: Atidarykite programėlę „Telefonas“, tada klaviatūrą su skaičiais. Palaikykite 1 (1), kol prasidės skambutis. Telefonas sako, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją. Jei ne, operatoriaus numerį rasite viršuje, po mygtuku „Įstrigote?“.
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'Telefono klaviatūra. 1 – apibrėžtas pirmasis klavišas su dviejų ratukų ženklu.'
@@ -52,10 +52,10 @@ steps:
   - title: Klausykite žinutės
     kind: do
     away: true
-    text: Balsas pasakys, kiek žinučių ir kurį skaičių spausti. Prireikus skaičių, paspauskite „Klaviatūra“ (1).
+    text: Balsas pasakys, kiek žinučių ir kurį skaičių spausti. Prireikus spausti skaičius, paspauskite „Klaviatūra“ (1).
     image:
       src: media/shared/voicemail/vm-call.svg
       alt: 'Skambučio ekranas. 1 – apibrėžtas mygtukas su devyniais taškais.'
-    tip: Nesupratote? Paklausykite dar kartą – balsas pasakys, kuris skaičius kartoja.
+    tip: Nesupratote? Paklausykite dar kartą – balsas pasakys, kurį skaičių paspaudus žinutė pasikartos.
 ---
 Klausymas gali kainuoti kaip įprastas skambutis – tai priklauso nuo operatoriaus. Žinutė prašo skubiai paskambinti nežinomu numeriu ar sumokėti? Tai gali būti sukčiai – 4 pamoka parodo, kaip juos atpažinti.

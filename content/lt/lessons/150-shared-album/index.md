@@ -51,7 +51,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite artimuosius (1) – jie gaus kvietimą. Arba paspauskite nuorodos eilutę (2) ir nusiųskite nuorodą žinute.
+    text: Pasirinkite artimuosius (1) – jie gaus kvietimą. Arba paspauskite nuorodos eilutę (2) ir nusiųskite nuorodą žinute.
     image:
       src: media/shared/album/album-a-share.svg
       alt: 'Telefonas su iššokusiu langu. 1 – apibrėžti du apskritimai su žmonėmis. 2 – apibrėžta eilutė su grandinės ženklu.'

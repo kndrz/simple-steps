@@ -45,10 +45,10 @@ steps:
   - title: Padalinkite sąskaitą
     kind: do
     away: true
-    text: Sąskaitą 90 € dalijatės trise – paspauskite 90 ÷ 3 = (1), kiekvienas moka 30. Trynimo ženklas (2) ištrina paskutinį skaitmenį, jei suklydote.
+    text: Sąskaitą (90 €) dalijatės trise? Paspauskite 90 ÷ 3 = (1) – kiekvienas moka po 30. Trynimo ženklas (2) ištrina paskutinį skaitmenį, jei suklydote.
     image:
       src: media/shared/calculator/calc-split.svg
       alt: 'Skaičiuotuvas su 90÷3 ir atsakymu 30. 1 – apibrėžtas oranžinis dalybos klavišas. 2 – apibrėžtas trynimo klavišas su kryželiu.'
-    tip: Viską išvalyti – klavišas „AC“ arba „C“. „iPhone“ – dar galite palaikyti trynimo klavišą.
+    tip: Viską išvalo klavišas AC arba C. „iPhone“ telefone galite ir palaikyti trynimo klavišą.
 ---
-Pasukite telefoną gulsčiai – atsiras daugiau klavišų, jei pasukimas neužrakintas.
+Pasukite telefoną gulsčiai – atsiras daugiau klavišų (jei ekrano pasukimas neužrakintas).

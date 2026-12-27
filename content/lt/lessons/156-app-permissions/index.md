@@ -34,7 +34,7 @@ steps:
   - title: Kam ko reikia
     kind: read
     text: |
-      Programėlė gali naudoti tik tai, ką leidote. Leidimas turi atitikti jos darbą.
+      Programėlė gali naudoti tik tai, ką leidote. Leidimas turi atitikti tai, ką ji daro.
     compare:
       - text: Žemėlapiams reikia jūsų vietos
         why: Tinka. Be jos jie neparodys kelio.
@@ -79,6 +79,6 @@ steps:
     image:
       src: media/shared/permissions/perm-iphone-deny.svg
       alt: 'Telefonas su programėlių sąrašu ir žaliais jungikliais. 1 – apibrėžtas jungiklis prie žibintuvėlio ženklo.'
-    tip: Vietos sąraše jungiklių nėra – paspauskite programėlę ir pasirinkite pirmąją eilutę.
+    tip: Vietos sąraše jungiklių nėra? Paspauskite programėlę ir pasirinkite pirmąją eilutę.
 ---
-Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Naujos programėlės prašymą leisti irgi vertinkite: ar jai to tikrai reikia?
+Programėlę, kuri nuolat prašo nereikalingų leidimų, geriau ištrinti. Kai nauja programėlė prašo leidimo, irgi pagalvokite: ar jai to tikrai reikia?

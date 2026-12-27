@@ -19,7 +19,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [offline-map]
-skills: {offline-map: Atsisiųsti žemėlapį naudoti be interneto}
+skills: {offline-map: 'Atsisiųsti žemėlapį, kad veiktų be interneto'}
 platforms: [android, iphone]
 short:
   - Namie, prisijungę prie „Wi-Fi“, atidarykite „Google“ žemėlapius.
@@ -30,7 +30,7 @@ steps:
   - title: Raskite atsisiųstus žemėlapius
     kind: do
     away: true
-    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ – pirma įdiekite juos iš „App Store“). Dešinėje viršuje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).
+    text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ – pirma įdiekite juos iš „App Store“). Viršuje dešinėje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).
     image:
       src: media/shared/maps/map-open.svg
       alt: 'Du telefonai. 1 – žemėlapyje, paieškos juostos gale, apibrėžta apvali profilio nuotrauka. 2 – meniu apibrėžta eilutė su perbrauktu debesėliu.'
@@ -46,7 +46,7 @@ steps:
   - title: Atsisiųskite
     kind: do
     away: true
-    text: Paspauskite **Atsisiųsti** (1) ir palaukite. Kai baigs, sritis atsiras sąraše (2).
+    text: Paspauskite **Atsisiųsti** (1) ir palaukite. Kai atsisiuntimas baigsis, sritis atsiras sąraše (2).
     image:
       src: media/shared/maps/map-download.svg
       alt: 'Du telefonai. 1 – apačioje apibrėžtas mėlynas mygtukas. 2 – sąraše apibrėžta nauja sritis su žalia varnele.'

@@ -24,7 +24,7 @@ platforms: [windows, mac, chromebook, android]
 short:
   - Kompiuteryje spustelėkite dešiniuoju pelės mygtuku tuščioje puslapio vietoje ir pasirinkite „Versti į …“.
   - Telefone – „Chrome“ trys taškai viršuje, tada „Versti“.
-  - Pasirinkite savo kalbą. Kita kalba grąžina originalą.
+  - Pasirinkite savo kalbą. Paspaudę kitą kalbą, grąžinsite originalą.
   - Vertimas ne visada tikslus – svarbų dokumentą pasitikslinkite.
 steps:
   - title: Paprašykite išversti

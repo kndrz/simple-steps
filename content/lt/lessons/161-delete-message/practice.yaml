@@ -16,15 +16,15 @@ check:
         why: Ne, tiesiog praėjo per daug laiko.
       - text: Praėjo per daug laiko.
         right: true
-        why: Po maždaug dviejų dienų žinutės visiems nebeištrinsite. Parašykite, kad ji ne jiems.
+        why: Po maždaug dviejų dienų žinutės visiems nebeištrinsite. Parašykite, kad ji skirta ne jiems.
       - text: Žmogus jus užblokavo.
         why: Ne. Ištrinti visiems galima tik kurį laiką po išsiuntimo.
   - question: Ištrynėte žinutę visiems. Ar draugas jos tikrai nematė?
     answers:
-      - text: Taip, ji dingo nespėjus perskaityti.
+      - text: Taip, ji dingo, jam nespėjus perskaityti.
         why: Nebūtinai. Jei jis jau perskaitė, ištrynimas to neatšaukia.
       - text: Nežinia – galėjo spėti perskaityti.
         right: true
-        why: Ištrynimas nuima žinutę, bet ne tai, ką žmogus jau matė.
+        why: Ištrynimas pašalina žinutę, bet ne tai, ką žmogus jau matė.
       - text: Taip, nes „WhatsApp“ apie tai praneša.
         why: Ne. Žmogus galėjo ją perskaityti pranešime, net neatidaręs pokalbio.

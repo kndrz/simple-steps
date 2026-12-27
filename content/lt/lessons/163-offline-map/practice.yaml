@@ -19,7 +19,7 @@ check:
         why: Matysite, kur esate, ir kelią rasite patys. Ėjimo nuorodų be interneto nėra.
       - text: Ne, be interneto žemėlapis tuščias.
         why: Atsisiųstas žemėlapis rodomas ir be interneto.
-  - question: Mėlyname rėmelyje matosi tik pusė miesto. Ką darote?
+  - question: Mėlyname rėmelyje matyti tik pusė miesto. Ką darote?
     answers:
       - text: Atsisiunčiu taip, kaip yra.
         why: Kita pusė be interneto liktų tuščia. Sumažinkite žemėlapį.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Tada visas miestas tilps į rėmelį.
       - text: Atsisiunčiu dar kartą, kitą kartą kitą pusę.
-        why: Galima, bet du kartus ilgiau. Paprasčiau sumažinti žemėlapį.
+        why: Galima, bet užtruksite dvigubai ilgiau. Paprasčiau sumažinti žemėlapį.

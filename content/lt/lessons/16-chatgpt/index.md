@@ -37,7 +37,7 @@ unverified: the first page, the sign-in window and the dictation keys were read 
 order: 16
 group: ai
 title: '„ChatGPT“ paskyra ir klausimas balsu'
-summary: Susikurkite nemokamą „ChatGPT“ paskyrą su „Google“, paklauskite balsu ir grįžkite prie pokalbio vėliau.
+summary: Susikurkite nemokamą „ChatGPT“ paskyrą per „Google“, paklauskite balsu ir grįžkite prie pokalbio vėliau.
 minutes: 5
 recipe: app-tour
 level: confident
@@ -48,8 +48,8 @@ reviewed: 2026-12-24
 short:
   - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti nemokama.
   - Su nemokama paskyra pokalbiai išsaugomi, rytoj galite tęsti. Be paskyros rytoj pokalbio neberasite.
-  - Prisijungti paprasčiausia su „Google“ paskyra – ta pačia, kaip „Gmail“.
-  - Nenorite rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
+  - Paprasčiausia prisijungti per „Google“ paskyrą – tą pačią, kaip „Gmail“.
+  - Nenorite rašyti? Laukelyje paspauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
   - 'Išbandykite: žemiau paspauskite **Atidaryti chatgpt.com**.'
 open: https://chatgpt.com
 explain:
@@ -60,7 +60,7 @@ explain:
     - Čia galima klausti ir nepasisakius, kas esate. Tada jūsų pokalbių aplanko nėra.
     - Su nemokama paskyra langelis tokį aplanką turi, kad vėliau galėtumėte tęsti.
 steps:
-  - title: Kam reikia paskyros
+  - title: Kam reikalinga paskyra
     kind: read
     text: |
       Mokėti nereikia. Tinka ir „Gemini“, „Claude“ ar „Copilot“: pradėkite nuo vieno.
@@ -71,24 +71,24 @@ steps:
       - text: Su paskyra
         why: Pokalbiai lieka, galite tęsti.
         good: true
-  - title: Prisijunkite su „Google“
+  - title: Prisijunkite per „Google“
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
       Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra, kaip prie „Gmail“.
-    there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
+    there: Ten paspauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų. 3 – tamsus mygtukas po el. pašto laukeliu.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: „Google“ paskyros neturite? Lange įrašykite el. paštą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlo mokamą planą? Jo nereikia.
+    tip: „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, paspauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlo mokamą planą? Jo nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |
-      Laukelyje spauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
+      Laukelyje paspauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
 
-      Spauskite kvadratėlį (2), pataisykite neteisingą žodį, tada siuntimo rodyklę.
+      Paspauskite kvadratėlį (2), pataisykite neteisingą žodį, tada paspauskite siuntimo rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
@@ -99,7 +99,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą ten atidaro dvi linijos viršuje kairėje (1).
-    there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
+    there: Ten atidarykite pyrago pokalbį (2), parašykite „O be kiaušinių?“ (3) ir paspauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje padidintas telefono kampas, 1 žymi dvi linijas.
