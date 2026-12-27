@@ -23,8 +23,8 @@ check:
     answers:
       - text: Telefonas vis tiek pataisys.
         why: Ne. Išjungtas jis žodžių nebekeičia.
-      - text: Žinutė neišsiųs.
-        why: Išsiųs. Tik klaidą teks pataisyti pačiam.
+      - text: Žinutė nebus išsiųsta.
+        why: Bus išsiųsta. Tik klaidą teks pataisyti patiems.
       - text: Liks „labs“ – pataisote patys.
         right: true
         why: Telefonas rašo tiksliai taip, kaip spaudžiate.

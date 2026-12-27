@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Baterija senka, o telefono dar reikės – paskambinti ar rasti kelią. Tausojimo režimas prailgina jo veikimą.
+    text: Akumuliatorius senka, o telefono dar reikės – paskambinti ar rasti kelią. Tausojimo režimas padės telefonui veikti ilgiau.
     example:
       call:
         - them: Paskambinkite, kai atvažiuosite į stotį. Pasitiksiu.
@@ -51,7 +51,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su akumuliatoriaus ženklu.'
       marked: [Akumuliatoriaus tausojimo priemonė]
       unmarked: {Nustatymai: earlier}
-    tip: Nieko nerado? Parašykite žodžio pradžią „akumuliator“ ir ieškokite eilutės apie tausojimą ar taupymą.
+    tip: Paieška nieko nerado? Parašykite žodžio pradžią „akumuliator“ ir ieškokite eilutės apie tausojimą ar taupymą.
   - title: Raskite tausojimo režimą
     kind: do
     only: [iphone]

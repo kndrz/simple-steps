@@ -21,8 +21,8 @@ check:
       - text: Nespaudžiu ir paklausiu padavėjo.
         right: true
         why: Padavėjas žino, kur veda tikras meniu.
-      - text: Paspaudžiu ir įvedu kortelės duomenis, jei prašys.
-        why: Kortelės duomenų niekada neveskite puslapyje iš nežinomo kodo.
+      - text: Paspaudžiu ir įrašau kortelės duomenis, jei paprašys.
+        why: Kortelės duomenų niekada nerašykite puslapyje, kurį atidarė nežinomas kodas.
   - question: Ant stovėjimo automato užklijuotas lipdukas su QR kodu ir užrašu „Mokėkite čia“. Ką darote?
     answers:
       - text: Nuskaitau ir sumoku per atsidariusį puslapį.

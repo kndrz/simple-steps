@@ -10,7 +10,7 @@ check:
       - text: Padedu ragelį.
         right: true
         why: Teisingai. Įmonės telefonu neprašo nieko diegti.
-  - question: Paprašėte sūnaus pagalbos. Jis paskambina jums įprastu savo numeriu ir sako įsidiegti programą, kad sutvarkytų kompiuterį iš toli. Ar galima?
+  - question: Paprašėte sūnaus pagalbos. Jis paskambina jums įprastu savo numeriu ir prašo įsidiegti programą, kad galėtų sutvarkyti kompiuterį per atstumą. Ar galima?
     answers:
       - text: Galima – jūs patys paprašėte pagalbos ir žinote, kas prisijungia.
         right: true
@@ -23,7 +23,7 @@ check:
     answers:
       - text: Išjungiu įrenginį, skambinu bankui.
         right: true
-        why: Teisingai. Išjungus jis nebematys ekrano.
+        why: Teisingai. Kai išjungsite, jis nebematys ekrano.
       - text: Laukiu ir žiūriu, ką jis darys toliau ekrane.
         why: Ne. Jis gali pervesti pinigus. Išjunkite įrenginį.
       - text: Prašau jo, kad nieko neliestų.

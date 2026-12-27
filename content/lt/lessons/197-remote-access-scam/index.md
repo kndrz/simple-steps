@@ -26,7 +26,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Skambinantysis liepia įsidiegti programą? Padėkite ragelį.
   - Nė vienas bankas ar įmonė telefonu neprašo nieko diegti.
-  - Su tokia programa svetimas mato jūsų ekraną ir gali valdyti banką.
+  - Su tokia programa svetimas mato jūsų ekraną ir gali tvarkyti jūsų pinigus banke.
   - Jau įsidiegėte? Išjunkite įrenginį ir skambinkite bankui numeriu nuo kortelės.
 steps:
   - title: Skambina „bankas“
@@ -51,7 +51,7 @@ steps:
   - title: Paskambinkite bankui patys
     kind: do
     away: true
-    text: Paskambinkite bankui numeriu, kuris parašytas kortelės kitoje pusėje. Papasakokite, kas skambino.
+    text: Paskambinkite bankui numeriu, kuris užrašytas kitoje kortelės pusėje. Papasakokite, kas skambino.
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
@@ -61,4 +61,4 @@ country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Programą, kurią jums įvardija nepažįstamas skambinantysis, diekite tik tada, kai patys ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Skambinti gali ir „Microsoft“, „interneto tiekėjas“ ar „investicijų vadybininkas“ – žodžiai skiriasi, prašymas tas pats. Tokią programą diekite tik tada, kai patys ieškojote pagalbos ir žinote, su kuo kalbate. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

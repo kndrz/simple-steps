@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys naujinį randa savo telefone (2–4 žingsniai).
 check:
-  - question: 'Telefonas rašo: „Yra naujinys“. Baterija beveik tuščia. Ką darote?'
+  - question: 'Telefonas rašo: „Yra naujinys“. Akumuliatorius beveik išsikrovęs. Ką darote?'
     answers:
       - text: Prijungiu kroviklį ir tada atnaujinu.
         right: true
@@ -10,7 +10,7 @@ check:
       - text: Atidedu visam laikui.
         why: Be naujinių telefone lieka spragos, pro kurias lenda sukčiai.
       - text: Atnaujinu iškart, kol dar veikia.
-        why: Pritrūkus baterijos diegimas nutrūks. Pirma prijunkite kroviklį.
+        why: Išsikrovus akumuliatoriui, diegimas nutrūks. Pirma prijunkite kroviklį.
   - question: 'Žinutė: „Jūsų telefonas užkrėstas! Spauskite nuorodą ir atnaujinkite.“ Ką darote?'
     image:
       src: media/shared/update/update-fake.svg
@@ -23,7 +23,7 @@ check:
         why: Tikri naujiniai ateina per „Nustatymus“, ne per nuorodas žinutėse.
       - text: Atsakau ir klausiu, kas rašo.
         why: Atsakymas parodo, kad numeris veikia. Žinutę ištrinkite.
-  - question: Diegiant naujinį ekranas užgeso, telefonas išsijungia ir vėl įsijungia. Ką darote?
+  - question: Diegiant naujinį ekranas užgeso, o telefonas išsijungė ir vėl įsijungė. Ką darote?
     answers:
       - text: Palaukiu, kol baigs.
         right: true
@@ -31,4 +31,4 @@ check:
       - text: Laikau išjungimo mygtuką, kol užges.
         why: Nutrauktas diegimas gali sugadinti telefoną. Palaukite.
       - text: Nešu telefoną taisyti.
-        why: Nieko negedo. Diegimas gali užtrukti iki valandos.
+        why: Niekas nesugedo. Diegimas gali užtrukti iki valandos.

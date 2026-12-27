@@ -33,7 +33,7 @@ short:
   - 'Šalia plėtinio, kurio nepažįstate, spauskite tris taškus, **Pašalinti iš „Chrome“**, tada **Pašalinti**.'
 explain:
   image: media/shared/explain/toolbox.svg
-  alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+  alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Vienoje pusėje stovi žmogus. Kitoje kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
   lines:
     - Naršyklė – jūsų įrankių dėžė. Plėtinys – įrankis, kurį kažkas į ją įdėjo.
     - Įrankius, kuriuos naudojate, pažįstate patys.
@@ -43,7 +43,7 @@ steps:
   - title: Kas čia įdiegta?
     kind: read
     text: |
-      Toks sąrašas būna naršyklėje. Ko neprisimenate įsidiegę, tą galite pašalinti.
+      Panašų sąrašą rasite savo naršyklėje. Ko neprisimenate įsidiegę, tą galite pašalinti.
 
       Ženklai, kad plėtinys blogas: atsirado, kai svetainė vertė ką nors įsidiegti. Arba po jo pasikeitė paieškos puslapis ir visur lenda reklamos.
     compare:
@@ -73,8 +73,8 @@ steps:
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio apibrėžti ir pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“]
       unmarked: {Pašalinti: later}
-    tip: 'Kol buvo nepažįstamas plėtinys, jungėtės prie banko ar el. pašto? Pakeiskite tą slaptažodį: [pamoka apie slaptažodžius](lesson:03-passwords). Nepažįstamų plėtinių nėra? Reklamos gali ateiti iš [svetainių pranešimų](lesson:88-site-notifications). Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.'
+    tip: 'Kol buvo įdiegtas nepažįstamas plėtinys, jungėtės prie banko ar el. pašto? Pakeiskite tą slaptažodį: [pamoka apie slaptažodžius](lesson:03-passwords). Nepažįstamų plėtinių nėra? Reklamos gali ateiti iš [svetainių pranešimų](lesson:88-site-notifications). Suklydote? Pašalintą plėtinį vėl įsidiegsite iš „Chrome“ internetinės parduotuvės.'
 ---
-Plėtinys – maža papildoma programa naršyklei. Nepažįstamą pašalinti užtrunka minutę, o reklamų sumažėja.
+Plėtinys – maža papildoma programa naršyklei. Nepažįstamą pašalinsite per minutę, ir reklamų sumažės.
 
 Reikės kompiuterio su naršykle „Chrome“.

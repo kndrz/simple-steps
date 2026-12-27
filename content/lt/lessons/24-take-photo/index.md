@@ -22,7 +22,7 @@ teaches: [take-photo]
 platforms: [android, iphone]
 short:
   - Padėkite lapą prie lango. Telefoną laikykite tiesiai virš jo ir paspauskite didelį apvalų mygtuką.
-  - Paspauskite mažą paveikslėlį šalia mygtuko. Uždėkite du pirštus ant nuotraukos ir atitraukite juos vieną nuo kito. Neįskaitoma? Fotografuokite dar kartą.
+  - Paspauskite mažą paveikslėlį šalia mygtuko. Uždėkite du pirštus ant nuotraukos ir išskėskite juos. Neįskaitoma? Fotografuokite dar kartą.
   - Pokalbyje paspauskite paveikslėlio ženklą prie laukelio, pasirinkite nuotrauką ir ją išsiųskite.
 explain:
   diagram: flow
@@ -31,7 +31,7 @@ explain:
   lines:
     - Telefonas nuotraukas laiko taip, kaip batų dėžutėje laikomos popierinės nuotraukos.
     - Kiekviena nauja nuotrauka keliauja į tą pačią dėžutę.
-    - Kai siunčiate, programėlė atidaro dėžutę, o nuotrauką išsirenkate jūs.
+    - Kai siunčiate, programėlė atidaro dėžutę, o nuotrauką pasirenkate jūs.
     - Kol nepaspaudžiate siuntimo mygtuko, niekas iš dėžutės neiškeliauja.
 steps:
   - title: Kurią nuotrauką galima perskaityti?
@@ -47,11 +47,11 @@ steps:
     image:
       src: media/shared/basics/camera-shutter.svg
       alt: Kameros programėlė telefone, ekrane – popieriaus lapas su eilutėmis. Apibrėžtas didelis apvalus mygtukas apačioje.
-    tip: Kamerą rasite pradžios ekrane arba visų programėlių sąraše. Telefonas prašo leidimo naudotis kamera? Leiskite.
+    tip: Kamerą rasite pradiniame ekrane arba visų programėlių sąraše. Telefonas prašo leidimo naudotis kamera? Leiskite.
   - title: Patikrinkite, ar įskaitoma
     kind: do
     away: true
-    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Uždėkite du pirštus ant nuotraukos ir atitraukite juos vieną nuo kito (2) – nuotrauka padidės. Perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
+    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Uždėkite du pirštus ant nuotraukos ir išskėskite juos (2) – nuotrauka padidės. Perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidaryta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'

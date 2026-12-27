@@ -36,7 +36,7 @@ steps:
   - title: Siuntinys „sulaikytas“
     kind: read
     text: |
-      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Suma maža, kad nesusimąstytumėte. Nuoroda veda į netikrą puslapį, kuris prašo kortelės.
+      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Suma maža tyčia, kad nesusimąstytumėte. Nuoroda veda į netikrą puslapį, kuris prašo kortelės duomenų.
     example:
       got:
         from: Kurjeris
@@ -67,4 +67,4 @@ steps:
     tip: Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
     warning: Skambina „bankas“ ir prašo kodo, kad „atšauktų mokėjimą“? Padėkite ragelį – tai tie patys sukčiai.
 ---
-Tikras kurjeris rašo apie siuntą, kurią laukiate, ir sekimo numerį jau turite parduotuvės laiške. Muitą kartais tenka sumokėti ir iš tikrųjų – tada patikrinkite kurjerio programėlėje ar svetainėje, kurią atsidarote patys, ne per nuorodą. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Tikras kurjeris rašo apie siuntą, kurios laukiate, ir sekimo numerį jau turite parduotuvės laiške. Muitą kartais tenka sumokėti ir iš tikrųjų – tada patikrinkite kurjerio programėlėje ar svetainėje, kurią atsidarote patys, ne per nuorodą. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

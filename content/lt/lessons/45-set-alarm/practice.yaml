@@ -10,7 +10,7 @@ check:
       - text: Užrašas ant lapelio.
         why: Lapelis pats nesuskamba. Žadintuvas primins laiku.
       - text: Stengsiuosi prisiminti.
-        why: Užsiėmus lengva pamiršti. Tegul primena telefonas.
+        why: Per darbus nesunku pamiršti. Tegul primena telefonas.
   - question: Nustatėte žadintuvą, bet telefonas nesuskambo. Ką patikrinti pirmiausia?
     answers:
       - text: Ar telefone yra internetas.
@@ -23,7 +23,7 @@ check:
   - question: Rytoj reikia keltis 6 valandą, o 6.30 jau išeiti. Ką darote?
     answers:
       - text: Nustatau vieną žadintuvą 6.30.
-        why: Tada tik pabusite, kai jau reikia išeiti.
+        why: Tada pabusite tik tada, kai jau reikės išeiti.
       - text: Paprašau kaimyno pabelsti.
         why: Telefonas tai padarys pats. Nustatykite žadintuvus.
       - text: Nustatau du žadintuvus, 6.00 ir 6.20.

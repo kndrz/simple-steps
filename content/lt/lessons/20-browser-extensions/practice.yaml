@@ -29,4 +29,4 @@ check:
       - text: Nustatymuose grąžinu seną paieškos puslapį.
         why: Plėtinys jį vėl pakeis. Pirmiausia pašalinkite plėtinį.
       - text: Įsidiegiu dar vieną plėtinį reklamoms blokuoti.
-        why: Dar vienas nepažįstamas plėtinys gali tik pabloginti. Pirma pašalinkite tą, kurio nepažįstate.
+        why: Dar vienas nepažįstamas plėtinys gali dar labiau pakenkti. Pirma pašalinkite tą, kurio nepažįstate.

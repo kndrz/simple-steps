@@ -34,7 +34,7 @@ skills: {password-checkup: Patikrinti išsaugotus slaptažodžius}
 uses: [email-address, reset-password]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite „Google“ [slaptažodžių patikrą](https://passwords.google.com/checkup/start) ir prisijunkite su „Google“ paskyra.
+  - Atidarykite „Google“ [slaptažodžių patikrą](https://passwords.google.com/checkup/start) ir prisijunkite prie „Google“ paskyros.
   - Paspauskite „Tikrinti slaptažodžius“.
   - Pirmiausia pakeiskite pažeistus (nutekėjusius) slaptažodžius.
   - Paskui – tuos, kuriuos naudojate keliose paskyrose, ir silpnus.
@@ -42,7 +42,7 @@ steps:
   - title: Paleiskite patikrą
     kind: do
     open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google}
-    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite su „Google“ paskyra.
+    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite prie „Google“ paskyros.
     there: Ten paspauskite **Tikrinti slaptažodžius** (1).
     image:
       src: media/shared/pwcheck/pw-open.svg
@@ -59,11 +59,11 @@ steps:
     tip: Visur žalia? Keisti nieko nereikia. Grupės nėra? Vadinasi, joje nieko nerasta.
   - title: Pakeiskite nutekėjusį slaptažodį
     kind: do
-    text: Prie svetainės paspauskite mygtuką dešinėje (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui taip pat pakeiskite kelių paskyrų slaptažodžius.
+    text: Prie svetainės pavadinimo dešinėje paspauskite mygtuką (1) – atsidarys ta svetainė. Ten pasikeiskite slaptažodį. Paskui pakeiskite ir tuos, kuriuos naudojate keliose paskyrose.
     image:
       src: media/shared/pwcheck/pw-change.svg
       alt: 'Svetainių sąrašas su raudonu trikampiu viršuje. Dešinėje padidinta: prie pirmosios svetainės apibrėžtas mygtukas, 1.'
       marked: [mygtuką dešinėje]
     tip: Kaip pakeisti, rodo pamoka „Pamiršote slaptažodį? Susikurkite naują“. Naujas slaptažodis – ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“.
 ---
-Pažeistas slaptažodis dar nereiškia, kad kas nors prisijungė – tiesiog pakeiskite jį pirmą.
+Pažeistas slaptažodis dar nereiškia, kad kas nors prisijungė – tiesiog pakeiskite jį pirmiausia.

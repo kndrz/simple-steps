@@ -28,9 +28,9 @@ platforms: [android, iphone]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Prijunkite kroviklį ir prisijunkite prie „Wi-Fi“.
-  - „Android“ telefone atidarykite **Nustatymai**, **Sistema**, **Programinės įrangos naujiniai**. Nėra? „Nustatymų“ paieškoje parašykite „naujin“.
-  - „iPhone“ telefone atidarykite **Nustatymai**, **Bendrieji**, **Programinės įrangos atnaujinimas**.
-  - Yra naujinys? Spauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Jei paprašys kodo, įveskite jį; parodys dar vieną mygtuką – paspauskite ir jį. Tai gali užtrukti iki valandos.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, tada **Sistema**, **Programinės įrangos naujiniai**. Nėra? „Nustatymų“ paieškoje parašykite „naujin“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada **Bendrieji**, **Programinės įrangos atnaujinimas**.
+  - Yra naujinys? Paspauskite mygtuką, kuris jį atsisiunčia ir įdiegia. Paprašys kodo – įrašykite jį. Atsiras dar vienas mygtukas – paspauskite ir jį. Tai gali užtrukti iki valandos.
 steps:
   - title: Kam to reikia
     kind: read
@@ -71,7 +71,7 @@ steps:
       src: media/shared/update/update-install.svg
       alt: 'Telefone – naujinio puslapis su apskritos rodyklės ženklu ir aprašymu. Apačioje – tamsus mygtukas. Dešinėje jis padidintas ir apibrėžtas (1).'
       marked: [mygtuką]
-    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus suklydus, kortelė užsiblokuoja.
+    tip: Rašo, kad naujausia versija jau įdiegta? Viskas gerai, spauskite **Toliau**. Įsijungęs telefonas prašo SIM PIN? Tai SIM kortelės kodas, ne telefono. Tris kartus įrašius neteisingai, kortelė užsiblokuoja.
     warning: Kol diegiama, telefono neišjunkite ir neatjunkite kroviklio.
 ---
 Telefonas dažnai pasiūlo atnaujinti pats. Sutikite – geriausia vakare, prie kroviklio.
