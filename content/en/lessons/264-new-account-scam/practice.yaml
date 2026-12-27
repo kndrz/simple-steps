@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 264 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'An email from your landlord: “From this month, please pay into our new bank account. The number is in the attached file.” What do you do?'
+    image:
+      src: media/shared/newaccount/email.svg
+      alt: "An open email on a phone: the sender's name, a few lines of text and an attached document with a red mark."
+    answers:
+      - text: I call my landlord on their old number.
+        right: true
+        why: Only they can confirm that the account really changed.
+      - text: I pay into the new account, as asked.
+        why: If a scammer wrote it, the money is gone and the rent is still unpaid.
+      - text: I reply to the email and ask if it's true.
+        why: Your reply goes to whoever wrote the email – maybe a scammer.
+  - question: The email gives a new phone number for the tradesperson and asks you to call with any questions. Which number do you call?
+    answers:
+      - text: The one I had before.
+        right: true
+        why: A scammer may have put that number in the email.
+      - text: The one in the email.
+        why: If a scammer wrote the email, the scammer answers.
+      - text: Either one, both are theirs.
+        why: The number in the email may be the scammer's. Call the old one.
+  - question: You sent 800 to a supplier's “new” account and realise it was a scam. What do you do first?
+    answers:
+      - text: I call my bank straight away.
+        right: true
+        why: The bank can sometimes still stop the payment. Then report it to the police.
+      - text: I tell the supplier I've already paid.
+        why: The supplier never got the money, and time is running out. Bank first.
+      - text: I wait – maybe the money comes back.
+        why: It won't come back by itself. The sooner you call the bank, the better your chances.
