@@ -67,7 +67,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
-    there: Ten įklijuokite klausimą, paspauskite **+** (1), tada **Nuotraukos** (2), pasirinkite nuotrauką ir paspauskite rodyklę.
+    there: Ten įklijuokite klausimą ir paspauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
@@ -80,7 +80,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite užrašą svetima kalba ir nusiųskite „ChatGPT“. Jame yra asmens kodas? Pirma jį uždenkite.
-    there: Ten įklijuokite klausimą, paspauskite **+** (1), tada **Nuotraukų biblioteka** (2), pasirinkite nuotrauką ir paspauskite rodyklę.
+    there: Ten įklijuokite klausimą ir paspauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     prompt: Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
