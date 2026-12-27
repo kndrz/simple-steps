@@ -168,7 +168,10 @@ jobs:
   deploy:
     name: Deploy
     needs: gate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # A run by hand on main (Actions tab, gh workflow run) deploys too: it takes the one waiting place of the
+    # main group, so the newest merge's own push run is cancelled while waiting and only this run tests that
+    # commit (2026-12-27: lesson 23 was green on main but never published). It walks every lesson, like a push.
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     # The ceiling for deploy.yml; each of its jobs asks only for what it needs.
     permissions:
       contents: read
