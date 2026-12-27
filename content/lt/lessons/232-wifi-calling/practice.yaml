@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 232 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys jungiklį įjungia ir skambina savo telefonu (2–4 žingsniai).
+# Klausimo apie skambučių kainą užsienyje nėra: operatorių puslapiuose ji skiriasi arba nenurodyta.
+check:
+  - question: Garaže telefonas neranda mobiliojo ryšio, bet namų „Wi-Fi“ ten veikia. Iš garažo skambinate dažnai. Ką darote?
+    image:
+      src: media/shared/wificall/no-signal.svg
+      alt: 'Telefonas. Ekrano viršaus dalis padidinta: ryšio stulpeliai tušti, šalia jų kryželis, dešiniau – „Wi-Fi“ ženklas.'
+    answers:
+      - text: Kaskart einu skambinti į lauką.
+        why: Taip galima, bet nepatogu. Įjungę skambinimą per „Wi-Fi“, skambinsite tiesiai iš garažo.
+      - text: Vieną kartą įjungiu skambinimą per „Wi-Fi“.
+        right: true
+        why: Toliau telefonas pats skambins per „Wi-Fi“ ten, kur mobiliojo ryšio nėra.
+      - text: Įsidiegiu naują skambučių programėlę.
+        why: Programėlės nereikia. Tai telefono nustatymas – skambinate kaip įprasta, tuo pačiu numeriu.
+  - question: Įjungėte skambinimą per „Wi-Fi“ ir iš rūsio skambinate sesei. Ko jai reikia, kad galėtų atsiliepti?
+    answers:
+      - text: Nieko – jai tai įprastas skambutis.
+        right: true
+        why: Sesuo mato jūsų įprastą numerį ir atsiliepia kaip visada. Jai „Wi-Fi“ nereikia.
+      - text: Ji taip pat turi būti prisijungusi prie „Wi-Fi“.
+        why: Nereikia. Per „Wi-Fi“ skambina tik jūsų telefonas, o seserį skambutis pasiekia kaip įprasta.
+      - text: Jos telefone turi būti įjungtas tas pats nustatymas.
+        why: Nereikia. Jai tai paprastas skambutis iš jūsų numerio – atsiliepti gali bet kuriuo telefonu.
+  - question: Draugas savo telefono nustatymuose neranda skambinimo per „Wi-Fi“. Ką jam patariate?
+    answers:
+      - text: Paklausti savo operatoriaus.
+        right: true
+        why: Jei tokios eilutės nėra, telefonas arba operatorius šios funkcijos dar nesiūlo. Operatorius pasakys tiksliai.
+      - text: Nešti telefoną į taisyklą.
+        why: Telefonas nesugedo. Ši funkcija veikia ne visuose telefonuose ir ne su kiekvienu operatoriumi.
+      - text: Pirkti naują SIM kortelę.
+        why: Nauja kortelė savaime nepadės. Pirmiau paklauskite operatoriaus, ar ši funkcija jums siūloma.

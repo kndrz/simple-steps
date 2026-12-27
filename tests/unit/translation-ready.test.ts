@@ -135,7 +135,8 @@ describe('words in shared pictures', () => {
   it('the list holds names only (one or two words, a capital first), each used by a drawing', () => {
     const used = new Set(svgs.flatMap(lettered));
     for (const name of names) {
-      expect(name, 'a name, not a label or a sentence').toMatch(/^\p{Lu}[\p{L}\p{N}]*( [\p{L}\p{N}]+)?$/u);
+      // One or two words, a hyphen inside a word allowed (Wi-Fi).
+      expect(name, 'a name, not a label or a sentence').toMatch(/^\p{Lu}[\p{L}\p{N}]*(-[\p{L}\p{N}]+)?( [\p{L}\p{N}]+)?$/u);
       expect(used.has(name), `${name} is in capture/picture-words.yaml but in no drawing`).toBe(true);
     }
   });

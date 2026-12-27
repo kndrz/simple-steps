@@ -1,0 +1,35 @@
+# Check yourself for lesson 232 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example to
+# judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner turns on the switch and makes a call on their own phone (steps 2 to 4).
+# No question about the price of calls abroad: operators' pages differ on it, or don't say.
+check:
+  - question: In the garage your phone finds no mobile signal, but the home Wi-Fi works there. You often call from the garage. What do you do?
+    image:
+      src: media/shared/wificall/no-signal.svg
+      alt: 'A phone. The top of the screen is enlarged: the signal bars are empty, with a small cross next to them, and to their right the Wi-Fi sign.'
+    answers:
+      - text: I go outside for every call.
+        why: That works, but it is a nuisance. With Wi-Fi calling on, you call straight from the garage.
+      - text: I turn on Wi-Fi calling once.
+        right: true
+        why: From then on, the phone calls over Wi-Fi by itself where there is no mobile signal.
+      - text: I install a new app for calls.
+        why: No app is needed. It is a setting of the phone, and you call as usual, with the same number.
+  - question: You turned on Wi-Fi calling and call your sister from the basement. What does she need to answer?
+    answers:
+      - text: Nothing. For her it is an ordinary call.
+        right: true
+        why: Your sister sees your usual number and answers as always. She doesn't need Wi-Fi.
+      - text: She has to be connected to Wi-Fi too.
+        why: No need. Only your phone calls over Wi-Fi, and the call reaches your sister as usual.
+      - text: Her phone must have the same setting turned on.
+        why: No need. For her it is a plain call from your number, and she can answer on any phone.
+  - question: A friend can't find Wi-Fi calling in his phone's settings. What do you advise?
+    answers:
+      - text: To ask his operator.
+        right: true
+        why: When there is no such line, the phone or the operator doesn't offer this yet. The operator knows for sure.
+      - text: To take the phone to a repair shop.
+        why: The phone isn't broken. Not every phone and not every operator has this.
+      - text: To buy a new SIM card.
+        why: A new card alone won't help. First ask the operator whether this is offered to you.
