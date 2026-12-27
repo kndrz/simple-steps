@@ -7,10 +7,10 @@ check:
         why: Grupėje tai pamatys ir sesuo. Rašykite kitiems atskirai.
       - text: Kiekvienam kitam atskirai.
         right: true
-        why: Asmeninės žinutės grupės nariai nemato, tad staigmena lieka staigmena.
-      - text: Grupėje, bet paprašysiu neskaityti.
+        why: Atskiros žinutės kiti grupės nariai nemato, tad staigmena lieka staigmena.
+      - text: Grupėje, bet paprašau sesers neskaityti.
         why: Grupėje žinutę mato visi. Rašykite kitiems atskirai.
-  - question: Kuriant grupę, brolio sąraše nėra. Ką darote?
+  - question: Kuriate grupę, bet brolio sąraše nėra. Ką darote?
     answers:
       - text: Išsaugau jo numerį telefone su vardu.
         right: true
@@ -25,6 +25,6 @@ check:
         why: Taip neteksite naujienų. Užtenka grupę nutildyti.
       - text: Nutildau grupę.
         right: true
-        why: Žinutės ateis, bet telefonas neskambės. Perskaitysite, kai patogu.
+        why: Žinutės ateis, bet telefonas neskambės. Perskaitysite, kai bus patogu.
       - text: Išjungiu telefoną vakarais.
         why: Tada neprisiskambins ir kiti. Nutildykite tik grupę.

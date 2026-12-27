@@ -42,7 +42,7 @@ steps:
     image:
       src: media/shared/reset/reset-code.svg
       alt: 'Du ekranai. 1 – laiške apibrėžtas šešių skaitmenų kodas 482 913. 2 – svetainėje apibrėžti šeši langeliai su tais pačiais skaitmenimis.'
-    tip: Laiško nėra? Palaukite minutę ir pažiūrėkite aplanke „Šlamštas“. Vietoj kodo laiške gali būti mygtukas – paspauskite jį tik tada, jei naujo slaptažodžio ką tik paprašėte patys.
+    tip: Laiško nėra? Palaukite minutę ir pažiūrėkite aplanke „Šlamštas“. Vietoj kodo laiške gali būti mygtukas – paspauskite jį tik tada, kai naujo slaptažodžio ką tik paprašėte patys.
     warning: Kodo niekam nesakykite – nei telefonu, nei žinute. Jo prašo tik sukčiai.
   - title: Sukurkite naują slaptažodį
     kind: do

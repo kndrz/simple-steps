@@ -25,6 +25,6 @@ check:
         why: Nebūtina. Užtenka perjungti klaviatūrą.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Telefono iš naujo paleisti nereikia. Palaikykite tarpo klavišą ar gaublio ženklą.
-      - text: Palaikau tarpą ar gaublį ir renkuosi lietuvių.
+      - text: Palaikau tarpą ar gaublį ir pasirenku lietuvių kalbą.
         right: true
         why: Taip perjungiate klaviatūrą, ir raidės su ženklais grįžta.

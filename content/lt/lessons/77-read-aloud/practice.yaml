@@ -18,7 +18,7 @@ check:
         right: true
         why: Kiekvienas paspaudimas pakeičia greitį. Pasirinkite patogų.
       - text: Išjungiu skaitymą visai.
-        why: Nereikia atsisakyti. Sulėtinkite skaitymą grotuve.
+        why: Skaitymo atsisakyti nereikia. Sulėtinkite skaitymą grotuve.
   - question: Autobuse norite paklausyti laiško iš banko. Ką darote?
     answers:
       - text: Paleidžiu garsiai – niekas neklauso.

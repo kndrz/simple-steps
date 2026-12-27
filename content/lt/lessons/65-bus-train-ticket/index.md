@@ -27,7 +27,7 @@ skills: {travel-ticket: Nusipirkti autobuso ar traukinio bilietą internetu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite traukinių ar autobusų bendrovės svetainę ar programėlę.
-  - Įrašykite, iš kur ir į kur važiuojate ir kurią dieną, tada paspauskite paiešką.
+  - Įrašykite, iš kur ir į kur važiuojate ir kurią dieną, tada paspauskite paieškos mygtuką.
   - Pasirinkite laiką ir, jei turite, nuolaidą. Sumokėkite.
   - Bilietas ateis laišku. Kelionėje parodykite jį telefone.
   - Traukinių bilietai – ltglink.lt ar programėlėje „LTG Link“, autobusų – autobusubilietai.lt.
@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/ticket/ticket-search.svg
       alt: 'Du telefonai. 1 – apibrėžti du laukeliai su vietos ženklu. 2 – laukelis su kalendoriaus ženklu. 3 – mėlynas mygtukas su didinamuoju stiklu. Paskui – reisų sąrašas.'
-    tip: Pirkite bendrovės, stoties ar jų oficialioje bilietų svetainėje, ne per reklamą paieškoje. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
+    tip: Bilietus pirkite bendrovės, stoties ar jų oficialioje bilietų svetainėje, ne per reklamą paieškos rezultatuose. Traukinių bilietai – ltglink.lt ir programėlė „LTG Link“, autobusų – autobusubilietai.lt ir programėlė „Autobusų bilietai“.
   - title: Pasirinkite reisą
     kind: do
     away: true
@@ -59,17 +59,17 @@ steps:
     image:
       src: media/shared/ticket/ticket-pick.svg
       alt: 'Du telefonai. 1 – reisų sąraše apibrėžta antra eilutė. 2 – kitame ekrane apibrėžta pažymėta eilutė su varnele.'
-    tip: Su nuolaidos bilietu kelionėje turėkite dokumentą, kuris ją įrodo. Kontrolierius gali jo paprašyti.
+    tip: Jei bilietas su nuolaida, kelionėje turėkite dokumentą, kuris ją įrodo. Kontrolierius gali jo paprašyti.
   - title: Sumokėkite
     kind: do
     sensitive: true
     away: true
     text: |
-      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite ir grįšite atgal. Bilietas ateis laišku.
+      Įrašykite el. paštą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite mokėjimą ir grįšite atgal. Bilietas ateis laišku.
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
-    warning: Kortelės numerio ir banko kodų niekam nesiųskite – nei žinute, nei ekrano kopija, nei DI.
+    warning: Kortelės numerio ir banko kodų niekam nesiųskite – nei žinute, nei ekrano kopija. Nerašykite jų ir DI.
   - title: Parodykite bilietą
     kind: do
     away: true

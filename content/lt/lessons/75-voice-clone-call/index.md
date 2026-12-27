@@ -82,6 +82,6 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'Telefone pirštas laikomas tuščiame teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Skaitote kompiuteriu? Atidarykite šią pamoką telefone arba parašykite žinutę savais žodžiais. Telefone nukopijuokite žinutę, palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
+    tip: Skaitote kompiuteriu? Atidarykite šią pamoką telefone arba parašykite žinutę savais žodžiais. Telefone nukopijuokite žinutę, palaikykite pirštą laukelyje ir paspauskite **Įklijuoti**. Paskambinęs „artimasis“ žodžio nežino ar išsisukinėja? Padėkite ragelį.
 ---
 Pažįstamas balsas dar nėra įrodymas. Slaptas žodis ir skambutis patiems – yra.

@@ -84,7 +84,7 @@ steps:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
       marked: [Sustabdyti]
-    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite bendrinimą ir jam.
     warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
   - title: Sustabdykite, kai nebereikia
     kind: do
@@ -95,7 +95,7 @@ steps:
       src: media/shared/basics/loc-stop.svg
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
       marked: [Stabdyti mano vietos bendrinimą]
-    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite taip pat.
+    tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jį ir sustabdykite bendrinimą ir jam.
     warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Neleiskite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

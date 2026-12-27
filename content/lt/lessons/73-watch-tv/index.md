@@ -25,7 +25,7 @@ short:
   - '{{#if countrySites.publicTv.url}}Atidarykite visuomeninio transliuotojo vaizdo svetainę – {{countrySites.publicTv.name}}.{{else}}Atidarykite visuomeninio transliuotojo vaizdo svetainę.{{/if}}'
   - Paspauskite didinamąjį stiklą ir įrašykite laidos pavadinimą.
   - Paspauskite trikampį, tada keturis kampus – vaizdas užpildys ekraną.
-  - Svetainė nemokama – kortelės joje neprašo.
+  - Svetainė nemokama – kortelės joje neprašoma.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 3 tip: the name of the schedule in the broadcaster's menu
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/tv/tv-play.svg
       alt: 'Svetainės puslapis su tamsiu vaizdu. Šalia padidintas vaizdas: 1 – apibrėžtas baltas apskritimas su trikampiu. Žemiau – padidinta vaizdo apačia, kai jis rodomas: 2 – dešinėje apibrėžtas keturių kampų ženklas.'
-    tip: Grįžti atgal padės tie patys kampai. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
+    tip: Mažesnį vaizdą grąžinsite tais pačiais kampais. Pasukite telefoną gulsčiai – vaizdas bus dar didesnis.
   - title: Praleidote? Ieškokite pagal dieną
     kind: do
     text: Neprisimenate pavadinimo? Viršuje paspauskite meniu (1) ir atidarykite laidų programą. Pasirinkite dieną (2) ir paspauskite laidą jos laiku (3).

@@ -36,7 +36,7 @@ short:
 steps:
   - title: Kada to reikia
     kind: read
-    text: Ilgą žinutę lengviau pasakyti nei surinkti. Telefonas klausosi ir rašo už jus. Kalbėkite ramiai ir aiškiai, kaip žmogui telefonu.
+    text: Ilgą žinutę greičiau pasakyti nei surinkti. Telefonas klausosi ir rašo už jus. Kalbėkite ramiai ir aiškiai, kaip žmogui telefonu.
     example:
       call:
         - them: Tos raidės tokios mažos, pirštai nepataiko.
@@ -51,13 +51,13 @@ steps:
       src: media/shared/voicetype/voice-android.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta klaviatūros viršutinė juosta: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: Baigę paspauskite mikrofoną dar kartą. Mikrofono nėra? „Samsung“ klaviatūroje jis gali būti įrankių juostoje arba po kablelio klavišu – palaikykite jį. Pirmą kartą leiskite naudotis mikrofonu. Žodžiai atsiranda ne lietuviškai? Klaviatūros nustatymuose, prie balso įvesties, pasirinkite „Google“ balso įvestį.
+    tip: Baigę paspauskite mikrofoną dar kartą. Mikrofono nėra? „Samsung“ klaviatūroje jis gali būti įrankių juostoje arba po kablelio klavišu – palaikykite jį. Pirmą kartą telefonas paprašys leidimo naudotis mikrofonu – leiskite. Žodžiai atsiranda ne lietuviškai? Klaviatūros nustatymuose, prie balso įvesties, pasirinkite „Google“ balso įvestį.
   - title: Pasakykite žinutę balsu
     kind: do
     only: [iphone]
     away: true
     text: |
-      „iPhone“ klaviatūra lietuviškai balsu nerašo. Atidarykite „ChatGPT“ ir laukelyje paspauskite mikrofoną, pasakykite žinutę, paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
+      „iPhone“ klaviatūra lietuviškai balsu nerašo. Atidarykite „ChatGPT“, laukelyje paspauskite mikrofoną, pasakykite žinutę ir paspauskite kvadratėlį. Tekstą nukopijuokite į žinutę.
 
       Rašote kita kalba? Žinučių laukelyje paspauskite mikrofoną apačioje dešinėje (1). Žodžiai atsiras laukelyje (2).
     image:
