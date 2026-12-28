@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 463 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kalendoriuje kas valandą – raudoni įvykiai, kaip paveikslėlyje. Jūs jų nekūrėte. Kas tai?
+    image:
+      src: media/shared/calspam/seen.svg
+      alt: 'Du telefonai su kalendoriaus įvykių sąrašu. 1 – abiejuose apibrėžti du raudoni įvykiai su įspėjimo trikampiu.'
+    answers:
+      - text: Sukčių šlamštas.
+        right: true
+        why: Tokius įvykius įrašo sukčiai, kad paspaustumėte jų nuorodą.
+      - text: Telefono įspėjimas apie virusą.
+        why: Telefonas apie virusus kalendoriuje neįspėja. Tai šlamštas.
+      - text: Banko priminimas.
+        why: Bankas į jūsų kalendorių įvykių nerašo.
+  - question: Įvykyje parašyta – laimėjote telefoną, paspauskite nuorodą ir atsiimkite. Ką darote?
+    answers:
+      - text: Nespaudžiu ir pašalinu tą kalendorių.
+        right: true
+        why: Nuoroda veda į sukčių svetainę, o kalendorių pašalinus šlamštas dings.
+      - text: Paspaudžiu – gal tikrai laimėjau.
+        why: Tai apgaulė. Ten prašys sumokėti „siuntimą“ ar įvesti kortelės duomenis.
+      - text: Persiunčiu draugams.
+        why: Tada ir jie gali užkibti ant sukčių kabliuko.
+  - question: Kur „iPhone“ telefone rasite keisto kalendoriaus mygtuką „Atsisakyti prenumeratos“?
+    answers:
+      - text: „Kalendoriai“ › informacijos mygtukas.
+        right: true
+        why: Jis prie kiekvieno kalendoriaus, o atsisakyti prenumeratos galima jo apačioje.
+      - text: Nustatymuose, prie ekrano šviesumo.
+        why: Ten keičiamas ekranas, ne kalendoriai.
+      - text: Paspaudus įvykio nuorodą.
+        why: Šlamšto nuorodų nespauskite – jos veda į sukčių svetainę.

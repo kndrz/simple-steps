@@ -1,0 +1,33 @@
+# Check yourself for lesson 463 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Every hour, red events like the ones in the picture turn up in your calendar. You didn't create them. What are they?
+    image:
+      src: media/shared/calspam/seen.svg
+      alt: 'Two phones with a list of calendar events. 1: on each, two red events with a warning triangle are circled.'
+    answers:
+      - text: Scammers' spam.
+        right: true
+        why: Scammers put such events there so that you press their link.
+      - text: The phone's virus warning.
+        why: The phone doesn't warn about viruses in the calendar. It's spam.
+      - text: A reminder from the bank.
+        why: The bank doesn't put events in your calendar.
+  - question: An event says you've won a phone, and to press the link to claim it. What do you do?
+    answers:
+      - text: Don't press it, and remove that calendar.
+        right: true
+        why: The link leads to a scam site, and once the calendar is gone, the spam goes too.
+      - text: Press it. Maybe I really won.
+        why: It's a trick. There they'll ask you to pay for “delivery” or to type in your card details.
+      - text: Forward it to friends.
+        why: Then they could fall for the scam too.
+  - question: Where on an iPhone do you find the “Unsubscribe” button for a strange calendar?
+    answers:
+      - text: Calendars › the info button.
+        right: true
+        why: It's next to every calendar, and you can unsubscribe at the bottom of it.
+      - text: In Settings, next to the screen brightness.
+        why: That's where you change the screen, not the calendars.
+      - text: By pressing the event's link.
+        why: Don't press spam links. They lead to a scam site.
