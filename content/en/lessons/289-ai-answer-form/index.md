@@ -11,7 +11,7 @@
 id: 289-ai-answer-form
 status: published
 unverified: "nobody sent these prompts to ChatGPT: how the AI answers has not been seen on a real screen"
-translatedFrom: {lang: lt, source: "a6a72b9b1f7f", practice: "1df7d7a4df88"}
+translatedFrom: {lang: lt, source: "bddd4ea9a9d3", practice: "1df7d7a4df88"}
 order: 558
 group: ai
 reviewed: 2026-12-27

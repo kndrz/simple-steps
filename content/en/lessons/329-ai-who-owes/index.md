@@ -17,7 +17,7 @@
 id: 329-ai-who-owes
 status: published
 unverified: "nobody has sent this request to ChatGPT: not seen on a real screen which transfers AI suggests"
-translatedFrom: {lang: lt, source: "797cf4328076", practice: "8942d3d64ca9"}
+translatedFrom: {lang: lt, source: "21b8bfb3cda9", practice: "8942d3d64ca9"}
 order: 598
 group: ai
 reviewed: 2026-12-27

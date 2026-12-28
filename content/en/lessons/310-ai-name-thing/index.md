@@ -11,7 +11,7 @@
 id: 310-ai-name-thing
 status: published
 unverified: "nobody has sent this prompt to ChatGPT: which names AI suggests has not been seen on a real screen"
-translatedFrom: {lang: lt, source: "f6b37ca9a917", practice: "ccfa266e4d73"}
+translatedFrom: {lang: lt, source: "fc7fa75d3358", practice: "ccfa266e4d73"}
 order: 579
 group: ai
 reviewed: 2026-12-27
