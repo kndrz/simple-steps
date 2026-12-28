@@ -33,7 +33,7 @@ teaches: [public-warning]
 skills: {public-warning: Suprasti valstybės įspėjimą telefone}
 platforms: [android, iphone]
 short:
-  - Garsus signalas ir langas su įspėjimu – tai valstybės pranešimas apie pavojų visiems telefonams toje vietovėje.
+  - Garsus signalas ir langas su įspėjimu – tai valstybės pranešimas apie pavojų, siunčiamas visiems telefonams toje vietovėje.
   - Perskaitykite jį iki galo ir vykdykite nurodymus.
   - Daugiau sužinosite per radiją ar televiziją.
   - Įspėjimų neišjunkite. Telefono nustatymuose patikrinkite, ar jie įjungti.
@@ -43,7 +43,7 @@ country:
 steps:
   - title: Kas tai?
     kind: read
-    text: Valstybė gali įspėti visus telefonus vienoje vietovėje apie audrą, potvynį, gaisrą ar kitą pavojų. Telefonas suskamba ypatingu, sirenai panašiu garsu (1), o ekrane atsiranda langas su įspėjimu (2).
+    text: Valstybė gali įspėti visus telefonus vienoje vietovėje apie audrą, potvynį, gaisrą ar kitą pavojų. Telefonas suskamba ypatingu, į sireną panašiu garsu (1), o ekrane atsiranda langas su įspėjimu (2).
     image:
       src: media/shared/publicwarn/what.svg
       alt: 'Telefonas, dešinėje nuo jo – garso bangos. 1 – apibrėžtos garso bangos. 2 – ekrane apibrėžtas langas su įspėjimo ženklu ir teksto eilutėmis.'
@@ -86,7 +86,7 @@ steps:
     text: |
       Perskaitykite jį iki galo ir vykdykite nurodymus, pavyzdžiui, likite namuose ir uždarykite langus. Daugiau sužinosite per radiją ar televiziją.
     tip: Lietuvoje daugiau informacijos skelbia LRT radijas ir televizija.
-    warning: Žinutėje apie pavojų prašoma sumokėti ar įrašyti duomenis? Tai sukčiai – valstybės įspėjimas nei pinigų, nei duomenų neprašo.
+    warning: Žinutėje apie pavojų prašoma sumokėti ar įrašyti duomenis? Tai sukčiai – valstybės įspėjime nei pinigų, nei duomenų neprašoma.
 ---
 Šalia gyvena artimas žmogus, kuris galėjo įspėjimo nepamatyti? Paskambinkite jam ir perspėkite.
 

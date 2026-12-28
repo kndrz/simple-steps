@@ -29,11 +29,11 @@ short:
   - Raskite lipduką ant prietaiso – durelių viduje, ant galinės sienelės ar apačioje. Jame parašytas modelis.
   - Paieškoje įrašykite gamintoją, modelį ir žodį „instrukcija“.
   - Atidarykite gamintojo svetainę ir atsisiųskite instrukciją PDF failu.
-  - Svetainėje prašoma įdiegti programą ar sumokėti? Uždarykite ją.
+  - Svetainėje prašoma įdiegti programą ar sumokėti? Uždarykite svetainę.
 steps:
   - title: Raskite modelį
     kind: do
-    text: Raskite lipduką su prietaiso duomenimis (1) – durelių viduje, ant galinės sienelės ar apačioje. Modelis – eilutė iš raidžių ir skaičių (2), dažnai pažymėta žodžiu „Model“.
+    text: Raskite lipduką su prietaiso duomenimis (1) – durelių viduje, ant galinės sienelės ar apačioje. Modelis – raidžių ir skaitmenų eilutė (2), dažnai pažymėta žodžiu „Model“.
     image:
       src: media/shared/manual/sticker.svg
       alt: 'Skalbimo mašina atidarytomis durelėmis. 1 – durelių angos krašte apibrėžtas lipdukas. 2 – dešinėje padidintas lipdukas, jame apibrėžta viršutinė eilutė.'
@@ -44,14 +44,14 @@ steps:
     image:
       src: media/shared/manual/search.svg
       alt: 'Telefone naršyklės paieška. 1 – viršuje apibrėžtas paieškos laukelis su įrašytu tekstu. 2 – apibrėžtas pirmasis rezultatas su gamintojo ženklu.'
-    tip: Lietuviškos instrukcijos nėra? Vietoj „instrukcija“ įrašykite „manual“.
+    tip: Lietuviškos instrukcijos nėra? Vietoj žodžio „instrukcija“ įrašykite „manual“.
   - title: Atsisiųskite instrukciją
     kind: do
     text: Gamintojo svetainėje paspauskite instrukcijos nuorodą (1). Instrukcija atsidarys PDF failu (2).
     image:
       src: media/shared/manual/download.svg
-      alt: 'Du telefonai. 1 – kairėje, gamintojo puslapyje, apibrėžta eilutė su PDF failo ženklu. 2 – dešinėje atsidariusiame dokumente apibrėžtas prietaiso paveikslėlis su teksto eilutėmis.'
-    warning: Svetainėje prašoma įdiegti programą ar sumokėti? Uždarykite ją – gamintojai instrukcijas dalija nemokamai.
+      alt: 'Du telefonai. 1 – kairėje, gamintojo puslapyje, apibrėžta eilutė su PDF failo ženklu. 2 – dešinėje, atsidariusiame dokumente, apibrėžtas prietaiso paveikslėlis su teksto eilutėmis.'
+    warning: Svetainėje prašoma įdiegti programą ar sumokėti? Uždarykite svetainę – gamintojai instrukcijas dalija nemokamai.
 ---
 Kur vėliau rasti atsisiųstą failą, rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
 

@@ -19,7 +19,7 @@ status: published
 order: 668
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "f2e550ba1145", practice: "8accc9c8f99a"}
+translatedFrom: {lang: lt, source: "279b34493442", practice: "8accc9c8f99a"}
 countryChecked: [short 4, step 4 tip]
 title: A puppy or kitten online? Don't pay before you've seen it
 summary: Scammers post other people's pet photos at a low price. Once you pay for “delivery”, they ask for more and more. Pay only after you've seen the animal.

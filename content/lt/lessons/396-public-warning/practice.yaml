@@ -17,13 +17,13 @@ check:
         why: Ne. Taip apgaulė pasieks daugiau žmonių.
       - text: Nemoku – tai sukčiai.
         right: true
-        why: Teisingai. Valstybės įspėjimas pinigų neprašo.
+        why: Teisingai. Valstybės įspėjime pinigų neprašoma.
   - question: Kaip sužinoti daugiau apie pavojų, apie kurį įspėjo telefonas?
     answers:
       - text: Įjungiu radiją ar televizorių.
         right: true
         why: Teisingai. Ten pranešama, kas vyksta ir ką daryti.
       - text: Rašau klausimą socialiniame tinkle.
-        why: Ten gali būti gandų. Geriau įjunkite radiją ar televiziją.
+        why: Ten gali būti gandų. Geriau įjunkite radiją ar televizorių.
       - text: Laukiu, kol kas nors paskambins.
         why: Ne. Gali būti, kad niekas nepaskambins.

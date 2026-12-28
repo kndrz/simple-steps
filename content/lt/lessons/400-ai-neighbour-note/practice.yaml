@@ -12,7 +12,7 @@ check:
   - question: Ką geriau įrašyti patiems, o ne DI?
     answers:
       - text: Kokie bus darbai.
-        why: Tai DI rašyti galite – be to raštelio nebus.
+        why: Tai DI rašyti galite – kitaip raštelio nebus.
       - text: Kada darbai baigsis.
         why: Tai DI rašyti galite. Kaimynai žinos, kada vėl bus tylu.
       - text: Savo telefono numerį.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Kai darbai jau baigti.
         why: Per vėlu. Raštelis turi įspėti iš anksto.
-      - text: Kelios dienos prieš darbus.
+      - text: Kelias dienas prieš darbus.
         right: true
         why: Teisingai. Kaimynai spės pasiruošti.
       - text: Pirmą darbų dieną, prieš pat gręžiant.

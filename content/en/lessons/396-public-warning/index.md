@@ -23,7 +23,7 @@ unverified: "The Samsung menu words come from a 2024 article and Google's from i
 order: 665
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "f95427147f14", practice: "514bf8d89741"}
+translatedFrom: {lang: lt, source: "c19110f5a037", practice: "255786ec7019"}
 countryChecked: [step 1 tip, step 5 tip]
 title: Your phone sounded an alarm and shows a warning? Read it to the end
 summary: The state warns every phone in an area about a storm, a flood or another danger. Read the warning and do what it says.

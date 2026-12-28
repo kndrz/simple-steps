@@ -9,7 +9,7 @@ check:
         why: Teisingai. Lipdukas būna viduje, ant sienelės ar galinėje pusėje.
       - text: Parduotuvės reklamoje.
         why: Ne. Reklamoje gali būti visai kitas modelis.
-  - question: Svetainė siūlo instrukciją, bet pirmiausia prašo įdiegti programą. Ką darote?
+  - question: Svetainėje siūloma instrukcija, bet pirmiausia prašoma įdiegti programą. Ką darote?
     answers:
       - text: Įdiegiu – kitaip negausiu.
         why: Ne. Tokia programa gali būti kenkėjiška.

@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/petscam/ask.svg
       alt: 'Telefone pokalbis su pardavėju. 1 – apibrėžta jūsų žinutė. 2 – apibrėžtas pardavėjo atsakymas, kuriame tik nuotraukos.'
-    tip: Skelbimo nuotrauką galite paieškoti internete. Randate ją kitame skelbime? Tai apgaulė.
+    tip: Skelbimo nuotraukos galite paieškoti internete. Randate ją kitame skelbime? Tai apgaulė.
   - title: Jau sumokėjote?
     kind: read
     text: |

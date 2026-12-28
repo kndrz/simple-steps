@@ -37,13 +37,13 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: 'Parašyk trumpą motyvacinį laišką. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, dirbu su skeneriu ir apskaitos programa.'
+        - me: 'Parašyk trumpą motyvacinį laišką. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa.'
         - ai: |
             Laba diena,
 
             norėčiau dirbti sandėlio pamainos vadovu. Aštuonerius metus dirbu sandėlyje, todėl gerai žinau, kaip jis veikia.
 
-            Turiu krautuvo pažymėjimą, dirbu su skeneriu ir apskaitos programa. **Esu vadovavęs dešimties žmonių komandai.**
+            Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa. **Esu vadovavęs dešimties žmonių komandai.**
 
             Norėčiau prisiimti daugiau atsakomybės ir padėti komandai dirbti sklandžiai.
 
@@ -55,7 +55,7 @@ steps:
     text: |
       „ChatGPT“ parašys laišką mūsų sugalvotam darbuotojui. Pažiūrėkite, ar nieko nepridėjo.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
-    prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, dirbu su skeneriu ir apskaitos programa.'
+    prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -68,7 +68,7 @@ steps:
     text: |
       „ChatGPT“ parašys laišką mūsų sugalvotam darbuotojui. Pažiūrėkite, ar nieko nepridėjo.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, dirbu su skeneriu ir apskaitos programa.'
+    prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
