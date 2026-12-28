@@ -21,7 +21,7 @@ level: confident
 ai-stage: create
 teaches: [ai-toast]
 uses: [copy-paste, ask-ai]
-skills: {ai-toast: Su DI parašyti tostą ar trumpą kalbą šventei}
+skills: {ai-toast: Parašyti tostą ar trumpą kalbą šventei padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
