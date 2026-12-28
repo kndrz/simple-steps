@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 466 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The phone says “Try again in 30 seconds”. Why?
+    answers:
+      - text: The code was typed wrong a few times.
+        right: true
+        why: Right. That's how the phone protects your data.
+      - text: The phone is broken.
+        why: No. It's protection, not a fault.
+      - text: Your credit has run out.
+        why: No. The wait is because of the wrong code.
+  - question: The time has run out. What do you do now?
+    answers:
+      - text: I type the code slowly, looking at each key.
+        right: true
+        why: Right. Take your time; each mistake makes the wait longer.
+      - text: I quickly try a few other codes.
+        why: No. Each mistake makes the wait longer.
+      - text: I take the phone to a repair shop.
+        why: No. The phone is fine; just type the right code.
+  - question: What happens if you keep guessing the code?
+    answers:
+      - text: The wait gets longer each time.
+        right: true
+        why: Right. So type the code slowly.
+      - text: The phone changes the code itself.
+        why: No. The code stays the same.
+      - text: The phone unlocks by itself.
+        why: No. It only unlocks with the right code.

@@ -63,7 +63,7 @@ steps:
     text: Atidarykite programėlę **Sveikata**. Viršuje paspauskite savo nuotrauką (1), tada **Medicininė kortelė** (2).
     image:
       src: media/shared/emergency/iphone-health.svg
-      alt: 'Du „iPhone“ telefonai. 1 – programos viršuje dešinėje apibrėžta apvali nuotrauka. 2 – kitame lange apibrėžta eilutė su raudona žvaigždute.'
+      alt: 'Du „iPhone“ telefonai. 1 – programėlės viršuje dešinėje apibrėžta apvali nuotrauka. 2 – kitame lange apibrėžta eilutė su raudona žvaigždute.'
       marked: [Medicininė kortelė]
       unmarked: {Sveikata: earlier}
     tip: '„Sveikata“ – balta programėlė su raudona širdele. Matote mygtuką „Pradėti“? Paspauskite jį.'

@@ -1,0 +1,29 @@
+# Check questions for lesson 457 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The computer is installing updates, and you need to go out. What do you do?
+    answers:
+      - text: I leave it on, with the charger plugged in.
+        right: true
+        why: Right. The updates will install without you.
+      - text: I turn it off with the button.
+        why: No. The screen asks you not to turn it off; let the updates install.
+      - text: I unplug the charger so it doesn't get hot.
+        why: No. The charger keeps the battery from running out.
+  - question: An hour ago the screen said 40%; now it says 65%. What does that mean?
+    answers:
+      - text: The updates are installing; I keep waiting.
+        right: true
+        why: Right. The percentage is going up, so it's working.
+      - text: The computer is stuck; I turn it off.
+        why: No. The percentage is moving; the updates are installing.
+      - text: Something's broken; I call a repair person.
+        why: No. All is well; the percentage is going up.
+  - question: The percentage hasn't moved for three hours. What do you do?
+    answers:
+      - text: I turn the computer off with the power button, then on again.
+        right: true
+        why: Right. After that long, that's what to do.
+      - text: I pull out all the cables and take the computer back to the shop.
+        why: No. First turn the computer off and on again; that's often enough.
+      - text: I wait another week.
+        why: No. No need to wait that long; turn the computer off and on again.

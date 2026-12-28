@@ -1,0 +1,29 @@
+# Check questions for lesson 449 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The computer turned off while you were writing a letter in Word. What do you do first?
+    answers:
+      - text: I open Word and look for the saved copy.
+        right: true
+        why: Right. Word saves a copy by itself every few minutes.
+      - text: I write the whole letter again, from the first line.
+        why: Not yet. Look for the copy first; it may still be there.
+      - text: I look for the letter in the computer's Recycle Bin.
+        why: No. A document that was never saved doesn't go to the Recycle Bin.
+  - question: On the left, Word shows two saved copies, from 10:15 and 10:40. Which one do you open?
+    answers:
+      - text: The one from 10:40.
+        right: true
+        why: Right. The newest has most of your text.
+      - text: The one from 10:15.
+        why: No. The older one lacks what you wrote later.
+      - text: Neither; they aren't real.
+        why: No. They're real copies that Word saved.
+  - question: How do you stop the whole text from vanishing if Word closes?
+    answers:
+      - text: Save the document as soon as you start writing.
+        right: true
+        why: Right. Then save it again now and then.
+      - text: Write only short documents, a page at most.
+        why: No. A short one can close too.
+      - text: Never turn the computer off at all.
+        why: No. It can turn off by itself.
