@@ -831,7 +831,7 @@ function setUp(root: HTMLElement) {
   const memory = `try:${[...document.querySelectorAll('[data-try]')].indexOf(root)}`;
   function remember() {
     const all = parts();
-    const end = keep();
+    const end = ended ?? keep();
     const saved = {
       state: end.state,
       picked: end.picked,
