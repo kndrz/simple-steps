@@ -5,16 +5,16 @@ check:
       - text: Įrašau vaistus į sąrašą.
         right: true
         why: DI nežino, ką vartojate, todėl tai pridedate patys.
-      - text: Važiuoju be jų – DI geriau žino.
-        why: DI sąrašas – tik pagalba, ne gydytojo nurodymas.
+      - text: Važiuoju be jų – nusipirksiu vietoje.
+        why: Vietoje savo vaistų galite negauti. Įrašykite juos į sąrašą.
       - text: Prašau DI atspėti, kokius vaistus vartoju.
         why: DI to negali žinoti.
   - question: Ką verta parašyti DI, kad sąrašas tiktų jūsų kelionei?
     answers:
       - text: Tik žodį „kelionė“ ir nieko daugiau.
-        why: Per mažai. DI sudarys bendrą sąrašą, kuris gali netikti.
-      - text: Savo banko kortelės numerį.
-        why: Tokių duomenų DI rašyti nereikia.
+        why: Iš vieno žodžio DI sudarys bendrą sąrašą, kuris gali netikti.
+      - text: Visų keleivių vardus ir pavardes.
+        why: Sąrašui vardų nereikia. Užtenka parašyti, kiek žmonių keliauja.
       - text: Kur, kada ir kiek dienų keliausite.
         right: true
         why: Nuo to priklauso drabužiai ir daiktai.

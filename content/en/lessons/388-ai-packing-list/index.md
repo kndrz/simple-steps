@@ -8,13 +8,17 @@
 #   airline's website, not with AI. Nobody has sent these requests to ChatGPT; the answer may differ from the example in
 #   step 1.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/), with lesson 280's alt texts.
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out);
+#   the first sign under an answer copies it (two sheets), see the header of lesson 07 (read live 2026-12-24).
+# 2026-12-28, after walking the lesson in order: step 1 no longer repeats the label of the example; the tips say how
+#   to copy the list; the check has more likely wrong answers.
 id: 388-ai-packing-list
 status: published
 unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real screen what kind of list the AI makes"
 order: 657
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "7e90447d0532", practice: "64bc7176b87e"}
+translatedFrom: {lang: lt, source: "5de88cd425c6", practice: "201ffc855674"}
 title: Getting ready for a trip? AI makes a list of what to take
 summary: Tell AI where, when and for how many days you're going. It makes a list by groups. Look it over and add what AI couldn't know.
 minutes: 4
@@ -34,7 +38,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: a weekend by the sea'
     kind: read
-    text: We made up this chat; the AI may answer differently. The list follows your words. But AI doesn't know which medicines you take every day. Add those yourself.
+    text: AI doesn't know which medicines you take every day, so it listed only general ones. Add your own yourself.
     example:
       app: An example we made up
       turns:
@@ -77,7 +81,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 – a short request typed in the box, 2 – the round button with an arrow.'
-    tip: Want to keep the list? Copy it into your phone's notes.
+    tip: Want to keep the list? Under the answer, press the two sheets and paste it into your phone's notes.
   - title: Ask for a change
     kind: do
     only: [windows, mac, chromebook]
@@ -86,7 +90,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 – a short request typed in the box, 2 – the round button with an arrow.'
-    tip: Want to print the list? Copy it into a document.
+    tip: Want to print the list? Under the answer, press the two sheets and paste it into a document.
   - title: Now your own trip
     kind: do
     only: [android, iphone]
