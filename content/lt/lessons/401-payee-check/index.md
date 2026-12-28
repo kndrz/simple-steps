@@ -26,7 +26,7 @@ recipe: stay-safe
 level: everyday
 teaches: [payee-check]
 uses: [spot-scam]
-skills: {payee-check: Suprasti banko gavėjo patikrinimą}
+skills: {payee-check: Suprasti gavėjo patikrinimą banke}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Prieš pervedimą bankas palygina gavėjo vardą su sąskaitos numeriu.
@@ -48,7 +48,7 @@ steps:
     text: Sutampa (1) – galite tęsti. Beveik sutampa (2) – bankas parodo tikrą vardą, palyginkite. Nesutampa (3) – sustokite. Patikrinti nepavyko (4) – įsitikinkite kitu būdu, kam mokate.
     image:
       src: media/shared/payee/results.svg
-      alt: 'Keturios atsakymų eilutės viena po kita. 1 – žalia, su varnele. 2 – geltona, su bangelių ženklu, o prie antros eilutės – žmogaus ženklas. 3 – rausva, su raudonu kryžiuku. 4 – pilka, su klaustuku.'
+      alt: 'Keturios atsakymų eilutės viena po kita. 1 – žalia, su varnele. 2 – geltona, su bangelių ženklu, o prie antros jos eilutės – žmogaus ženklas. 3 – rausva, su raudonu kryžiuku. 4 – pilka, su klaustuku.'
   - title: Ką darote?
     kind: read
     text: |

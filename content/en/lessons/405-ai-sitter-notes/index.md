@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 674
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "e34312b08883", practice: "5dfd12655116"}
+translatedFrom: {lang: lt, source: "df1c89398f29", practice: "6bb4d07fbc2d"}
 title: A neighbour feeds the cat and waters the plants? AI writes the notes
 summary: Tell AI what needs doing, and when, while you're away. It puts it all into clear notes. Give the door code in person.
 minutes: 3

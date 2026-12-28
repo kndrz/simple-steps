@@ -4,9 +4,9 @@ check:
     answers:
       - text: Palieku – katė nesupyks.
         why: Ne. Katė gaus per daug ėdalo.
-      - text: Pataisau atmintinėje.
+      - text: Pataisau atmintinę.
         right: true
-        why: Teisingai. Atmintinėje turi būti tikri laikai.
+        why: Teisingai. Atmintinėje turi būti parašyta, kiek kartų katė ėda iš tikrųjų.
       - text: Ištrinu visą atmintinę.
         why: Nereikia. Užtenka pataisyti vieną eilutę.
   - question: Ko geriau DI nerašyti?

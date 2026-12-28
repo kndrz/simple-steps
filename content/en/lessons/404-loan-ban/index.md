@@ -24,7 +24,7 @@ order: 673
 group: safe
 reviewed: 2026-12-28
 countryChecked: [short 2, step 1 tip, step 3 open, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "ab12a1f956ef", practice: "e5571d6c15df"}
+translatedFrom: {lang: lt, source: "5a5ba5044fda", practice: "e5571d6c15df"}
 title: Not planning to borrow? Stop anyone taking a loan in your name
 summary: Sign up to a special register, and scammers can't take out a loan in your name. If you need a loan yourself, you take your name off.
 minutes: 4

@@ -21,7 +21,7 @@ level: confident
 ai-stage: create
 teaches: [ai-sitter-notes]
 uses: [copy-paste, ask-ai]
-skills: {ai-sitter-notes: Parašyti atmintinę namų prižiūrėtojui padedant DI}
+skills: {ai-sitter-notes: Parašyti namų prižiūrėtojui atmintinę padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.

@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/creditstop/what.svg
       alt: 'Kairėje – žmonių sąrašas. 1 – apibrėžta eilutė su nuotrauka ir spyna. Rodyklė į dešinę. Dešinėje – telefonas su suma 1000. 2 – apibrėžtas rausvas pranešimas su raudonu kryžiuku.'
-    tip: Lietuvoje sąrašą tvarko Lietuvos bankas. Jis galioja vartojimo kreditams, lizingui ir kredito kortelėms, bet ne būsto paskoloms.
+    tip: Lietuvoje sąrašą tvarko Lietuvos bankas. Sąrašas galioja vartojimo kreditams, lizingui ir kredito kortelėms, bet ne būsto paskoloms.
   - title: Ką darote?
     kind: read
     text: |
@@ -59,7 +59,7 @@ steps:
     compare:
       - text: Nieko nedaryti – gal dokumentu niekas nepasinaudos
         good: false
-        why: Su jūsų duomenimis sukčiai gali bandyti paimti paskolą. Sužinotumėte tik tada, kai reikėtų ją grąžinti.
+        why: Turėdami jūsų duomenis, sukčiai gali bandyti paimti paskolą. Sužinotumėte tik tada, kai reikėtų ją grąžinti.
       - text: Pranešti, kad dokumentas pamestas, ir įsirašyti į sąrašą
         good: true
         why: Tinka. Paskolos jūsų vardu niekas negaus.
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
-    tip: Lietuvos banko puslapyje paspauskite nuorodą „elektroninius valdžios vartus“. Įsirašyti galima ir atvykus į Lietuvos banką Vilniuje arba atsiuntus prašymą paštu.
+    tip: Lietuvos banko puslapyje paspauskite nuorodą „elektroninius valdžios vartus“. Įsirašyti galima ir atvykus į Lietuvos banką Vilniuje arba nusiuntus prašymą paštu.
   - title: Pateikite prašymą
     kind: do
     away: true
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/creditstop/form.svg
       alt: 'Svetainė naršyklėje. 1 – apibrėžta forma: du laukeliai, išskleidžiamas laukelis su skaičiumi 2 ir pažymėtas langelis. 2 – apibrėžtas mėlynas mygtukas. Dešinėje – didelis spynos ženklas.'
-    tip: Galite nurodyti, kiek laiko būsite sąraše. Nenurodžius – 2 metus.
+    tip: Galite nurodyti, kiek laiko būsite sąraše. Nenurodę būsite sąraše 2 metus.
   - title: Prireikus paskolos
     kind: read
     text: |
