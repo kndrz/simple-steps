@@ -13,7 +13,7 @@ check:
         why: Jis veda prie mygtuko, kuris programą vis tiek paleidžia.
       - text: Išjungiu kompiuterio apsaugą.
         why: Tada kompiuteris nebeįspės ir apie kitas pavojingas programas.
-  - question: Laiške rašoma: kompiuteris įspės, bet programą vis tiek paleiskite. Kas tai?
+  - question: 'Laiške rašoma: „Kompiuteris įspės, bet programą vis tiek paleiskite.“ Kas tai?'
     answers:
       - text: Sukčių gudrybė.
         right: true
