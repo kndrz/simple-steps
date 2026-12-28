@@ -7,6 +7,9 @@
 #   „Paklauskite dar“; pliuso meniu ir „iPhone“ žodžiai – kaip 6 ir 12 pamokose.
 # - 1 žingsnio pokalbis – pavyzdys, parašytas iš anksto (chatgpt.com iš šios aplinkos nepasiekiamas), todėl
 #   žingsnis taip ir sako: „Pavyzdys: taip DI gali atsakyti“. 2 žingsnis – 12 pamokos įklijavimo Do blokas su ta etikete. Etiketės tekstas išgalvotas, be prekės ženklo.
+# - 2026-12-28, perėjus pamoką naujoko akimis: 3 žingsnio tip pasako, ką daryti pasiekus dienos ribą (kaip 6 pamokoje:
+#   be paskyros per dieną priimamos tik kelios nuotraukos). help.openai.com iš šios aplinkos neatsidaro, todėl
+#   „ChatGPT“ mygtukų vardai lieka tokie, kokie perskaityti 2026-12-24.
 # Paveikslėliai – „ChatGPT“ telefono naršyklėje piešiniai (public/media/shared/chatgpt/), bendri visoms kalboms.
 id: 40-translate-photo
 status: published
@@ -73,7 +76,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai.
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
   - title: Pridėkite nuotrauką
     kind: do
     only: [iphone]
@@ -86,7 +89,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai.
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
   - title: Paklauskite dar
     kind: do
     text: |
