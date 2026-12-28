@@ -1,0 +1,33 @@
+# Check yourself for lesson 465 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: A shop's program sends notifications about discounts every hour. What do you do?
+    answers:
+      - text: Turn off just its notifications.
+        right: true
+        why: The other programs still tell you what matters.
+      - text: Turn off all notifications.
+        why: Then you'll miss the important reminders too.
+      - text: Delete every program.
+        why: No need. Turning off one program's notifications is enough.
+  - question: Where on a Windows computer do you find the switches for apps' notifications?
+    answers:
+      - text: Settings › System › Notifications.
+        right: true
+        why: There every program has its own switch.
+      - text: Settings › Time & language.
+        why: That's where you set the clock and the language, not notifications.
+      - text: Settings › Accounts.
+        why: That's where you manage accounts, not notifications.
+  - question: On the notifications page you see switches like the ones in the picture. Which do you click to silence the second program?
+    image:
+      src: media/shared/compnotif/windows-off.svg
+      alt: 'The notifications page with four app lines, each with its switch on. 1: the switch on the second line is circled.'
+    answers:
+      - text: The one marked 1.
+        right: true
+        why: It turns off just that program's notifications.
+      - text: The big switch at the top.
+        why: It would turn off every program's notifications.
+      - text: All of them, one by one.
+        why: Then the programs whose notifications you need would go quiet too.

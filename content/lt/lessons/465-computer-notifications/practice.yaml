@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 465 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Parduotuvės programa kas valandą siunčia nuolaidų pranešimus. Ką darote?
+    answers:
+      - text: Išjungiu tik jos pranešimus.
+        right: true
+        why: Kitos programos ir toliau praneš, kas svarbu.
+      - text: Išjungiu visus pranešimus.
+        why: Tada praleisite ir svarbius priminimus.
+      - text: Ištrinu visas programas.
+        why: Nereikia. Užtenka išjungti vienos programos pranešimus.
+  - question: Kur „Windows“ kompiuteryje rasite programų pranešimų jungiklius?
+    answers:
+      - text: „Parametrai“ › „Sistema“ › „Pranešimai“.
+        right: true
+        why: Ten kiekviena programa turi savo jungiklį.
+      - text: „Parametrai“ › „Laikas ir kalba“.
+        why: Ten nustatomas laikrodis ir kalba, ne pranešimai.
+      - text: „Parametrai“ › „Paskyros“.
+        why: Ten tvarkomos paskyros, ne pranešimai.
+  - question: Pranešimų puslapyje matote jungiklius, kaip paveikslėlyje. Kurį spustelėsite, kad nutildytumėte antrą programą?
+    image:
+      src: media/shared/compnotif/windows-off.svg
+      alt: 'Pranešimų puslapis su keturiomis programų eilutėmis, kiekviena su įjungtu jungikliu. 1 – apibrėžtas antros eilutės jungiklis.'
+    answers:
+      - text: Pažymėtą skaičiumi 1.
+        right: true
+        why: Jis išjungs tik tos programos pranešimus.
+      - text: Didįjį jungiklį viršuje.
+        why: Jis išjungtų visų programų pranešimus.
+      - text: Visus iš eilės.
+        why: Tada nutiltų ir tos programos, kurių pranešimų jums reikia.
