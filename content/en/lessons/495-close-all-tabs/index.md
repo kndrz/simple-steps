@@ -22,7 +22,7 @@ unverified: "nobody has seen Safari's All Tabs line (iOS 26's compact bar) on a 
 order: 764
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "b1c67f95d82c", practice: "04e9c36af150"}
+translatedFrom: {lang: lt, source: "7244652056cb", practice: "a4a177760258"}
 title: Dozens of open tabs on your phone? Close them all at once
 summary: Dozens of tabs have piled up in the browser, and you can't find the one you need? Close them all at once; the websites don't go anywhere, and you can open them again when you need them.
 minutes: 2

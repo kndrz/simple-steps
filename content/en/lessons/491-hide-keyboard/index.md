@@ -25,7 +25,7 @@ status: published
 order: 760
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1b2a8d7c912f", practice: "0e7360b2781a"}
+translatedFrom: {lang: lt, source: "1b2a8d7c912f", practice: "d417dbc30b23"}
 title: The keyboard covers the button you need? Hide it
 summary: Filling in a form on your phone, and the keyboard covers the button you need to press? Hide it; what you typed stays, and the button shows again.
 minutes: 2

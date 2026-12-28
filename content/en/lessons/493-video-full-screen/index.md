@@ -18,7 +18,7 @@ status: published
 order: 762
 group: services
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "e8a66bba333f", practice: "62dcfb575eec"}
+translatedFrom: {lang: lt, source: "e8a66bba333f", practice: "60b7b4d6edbd"}
 title: A video too small on your phone? Watch it full screen
 summary: A YouTube video fills only the top of the screen? Press the picture, then the four-corners sign, and turn the phone sideways; the picture fills the whole screen.
 minutes: 2

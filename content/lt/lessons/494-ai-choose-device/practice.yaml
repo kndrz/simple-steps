@@ -3,17 +3,17 @@
 check:
   - question: Ką verta parašyti DI, kad pasiūlymai tiktų jums?
     answers:
-      - text: Kam naudosiu ir kiek galiu išleisti.
+      - text: Kam naudosiu įrenginį ir kiek galiu išleisti.
         right: true
         why: Teisingai. Tada DI pasiūlys, kas tinka būtent jums.
       - text: Savo vardą ir adresą.
         why: Ne. Pasiūlymams jų nereikia – nerašykite.
       - text: Tik žodžius „geriausias telefonas“.
-        why: Taip gausite brangiausius. Parašykite, kam naudosite ir kiek galite išleisti.
+        why: Taip gausite brangiausius. Parašykite, kam naudosite telefoną ir kiek galite išleisti.
   - question: DI pasiūlė telefoną, bet parduotuvėje tokio nėra. Ką darote?
     answers:
       - text: Užsisakau jį iš nežinomos svetainės.
-        why: Neskubėkite. Nežinomoje svetainėje lengva pakliūti sukčiams.
+        why: Neskubėkite. Nežinomoje svetainėje lengva pakliūti į sukčių rankas.
       - text: Prašau pardavėjo panašaus arba vėl klausiu DI.
         right: true
         why: Teisingai. DI gali nežinoti naujausių modelių.
@@ -25,6 +25,6 @@ check:
         why: Neskubėkite. Pirma patikrinkite kainą ir pažiūrėkite jį parduotuvėje.
       - text: Perku pigiausią iš trijų internetu.
         why: Ne. Pigiausias nebūtinai tinka – pažiūrėkite, kuo jie skiriasi.
-      - text: Patikrinu kainą ir pažiūriu parduotuvėje.
+      - text: Patikrinu kainą ir pažiūriu kompiuterį parduotuvėje.
         right: true
         why: Teisingai. Renkatės jūs – DI tik padeda.

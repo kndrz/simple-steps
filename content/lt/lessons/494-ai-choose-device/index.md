@@ -42,7 +42,7 @@ steps:
             - B – geriausia kamera iš trijų; akumuliatoriaus užtenka maždaug dienai.
             - C – mažas ir lengvas; ekranas mažesnis.
             Parduotuvėje patikrinkite kainą ir tai, ar telefonas patogus rankoje.
-  - title: Išbandykite mūsų poreikius
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -56,7 +56,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašoma prisijungti? Užteks nemokamos paskyros.
-  - title: Išbandykite mūsų poreikius
+  - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

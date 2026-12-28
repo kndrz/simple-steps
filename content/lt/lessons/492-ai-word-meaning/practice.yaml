@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 492 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kodėl DI verta įklijuoti visą sakinį, o ne vieną žodį?
+  - question: Kodėl klausiant DI verta įklijuoti visą sakinį, o ne vieną žodį?
     answers:
       - text: Iš sakinio DI supras, kuri reikšmė tinka.
         right: true
@@ -21,7 +21,7 @@ check:
         why: Tai nepadės – tekstas vis tiek bus išsiųstas. Ištrinkite juos.
   - question: DI paaiškino, bet vis tiek neaišku. Ką darote?
     answers:
-      - text: Uždarau – DI čia nepadės.
+      - text: Uždarau puslapį – DI čia nepadės.
         why: Ne. Paprašykite paaiškinti paprasčiau – DI paaiškins kitaip.
       - text: Klausiu to paties tais pačiais žodžiais.
         why: Gausite panašų atsakymą. Paprašykite paaiškinti paprasčiau.

@@ -18,7 +18,7 @@ check:
         why: Ne. Pasislėpė tik klaviatūra – tekstas liko.
       - text: Taip, liko laukelyje.
         right: true
-        why: Teisingai. Paslėpus klaviatūrą, niekas neištrinama.
+        why: Teisingai. Paslėpus klaviatūrą, nieko neištrinama.
       - text: Ne, viskas išsiųsta.
         why: Ne. Išsiunčiama tik tada, kai paspaudžiate mygtuką.
   - question: Klaviatūrą paslėpėte, bet reikia pataisyti vieną raidę. Ką darote?

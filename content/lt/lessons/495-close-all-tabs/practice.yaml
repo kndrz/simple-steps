@@ -14,10 +14,10 @@ check:
       - text: Ji liks atidaryta.
         why: Ne. Užsidaro visi skirtukai, ir šis taip pat.
       - text: Ji bus ištrinta.
-        why: Ne. Pamoka niekur nedings – grįšite per skiltį „Mano pažanga“.
+        why: Ne. Pamoka niekur nedings – grįšite per puslapį „Mano pažanga“.
       - text: Ji irgi užsidarys.
         right: true
-        why: Teisingai. Grįžti galėsite per skiltį „Mano pažanga“.
+        why: Teisingai. Grįžti galėsite per puslapį „Mano pažanga“.
   - question: Skirtukus uždarėte, o reikia vakar matyto recepto. Kur jo ieškote?
     answers:
       - text: Naršyklės istorijoje.

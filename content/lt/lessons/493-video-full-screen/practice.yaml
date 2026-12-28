@@ -24,7 +24,7 @@ check:
   - question: Baigėte žiūrėti per visą ekraną. Kaip grįžti prie sąrašo?
     answers:
       - text: Uždarau „YouTube“ programėlę ir atidarau iš naujo.
-        why: Nereikia. Užtenka išeiti iš viso ekrano.
+        why: Nereikia. Užtenka išeiti iš viso ekrano režimo.
       - text: Paspaudžiu garso mygtuką.
         why: Ne. Juo tik pakeisite garsą.
       - text: Perbraukiu per vaizdą žemyn.

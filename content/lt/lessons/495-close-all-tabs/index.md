@@ -36,8 +36,8 @@ skills: {close-all-tabs: Uždaryti visus skirtukus telefone}
 platforms: [android, iphone]
 short:
   - '„Android“ telefone („Chrome“): paspauskite kvadratėlį su skaičiumi, tris taškus ir „Uždaryti visus skirtukus“.'
-  - '„iPhone“ telefone („Safari“): atidarykite skirtukus, palaikykite pirštą ant varnelės ir paspauskite „Uždaryti visus skirtukus“.'
-  - Užsidarys ir šios pamokos skirtukas. Į pamoką grįšite per skiltį „Mano pažanga“.
+  - '„iPhone“ telefone („Safari“): atidarykite skirtukų sąrašą, palaikykite pirštą ant varnelės ir paspauskite „Uždaryti visus skirtukus“.'
+  - Užsidarys ir šios pamokos skirtukas. Į pamoką grįšite per puslapį „Mano pažanga“.
   - Prireikė svetainės? Ją rasite naršyklės istorijoje.
 steps:
   - title: Ką darote?
@@ -70,7 +70,7 @@ steps:
       alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžti trys taškai viršuje dešinėje. Dešinėje 2 – atsidariusiame meniu apibrėžta eilutė su kryžiuku.'
       marked: [Uždaryti visus skirtukus]
     tip: Ekrane klausiama, ar tikrai? Patvirtinkite.
-    warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per skiltį „Mano pažanga“.
+    warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per puslapį „Mano pažanga“.
   - title: Atidarykite skirtukų sąrašą
     kind: do
     only: [iphone]
@@ -90,6 +90,6 @@ steps:
       alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžta mėlyna varnelė, šalia jos pirštas. Dešinėje 2 – virš varnelės apibrėžta raudona eilutė su kryžiuku.'
       marked: [Uždaryti visus skirtukus]
     tip: Vietoj varnelės – užrašas „Atlikta“? Palaikykite pirštą ant jo. Ekrane klausiama, ar tikrai? Patvirtinkite.
-    warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per skiltį „Mano pažanga“.
+    warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per puslapį „Mano pažanga“.
 ---
 Prireikė uždarytos svetainės? Ją rasite istorijoje – tai rodo pamoka [„Matėte puslapį prieš kelias dienas? Raskite jį istorijoje“](lesson:328-browser-history).
