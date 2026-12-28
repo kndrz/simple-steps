@@ -40,7 +40,7 @@ steps:
         why: Tokiose svetainėse daug reklamų, o kai kurios stotys neveikia.
         good: false
       - text: Atidarau pačios stoties svetainę
-        why: Gerai. Savo svetainėje stotis transliuoja nemokamai.
+        why: Tinka. Savo svetainėje stotis transliuoja nemokamai.
         good: true
   - title: Raskite stoties svetainę
     kind: do

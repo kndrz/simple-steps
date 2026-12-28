@@ -41,7 +41,7 @@ steps:
         why: Tokia paieška rodo daugiau reklamų, o tarp rezultatų būna ir sukčių svetainių.
         good: false
       - text: Grąžinu „Google“ paiešką
-        why: Gerai. Užtruks minutę, o paieška vėl bus įprasta.
+        why: Tinka. Užtruks minutę, o paieška vėl bus įprasta.
         good: true
   - title: Atidarykite nustatymus
     kind: do

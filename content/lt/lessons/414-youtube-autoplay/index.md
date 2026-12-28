@@ -41,7 +41,7 @@ steps:
         why: Įrašai eina vienas po kito ir tada, kai nežiūrite. Eikvojami duomenys ir akumuliatorius.
         good: false
       - text: Išjungiu automatinį paleidimą
-        why: Gerai. Vaizdo įrašas pasibaigs ir sustos.
+        why: Tinka. Vaizdo įrašas pasibaigs ir sustos.
         good: true
   - title: Atidarykite vaizdo įrašą
     kind: do
