@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 341 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your message to your daughter has two grey ticks. What does that mean?
+    answers:
+      - text: She has read it and will answer later.
+        why: No. A message that's been read has two blue ticks.
+      - text: It's on her phone, but not read yet.
+        right: true
+        why: Right. When she reads it, the ticks turn blue.
+      - text: It hasn't been sent yet and is waiting for the internet.
+        why: No. One tick already means it's been sent.
+  - question: In the “Family” group, your message has two blue ticks. What does that mean?
+    answers:
+      - text: At least one member of the group has read it.
+        why: No. In a group the ticks turn blue once everyone has read it.
+      - text: Everyone in the group has read it.
+        right: true
+        why: Right. The message info shows who read it and when.
+      - text: It reached everyone's phone, but nobody has read it.
+        why: No. That would be two grey ticks.
+  - question: Your message has had one grey tick all day. What's most likely?
+    answers:
+      - text: They've read it but aren't answering.
+        why: No. A message that's been read has two blue ticks.
+      - text: Their phone is off or has no internet.
+        right: true
+        why: Right. Once it's online, a second tick appears.
+      - text: The message got lost and needs sending again.
+        why: No. It arrives once their phone is online.
