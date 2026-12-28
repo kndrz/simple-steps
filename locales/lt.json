@@ -553,7 +553,7 @@
     "listStarted": "Pradėtos",
     "listDone": "Baigtos",
     "listNew": "Dar nepradėtos",
-    "showNew": "Rodyti dar nepradėtas pamokas",
+    "showNew": "Rodyti sąrašą ({n})",
     "onDevice": "Jūsų pažanga išsaugota šiame įrenginyje, šioje naršyklėje. Paskyros nereikia. Naršyklė „Safari“ („iPhone“, „Mac“) ją gali ištrinti, jei svetainės neatidarote ilgiau nei savaitę.",
     "notKept": "Ši naršyklė jūsų pažangos neišsaugo. Pamokos veikia ir taip, tik kitą kartą savo pamoką susiraskite sąraše.",
     "otherDevice": "Tęsti kitame įrenginyje",

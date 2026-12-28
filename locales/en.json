@@ -553,7 +553,7 @@
     "listStarted": "Started",
     "listDone": "Finished",
     "listNew": "Not started yet",
-    "showNew": "Show the lessons not started yet",
+    "showNew": "Show the list ({n})",
     "onDevice": "Your progress is saved on this device, in this browser. You don't need an account. Safari on an iPhone or Mac can delete it after a week without a visit.",
     "notKept": "This browser does not save your progress. The lessons work all the same. Next time, find your lesson in the list.",
     "otherDevice": "Continue on another device",
