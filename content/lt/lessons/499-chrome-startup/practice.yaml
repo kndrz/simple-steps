@@ -15,7 +15,7 @@ check:
       src: media/shared/chromestart/specific-page.svg
       alt: 'Kompiuteryje – naršyklės nustatymai su trimis apskritais pasirinkimais. Pažymėtas trečiasis.'
     answers:
-      - text: „Atidarykite konkretų puslapį ar puslapių rinkinį“.
+      - text: „Atidaryti konkretų puslapį ar puslapių rinkinį“.
         why: Būtent taip ir atsidaro keistas puslapis. Rinkitės „Atidaryti naujo skirtuko puslapį“.
       - text: „Atidaryti naujo skirtuko puslapį“.
         right: true
