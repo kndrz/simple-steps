@@ -40,7 +40,7 @@ uses: [screenshot, ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
   - Įstrigote svetainėje ar programėlėje? Padarykite to ekrano kopiją.
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Telefone ten spauskite **+** ir pasirinkite kopiją, kompiuteryje ją įklijuokite.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Telefone ten paspauskite **+** ir pasirinkite kopiją, kompiuteryje ją įklijuokite.
   - 'Parašykite, ką norite padaryti, ir paklauskite: „Ką spausti? Sakyk po vieną žingsnį.“'
   - DI nurodė mygtuką, kurio nėra? Parašykite jam tai ir nusiųskite naują kopiją.
   - Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
@@ -88,7 +88,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: Meniu atrodo kitaip? Spauskite eilutę, kurioje minimos nuotraukos. Prašoma prisijungti? Tinka nemokama paskyra.
+    tip: Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos. Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Parodykite ją DI
     kind: do
     sensitive: false
@@ -102,7 +102,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: Meniu atrodo kitaip? Spauskite eilutę, kurioje minimos nuotraukos. Prašoma prisijungti? Tinka nemokama paskyra.
+    tip: Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos. Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Parodykite ją DI
     kind: do
     sensitive: false

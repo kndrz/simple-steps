@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
-    tip: Tekstas laiške ar kitoje programėlėje? Pirma įklijuokite prašymą. Tada laiške ar toje programėlėje palaikykite pirštą ant teksto, patempkite žymeklius iki jo pradžios ir galo ir spauskite **Kopijuoti**. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
+    tip: Tekstas laiške ar kitoje programėlėje? Pirma įklijuokite prašymą. Tada laiške ar toje programėlėje palaikykite pirštą ant teksto, patempkite žymeklius iki jo pradžios ir galo ir paspauskite **Kopijuoti**. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
   - title: Dabar – jūsų tekstas
     kind: do
     only: [windows, mac, chromebook]

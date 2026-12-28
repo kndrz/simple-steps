@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Skaičiuotuve spauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
+    tip: 'Skaičiuotuve paspauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
   - title: Dabar – jūsų išmatavimai
     kind: do
     only: [windows, mac, chromebook]
@@ -113,6 +113,6 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Skaičiuotuve spauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
+    tip: 'Skaičiuotuve paspauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
 ---
 Taip pat galite paklausti apie dažus, laminatą ar trinkeles. Parašykite, kiek kvadratinių metrų nudažo litras dažų ar padengia viena pakuotė – tai parašyta ant pakuotės. DI gali suklysti, todėl skaičius patikrinkite skaičiuotuvu, o abejodami paklauskite ir pardavėjo.
