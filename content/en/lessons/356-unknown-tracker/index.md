@@ -17,7 +17,7 @@
 id: 356-unknown-tracker
 status: published
 unverified: "the iPhone alert and its buttons not seen on a real phone; the Android screens are drawn from Google's help"
-translatedFrom: {lang: lt, source: "3c1a673f54a9", practice: "45fb226d3703"}
+translatedFrom: {lang: lt, source: "d88630effc5c", practice: "45fb226d3703"}
 countryChecked: [short 4, step 1 warning]
 order: 625
 group: safe

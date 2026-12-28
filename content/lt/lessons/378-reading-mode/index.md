@@ -31,7 +31,7 @@ skills: {reading-mode: Atidaryti puslapį skaitymo režimu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Skaitymo režimas rodo tik puslapio tekstą – be reklamų, vaizdo įrašų ir iššokančių langų.
-  - Kompiuteryje „Chrome“ – dešiniuoju pelės klavišu spustelėkite puslapį ir pasirinkite „Atidaryti skaitymo režimu“.
+  - Kompiuteryje „Chrome“ – dešiniuoju pelės mygtuku spustelėkite puslapį ir pasirinkite „Atidaryti skaitymo režimu“.
   - „Android“ telefone „Chrome“ – trys taškai, tada „Rodyti skaitymo režimą“.
   - „iPhone“ „Safari“ – puslapio meniu mygtukas šalia adreso, tada „Rodyti skaityklę“.
   - Geriausiai jis veikia receptuose, naujienose ir straipsniuose.
@@ -59,7 +59,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Atidarykite puslapį „Chrome“ naršyklėje. Dešiniuoju pelės klavišu spustelėkite tekstą (1) ir pasirinkite **Atidaryti skaitymo režimu** (2).
+    text: Atidarykite puslapį „Chrome“ naršyklėje. Dešiniuoju pelės mygtuku spustelėkite tekstą (1) ir pasirinkite **Atidaryti skaitymo režimu** (2).
     image:
       src: media/shared/reader/menu-computer.svg
       alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžta pelės rodyklė ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'

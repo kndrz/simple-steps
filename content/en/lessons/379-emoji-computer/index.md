@@ -12,7 +12,7 @@
 #   (media/shared/emojipc/).
 id: 379-emoji-computer
 status: published
-translatedFrom: {lang: lt, source: "eede258a53e5", practice: "90390dafe037"}
+translatedFrom: {lang: lt, source: "063166c91e61", practice: "90390dafe037"}
 order: 648
 group: device
 reviewed: 2026-12-28

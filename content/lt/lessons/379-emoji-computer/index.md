@@ -1,6 +1,6 @@
 ---
 # Kompiuterio pamoka: šypsenėlės (jaustukai) kompiuteryje – „Windows“ klavišas ir taškas, „Mac“ Fn (gaublio) klavišas
-#   ir E, „Chromebook“ – dešinysis pelės klavišas › „Jaustukai“. Ne mokinio tekstas.
+#   ir E, „Chromebook“ – dešinysis pelės mygtukas › „Jaustukai“. Ne mokinio tekstas.
 # Kodėl ši pamoka: 309 pamoka rodo šypsenėlių mygtuką telefono klaviatūroje; kompiuteryje tokio mygtuko nėra, todėl
 #   žmonės rašo „:)“ arba kopijuoja šypsenėles iš interneto.
 # Faktai (skaityta 2026-12-28):
@@ -8,7 +8,7 @@
 #   emoji keyboard appears.“; „Select an emoji with the mouse“.
 # - „Apple“ „Mac“ vadovas mchlp1560 (macOS 27): „Press Fn/[the Globe key]-E, or choose Edit > Emoji & Symbols.“
 #   (macOS lietuviškai neišverstas.)
-# - „ChromeOS“ pagalba 14156232 (lietuviškai): „Dešiniuoju pelės klavišu spustelėkite teksto lauką ir pasirinkite
+# - „ChromeOS“ pagalba 14156232 (lietuviškai): „Dešiniuoju pelės mygtuku spustelėkite teksto lauką ir pasirinkite
 #   Jaustukai“; „Taip pat galite paspausti paieškos + Shift + tarpo klavišus“.
 # Laukelis „Pabandykite čia“ leidžia išbandyti klavišus pačiame puslapyje. Paveikslėliai – piešiniai be žodžių
 #   (media/shared/emojipc/).
@@ -18,7 +18,7 @@ order: 648
 group: device
 reviewed: 2026-12-28
 title: Šypsenėlė laiške kompiuteryje? Užtenka dviejų klavišų
-summary: Kompiuteryje šypsenėlių langą atidaro klavišų derinys – „Windows“ klavišas ir taškas, „Mac“ – Fn ir E. „Chromebook“ kompiuteryje užtenka dešiniojo pelės klavišo.
+summary: Kompiuteryje šypsenėlių langą atidaro klavišų derinys – „Windows“ klavišas ir taškas, „Mac“ – Fn ir E. „Chromebook“ kompiuteryje užtenka dešiniojo pelės mygtuko.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -30,7 +30,7 @@ short:
   - Spustelėkite ten, kur rašote.
   - „Windows“ – laikykite nuspaustą „Windows“ klavišą ir paspauskite tašką.
   - „Mac“ – laikykite nuspaustą Fn arba gaublio klavišą ir paspauskite E.
-  - „Chromebook“ – dešiniuoju pelės klavišu spustelėkite laukelį ir pasirinkite „Jaustukai“.
+  - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite laukelį ir pasirinkite „Jaustukai“.
   - Atsidariusiame lange spustelėkite šypsenėlę – ji atsiras tekste.
 steps:
   - title: Šypsenėlių langas
@@ -59,11 +59,11 @@ steps:
       src: media/shared/emojipc/keys-mac.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas klavišas su gaublio ženklu. 2 – apibrėžtas klavišas su raide E.'
     tip: Spustelėkite šypsenėlę – ji atsiras tekste. Klavišai neveikia? Viršutiniame meniu pasirinkite „Edit“ › „Emoji & Symbols“.
-  - title: „Chromebook“ – dešinysis pelės klavišas
+  - title: „Chromebook“ – dešinysis pelės mygtukas
     kind: do
     away: none
     only: [chromebook]
-    text: Dešiniuoju pelės klavišu spustelėkite laukelį žemiau (1) ir pasirinkite **Jaustukai** (2).
+    text: Dešiniuoju pelės mygtuku spustelėkite laukelį žemiau (1) ir pasirinkite **Jaustukai** (2).
     field: Pabandykite čia
     image:
       src: media/shared/emojipc/menu-chromebook.svg

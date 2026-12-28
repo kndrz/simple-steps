@@ -47,13 +47,13 @@ steps:
     text: Tai mažas daiktas, kurį žmonės prikabina prie raktų ar lagamino, kad juos rastų. Bet jį galima įmesti ir į svetimą krepšį. Telefonas pastebi, kad svetimas įrenginys keliauja su jumis, ir įspėja. Ką darote?
     compare:
       - text: Paleidžiu garsą ir apžiūriu daiktus
-        why: Teisingai. Garsas padės rasti įrenginį, jei jis dar šalia.
+        why: Tinka. Garsas padės rasti įrenginį, jei jis dar šalia.
         good: true
       - text: Nekreipiu dėmesio – gal telefonas klysta
         why: Ne. Įspėjimas ateina, kai svetimas įrenginys kurį laiką keliauja kartu su jumis.
         good: false
       - text: Paklausiu draugo, kurio automobilį pasiskolinau
-        why: Teisingai. Gal įrenginys jo – tada viskas tvarkoje.
+        why: Tinka. Gal įrenginys jo – tada viskas tvarkoje.
         good: true
     warning: Jaučiatės nesaugiai? Eikite ten, kur daug žmonių, ir skambinkite policijai – 112.
   - title: Atidarykite įspėjimą

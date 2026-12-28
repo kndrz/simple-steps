@@ -50,13 +50,13 @@ steps:
     text: Kodas atrodo įtartinai arba laiškas atėjo netikėtai. Ką darote?
     compare:
       - text: Mokėti pačiame automate arba oficialioje programėlėje
-        why: Saugu. Pinigai pateks ten, kur turi.
+        why: Tinka. Pinigai pateks ten, kur turi.
         good: true
       - text: Nuskaityti kodą ir greitai įvesti kortelės duomenis
         why: To sukčiai ir laukia. Kortelės duomenys atitektų jiems.
         good: false
       - text: Įmonės svetainę susirasti patiems ir mokėti ten
-        why: Saugu. Jei skola ar siunta tikra, ją ten rasite ir be kodo.
+        why: Tinka. Jei skola ar siunta tikra, ją ten rasite ir be kodo.
         good: true
     warning: Jau įvedėte kortelės duomenis? Iškart skambinkite bankui ir užblokuokite kortelę.
   - title: Perskaitykite adresą

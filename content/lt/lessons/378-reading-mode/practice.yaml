@@ -19,7 +19,7 @@ check:
         why: Reklamų nebus, bet neliks ir mokėjimo formos.
       - text: Taip – mokėti bus saugiau.
         why: Saugumo jis neprideda – tik parodo tekstą.
-  - question: Kompiuteryje dešiniuoju pelės klavišu spustelėjote puslapio tekstą. Ką pasirenkate?
+  - question: Kompiuteryje dešiniuoju pelės mygtuku spustelėjote puslapio tekstą. Ką pasirenkate?
     image:
       src: media/shared/reader/menu-computer.svg
       alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžta pelės rodyklė ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
