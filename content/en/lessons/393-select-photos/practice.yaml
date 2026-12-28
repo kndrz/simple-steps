@@ -1,0 +1,33 @@
+# Check yourself for lesson 393 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You want to send a friend twelve photos from a birthday. What's quickest?
+    answers:
+      - text: Select them all and send them together.
+        right: true
+        why: They all go at once.
+      - text: Send them one by one.
+        why: You can, but that's the same job twelve times.
+      - text: Take a screenshot showing all of them.
+        why: Your friend would get small pictures, not the photos.
+  - question: On an iPhone you selected five blurry photos. Which sign do you press to delete them?
+    image:
+      src: media/shared/multiselect/send-iphone.svg
+      alt: 'An iPhone screen with a grid of photos, three of them with ticks. 1 – the share sign at the bottom left, circled. 2 – the trash at the bottom right, circled.'
+    answers:
+      - text: The trash at the bottom right.
+        right: true
+        why: It deletes all five at once.
+      - text: The share sign at the bottom left.
+        why: That would send the photos, not delete them.
+      - text: I open each one and delete it.
+        why: You can, but the selected ones go with one press.
+  - question: You selected one photo too many. What do you do?
+    answers:
+      - text: Press it again.
+        right: true
+        why: The tick goes away, and the others stay selected.
+      - text: Start all over again.
+        why: No need – one press is enough.
+      - text: Delete that photo.
+        why: It would be gone, when all you wanted was to unselect it.

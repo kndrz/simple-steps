@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 393 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite nusiųsti draugei dvylika nuotraukų iš gimtadienio. Kaip greičiausia?
+    answers:
+      - text: Pažymiu visas ir siunčiu kartu.
+        right: true
+        why: Visos iškeliaus vienu kartu.
+      - text: Siunčiu po vieną.
+        why: Galima, bet tai dvylika kartų tas pats darbas.
+      - text: Nufotografuoju ekraną su visomis.
+        why: Draugė gautų mažus paveikslėlius, o ne nuotraukas.
+  - question: „iPhone“ telefone pažymėjote penkias neryškias nuotraukas. Kurį ženklą spaudžiate, kad jas ištrintumėte?
+    image:
+      src: media/shared/multiselect/send-iphone.svg
+      alt: '„iPhone“ ekranas su nuotraukų tinkleliu, trys nuotraukos su varnelėmis. 1 – apačioje kairėje apibrėžtas bendrinimo ženklas. 2 – apačioje dešinėje apibrėžta šiukšliadėžė.'
+    answers:
+      - text: Šiukšliadėžę apačioje dešinėje.
+        right: true
+        why: Ištrins visas penkias iš karto.
+      - text: Bendrinimo ženklą apačioje kairėje.
+        why: Juo nuotraukas nusiųstumėte, o ne ištrintumėte.
+      - text: Atidarau kiekvieną ir trinu atskirai.
+        why: Galima, bet pažymėtas ištrinsite vienu paspaudimu.
+  - question: Pažymėjote vieną nuotrauką per daug. Ką darote?
+    answers:
+      - text: Paspaudžiu ją dar kartą.
+        right: true
+        why: Varnelė dings, o kitos liks pažymėtos.
+      - text: Pradedu viską iš naujo.
+        why: Nereikia – užtenka vieno paspaudimo.
+      - text: Ištrinu tą nuotrauką.
+        why: Ji dingtų, o jums tereikėjo jos nežymėti.
