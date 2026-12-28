@@ -247,6 +247,8 @@ export const HINT_WORDS = [
   'countryWords',
   'secretWords',
   'handWords',
+  'rightWords',
+  'wrongWords',
 ] as const;
 
 export interface HintWords {
@@ -259,6 +261,11 @@ export interface HintWords {
   phone?: string[];
   /** What a screen shows that nobody else may see, "password*", "pin" (meta.secretWords): rule sensitive. */
   secret?: string[];
+  /**
+   * Words that only say "right" or "wrong" ("right, yes", "no"; meta.rightWords, meta.wrongWords): Check yourself
+   * already shows its verdict in front of an answer's why, so a why may not start with one (rule practice).
+   */
+  verdict?: { right: string[]; wrong: string[] };
 }
 
 /** A list of "word = plainer word" entries (meta.hardWords, meta.avoidWords). */
@@ -292,6 +299,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
       }),
     phone: list(meta?.phoneWords),
     secret: secretWordList(meta?.secretWords),
+    verdict: { right: list(meta?.rightWords), wrong: list(meta?.wrongWords) },
   };
 }
 
@@ -1181,7 +1189,18 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkSensitive(lesson, hints?.secret ?? [], lang, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read, budget, go: ctx.openWords?.(lang)?.go });
+  if (practice) {
+    checkPractice(lesson, practice, {
+      media,
+      text,
+      add,
+      goesOut,
+      read: ctx.read,
+      budget,
+      go: ctx.openWords?.(lang)?.go,
+      verdict: hints?.verdict,
+    });
+  }
   // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
   if (!practice?.check?.length) {
     add(
@@ -1933,7 +1952,20 @@ interface Checks {
   budget?: TextBudget;
   /** Words that send the learner to a place, "open" (meta.goWords): opening a screen is no skipped press. */
   go?: string[];
+  /** Words that only say "right" or "wrong" (meta.rightWords, meta.wrongWords): a why may not start with one. */
+  verdict?: HintWords['verdict'];
   add: Add;
+}
+
+/**
+ * The first word of a Check yourself why when it only repeats the verdict the page shows in front of
+ * it ("Right. The code …", "No, the code …"): one of `words` (whole words, any case), then a full stop,
+ * a comma or an exclamation mark. Undefined when the why starts with its reason.
+ */
+export function verdictEcho(why: string | undefined, words: readonly string[] | undefined): string | undefined {
+  if (!why || !words?.length) return undefined;
+  const word = /^\s*([\p{L}]+)[.,!](?=\s|$)/u.exec(why)?.[1];
+  return word && words.includes(word.toLowerCase()) ? word : undefined;
 }
 
 /** Questions of "Check yourself", the Test of the lesson pattern (rule `pattern`: a hint outside, until meta.patternStrict). */
@@ -1945,7 +1977,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, go, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, go, verdict, add }: Checks) {
   for (const t of triesOf(practice)) {
     const host = lesson.steps[t.step - 1];
     if (lesson.draft) add('warning', 'practice', 'practice › try', 'the lesson has draft: true, so no step shows the screen yet');
@@ -2046,6 +2078,16 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
           'practice',
           `${at} › answer ${n + 1}`,
           `no why: every answer says why it is ${a.right ? 'right' : 'not'}, in one line (the right ones too: the learner may have guessed; docs/LESSONS.md#try-it-and-check-yourself)`,
+        );
+      }
+      // The page shows "Right." or "Not this one." in front of the why: "Right. Right. …" says it twice.
+      const echo = verdictEcho(a.why, a.right ? verdict?.right : verdict?.wrong);
+      if (echo) {
+        add(
+          'error',
+          'practice',
+          `${at} › answer ${n + 1}`,
+          `the why starts with "${echo}", but the page already says ${a.right ? 'Right.' : 'Not this one.'} in front of it: start with the reason (meta.${a.right ? 'rightWords' : 'wrongWords'}, docs/LESSONS.md#try-it-and-check-yourself)`,
         );
       }
       text(`${at} › answer`, a.text);
