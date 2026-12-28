@@ -19,8 +19,8 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":13},{"part":2,"of":13},{"part":3,"of":13},{"part":4,"of":13},{"part":5,"of":13},{"part":6,"of":13},{"part":7,"of":13},{"part":8,"of":13},{"part":9,"of":13},{"part":10,"of":13},{"part":11,"of":13},{"part":12,"of":13},{"part":13,"of":13}]'
-one='[{"part":1,"of":7},{"part":2,"of":7},{"part":3,"of":7},{"part":4,"of":7},{"part":5,"of":7},{"part":6,"of":7},{"part":7,"of":7}]'
+full='[{"part":1,"of":15},{"part":2,"of":15},{"part":3,"of":15},{"part":4,"of":15},{"part":5,"of":15},{"part":6,"of":15},{"part":7,"of":15},{"part":8,"of":15},{"part":9,"of":15},{"part":10,"of":15},{"part":11,"of":15},{"part":12,"of":15},{"part":13,"of":15},{"part":14,"of":15},{"part":15,"of":15}]'
+one='[{"part":1,"of":8},{"part":2,"of":8},{"part":3,"of":8},{"part":4,"of":8},{"part":5,"of":8},{"part":6,"of":8},{"part":7,"of":8},{"part":8,"of":8}]'
 
 whole() {
   echo "Every lesson: $1" >&2
