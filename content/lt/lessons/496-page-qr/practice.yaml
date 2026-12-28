@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 496 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kompiuteryje radote receptą, o gaminsite virtuvėje su telefonu. Ką spustelite meniu?
+    image:
+      src: media/shared/pageqr/menu-open.svg
+      alt: 'Kompiuteryje – naršyklė su receptu ir atidarytu meniu.'
+    answers:
+      - text: „Sukurti šio puslapio QR kodą“.
+        right: true
+        why: Telefonu nuskaitysite kodą, ir receptas atsidarys jame.
+      - text: „Spausdinti“.
+        why: Popierius tiks, bet telefone recepto neturėsite.
+      - text: Nieko – perrašysiu adresą telefone.
+        why: Galima, bet ilgai, ir lengva suklysti. Kodas greitesnis.
+  - question: Nuskaitėte el. pašto puslapio kodą, o telefone prašoma prisijungti. Kodėl?
+    answers:
+      - text: Kodas perduoda tik adresą, ne prisijungimą.
+        right: true
+        why: Teisingai. Telefone prisijunkite patys.
+      - text: Kodas sugedo, reikia sukurti naują.
+        why: Kodas veikia. Jis perduoda tik adresą.
+      - text: Telefone šis el. paštas neveikia.
+        why: Veikia. Tiesiog prisijunkite telefone.
+  - question: Telefono kamera rodo kodą, bet nuorodos nėra. Ką darote?
+    answers:
+      - text: Patraukiu telefoną toliau nuo ekrano.
+        right: true
+        why: Kamera perskaito kodą, kai mato jį visą.
+      - text: Nufotografuoju ekraną ir siunčiu sau.
+        why: Užtrunka ilgiau. Pakanka patraukti telefoną toliau ir laikyti ramiai.
+      - text: Uždarau langą ir bandau rytoj.
+        why: Laukti nereikia. Patraukite telefoną toliau.
