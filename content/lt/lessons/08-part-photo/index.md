@@ -84,7 +84,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** spauskite **Kamera**.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
   - title: Paklauskite apie daiktą
     kind: do
     only: [iphone]
@@ -97,6 +97,6 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** spauskite **Fotografuoti**.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** paspauskite **Fotografuoti**.
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.

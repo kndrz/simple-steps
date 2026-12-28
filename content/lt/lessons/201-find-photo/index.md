@@ -41,7 +41,7 @@ short:
   - Įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“.
   - Nerado? Įrašykite vietą, mėnesį arba metus.
   - „Android“ telefone paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
-  - Nepadėjo? Slinkite nuotraukas iki to laiko, kai fotografavote.
+  - Vis tiek neradote? Slinkite nuotraukas iki to laiko, kai fotografavote.
 steps:
   - title: Kokį žodį rašyti?
     kind: read
