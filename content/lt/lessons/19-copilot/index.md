@@ -12,12 +12,24 @@
 #   size of a computer's): copilot.com shows the page "Sign into Copilot", not the chat, as on 2026-12-19
 #   and 2026-12-20; its FAQ says "Microsoft Copilot is free with a signed-in Microsoft account". At the
 #   top right on both: a round key (aria-label "Sign in"; it showed "ME"; step 2 there:). On a phone the
-#   big black key under the title is "Download the app" (step 2 tip: do not press it); on a computer it
+#   big black key under the title is "Download the app" (step 2 text: do not press it); on a computer it
 #   is "Sign in", and the menu has "Plans and Pricing". The round key opens login.microsoftonline.com:
 #   "Prisijungti", "Neturite paskyros? Susikurkite!", "Tolyn", "Tęsti naudojant Google", "Tęsti naudojant
 #   Apple". What follows (Google's account chooser, a password or a code, the chat) was not seen: nobody
 #   signed in. The wall may come from a data-centre address: on a home phone the chat may open at once
 #   (step 2 tip; capture/manual/ai-providers.md).
+# - Read again 2026-12-28 (copilot.com itself could not be opened from the machine this was written on):
+#   Microsoft's page on the Copilot experiences (support.microsoft.com, topic
+#   cfff4791-694a-4d90-9c9c-1eb3fb28e842, updated 2026-11-10) still says the free Copilot needs no sign-in and
+#   that a personal account adds chat history, longer chats and voice. Since August 2026 signed-out visitors
+#   are reported to get a wall instead of the chat, on the web "Sign in to chat" with Microsoft, Apple and
+#   Google (Windows Report, 2026-08-18, https://windowsreport.com/?p=1505402); Microsoft has not said so
+#   itself. This lesson's own visits of 2026-12-19 to 2026-12-24 saw the wall under the title "Sign into
+#   Copilot", so the lesson keeps that title and keeps its line for a chat that opens at once.
+# - 2026-12-28, walked as a newcomer: on a phone the big black key of that page is "Download the app", so
+#   "do not press it" now stands in step 2's text, in sight, and "no need to pay, which accounts work" in its
+#   tip, with "choose your account" after the Google key. Step 4 no longer says to delete words from AI's
+#   answer (a chat's answer cannot be edited): the learner asks AI to take them out.
 # - Test question 1: the first page sometimes showed "Upgrade Copilot" (2026-12-19).
 # - Test question 2, a work account: prompts and responses are logged, kept and open to the employer's
 #   audit and eDiscovery, and a retention policy can keep a copy of deleted chats:
@@ -81,14 +93,14 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     sensitive: true
     text: |
-      Atsidarys puslapis „Sign into Copilot“. Mokėti nereikia, tinka „Google“ arba „Microsoft“ paskyra.
+      Atsidarys puslapis „Sign into Copilot“. Telefone didelio mygtuko „Download the app“ nespauskite.
     there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
       marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir spauskite **Tolyn**. Neturite jokios paskyros? Spauskite **Susikurkite!** ir darykite, ką nurodo „Microsoft“, – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik tada nieko neišsaugoma.'
+    tip: 'Mokėti nereikia: tinka „Google“ arba „Microsoft“ paskyra, o programėlės nereikia. Po **Tęsti naudojant Google** pasirinkite savo paskyrą. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir spauskite **Tolyn**. Neturite jokios paskyros? Spauskite **Susikurkite!** ir darykite, ką nurodo „Microsoft“, – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik tada nieko neišsaugoma.'
   - title: Paklauskite „Copilot“
     kind: do
     open: {url: https://copilot.com, name: Copilot}
@@ -104,7 +116,7 @@ steps:
   - title: Dabar – jūsų skelbimas
     kind: do
     text: |
-      Tame pačiame pokalbyje parašykite, ką parduodate: daiktą, būklę, kainą ir miestą. Iš atsakymo ištrinkite tai, ko nesakėte.
+      Tame pačiame pokalbyje parašykite, ką parduodate: daiktą, būklę, kainą ir miestą. DI pridėjo tai, ko nesakėte? Parašykite: „Išbrauk, ko nesakiau.“
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.

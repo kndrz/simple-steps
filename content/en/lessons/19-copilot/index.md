@@ -12,12 +12,24 @@
 #   size of a computer's): copilot.com shows the page "Sign into Copilot", not the chat, as on 2026-12-19
 #   and 2026-12-20; its FAQ says "Microsoft Copilot is free with a signed-in Microsoft account". At the
 #   top right on both: a round key (aria-label "Sign in"; it showed "ME"; step 2 there:). On a phone the
-#   big black key under the title is "Download the app" (step 2 tip: do not press it); on a computer it
+#   big black key under the title is "Download the app" (step 2 text: do not press it); on a computer it
 #   is "Sign in", and the menu has "Plans and Pricing". The round key opens login.microsoftonline.com
 #   ("Sign in", "No account? Create one!", "Next", "Continue with Google" in English). What follows
 #   (Google's account chooser, a password or a code, the chat) was not seen: nobody signed in. The wall
 #   may come from a data-centre address: on a home phone the chat may open at once (step 2 tip;
 #   capture/manual/ai-providers.md).
+# - Read again 2026-12-28 (copilot.com itself could not be opened from the machine this was written on):
+#   Microsoft's page on the Copilot experiences (support.microsoft.com, topic
+#   cfff4791-694a-4d90-9c9c-1eb3fb28e842, updated 2026-11-10) still says the free Copilot needs no sign-in and
+#   that a personal account adds chat history, longer chats and voice. Since August 2026 signed-out visitors
+#   are reported to get a wall instead of the chat, on the web "Sign in to chat" with Microsoft, Apple and
+#   Google (Windows Report, 2026-08-18, https://windowsreport.com/?p=1505402); Microsoft has not said so
+#   itself. This lesson's own visits of 2026-12-19 to 2026-12-24 saw the wall under the title "Sign into
+#   Copilot", so the lesson keeps that title and keeps its line for a chat that opens at once.
+# - 2026-12-28, walked as a newcomer: on a phone the big black key of that page is "Download the app", so
+#   "do not press it" now stands in step 2's text, in sight, and "no need to pay, which accounts work" in its
+#   tip, with "choose your account" after the Google key. Step 4 no longer says to delete words from AI's
+#   answer (a chat's answer cannot be edited): the learner asks AI to take them out.
 # - Test question 1: the first page sometimes showed "Upgrade Copilot" (2026-12-19).
 # - Test question 2, a work account: prompts and responses are logged, kept and open to the employer's
 #   audit and eDiscovery, and a retention policy can keep a copy of deleted chats:
@@ -34,7 +46,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "9e4aaf0ff955", practice: "061b71ba8731"}
+translatedFrom: {lang: lt, source: "881392c61e98", practice: "037b5873f7fc"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -83,14 +95,14 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     sensitive: true
     text: |
-      A page “Sign into Copilot” opens. No need to pay: a Google or a Microsoft account works.
+      A page “Sign into Copilot” opens. On a phone, do not press the big “Download the app” button.
     there: There, press the round button at the top right, then **Continue with Google**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in, with a field for an email address. An arrow points at the button Continue with Google at the bottom, which is circled.
       marked: [Continue with Google]
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Do not press “Download the app”: you do not need the app. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** and follow the steps Microsoft shows. It is free. The chat opens at once? You can ask without signing in too, but nothing is saved.'
+    tip: 'No need to pay: a Google or a Microsoft account works, and you do not need the app. After **Continue with Google**, choose your account. No Google account? Type your email and press **Next**. No account at all? Press **Create one!** and follow the steps Microsoft shows. It is free. The chat opens at once? You can ask without signing in too, but nothing is saved.'
   - title: Ask Copilot
     kind: do
     open: {url: https://copilot.com, name: Copilot}
@@ -106,7 +118,7 @@ steps:
   - title: Now your ad
     kind: do
     text: |
-      In the same chat, write what you are selling: the item, its condition, the price and the town. Delete what you did not say.
+      In the same chat, write what you are selling: the item, its condition, the price and the town. AI added something you did not say? Write: “Take out what I did not say.”
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
