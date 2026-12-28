@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 322 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'The hotel writes in the app: “Pay through this link within 2 hours, or we''ll cancel.” What do you do?'
+    answers:
+      - text: I pay straight away so I don't lose the room.
+        why: Rushing you is a common sign of scammers. The money would go to them.
+      - text: I open the booking in the app myself.
+        right: true
+        why: Right. If something really is wrong, you'll see it in the booking.
+      - text: I reply and ask for another way to pay.
+        why: You might be writing to scammers. Check the booking yourself.
+  - question: You want to ask the hotel whether they really wrote. How do you get in touch?
+    answers:
+      - text: Write in the same chat.
+        why: If scammers have taken over the account, they'll answer.
+      - text: Call the number sent in that same message.
+        why: Scammers could have written that number.
+      - text: Call the number in the booking or on the hotel's website.
+        right: true
+        why: Right. That number was there before the suspicious message.
+  - question: You've already entered your card details on that page. What do you do first?
+    answers:
+      - text: I lock the card and call my bank.
+        right: true
+        why: Right. The sooner you act, the less money the scammers can take.
+      - text: I wait and see; maybe nothing will happen.
+        why: Scammers can use a card within minutes.
+      - text: I delete the message from the app.
+        why: Deleting the message leaves your card details with the scammers.

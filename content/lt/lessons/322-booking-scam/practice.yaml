@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 322 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Viešbutis užsakymų programėlėje rašo: „Sumokėkite per šią nuorodą per 2 valandas, kitaip atšauksime užsakymą.“ Ką darote?'
+    answers:
+      - text: Sumoku iš karto, kad neprarasčiau kambario.
+        why: Skubinimas – dažnas sukčių ženklas. Pinigai atitektų jiems.
+      - text: Užsakymą atidarau programėlėje, ne per nuorodą.
+        right: true
+        why: Teisingai. Jei kas nors tikrai negerai, tai bus matyti užsakyme.
+      - text: Atsakau žinute ir paprašau kito mokėjimo būdo.
+        why: Galbūt rašytumėte sukčiams. Patikrinkite užsakymą patys.
+  - question: Norite paklausti viešbučio, ar jie tikrai rašė. Kaip susisiekti?
+    answers:
+      - text: Parašyti tame pačiame pokalbyje.
+        why: Jei paskyrą perėmė sukčiai, atsakys jie.
+      - text: Paskambinti numeriu, kurį atsiuntė toje pačioje žinutėje.
+        why: Tą numerį galėjo parašyti sukčiai.
+      - text: Paskambinti numeriu iš užsakymo ar viešbučio svetainės.
+        right: true
+        why: Teisingai. Šis numeris ten buvo dar prieš įtartiną žinutę.
+  - question: Kortelės duomenis jau įrašėte tame puslapyje. Ką darote pirmiausia?
+    answers:
+      - text: Užrakinu kortelę ir skambinu į banką.
+        right: true
+        why: Teisingai. Kuo greičiau, tuo mažiau pinigų sukčiai spės paimti.
+      - text: Palaukiu, gal nieko neatsitiks.
+        why: Sukčiai kortele gali pasinaudoti per kelias minutes.
+      - text: Ištrinu žinutę iš programėlės.
+        why: Ištrynus žinutę, kortelės duomenys liks pas sukčius.

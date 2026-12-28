@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 321 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A downloaded PDF opens in the browser every time, and you want it in another program. What do you do?
+    answers:
+      - text: I open the program each time and look for the file there.
+        why: Possible, but you'll have to do it every time.
+      - text: I tell the computer the right program once.
+        right: true
+        why: Right. From now on, PDF files open in it.
+      - text: I delete the browser.
+        why: You need the browser for the internet. Choosing another program for PDF files is enough.
+  - question: On a Mac, you've chosen a program under “Open with”. What else is needed so that all files like this open in it?
+    answers:
+      - text: Turn the computer off and on again.
+        why: No need. Clicking “Change All” is enough.
+      - text: Nothing, it's all done.
+        why: So far only this file has changed. For all files like it, click “Change All”.
+      - text: Click “Change All” and confirm.
+        right: true
+        why: Right. Then all files like this open in the program you chose.
+  - question: The program you need isn't in the list. What do you do?
+    answers:
+      - text: I download it from the first website I find.
+        why: That's an easy way to get a harmful program. Use the maker's website or an app store.
+      - text: I install it from the maker's website or an app store.
+        right: true
+        why: Right. Then you can choose it in the list.
+      - text: I click any program in the list.
+        why: The file may open strangely or not at all.

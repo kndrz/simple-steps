@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 325 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ribotą režimą įjungėte vienoje naršyklėje. Vaikas atidaro „YouTube“ svetainę kitoje naršyklėje tame pačiame kompiuteryje. Ar režimas veiks?
+    answers:
+      - text: Taip, jis veikia visame kompiuteryje.
+        why: Ne. Jis veikia tik toje naršyklėje, kurioje jį įjungėte.
+      - text: Taip, jei kompiuteris prijungtas prie to paties „Wi-Fi“.
+        why: „Wi-Fi“ čia nesvarbus. Svarbu, kurioje naršyklėje režimą įjungėte.
+      - text: Ne, kitoje naršyklėje jį reikia įjungti dar kartą.
+        right: true
+        why: Teisingai. Įjunkite jį kiekvienoje naršyklėje, kurią naudoja vaikas.
+  - question: Ribotas režimas įjungtas, bet vaikas vis tiek pamatė netinkamą vaizdo įrašą. Kaip taip galėjo nutikti?
+    answers:
+      - text: Režimas paslepia daugumą tokių įrašų, bet ne visus.
+        right: true
+        why: Teisingai. Todėl kartais pažiūrėkite kartu.
+      - text: Režimas slepia tik muziką.
+        why: Ne. Jis slepia suaugusiesiems skirtus vaizdo įrašus.
+      - text: Režimą reikia įjungti kiekvieną rytą iš naujo.
+        why: Ne. Toje naršyklėje jis lieka įjungtas.
+  - question: Įjungus ribotą režimą, po vaizdo įrašais dingo komentarai. Kodėl?
+    answers:
+      - text: Sugedo naršyklė.
+        why: Naršyklė veikia gerai. Komentarus paslepia ribotas režimas.
+      - text: Taip ir turi būti – ribotas režimas jų nerodo.
+        right: true
+        why: Teisingai. Komentarai vėl bus rodomi, kai režimą išjungsite.
+      - text: Vaizdo įrašo autorius juos ištrynė.
+        why: Greičiausiai ne. Įjungus ribotą režimą, komentarai nerodomi.
