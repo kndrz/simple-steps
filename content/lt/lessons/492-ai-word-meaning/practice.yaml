@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 492 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kodėl DI verta įklijuoti visą sakinį, o ne vieną žodį?
+    answers:
+      - text: Iš sakinio DI supras, kuri reikšmė tinka.
+        right: true
+        why: Teisingai. Tas pats žodis ar santrumpa gali reikšti kelis dalykus.
+      - text: Kad DI turėtų daugiau ką skaityti.
+        why: Ne. Svarbu ne kiekis – iš sakinio aišku, apie ką kalbama.
+      - text: Vieno žodžio DI neaiškina.
+        why: Aiškina, bet gali pasirinkti ne tą reikšmę.
+  - question: Sakinyje yra jūsų vardas ir sąskaitos numeris. Ką darote prieš įklijuodami?
+    answers:
+      - text: Nieko, DI juos pamirš.
+        why: Nežinote, kur tekstas bus saugomas. Ištrinkite juos.
+      - text: Juos ištrinu.
+        right: true
+        why: Teisingai. Žodžiui paaiškinti jų nereikia.
+      - text: Paprašau DI jų neskaityti.
+        why: Tai nepadės – tekstas vis tiek bus išsiųstas. Ištrinkite juos.
+  - question: DI paaiškino, bet vis tiek neaišku. Ką darote?
+    answers:
+      - text: Uždarau – DI čia nepadės.
+        why: Ne. Paprašykite paaiškinti paprasčiau – DI paaiškins kitaip.
+      - text: Klausiu to paties tais pačiais žodžiais.
+        why: Gausite panašų atsakymą. Paprašykite paaiškinti paprasčiau.
+      - text: Prašau paaiškinti paprasčiau, su pavyzdžiu.
+        right: true
+        why: Teisingai. DI paaiškins kitais žodžiais.
