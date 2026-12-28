@@ -28,4 +28,4 @@ check:
       - text: I send a screenshot of the whole screen, as always.
         why: There is no need to send anyone your card number. Type the words instead.
       - text: I don't ask. AI can't help here.
-        why: It can. Type the words and ask what to do next.
+        why: AI can help without a screenshot too. Type the words and ask what to do next.
