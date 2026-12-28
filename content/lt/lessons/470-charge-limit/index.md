@@ -25,13 +25,13 @@ status: published
 order: 739
 group: device
 reviewed: 2026-12-28
-title: Telefonas sustoja ties 80 % ir toliau nesikrauna? Taip jis saugo akumuliatorių
-summary: Telefonas įsikrauna iki 80 % ir sustoja? Jis nesugedęs – taip ilgiau tarnauja akumuliatorius. Reikia įkrauti iki galo? Tai galite padaryti iš karto.
+title: Telefonas sustoja ties 80 procentų ir toliau nesikrauna? Taip jis saugo akumuliatorių
+summary: Telefonas įsikrauna iki 80 procentų ir sustoja? Jis nesugedęs – taip ilgiau tarnauja akumuliatorius. Reikia įkrauti iki galo? Tai galite padaryti iš karto.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [charge-limit]
-skills: {charge-limit: 'Įkrauti telefoną iki galo, kai jis sustoja ties 80 %'}
+skills: {charge-limit: 'Įkrauti telefoną iki galo, kai jis sustoja ties 80 procentų'}
 uses: [phone-charging]
 platforms: [android, iphone]
 short:

@@ -23,14 +23,14 @@ status: published
 order: 739
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "3cc4f72918c3", practice: "a5ba6fd78917"}
-title: The phone stops charging at 80%? It's protecting the battery
-summary: The phone charges to 80% and stops? It isn't broken; this way the battery lasts longer. Need a full charge? You can have one straight away.
+translatedFrom: {lang: lt, source: "e54d319de13a", practice: "a5ba6fd78917"}
+title: The phone stops charging at 80 per cent? It's protecting the battery
+summary: The phone charges to 80 per cent and stops? It isn't broken; this way the battery lasts longer. Need a full charge? You can have one straight away.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [charge-limit]
-skills: {charge-limit: Charge the phone fully when it stops at 80%}
+skills: {charge-limit: Charge the phone fully when it stops at 80 per cent}
 uses: [phone-charging]
 platforms: [android, iphone]
 short:
