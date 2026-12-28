@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 451 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kalbate vaizdo skambučiu, o ekrano viršuje dega žalias taškelis. Ką darote?
+    answers:
+      - text: Kalbu toliau – taip ir turi būti.
+        right: true
+        why: Vaizdo skambučiui reikia kameros ir mikrofono. Taškelis užges, kai baigsite.
+      - text: Iš karto baigiu skambutį.
+        why: Nereikia – taškelis tik rodo, kad kamera įjungta jūsų skambučiui.
+      - text: Užklijuoju kamerą lipnia juosta.
+        why: Pašnekovas jūsų nebematys, o mikrofonas vis tiek veiks.
+  - question: „iPhone“ ekrano viršuje užsidegė oranžinis taškelis, kaip apatinėje juostoje. Ką jis reiškia?
+    image:
+      src: media/shared/camdot/seen-iphone.svg
+      alt: 'Dvi „iPhone“ ekrano viršutinės juostos su laikrodžiu ir ryšio ženklais. 1 – viršutinėje apibrėžtas žalias taškelis. 2 – apatinėje toje pačioje vietoje apibrėžtas oranžinis taškelis.'
+    answers:
+      - text: Programėlė naudoja mikrofoną.
+        right: true
+        why: Oranžinis taškelis – mikrofonas, žalias – kamera.
+      - text: Programėlė naudoja kamerą.
+        why: Kamerą rodo žalias taškelis.
+      - text: Akumuliatorius senka.
+        why: Apie akumuliatorių praneša jo paties ženklas, ne taškelis.
+  - question: Nieko nefotografuojate, o taškelis dega. Pažiūrėjote – kamerą naudoja jums nepažįstama programėlė. Ką darote?
+    answers:
+      - text: Atimu iš jos leidimą naudoti kamerą.
+        right: true
+        why: Tada ji nebegalės įjungti kameros. Kaip tai padaryti, rodo pamoka apie programėlių leidimus.
+      - text: Nieko nedarau – gal praeis.
+        why: Programėlė ir toliau galėtų naudoti kamerą. Geriau jai uždrausti.
+      - text: Perkraunu telefoną ir pamirštu.
+        why: Po perkrovimo programėlė vėl galės įjungti kamerą.

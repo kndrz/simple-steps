@@ -1,0 +1,33 @@
+# Check yourself for lesson 451 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You're on a video call, and a green dot is lit at the top of the screen. What do you do?
+    answers:
+      - text: Keep talking, it's how it should be.
+        right: true
+        why: A video call needs the camera and microphone. The dot goes out when you finish.
+      - text: End the call at once.
+        why: No need. The dot only shows the camera is on for your call.
+      - text: Cover the camera with tape.
+        why: The other person can't see you then, and the microphone still works.
+  - question: An orange dot lit up at the top of an iPhone's screen, as in the bottom bar. What does it mean?
+    image:
+      src: media/shared/camdot/seen-iphone.svg
+      alt: 'Two iPhone status bars with the time and signal icons. 1: in the top one, a green dot is circled. 2: in the bottom one, an orange dot in the same place is circled.'
+    answers:
+      - text: An app is using the microphone.
+        right: true
+        why: An orange dot is the microphone, a green one the camera.
+      - text: An app is using the camera.
+        why: A green dot shows the camera.
+      - text: The battery is low.
+        why: The battery has its own sign for that, not a dot.
+  - question: You're not taking photos, but the dot is lit. You looked, and an app you don't know is using the camera. What do you do?
+    answers:
+      - text: Take away its camera permission.
+        right: true
+        why: Then it can't turn the camera on. The lesson on app permissions shows how.
+      - text: Nothing, it may go away.
+        why: The app could keep using the camera. Better to block it.
+      - text: Restart the phone and forget it.
+        why: After a restart, the app can turn the camera on again.
