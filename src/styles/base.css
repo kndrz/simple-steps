@@ -72,6 +72,11 @@ a:hover {
 a .link-end {
   white-space: nowrap;
 }
+/* A piece of the address still wider than the line breaks where it must (text twice as big on a 360px
+   phone: "reportaproblem." in lesson 374). */
+a:has(.link-end) {
+  overflow-wrap: anywhere;
+}
 a .icon-new-tab {
   width: 0.8em;
   height: 0.8em;

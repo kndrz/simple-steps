@@ -25,7 +25,7 @@ import {
   unverifiedAllowed,
 } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff, withCountrySites } from './lesson-versions';
-import { resolveContentLinks } from './links';
+import { reachable, resolveContentLinks } from './links';
 import type { StartLesson } from './start';
 import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
@@ -77,15 +77,13 @@ function validatePublishedLessons(): Promise<void> {
       .map((e) => ({ ...split(e.id), data: e.data as Lesson, body: e.body ?? '' }))
       // A lesson in review can be linked to: its short version is live (see localized()).
       .filter((l) => shown(l.lang) && (isPublished(l.data) || showUnpublished() || l.data.status === 'review'));
-    const pages = (await getCollection('pages')).map((e) => split(e.id));
+    const pages = (await getCollection('pages')).map((e) => split(e.id)).filter((p) => shown(p.lang));
     const practice = new Map((await getCollection('practice')).map((e) => [e.id.replace(/\/practice$/, ''), e.data as Practice]));
-    const reachable = (list: { lang: string; slug: string }[], lang: string, slug: string) =>
-      list.some((x) => x.slug === slug && (x.lang === lang || x.lang === config.defaultLocale));
     const ctx: CheckContext = {
       exists: (p) => existsSync(resolve('public', p)),
       read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
-      lessonExists: (lang, id) => reachable(lessons, lang, id),
-      pageExists: (lang, slug) => reachable(pages, lang, slug),
+      lessonExists: (_lang, id) => reachable(lessons, id),
+      pageExists: (_lang, slug) => reachable(pages, slug),
       allowUnverified: unverifiedAllowed(config.allowUnverified, config.url),
       sameFile: (a, b) => {
         const [x, y] = [resolve('public', a), resolve('public', b)];
