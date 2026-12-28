@@ -10,15 +10,15 @@ check:
         why: Google itself doesn't recommend it. The site may steal your details.
       - text: I quickly type my details before the page closes.
         why: That's exactly what scammers are waiting for.
-  - question: What do the words “Your connection is not private” mean?
+  - question: A friend sent you a link to a “discount offer”, and Chrome shows a red “Dangerous site” page. What do you do?
     answers:
-      - text: Others may see or change what you type.
+      - text: I go back and tell my friend the link is dangerous.
         right: true
-        why: So don't enter passwords or card details here.
-      - text: The site is down for maintenance.
-        why: Maintenance looks different. This warning is about an unsafe connection.
-      - text: Your paid internet plan has run out.
-        why: Your plan has nothing to do with it. The warning is about the connection to this site.
+        why: Scammers may have taken over your friend's account. Let them know.
+      - text: I click “Details”, because I trust my friend.
+        why: Your friend may not have written that message. Trust the warning.
+      - text: I forward the link to others; maybe it opens for them.
+        why: That spreads the danger. Go back.
   - question: You see a page like this. What do you click?
     image:
       src: media/shared/unsafesite/back.svg

@@ -10,15 +10,15 @@ check:
         why: Pati „Google“ to nerekomenduoja. Svetainė gali pavogti jūsų duomenis.
       - text: Greitai įvedu duomenis, kol puslapis neužsidarė.
         why: Būtent to ir laukia sukčiai.
-  - question: Ką reiškia užrašas „Jūsų ryšys nėra privatus“?
+  - question: Draugė atsiuntė nuorodą į „nuolaidų akciją“, o „Chrome“ rodo raudoną puslapį „Pavojinga svetainė“. Ką darote?
     answers:
-      - text: Ką įvesite, gali pamatyti ar pakeisti kiti.
+      - text: Grįžtu atgal ir parašau draugei, kad nuoroda pavojinga.
         right: true
-        why: Todėl slaptažodžių ir kortelės duomenų čia neveskite.
-      - text: Svetainė šiuo metu tvarkoma ir neveikia.
-        why: Tvarkymas rodomas kitaip. Šis užrašas – apie nesaugų ryšį.
-      - text: Baigėsi jūsų mokamas interneto planas.
-        why: Plano pabaiga čia niekuo dėta. Įspėjimas – apie ryšį su šia svetaine.
+        why: Jos paskyrą galėjo perimti sukčiai. Tegul ji žino.
+      - text: Spaudžiu „Išsami informacija“, nes draugei pasitikiu.
+        why: Žinutę galėjo parašyti ne ji. Įspėjimu pasitikėkite.
+      - text: Persiunčiu nuorodą kitiems – gal jiems atsidarys.
+        why: Taip pavojų išplatinsite. Grįžkite atgal.
   - question: Matote tokį puslapį. Ką spustelėsite?
     image:
       src: media/shared/unsafesite/back.svg

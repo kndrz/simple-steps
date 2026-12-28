@@ -1,15 +1,14 @@
 ---
-# Saugumo pamoka: „Chrome“ raudonas puslapis „Pavojinga svetainė“ ir puslapis „Jūsų ryšys nėra privatus“ – grįžti atgal.
+# Saugumo pamoka: „Chrome“ raudonas puslapis „Pavojinga svetainė“ – grįžti atgal. Puslapis „Jūsų ryšys nėra privatus“ –
+#   432 pamokoje, todėl čia jo nėra.
 #   Ne mokinio tekstas.
 # Kodėl ši pamoka: sukčių nuoroda iš SMS ar laiško atveda į svetainę, kurią „Chrome“ jau žino kaip pavojingą; žmonės
 #   ieško, kaip „vis tiek patekti“, nes žinutė skubina. Kaimynės: 452 (pavojingas failas), 462 (nepažįstama programa),
-#   174 (viešas „Wi-Fi“).
+#   432 (ryšys nėra privatus).
 # Faktai (skaityta 2026-12-28):
 # - „Chrome“ pagalba 99020 (lt, „Tvarkykite įspėjimus apie nesaugias svetaines“): raudonas įspėjimas „Pavojinga
 #   svetainė“ – tokioje svetainėje nesilankyti. Eiti toliau: „Išsami informacija“ › „Apsilankyti šioje nesaugioje
 #   svetainėje“ – „Tai nerekomenduojama.“ Mygtuko grįžti lietuviško vardo pagalba nemini, todėl pamoka jo nevadina.
-# - „Chrome“ pagalba 95669 (lt): klaida „Jūsų ryšys nėra privatus“; kavinės ar oro uosto „Wi-Fi“ tinkle pirmiausia
-#   prisijungti prie tinklo puslapio, tada bandyti dar kartą.
 # Paveikslėliai – piešiniai be žodžių (media/shared/unsafesite/), spalvos ir išdėstymas – kaip „Chrome“ įspėjimuose.
 id: 471-unsafe-site
 status: published
@@ -17,8 +16,8 @@ unverified: "įspėjimų puslapiai nupiešti pagal pagalbą, ne pagal ekrano nuo
 order: 740
 group: safe
 reviewed: 2026-12-28
-title: Naršyklė rodo raudoną įspėjimą? Grįžkite atgal
-summary: Vietoj svetainės „Chrome“ parodė raudoną puslapį „Pavojinga svetainė“ ar užrašą „Jūsų ryšys nėra privatus“? Neikite toliau, net jei žinutė skubina.
+title: Naršyklė rodo raudoną puslapį „Pavojinga svetainė“? Grįžkite atgal
+summary: Vietoj svetainės „Chrome“ parodė raudoną puslapį „Pavojinga svetainė“? Neikite toliau, net jei žinutė skubina.
 minutes: 2
 recipe: stay-safe
 level: everyday
@@ -28,7 +27,6 @@ skills: {unsafe-site-warning: Paklausyti naršyklės įspėjimo apie pavojingą 
 platforms: [windows, mac, chromebook]
 short:
   - Raudonas puslapis „Pavojinga svetainė“ – ši svetainė gali pavogti slaptažodžius ar kortelės duomenis.
-  - „Jūsų ryšys nėra privatus“ – ką įvesite, gali pamatyti kiti.
   - Spustelėkite didelį mygtuką dešinėje – naršyklė grįš atgal. Tada uždarykite skirtuką.
   - „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespauskite.
 steps:
@@ -48,13 +46,6 @@ steps:
     image:
       src: media/shared/unsafesite/danger.svg
       alt: 'Naršyklė su raudonu puslapiu. 1 – apibrėžtas baltas įspėjimo trikampis ir antraštė. Apačioje – mažas mygtukas kairėje ir baltas mygtukas dešinėje.'
-  - title: Ryšys nėra privatus
-    kind: spot
-    text: Baltas puslapis su raudonu trikampiu ir užrašu „Jūsų ryšys nėra privatus“ (1). Adreso juostoje – raudonas įspėjimas (2). Ką čia įvesite, gali pamatyti kiti.
-    image:
-      src: media/shared/unsafesite/private.svg
-      alt: 'Naršyklė su baltu puslapiu. 1 – apibrėžtas raudonas trikampis ir antraštė. 2 – adreso juostos pradžioje apibrėžtas raudonas ženklas.'
-    tip: Esate kavinėje ar oro uoste? Pirmiausia prisijunkite prie jų „Wi-Fi“ – kartais įspėjimas tada dingsta.
   - title: Grįžkite atgal
     kind: do
     away: browser
