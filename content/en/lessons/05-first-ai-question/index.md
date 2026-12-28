@@ -17,7 +17,7 @@
 #   in your language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "a5c603acaf0d", practice: "20dcc6cae4f2"}
+translatedFrom: {lang: lt, source: "13fa11cc11ab", practice: "20dcc6cae4f2"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -29,7 +29,6 @@ practiceFirst: true
 level: start
 ai-stage: ask
 teaches: [ask-ai]
-uses: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words.
