@@ -30,7 +30,7 @@ skills: {app-refund: Paprašyti grąžinti pinigus už per klaidą nupirktą pro
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite „Google Play“ užsakymų istoriją ir prie pirkinio paspauskite **Pranešti apie problemą**.
-  - „iPhone“ telefone atidarykite [reportaproblem.apple.com](https://reportaproblem.apple.com), tada paspauskite „norėčiau“ (**I'd like to**) ir „prašyti grąžinti pinigus“ (**Request a refund**).
+  - „iPhone“ telefone atidarykite [„Apple“ pinigų grąžinimo puslapį](https://reportaproblem.apple.com), tada paspauskite „norėčiau“ (**I'd like to**) ir „prašyti grąžinti pinigus“ (**Request a refund**).
   - Pasirinkite, kas nutiko, ir pateikite formą.
   - Kuo greičiau paprašysite, tuo geriau. Kortelės blokuoti nereikia.
 steps:

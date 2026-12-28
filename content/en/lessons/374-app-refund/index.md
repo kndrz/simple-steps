@@ -20,7 +20,7 @@ unverified: "Nobody has seen the choices in the Google Play form in Lithuanian"
 order: 643
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "925c3a42e410", practice: "b9492a4138e4"}
+translatedFrom: {lang: lt, source: "04ec7f9cb27e", practice: "b9492a4138e4"}
 title: Bought an app by mistake? Ask for your money back
 summary: A child pressed Buy, or you made a mistake yourself? Fill in the store's short form; you'll get an answer within a few days.
 minutes: 3
@@ -31,7 +31,7 @@ skills: {app-refund: Ask for your money back for an app bought by mistake}
 platforms: [android, iphone]
 short:
   - On an Android phone, open your Google Play order history and press **Report a problem** next to the purchase.
-  - On an iPhone, open [reportaproblem.apple.com](https://reportaproblem.apple.com), then **I'd like to** and **Request a refund**.
+  - On an iPhone, open [Apple's refund page](https://reportaproblem.apple.com), then **I'd like to** and **Request a refund**.
   - Choose what happened and send the form.
   - The sooner you ask, the better. There's no need to block your card.
 steps:
