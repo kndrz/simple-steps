@@ -122,7 +122,7 @@ steps:
     there: Ten įklijuokite tekstą, prirašykite savo faktus ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje pelės žymeklis – laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
     tip: Datą ir užsakymo numerį rasite kvite, sąskaitoje ar patvirtinimo laiške. Šiuo metu nėra kuo skųstis? Prisiminkite seną atvejį.
   - title: Patikrinkite ir išsiųskite
