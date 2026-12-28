@@ -100,10 +100,10 @@ test("home: one sheet per level, its lessons in two columns on a wide screen; ev
   await page.setViewportSize(LAPTOP);
   await page.goto('');
   const sheets = page.locator('.topic');
-  for (let i = 0; i < (await sheets.count()); i++) await twoEvenColumns(sheets.nth(i), '.link-list li', `level ${i + 1}`);
+  for (let i = 0; i < (await sheets.count()); i++) await twoEvenColumns(sheets.nth(i), ':scope > .link-list li', `level ${i + 1}`); // the rows in sight, the rest folded
   for (const size of [LAPTOP, PHONE]) {
     await page.setViewportSize(size);
-    const rows = await page.locator('.topic .link-list li').evaluateAll((items) =>
+    const rows = await page.locator('.topic > .link-list li').evaluateAll((items) =>
       items.map((li) => ({
         row: Math.round(li.getBoundingClientRect().width),
         link: Math.round(li.querySelector('a')!.getBoundingClientRect().width),
@@ -217,6 +217,8 @@ test('My progress: the lessons not started on one plain sheet of rows, not key-s
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
   await page.goto('progress/');
+  // Folded under "Show the lessons not started yet" (live review 2026-12-28, finding 7).
+  await page.locator('[data-group="new"] summary').click();
   const rows = page.locator('[data-group="new"] .progress-row');
   await expect(rows.first()).toBeVisible();
   const looks = await rows.evaluateAll((all) => [...new Set(all.map((r) => getComputedStyle(r).boxShadow))]);

@@ -40,6 +40,8 @@ const lang = langOf(Astro.params.lang);
 const config = loadConfig();
 const t = makeT(lang);
 const levels = await lessonLevelsFor(lang);
+/** Lessons of a level in sight on home; the rest under "Show the other lessons (n)". */
+const HOME_FIRST = 5;
 // The walking order: the first lesson of the first level comes first ("How this website works").
 const lessons = await lessonsFor(lang);
 const first = lessons[0];
@@ -139,17 +141,32 @@ const data = jsonForScript(
                 <h3 class="level-title" lang={level.lang !== lang ? level.lang : undefined}>
                   <a href={localeHref(lang, 'levels', level.id)}>{level.title}</a>
                 </h3>
-                <ul class="link-list">
-                  {level.lessons.map((l) => (
-                    <li>
-                      <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson={l.slug}>
-                        {fill(l.data.title, l.lang, l.source)}
-                      </a>
-                      {/* Finished: the same tick and word as on its card in the lists (src/scripts/home.ts). */}
-                      <span class="home-done" data-home-done hidden lang={lang}><Icon name="circle-check" class="icon" />{t('lessons.done')}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* The first few lessons of a level in sight, the rest one press away: every lesson is on
+                    home, yet the tools under the list are not 800 rows down (live review 2026-12-28, finding 7). */}
+                {[level.lessons.slice(0, HOME_FIRST), level.lessons.slice(HOME_FIRST)].map((part, i) => {
+                  const list = (
+                    <ul class="link-list">
+                      {part.map((l) => (
+                        <li>
+                          <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson={l.slug}>
+                            {fill(l.data.title, l.lang, l.source)}
+                          </a>
+                          {/* Finished: the same tick and word as on its card in the lists (src/scripts/home.ts). */}
+                          <span class="home-done" data-home-done hidden lang={lang}><Icon name="circle-check" class="icon" />{t('lessons.done')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                  if (i === 0) return list;
+                  return (
+                    part.length > 0 && (
+                      <details class="home-more-lessons">
+                        <summary>{t('home.moreLessons', { n: part.length })}</summary>
+                        {list}
+                      </details>
+                    )
+                  );
+                })}
               </div>
             ))
           }

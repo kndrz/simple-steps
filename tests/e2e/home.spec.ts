@@ -32,6 +32,8 @@ test('home: says what stays private, and every lesson is one press away', async 
   const links = page.locator('[data-home-lesson]');
   const cards = await page.request.get(`lessons/`).then((r) => r.text());
   expect(await links.count()).toBe(cards.match(/data-lesson-id=/g)!.length);
+  // The first lessons of each level in sight, the rest folded (live review 2026-12-28, finding 7).
+  for (const more of await page.locator('.home-more-lessons summary').all()) await more.click();
   const last = links.last();
   const target = await last.getAttribute('href');
   await last.click();
