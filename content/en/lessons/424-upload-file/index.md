@@ -22,7 +22,7 @@ order: 693
 group: internet
 reviewed: 2026-12-28
 translatedFrom: {lang: lt, source: "6496ced4edea", practice: "6393530c88be"}
-title: A website asks you to add a document? Choose the file or take a photo
+title: A website asks you to add a document? Take a photo of it or choose the file
 summary: A job, school or clinic website asks you to upload a document? The button only opens a choice; you choose the file, and it's sent with the whole form.
 minutes: 3
 recipe: how-to
