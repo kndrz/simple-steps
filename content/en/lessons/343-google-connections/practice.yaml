@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 343 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Two years ago you signed in to a game with Google, and you don't play it any more. What do you do?
+    answers:
+      - text: Nothing; the link deletes itself.
+        why: No. The link stays until you disconnect it.
+      - text: I disconnect the game on the account page.
+        right: true
+        why: Right. Your account stays linked only to what you use.
+      - text: I change my Google account password.
+        why: No need to change the password. Disconnecting the game is enough.
+  - question: You've disconnected a shop's website. What happens to your orders there?
+    answers:
+      - text: They're deleted along with the link.
+        why: No. Your data stays on the site and is deleted on the site itself.
+      - text: They stay on the site.
+        right: true
+        why: Right. Google just stops signing you in automatically.
+      - text: They move to your Google account.
+        why: No. Nothing moves; the data stays on the site.
+  - question: What does a site get when you sign in to it with Google?
+    answers:
+      - text: Your Google password and phone number.
+        why: No. The site gets neither your password nor your number.
+      - text: All your emails and contacts.
+        why: No. The site gets neither your emails nor your contacts.
+      - text: Your name, email address and profile picture.
+        right: true
+        why: Right. That's why it's worth disconnecting the ones you don't use.
