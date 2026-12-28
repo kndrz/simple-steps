@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 498 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Jūs ir sūnus naudojatės vienu kompiuteriu, o „Chrome“ vis atidaro jo paštą. Ką darote?
+    answers:
+      - text: Kaskart prisijungiame iš naujo, kai sėdame prie kompiuterio.
+        why: Ilgai, ir lengva pamiršti atsijungti. Su profiliu to nereikia.
+      - text: Sukuriu jam atskirą „Chrome“ profilį.
+        right: true
+        why: Teisingai. Jo paštas ir slaptažodžiai liks jo lange.
+      - text: Perku antrą kompiuterį.
+        why: Nebūtina. Užtenka atskiro profilio.
+  - question: Ką spustelite, kad pridėtumėte profilį?
+    image:
+      src: media/shared/chromeprofile/browser.svg
+      alt: 'Kompiuteryje – naršyklė su naujienų puslapiu. Viršuje – skirtukai, pliuso ženklas, adreso eilutė ir apvalus profilio paveikslėlis.'
+    answers:
+      - text: Profilio paveikslėlį viršuje dešinėje.
+        right: true
+        why: Ten yra „Pridėti „Chrome“ profilį“.
+      - text: Adreso eilutę.
+        why: Ten rašomi adresai. Profiliai – po paveikslėliu.
+      - text: Pliuso ženklą šalia skirtukų.
+        why: Taip atidarysite naują skirtuką, ne profilį.
+  - question: Kaimynui reikia vieną kartą patikrinti paštą jūsų kompiuteriu. Ką siūlote?
+    answers:
+      - text: Sukurti jam profilį ir palikti.
+        why: Nebūtina. Profilis lieka, o kaimynui jo reikia tik kartą.
+      - text: Leisti prisijungti mano profilyje.
+        why: Jo slaptažodis gali likti išsaugotas jūsų „Chrome“.
+      - text: Atidaryti inkognito langą.
+        right: true
+        why: Teisingai. Uždarius langą, jo prisijungimas dings.
