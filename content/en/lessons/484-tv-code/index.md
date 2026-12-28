@@ -20,7 +20,7 @@ status: published
 order: 753
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "98693ec7d97c", practice: "f8647f0d1111"}
+translatedFrom: {lang: lt, source: "4c3c035566cb", practice: "f8647f0d1111"}
 title: Signing in to YouTube on the TV? Type the code on your phone
 summary: Typing an email address with the TV remote takes ages. On the TV, choose to sign in with your phone; an address and a code appear. Open that address on your phone, type the code and choose your account.
 minutes: 3
@@ -61,6 +61,7 @@ steps:
       src: media/shared/tvcode/menu.svg
       alt: 'A TV with a remote beside it. On the screen, two big buttons, one above the other. 1: the top one, outlined.'
       marked: [Sign in with your phone]
+    warning: Only type the code from your own TV. Never type a code someone sent you; it would sign a stranger's device in to your account.
   - title: Type the code
     kind: do
     open: {url: https://youtube.com/activate, name: Google}
@@ -71,7 +72,6 @@ steps:
       alt: 'A phone''s browser with a page that has a code box and a blue button. 1: the code box, outlined. 2: the blue button, outlined.'
       marked: [Continue]
     tip: You can also scan the QR code on the TV screen with your phone; the page then opens by itself.
-    warning: Only type the code from your own TV. Never type a code someone sent you; it would sign a stranger's device in to your account.
   - title: Choose your account
     kind: do
     text: Choose your Google account (1) and confirm. In a few seconds, the TV signs in.

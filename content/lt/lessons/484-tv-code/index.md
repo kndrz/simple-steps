@@ -64,6 +64,7 @@ steps:
       src: media/shared/tvcode/menu.svg
       alt: 'Televizorius, šalia – pultelis. Ekrane – du dideli mygtukai vienas virš kito. 1 – apibrėžtas viršutinis.'
       marked: [Prisijunkite naudodami telefoną]
+    warning: Įrašykite tik kodą iš savo televizoriaus. Kodo, kurį kas nors atsiuntė, nerašykite – taip prie jūsų paskyros prisijungtų svetimas įrenginys.
   - title: Įrašykite kodą
     kind: do
     open: {url: https://youtube.com/activate, name: Google}
@@ -74,7 +75,6 @@ steps:
       alt: 'Telefono naršyklėje – puslapis su kodo laukeliu ir mėlynu mygtuku. 1 – apibrėžtas kodo laukelis. 2 – apibrėžtas mėlynas mygtukas.'
       marked: [Tęsti]
     tip: Telefonu galite ir nuskaityti QR kodą iš televizoriaus ekrano – tada puslapis atsidarys pats.
-    warning: Įrašykite tik kodą iš savo televizoriaus. Kodo, kurį kas nors atsiuntė, nerašykite – taip prie jūsų paskyros prisijungtų svetimas įrenginys.
   - title: Pasirinkite paskyrą
     kind: do
     text: Pasirinkite savo „Google“ paskyrą (1) ir patvirtinkite. Po kelių sekundžių televizorius prisijungs.
