@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 421 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Pervedėte 200 € „pardavėjui“, o prekės nėra ir jis nebeatsako. Ką darote pirmiausia?
+    answers:
+      - text: Skambinu savo bankui.
+        right: true
+        why: Kuo anksčiau paskambinsite, tuo daugiau galima išgelbėti.
+      - text: Laukiu savaitę – gal dar atsiųs.
+        why: Laikas bėga, o pinigai vis tolsta.
+      - text: Rašau jam piktą žinutę.
+        why: Sukčius neatsakys, o laikas bėga.
+  - question: 'Po savaitės skambina „advokatas“: grąžins pinigus, jei sumokėsite 50 € mokestį. Ką darote?'
+    answers:
+      - text: Padedu ragelį.
+        right: true
+        why: Tai antri sukčiai. Bankas ir policija už pagalbą mokesčio neprašo.
+      - text: Sumoku – 50 € mažiau nei 200 €.
+        why: Prarasite ir šiuos 50 €.
+      - text: Pasakau jam savo kortelės numerį.
+        why: Tai antri sukčiai – jie išvilios dar daugiau.
+  - question: Sukčiui pasakėte el. pašto slaptažodį. Ką darote?
+    answers:
+      - text: Iškart pakeičiu slaptažodį.
+        right: true
+        why: Pakeiskite jį ir visur, kur naudojate tą patį.
+      - text: Nieko – juk tik el. paštas.
+        why: Per el. paštą sukčiai gali pakeisti ir kitų paskyrų slaptažodžius.
+      - text: Ištrinu el. pašto programėlę.
+        why: Paskyra liks sukčiams – reikia pakeisti slaptažodį.

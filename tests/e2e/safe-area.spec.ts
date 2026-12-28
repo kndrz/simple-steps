@@ -65,7 +65,8 @@ function seen(page: Page, scope = 'body') {
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const el = node.parentElement;
       if (!el || !node.textContent?.trim() || !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
-      if (el.closest('noscript, script, style, template')) continue;
+      // Screen-reader-only text (a picture's description, Figure.astro): its range still has a whole line's box.
+      if (el.closest('noscript, script, style, template, .visually-hidden')) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const r of range.getClientRects()) add(el, r, node.textContent);

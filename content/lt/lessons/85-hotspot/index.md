@@ -42,7 +42,7 @@ steps:
     text: Nustatymuose ieškokite žodžių „prieigos taškas“ („Samsung“ telefone – „saitvietė“) ir atidarykite eilutę (1). Įjunkite jungiklį (2). Žemiau matysite tinklo pavadinimą ir slaptažodį (3).
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
-      alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
+      alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas dar išjungtas pilkas jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
     tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitvietė“.
   - title: Įjunkite saitvietę
     kind: do
@@ -51,7 +51,7 @@ steps:
     text: Nustatymuose paspauskite žalią eilutę su grandinės ženklu (1). Įjunkite jungiklį (2). Žemiau matysite slaptažodį (3). Tinklas vadinasi taip pat kaip telefonas.
     image:
       src: media/shared/hotspot/hotspot-on-iphone.svg
-      alt: '„iPhone“, rodyklė ir padidintas kitas puslapis. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – apibrėžtas įjungtas žalias jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
+      alt: '„iPhone“, rodyklė ir padidintas kitas puslapis. 1 – nustatymuose apibrėžta žalia eilutė su grandinės ženklu. 2 – apibrėžtas dar išjungtas pilkas jungiklis. 3 – po juo apibrėžtos dvi eilutės.'
     tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefono kalba – anglų? Ieškokite „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
   - title: Prijunkite kompiuterį
     kind: do

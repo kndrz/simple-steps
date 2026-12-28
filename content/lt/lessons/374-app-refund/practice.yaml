@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 374 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Vaikas jūsų telefone per klaidą nupirko žaidimą. Ką darote pirmiausia?
+    answers:
+      - text: Užpildau parduotuvės formą pinigams grąžinti.
+        right: true
+        why: Kuo greičiau paprašysite, tuo geriau.
+      - text: Blokuoju banko kortelę.
+        why: Nereikia. Tai ne vagystė – užtenka formos.
+      - text: Laukiu, gal pinigai po savaitės grįš patys.
+        why: Negrįš. Grąžinti reikia paprašyti.
+  - question: „Google Play“ pirkinių sąraše radote per klaidą nupirktą programėlę. Ką spausite?
+    answers:
+      - text: Pirkti dar kartą.
+        why: Tada sumokėsite dar kartą.
+      - text: Pranešti apie problemą.
+        right: true
+        why: Ten paprašysite grąžinti pinigus.
+      - text: Ištrinti paskyrą.
+        why: Pinigų tai negrąžins.
+  - question: Formą jau pateikėte. Ar verta ją siųsti dar kelis kartus?
+    answers:
+      - text: Taip, kas valandą.
+        why: Greičiau nuo to nebus.
+      - text: Taip, kol kas nors atsakys.
+        why: Viena forma jau laukia sprendimo.
+      - text: Ne, greičiau nuo to nebus.
+        right: true
+        why: Sprendimą paprastai gausite per kelias dienas.

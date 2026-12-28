@@ -286,7 +286,9 @@ test("the test in the player's frame: its top bar, the stones with the test last
     await expect(page.getByRole('dialog'), path).toBeVisible();
     // Its screenshot lesson comes back to the test, named by the test's stone on this device.
     const shot = config.askAi?.lesson;
-    if (shot && !base.endsWith(`/${shot}/`)) {
+    // A lesson whose screen holds a secret (a bank, a scam) has no screenshot route in its sheet.
+    const shotWay = (await page.locator('[data-help] .help-ai').count()) > 0;
+    if (shot && shotWay && !base.endsWith(`/${shot}/`)) {
       const key = page.locator('[data-help] a[data-detour]');
       await expect(key, path).toHaveAttribute('data-detour-step', String(list.length + 1));
       await key.click();
@@ -368,3 +370,26 @@ for (const [width, height] of [
     await context.close();
     expect(misses).toEqual([]);
   });
+
+/**
+ * Live review 2026-12-28, finding 19: after a phone's steps, lesson 23's test asked about a
+ * computer. A question with `only:` is left out on the other devices, and the rest are counted again.
+ */
+test('a question for some devices only: left out on the others, the rest counted again; every question without a device', async ({
+  page,
+}) => {
+  const check = builtPages().find(
+    (p) => p.endsWith('/check/') && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-only="windows'),
+  );
+  test.skip(!check, 'no question is for some devices only');
+  const all = await page.goto(check!).then(() => page.locator('.check-question').count());
+  await page.goto(`${check}#from=lesson&device=android`);
+  await page.reload();
+  const shown = page.locator('.check-question:visible');
+  await expect(shown).not.toHaveCount(all);
+  const n = await shown.count();
+  await expect(shown.last().locator('.check-count')).toContainText(String(n));
+  await page.goto(`${check}#from=lesson&device=windows`);
+  await page.reload();
+  await expect(page.locator('.check-question[data-only~="android"]:visible')).toHaveCount(0);
+});

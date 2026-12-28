@@ -22,7 +22,7 @@ check:
         why: Jis nutrauks pokalbį.
   - question: Autobuse skambina gydytojas dėl jūsų tyrimų. Ar įjungti garsiakalbį?
     answers:
-      - text: Taip, kad geriau girdėtumėte.
+      - text: Taip, kad geriau girdėčiau.
         why: Tada pokalbį girdės visas autobusas.
       - text: Taip, bet tyliai.
         why: Šalia sėdintys vis tiek išgirs.

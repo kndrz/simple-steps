@@ -1,0 +1,29 @@
+# Check questions for lesson 398 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: In the letter, the AI wrote that you have a management diploma, but you don't. What do you do?
+    answers:
+      - text: Delete that sentence.
+        right: true
+        why: The letter must hold only the truth. An employer may ask to see the diploma.
+      - text: Leave it; it sounds good.
+        why: The untruth would come out at the interview anyway.
+      - text: Ask the AI to make it sound even better.
+        why: A nicer sentence doesn't become true.
+  - question: What is worth telling the AI so the letter fits you?
+    answers:
+      - text: Your personal ID number and address.
+        why: The AI doesn't need details like that.
+      - text: What work you've done and what you can do.
+        right: true
+        why: That's what the AI writes the letter from.
+      - text: Your former manager's phone number.
+        why: Don't give the AI other people's details.
+  - question: The AI has written the letter. What do you do next?
+    answers:
+      - text: Send it to the employer straight away.
+        why: Read it first; the AI may have added something.
+      - text: Read it, correct it and add my name.
+        right: true
+        why: Only then is the letter really yours.
+      - text: Send the same letter to every job ad.
+        why: Better not. It's worth fitting the letter to each job.

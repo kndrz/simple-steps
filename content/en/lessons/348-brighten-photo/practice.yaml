@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 348 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A photo from a birthday came out dark, and the party is over. What's the simplest thing to do?
+    answers:
+      - text: Send it as it is.
+        why: You can, but in a dark photo faces are hard to see.
+      - text: Brighten it on the phone.
+        right: true
+        why: One press, and the photo is brighter.
+      - text: Delete it and forget it.
+        why: No need. The phone fixes a dark photo by itself.
+  - question: Which sign do you look for to fix a photo?
+    answers:
+      - text: The sliders under the photo.
+        right: true
+        why: The sliders open editing.
+      - text: The bin at the bottom right.
+        why: The bin deletes the photo.
+      - text: The heart under the photo.
+        why: The heart only marks the photo as a favourite.
+  - question: The brightened photo looks too bright. What do you do?
+    answers:
+      - text: Save it anyway; it's still better.
+        why: No need. A photo you don't save stays as it was.
+      - text: Take the photo again.
+        why: No need. The original hasn't been changed yet.
+      - text: Don't save, and go back to the original.
+        right: true
+        why: Until you save, the original photo hasn't changed.

@@ -1,0 +1,33 @@
+# Check yourself for lesson 437 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: A friend says they called three times, but your phone stayed silent. You see what's in the picture at the top of the screen. Why was the phone silent?
+    image:
+      src: media/shared/dnd/moon.svg
+      alt: 'Two locked phones. Both have a small moon sign at the top of the screen and a notification with a red phone sign at the bottom.'
+    answers:
+      - text: Do Not Disturb is on.
+        right: true
+        why: The moon at the top of the screen means the phone won't ring until you turn the mode off.
+      - text: Your friend dialed a wrong number.
+        why: Then there'd be no missed call notification, but there is one.
+      - text: The phone's speaker broke.
+        why: The speaker is fine. The mode that's on silenced the phone.
+  - question: You want to turn off Do Not Disturb on an Android phone. Where is the quickest place to find it?
+    answers:
+      - text: In Quick Settings, at the top of the screen.
+        right: true
+        why: Swipe down from the top of the screen and press the blue tile with the moon.
+      - text: In your contacts, next to your own name.
+        why: Contacts keep numbers, not the phone's sound modes.
+      - text: In the camera app's settings.
+        why: The camera has nothing to do with the ringer.
+  - question: You turned off the moon, but you want the phone quiet at night again. What do you do?
+    answers:
+      - text: Set the quiet time to come on by itself at set hours.
+        right: true
+        why: The phone stays quiet at night and rings during the day, and you don't have to remember it.
+      - text: Take the SIM card out of the phone every evening.
+        why: Without the card, nobody can reach you, not even the calls you're waiting for.
+      - text: Turn the phone off every evening and on in the morning.
+        why: A phone that is off won't work as an alarm clock either.

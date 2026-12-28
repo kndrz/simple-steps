@@ -1,0 +1,33 @@
+# Check yourself for lesson 455 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You wrote a message, and a red exclamation mark appeared next to it, as in the picture. Did the other person get it?
+    image:
+      src: media/shared/smsfail/seen.svg
+      alt: 'Two phones with a chat. 1: in both, the last message with a red exclamation mark and a red line under it is circled.'
+    answers:
+      - text: No, it wasn't sent.
+        right: true
+        why: A red exclamation mark means the message didn't go. Send it again.
+      - text: Yes, they just haven't read it.
+        why: A red exclamation mark shows the message didn't go at all.
+      - text: Yes, but they've blocked you.
+        why: The mark shows the message wasn't sent, most often because of a weak signal.
+  - question: On an iPhone, there's a red exclamation mark next to a message. What do you press first?
+    answers:
+      - text: The red exclamation mark.
+        right: true
+        why: Buttons appear. The top one sends the message again.
+      - text: The option to delete the chat.
+        why: Deleting the conversation deletes the message too, and you'd have to write it again.
+      - text: The person's photo at the top.
+        why: That opens the person's details, and the message stays unsent.
+  - question: The message still won't send, and there's a plane at the top of the screen instead of signal bars. What do you do?
+    answers:
+      - text: Turn off airplane mode.
+        right: true
+        why: While it's on, the phone doesn't send messages. Turn it off, then send the message again.
+      - text: Wait for the message to go by itself.
+        why: While airplane mode is on, it won't go.
+      - text: Buy a new SIM card.
+        why: The card is fine. Airplane mode is just on.

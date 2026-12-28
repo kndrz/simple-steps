@@ -1,0 +1,34 @@
+# Check yourself for lesson 233 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new example
+# and asks the learner to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner merges the contacts on their own phone (steps 2 to 4).
+check:
+  - question: “Anna” is in your contacts twice. One contact has her old number, the other has the new one. What do you do?
+    image:
+      src: media/shared/mergecontact/dupes.svg
+      alt: 'A phone with a contacts list. Two lines in a row have the same name, with different numbers under them: +000 600 11111 and +000 600 22222.'
+    answers:
+      - text: I delete one of them.
+        why: You may delete the very one with the new number. A merge keeps both.
+      - text: I merge both into one contact.
+        right: true
+        why: One name stays, with both numbers. You can delete the number that no longer works later.
+      - text: I leave it as it is.
+        why: Then you have to guess every time which number to call.
+  - question: You saved your plumber twice. Once as “Plumber” with the old number, once as “John Baker” with the new one. Will the phone offer to merge them?
+    answers:
+      - text: Yes, the phone will see it is the same person.
+        why: The phone compares only what is written. The names and the numbers differ, so to the phone these are two people.
+      - text: No, because both the names and the numbers differ.
+        right: true
+        why: The phone offers to merge only contacts that match. Type the second number into one contact yourself and delete the other.
+      - text: Yes, if I switch the phone off and on again.
+        why: That changes nothing. The phone compares only what is written in the contacts.
+  - question: The phone offers to merge two contacts called “John”. One is your brother, the other your neighbour. What do you do?
+    answers:
+      - text: I merge everything it offers, the phone knows best.
+        why: The phone sees only two names that match. Your brother's and your neighbour's numbers would end up in one contact.
+      - text: I look through the list and don't merge this pair.
+        right: true
+        why: Two people with the same name are not a copy. Merge the other pairs one by one, and add a surname to one John.
+      - text: I delete both “John” contacts.
+        why: You would lose both numbers. It is enough not to merge this pair.

@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 373 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're photographing an old wedding photo, and there's a lamp's glare on it. How do you get rid of it?
+    answers:
+      - text: I take the photo with the flash on.
+        why: The flash only makes the glare bigger.
+      - text: I scan the photo with PhotoScan.
+        right: true
+        why: The app removes the glare by itself.
+      - text: I wipe the photo with a damp cloth.
+        why: The glare comes from the light, not from dust.
+  - question: Four white dots have appeared on the photo you're scanning. What do you do?
+    answers:
+      - text: I press each dot with my finger in turn.
+        why: The circle covers the dots as you move the phone.
+      - text: I move the phone slowly so the circle covers each one.
+        right: true
+        why: The app takes the shots by itself.
+      - text: I put the phone down on the table and wait.
+        why: Hold the phone above the photo and move it.
+  - question: You've scanned an old family photo. Where do you find it?
+    answers:
+      - text: Only in the PhotoScan app itself.
+        why: It's saved with your other photos.
+      - text: In your email.
+        why: There's nothing to send; it's already on the phone.
+      - text: In the phone's gallery, like your other photos.
+        right: true
+        why: From there you can send it or keep it in the cloud.

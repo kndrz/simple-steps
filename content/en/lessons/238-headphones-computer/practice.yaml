@@ -1,0 +1,33 @@
+# Check yourself for lesson 238 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You opened the computer's Bluetooth list, but your headphones aren't in it. What do you do?
+    image:
+      src: media/shared/bluetooth/earbuds-case.svg
+      alt: 'An open headphone case with two earbuds. 1: the button at the bottom, circled. 2: the blinking light at the front, circled.'
+    answers:
+      - text: I restart the computer.
+        why: Usually that won't help. First turn on pairing on the headphones.
+      - text: I turn on pairing again.
+        right: true
+        why: Hold down the case button until the light starts blinking. Then the computer finds them.
+      - text: I buy new headphones.
+        why: Too soon. Turn on pairing and wait a few seconds.
+  - question: The headphones are connected, but the film's sound still comes from the computer. What helps?
+    answers:
+      - text: Choosing the headphones in the sound panel.
+        right: true
+        why: Sometimes the computer keeps the sound on its own speakers. Choose the headphones.
+      - text: Pairing the headphones again.
+        why: No need. They're connected; the sound just goes elsewhere.
+      - text: Turning the volume all the way up.
+        why: The sound still comes from the computer. Choose the headphones.
+  - question: Tomorrow you want to use the headphones with the same computer again. What will you need to do?
+    answers:
+      - text: Pair everything from the start.
+        why: You won't. You pair them once.
+      - text: Install an app for the headphones.
+        why: No need. The computer already knows them.
+      - text: Just open the case.
+        right: true
+        why: If Bluetooth is on on the computer, they connect by themselves.

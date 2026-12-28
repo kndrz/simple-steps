@@ -77,4 +77,4 @@ steps:
       alt: 'Garso langas. 1 – dešinėje nuo slankiklio apibrėžta rodyklė. 2 – sąraše apibrėžta eilutė su ausinių ženklu.'
     tip: Rodyklės nematote („Mac“)? Spustelėkite patį garso langelį.
 ---
-Visur tylu, nors slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite prie kompiuterio.
+Visur tylu, nors slankiklis dešinėje? Patikrinkite, ar nenutildytas pats vaizdo įrašas – jo apačioje irgi yra garsiakalbio ženklas. Belaidės ausinės? Pirmiausia jas prijunkite prie kompiuterio, kaip rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).

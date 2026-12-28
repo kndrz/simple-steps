@@ -27,6 +27,7 @@ import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
+import { unquoted } from '../lib/stuck';
 import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
@@ -91,7 +92,7 @@ const labelLang = lesson.fallback ? lang : undefined;
         from={lesson}
         position={place.n}
         title={t('devices.title')}
-        ask={t('help.askText', { lesson: title, step: t('devices.title') })}
+        ask={t('help.askText', { lesson: unquoted(title), step: t('devices.title') })}
         sensitive={lesson.data.sensitive ?? false}
         labelLang={labelLang}
       />

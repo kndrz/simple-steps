@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 432 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You want to buy something in an online shop, and the browser says “Your connection is not private”. What do you do?
+    answers:
+      - text: I go back and don't type my card details.
+        right: true
+        why: Card details aren't safe on such a page.
+      - text: I press “Advanced” and buy it.
+        why: Scammers might see your card details.
+      - text: I turn off the browser's warnings.
+        why: The warnings protect you from scammers.
+  - question: Every website shows the warning, the search and the news alike. What is most likely the cause?
+    answers:
+      - text: The wrong time on the device.
+        right: true
+        why: Fix the date and time.
+      - text: Broken websites.
+        why: Unlikely. The device's clock is usually the cause.
+      - text: A lost internet connection.
+        why: Without the internet, the browser would say there's no connection.
+  - question: A “bank employee” calls and tells you to ignore the browser's warning and sign in. What do you do?
+    answers:
+      - text: I hang up.
+        right: true
+        why: A bank never asks for that.
+      - text: I do as they say; they're from the bank.
+        why: A real bank doesn't tell you to get round warnings.
+      - text: I tell them my password, so they can sign in themselves.
+        why: Don't tell anyone your password.

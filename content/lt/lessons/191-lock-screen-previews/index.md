@@ -35,7 +35,7 @@ uses: [screen-lock]
 platforms: [android, iphone]
 short:
   - Užrakintas telefonas rodo naujų žinučių tekstą ir kodus kiekvienam, kas pažvelgia į ekraną.
-  - „Android“ telefone nustatymuose paspauskite **Pranešimai** › **Pranešimai užrakinimo ekrane** ir išjunkite jungiklį **Rodyti visuomenę jaudinantį turinį**. „Samsung“ telefone – „Slėpti turinį, kai užrakinta“ ir „Slėpti, kai užrakinta“.
+  - „Android“ telefone nustatymuose paspauskite **Pranešimai** › **Pranešimai užrakinimo ekrane** ir išjunkite jungiklį **Rodyti visuomenę jaudinantį turinį**. „Samsung“ telefone rinkitės „Slėpti turinį, kai užrakinta“ ir „Slėpti, kai užrakinta“.
   - „iPhone“ telefone nustatymuose paspauskite **Pranešimai** › **Rodyti peržiūras** ir pasirinkite **Kai atrakinta**.
   - Pranešimai ateis kaip anksčiau, tik tekstą pamatysite atrakinę telefoną.
 steps:
@@ -57,7 +57,7 @@ steps:
       src: media/shared/lockprev/lockprev-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane, žemesnėje skiltyje, apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Pranešimai užrakinimo ekrane]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. Neradote? Nustatymų paieškoje įrašykite „užrakin“.
+    tip: Pradžios ekrane krumpliaračio nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. Neradote? Nustatymų paieškoje įrašykite „užrakin“.
   - title: Paslėpkite tekstą
     kind: do
     only: [android]

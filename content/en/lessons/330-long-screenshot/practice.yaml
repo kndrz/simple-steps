@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 330 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You took a screenshot, but there's no **Capture more** button. Why could that be?
+    answers:
+      - text: This screen can't scroll.
+        right: true
+        why: A long screenshot only works where the page scrolls down.
+      - text: The screenshot failed.
+        why: It worked – it's in your photos, just an ordinary one.
+      - text: The internet is off.
+        why: A screenshot doesn't need the internet.
+  - question: Where will you find the long screenshot?
+    image:
+      src: media/shared/longshot/crop-android.svg
+      alt: 'On a phone, the whole page shrunk into a narrow strip, with a light frame and a save button at the top left.'
+    answers:
+      - text: In your photos, like an ordinary one.
+        right: true
+        why: The phone keeps it with your other screenshots.
+      - text: In the browser's bookmarks.
+        why: No – a screenshot is a picture, not a link.
+      - text: In your email.
+        why: No – the phone doesn't send it to anyone.
+  - question: The screenshot shows an order with your address and phone number. You want to show it to AI. What do you do?
+    answers:
+      - text: First cover the address and the number.
+        right: true
+        why: AI doesn't need them. Paint over them with the photo editor's pen, as in lesson 279.
+      - text: Send it as it is.
+        why: Then AI gets your address and your number too.
+      - text: Don't send it at all – nobody will read it anyway.
+        why: It will, just cover your personal details first.

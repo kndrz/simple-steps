@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 362 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A neighbour sent you a video on grafting tomatoes, but you're at work. How do you keep it?
+    answers:
+      - text: Try to remember the title.
+        why: You could, but by evening the title is easy to forget.
+      - text: Save it to Watch later.
+        right: true
+        why: In the evening you'll find it under You.
+      - text: Ask them to send it again tonight.
+        why: No need. A saved video waits for you in the list.
+  - question: How do you find your saved videos in the evening?
+    answers:
+      - text: Open the phone's photos.
+        why: The videos stay in the YouTube app, not in your photos.
+      - text: Search for “later”.
+        why: Search finds other people's videos; your list is under You.
+      - text: Press You, then Watch later.
+        right: true
+        why: All your saved videos wait there.
+  - question: You pressed the three dots next to a video, but there's no Watch later row. Why?
+    answers:
+      - text: It's a video made for kids.
+        right: true
+        why: Videos made for kids can't be saved.
+      - text: The phone is too old.
+        why: The phone has nothing to do with it; videos made for kids can't be saved.
+      - text: The video is too long.
+        why: Length doesn't matter; videos made for kids can't be saved.

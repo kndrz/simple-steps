@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 354 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Voice typing is on, but you speak and nothing appears on the page. What do you do?
+    answers:
+      - text: Speak louder and faster.
+        why: First the microphone has to be on.
+      - text: Click the microphone so it turns red.
+        right: true
+        why: Text is only written while the microphone is red.
+      - text: Close the document and open a new one.
+        why: Nothing appears because the microphone isn't on yet.
+  - question: You dictated a letter, but it has no full stops at all. Why?
+    answers:
+      - text: Voice typing may skip them in your language.
+        right: true
+        why: Add full stops and commas with the keyboard.
+      - text: You spoke too quietly.
+        why: How loudly you speak doesn't add punctuation.
+      - text: The computer's microphone is broken.
+        why: If text appeared, the microphone works.
+  - question: You've finished dictating. How do you stop voice typing?
+    answers:
+      - text: Close the browser.
+        why: Clicking the microphone is enough.
+      - text: Press Enter.
+        why: Enter just starts a new line.
+      - text: Click the microphone again.
+        right: true
+        why: The microphone stops being red, and voice typing stops.

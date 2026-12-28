@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 301 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Darbo grupėje klausiama, kas gali dirbti šeštadienį ir kas paims raktus. Jūs galite šeštadienį. Kaip atsakote?
+    answers:
+      - text: Tiesiog parašau „Galiu“ grupėje.
+        why: Niekas nesupras, ar galite šeštadienį, ar paimsite raktus.
+      - text: Atsakau į žinutę apie šeštadienį.
+        right: true
+        why: Visi matys, į kurį klausimą atsakėte.
+      - text: Skambinu kiekvienam atskirai.
+        why: Nereikia. Užtenka atsakyti į tą žinutę.
+  - question: Perbraukėte ne tą žinutę, ir ji jau virš laukelio. Ką darote?
+    answers:
+      - text: Paspaudžiu kryželį virš laukelio.
+        right: true
+        why: Žinutė dings, ir galėsite perbraukti reikiamą.
+      - text: Ištrinu visą pokalbį.
+        why: Nereikia. Užtenka paspausti kryželį virš laukelio.
+      - text: Vis tiek siunčiu – nieko baisaus.
+        why: Kiti supras klaidingai. Paspauskite kryželį ir perbraukite reikiamą žinutę.
+  - question: Kas nors grupėje atsakė į seną žinutę, kurios nebematote. Kaip ją pamatyti?
+    answers:
+      - text: Klausiu, ką turėjo omenyje.
+        why: Nebūtina. Žinutė, į kurią atsakyta, matyti virš atsakymo.
+      - text: Paspaudžiu žinutę virš atsakymo.
+        right: true
+        why: Pokalbis nušoks prie tos žinutės.
+      - text: Slenku pokalbį aukštyn, kol rasiu.
+        why: Galima, bet ilgai. Paspauskite žinutę virš atsakymo.

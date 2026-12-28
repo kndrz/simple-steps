@@ -13,12 +13,12 @@ check:
   - question: Automobilių stovėjimo aikštelėje radote atmintinę. Ką darote?
     answers:
       - text: Įkišu į kompiuterį pažiūrėti, kieno ji.
-        why: Ne. Rastoje atmintinėje gali būti virusas.
+        why: Rastoje atmintinėje gali būti virusas.
       - text: Nekišu jos į savo kompiuterį.
         right: true
         why: Taip. Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
       - text: Įkišu į darbo kompiuterį – ten yra antivirusinė.
-        why: Ne. Taip rizikuojate visu darbo tinklu.
+        why: Taip rizikuojate visu darbo tinklu.
   - question: Spustelėjus „Išstumti“, kompiuteris praneša, kad įrenginys naudojamas. Ką darote?
     answers:
       - text: Vis tiek ištraukiu – gal nieko nenutiks.

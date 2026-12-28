@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 313 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI pasiūlė klausimų sąrašą. Ar jau galite pirkti automobilį?
+    answers:
+      - text: Taip – DI viską patikrino.
+        why: DI automobilio nematė. Jį patikrins tik meistras.
+      - text: Ne – dar nuvežu jį į servisą.
+        right: true
+        why: Meistras pastebės tai, ko nemato nei DI, nei jūs.
+      - text: Taip, jei pardavėjas atsakė į visus klausimus.
+        why: Pardavėjas gali sakyti netiesą. Patikrinkite servise.
+  - question: Ką verta parašyti DI?
+    answers:
+      - text: Pardavėjo vardą ir telefono numerį.
+        why: Jų DI nereikia. Užtenka automobilio duomenų.
+      - text: Metus, ridą, kurą ir kainą iš skelbimo.
+        right: true
+        why: Pagal juos DI pasiūlys klausimus.
+      - text: Savo banko sąskaitos numerį.
+        why: Jo DI nereikia – užtenka automobilio duomenų.
+  - question: DI vartoja žodį, kurio nesuprantate. Ką darote?
+    answers:
+      - text: Paprašau paaiškinti paprastai.
+        right: true
+        why: DI paaiškins kitais žodžiais.
+      - text: Praleidžiu – gal nesvarbu.
+        why: Gali būti svarbu. Paprašykite paaiškinti.
+      - text: Uždarau pokalbį.
+        why: Nebūtina. Paprašykite paaiškinti paprastai.

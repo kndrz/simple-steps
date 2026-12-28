@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 396 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefonas garsiai suskambo ir rodo įspėjimą apie audrą. Ką darote?
+    answers:
+      - text: Uždarau – gal tai reklama.
+        why: Taip nesužinosite, kas gresia.
+      - text: Perskaitau ir vykdau nurodymus.
+        right: true
+        why: Įspėjime parašyta, ką daryti.
+      - text: Išjungiu visus įspėjimus.
+        why: Kitą kartą nesužinosite apie pavojų.
+  - question: Žinutėje apie pavojų prašoma sumokėti 5 € „už apsaugą“. Ką darote?
+    answers:
+      - text: Sumoku – suma maža.
+        why: Pinigai atitektų sukčiams.
+      - text: Persiunčiu žinutę draugams.
+        why: Taip apgaulė pasieks daugiau žmonių.
+      - text: Nemoku – tai sukčiai.
+        right: true
+        why: Valstybės įspėjime pinigų neprašoma.
+  - question: Kaip sužinoti daugiau apie pavojų, apie kurį įspėjo telefonas?
+    answers:
+      - text: Įjungiu radiją ar televizorių.
+        right: true
+        why: Ten pranešama, kas vyksta ir ką daryti.
+      - text: Rašau klausimą socialiniame tinkle.
+        why: Ten gali būti gandų. Geriau įjunkite radiją ar televizorių.
+      - text: Laukiu, kol kas nors paskambins.
+        why: Gali būti, kad niekas nepaskambins.

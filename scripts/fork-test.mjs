@@ -532,11 +532,13 @@ const groups = parse(readFileSync(join(work, `content/${lang}/groups.yaml`), 'ut
 const base = forked.basePath;
 must(/class="short-list"/.test(read('lessons/00-how-to-use/index.html')), 'a lesson does not start with its short version');
 must(existsSync(join(dist, 'lessons/00-how-to-use/print/index.html')), 'no printable lesson page');
-// "Start here" opens the first try at its step 1, a practice (site.config.yaml › start.first); home
-// links the start question, whose tasks open the lessons the config names, with a way to the list.
+// "Start here" opens "Before you start", whose one key opens the first try at its step 1, a practice
+// (site.config.yaml › start.first); home links the start question, whose tasks open the lessons the
+// config names, with a way to the list.
+must(read('index.html').includes(`href="${base}welcome/" data-start`), 'the big home button does not open "Before you start" (/welcome/)');
 must(
-  new RegExp(`href="${base}lessons/${forked.start.first}/1/"[^>]*\\sdata-start\\b`).test(read('index.html')),
-  `the big home button does not open the practice of ${forked.start.first} (start.first) at step 1`,
+  new RegExp(`href="${base}lessons/${forked.start.first}/1/"[^>]*\\sdata-welcome-go\\b`).test(read('welcome/index.html')),
+  `the key of "Before you start" does not open the practice of ${forked.start.first} (start.first) at step 1`,
 );
 must(
   read(`lessons/${forked.start.first}/1/index.html`).includes('data-try-data'),

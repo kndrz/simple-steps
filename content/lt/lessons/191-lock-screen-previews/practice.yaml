@@ -8,13 +8,13 @@ check:
         right: true
         why: Tekstas ir kodas paslėpti, kol neatrakinsite telefono.
       - text: Visą kodą, kaip ir anksčiau.
-        why: Ne. Kodą rodo tik atrakintas telefonas.
+        why: Kodą rodo tik atrakintas telefonas.
       - text: Nieko – žinutė neateis.
         why: Žinutė ateis, tik užrakintame ekrane ji bus be teksto.
   - question: Telefonas atsirakina vienu perbraukimu, be PIN kodo. Ar padės, jei paslėpsite tekstą?
     answers:
       - text: Taip, tekstas bus saugus.
-        why: Ne. Kas perbrauks ekraną, tas perskaitys viską.
+        why: Kas perbrauks ekraną, tas perskaitys viską.
       - text: Taip, jei telefonas guli ekranu žemyn.
         why: Tai padeda tik tol, kol niekas jo nepakelia.
       - text: Ne, pirma reikia ekrano užrakto.

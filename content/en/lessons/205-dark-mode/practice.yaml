@@ -19,9 +19,9 @@ check:
         right: true
         why: The background and menus go dark, and photos don't change.
       - text: They turn black and white.
-        why: No. The colours of photos don't change.
+        why: The colours of photos don't change.
       - text: They get darker.
-        why: No. Only the background and menus go dark.
+        why: Only the background and menus go dark.
   - question: Outside in bright sun, the dark screen is hard to see. What do you do?
     answers:
       - text: I choose the light screen.

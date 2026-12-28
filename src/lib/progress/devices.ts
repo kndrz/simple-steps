@@ -103,6 +103,9 @@ export function deviceForNext(next: DeviceLesson | null | undefined, device: str
   return device && next && variantsOf(next)?.[device] ? device : undefined;
 }
 
+/** The device the learner said they have, among a lesson's devices (undefined: none said, or none of them). */
+export type DeviceHint = (devices: readonly string[]) => string | undefined;
+
 export interface DeviceGuess {
   /** The device whose steps are counted. */
   device: string;
@@ -121,12 +124,17 @@ export interface DeviceGuess {
  * `finished` (viewFor): the devices on which the lesson counts as finished. When some are given,
  * the guess is one of them: a lesson finished on a computer stays finished after the learner only
  * opened the phone's last step (lesson 10), on My progress, the card and the lists alike.
+ * `guess`: the device the learner said they have (my-device.ts › remembered), asked with the
+ * lesson's devices. When the steps seen fit it, it counts as known: "Continue from step 3" then
+ * opens step 3 on that device, not the lesson's first page asking for the device again (live
+ * review 2026-12-28, finding 6).
  */
 export function deviceFor(
   seenSteps: readonly number[],
   variants: Variants,
   urlDevice?: string,
   finished: readonly string[] = [],
+  guess?: DeviceHint,
 ): DeviceGuess {
   const devices = Object.keys(variants);
   if (urlDevice && devices.includes(urlDevice)) return { device: urlDevice, known: true };
@@ -138,6 +146,8 @@ export function deviceFor(
   const from = pool.length ? pool : devices;
   const only = fits.length === 1 ? fits[0] : undefined;
   if (only !== undefined && from.includes(only)) return { device: only, known: true };
+  const said = guess?.(devices);
+  if (said !== undefined && fits.includes(said) && from.includes(said)) return { device: said, known: true };
   let best = from[0] ?? '';
   let most = -1;
   for (const d of from) {
@@ -189,6 +199,7 @@ export function viewFor(
   steps: Variants | number,
   urlDevice?: string,
   ticks?: readonly number[],
+  guess?: DeviceHint,
 ): View {
   // A ticked step was seen, even when only the tick came here (sync keeps visits on each device).
   const seenSteps = [...(progress?.seenSteps ?? []), ...(progress?.doneSteps ?? [])];
@@ -206,12 +217,18 @@ export function viewFor(
     const done = progress?.doneSteps ?? [];
     const ticked = on(done);
     const finished = ticked.length ? ticked : on([...done, ...(progress?.added ?? [])]);
-    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished));
+    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished, guess));
     list = steps[device] ?? [];
   }
   const seen = new Set(seenSteps);
   const next = list.find((n) => !seen.has(n));
-  const resume = list.filter((n) => seen.has(n)).at(-1) ?? list[0] ?? 1;
+  const shared = typeof steps === 'number' ? [] : sharedStart(steps);
+  let resume = list.filter((n) => seen.has(n)).at(-1) ?? list[0] ?? 1;
+  // The device not known and the last step every device plays done (its task ticked): "Continue" leads
+  // on to the step that asks for the device, not back to the finished task (lesson 5, the first task
+  // "Start here" opens: review of PR 506).
+  const lastShared = shared.at(-1);
+  if (!known && resume === lastShared && progress?.doneSteps?.includes(resume) && list.includes(resume + 1)) resume += 1;
   return {
     device,
     known,
@@ -221,18 +238,23 @@ export function viewFor(
     resume,
     position: Math.max(1, list.indexOf(resume) + 1),
     allSeen: list.length > 0 && next === undefined,
-    shared: typeof steps === 'number' ? [] : sharedStart(steps),
+    shared,
   };
 }
 
 /**
  * Where "Continue" leads: the step to continue on, on the device's own address; or, when the
  * device is not known, the lesson's first page, which asks for it (a step every device plays
- * before the question, sharedStart: that step, without a device). `lessonHref` is the address of
+ * before the question, sharedStart: that step, without a device; the last of them done: the step after
+ * them, which asks). `lessonHref` is the address of
  * the lesson's first page, ending in "/".
  */
 export function viewHref(lessonHref: string, view: View): string {
-  if (!view.known) return view.shared.includes(view.resume) ? `${lessonHref}${view.resume}/` : lessonHref;
+  if (!view.known) {
+    // A step every device plays, or the one right after them, which asks for the device (viewFor).
+    const asks = (view.shared.at(-1) ?? -1) + 1;
+    return view.shared.includes(view.resume) || view.resume === asks ? `${lessonHref}${view.resume}/` : lessonHref;
+  }
   return view.device ? `${lessonHref}${view.device}/${view.resume}/` : `${lessonHref}${view.resume}/`;
 }
 

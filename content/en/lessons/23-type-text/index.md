@@ -17,7 +17,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "b4dba3bc8596", practice: "eb71178c5392"}
+translatedFrom: {lang: lt, source: "c73796329768", practice: "996df26fc731"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -43,9 +43,9 @@ explain:
     - The blinking line is the tip of your pen. Letters appear there.
     - You delete the wrong word and write it again. The rest stays as it was.
 steps:
-  - title: Practise on a sample messages app
+  - title: Practise in a messages app
     kind: do
-    text: Try it right away, on a sample messages app.
+    text: This is a practice chat with your friend Ana, who is inviting you over on Saturday. Answer her, fix a mistake and send. The message goes to nobody.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
@@ -84,7 +84,7 @@ steps:
     away: none
     field: Your reply
     text: |
-      Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
+      Your friend Ana asks: “Are you coming over on Saturday?” Write her a reply in the box below.
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box with a blinking line is circled. The keyboard is open under it.
@@ -95,7 +95,7 @@ steps:
     away: none
     field: Your reply
     text: |
-      Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
+      Your friend Ana asks: “Are you coming over on Saturday?” Write her a reply in the box below.
     image:
       src: media/shared/basics/computer-type.svg
       alt: A window on a computer. Three typed lines with a blinking line are circled.

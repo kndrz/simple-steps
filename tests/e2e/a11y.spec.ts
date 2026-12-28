@@ -83,6 +83,7 @@ const mainScreens = [
     ...(explain.step ? [explain.step] : []),
     ...(explain.diagram ? [explain.diagram] : []),
     ...(wayBack ? [wayBack] : []),
+    `welcome/`,
     `who/`,
     `progress/`,
     `card/`,
@@ -511,13 +512,19 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       '',
       ...others,
       ...at('start/'),
+      'welcome/',
       ...at('where/'),
       'levels/',
       ...(level ? [level] : []),
       'lessons/',
       'lessons/topics/',
+      ...at('practice/'),
       'who/',
       guideUrl,
+      // A lesson's first page whose level has a long name ("Lygis: Pažengusiems" ran past a 320px phone).
+      ...pages
+        .filter((p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('/levels/advanced/'))
+        .slice(0, 1),
       ...(learnFirst ? [learnFirst] : []),
       `${guideUrl}${guideStepWith('data-zoom')}/`,
       ...Object.values(steps).filter((p) => p !== undefined),
@@ -542,7 +549,8 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
     await page.setViewportSize({ width, height: 800 });
     for (const path of paths) {
       await page.goto(path);
-      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      // Twice the site's 20px root (base.css): 250%, not 200% (that is 1.6 times).
+      await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
       // The step fits itself again to the new text size (src/scripts/fit.ts).
       await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       const found = await page.evaluate((doBlock) => {

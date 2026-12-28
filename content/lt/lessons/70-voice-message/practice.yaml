@@ -21,7 +21,7 @@ check:
         why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
   - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausyti?
     answers:
-      - text: Paskambinu ir paprašau perskaityti.
+      - text: Paskambinu ir paprašau papasakoti.
         why: Nereikia skambinti. Paspauskite trikampį ant žinutės.
       - text: Palaikau pirštą ant mikrofono.
         why: Mikrofonas įrašo jūsų žinutę. Norėdami išklausyti, paspauskite trikampį ant gautos žinutės.

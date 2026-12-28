@@ -16,9 +16,9 @@ check:
         right: true
         why: Uždaroma tik pasirinkta programa.
       - text: Jos irgi užsidarė.
-        why: Ne. Uždaroma tik viena.
+        why: Uždaroma tik viena.
       - text: Jos prarado neišsaugotą darbą.
-        why: Ne. Dingsta tik uždarytos programos darbas.
+        why: Dingsta tik uždarytos programos darbas.
   - question: Sąraše matote kelias programas. Kurią uždarysite?
     answers:
       - text: Tą, kuri užstrigo.

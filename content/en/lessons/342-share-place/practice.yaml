@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 342 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Guests are coming to your cabin in the woods, where there's no address. How do you show them the place?
+    answers:
+      - text: I hold my finger on the map and send the pin.
+        right: true
+        why: A pin shows the place even without an address.
+      - text: I send them the name of the nearest village.
+        why: They'd still be searching in the village. A pin shows the exact place.
+      - text: I explain the way on the phone while they drive.
+        why: It's hard to listen while driving. A pin is more exact.
+  - question: A friend presses the link you sent. What do they see?
+    answers:
+      - text: Only the name of the place, with no map.
+        why: A map opens at that place.
+      - text: A map with that place on it.
+        right: true
+        why: From there they can find the way too.
+      - text: Where you are right now.
+        why: The link shows only the place you sent, not you.
+  - question: A courier asks how to find your workshop. What do you press on the place card?
+    answers:
+      - text: “Share”.
+        right: true
+        why: Then you choose an app and send the link.
+      - text: “Save”.
+        why: The place would stay in your list, but the courier wouldn't get it.
+      - text: The blue directions key.
+        why: That shows the way to you. The courier needs a link.

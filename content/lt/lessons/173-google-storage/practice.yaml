@@ -7,9 +7,9 @@ check:
         right: true
         why: Atlaisvinkite vietos, ir paštas vėl veiks.
       - text: Draugas neteisingai parašė adresą.
-        why: Ne. Adresas geras – pilna jūsų saugykla.
+        why: Adresas geras – pilna jūsų saugykla.
       - text: „Gmail“ šiandien visiems neveikia.
-        why: Ne. „Gmail“ veikia – pilna tik jūsų saugykla.
+        why: „Gmail“ veikia – pilna tik jūsų saugykla.
   - question: Tvarkytuvė siūlo ištrinti 3 000 nuotraukų. Kitur jų neturite. Ką darote?
     answers:
       - text: Ištrinu visas – vietos reikia.

@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 361 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a video, a plumber fixes a leaking pipe too fast for you. What do you do?
+    answers:
+      - text: Slow the video down to 0.75.
+        right: true
+        why: You'll see the moves calmly and can still follow the words.
+      - text: Look for another, longer video.
+        why: No need. Slowing the same video down is enough.
+      - text: Turn up the phone's volume.
+        why: Sound won't help if the moves are too fast.
+  - question: Which speed is slower than normal?
+    answers:
+      - text: '1.25'
+        why: A number above 1 is faster.
+      - text: '0.75'
+        right: true
+        why: A number below 1 is slower.
+      - text: '2.0'
+        why: That's twice as fast.
+  - question: On a computer, you hold down Shift and press <, but the speed doesn't change. What do you do?
+    answers:
+      - text: Restart the computer.
+        why: Just click the video first.
+      - text: Install another browser.
+        why: In any browser, you need to click the video first.
+      - text: Click the video first.
+        right: true
+        why: The keys work once the video has been clicked.

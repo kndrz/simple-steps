@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 434 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You got an email in German from a shop you bought from. What is the quickest way to understand it?
+    answers:
+      - text: Translate it in Gmail.
+        right: true
+        why: Two presses are enough.
+      - text: Copy one sentence at a time into a dictionary.
+        why: You can, but it takes long. Gmail translates the whole email at once.
+      - text: Delete it; I won't understand it anyway.
+        why: It may be important news about your order.
+  - question: In a translated bill, the amount looks strange. What do you do?
+    answers:
+      - text: I compare it with the original.
+        right: true
+        why: Translation isn't perfect.
+      - text: I trust the translation; it's always exact.
+        why: Translation sometimes gets things wrong.
+      - text: I pay at once, so I'm not late.
+        why: First check how much you really have to pay.
+  - question: A translated email from a stranger promises a prize if you pay a fee. What do you do?
+    answers:
+      - text: I pay nothing; it's a scam.
+        right: true
+        why: You don't pay for a real prize.
+      - text: I pay; the email is translated, after all.
+        why: Translation doesn't make an email real.
+      - text: I reply and ask for more information.
+        why: No need. It's best not to answer scammers at all.

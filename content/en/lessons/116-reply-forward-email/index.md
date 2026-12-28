@@ -16,7 +16,7 @@
 # email-forward-*.svg).
 id: 116-reply-forward-email
 status: published
-translatedFrom: {lang: lt, source: "c1922c041d3a", practice: "d46b10ea053c"}
+translatedFrom: {lang: lt, source: "c1922c041d3a", practice: "520109b44564"}
 order: 356
 group: internet
 reviewed: 2026-12-26
@@ -101,6 +101,7 @@ steps:
     tip: No email yet? Wait another minute, and check that you typed the address without a mistake.
   - title: Now a real email
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: Which email needs an answer? Open it, press **Reply** (1), type your answer and press **Send** (2).
@@ -111,6 +112,7 @@ steps:
     tip: An email to several people? Press “Reply all” only when everyone should see your answer.
   - title: Now a real email
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: Which email needs an answer? Open it, click **Reply** (1), type your answer and click **Send**.
     image:

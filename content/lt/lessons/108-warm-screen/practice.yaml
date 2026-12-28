@@ -16,9 +16,9 @@ check:
         right: true
         why: Tvarkaraštis išjungia nakties šviesą nustatytu laiku.
       - text: Reikės išjungti ranka.
-        why: Ne. Tvarkaraštis tai padarys pats.
+        why: Tvarkaraštis tai padarys pats.
       - text: Ekranas liks geltonas visą dieną.
-        why: Ne. Ryte spalvos vėl bus įprastos.
+        why: Ryte spalvos vėl bus įprastos.
   - question: Spalvos vakare per daug geltonos. Ką darote?
     answers:
       - text: Slankikliu pasirenku švelnesnes.

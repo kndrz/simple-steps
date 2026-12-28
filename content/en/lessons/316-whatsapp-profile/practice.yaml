@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 316 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: This is how the group sees you now. What has changed?
+    image:
+      src: media/shared/waprofile/group.svg
+      alt: 'A group chat on a phone. Both messages are from people with a photo and a coloured name.'
+    answers:
+      - text: My name and photo show.
+        right: true
+        why: Now everyone sees at once who's writing.
+      - text: My address shows.
+        why: No – WhatsApp doesn't show your address.
+      - text: Nothing – only the number shows.
+        why: No – now your name and photo show too.
+  - question: Which photo is best to put in?
+    answers:
+      - text: One that shows your face clearly.
+        right: true
+        why: Then even people who haven't saved your number know you.
+      - text: Your passport or bank card.
+        why: Never – strangers would see it too.
+      - text: Any picture from the internet.
+        why: Nobody would know you from it.
+  - question: A friend saved you as “Anna work”. What will they see after you change your name?
+    answers:
+      - text: Still “Anna work”.
+        right: true
+        why: Contacts see the name they saved themselves.
+      - text: Your new name.
+        why: No – their phone keeps what they typed.
+      - text: Only your number.
+        why: No – they'll see the name they saved.

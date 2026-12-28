@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 347 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A stranger on social media offers a match ticket for less than the box office. They want the money first. What do you do?
+    answers:
+      - text: I pay if they send a photo of the ticket.
+        why: A photo proves nothing; the same ticket can be sold many times.
+      - text: I don't buy, and look for it officially.
+        right: true
+        why: On the event's or the official seller's website, the ticket is real.
+      - text: I pay half now, half when I get it.
+        why: That half would go to the scammer too. Don't buy tickets from strangers.
+  - question: What most often gives a ticket scammer away?
+    answers:
+      - text: A new account and a rush to pay.
+        right: true
+        why: Scammers' accounts are often new, and they push you to pay at once.
+      - text: A very clear photo of the ticket.
+        why: A photo of a real ticket is easy to copy.
+      - text: The same price as at the box office.
+        why: Not always. Scammers often ask the same, to look honest.
+  - question: You transferred the money, and the seller has stopped answering. What do you do first?
+    answers:
+      - text: Wait; maybe they'll still send it.
+        why: The longer you wait, the harder it is to get the money back.
+      - text: Write to them again.
+        why: A scammer won't answer. Call your bank.
+      - text: Call my bank straight away.
+        right: true
+        why: The bank may try to stop the transfer. Then report it to the police.

@@ -4,12 +4,12 @@ check:
   - question: Rašėte skundą „Google“ dokumentuose, ir dingo elektra. Kas liko?
     answers:
       - text: Viskas dingo, nes neišsaugojau – rašysiu iš naujo.
-        why: Ne. Dokumentas išsisaugo pats, kol rašote.
+        why: Dokumentas išsisaugo pats, kol rašote.
       - text: Tekstas išliko – rasiu jį adresu docs.google.com.
         right: true
         why: „Google“ dokumentai saugo kiekvieną pakeitimą.
       - text: Liko tik pavadinimas.
-        why: Ne. Išliko viskas, ką spėjote parašyti.
+        why: Išliko viskas, ką spėjote parašyti.
   - question: Įstaiga prašo atsiųsti prašymą failu. Ką siųsite?
     answers:
       - text: Ekrano kopiją.

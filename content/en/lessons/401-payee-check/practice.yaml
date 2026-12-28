@@ -1,0 +1,29 @@
+# Check questions for lesson 401 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You're about to transfer the deposit for a flat to rent. The bank says the payee's name doesn't match. What do you do?
+    answers:
+      - text: Send it; the bank may be wrong.
+        why: The money may go to scammers.
+      - text: Don't send until I'm sure who I'm paying.
+        right: true
+        why: A mismatch is a serious sign.
+      - text: Change the name until the bank says “match”.
+        why: The money would still go to the same account.
+  - question: The bank answers “close match” and shows the payee's real name. What do you do?
+    answers:
+      - text: Cancel at once; it must be scammers.
+        why: Not always. First compare the name it shows.
+      - text: Compare the name, and go on if it's the same person.
+        right: true
+        why: Often it's just a spelling mistake.
+      - text: Send it without checking anything.
+        why: First look at who you're sending it to.
+  - question: 'You get a text: “Confirm the payee by pressing the link.” What do you do?'
+    answers:
+      - text: Press the link.
+        why: The link may lead to a fake bank page.
+      - text: Reply and ask who's writing.
+        why: That tells the scammers the number works.
+      - text: Delete the text; it's a scam.
+        right: true
+        why: The payee is checked only at your bank, when you make a transfer.

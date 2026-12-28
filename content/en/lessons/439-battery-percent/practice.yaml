@@ -1,0 +1,33 @@
+# Check yourself for lesson 439 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The top of the screen looks like the bottom bar in the picture. What does the number 62 mean?
+    image:
+      src: media/shared/batterypct/seen.svg
+      alt: 'Two enlarged top bars of a phone screen. Top: the time 9:41, a Wi-Fi sign and a battery. Bottom: the same, plus the number 62 next to the battery.'
+    answers:
+      - text: 62 percent of the battery is left.
+        right: true
+        why: The number by the sign shows how much charge is still left.
+      - text: The phone will last 62 more minutes.
+        why: The number shows a percentage, not minutes.
+      - text: You have 62 unread messages.
+        why: Unread messages show by the app, not by the battery.
+  - question: You have a long trip tomorrow, and the phone shows 20. What do you do?
+    answers:
+      - text: Charge the phone this evening.
+        right: true
+        why: Only a fifth of the charge is left, and it may not last the whole trip.
+      - text: Nothing, 20 percent will last all day.
+        why: A fifth of the charge usually doesn't last a long day.
+      - text: Wait until the phone turns itself off.
+        why: A phone that died on the road won't let you call or find your way.
+  - question: You want to see the percentage on an iPhone. Where do you look for the switch?
+    answers:
+      - text: “Settings” › “Battery”.
+        right: true
+        why: Turn on “Battery Percentage” there.
+      - text: “Settings” › “Sounds & Haptics”.
+        why: That's where ring sounds are set, not the battery.
+      - text: In the “Clock” app.
+        why: The clock shows the time. The battery is set in “Settings”.

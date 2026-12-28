@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 284 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI pataria pomidorus į lauką sodinti kitą savaitę, o prognozė tai savaitei žada šalnas. Ką darote?
+    answers:
+      - text: Sodinu – DI žino geriau.
+        why: DI nemato šių metų orų. Šalna pomidorus nušaldys.
+      - text: Palaukiu, kol šalnos baigsis.
+        right: true
+        why: Prognozė apie šiuos metus pasako daugiau nei DI.
+      - text: Sodinu dabar – vėliau bus per vėlu.
+        why: Savaitė nieko nepakeis, o šalna pomidorus nušaldys.
+  - question: Kodėl prašyme verta parašyti, ar turite šiltnamį?
+    answers:
+      - text: Kitaip DI visai neatsakys.
+        why: Atsakys, tik kalendorius tiks lauko daržui.
+      - text: Šiltnamyje galima sodinti anksčiau.
+        right: true
+        why: Kuo daugiau DI žino, tuo tikslesnis kalendorius.
+      - text: Kad DI parinktų, kur pirkti sėklų.
+        why: Šiltnamis keičia sodinimo laiką.
+  - question: Sėklų pakelyje parašyta viena data, o DI sako kitą. Kuo tikėti?
+    answers:
+      - text: Pakeliu.
+        right: true
+        why: Pakelyje parašytas laikas tinka būtent tai veislei.
+      - text: DI.
+        why: DI kalba bendrai, o pakelyje rašoma apie jūsų veislę.
+      - text: Tuo, kas skamba geriau.
+        why: Geriau pakeliu – jame parašyta apie jūsų veislę.

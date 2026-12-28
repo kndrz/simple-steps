@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 395 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ryte telefono ekranas tapo pilkas, nors vakar buvo spalvotas. Ką darote?
+    answers:
+      - text: Išjungiu spalvų nustatymą.
+        right: true
+        why: Telefonas nesugedo – įsijungė nustatymas, kurį galima išjungti.
+      - text: Nešu telefoną į taisyklą.
+        why: Nereikia – spalvas grąžinsite patys, nustatymuose.
+      - text: Kelis kartus paleidžiu telefoną iš naujo.
+        why: Nustatymas liks įjungtas ir paleidus telefoną iš naujo.
+  - question: Ekranas atrodo taip, kaip dešiniajame telefone. Kurio nustatymo ieškote?
+    image:
+      src: media/shared/colours/grey-negative.svg
+      alt: 'Du telefonai. Kairėje – pagrindinis ekranas pilkais atspalviais. Dešinėje – tas pats ekranas apverstomis spalvomis: rudas fonas ir neįprastų spalvų programėlių ženklai.'
+    answers:
+      - text: Spalvų inversijos.
+        right: true
+        why: Ji apverčia spalvas – balta virsta juoda.
+      - text: Ekrano šviesumo.
+        why: Šviesumas spalvų neapverčia, tik pašviesina ar patamsina.
+      - text: Garso.
+        why: Garsas su ekrano spalvomis nesusijęs.
+  - question: „iPhone“ ekranas tapo pilkas, kai tris kartus paspaudėte šoninį mygtuką. Ką darote?
+    answers:
+      - text: Vėl paspaudžiu jį tris kartus.
+        right: true
+        why: Tas pats paspaudimas nustatymą išjungia.
+      - text: Laukiu, kol praeis.
+        why: Pats nepraeis – nustatymas liks įjungtas.
+      - text: Ištrinu naujausią programėlę.
+        why: Programėlė čia niekuo dėta – kaltas trigubas mygtuko paspaudimas.

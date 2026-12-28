@@ -1,0 +1,33 @@
+# Check yourself for lesson 391 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You're selling a wardrobe and email a photo of it, taken at home, to a buyer you don't know. What else can they learn?
+    answers:
+      - text: Where the photo was taken.
+        right: true
+        why: If your phone saved the place, it travels with the file – and shows your address.
+      - text: Nothing – they'll only see the wardrobe.
+        why: The place is saved invisibly, inside the file.
+      - text: My phone number.
+        why: The photo doesn't carry your number, but it can carry the place.
+  - question: You opened a photo and swiped it up. What does a map like this mean?
+    image:
+      src: media/shared/photoloc/check-android.svg
+      alt: 'Two phones. 1 – an arrow pointing up on the open photo, circled. 2 – in the panel that appears under the photo, a map with a red pin, circled.'
+    answers:
+      - text: The photo has a place saved.
+        right: true
+        why: The pin shows where it was taken.
+      - text: My phone is tracking me now.
+        why: No – the map only shows where this photo was taken.
+      - text: The photo was posted online.
+        why: No – only you see the map, as long as you don't send the photo.
+  - question: You switched off saving the place in the camera. What happens to your old photos?
+    answers:
+      - text: They keep their place.
+        right: true
+        why: The switch only affects new photos.
+      - text: They get deleted.
+        why: No – the photos stay; only new ones change.
+      - text: Their place disappears.
+        why: No – only new photos come without a place.

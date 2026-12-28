@@ -1,0 +1,33 @@
+# Check yourself for lesson 490 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Music is playing somewhere, and lots of tabs are open. What do you do?
+    image:
+      src: media/shared/mutesite/sound-plain.svg
+      alt: 'A browser on a computer with four tabs; one of them has a small speaker sign.'
+    answers:
+      - text: I look for the tab with a speaker sign.
+        right: true
+        why: That sign shows where the sound comes from.
+      - text: I close tabs one by one until it stops.
+        why: Slow, and you'll close ones you need. Look for the sign.
+      - text: I check the computer's speakers.
+        why: The sound comes from a tab. Look for the sign on it.
+  - question: A news site keeps playing ads with sound. What do you do?
+    answers:
+      - text: I mute that site from the tab's menu.
+        right: true
+        why: It stays quiet next time too, and other sites still play.
+      - text: I turn off the computer's sound each time.
+        why: Everything else goes quiet too, video calls included.
+      - text: I stop reading news online.
+        why: No need. Muting that site is enough.
+  - question: Yesterday you muted a site; today you can't hear its video. What do you do?
+    answers:
+      - text: I unmute it in the tab's menu.
+        right: true
+        why: Chrome remembers muted sites until you unmute them.
+      - text: I restart the computer.
+        why: It won't help. The site stays muted.
+      - text: I buy new headphones.
+        why: The headphones are fine. Unmute the site.

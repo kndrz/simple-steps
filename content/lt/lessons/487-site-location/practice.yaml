@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 487 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ieškote artimiausio paštomato, o svetainė klausia, ar gali žinoti, kur esate. Ką darote?
+    image:
+      src: media/shared/sitelocation/ask.svg
+      alt: 'Kompiuteris su parduotuvės puslapiu ir langeliu po adreso eilute: eilutė su vietos ženklu ir trys mygtukai.'
+    answers:
+      - text: Spusteliu „Leisti šį kartą“.
+        right: true
+        why: Svetainė ras paštomatą šalia jūsų, o kitą kartą vėl paklaus.
+      - text: Uždarau svetainę – tai sukčiai.
+        why: Nebūtinai. Paštomatų paieškai vieta tikrai praverčia.
+      - text: Uždarau langelį ir nieko nepasirenku.
+        why: Tada svetainė nežinos, kur esate, ir paštomato šalia neras.
+  - question: Receptų svetainė nori žinoti, kur esate. Ką darote?
+    answers:
+      - text: Spusteliu „Niekada neleisti“.
+        right: true
+        why: Receptams jūsų vieta nereikalinga.
+      - text: Leidžiu, kitaip receptai neatsidarys.
+        why: Atsidarys ir be to. Receptams vieta nereikalinga.
+      - text: Išjungiu kompiuterį.
+        why: Nereikia – užtenka „Niekada neleisti“.
+  - question: Vakar leidote svetainei žinoti, kur esate, o šiandien persigalvojote. Ką darote?
+    answers:
+      - text: Išjungiu jungiklį „Vietovė“ prie adreso eilutės.
+        right: true
+        why: Taip atšauksite leidimą tai svetainei.
+      - text: Nieko – leidimo atšaukti nebegalima.
+        why: Galima. Spustelėkite ženklą adreso eilutės kairėje.
+      - text: Ištrinu naršyklę ir įdiegiu iš naujo.
+        why: Nereikia. Užtenka išjungti jungiklį „Vietovė“.

@@ -4,7 +4,7 @@
  * question that fits a step to read.
  */
 import { describe, expect, it } from 'vitest';
-import { askKey, backWay, isSensitive } from '../../src/lib/stuck';
+import { askKey, backWay, isSensitive, unquoted } from '../../src/lib/stuck';
 
 describe('"Stuck?" fits its step', () => {
   it('a secret: the step says so, else the lesson; a step may say false in a sensitive lesson', () => {
@@ -33,5 +33,10 @@ describe('"Stuck?" fits its step', () => {
     expect(askKey('do')).toBe('help.askText');
     expect(askKey('read')).toBe('help.askTextRead');
     expect(askKey('spot')).toBe('help.askTextRead');
+  });
+
+  it('a title in the question to an AI app loses its own quotes, not its apostrophes (live review 2026-12-28, finding 23)', () => {
+    expect(unquoted('„WhatsApp“ kompiuteryje')).toBe('WhatsApp kompiuteryje');
+    expect(unquoted("Your phone's “Wi-Fi” list")).toBe("Your phone's Wi-Fi list");
   });
 });

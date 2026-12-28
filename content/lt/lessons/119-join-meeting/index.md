@@ -26,7 +26,7 @@ teaches: [join-meeting]
 skills: {join-meeting: Prisijungti prie susitikimo per nuorodą}
 platforms: [windows, mac, chromebook]
 short:
-  - Atidarykite nuorodą kompiuteryje. Puslapis siūlo programą? Rinkitės prisijungimą naršyklėje.
+  - Atidarykite nuorodą kompiuteryje. Puslapyje siūloma programa? Rinkitės prisijungimą naršyklėje.
   - Naršyklė paklaus, ar leisti naudoti mikrofoną ir kamerą, – leiskite.
   - Įrašykite savo vardą, išjunkite mikrofoną, jei reikia, ir prisijunkite.
   - „Google Meet“ susitikime gali tekti palaukti, kol organizatorius jus įleis.
@@ -47,11 +47,11 @@ steps:
         good: true
   - title: Rinkitės naršyklę
     kind: read
-    text: Kai atidarysite nuorodą, puslapis dideliu mygtuku gali siūlyti programą. Ieškokite nuorodos prisijungti naršyklėje (1). „Zoom“ ją parodo tik paspaudus didelį mygtuką. Naršyklė klausia, ar atidaryti programą? Paspauskite „Atšaukti“.
+    text: Kai atidarysite nuorodą, dideliu mygtuku gali būti siūloma programa. Ieškokite nuorodos prisijungti naršyklėje (1). „Zoom“ ją parodo tik paspaudus didelį mygtuką. Naršyklė klausia, ar atidaryti programą? Paspauskite „Atšaukti“.
     image:
       src: media/shared/meeting/meet-link.svg
       alt: 'Naršyklės langas. Viduryje didelis mėlynas mygtukas, po juo mažesnė mėlyna nuoroda. 1 – apibrėžta ta mažesnė nuoroda.'
-    tip: „Google Meet“ programos nesiūlo – iš karto atsidaro susitikimo puslapis.
+    tip: „Google Meet“ nesiūlo programos – iš karto atsidaro susitikimo puslapis.
   - title: Leiskite naudoti mikrofoną ir kamerą
     kind: read
     text: Kai naršyklė paklaus, ar svetainė gali naudoti mikrofoną ir kamerą, paspauskite leidimo mygtuką (1) – kitaip jūsų nei girdės, nei matys.
@@ -67,6 +67,6 @@ steps:
       alt: 'Naršyklės langas su jūsų vaizdu. 1 – dešinėje apibrėžtas vardo laukelis. 2 – apibrėžti mikrofono (perbrauktas) ir kameros mygtukai. 3 – apibrėžtas mėlynas prisijungimo mygtukas.'
     tip: Norėsite kalbėti? Tuo pačiu mygtuku vėl įjunkite mikrofoną – perbraukimas dings.
 ---
-Nuorodos naršyklei nėra? Įsidiekite programą, kurią siūlo puslapis. Ji nemokama, o prisijungti galima ir be paskyros.
+Nuorodos naršyklei nėra? Įsidiekite programą, kuri siūloma puslapyje. Ji nemokama, o prisijungti galima ir be paskyros.
 
-Prisijunkite keliomis minutėmis anksčiau – liks laiko, jei naršyklė ko nors paklaus. Telefone šios svetainės dažniausiai prašo įsidiegti programą, todėl kompiuteryje prisijungti paprasčiau.
+Prisijunkite keliomis minutėmis anksčiau – liks laiko, jei naršyklė ko nors paklaus. Telefone šiose svetainėse dažniausiai prašoma įsidiegti programą, todėl kompiuteryje prisijungti paprasčiau.

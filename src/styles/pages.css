@@ -157,6 +157,8 @@
 }
 .link-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-1);
   margin: 0;
   padding: 0;
@@ -164,6 +166,7 @@
 }
 .link-list a {
   display: inline-block;
+  max-width: 100%;
   padding-block: 0.6rem; /* a 60px target for one line, room between two-line links */
   font-weight: 600;
 }
@@ -540,6 +543,8 @@
 }
 .stage-list {
   display: grid;
+  /* One column that may get narrower than its longest word: with the text twice as big a long word wraps or breaks inside its link, the page does not scroll sideways. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-5);
   max-width: 46rem;
   margin: var(--s-5) 0 0;
@@ -805,6 +810,19 @@
 }
 .cover-group {
   margin: 0;
+}
+/* With the text twice as big on a 320px phone a topic or level name and its icon take two lines,
+   not the page's width: the icon above the name, a name longer than the line wraps. */
+.cover-place li,
+.cover-place a {
+  max-width: 100%;
+}
+.cover-place a {
+  flex-wrap: wrap;
+  overflow-wrap: break-word;
+}
+.cover-place a > span {
+  min-width: 0;
 }
 .cover-level a {
   display: inline-block;
@@ -1281,7 +1299,9 @@ main[data-state="end"] .done-badge {
   max-width: var(--measure);
   margin-top: var(--s-6);
 }
-.who-manage summary {
+.who-manage summary,
+.progress-more summary,
+.home-more-lessons summary {
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
@@ -1417,6 +1437,15 @@ main[data-state="end"] .done-badge {
   gap: 0 var(--s-4);
   margin-inline-start: calc(-1 * var(--s-2)); /* the link's own padding: its icon lines up with the name */
 }
+/* With the text twice as big on a narrow phone "Pasitikrinkite" and its icon no longer fit one line:
+   the icon goes above the word, the page does not scroll sideways. */
+.practice-rows .nav-list li,
+.practice-rows .nav-list a {
+  max-width: 100%;
+}
+.practice-rows .nav-list a {
+  flex-wrap: wrap;
+}
 @media (max-width: 33.99em) {
   .practice-level {
     padding-inline: var(--s-4);
@@ -1426,4 +1455,109 @@ main[data-state="end"] .done-badge {
 /* The end of a lesson learnt on a detour (src/scripts/detour.ts): the way back first, nothing about tasks left. */
 .is-detour :is([data-done-left], .done-result .stones, .done-result .can-now) {
   display: none;
+}
+/* Home: a level's other lessons, one press away; My progress: the lessons not started (live review
+   2026-12-28, finding 7). A row of its own, with a sign that it opens (not read aloud), so it does
+   not read as one more lesson. */
+.home-more-lessons {
+  border-top: 0.0625rem solid var(--line);
+}
+.progress-more {
+  margin-bottom: var(--s-4);
+}
+:is(.home-more-lessons, .progress-more) summary {
+  gap: 0.4em;
+  padding-block: 0.5rem;
+}
+:is(.home-more-lessons, .progress-more) summary::before {
+  content: '+' / '';
+  font-weight: 700;
+  text-decoration: none;
+}
+:is(.home-more-lessons, .progress-more)[open] summary::before {
+  content: '−' / '';
+}
+
+/* "Before you start" (/welcome/, decision 013): the learner's question and its answer as two chat
+   bubbles, then the promises, the one amber key, the other ways in and how lessons work, folded.
+   Two columns once the page has the room (a container query in rem, like home's). */
+.welcome-room {
+  container: welcome / inline-size;
+}
+.welcome-chat {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 37.5rem;
+  margin-block: var(--s-4) var(--s-2);
+}
+.welcome-q {
+  justify-self: end;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2) var(--r-2) 0.3rem var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.welcome-a {
+  justify-self: start;
+  max-width: 95%;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--r-2) var(--r-2) var(--r-2) 0.3rem;
+  background: var(--info-soft);
+  color: var(--info-ink);
+  line-height: 1.4;
+}
+.welcome-free {
+  margin: var(--s-2) 0 0;
+  font-weight: 600;
+}
+.welcome .home-start {
+  margin: var(--s-3) 0 var(--s-2);
+}
+.welcome-other {
+  margin-block: var(--s-4) var(--s-2);
+}
+.welcome-how {
+  margin-block: var(--s-2) var(--s-5);
+}
+.welcome-how > summary {
+  min-height: 3rem;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.welcome-how > ul {
+  margin: var(--s-2) 0 0;
+}
+@media (max-height: 600px) {
+  .welcome-q {
+    font-size: 1.5rem;
+  }
+  .welcome-chat {
+    gap: var(--s-2);
+    margin-block: var(--s-2) 0;
+  }
+  .welcome-free {
+    margin-top: var(--s-2);
+  }
+}
+@container welcome (min-width: 56rem) {
+  .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+  .welcome-q {
+    font-size: 2.4rem;
+  }
+  .welcome-a {
+    font-size: 1.25rem;
+  }
 }

@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 359 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas žinute atsiuntė koncerto bilieto nuotrauką su QR kodu. Kaip jį atidaryti tame pačiame telefone?
+    image:
+      src: media/shared/qrshot/chat.svg
+      alt: 'Telefone – pokalbis. Atsiųsta nuotrauka: bilietas su mėlyna juosta viršuje ir dideliu QR kodu.'
+    answers:
+      - text: Atidarau nuotrauką ir leidžiu telefonui perskaityti kodą.
+        right: true
+        why: „Android“ telefone padės „Lens“, „iPhone“ – pirštas, palaikytas ant kodo.
+      - text: Nukreipiu kamerą į savo ekraną.
+        why: Telefono kamera savo pačios ekrano nemato.
+      - text: Perrašau kodą ranka į paieškos laukelį.
+        why: QR kodo ranka neperrašysite – tai taškų raštas, ne raidės.
+  - question: Atidarėte kodą iš nuotraukos. Nuoroda veda į keistą adresą su sukeistomis raidėmis. Ką darote?
+    answers:
+      - text: Neatidarau ir paklausiu, kas atsiuntė.
+        right: true
+        why: Sukeistos raidės – sukčių ženklas. Pirma pasitikslinkite.
+      - text: Atidarau – draugas juk atsiuntė.
+        why: Draugą irgi galėjo apgauti. Pirma paklauskite.
+      - text: Atidarau, bet nieko neįvedu.
+        why: Geriau neatidaryti visai. Pirma paklauskite, kas atsiuntė.
+  - question: Nuotraukoje – plakatas su QR kodu, o šalia parašytas adresas. Ką atidaryti?
+    answers:
+      - text: Bet kurį, jei adresai sutampa.
+        right: true
+        why: Kodas ir parašytas adresas turi vesti į tą patį puslapį.
+      - text: Tik kodą – jis visada teisingas.
+        why: Kodą galima užklijuoti ar pakeisti. Palyginkite jį su parašytu adresu.
+      - text: Nieko – plakatais negalima pasitikėti.
+        why: Galima, jei kodo adresas sutampa su parašytuoju.

@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 476 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefone parašyta, kad neleidžiama diegti nežinomų programų iš šio šaltinio. Ką spaudžiate?
+    answers:
+      - text: „Atšaukti“.
+        right: true
+        why: Telefonas sustabdė programėlę ne iš „Play“ parduotuvės.
+      - text: „Nustatymai“.
+        why: Ne. Ten leistumėte diegti programėles iš nuorodų.
+      - text: Nieko – laukiu, kol įsidiegs.
+        why: Ne. Kol neleisite, programėlė neįsidiegs. Paspauskite „Atšaukti“.
+  - question: '„Banko“ vardu atėjo SMS žinutė: „Atsisiųskite naują saugos programėlę“ ir nuoroda. Ką darote?'
+    answers:
+      - text: Nuorodos nespaudžiu.
+        right: true
+        why: Bankas programėlių per nuorodas nesiunčia – jo programėlė yra „Play“ parduotuvėje.
+      - text: Spaudžiu nuorodą ir įsidiegiu programėlę.
+        why: Ne. Taip sukčiai patenka į telefoną.
+      - text: Persiunčiu nuorodą šeimai.
+        why: Ne. Taip į spąstus pakliūtų ir šeima.
+  - question: Iš kur saugu diegti programėles?
+    answers:
+      - text: Iš „Play“ parduotuvės.
+        right: true
+        why: Ten programėles tikrina „Google“.
+      - text: Iš nuorodos SMS žinutėje.
+        why: Ne. Tokias nuorodas dažnai siunčia sukčiai.
+      - text: Iš failo, atsiųsto pokalbyje.
+        why: Ne. Toks failas gali būti sukčių programėlė.

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 293 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Pasikeitėte telefono numerį. Ką darote su „Google“ paskyra?
+    answers:
+      - text: Saugos puslapyje įrašau naują atkūrimo numerį.
+        right: true
+        why: Kitaip kodas ateis į seną numerį, kurio nebeturite.
+      - text: Nieko, „Google“ naują numerį sužinos pats.
+        why: Nesužinos. Numerį pakeiskite saugos puslapyje.
+      - text: Ištrinu paskyrą ir susikuriu naują.
+        why: Nereikia – užtenka atnaujinti numerį.
+  - question: Pamiršote „Gmail“ slaptažodį, bet atkūrimo telefonas pridėtas. Kas toliau?
+    answers:
+      - text: Gausiu kodą telefonu ir susikursiu naują slaptažodį.
+        right: true
+        why: Tam telefoną ir pridėjote. Kaip tai padaryti, rodo 76 pamoka.
+      - text: Paskyros nebeatgausiu, teks kurti naują.
+        why: Atgausite – kodą „Google“ atsiųs į jūsų telefoną.
+      - text: Turėsiu nueiti į banką ir parodyti asmens dokumentą.
+        why: Bankas čia nepadės. Kodą atsiųs „Google“.
+  - question: 'Kažkas rašo: „Esu iš „Google“. Padiktuokite kodą, kurį ką tik gavote.“ Ką darote?'
+    answers:
+      - text: Nieko nesakau. Kodas skirtas tik man.
+        right: true
+        why: „Google“ kodo niekada neprašo. Kas jo prašo – sukčius.
+      - text: Padiktuoju, nes rašo „Google“.
+        why: Taip sukčiai perima paskyras. Kodo niekam nesakykite.
+      - text: Padiktuoju tik pusę kodo.
+        why: Ir pusės nesakykite. Kas prašo kodo – sukčius.

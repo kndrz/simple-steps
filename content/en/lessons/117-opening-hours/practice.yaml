@@ -7,12 +7,12 @@ check:
       alt: 'A phone with a place card. Under the name, a red word with the time beside it.'
     answers:
       - text: It has closed for good.
-        why: No. Red means it isn't open now. Closed for good? It would say so.
+        why: Red means it isn't open now. Closed for good? It would say so.
       - text: It isn't open now.
         right: true
         why: Yes. Next to it, you can see when it opens again.
       - text: My phone has no internet.
-        why: No. The red word is about the place, not your phone.
+        why: The red word is about the place, not your phone.
   - question: Tomorrow is a holiday, and the map says the post office opens as usual. What do you do?
     answers:
       - text: I go; the map is always right.

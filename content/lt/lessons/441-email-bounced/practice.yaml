@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 441 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Išsiuntėte laišką, o po minutės gavote pranešimą iš siuntėjo „Mail Delivery Subsystem“. Ką jis reiškia?
+    answers:
+      - text: Laiškas gavėjo nepasiekė.
+        right: true
+        why: Patikrinkite adresą ir išsiųskite laišką dar kartą.
+      - text: Gavėjas laišką jau perskaitė.
+        why: Ne. Toks pranešimas ateina, kai laiškas nepristatytas.
+      - text: Laiškas bus pristatytas rytoj.
+        why: Ne. Pats jis nebenueis – reikia pataisyti adresą.
+  - question: Laišką siuntėte adresu vardenis.pavardenis@gmal.com, bet jis grįžo. Kur klaida?
+    answers:
+      - text: Žodyje „gmal“ praleista raidė.
+        right: true
+        why: Turi būti „gmail“.
+      - text: Taškas tarp vardo ir pavardės.
+        why: Ne. Taškas adrese gali būti.
+      - text: Adresas parašytas mažosiomis raidėmis.
+        why: Ne. Didžiosios ar mažosios raidės adrese nesvarbios.
+  - question: Adresą patikrinote – klaidų nėra, o laiškas vis tiek grįžta. Ką darote?
+    answers:
+      - text: Paskambinu žmogui ir paklausiu naujo adreso.
+        right: true
+        why: Gal jis adresą pakeitė.
+      - text: Siunčiu tą patį laišką kas valandą.
+        why: Ne. Laiškas grįš kiekvieną kartą.
+      - text: Laukiu – gal jis vis tiek nueis.
+        why: Ne. Grįžęs laiškas pats nebenueis.

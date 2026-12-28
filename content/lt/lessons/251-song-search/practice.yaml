@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 251 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Parduotuvėje groja daina, kuri jums patinka. Kaip sužinoti, kaip ji vadinasi?
+    answers:
+      - text: Įrašau dainą ir vakare paklausiu draugų.
+        why: Galima, bet telefonas pasakys iškart.
+      - text: Leidžiu telefonui paklausyti dainos.
+        right: true
+        why: Po kelių sekundžių pamatysite pavadinimą ir atlikėją.
+      - text: Laukiu, kol ją vėl išgirsiu per radiją.
+        why: Gali tekti laukti ilgai. Telefonas pasakys dabar.
+  - question: Telefonas dainos neatpažino. Ką darote?
+    answers:
+      - text: Paleidžiu telefoną iš naujo ir bandau vėl.
+        why: Nepadės. Telefonui reikia geriau girdėti muziką.
+      - text: Nusiperku mokamą programėlę.
+        why: Nereikia. Užtenka priartinti telefoną prie garso.
+      - text: Prieinu arčiau ir bandau dar kartą.
+        right: true
+        why: Kai muzika girdėti aiškiau, telefonas ją atpažįsta lengviau.
+  - question: Kiek kainuoja sužinoti dainos pavadinimą?
+    answers:
+      - text: Nieko, tai nemokama.
+        right: true
+        why: Ir „Google“, ir „Shazam“ dainas atpažįsta nemokamai.
+      - text: Mokama už kiekvieną dainą.
+        why: Mokėti nereikia.
+      - text: Reikia mėnesio prenumeratos.
+        why: Prenumeratos nereikia.

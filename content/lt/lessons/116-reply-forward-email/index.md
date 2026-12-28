@@ -98,6 +98,7 @@ steps:
     tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresą įrašėte be klaidų.
   - title: Dabar – tikras laiškas
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: Į kurį laišką reikia atsakyti? Atidarykite jį, paspauskite **Atsakyti** (1), parašykite atsakymą ir paspauskite **Siųsti** (2).
@@ -108,6 +109,7 @@ steps:
     tip: Laiškas išsiųstas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
   - title: Dabar – tikras laiškas
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: Į kurį laišką reikia atsakyti? Atidarykite jį, spustelėkite **Atsakyti** (1), parašykite atsakymą ir spustelėkite **Siųsti**.
     image:

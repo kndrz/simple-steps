@@ -21,13 +21,13 @@ check:
         right: true
         why: The site gets no permission and has no way to pester you.
       - text: It doesn't matter, both are the same.
-        why: No. “Allow” gives the site the right to send notifications.
+        why: “Allow” gives the site the right to send notifications.
   - question: You blocked a website's notifications. What happens?
     answers:
       - text: The website won't open any more.
         why: It opens as before; it just sends no notifications.
       - text: All other notifications stop too.
-        why: No. Other sites' and apps' notifications arrive as before.
+        why: Other sites' and apps' notifications arrive as before.
       - text: Only that site's notifications stop.
         right: true
         why: You blocked one site; everything else works as before.

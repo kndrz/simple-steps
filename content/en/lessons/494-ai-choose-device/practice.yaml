@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 494 (docs/LESSONS.md): each question is a new situation. The AI's words here are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: What is worth telling AI so the suggestions suit you?
+    answers:
+      - text: What I'll use the device for and how much I can spend.
+        right: true
+        why: Then AI suggests what suits you in particular.
+      - text: My name and address.
+        why: The suggestions don't need them; leave them out.
+      - text: Just “the best phone”, without any details.
+        why: You'll get the dearest ones. Say what you'll use the phone for and how much you can spend.
+  - question: AI suggested a phone, but the shop doesn't have it. What do you do?
+    answers:
+      - text: I order it from a website I don't know.
+        why: Don't rush. On an unknown website it's easy to fall into scammers' hands.
+      - text: I ask the seller for a similar one, or ask AI again.
+        right: true
+        why: AI may not know the newest models.
+      - text: I buy any other one.
+        why: First find out whether it suits your needs.
+  - question: AI has suggested three laptops. What do you do before you buy?
+    answers:
+      - text: I buy the first one on the list straight away.
+        why: Don't rush. First check the price and look at the computer in a shop.
+      - text: I buy the cheapest of the three online.
+        why: The cheapest doesn't always suit you; look at how they differ.
+      - text: I check the price and look at the computer in a shop.
+        right: true
+        why: You choose; AI only helps.

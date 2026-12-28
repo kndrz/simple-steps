@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 431 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The phone shows 7:40, but it's really 8:00 already. What will most likely help?
+    answers:
+      - text: Turning on automatic time.
+        right: true
+        why: The phone gets the exact time by itself.
+      - text: Deleting the alarm and setting it again.
+        why: The alarm will ring by the same wrong clock.
+      - text: Charging the battery to full.
+        why: The battery doesn't fix the time.
+  - question: You're back from a trip, and the phone still shows the other country's time. What do you do?
+    answers:
+      - text: I turn on the automatic time zone.
+        right: true
+        why: The phone works out which time zone you're in by itself.
+      - text: I wait for the phone to fix itself.
+        why: While the automatic time zone is off, the time won't fix itself.
+      - text: I take out the SIM card.
+        why: Then you can't make calls, and the time stays the same.
+  - question: You open your bank's website, and the browser says “Your clock is behind”. What does it mean?
+    answers:
+      - text: The time on the device is wrong.
+        right: true
+        why: Fix the time and open the website again.
+      - text: The bank has blocked my account.
+        why: The warning is about your device's clock.
+      - text: The website is broken for everyone.
+        why: Your device's clock is the cause.

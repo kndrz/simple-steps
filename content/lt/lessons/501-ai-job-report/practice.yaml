@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 501 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
+check:
+  - question: Ataskaitoje DI parašė, kad pakeitėte ir laidą, nors jo nekeitėte. Ką darote?
+    answers:
+      - text: Siunčiu – klientas nepastebės.
+        why: Ataskaita siunčiama jūsų vardu – klientas manys, kad laidas naujas.
+      - text: Ištrinu tą eilutę ir tik tada siunčiu.
+        right: true
+        why: Ataskaitoje turi būti tik tai, ką iš tikrųjų padarėte.
+      - text: Viską rašau iš naujo ranka.
+        why: Nereikia – užtenka ištrinti vieną eilutę.
+  - question: Ko geriau nesakyti DI?
+    answers:
+      - text: Kokias dalis pakeitėte.
+        why: Tai svarbiausia ataskaitos dalis – be jos DI nežinos, ką rašyti.
+      - text: Ką klientui reikia stebėti.
+        why: Klientui tai labai pravers – būtinai parašykite.
+      - text: Kliento vardo ir adreso.
+        right: true
+        why: Juos įrašysite patys, kai ataskaita bus parašyta.
+  - question: DI parašė ilgą ataskaitą, pilną techninių žodžių. Ką darote?
+    answers:
+      - text: Parašau DI „Trumpiau ir paprasčiau“.
+        right: true
+        why: DI perrašys tą pačią ataskaitą trumpiau.
+      - text: Siunčiu kaip yra – klientas susigaudys.
+        why: Klientas gali nesuprasti, kas svarbu.
+      - text: Ataskaitos nesiunčiu.
+        why: Nereikia atsisakyti – užtenka paprašyti trumpesnės.

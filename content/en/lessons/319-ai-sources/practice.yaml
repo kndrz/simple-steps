@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 319 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Where do you press to see which site a sentence came from?
+    image:
+      src: media/shared/aisources/answer.svg
+      alt: 'The ChatGPT page on a computer. Small links with coloured dots end the answer''s lines; under the answer, a button with three circles.'
+    answers:
+      - text: On a small link at the end of the sentence.
+        right: true
+        why: It opens the site that sentence came from.
+      - text: On the word “ChatGPT” at the top.
+        why: That won't show you the source.
+      - text: On the arrow in the box.
+        why: It only sends your message.
+  - question: The AI's answer gives one date, and the page you opened gives another. What do you do?
+    answers:
+      - text: Check one more source.
+        right: true
+        why: When sources disagree, a third one helps.
+      - text: Trust the AI – it knows a lot.
+        why: AI sometimes gets things wrong, even when it sounds sure.
+      - text: Nothing – the difference doesn't matter.
+        why: A date can matter a lot.
+  - question: When is it most worth asking for links to sources?
+    answers:
+      - text: When you ask about your health.
+        right: true
+        why: Health, money, official papers – a mistake there can cost a lot.
+      - text: When you ask for a fun joke.
+        why: A joke doesn't need a source.
+      - text: Never – AI is always right.
+        why: It isn't, which is why checking is worth it.

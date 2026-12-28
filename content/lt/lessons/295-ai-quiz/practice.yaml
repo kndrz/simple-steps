@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 295 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI sako, kad atsakėte neteisingai, bet jums atrodo, kad teisingai. Ką darote?
+    answers:
+      - text: Tikiu DI – jis neklysta.
+        why: DI kartais klysta. Tą sakinį patikrinkite pačiame tekste.
+      - text: Patikrinu tą sakinį savo tekste.
+        right: true
+        why: Jūsų tekstas svarbesnis už DI atsakymą.
+      - text: Išmokstu taip, kaip sako DI.
+        why: Jei DI suklydo, išmoksite neteisingai. Pirma patikrinkite tekste.
+  - question: Kodėl prašyme verta parašyti „tik iš šio teksto“?
+    answers:
+      - text: Kad DI atsakytų greičiau.
+        why: Greitis nuo to nepriklauso. Svarbu, kad DI klaustų tik iš jūsų teksto.
+      - text: Kitaip DI visai neklaus.
+        why: Klaus, tik gali klausti ir to, ko jūsų tekste nėra.
+      - text: Kad neklaustų to, ko tekste nėra.
+        right: true
+        why: Kitaip DI gali klausti iš kitur ar net išsigalvoti taisyklę.
+  - question: DI jau išklausinėjo jus iš viso teksto. Ką dar verta padaryti prieš egzaminą?
+    answers:
+      - text: Išspręsti oficialius pavyzdinius testus, jei jų yra.
+        right: true
+        why: Tikri egzamino klausimai gali būti kitokie.
+      - text: Nieko – DI klausimai bus ir egzamine.
+        why: DI nežino tikrų egzamino klausimų.
+      - text: Paprašyti DI atspėti egzamino klausimus.
+        why: DI jų nežino, tik spėtų. Geriau spręskite oficialius pavyzdinius testus.

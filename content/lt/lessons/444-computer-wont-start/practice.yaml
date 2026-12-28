@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 444 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Nešiojamasis kompiuteris kelias savaites gulėjo stalčiuje ir dabar neįsijungia. Kas greičiausiai kaltas?
+    answers:
+      - text: Išsikrovęs akumuliatorius.
+        right: true
+        why: Prijunkite kroviklį ir palaukite 15 minučių.
+      - text: Sugedęs ekranas.
+        why: Vargu. Pirmiausia prijunkite kroviklį.
+      - text: Dingę failai.
+        why: Ne. Failai dėl to nedingsta.
+  - question: Prijungėte kroviklį, lemputė dega, bet kompiuteris vis tiek neįsijungia. Ką darote toliau?
+    answers:
+      - text: Palaikau nuspaustą įjungimo mygtuką apie 10 sekundžių.
+        right: true
+        why: Tada paspauskite jį vieną kartą įprastai.
+      - text: Ištraukiu kroviklį ir laukiu savaitę.
+        why: Ne. Be kroviklio akumuliatorius neprisikraus.
+      - text: Spaudžiu visus klavišus iš eilės.
+        why: Nepadės. Svarbus tik įjungimo mygtukas.
+  - question: Kroviklio lemputė nedega, nors laidas įkištas. Ką darote?
+    answers:
+      - text: Įkišu kroviklį į kitą lizdą.
+        right: true
+        why: Gal tas lizdas neveikia.
+      - text: Perku naują kompiuterį.
+        why: Per anksti. Pirmiausia pabandykite kitą lizdą.
+      - text: Laukiu, kol lemputė užsidegs pati.
+        why: Ne. Jei lizdas neveikia, ji neužsidegs.

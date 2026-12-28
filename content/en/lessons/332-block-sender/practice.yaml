@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 332 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A former colleague emails you every day, though you've asked them to stop. What helps?
+    answers:
+      - text: Pressing “Unsubscribe”.
+        why: That's for newsletters. A person's emails don't have that key.
+      - text: Blocking the sender.
+        right: true
+        why: Their emails go to spam.
+      - text: Deleting all their emails.
+        why: You'll delete the old ones, but new ones will still come.
+  - question: You've blocked a sender. Where do their emails go now?
+    answers:
+      - text: To spam.
+        right: true
+        why: You won't see them in your inbox any more.
+      - text: Back to the sender.
+        why: They go to your Spam folder.
+      - text: To the bin, where they vanish after a week.
+        why: They go to the Spam folder.
+  - question: You've blocked the wrong person. What do you do?
+    answers:
+      - text: I make a new email address.
+        why: No need. Blocking can be undone.
+      - text: I unblock them in their email's menu.
+        right: true
+        why: Then their emails come to your inbox again.
+      - text: Nothing; blocking can't be undone.
+        why: It can. Choose “Unblock …” in the same menu.

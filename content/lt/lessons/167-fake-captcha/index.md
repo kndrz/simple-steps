@@ -42,7 +42,7 @@ steps:
     text: |
       Puslapyje parašyta, kad be šio patvirtinimo toliau nepateksite.
     compare:
-      - text: Padaryti, ką liepia – juk tik keli klavišai
+      - text: Padaryti, kas liepiama – juk tik keli klavišai
         why: Kompiuteryje įsidiegs programa, kuri vagia slaptažodžius ir banko duomenis.
         good: false
       - text: Nieko nespausti ir uždaryti skirtuką

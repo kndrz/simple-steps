@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 292 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've turned on the switch. Your sister, who is in your contacts, calls you on WhatsApp. What happens?
+    answers:
+      - text: The phone rings as usual.
+        right: true
+        why: Only numbers that aren't in your contacts are silenced.
+      - text: The call is silenced.
+        why: Your sister is in your contacts, so her call rings.
+      - text: She can't call you any more.
+        why: The switch blocks nothing; it only silences unknown numbers.
+  - question: You were waiting for a courier's call, but the phone stayed quiet. Where do you look?
+    answers:
+      - text: In WhatsApp's Calls tab.
+        right: true
+        why: Silenced calls stay there. You can call back from there too.
+      - text: Nowhere; a silenced call disappears.
+        why: It doesn't disappear. The phone just doesn't ring.
+      - text: In ordinary text messages.
+        why: WhatsApp calls don't send text messages. Look in the Calls tab.
+  - question: The same unknown number messages and calls you on WhatsApp every day. What do you do?
+    answers:
+      - text: I block that number in WhatsApp.
+        right: true
+        why: A blocked number can't call or write any more.
+      - text: I write and ask them to stop calling.
+        why: Once you write, their calls ring again, and a scammer learns the number works.
+      - text: I delete WhatsApp from the phone.
+        why: No need. Blocking one number is enough.

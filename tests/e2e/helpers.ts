@@ -172,8 +172,20 @@ export function guideStepsToDo(): string[] {
   return list;
 }
 
-/** Leave a step with its main key ("Continue", "Finish"), as a learner does: on a step to do it saves the tick, then goes on. */
+/**
+ * The step's practice done, as a learner who did it (a shortcut: tests/e2e/practice*.spec.ts play
+ * them): "Continue" ticks a step with a practice, or with a box once it was pressed, only then (src/scripts/did-it.ts).
+ */
+export async function practise(page: Page) {
+  await page.evaluate(() => {
+    for (const p of document.querySelectorAll<HTMLElement>('[data-try]')) p.dataset.tryFinished = '';
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.focus();
+  });
+}
+
+/** Leave a step with its main key ("Continue", "Finish"), as a learner does: on a step to do (its practice done) it saves the tick, then goes on. */
 export async function goOnFrom(page: Page) {
+  await practise(page);
   const from = page.url();
   await Promise.all([page.waitForURL((u) => u.href !== from), page.locator('.player-nav a[rel="next"]').click()]);
 }
@@ -185,6 +197,7 @@ export async function goOnFrom(page: Page) {
 export async function finishGuide(page: Page) {
   for (const path of guideStepsToDo()) {
     await page.goto(path);
+    await practise(page);
     // One key ticks a task now, "Continue" (redesign 2026-12-23): it saves the tick, then goes on.
     await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
   }

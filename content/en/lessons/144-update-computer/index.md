@@ -4,7 +4,7 @@ status: published
 order: 384
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "0957f22f4eca", practice: "937ebe2cc490"}
+translatedFrom: {lang: lt, source: "0957f22f4eca", practice: "df237ab8baad"}
 unverified: "No one has seen Windows' “Check for updates” or the Chromebook's “Check for updates” key in this language on a real screen"
 title: Update your computer
 summary: Updates close the holes scammers use. Look for them in your computer's settings, not on websites.

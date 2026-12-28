@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 442 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: At the top of an iPhone's screen, it says “SOS” instead of the signal bars. Which number can you call?
+    answers:
+      - text: An emergency number.
+        right: true
+        why: Other calls and texts don't work for now.
+      - text: Any number in your contacts.
+        why: No. While it says “SOS”, only emergency numbers work.
+      - text: None; the phone is broken.
+        why: No. The phone works; it just isn't on the network.
+  - question: The mobile signal is gone. What do you do first?
+    answers:
+      - text: I turn airplane mode on and off.
+        right: true
+        why: The phone looks for the network afresh.
+      - text: I take the phone to a repair shop.
+        why: Too soon. Airplane mode usually helps.
+      - text: I delete a few apps.
+        why: No. Apps don't turn the signal off.
+  - question: Airplane mode and a restart didn't help; there's still no signal. What do you do?
+    answers:
+      - text: I call the operator from another phone.
+        right: true
+        why: They'll check the network and your number.
+      - text: I wait a week; maybe it will fix itself.
+        why: No need to wait. The operator will check at once.
+      - text: I buy a new phone.
+        why: Too soon. A new SIM card may be enough.

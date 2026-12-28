@@ -1,0 +1,33 @@
+# Check yourself for lesson 286 (docs/LESSONS.md): each question gives a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Five minutes ago you told your neighbour you'd come at 5 pm, but you meant 6. What do you do?
+    answers:
+      - text: Hold my finger on the message and fix it.
+        right: true
+        why: Less than 15 minutes have passed, so the message can still be fixed.
+      - text: Send the same message again, this time with 6 pm.
+        why: That works too, but the chat will show two different times. Fixing it is clearer.
+      - text: Nothing – maybe they won't notice.
+        why: Then your neighbour will expect you at the wrong time. Fixing it takes seconds.
+  - question: Next to the time on a friend's message, you see the label “Edited”. What does it mean?
+    image:
+      src: media/shared/editmsg/edited.svg
+      alt: 'A phone with a chat. At the bottom is a green message with a small label next to the time.'
+    answers:
+      - text: The sender fixed the message.
+        right: true
+        why: The text you see is already the fixed one.
+      - text: The message hasn't been sent yet.
+        why: It has been sent. The label shows it was fixed afterwards.
+      - text: Someone forwarded the message to others.
+        why: A forwarded message is marked with an arrow. “Edited” means the sender fixed it.
+  - question: You spot a mistake in your message an hour later. Can you still fix it?
+    answers:
+      - text: No. I write a new message and say what has changed.
+        right: true
+        why: You can only edit for 15 minutes. After that, say what has changed.
+      - text: Yes, you can edit it all day.
+        why: No, only for 15 minutes after sending.
+      - text: Yes, as long as nobody has read it yet.
+        why: It doesn't matter whether it was read. After 15 minutes you can't edit it.

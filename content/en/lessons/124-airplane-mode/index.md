@@ -21,7 +21,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/airplane/).
 id: 124-airplane-mode
 status: published
-translatedFrom: {lang: lt, source: "f7146e2765e9", practice: "892b71262b0c"}
+translatedFrom: {lang: lt, source: "bb76e7d262d5", practice: "892b71262b0c"}
 order: 364
 group: device
 reviewed: 2026-12-26

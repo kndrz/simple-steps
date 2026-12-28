@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 356 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On your way home from work, your phone warns that someone else's tracker is travelling with you. What do you do first?
+    answers:
+      - text: I play a sound and check my things.
+        right: true
+        why: That's the fastest way to find the tracker while it's still nearby.
+      - text: I turn the warnings off.
+        why: The warnings protect you. Without them, you won't know someone is following you.
+      - text: I wait to see if the warning comes back.
+        why: Better check right away, while the tracker is still nearby.
+  - question: You borrowed your brother's car for the weekend. Your phone warns about a tracker. What do you do?
+    answers:
+      - text: I ask my brother if the tracker is his.
+        right: true
+        why: The warning also comes when you travel with someone else's things. It may simply be his.
+      - text: Nothing – the car isn't mine anyway.
+        why: But it may be you who is followed. One call is enough to ask.
+      - text: I drive straight to the police.
+        why: Ask your brother first. If it isn't his and you feel unsafe, then go to the police.
+  - question: You find a small round device in your jacket pocket. It isn't yours, and you feel unsafe. What do you do?
+    image:
+      src: media/shared/tracker/found.svg
+      alt: 'On the left, a shopping bag; a round tracker peeks out of its pocket, with sound waves around it. 1 – the pocket with the tracker is circled. On the right, a phone with a map.'
+    answers:
+      - text: I go among people and call the police.
+        right: true
+        why: Safety first. The police can find out whose tracker it is.
+      - text: I throw it into the nearest bin.
+        why: Better not. The police can use it to find its owner.
+      - text: I drive home and forget about it.
+        why: If someone followed you, they may know where you live. Get help.

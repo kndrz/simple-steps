@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 319 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kur spausite, kad pamatytumėte, iš kurios svetainės paimtas sakinys?
+    image:
+      src: media/shared/aisources/answer.svg
+      alt: '„ChatGPT“ puslapis kompiuteryje. Atsakymo eilučių gale – mažos nuorodos su spalvotais taškais, po atsakymu – mygtukas su trimis apskritimais.'
+    answers:
+      - text: Ant mažos nuorodos sakinio gale.
+        right: true
+        why: Ji atidarys svetainę, iš kurios paimtas tas sakinys.
+      - text: Ant užrašo „ChatGPT“ viršuje.
+        why: Taip šaltinio nepamatysite.
+      - text: Ant rodyklės laukelyje.
+        why: Ji tik išsiunčia jūsų žinutę.
+  - question: DI atsakyme parašyta viena data, o atidarytame puslapyje – kita. Ką darote?
+    answers:
+      - text: Patikrinu dar vieną šaltinį.
+        right: true
+        why: Kai šaltiniai nesutampa, verta pažiūrėti trečią.
+      - text: Tikiu DI – jis daug žino.
+        why: DI kartais klysta, nors kalba užtikrintai.
+      - text: Nieko – skirtumas nesvarbus.
+        why: Data gali būti labai svarbi.
+  - question: Kada ypač verta paprašyti nuorodų į šaltinius?
+    answers:
+      - text: Kai klausiate apie sveikatą.
+        right: true
+        why: Sveikata, pinigai, dokumentai – čia klaida gali brangiai kainuoti.
+      - text: Kai prašote smagaus juokelio.
+        why: Juokeliui šaltinio nereikia.
+      - text: Niekada – DI visada teisus.
+        why: Klysta, todėl ir verta patikrinti.

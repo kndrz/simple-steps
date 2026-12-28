@@ -28,7 +28,7 @@ check:
   - question: You downloaded your bill in an Incognito window. What happens when you close it?
     answers:
       - text: The file disappears with the window.
-        why: No. Downloaded files stay on the computer.
+        why: Downloaded files stay on the computer.
       - text: The file stays; delete it yourself.
         right: true
         why: An Incognito window forgets sites, not files.

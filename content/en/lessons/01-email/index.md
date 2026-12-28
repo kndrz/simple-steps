@@ -59,6 +59,7 @@ explain:
 steps:
   - title: Maybe you have one already?
     kind: read
+    sensitive: true
     text: |
       Have an Android phone, or ever used Gmail? Then you most likely have an address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
     image:

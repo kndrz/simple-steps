@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 276 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Nepažįstamasis pridėjo jus į grupę „Darbas namuose – 150 € per dieną“. Ką darote?
+    image:
+      src: media/shared/group/added.svg
+      alt: 'Telefone – grupės pokalbis. Viršuje geltonas pranešimas, žemiau – žinutė su žaliu kylančiu grafiku ir kelių narių žinutės.'
+    answers:
+      - text: Pranešu apie grupę ir išeinu.
+        right: true
+        why: Tokios grupės – dažna apgaulė. Pranešimas padės „WhatsApp“ ją uždaryti.
+      - text: Parašau administratoriui ir paklausiu daugiau.
+        why: Būtent to sukčiai ir laukia. Nieko nerašykite.
+      - text: Lieku pasižiūrėti – gal pavyks uždirbti.
+        why: Kas pasilieka, tam pradeda siūlyti „užduotis“ ir prašyti pinigų.
+  - question: Grupėje kiti nariai rodo, kiek uždirbo. Ar tai įrodo, kad viskas tikra?
+    answers:
+      - text: Ne, juos gali valdyti patys sukčiai.
+        right: true
+        why: Netikri nariai giriasi pelnu, kad patikėtumėte.
+      - text: Taip, jei narių daug.
+        why: Daug narių nieko neįrodo. Juos galėjo sukurti sukčiai.
+      - text: Taip, jei rodo ekrano nuotraukas.
+        why: Ekrano nuotrauką lengva suklastoti.
+  - question: Nustatėte, kad į grupes jus gali pridėti tik „Mano kontaktai“. Kas dabar gali jus pridėti?
+    answers:
+      - text: Tik žmonės iš mano kontaktų.
+        right: true
+        why: Kiti galės tik atsiųsti kvietimą, o jūs nuspręsite patys.
+      - text: Visi, kas žino mano numerį.
+        why: Taip buvo anksčiau. Dabar – tik jūsų kontaktai.
+      - text: Niekas, net šeima.
+        why: Šeima ir draugai, jei jie yra jūsų kontaktuose, pridėti galės.

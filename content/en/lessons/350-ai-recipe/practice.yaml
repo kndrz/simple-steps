@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 350 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A recipe is for six people, and twelve guests are coming. What do you multiply the amounts by?
+    answers:
+      - text: By 6.
+        why: That would feed 36 people.
+      - text: By 2.
+        right: true
+        why: 12 ÷ 6 = 2, so double every amount.
+      - text: By 12.
+        why: That would feed 72 people.
+  - question: The recipe has 2 eggs for four, and you'll be ten. AI says you need 7 eggs. What do you do?
+    answers:
+      - text: Believe it; AI works things out fast.
+        why: Fast, but not always right. Check on the calculator.
+      - text: Buy even more, just in case.
+        why: No need to guess. The calculator gives the exact number.
+      - text: 'Check on the calculator: 2 × 2.5 = 5.'
+        right: true
+        why: You need 5 eggs, not 7. Trust the calculator.
+  - question: Why ask AI to show what it multiplied by?
+    answers:
+      - text: So you can spot a mistake yourself.
+        right: true
+        why: With the multiplier, you can check any amount in a minute.
+      - text: So AI answers faster.
+        why: That doesn't change the speed.
+      - text: So the answer is shorter.
+        why: The answer is longer, but clearer.

@@ -47,7 +47,7 @@ skills: {find-in-page: Rasti žodį puslapyje}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje paspauskite tris taškus viršuje, tada **Rasti puslapyje**.
-  - „iPhone“ telefone paspauskite mažą ženklą prieš adresą, tada lapą su didinamuoju stiklu.
+  - „iPhone“ telefone paspauskite mažą ženklą adreso kairėje, tada lapą su didinamuoju stiklu.
   - Kompiuteryje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite F.
   - Parašykite žodį, geriau tik jo pradžią – rasite visas formas. Rodyklė žemyn nuves prie kito radinio.
 steps:

@@ -20,14 +20,14 @@ const SIZES = [
   [360, 740],
   [390, 844],
 ] as const;
-/** The site's own keys a newcomer may press before the task (decision 010: "Start here", then at most one more). */
+/** The site's own keys a newcomer may press before the task (decision 010: "Start here", then at most one more: "Before you start", decision 013). */
 const MAX_PRESSES = 2;
 const MINUTE = 60_000;
 
 const words = (lang: string, key: string): string =>
   key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'))) as string;
 const home = (lang: string) => (lang === config.defaultLocale ? '' : `${lang}/`);
-const firstTry = readFileSync('dist/index.html', 'utf8').match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-start\b/)?.[1];
+const firstTry = readFileSync('dist/welcome/index.html', 'utf8').match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-welcome-go\b/)?.[1];
 
 /** What the task asks to press: a part of the screen, our field (to type into), or the right answer. */
 function targetOf(page: Page, task: TaskData): Locator {
@@ -41,7 +41,7 @@ async function toFirstTask(page: Page, lang: string): Promise<number> {
   await page.goto(home(lang));
   let presses = 0;
   while (!(await page.locator('[data-try]').count()) && presses <= MAX_PRESSES) {
-    // The page's one big key: "Start here" on home, "Try it right away" on a lesson's first page.
+    // The page's one big key: "Start here" on home, "Start the first task" on "Before you start".
     const key = page.locator('main .button-giant').first();
     const from = page.url();
     await key.tap();

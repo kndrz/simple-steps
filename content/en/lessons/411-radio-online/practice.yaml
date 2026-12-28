@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 411 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: At work you want to listen to your favourite station. Where is it best to find it?
+    answers:
+      - text: On the station's own website.
+        right: true
+        why: It broadcasts there for free, without other people's ads.
+      - text: On a site with lots of stations.
+        why: You can, but there are lots of ads there, and some stations don't work.
+      - text: Nowhere; you need a radio set.
+        why: A phone or a computer is enough.
+  - question: What do you type in a search to find the station's broadcast quickly?
+    answers:
+      - text: The station's name and “live”.
+        right: true
+        why: The station's own site will be among the results.
+      - text: Just the word “radio” and your town.
+        why: You'll find lots of stations, not yours.
+      - text: The word “music” and today's date.
+        why: That won't find the station.
+  - question: You listen to the radio on your phone every day. What's handiest?
+    answers:
+      - text: Installing the station's app.
+        right: true
+        why: It keeps playing with the screen locked.
+      - text: Searching for the station every time.
+        why: You can, but the app is quicker.
+      - text: Never locking the phone all day.
+        why: No need. The app keeps playing with the screen locked.

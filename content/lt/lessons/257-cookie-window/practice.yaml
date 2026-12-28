@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 257 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. Mygtukų vardus imkite tokius, kokius rodo jūsų šalies
+# svetainės (locales/<lang>.json › meta.cookieWindows).
+check:
+  - question: Svetainė rodo langą apie slapukus. Didelis mėlynas mygtukas – „Sutinku su visais“, mažas baltas – „Atmesti viską“. Nenorite, kad reklama jus sektų. Ką spaudžiate?
+    image:
+      src: media/shared/cookies/window.svg
+      alt: 'Svetainė, apačioje – langas apie slapukus su mėlynu mygtuku, baltu mygtuku mėlynu rėmeliu ir pabraukta nuoroda.'
+    answers:
+      - text: „Atmesti viską“.
+        right: true
+        why: Liks tik būtini slapukai. Svetainė veiks, bet neleis reklamos įmonėms jūsų sekti.
+      - text: „Sutinku su visais“, nes jis didesnis.
+        why: Didelis mygtukas nereiškia, kad jis jums naudingesnis. Jis leidžia jus sekti.
+      - text: Uždarau svetainę – atsisakius ji vis tiek neveiks.
+        why: Atsisakius svetainė dažniausiai veikia taip pat.
+  - question: Lange apie slapukus yra tik „Sutinku“ ir „Nustatymai“. Ką darote?
+    answers:
+      - text: Nustatymuose išjungiu nebūtinus slapukus ir išsaugau.
+        right: true
+        why: Liks tik būtini slapukai – lygiai kaip paspaudus „Atmesti viską“.
+      - text: Spaudžiu „Sutinku“, nes atsisakymo mygtuko nėra.
+        why: Atsisakyti galite nustatymuose – ten nebūtinus slapukus išjungsite.
+      - text: Daugiau šios svetainės neatidarau, nes ji mane seks.
+        why: Svetainės atsisakyti nereikia. Užtenka atsisakyti nebūtinų slapukų.
+  - question: Vakar parduotuvės svetainėje paspaudėte „Sutinku su visais“. Šiandien persigalvojote. Ką darote?
+    answers:
+      - text: Pakeičiu pasirinkimą per nuorodą svetainės apačioje.
+        right: true
+        why: Persigalvoti galite bet kada. Jei nuorodos nėra, išvalykite naršyklės slapukus – svetainė vėl paklaus.
+      - text: Nieko, nes sutikimo atšaukti jau nebegalima.
+        why: Galima – pakeiskite pasirinkimą per svetainės nuorodą arba išvalykite slapukus.
+      - text: Paleidžiu telefoną iš naujo, kad jis viską pamirštų.
+        why: Paleidus telefoną iš naujo, slapukai lieka. Svetainė atsimena jūsų sutikimą, kol jo nepakeisite ar neištrinsite.

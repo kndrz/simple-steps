@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 448 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Užsisakėte prekę internetu, bet patvirtinimo tarp pagrindinių laiškų nėra. Kur pirmiausia pažiūrite?
+    answers:
+      - text: Skiltyje „Reklamos“.
+        right: true
+        why: Parduotuvių laiškai dažnai keliauja ten.
+      - text: Kontaktų sąraše.
+        why: Ne. Ten – tik vardai ir adresai, laiškų nėra.
+      - text: Telefono nuotraukose.
+        why: Ne. Laiškai lieka pašte – pažiūrėkite skiltyje „Reklamos“.
+  - question: Kokie laiškai patenka į skiltį „Socialiniai tinklai“?
+    answers:
+      - text: Laiškai iš „Facebook“ ir kitų tinklų.
+        right: true
+        why: Ten keliauja socialinių tinklų pranešimai.
+      - text: Laiškai iš draugų ir šeimos.
+        why: Ne. Žmonių laiškai keliauja į „Pagrindinius“.
+      - text: Visi laiškai su nuotraukomis.
+        why: Ne. Skiltis priklauso nuo siuntėjo, ne nuo nuotraukų.
+  - question: Skiltyje „Reklamos“ radote parduotuvės sąskaitą, kurią reikia apmokėti. Ką darote?
+    answers:
+      - text: Perkeliu ją į „Pagrindinius“.
+        right: true
+        why: Taip ji bus tarp svarbių laiškų.
+      - text: Ištrinu – reklamų man nereikia.
+        why: Ne. Sąskaita svarbi – perkelkite ją į „Pagrindinius“.
+      - text: Palieku ją ten ir pamirštu.
+        why: Ne. Kitą kartą vėl jos ieškosite.

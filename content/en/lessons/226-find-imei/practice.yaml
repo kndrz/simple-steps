@@ -1,0 +1,33 @@
+# Check yourself for lesson 226 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your phone was stolen on the bus. Your mobile operator asks for the IMEI. Where do you find it?
+    answers:
+      - text: On the note with my phone papers.
+        right: true
+        why: A number written down stays, even when the phone is gone.
+      - text: I'll dial *#06# on the stolen phone.
+        why: You don't have the phone any more. That's why it pays to save the IMEI in advance.
+      - text: I'll search for it online.
+        why: Your phone's IMEI isn't online. It's on the phone, on its box and in your notes.
+  - question: You dialled *#06#, and the screen shows two long numbers. What do you do?
+    image:
+      src: media/shared/imei/imei-two.svg
+      alt: 'A phone with a window showing two 15-digit numbers, one under the other; beside it, the same window enlarged.'
+    answers:
+      - text: I save both.
+        right: true
+        why: A phone with two SIMs has two IMEIs. You may need either one.
+      - text: I save only the first.
+        why: You may need the second one too. Save both.
+      - text: I call my operator because something is wrong.
+        why: Nothing is wrong. A phone with two SIMs shows two numbers.
+  - question: A repair shop asks for your phone's IMEI. Can you give it?
+    answers:
+      - text: Yes, it's not a secret.
+        right: true
+        why: The repair shop identifies your phone by its IMEI.
+      - text: No, it's like a PIN.
+        why: Never give anyone your PIN, but the IMEI is fine.
+      - text: Only if I pay first.
+        why: It has nothing to do with paying.

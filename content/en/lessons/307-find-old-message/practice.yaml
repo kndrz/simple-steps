@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 307 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The word is found and lit in yellow. How do you find the next place it appears?
+    image:
+      src: media/shared/chatsearch/found.svg
+      alt: 'A chat on a phone. At the top, the search box with a word and the up and down arrows. In one message the word is lit in yellow.'
+    answers:
+      - text: I press an arrow at the top.
+        right: true
+        why: The arrows go through every place the word was found.
+      - text: I scroll up with my finger.
+        why: You can, but it takes long. The arrow gets you there at once.
+      - text: I type the same word again.
+        why: No need – the arrows show the other results.
+  - question: You can't remember who sent you an address. Where do you search?
+    answers:
+      - text: In the box above the chat list.
+        right: true
+        why: It searches every chat at once.
+      - text: In each chat, one by one.
+        why: That takes long. The top box searches everywhere at once.
+      - text: In the phone's settings.
+        why: No – you search for messages in WhatsApp itself.
+  - question: Which word is best to type in the search?
+    answers:
+      - text: An unusual one, like a street name.
+        right: true
+        why: An unusual word gives fewer results, so you find it sooner.
+      - text: A common one, like “hello”.
+        why: It comes up many times – there will be too many results.
+      - text: The whole message, word for word.
+        why: One word is enough. A long phrase may find nothing.

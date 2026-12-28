@@ -24,7 +24,7 @@ skills: {check-link: Perskaityti nuorodos adresą jos nepaspaudus}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant nuorodos – lango viršuje bus adresas.
-  - Kompiuteryje užveskite pelę ant nuorodos – adresas bus apačioje kairėje.
+  - Kompiuteryje užveskite pelės žymeklį ant nuorodos – adresas bus apačioje kairėje.
   - Praleiskite „https://“ ir žiūrėkite vardo pabaigą iki kito „/“ – ten turi būti tikrosios svetainės vardas.
   - Adresas keistas? Nespauskite.
 steps:
@@ -62,7 +62,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Užveskite pelę ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
+    text: Užveskite žymeklį ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
     tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg

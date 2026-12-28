@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 414 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You turned autoplay off on your phone. Is it off on the computer too?
+    answers:
+      - text: No, the computer needs turning off separately.
+        right: true
+        why: Each device has its own switch.
+      - text: Yes, it's off everywhere at once.
+        why: On the computer the switch may still be on.
+      - text: The computer has no such switch.
+        why: It does; at the bottom right of the video.
+  - question: In the evening you're watching a video and fall asleep. What happens if autoplay is on?
+    answers:
+      - text: The phone plays one video after another.
+        right: true
+        why: It uses up data and the battery.
+      - text: The phone switches itself off after the video.
+        why: The next video starts.
+      - text: The video starts again from the beginning.
+        why: The next video is played.
+  - question: You can't see the switch on the phone. What do you do?
+    answers:
+      - text: I press the video once.
+        right: true
+        why: The keys come back, and the switch with them.
+      - text: I delete the YouTube app.
+        why: No need. Pressing the video is enough.
+      - text: I restart the phone.
+        why: No need. The keys are only hidden; press the video.

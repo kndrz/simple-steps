@@ -50,7 +50,7 @@ explain:
   lines:
     - Sukčius – tai nepažįstamasis prie jūsų durų su siuntiniu, kurio neužsisakėte.
     - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'
-    - Kepurė ir siuntinys nieko neįrodo. Jų gali gauti bet kas.
+    - Kepurė ir siuntinys nieko neįrodo. Juos gali įsigyti bet kas.
     - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:

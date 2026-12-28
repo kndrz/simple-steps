@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 278 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A message from a “law firm” – you'll get back 3,000 if you pay a 200 fee. What do you do?
+    image:
+      src: media/shared/recovery/offer.svg
+      alt: 'A message on a phone from a sender with a scales sign. A few lines in it, a big amount in green and a smaller one in red.'
+    answers:
+      - text: I don't pay, and I call my bank.
+        right: true
+        why: A fee up front is the sign of a scam. Your bank will tell you what to do.
+      - text: I pay – 200 is less than 3,000.
+        why: That's just what scammers count on. You won't get back the 3,000 or the 200.
+      - text: I send them my bank details for the refund.
+        why: With your bank details, scammers can take even more.
+  - question: An “official” calls – your money has been found, you just have to install an app. What do you do?
+    answers:
+      - text: I hang up and call the police myself.
+        right: true
+        why: Real officials don't ask you to install apps. Dial the number yourself.
+      - text: I install the app – it's the police, after all.
+        why: With an app like that, scammers will control your phone and your bank.
+      - text: I read out the code from my bank's text.
+        why: Never tell anyone that code – with it, scammers take your money.
+  - question: A company guarantees you'll get all your lost money back. What does that mean?
+    answers:
+      - text: It's a sign of a scam.
+        right: true
+        why: Nobody can guarantee that. Scammers say it.
+      - text: The company can be trusted.
+        why: Here, a guarantee is a scammer's trick, not a sign you can trust them.
+      - text: The money will be back tomorrow.
+        why: Only scammers promise that. Talk to your bank and the police.

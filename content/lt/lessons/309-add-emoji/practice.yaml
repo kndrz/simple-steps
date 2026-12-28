@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 309 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas atsiuntė širdelių. Kur rasti tokius paveikslėlius atsakymui?
+    image:
+      src: media/shared/emoji/chat.svg
+      alt: 'Pokalbis telefone. Jūsų žalioje žinutėje – trys šypsenėlės, atsakyme – dvi širdelės ir šypsenėlė.'
+    answers:
+      - text: Klaviatūroje, po šypsenėle.
+        right: true
+        why: Šypsenėlės mygtukas atidaro visus paveikslėlius.
+      - text: Telefono nuotraukose.
+        why: Ten – jūsų nuotraukos. Paveikslėliai – klaviatūroje.
+      - text: Reikia naujos programėlės.
+        why: Nereikia – jie jau yra telefono klaviatūroje.
+  - question: Įdėjote širdelę ir norite rašyti toliau. Kaip grįžti prie raidžių?
+    answers:
+      - text: Paspausti ABC.
+        right: true
+        why: ABC grąžina raides iš karto.
+      - text: Ištrinti širdelę.
+        why: Nereikia – ABC grąžina raides ir palieka širdelę.
+      - text: Išeiti iš pokalbio.
+        why: Ilgai. ABC grąžina raides iš karto.
+  - question: Atsakote trumpai „Gerai“. Kaip parodyti, kad nepykstate?
+    answers:
+      - text: Pridėti šypsenėlę.
+        right: true
+        why: Viena šypsenėlė parodo, kad rašote draugiškai.
+      - text: Rašyti didžiosiomis.
+        why: DIDŽIOSIOS RAIDĖS atrodo kaip šauksmas.
+      - text: Padėti tris taškus.
+        why: „Gerai...“ gali pasirodyti dar piktesnis.

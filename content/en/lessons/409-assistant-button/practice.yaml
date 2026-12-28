@@ -1,0 +1,33 @@
+# Check yourself for lesson 409 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The phone looks like the one in the picture. What came on?
+    image:
+      src: media/shared/assistant/side-key.svg
+      alt: 'A phone with a home screen and a white box at the bottom, with a coloured stripe and a microphone. A finger holds down a button on the side of the phone.'
+    answers:
+      - text: The voice assistant.
+        right: true
+        why: It comes on when you hold the side button a little longer.
+      - text: The screen reader.
+        why: It reads text aloud and puts a frame around what you touch.
+      - text: A call to a helpline.
+        why: During a call you'd see a number and a red button.
+  - question: On an Android phone, you want a long press of the side button to stop calling the assistant. Where do you look?
+    answers:
+      - text: “Settings” › “System” › “Gestures”.
+        right: true
+        why: There you choose what a long press of the power button does.
+      - text: “Settings” › “Sound and vibration”.
+        why: Sound settings don't control the side button.
+      - text: In the list of apps, to delete Gemini.
+        why: No need to delete anything. One setting is enough.
+  - question: Siri answers when someone in the room says its name. What do you do?
+    answers:
+      - text: I choose “Off” for “Siri”.
+        right: true
+        why: Then Siri no longer answers to its name.
+      - text: I tape over the phone's microphone.
+        why: Then nobody hears you on calls either.
+      - text: I switch off the side button switch.
+        why: It only controls the button. Siri still answers to its name.

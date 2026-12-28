@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 295 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: The AI says your answer is wrong, but you think it's right. What do you do?
+    answers:
+      - text: Trust the AI; it doesn't make mistakes.
+        why: AI sometimes gets things wrong. Check that sentence in the text itself.
+      - text: Check that sentence in my text.
+        right: true
+        why: Your text matters more than the AI's answer.
+      - text: Learn it the way the AI says.
+        why: If the AI got it wrong, you'll learn it wrong. Check the text first.
+  - question: Why is it worth writing “only from this text” in the request?
+    answers:
+      - text: So the AI answers faster.
+        why: Speed doesn't depend on it. What matters is that it asks only from your text.
+      - text: Otherwise the AI won't ask at all.
+        why: It will, but it may also ask about things that aren't in your text.
+      - text: So it doesn't ask what isn't in the text.
+        right: true
+        why: Otherwise the AI may ask about other things or even make up a rule.
+  - question: The AI has quizzed you on the whole text. What else is worth doing before the exam?
+    answers:
+      - text: Do the official practice tests, if there are any.
+        right: true
+        why: Real exam questions may be different.
+      - text: Nothing; the AI's questions will be in the exam.
+        why: The AI doesn't know the real exam questions.
+      - text: Ask the AI to guess the exam questions.
+        why: It doesn't know them and would only guess. Official practice tests are better.

@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 377 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: „Android“ telefone norite, kad perbraukti pranešimai nedingtų. Ką darote iš anksto?
+    answers:
+      - text: Įjungiu pranešimų istoriją.
+        right: true
+        why: Tada perbrauktus pranešimus istorijoje rasite dar parą.
+      - text: Išjungiu visus pranešimus.
+        why: Tada nematysite ir svarbių – kodų, žinučių, priminimų.
+      - text: Nieko – jie ir taip saugomi.
+        why: Be istorijos perbrauktas pranešimas dingsta.
+  - question: Vakar rytą perbraukėte pranešimą, o dabar jau vakaras. Ar jis dar yra istorijoje?
+    image:
+      src: media/shared/nothist/open-android.svg
+      alt: 'Du telefonai. 1 – nuleistų pranešimų apačioje kairėje apibrėžtas mygtukas su laikrodžio ženklu. 2 – istorijos sąraše apibrėžtas antrasis pranešimas.'
+    answers:
+      - text: Ne – istorija saugo tik parą.
+        right: true
+        why: Žinutė ar laiškas tebelaukia programėlėje – ieškokite ten.
+      - text: Taip – istorija saugo viską.
+        why: Ne, istorija saugo tik paskutinę parą.
+      - text: Taip, jei telefonas buvo įkrautas.
+        why: Įkrovimas čia nesvarbus – istorija saugo tik paskutinę parą.
+  - question: „iPhone“ išvalėte pranešimą apie gautus pinigus. Kur dabar juos pamatysite?
+    answers:
+      - text: Banko programėlėje.
+        right: true
+        why: Pranešimo nebėra, bet pavedimas programėlėje matyti.
+      - text: Pranešimų centre.
+        why: Išvalyto pranešimo ten nebėra.
+      - text: Niekur.
+        why: Pavedimas niekur nedingo – jį rodo banko programėlė.

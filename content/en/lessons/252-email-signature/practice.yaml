@@ -1,0 +1,30 @@
+# Practice for lesson 252 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Why is a signature with your phone number worth having?
+    answers:
+      - text: Without a signature, the email won't arrive.
+        why: It will. A signature is just handy.
+      - text: People can call you straight away.
+        right: true
+        why: The number will be under every email you send.
+      - text: A signature protects the email from scammers.
+        why: It only shows who's writing and how to get in touch.
+  - question: What do you put in your signature?
+    answers:
+      - text: My ID number and bank account.
+        why: These don't belong in an email. It can be forwarded to others too.
+      - text: As much about myself as I can, even my hobbies.
+        why: A long signature hides the phone number among the lines.
+      - text: My name and phone number.
+        right: true
+        why: That's enough for people to know who's writing and to call you.
+  - question: You've set up a signature. How do you see what it looks like?
+    answers:
+      - text: I send an email to myself.
+        right: true
+        why: You'll get the email and see the signature just as others will.
+      - text: I call Google.
+        why: No need. An email to yourself is enough.
+      - text: I wait until someone replies to my email.
+        why: That takes a while. An email to yourself shows it straight away.

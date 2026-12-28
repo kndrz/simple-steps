@@ -58,6 +58,7 @@ explain:
 steps:
   - title: Gal adresą jau turite?
     kind: read
+    sensitive: true
     text: |
       Turite „Android“ telefoną ar kada nors naudojotės „Gmail“? Adresą tikriausiai jau turite. Programėlėje „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten rasite savo adresą. Radote? Naujo nereikia.
     image:

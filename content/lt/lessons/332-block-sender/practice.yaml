@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 332 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Buvęs kolega kasdien rašo jums laiškus, nors paprašėte liautis. Kas padės?
+    answers:
+      - text: Paspausti „Atsisakyti prenumeratos“.
+        why: Taip atsisakoma naujienlaiškių. Žmogaus laiškams to mygtuko nėra.
+      - text: Užblokuoti siuntėją.
+        right: true
+        why: Jo laiškai keliaus į aplanką „Šlamštas“.
+      - text: Ištrinti visus jo laiškus.
+        why: Ištrinsite senus, bet nauji vis tiek ateis.
+  - question: Užblokavote siuntėją. Kur dabar keliaus jo laiškai?
+    answers:
+      - text: Į aplanką „Šlamštas“.
+        right: true
+        why: Gautuosiuose jų nebematysite.
+      - text: Atgal siuntėjui.
+        why: Laiškai keliaus į jūsų aplanką „Šlamštas“.
+      - text: Į šiukšliadėžę, iš kurios dings po savaitės.
+        why: Jie keliaus į aplanką „Šlamštas“.
+  - question: Užblokavote ne tą žmogų. Ką darote?
+    answers:
+      - text: Kuriu naują el. pašto adresą.
+        why: To nereikia. Blokavimą galima panaikinti.
+      - text: Jo laiško meniu panaikinu blokavimą.
+        right: true
+        why: Tada jo laiškai vėl ateis į gautuosius.
+      - text: Nieko – blokavimo panaikinti negalima.
+        why: Galima. Tame pačiame meniu pasirinkite „Panaikinti … blokavimą“.

@@ -1,0 +1,29 @@
+# Check questions for lesson 460 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The phone says “No SIM”. What still works?
+    answers:
+      - text: Wi-Fi.
+        right: true
+        why: Wi-Fi works without the card.
+      - text: Calls.
+        why: No. Without the card, you can't make calls.
+      - text: Text messages.
+        why: No. Without the card, they don't arrive.
+  - question: You restarted the phone, but the message is still there. What do you do next?
+    answers:
+      - text: I take the card out and put it back.
+        right: true
+        why: Then push the tray in all the way.
+      - text: I buy a new phone.
+        why: No. Check the card first.
+      - text: I wait for the message to go away.
+        why: No. It won't go away by itself; check the card.
+  - question: The mobile operator says the card is broken. What happens to your number?
+    answers:
+      - text: It stays the same; I get a new card.
+        right: true
+        why: The new card comes with the same number.
+      - text: I have to take a new number.
+        why: No. The new card comes with the same number.
+      - text: It's gone for good.
+        why: No. The number stays yours; only the card changes.

@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 468 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You type a word, and the letters to the right disappear. What is on?
+    answers:
+      - text: Overtype.
+        right: true
+        why: The Insert key turns it off.
+      - text: Capital letters.
+        why: No. Caps Lock turns on capitals, but they don't delete anything.
+      - text: Another language.
+        why: No. A language changes letters but doesn't delete them.
+  - question: Which key do you press?
+    answers:
+      - text: Insert.
+        right: true
+        why: It's often marked Ins.
+      - text: Enter.
+        why: No. Enter starts a new line.
+      - text: The space bar.
+        why: No. The space bar only puts in a space.
+  - question: A few letters have already disappeared. How do you bring them back?
+    answers:
+      - text: Hold down Ctrl and press Z.
+        right: true
+        why: Press it as many times as you need.
+      - text: Close the document without saving.
+        why: No. You'd lose your other changes too.
+      - text: Press Insert again.
+        why: No. Insert only turns overtype on or off.

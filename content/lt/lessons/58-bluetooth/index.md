@@ -44,7 +44,7 @@ steps:
   - title: Įjunkite susiejimą ausinėse
     kind: do
     away: none
-    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką, o šioje pamokoje spauskite **Toliau**, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite nuspaudę dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
+    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką, o šioje pamokoje spauskite „Toliau“, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite nuspaudę dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
@@ -87,4 +87,4 @@ steps:
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
     tip: Garsas vis tiek sklinda iš telefono? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
-Ausines galite susieti ir su kompiuteriu. Eiga ta pati: įjunkite ausinių susiejimą, tada kompiuterio „Bluetooth“ sąraše pasirinkite jų pavadinimą.
+Ausines galite susieti ir su kompiuteriu – kaip, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).

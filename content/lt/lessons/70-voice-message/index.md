@@ -26,7 +26,7 @@ skills: {voice-message: Nusiųsti balso žinutę pokalbių programėlėje}
 platforms: [android, iphone]
 short:
   - Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje.
-  - Palaikykite pirštą ant mikrofono laukelio gale ir kalbėkite.
+  - Laukelio gale palaikykite pirštą ant mikrofono ir kalbėkite.
   - Pakelkite pirštą – žinutė išsiųsta. Persigalvojote? Nepakeldami piršto nuslinkite juo į kairę.
   - Ilga žinutė? Nuslinkite pirštu aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
 steps:

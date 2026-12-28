@@ -1,0 +1,33 @@
+# Check yourself for lesson 259 (docs/LESSONS.md): every question gives a new example to judge.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'You got a text with a code you never asked for. A minute later, a colleague writes on WhatsApp: “Sorry, I sent you a code by mistake. Pass it on.” What do you do?'
+    image:
+      src: media/shared/wapin/code-sms.svg
+      alt: 'A locked phone screen: a text with six digits, and under it a message from a chat app.'
+    answers:
+      - text: I don't send the code, and I call my colleague.
+        right: true
+        why: Your colleague's account has most likely been taken over. With your code, the scammer would take yours too.
+      - text: I pass it on – I know this colleague.
+        why: It's not your colleague writing, but a scammer using their account.
+      - text: I pass it on, but ask them not to do it again.
+        why: With the code, the scammer takes over your WhatsApp, and asking changes nothing.
+  - question: WhatsApp asks you to enter your PIN, though you haven't changed phones. What do you do?
+    answers:
+      - text: I enter my PIN – that's how the app helps me remember it.
+        right: true
+        why: WhatsApp now and then asks for the PIN so you remember it. When the app itself asks, it's safe.
+      - text: I turn off the PIN so it stops asking.
+        why: Without a PIN, a scammer could take over your account much more easily.
+      - text: I send my PIN to someone close, in case I forget it.
+        why: Don't tell anyone your PIN. If you forget it, reset it by email.
+  - question: What PIN will you make up?
+    answers:
+      - text: Six digits nobody could guess.
+        right: true
+        why: A scammer won't guess such a PIN, even knowing a lot about you.
+      - text: My birth date – easy to remember.
+        why: A scammer can easily find your birth date, on social media for example.
+      - text: 123456 – I'll never forget it.
+        why: Scammers try PINs like that first.

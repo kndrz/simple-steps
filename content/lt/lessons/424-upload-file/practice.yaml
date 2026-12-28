@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 424 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Darbo skelbime prašoma pridėti gyvenimo aprašymą. Paspaudėte „Pasirinkti failą“. Ar jis jau išsiųstas?
+    answers:
+      - text: Ne – pirma pasirinksiu failą, paskui išsiųsiu formą.
+        right: true
+        why: Mygtukas tik atidaro failų pasirinkimą.
+      - text: Taip – mygtukas viską išsiuntė.
+        why: Mygtukas tik leidžia pasirinkti failą.
+      - text: Nežinau – reikia paskambinti darbdaviui.
+        why: Nereikia. Pirma pasirinkite failą, tada išsiųskite formą.
+  - question: Atsidariusiame lange nematote atsisiųstos sąskaitos. Kur jos ieškoti?
+    answers:
+      - text: Kairėje, aplanke „Atsisiuntimai“.
+        right: true
+        why: Atsisiųsti failai dažniausiai būna ten.
+      - text: Kompiuterio šiukšliadėžėje.
+        why: Ten būna tik ištrinti failai.
+      - text: Naršyklės nustatymuose.
+        why: Nustatymuose failų nėra.
+  - question: Mokykla prašo pažymos, o ji – popierinė. Kaip ją pridėti telefonu?
+    answers:
+      - text: Nufotografuoju ją telefonu.
+        right: true
+        why: Tada svetainėje pasirinkite tą nuotrauką.
+      - text: Aprašau pažymą žodžiais.
+        why: Mokyklai reikia pačios pažymos.
+      - text: Siunčiu ją paštu – kitaip nepavyks.
+        why: Pavyks. Nuotrauką pridėsite per minutę.

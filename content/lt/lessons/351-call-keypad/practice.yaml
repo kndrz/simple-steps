@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 351 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Įraše sakoma: „Norėdami kalbėti su konsultantu, spauskite 0.“ Ką darote?'
+    answers:
+      - text: Paspaudžiu raudoną mygtuką.
+        why: Raudonas mygtukas skambutį baigia.
+      - text: Atidarau klaviatūrą ir paspaudžiu 0.
+        right: true
+        why: Po to palaukite – atsilieps konsultantas.
+      - text: Baigiu skambutį ir surenku 0.
+        why: 0 reikia paspausti nebaigus skambučio.
+  - question: Laikote telefoną prie ausies, o ekranas užgeso. Kaip pamatyti klaviatūrą?
+    answers:
+      - text: Paspaudžiu šoninį mygtuką.
+        why: Šoninis mygtukas gali užrakinti telefoną ar net baigti skambutį.
+      - text: Baigiu skambutį ir skambinu iš naujo.
+        why: Nereikia. Ekranas užgęsta tik prie ausies.
+      - text: Atitraukiu telefoną nuo ausies.
+        right: true
+        why: Ekranas vėl įsijungs, ir galėsite paspausti ženklą su taškais.
+  - question: 'Įraše sakoma: „Surinkite kliento numerį ir paspauskite groteles.“ Kuris klavišas – grotelės?'
+    answers:
+      - text: '#'
+        right: true
+        why: 'Grotelės – #, o žvaigždutė – *.'
+      - text: '*'
+        why: 'Tai žvaigždutė. Grotelės – #.'
+      - text: '0'
+        why: 'Grotelės – #, apačioje dešinėje.'

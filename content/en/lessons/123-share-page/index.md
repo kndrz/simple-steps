@@ -16,7 +16,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/share/; the iPhone menu is lesson 52's).
 id: 123-share-page
 status: published
-translatedFrom: {lang: lt, source: "35a877153b90", practice: "b5eb044a85b1"}
+translatedFrom: {lang: lt, source: "17e1fec456ed", practice: "00eb4050b80e"}
 order: 361
 group: internet
 reviewed: 2026-12-26

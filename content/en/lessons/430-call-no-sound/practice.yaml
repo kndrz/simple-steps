@@ -1,0 +1,33 @@
+# Check yourself for lesson 430 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The call is on, but your ear hears silence. What does the picture show?
+    image:
+      src: media/shared/callaudio/lost.svg
+      alt: 'A phone with a call screen. Dotted lines with a Bluetooth sign lead from it to an earbuds case and a car, with sound waves next to them.'
+    answers:
+      - text: The sound went to earbuds or a car.
+        right: true
+        why: The phone connected to them over Bluetooth. Bring the sound back to the phone.
+      - text: The caller turned off their microphone.
+        why: Maybe, but in the picture the sound goes to other devices.
+      - text: The phone's earpiece broke.
+        why: The earpiece is fine. The sound simply plays somewhere else.
+  - question: You got out of the car, you make a call, and you hear nothing. What will help?
+    answers:
+      - text: Choose the phone in the list during the call.
+        right: true
+        why: The speaker or audio button on the call screen opens the list.
+      - text: Call again and speak louder.
+        why: The sound would go to the car again. Bring it back to the phone first.
+      - text: Take out the SIM card and put it back.
+        why: The SIM card has nothing to do with the sound. Bring it back on the call screen.
+  - question: Which action brings the call sound back to the phone at once?
+    answers:
+      - text: Turn off Bluetooth.
+        right: true
+        why: The phone disconnects from the earbuds and the car, and the sound comes back to the phone.
+      - text: Turn on airplane mode.
+        why: That would also end the call itself.
+      - text: Turn up the screen brightness.
+        why: Brightness has nothing to do with sound.

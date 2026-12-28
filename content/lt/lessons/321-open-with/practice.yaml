@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 321 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atsisiųstas PDF failas kaskart atsidaro naršyklėje, o norite – kitoje programoje. Ką darote?
+    answers:
+      - text: Kaskart atidarau programą ir joje ieškau failo.
+        why: Galima, bet taip reikės daryti kiekvieną kartą.
+      - text: Vieną kartą nurodau kompiuteriui tinkamą programą.
+        right: true
+        why: Nuo šiol PDF failai atsidarys joje.
+      - text: Ištrinu naršyklę.
+        why: Naršyklės reikia internetui. Užtenka PDF failams pasirinkti kitą programą.
+  - question: „Mac“ kompiuteryje skiltyje „Open with“ pasirinkote programą. Ko dar reikia, kad taip atsidarytų visi tokie failai?
+    answers:
+      - text: Išjungti ir vėl įjungti kompiuterį.
+        why: To nereikia. Užtenka spustelėti „Change All“.
+      - text: Nieko, viskas jau padaryta.
+        why: Kol kas pasikeitė tik šis failas. Visiems tokiems failams spustelėkite „Change All“.
+      - text: Spustelėti „Change All“ ir patvirtinti.
+        right: true
+        why: Tada visi tokie failai atsidarys pasirinkta programa.
+  - question: Reikiamos programos sąraše nėra. Ką darote?
+    answers:
+      - text: Atsisiunčiu ją iš pirmos svetainės, kurią randu.
+        why: Taip nesunku atsisiųsti kenkėjišką programą. Rinkitės gamintojo svetainę ar programų parduotuvę.
+      - text: Įsidiegiu ją iš gamintojo svetainės ar programų parduotuvės.
+        right: true
+        why: Paskui ją galėsite pasirinkti sąraše.
+      - text: Spusteliu bet kurią programą iš sąrašo.
+        why: Failas gali atsidaryti keistai arba visai neatsidaryti.

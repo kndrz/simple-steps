@@ -19,6 +19,7 @@ import { jsonForScript } from '../lib/safe-json';
 import { walkFor } from '../lib/content';
 import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
+import { frameGuard } from '../../scripts/lib/frame-guard.mjs';
 import { SHARE_SIZE, canDrawIcons, shareImageOf } from '../lib/site-icons';
 import Footer from '../components/Footer.astro';
 import IconSprite from '../components/IconSprite.astro';
@@ -108,7 +109,7 @@ const settings = jsonForScript({
     <meta name="referrer" content="no-referrer" />
     <!-- Hides the page when another site frames it (GitHub Pages cannot send frame-ancestors), and marks
          a closed come-back card before the first paint (player.css). -->
-    <script is:inline src={asset('frame-guard.js')}></script>
+    <script is:inline set:html={frameGuard} />
     <meta name="color-scheme" content="light dark" />
     <!-- The browser bar takes the colour of the page: --paper (sand-2, dark: sand-1). -->
     <meta name="theme-color" content="#f9f9f8" media="(prefers-color-scheme: light)" />

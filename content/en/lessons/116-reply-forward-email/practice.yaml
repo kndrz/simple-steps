@@ -10,13 +10,13 @@ check:
         right: true
         why: Yes. Only the teacher gets your answer.
       - text: I press “Reply all”.
-        why: No. All the parents would get your answer, and only the teacher needs it.
+        why: All the parents would get your answer, and only the teacher needs it.
       - text: I write a new email to all the parents.
-        why: No. Replying to the teacher's email is enough.
+        why: Replying to the teacher's email is enough.
   - question: 'A friend asks: “Send me the ticket you got by email.” What do you do?'
     answers:
       - text: I press “Reply”.
-        why: No. The reply goes to the ticket seller, not to your friend.
+        why: The reply goes to the ticket seller, not to your friend.
       - text: I copy out the ticket number.
         why: You might make a mistake, and you can't copy out the ticket's code. Forward the whole email.
       - text: I press “Forward”.
@@ -30,4 +30,4 @@ check:
         right: true
         why: Yes. Everyone the email went to sees your answer.
       - text: I forward the email to Mum.
-        why: No. Mum gets the email, and your sister gets no answer.
+        why: Mum gets the email, and your sister gets no answer.

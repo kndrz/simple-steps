@@ -79,7 +79,7 @@ steps:
     text: Senąjį telefoną įkraukite ir palikite prijungtą prie „Wi-Fi“. Į skylutę krašte įspauskite sąvaržėlę (1), išimkite SIM (2) ir atminties kortelę (3) – ji pati neišsitrins. Prireiks telefono kodo ir slaptažodžių.
     image:
       src: media/shared/erase/cards-android.svg
-      alt: 'Telefono kraštas ir ištrauktas kortelių laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė. 3 – šalia apibrėžta juoda atminties kortelė.'
+      alt: 'Telefono kraštas ir ištrauktas kortelių dėklas. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – dėkle apibrėžta balta SIM kortelė. 3 – šalia apibrėžta juoda atminties kortelė.'
     tip: Sąvaržėlės nespauskite per jėgą. Kortelės nėra? Gal ją jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
   - title: Išimkite kortelę iš senojo
     kind: do
@@ -89,7 +89,7 @@ steps:
     text: Senąjį telefoną įkraukite ir palikite prijungtą prie „Wi-Fi“. Į skylutę jo šone įspauskite sąvaržėlę (1) ir išimkite SIM kortelę (2). Prireiks telefono kodo ir „Apple“ paskyros slaptažodžio.
     image:
       src: media/shared/erase/cards-iphone.svg
-      alt: 'Telefono šonas ir ištrauktas kortelės laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė.'
+      alt: 'Telefono šonas ir ištrauktas kortelės dėklas. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – dėkle apibrėžta balta SIM kortelė.'
     tip: Nespauskite per jėgą. Kortelės nėra? Gal ją jau perkėlėte, o gal numeris yra eSIM, telefono viduje.
   - title: Pašalinkite „Google“ paskyrą
     kind: do
@@ -136,7 +136,7 @@ steps:
       src: media/shared/erase/erase-android.svg
       alt: 'Trys „Android“ ekranai. 1 – po sąrašu apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas raudonas mygtukas. Trečiame – pasisveikinimas su varnele.'
       marked: [Nustatyti iš naujo, Trinti viską]
-    tip: Trynimas gali užtrukti iki valandos, tad palikite telefoną prijungtą prie įkroviklio. Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
+    tip: Trynimas gali užtrukti iki valandos, tad palikite telefoną prijungtą prie kroviklio. Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
   - title: Išvalykite senąjį telefoną
     kind: do
     only: [iphone]

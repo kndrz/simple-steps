@@ -12,7 +12,7 @@ check:
         right: true
         why: Yes. Not every app fits at once. Swipe, and you'll see the others.
       - text: I install another app from the store.
-        why: No. The one you chat in is already on the phone, just further on.
+        why: The one you chat in is already on the phone, just further on.
   - question: 'Your sister asks, “Send me that flat ad.” What do you send?'
     answers:
       - text: A screenshot with the price.

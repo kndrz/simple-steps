@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 357 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On your phone, you swiped an email and it left your inbox. Where do you look for it?
+    image:
+      src: media/shared/archive/swipe.svg
+      alt: 'A phone shows a Gmail list. 1 – the second email is circled: it is pushed to the right, and a green strip with a box sign shows under it.'
+    answers:
+      - text: In “All mail”.
+        right: true
+        why: Archived emails wait there. Search finds them too.
+      - text: Nowhere – it's gone for good.
+        why: An archived email stays in your account.
+      - text: I'll ask the sender to send it again.
+        why: No need – the email didn't go anywhere.
+  - question: Your inbox holds hundreds of old emails you've read, and you can't see the new ones. What do you do with the old ones?
+    answers:
+      - text: I archive them.
+        right: true
+        why: Your inbox gets clean, and the old emails don't go anywhere.
+      - text: I delete them all.
+        why: You may need one – a bill or a ticket. Archived ones you can find.
+      - text: I leave them as they are.
+        why: Then new emails keep getting lost among the old ones.
+  - question: You archived an email by mistake, and you still need to answer it. How do you get it back into your inbox?
+    answers:
+      - text: I find it and move it to the inbox.
+        right: true
+        why: In “All mail”, select the email and move it.
+      - text: I wait for it to come back.
+        why: It won't come back by itself – move it yourself.
+      - text: I forward it to myself.
+        why: You can, but then you have the same email twice. Moving it is simpler.

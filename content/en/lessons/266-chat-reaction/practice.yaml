@@ -1,0 +1,30 @@
+# Check yourself for lesson 266 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner answers in the real app.
+check:
+  - question: A colleague writes in the group, “I've sent the invoice.” You want to show you saw it. What do you do?
+    answers:
+      - text: I call them and tell them.
+        why: No need; a sign by their message is enough.
+      - text: I press the heart by their message.
+        right: true
+        why: They'll see you got it, and you didn't need to write anything.
+      - text: Nothing; they'll work it out.
+        why: They won't know you saw it. A heart is enough.
+  - question: A friend's joke made you laugh. How do you show it without words?
+    answers:
+      - text: I press the heart, since it fits anything.
+        why: The heart means “I like it”. For a laugh, hold your finger on the heart and choose laughter.
+      - text: I forward the joke to the family group.
+        why: Then your friend won't know. Hold your finger on the heart and choose laughter.
+      - text: I hold my finger on the heart and choose laughter.
+        right: true
+        why: Your friend will see a laughing face by their message.
+  - question: The family group asks who will bring chairs on Saturday. You can. What do you do?
+    answers:
+      - text: I write “I'll bring two”.
+        right: true
+        why: Answer a question in words; a sign won't say whether you'll bring any, or how many.
+      - text: I press the heart.
+        why: A heart won't say you'll bring them. Write it.
+      - text: Nothing; someone else will answer.
+        why: Then everyone waits. Write that you'll bring them.

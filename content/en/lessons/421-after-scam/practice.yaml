@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 421 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You paid 200 to a “seller”; the item hasn't come and they don't answer any more. What do you do first?
+    answers:
+      - text: I call my bank.
+        right: true
+        why: The sooner you call, the more can be saved.
+      - text: I wait a week; maybe it will still come.
+        why: Time runs out, and the money gets further away.
+      - text: I write them an angry message.
+        why: The scammer won't answer, and time runs out.
+  - question: 'A week later a “lawyer” calls: they will get your money back if you pay a fee of 50. What do you do?'
+    answers:
+      - text: I hang up.
+        right: true
+        why: That's a second scam. Your bank and the police don't charge for help.
+      - text: I pay; 50 is less than 200.
+        why: You'll lose these 50 as well.
+      - text: I tell them my card number.
+        why: That's a second scam; they'll take even more.
+  - question: You told a scammer your email password. What do you do?
+    answers:
+      - text: I change the password right away.
+        right: true
+        why: Change it everywhere you use the same one, too.
+      - text: Nothing; it's only email.
+        why: Through your email, scammers can change the passwords of your other accounts too.
+      - text: I delete the email app.
+        why: The account stays with the scammers; the password has to change.

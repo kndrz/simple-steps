@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 431 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefonas rodo 7:40, nors iš tikrųjų jau 8:00. Kas greičiausiai padės?
+    answers:
+      - text: Įjungti automatinį laiką.
+        right: true
+        why: Tikslų laiką telefonas gaus pats.
+      - text: Ištrinti žadintuvą ir nustatyti jį iš naujo.
+        why: Žadintuvas skambės pagal tą patį neteisingą laikrodį.
+      - text: Įkrauti akumuliatorių iki galo.
+        why: Akumuliatorius laiko nepataiso.
+  - question: Grįžote iš kelionės, o telefonas vis dar rodo kitos šalies laiką. Ką darote?
+    answers:
+      - text: Įjungiu automatinę laiko juostą.
+        right: true
+        why: Telefonas pats nustatys, kurioje laiko juostoje esate.
+      - text: Laukiu, kol telefonas pats pasitaisys.
+        why: Kol automatinė laiko juosta išjungta, laikas pats nepasitaisys.
+      - text: Išimu SIM kortelę.
+        why: Tada negalėsite skambinti, o laikas liks toks pat.
+  - question: Atidarius banko svetainę, naršyklė rašo „Jūsų laikrodis atsilieka“. Ką tai reiškia?
+    answers:
+      - text: Įrenginyje neteisingas laikas.
+        right: true
+        why: Pataisykite laiką ir atidarykite svetainę iš naujo.
+      - text: Bankas užblokavo mano paskyrą.
+        why: Įspėjimas – apie jūsų įrenginio laikrodį.
+      - text: Svetainė sugedo visiems.
+        why: Kaltas jūsų įrenginio laikrodis.

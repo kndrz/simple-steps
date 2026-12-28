@@ -25,10 +25,11 @@ export async function opened(page: Page) {
   await frames(page, 3);
 }
 
-/** The text made twice as big, and the step fitted again (fit.ts sees it at the next frame). */
+/** The text made twice as big, and the step fitted again (fit.ts sees it at the next frame). The site's root is
+ * already 125% (20px, base.css): twice as big is 250% (40px); 200% would be only 1.6 times. */
 export async function textTwiceAsBig(page: Page) {
   await page.evaluate(() => {
-    document.documentElement.style.fontSize = '200%';
+    document.documentElement.style.fontSize = '250%';
   });
   await frames(page, 3);
 }

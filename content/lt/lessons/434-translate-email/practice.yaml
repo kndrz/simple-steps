@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 434 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Gavote laišką vokiškai iš parduotuvės, kurioje pirkote. Kaip greičiausiai jį suprasti?
+    answers:
+      - text: Išversti jį „Gmail“ pašte.
+        right: true
+        why: Užtenka dviejų paspaudimų.
+      - text: Kopijuoti po vieną sakinį į žodyną.
+        why: Galima, bet ilgai. „Gmail“ išvers visą laišką iš karto.
+      - text: Ištrinti – vis tiek nesuprasiu.
+        why: Gal tai svarbi žinia apie užsakymą.
+  - question: Išverstoje sąskaitoje suma atrodo keistai. Ką darote?
+    answers:
+      - text: Palyginu ją su originalu.
+        right: true
+        why: Vertimas nebūna tobulas.
+      - text: Tikiu vertimu – jis visada tikslus.
+        why: Vertimas kartais klysta.
+      - text: Iškart sumoku, kad nevėluočiau.
+        why: Pirmiau pasitikrinkite, kiek tikrai reikia mokėti.
+  - question: Išverstame nepažįstamo siuntėjo laiške žadamas prizas, jei sumokėsite mokestį. Ką darote?
+    answers:
+      - text: Nieko nemoku – tai sukčiai.
+        right: true
+        why: Už tikrą prizą mokėti nereikia.
+      - text: Sumoku – juk laiškas išverstas.
+        why: Vertimas laiško tikru nepadaro.
+      - text: Atsakau ir paprašau daugiau informacijos.
+        why: Nereikia. Sukčiams geriau visai neatsakyti.

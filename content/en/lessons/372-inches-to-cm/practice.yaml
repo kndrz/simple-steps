@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 372 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a shop, a TV is labelled 65 inches. How do you quickly find out how many centimetres that is?
+    answers:
+      - text: I search for “65 inches in cm”.
+        right: true
+        why: Google shows the centimetres at once.
+      - text: I measure the screen with a ruler in the shop.
+        why: You could, but it takes longer. A search shows it at once.
+      - text: I multiply 65 by 10.
+        why: An inch is 2.54 centimetres, not 10.
+  - question: How many centimetres are in one inch?
+    answers:
+      - text: 10 centimetres.
+        why: That's a decimetre.
+      - text: 2.54 centimetres.
+        right: true
+        why: So 100 inches are 254 centimetres.
+      - text: 1 centimetre.
+        why: An inch is more than twice as long.
+  - question: In the converter, you typed 100 inches on the left. Where do you see the centimetres?
+    answers:
+      - text: In the search box at the top.
+        why: The answer is in the converter itself.
+      - text: In a new tab.
+        why: It's all on the same card.
+      - text: In the right box.
+        right: true
+        why: It changes at once.

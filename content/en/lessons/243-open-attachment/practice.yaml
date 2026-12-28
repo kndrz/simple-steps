@@ -1,0 +1,33 @@
+# Check yourself for lesson 243 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'An email saying “Open the bill urgently” came from an address you don''t know, with a file. You weren''t expecting a bill. What do you do?'
+    answers:
+      - text: I open it; it may be important.
+        why: Don't open it. Viruses are often sent this way.
+      - text: I don't open the file; I delete the email.
+        right: true
+        why: Better not to open an unexpected file from a stranger.
+      - text: I forward it to friends.
+        why: No; you would pass the danger on to others.
+  - question: Your doctor sent your test results. You want them on your phone. What do you press?
+    image:
+      src: media/shared/attach/attach-save-android.svg
+      alt: 'A phone with an open email. On the right, the attachment card enlarged. 1: the sign with an arrow pointing down is ringed; next to it, a triangle.'
+    answers:
+      - text: The triangle.
+        why: The triangle saves the file in Google Drive, not on the phone.
+      - text: The arrow pointing down.
+        right: true
+        why: The file is saved on the phone.
+      - text: The “Reply” button.
+        why: That starts an email, and the file isn't saved.
+  - question: You downloaded an attachment to the computer, but now you can't find it. Where do you look?
+    answers:
+      - text: In the bin.
+        why: The file was downloaded, not deleted.
+      - text: On the desktop.
+        why: Usually not. Look in the downloads folder first.
+      - text: In the downloads folder.
+        right: true
+        why: The browser saves attachments there.

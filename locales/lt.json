@@ -39,10 +39,10 @@
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Arba iš karto: {title}",
-    "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
-    "startTry": "Pradėti čia: išbandyti",
+    "welcomeHint": "Pirmiausia trumpai apie DI, tada – pirmasis klausimas.",
     "tryHint": "Pirmoji užduotis: {title}.",
     "allLessons": "Visos pamokos",
+    "moreLessons": "Rodyti kitas šio lygio pamokas ({n})",
     "noAccount": "Be paskyros ir be slaptažodžio.",
     "private": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje.",
     "privateSync": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje, nebent patys nuspręsite ją išsaugoti su savo el. pašto adresu.",
@@ -66,6 +66,19 @@
     "lesson": "Pamoka: {title}",
     "where": "Nežinote? Atsakykite į kelis klausimus"
   },
+  "welcome": {
+    "title": "Kas yra DI?",
+    "lead": "Dirbtinis intelektas (DI) – programa, su kuria kalbatės paprastais žodžiais. Klausiate – ji atsako. Kartais suklysta.",
+    "free": "Nemokamai. Be reklamų. Paskyros nereikia.",
+    "go": "Paklausti DI",
+    "choose": "Kitos pamokos: telefonas, kompiuteris, el. paštas, sukčiai",
+    "howTitle": "Kaip vyksta pamokos?",
+    "how": {
+      "one": "Viena pamoka – vienas darbas, po vieną žingsnį.",
+      "saved": "Svetainė prisimena, kur sustojote (tik šiame įrenginyje).",
+      "stuck": "Nežinote, ką daryti? Žingsnio viršuje paspauskite „{stuck}“."
+    }
+  },
   "lessons": {
     "title": "Pamokos",
     "intro": "Rinkitės, ko jums reikia. Kiekviena pamoka prasideda trumpąja versija – svarbiausia per pusę minutės. Žingsniai – po jos, jei norėsite.",
@@ -80,7 +93,7 @@
     "draftNote": "Pamoka su žingsniais ir paveikslėliais dar rašoma. Svarbiausia jau pasakyta trumpojoje versijoje aukščiau.",
     "offNote": "Šioje svetainėje tai neįjungta, todėl žingsnių čia nėra.",
     "start": "Pradėti pamoką",
-    "continue": "Tęsti nuo {n}\u00a0žingsnio",
+    "continue": "Tęsti nuo {n} žingsnio",
     "startAt": "Pradėti nuo {n}\u00a0žingsnio",
     "toCheck": "Atsakyti į klausimus",
     "again": "Peržiūrėti dar kartą",
@@ -101,6 +114,7 @@
     "searchHint": "Parašykite, ką norite padaryti, pavyzdžiui, „užblokuoti numerį“.",
     "searchFound": "Rasta pamokų: {n}",
     "searchNone": "Tokios pamokos neradome. Pabandykite kitą žodį arba pasirinkite temą.",
+    "searchSame": "di ai dirbtinis intelektas",
     "levelJump": "Lygiai",
     "level": "Lygis: {level}",
     "devices": "Skirta: {devices}",
@@ -167,7 +181,7 @@
       "note": "Kopiją matote tik jūs – ši svetainė jos niekur nesiunčia."
     },
     "tabTitle": "{site} · {n}/{total} {lesson}",
-    "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
+    "stepOf": "Žingsnis {n} iš\u00a0{total}",
     "back": "Atgal",
     "next": "Toliau",
     "moreBelow": "Tęsinys žemiau – paslinkite žemyn",
@@ -180,6 +194,7 @@
     "videoFallback": "Jūsų naršyklė negali parodyti šio vaizdo įrašo. Paveikslėlis ir tekstas aukščiau rodo tą patį žingsnį.",
     "lessonDone": "Viskas. Pamoka baigta.",
     "lessonEnd": "Pasiekėte pamokos pabaigą.",
+    "viewedOnly": "Pamoką peržiūrėjote. Jei norite, galite išbandyti užduotis.",
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Mokytis toliau galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
@@ -415,7 +430,7 @@
     "hintLabel": "Užuomina:",
     "done": "Praktika baigta.",
     "restart": "Praktikuotis dar kartą",
-    "noScript": "Praktikos ekranui reikia „JavaScript“, o šioje naršyklėje jis išjungtas. Žingsniai veikia ir be jo."
+    "noScript": "Ši naršyklė negali parodyti praktikos ekrano. Žingsniai veikia ir be jo."
   },
   "check": {
     "title": "Pasitikrinkite",
@@ -538,10 +553,11 @@
     "listStarted": "Pradėtos",
     "listDone": "Baigtos",
     "listNew": "Dar nepradėtos",
+    "showNew": "Rodyti sąrašą ({n})",
     "onDevice": "Jūsų pažanga išsaugota šiame įrenginyje, šioje naršyklėje. Paskyros nereikia. Naršyklė „Safari“ („iPhone“, „Mac“) ją gali ištrinti, jei svetainės neatidarote ilgiau nei savaitę.",
     "notKept": "Ši naršyklė jūsų pažangos neišsaugo. Pamokos veikia ir taip, tik kitą kartą savo pamoką susiraskite sąraše.",
     "otherDevice": "Tęsti kitame įrenginyje",
-    "otherDeviceText": "Atsispausdinkite pažangos kortelę arba nusiųskite sau jos nuorodą: su ja galėsite mokytis toliau kitame įrenginyje.",
+    "otherDeviceText": "Atsispausdinkite pažangos kortelę arba nusiųskite sau jos nuorodą – tada galėsite mokytis toliau kitame įrenginyje.",
     "otherDeviceEmail": "Arba išsaugokite pažangą su savo el. pašto adresu.",
     "print": "Spausdinti pažangos kortelę",
     "save": "Išsaugoti pažangą su el. paštu",
@@ -554,15 +570,16 @@
     "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote paspaudę „Toliau“ (žyma „undone“ reiškia, kad pažymėjimą vėliau nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Šiame įrenginyje atlikti žingsniai dings.",
+    "deleteDeviceAskWho": "Ar tikrai? Šiame įrenginyje dings šio žmogaus pažanga: {name}.",
     "deleteDeviceYes": "Taip, ištrinti",
     "cancel": "Ne, palikti",
     "deletedDevice": "Atlikta. Jūsų pažanga šiame įrenginyje ištrinta.",
     "deletedDeviceAccount": "Šiame įrenginyje taip pat atsijungėte. Su el. paštu išsaugota pažanga lieka, kol ištrinsite paskyrą puslapyje „Išsaugoti mano pažangą“.",
-    "needsJs": "Šiam puslapiui reikia, kad naršyklėje būtų įjungtas „JavaScript“. Pamokos veikia ir be jo."
+    "needsJs": "Ši naršyklė negali parodyti šio puslapio. Pamokos veikia ir be jo."
   },
   "save": {
     "title": "Išsaugoti mano pažangą",
-    "intro": "Įrašykite savo el. pašto adresą. Atsiųsime kodą iš 6 skaitmenų. Slaptažodžio nereikia.",
+    "intro": "Įrašykite savo el. pašto adresą. Atsiųsime 6 skaitmenų kodą. Slaptažodžio nereikia.",
     "why": "Tada pažangą matysite ir kituose įrenginiuose: pavyzdžiui, pradėję kompiuteryje, tęsite telefone.",
     "emailLabel": "Jūsų el. pašto adresas",
     "emailHint": "Pavyzdžiui: vardas@example.com",
@@ -619,7 +636,7 @@
     "sendCopied": "Nuoroda nukopijuota. Įklijuokite ją į el. laišką ar žinutę sau.",
     "learner": "Kas mokosi: {name}",
     "date": "Atspausdinta: {date}",
-    "purpose": "Kortelėje įrašyta, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Kitame telefone nuskaitykite kodą – pažanga persikels. Paskyros nereikia.",
+    "purpose": "Kortelėje įrašyta, kurias pamokas jau baigėte. Laikykite ją saugioje vietoje. Kitame telefone nuskaitykite kodą – pažanga bus perkelta. Paskyros nereikia.",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
     "notStarted": "Dar nepradėtos pamokos: {n}",

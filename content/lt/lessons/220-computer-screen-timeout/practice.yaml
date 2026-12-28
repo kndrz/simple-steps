@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 220 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kol skaitote ilgą laišką, ekranas užgęsta kas dvi minutes. Ką darote?
+    answers:
+      - text: Nustatymuose pailginu laiką, po kurio ekranas užgęsta.
+        right: true
+        why: Taip. Ekranas lauks ilgiau, o pasitraukus vis tiek užges.
+      - text: Kas minutę spaudžiu bet kurį klavišą.
+        why: Veikia, bet vargina. Geriau vieną kartą pakeisti nustatymą.
+      - text: Kaskart paleidžiu kompiuterį iš naujo.
+        why: Nepadės – ekranas vėl užges.
+  - question: Pakeitėte ekrano užgesimo laiką, bet be kroviklio ekranas vis tiek užgęsta greitai. Kodėl?
+    answers:
+      - text: Sugedo akumuliatorius, todėl jį reikia pakeisti.
+        why: Laikas, kai kompiuteris veikia su akumuliatoriumi, tiesiog nustatomas atskirai.
+      - text: Pakeistas tik laikas, kai prijungtas kroviklis.
+        right: true
+        why: Taip. Pakeiskite ir laiką, kai kompiuteris veikia su akumuliatoriumi.
+      - text: Nustatymas neišsisaugojo.
+        why: Išsisaugojo, tik kitam atvejui. Pakeiskite ir antrąjį.
+  - question: Ekranas dabar lieka įjungtas ilgiau. Ką darote, kai darbe pasitraukiate nuo kompiuterio?
+    answers:
+      - text: Užrakinu kompiuterį.
+        right: true
+        why: Taip. Tada svetimi nematys jūsų laiškų.
+      - text: Nieko – ekranas vis tiek kada nors užges.
+        why: Kol užges, kas nors gali pasinaudoti kompiuteriu. Užrakinkite jį.
+      - text: Uždengiu ekraną popieriaus lapu.
+        why: Popierius nepadės. Užrakinkite kompiuterį.

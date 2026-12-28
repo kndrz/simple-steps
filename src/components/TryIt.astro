@@ -52,6 +52,7 @@ const dataOf = (task: Task) => ({
 });
 /** Each task's variant as a screen of its own (its words, one task), when it has one. */
 const others = tryIt.tasks.map((_, i) => variantTry(tryIt, i));
+const chat = tryIt.screen === 'messages' ? (tryIt.words as { draft?: string; reply?: string }) : undefined;
 /**
  * Every task as it can be asked, with the key of its words in the <template>: `2` for task 3, `v2`
  * for its variant.
@@ -216,4 +217,14 @@ const data = {
   </template>
   <script type="application/json" data-try-data is:inline set:html={jsonForScript(data)} />
 </section>
-<noscript><p class="try-noscript" lang={labelLang}>{t('practice.noScript')}</p></noscript>
+<p class="try-noscript" data-needs-js lang={labelLang}>{t('practice.noScript')}</p>
+{
+  /* A chat whose question and answer are written in advance (lesson 5): without the screen, both as text, so
+     the step still shows what the task was for (review of PR 506). */
+  chat?.draft && chat.reply && (
+    <div class="try-noscript try-noscript-chat" data-needs-js lang={lesson.lang}>
+      <p class="is-mine">{w(chat.draft)}</p>
+      <p>{w(chat.reply)}</p>
+    </div>
+  )
+}

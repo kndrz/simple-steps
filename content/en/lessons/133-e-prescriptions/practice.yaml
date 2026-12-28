@@ -16,9 +16,9 @@ check:
         right: true
         why: Yes. Ask your doctor to write a new prescription.
       - text: The app is broken; I need to delete it.
-        why: No. The date shows until when the prescription was valid.
+        why: The date shows until when the prescription was valid.
       - text: I can still buy the medicine for another month.
-        why: No. After the date, nobody sells the medicine on that prescription.
+        why: After the date, nobody sells the medicine on that prescription.
   - question: Someone calls “from the health system” and asks for the code on your phone to “update your prescriptions”. What do you do?
     image:
       src: media/shared/health/rx-call.svg

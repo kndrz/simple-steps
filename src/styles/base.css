@@ -72,6 +72,11 @@ a:hover {
 a .link-end {
   white-space: nowrap;
 }
+/* A piece of the address still wider than the line breaks where it must (text twice as big on a 360px
+   phone: "reportaproblem." in lesson 374). */
+a:has(.link-end) {
+  overflow-wrap: anywhere;
+}
 a .icon-new-tab {
   width: 0.8em;
   height: 0.8em;
@@ -110,6 +115,19 @@ video {
 }
 [dir='rtl'] .icon-dir {
   transform: scaleX(-1);
+}
+
+/* "This browser can't show this": in the page from the start, removed by the script once it has drawn
+   (src/lib/client/ui.ts › scriptsRan). Without JavaScript it shows at once; with JavaScript on it waits
+   out of sight, and shows only when the script never came (a lost file, an old browser). */
+html[data-js] [data-needs-js] {
+  animation: needs-js-late 0s 4s backwards;
+}
+@keyframes needs-js-late {
+  from {
+    position: absolute;
+    visibility: hidden;
+  }
 }
 
 .visually-hidden {
@@ -548,6 +566,16 @@ main {
   main :is(.lesson-card, .topic, .short, .practice-level, .panel, .progress-list-short) {
     padding-inline: var(--s-2);
   }
+  /* The Practise page's "Pasitikrinkite" is one long word: its sheet and its link give it their sides. */
+  main .practice-level {
+    padding-inline: var(--s-1);
+  }
+  main .practice-rows .nav-list {
+    margin-inline-start: 0;
+  }
+  main .practice-rows .nav-list a {
+    padding-inline: 0;
+  }
   /* Titles come close to the text's own size, as an app's titles do at its largest text sizes, so
      a word of the title fits its line (look round 5: "Kompiuter|is," on home, "Pažengusi|ems" on a
      level's page at 320px). A word longer than any line still breaks. A step's head keeps its own
@@ -959,4 +987,11 @@ dialog::backdrop {
   max-width: 100%;
   text-decoration: inherit;
   text-indent: 0;
+}
+
+/* Windows high contrast: the page you are on keeps a line (its underline-free look alone says nothing there). */
+@media (forced-colors: active) {
+  .nav-list a[aria-current] {
+    border-bottom: 0.3rem solid Highlight;
+  }
 }

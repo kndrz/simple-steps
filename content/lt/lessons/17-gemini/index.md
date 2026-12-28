@@ -100,4 +100,4 @@ steps:
 ---
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
 
-Paveikslėliuose – tikras „Gemini“ puslapis prieš prisijungiant. Prisijungus vietoje „Prisijungti“ bus jūsų paskyros ženklas.
+Paveikslėliuose – tikras „Gemini“ puslapis prieš prisijungiant. Prisijungus vietoje mygtuko „Prisijungti“ bus jūsų paskyros ženklas.

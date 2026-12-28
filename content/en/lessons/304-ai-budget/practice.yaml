@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 304 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: You want AI to help you make a budget. What do you write?
+    answers:
+      - text: I paste my whole bank statement.
+        why: A statement holds your account number and everything you bought. Sums are enough.
+      - text: My card number, so the AI can look.
+        why: Never tell anyone your card number. The AI doesn't need it either.
+      - text: Rough sums; what I earn and what I spend.
+        right: true
+        why: Round numbers are enough.
+  - question: The AI says 300 will be left, but you think it's less. What do you do?
+    answers:
+      - text: Check it with a calculator.
+        right: true
+        why: AI sometimes gets sums wrong.
+      - text: Trust the AI; it never makes mistakes.
+        why: AI sometimes gets sums wrong. Check them yourself.
+      - text: Spend the 300 straight away.
+        why: Check first; maybe that much isn't left.
+  - question: To save money, the AI suggests giving up the internet at home. What do you do?
+    answers:
+      - text: Give up the internet; the AI knows best.
+        why: The AI doesn't know why you need the internet. You decide.
+      - text: Ask for another idea; I need the internet.
+        right: true
+        why: The AI only suggests; you decide.
+      - text: Never ask the AI anything again.
+        why: No need. Write what you can't give up, and the AI will suggest something else.

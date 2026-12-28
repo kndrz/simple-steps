@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 320 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The same kettle in two shops. Which offer is cheaper?
+    image:
+      src: media/shared/prices/offers.svg
+      alt: 'Two shop cards with the same kettle. On the left, the price 45 and 0 next to a truck. On the right, the price 39 and +9 next to a truck.'
+    answers:
+      - text: The left one.
+        right: true
+        why: 45 + 0 = 45, and the right one costs 48 with delivery.
+      - text: The right one.
+        why: With delivery it costs 48 – more.
+      - text: They're the same.
+        why: No – 45 and 48.
+  - question: In the search, the same kettle costs 49, 62 and 9. What do you do about the cheapest?
+    answers:
+      - text: Check the shop first.
+        right: true
+        why: A price far below everyone else's is how fake shops lure you in.
+      - text: Buy it at once – lucky me.
+        why: A price that's too good often means a scam.
+      - text: Buy it if I can pay by card.
+        why: How you pay doesn't show whether the shop is real.
+  - question: What do you type into the search to find exactly this kettle?
+    answers:
+      - text: The model code.
+        right: true
+        why: With the code you'll find the same model in every shop.
+      - text: The word “kettle”.
+        why: You'll find hundreds of different kettles.
+      - text: Its colour and size.
+        why: You'll find similar ones, but not the same.

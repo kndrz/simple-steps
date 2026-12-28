@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 467 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Nuotraukos pavadinimas baigiasi .HEIC. Kas tai?
+    answers:
+      - text: „iPhone“ nuotraukų formatas.
+        right: true
+        why: Kai kurie kompiuteriai jo neatidaro.
+      - text: Kompiuterio virusas.
+        why: Ne. Tai tik nuotraukos formatas.
+      - text: Sugadinta nuotrauka.
+        why: Ne. Nuotrauka sveika, tik kitokio formato.
+  - question: Kur „iPhone“ telefone pakeičiamas nuotraukų formatas?
+    answers:
+      - text: Nustatymuose, eilutėje „Kamera“.
+        right: true
+        why: Ten rasite eilutę „Formatai“.
+      - text: Kompiuterio nustatymuose.
+        why: Ne. Formatas keičiamas telefone.
+      - text: Nuotraukų albume.
+        why: Ne. Formatas keičiamas nustatymuose.
+  - question: Pasirinkote „Labiausiai suderinamas“. Kokio formato bus naujos nuotraukos?
+    answers:
+      - text: JPEG.
+        right: true
+        why: JPEG atidaro bet kuris kompiuteris.
+      - text: HEIC.
+        why: Ne. HEIC lieka tik pasirinkus kitą formatą.
+      - text: PDF.
+        why: Ne. PDF – dokumentų formatas.

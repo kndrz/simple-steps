@@ -273,6 +273,15 @@ function setUp(root: HTMLElement) {
    * a window around the part, as a picture is around its marks. Nothing when `target` is no part
    * of the screen, or already in place.
    */
+  /**
+   * What must stand whole above the keys with the part a task asks to press: a chat's send key brings its
+   * box with it, as the question written in it (`draft:`, lesson 5) is what the task sends (review of PR
+   * 506: at 320 × 568 the box ran under Back / Next and was hidden, only the send key showed).
+   */
+  function wholeOf(target: HTMLElement): HTMLElement {
+    return target.closest<HTMLElement>('.try-compose') ?? target;
+  }
+
   function showPart(target: HTMLElement | undefined, bottom: number, frameToo = true, keep: HTMLElement | null = null) {
     uncut();
     const page = target && screen!.contains(target) ? target.closest<HTMLElement>('[data-try-state]') : null;
@@ -282,7 +291,7 @@ function setUp(root: HTMLElement) {
       // Measured as cut: the dashed line on top (practice.css) pushes the parts down; measured
       // before it, the part would end that much under the page's bottom edge.
       box.classList.add('is-cut');
-      const part = target.getBoundingClientRect();
+      const part = wholeOf(target).getBoundingClientRect();
       const edge = box.getBoundingClientRect();
       const inner = edge.top + box.clientTop; // under its border
       // Never past the top of the row that holds the part: a key row (settings, `key: true`) has
@@ -433,7 +442,7 @@ function setUp(root: HTMLElement) {
     arrange(current, true);
     const room = roomOnView();
     const target = targetOf(current);
-    const fits = () => !target || target.getBoundingClientRect().bottom <= roomOnView().bottom;
+    const fits = () => !target || wholeOf(target).getBoundingClientRect().bottom <= roomOnView().bottom;
     // The page of the screen first, then the step's head, the frame's bar last. With the row the
     // task names kept in sight first (contextOf); when even the tightest head leaves the part under
     // the keys that way, without it.
@@ -588,7 +597,15 @@ function setUp(root: HTMLElement) {
       // The Open key in view above Back / Next; Start again after it waits whole under them.
       if (roomOnView().phone) clearKeysRow(true);
     } else {
-      restartKey!.focus();
+      // A chat with an answer written in advance (AI's, lesson 5): the answer is what the task was for, so it
+      // stands in view with the verdict under it and takes the focus (screen readers read it), not **Practise
+      // again** further down (review of PR 506).
+      const reply = screen!.querySelector<HTMLElement>('[data-try-state]:not([hidden]) .try-reply');
+      if (reply) {
+        reply.tabIndex = -1;
+        reply.focus({ preventScroll: true });
+        reveal(reply, feedback!);
+      } else restartKey!.focus();
       clearAfterPress();
     }
   }
@@ -611,6 +628,8 @@ function setUp(root: HTMLElement) {
     if (ended && start) ended = carried(ended, start, keep());
     run = passTurn(run, hasVariant);
     const finished = !turnNow(run);
+    // Done right to the end: the step's "Continue" may tick it (did-it.ts). Kept after "Practise again".
+    if (finished) root.dataset.tryFinished = '';
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
@@ -649,7 +668,14 @@ function setUp(root: HTMLElement) {
     if (current.do === 'type') {
       // Pressing the field again: the typing happens in our own field under the screen.
       if (current.target.includes(id)) typeHere();
-      else {
+      else if (judge(input!.value, current.accept, { typos: current.typos, lang: data!.lang }) === 'right') {
+        // The words are right and the learner went on without Enter (the send arrow, as in a real
+        // chat): the words count, and the press counts too when it is the next task's (live review
+        // 2026-12-28, finding 2: "Not here" on the send arrow, because a second Enter was needed).
+        right();
+        const next = now();
+        if (next?.do === 'tap' && next.target.includes(id)) pressPart(part);
+      } else {
         missed();
         sayWhy(`again-${key()}`, form!);
       }
@@ -792,6 +818,8 @@ function setUp(root: HTMLElement) {
   });
 
   root.hidden = false;
+  // The screen is there: its "this browser can't show the practice" line goes (base.css).
+  root.parentElement?.querySelector(':scope > [data-needs-js]')?.remove();
   present(false);
   // The rows above settle after this (src/scripts/fit.ts, the fonts), the come-back card may close,
   // the phone may turn: the target finds its place again, nothing scrolled.

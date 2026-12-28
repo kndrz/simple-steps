@@ -1,7 +1,4 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  }
+  "attribution": { "commit": "", "pr": "", "sessionUrl": false },
+  "permissions": { "allow": ["Bash(git push:*)"] }
 }

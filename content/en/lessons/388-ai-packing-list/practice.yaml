@@ -1,0 +1,30 @@
+# Check questions for lesson 388 (docs/LESSONS.md): each question is a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI made a list for a week in the mountains, but your daily medicines aren't on it. What do you do?
+    answers:
+      - text: I add my medicines to the list.
+        right: true
+        why: AI doesn't know what you take, so you add it yourself.
+      - text: I go without them; AI knows best.
+        why: AI's list is only a help, not a doctor's advice.
+      - text: I ask AI to guess which medicines I take.
+        why: AI can't know that.
+  - question: What's worth telling AI so that the list suits your trip?
+    answers:
+      - text: Only the word “trip” and nothing more.
+        why: Too little. AI makes a general list that may not suit you.
+      - text: My bank card number.
+        why: AI doesn't need details like that.
+      - text: Where, when and how long I'm going.
+        right: true
+        why: The clothes and things depend on that.
+  - question: You're flying with hand luggage only. Where do you check what size of bag is allowed?
+    answers:
+      - text: I ask AI and trust the answer.
+        why: AI may know old rules.
+      - text: On the airline's website.
+        right: true
+        why: The airline sets the rules, and AI can get them wrong.
+      - text: I ask a neighbour who flew recently.
+        why: Every airline has its own rules.

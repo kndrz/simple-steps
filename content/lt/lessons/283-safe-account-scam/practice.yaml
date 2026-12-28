@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 283 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ekrane – tikras jūsų banko numeris. Skambinantysis prašo perkelti pinigus į saugią sąskaitą. Ar tai bankas?
+    answers:
+      - text: Taip – juk ekrane tikras banko numeris.
+        why: Rodomą numerį sukčiai moka suklastoti. Bankas pinigų perkelti neprašo.
+      - text: Ne, numerį galima suklastoti.
+        right: true
+        why: Padėkite ragelį ir paskambinkite bankui patys.
+      - text: Taip, jei skambinantysis žino mano vardą.
+        why: Vardą sukčiai randa internete ar nutekėjusiuose duomenyse. Padėkite ragelį.
+  - question: „Policininkas“ sako, kad pas jus atvažiuos kurjeris ir paims grynuosius saugoti. Ką darote?
+    answers:
+      - text: Atiduodu – juk prašo policija.
+        why: Policija grynųjų saugoti neima. Tai tie patys sukčiai.
+      - text: Atiduodu tik dalį pinigų.
+        why: Ir ta dalis atitektų sukčiams. Padėkite ragelį.
+      - text: Padedu ragelį ir skambinu policijai.
+        right: true
+        why: Tikra policija pasakys, ar kas nors jums gresia.
+  - question: Skambinantysis prašo patvirtinti užklausą telefone – esą taip atšauksite įtartiną mokėjimą. Ką darote?
+    answers:
+      - text: Patvirtinu, jei jis gerai paaiškina, kam to reikia.
+        why: Paaiškinimas – sukčių plano dalis. Netvirtinkite to, ko patys nepradėjote.
+      - text: Nieko netvirtinu ir padedu ragelį.
+        right: true
+        why: Patvirtinę įleistumėte sukčius į savo banką.
+      - text: Patvirtinu, o paskui paskambinu bankui.
+        why: Per vėlu – patvirtinę jau įleidote sukčius. Pirma padėkite ragelį.

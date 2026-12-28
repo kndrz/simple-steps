@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 392 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašote laišką, ir po žodžiu atsirado tokia linija. Ką ji reiškia?
+    image:
+      src: media/shared/spell/underline.svg
+      alt: 'Kompiuterio ekrane rašomas laiškas. Po pirmuoju teksto eilutės žodžiu – raudona banguota linija.'
+    answers:
+      - text: Naršyklė šio žodžio nežino.
+        right: true
+        why: Dažniausiai tai rašybos klaida, bet gali būti ir vardas.
+      - text: Laiškas neišsiųstas.
+        why: Ne – linija rodo tik žodį, kurio naršyklė nežino.
+      - text: Žodis bus ištrintas.
+        why: Ne – žodis liks, kol jo nepakeisite.
+  - question: Parašėte „ačiu“, ir žodis pabrauktas. Spustelėjote jį dešiniuoju pelės mygtuku. Ką darote?
+    answers:
+      - text: Pasirenku „ačiū“ meniu viršuje.
+        right: true
+        why: Teisingas žodis pakeis klaidingą.
+      - text: Pasirenku „Pridėti prie žodyno“.
+        why: Tada naršyklė klaidos nebepabrauktų, bet ji liktų tekste.
+      - text: Uždarau meniu ir siunčiu.
+        why: Gavėjas supras, bet pataisyti – vienas spustelėjimas.
+  - question: Laiške raudonai pabraukta jūsų pavardė. Ką darote?
+    answers:
+      - text: Palieku arba pridedu prie žodyno.
+        right: true
+        why: Pavardės naršyklė tiesiog nežino – tai ne klaida.
+      - text: Pakeičiu ją siūlomu žodžiu.
+        why: Taip pavardė virstų kitu žodžiu.
+      - text: Ištrinu pavardę iš laiško.
+        why: Nereikia – gavėjas linijos nematys.

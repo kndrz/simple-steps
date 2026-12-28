@@ -1,0 +1,33 @@
+# Practice for lesson 250 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've left the car in a shopping centre's underground garage. What do you photograph?
+    answers:
+      - text: Your car close up, so it's sharp.
+        why: There are lots of similar cars around; the photo won't show where it is.
+      - text: The sign with the zone number, and the car beside it.
+        right: true
+        why: When you come back, you'll know the zone and find the car quickly.
+      - text: The shop entrance with its big sign.
+        why: There are often several entrances. You won't know where to look for the car.
+  - question: You're back at the car park. Where will you find the photo of the sign?
+    image:
+      src: media/shared/parking/park-find.svg
+      alt: 'Two phones. 1: in the camera, the small picture next to the round button, ringed. 2: on the opened photo with the sign 12 and the car, an arrow from left to right, ringed.'
+    answers:
+      - text: In my messages; the phone sent it to someone.
+        why: The phone doesn't send photos by itself. It's among your photos.
+      - text: In the camera, by pressing the small picture.
+        right: true
+        why: That opens your newest photos.
+      - text: Nowhere; photos are deleted after an hour.
+        why: Photos stay on the phone until you delete them.
+  - question: You've left the car in a street with no zone signs. What do you photograph?
+    answers:
+      - text: Just the back of the car with its number plate.
+        why: The number plate won't show which street the car is in.
+      - text: The street name on the nearest building.
+        right: true
+        why: On your way back, you'll know which street to go to.
+      - text: The tree that grows next to the car.
+        why: There are lots of trees, but only one street name.

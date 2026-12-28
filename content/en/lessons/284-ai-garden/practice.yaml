@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 284 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: The AI says to plant the tomatoes outside next week, but the forecast for that week shows frost. What do you do?
+    answers:
+      - text: Plant them; the AI knows better.
+        why: The AI can't see this year's weather. Frost will kill the tomatoes.
+      - text: Wait until the frosts are over.
+        right: true
+        why: The forecast knows more about this year than the AI.
+      - text: Plant them now, or it will be too late.
+        why: A week changes nothing, but frost will kill the tomatoes.
+  - question: Why say in your request whether you have a greenhouse?
+    answers:
+      - text: Otherwise the AI won't answer at all.
+        why: It will answer, but the calendar will fit an outdoor garden.
+      - text: In a greenhouse you can plant earlier.
+        right: true
+        why: The more the AI knows, the more accurate the calendar.
+      - text: So the AI can pick where to buy seeds.
+        why: A greenhouse changes the planting times.
+  - question: The seed packet says one date and the AI says another. Which do you trust?
+    answers:
+      - text: The packet.
+        right: true
+        why: The time on the packet fits that variety.
+      - text: The AI.
+        why: The AI speaks in general; the packet is about your variety.
+      - text: Whichever sounds better.
+        why: Better the packet; it knows the variety.

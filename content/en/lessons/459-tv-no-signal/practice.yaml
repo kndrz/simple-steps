@@ -1,0 +1,29 @@
+# Check questions for lesson 459 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The TV says there's no signal, and the set-top box's light is off. What do you do?
+    answers:
+      - text: I turn on the box.
+        right: true
+        why: A box that's off sends no picture.
+      - text: I change the HDMI cable.
+        why: No. Turn on the box first; it's off.
+      - text: I call the provider.
+        why: No. The box is off; turn it on yourself.
+  - question: The set-top box is plugged into the HDMI 2 port. Which source do you choose?
+    answers:
+      - text: HDMI 2.
+        right: true
+        why: The source must match the port.
+      - text: HDMI 1.
+        why: No. The box is plugged into HDMI 2.
+      - text: Any; the picture will come.
+        why: No. The picture comes only from the port the box is plugged into.
+  - question: The remote has no button marked SOURCE or INPUT. What do you do?
+    answers:
+      - text: I look for sources via the house button.
+        right: true
+        why: The list of sources is often there.
+      - text: I buy a new remote.
+        why: No. You can choose the source without that button.
+      - text: I pull the TV's plug out of the wall.
+        why: No. That won't help; look for sources via the house button.

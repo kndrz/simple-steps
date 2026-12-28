@@ -16,15 +16,15 @@ check:
         right: true
         why: Laikykite nuspaudę Ctrl ir tik tada paspauskite Z.
       - text: Kompiuteris sugedo.
-        why: Ne. Klavišai buvo paspausti ne kartu.
+        why: Klavišai buvo paspausti ne kartu.
       - text: Šioje programoje atšaukti negalima.
         why: Beveik visos programos tai leidžia. Laikykite Ctrl nuspaudę.
   - question: Laiškas jau išsiųstas su klaida. Ar Ctrl ir Z jį sugrąžins?
     answers:
       - text: Taip, laiškas grįš.
-        why: Ne. Išsiųsto laiško šie klavišai nesugrąžina.
+        why: Išsiųsto laiško šie klavišai nesugrąžina.
       - text: Ne, išsiųsto nesugrąžins.
         right: true
         why: Jie atšaukia tik veiksmus jūsų kompiuteryje. Klaidą ištaisysite nauju laišku.
       - text: Taip, jei paspausiu kelis kartus.
-        why: Ne. Išsiųstas laiškas jau pas gavėją.
+        why: Išsiųstas laiškas jau pas gavėją.

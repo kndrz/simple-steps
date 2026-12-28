@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 333 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Programėlė rodo numerį ABC 123, o prie jūsų sustojo automobilis su numeriu ABC 128. Ką darote?
+    answers:
+      - text: Sėdu – skiriasi tik vienas skaitmuo.
+        why: Tai kitas automobilis. Sėskite tik į tą, kurio numeris sutampa.
+      - text: Nesėdu ir laukiu savo automobilio.
+        right: true
+        why: Programėlė rodo, kur dabar jūsų automobilis.
+      - text: Paklausiu vairuotojo, ar jis mane veža.
+        why: Jis gali sutikti. Patikimiausia – numeris programėlėje.
+  - question: Numeris sutampa. Ko dar paklausti vairuotojo?
+    answers:
+      - text: „Ar jūs mane vežate?“
+        why: Į tokį klausimą lengva atsakyti „taip“. Paklauskite, kokiu vardu užsakyta.
+      - text: „Kokiu vardu užsakyta?“
+        right: true
+        why: Vairuotojas turi pasakyti jūsų vardą.
+      - text: „Kiek kainuos kelionė?“
+        why: Kainą rodo programėlė. Svarbiau įsitikinti, kad tai jūsų užsakymas.
+  - question: Lauke lyja, o automobilis atvyks tik po 5 minučių. Kur palaukti?
+    answers:
+      - text: Viduje, kol programėlė parodys, kad automobilis atvyko.
+        right: true
+        why: Programėlė parodys, kada išeiti.
+      - text: Prie kelio, kad vairuotojas pamatytų.
+        why: Nebūtina. Programėlė parodys, kada automobilis atvyks.
+      - text: Bet kuriame laukiančiame automobilyje.
+        why: Sėskite tik į savo automobilį.

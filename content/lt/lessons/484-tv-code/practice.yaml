@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 484 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Televizoriaus ekrane rodomas kodas ir adresas, kurį reikia atidaryti telefone. Ką darote?
+    answers:
+      - text: Telefone atidarau adresą ir įrašau kodą.
+        right: true
+        why: Tada pasirinkite savo paskyrą.
+      - text: Kodą įrašau televizoriaus pulteliu.
+        why: Kodą reikia įrašyti telefone ar kompiuteryje.
+      - text: Kodą nusiunčiu draugui.
+        why: Kodo niekam nesiųskite – televizorius prisijungtų prie draugo paskyros, ne prie jūsų.
+  - question: Gavote žinutę su kodu ir prašymu įrašyti jį „YouTube“ puslapyje. Ką darote?
+    answers:
+      - text: Neįrašau.
+        right: true
+        why: Įrašykite tik tą kodą, kurį rodo jūsų televizorius.
+      - text: Įrašau – juk tai „YouTube“ puslapis.
+        why: Taip prie jūsų paskyros prisijungtų svetimas įrenginys.
+      - text: Įrašau ir pasirenku savo paskyrą.
+        why: Taip atiduotumėte paskyrą svetimam įrenginiui.
+  - question: Kodą įrašėte, bet televizorius neprisijungia. Ką patikrinate?
+    answers:
+      - text: „Wi-Fi“ ryšį abiejuose įrenginiuose.
+        right: true
+        why: Televizorius ir telefonas turi būti prijungti prie to paties „Wi-Fi“ tinklo.
+      - text: Televizoriaus garso nustatymus.
+        why: Garsas prisijungimui nesvarbus.
+      - text: Pultelio baterijas.
+        why: Pultelis čia nesvarbus – kodą įrašėte telefone.

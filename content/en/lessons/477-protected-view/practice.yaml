@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 477 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: A document from an email opened with a yellow bar, and you can't type. Why?
+    answers:
+      - text: Word protects you from internet files.
+        right: true
+        why: It's Protected View, not a fault.
+      - text: The document is broken.
+        why: No. The document is fine; it was only opened safely.
+      - text: The sender has blocked reading it.
+        why: No. You can read it; you just can't type yet.
+  - question: A colleague sent a report you were waiting for. It opened with a yellow bar. What do you do?
+    answers:
+      - text: I click “Enable Editing”.
+        right: true
+        why: You know the sender and expected the file.
+      - text: I print it and correct it by hand.
+        why: No need. Once editing is enabled, you correct it on the computer.
+      - text: I ask my colleague to send it again.
+        why: No need. The file is fine; just enable editing.
+  - question: The bar above the document is red and offers “Edit Anyway”. What do you do?
+    answers:
+      - text: I close the file and ask for it to be sent again.
+        right: true
+        why: A red bar means a problem was found in the file.
+      - text: I click “Edit Anyway”.
+        why: No. Such a file can harm the computer.
+      - text: I forward the file to a friend to check.
+        why: No. That way a dangerous file reaches them too.

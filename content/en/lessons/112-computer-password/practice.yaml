@@ -25,6 +25,6 @@ check:
         right: true
         why: And when you lock it (lesson 111).
       - text: Only once a month, no more often.
-        why: No. Every time you open it.
+        why: Every time you open it.
       - text: Only when I sign in to my bank's website.
-        why: No. The bank has its own sign-in.
+        why: The bank has its own sign-in.

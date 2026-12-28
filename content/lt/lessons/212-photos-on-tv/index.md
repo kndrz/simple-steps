@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/tv/cast-choose.svg
       alt: '1 – telefono sąraše su dviem televizoriais apibrėžtas pirmasis, pažymėtas skaičiumi 55. Dešinėje televizorius rodo kodą 4821. 2 – telefone apibrėžti kodo laukeliai, juose jau įrašyta 4, 8 ir 2.'
-    tip: Televizoriaus sąraše nėra? Patikrinkite, ar jis įjungtas ir ar „Wi-Fi“ tas pats. Vis tiek nėra – ieškokite „AirPlay“ arba „Google Cast“ jo nustatymuose. Neaišku, kuris jūsų? Pavadinimo ieškokite televizoriaus nustatymuose.
+    tip: Sąraše televizoriaus nėra? Patikrinkite, ar jis įjungtas ir ar „Wi-Fi“ tas pats. Nepadėjo? Ieškokite „AirPlay“ arba „Google Cast“ jo nustatymuose. Neaišku, kuris jūsų? Pavadinimo ieškokite televizoriaus nustatymuose.
   - title: Žiūrėkite ir atsijunkite
     kind: do
     only: [android]

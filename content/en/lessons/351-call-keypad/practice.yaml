@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 351 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'The recording says: “To speak to an adviser, press 0.” What do you do?'
+    answers:
+      - text: Press the red button.
+        why: The red button ends the call.
+      - text: Open the keypad and press 0.
+        right: true
+        why: Then wait; an adviser will answer.
+      - text: End the call and dial 0.
+        why: You press 0 without ending the call.
+  - question: You're holding the phone to your ear, and the screen has gone dark. How do you see the keypad?
+    answers:
+      - text: Press the side button.
+        why: The side button may lock the phone or even end the call.
+      - text: End the call and call again.
+        why: No need. The screen only goes dark at your ear.
+      - text: Move the phone away from your ear.
+        right: true
+        why: The screen lights up again, and you can press the sign with dots.
+  - question: 'The recording says: “Key in your customer number, then press the hash key.” Which key is the hash key?'
+    answers:
+      - text: '#'
+        right: true
+        why: 'The hash key is #, and the star key is *.'
+      - text: '*'
+        why: 'That''s the star key. The hash key is #.'
+      - text: '0'
+        why: 'The hash key is #, at the bottom right.'

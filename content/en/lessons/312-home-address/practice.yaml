@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 312 (docs/LESSONS.md): every question gives a new example.
+# Translated from the Lithuanian practice; keep the order of the answers and right:.
+check:
+  - question: You're at a market in another town and want to go home. What do you type in the map's search?
+    answers:
+      - text: The whole home address.
+        why: It works, but you don't need to. The word “home” is enough.
+      - text: The word “home”.
+        right: true
+        why: The map finds the saved address.
+      - text: The word “back”.
+        why: The map won't understand it. Type “home”.
+  - question: Who can see the home address you saved?
+    answers:
+      - text: All your contacts.
+        why: Only you can see your home address.
+      - text: Only you.
+        right: true
+        why: Google's help says so.
+      - text: Anyone who searches for your name.
+        why: Nobody but you can see it.
+  - question: You've moved house. How do you change your home address?
+    answers:
+      - text: I delete the map app.
+        why: The address stays in your account. Change it under “Home address”.
+      - text: I do nothing; the map will find out by itself.
+        why: It won't. Change the address in your Google account.
+      - text: In my account, I press “Home address”.
+        right: true
+        why: Type the new address and press “Save”.

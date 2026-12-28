@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 352 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're buying something from an ad, and the seller asks for a photo of your passport, “to be safe”. What do you do?
+    answers:
+      - text: Send it; the seller takes a risk too.
+        why: The seller doesn't need your passport, and it helps scammers take out a loan.
+      - text: Send just one page of it.
+        why: One page holds enough for a loan.
+      - text: Don't send it, and find another seller.
+        right: true
+        why: Don't send a photo of your document to anyone in a chat.
+  - question: Why do scammers want a photo of you holding your document?
+    answers:
+      - text: So a lender thinks it's you asking for the loan.
+        right: true
+        why: Such a photo looks like a real check of who you are.
+      - text: To check the document is still valid.
+        why: That's just an excuse; the card itself shows that.
+      - text: To put your face on a staff pass.
+        why: A real employer makes the pass on the spot.
+  - question: Yesterday you sent a photo of your ID card to an “employer”, and today they don't answer. What do you do?
+    answers:
+      - text: Wait; maybe they'll call and explain.
+        why: The sooner you act, the less time the scammers have.
+      - text: Tell the police and block loans in my name.
+        right: true
+        why: And don't delete the chat; the police will need it.
+      - text: Delete the chat so they can't see me any more.
+        why: Keep the chat; the police will need it.

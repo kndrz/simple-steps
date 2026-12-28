@@ -1,0 +1,33 @@
+# Check yourself for lesson 378 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: On a recipe page there's an ad every few lines, and the letters are small. What do you do?
+    answers:
+      - text: I open reading mode.
+        right: true
+        why: Only the recipe is left, and you can make the letters bigger.
+      - text: I look for another recipe.
+        why: You can, but the next page may have just as many ads.
+      - text: I close the ads one by one.
+        why: New ones appear. Reading mode hides them all at once.
+  - question: You want to pay for something on a shop's page. Will reading mode help?
+    answers:
+      - text: No – it's for reading, not paying.
+        right: true
+        why: Reading mode shows text – it isn't made for forms and payments.
+      - text: Yes – there'll be fewer ads.
+        why: The ads go, but so does the payment form.
+      - text: Yes – paying will be safer.
+        why: It adds no safety – it only shows the text.
+  - question: On a computer you right-clicked a page's text. What do you choose?
+    image:
+      src: media/shared/reader/menu-computer.svg
+      alt: 'A computer screen with a page full of coloured ads. 1, the mouse pointer on the text, outlined. 2, in the menu that opened, a line with a page sign, outlined.'
+    answers:
+      - text: Open in reading mode.
+        right: true
+        why: Only the page's text opens.
+      - text: Translate the page into another language.
+        why: That translates the page – ads included.
+      - text: Print the whole page.
+        why: That prints the ads too.

@@ -5,7 +5,7 @@ order: 352
 group: safe
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "d6e8baa8dc8f", practice: "b05cf4d6675e"}
+translatedFrom: {lang: lt, source: "b06493dd8762", practice: "ce197becac52"}
 unverified: "No one has seen the Lithuanian word on the Windows PIN set-up button, so it is described"
 title: Make the computer ask for a password
 summary: Does your computer open without any password? Turn on a PIN or password, and the lock really protects it.

@@ -16,15 +16,15 @@ check:
         right: true
         why: Ten yra visos neseniai atidarytos svetainės.
       - text: Atsisiuntimuose.
-        why: Ne. Ten – atsisiųsti failai.
+        why: Ten – atsisiųsti failai.
       - text: Nustatymuose.
-        why: Ne. Uždarytos svetainės – istorijoje.
+        why: Uždarytos svetainės – istorijoje.
   - question: Grąžinote skirtuką, bet forma tuščia. Kodėl?
     answers:
       - text: Svetainė neišsaugojo to, ką įrašėte.
         right: true
         why: Puslapis grįžo, bet įrašytą tekstą kartais tenka parašyti iš naujo.
       - text: Grąžinote ne tą svetainę.
-        why: Ne. Svetainė ta pati, tik be įrašyto teksto.
+        why: Svetainė ta pati, tik be įrašyto teksto.
       - text: Telefonas sugedo.
-        why: Ne. Taip būna, kai svetainė neišsaugo formos.
+        why: Taip būna, kai svetainė neišsaugo formos.

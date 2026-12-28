@@ -29,7 +29,7 @@ check:
     answers:
       - text: Paduodu telefoną, tegu prisijungia pats.
         right: true
-        why: Teisingai. Telefonas dabar jo, tad ir paskyra turi būti jo.
+        why: Telefonas dabar jo, tad ir paskyra turi būti jo.
       - text: Prisijungiu trumpam, juk telefonas tuščias.
         why: Nereikia. Telefonas vėl būtų susietas su jumis, ir valyti tektų iš naujo.
       - text: Pasakau jam savo slaptažodį.

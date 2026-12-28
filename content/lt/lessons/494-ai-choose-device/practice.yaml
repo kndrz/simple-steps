@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 494 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Ką verta parašyti DI, kad pasiūlymai tiktų jums?
+    answers:
+      - text: Kam naudosiu įrenginį ir kiek galiu išleisti.
+        right: true
+        why: Tada DI pasiūlys, kas tinka būtent jums.
+      - text: Savo vardą ir adresą.
+        why: Pasiūlymams jų nereikia – nerašykite.
+      - text: Tik žodžius „geriausias telefonas“.
+        why: Taip gausite brangiausius. Parašykite, kam naudosite telefoną ir kiek galite išleisti.
+  - question: DI pasiūlė telefoną, bet parduotuvėje tokio nėra. Ką darote?
+    answers:
+      - text: Užsisakau jį iš nežinomos svetainės.
+        why: Neskubėkite. Nežinomoje svetainėje lengva pakliūti į sukčių rankas.
+      - text: Paprašau pardavėjo pasiūlyti panašų arba vėl klausiu DI.
+        right: true
+        why: DI gali nežinoti naujausių modelių.
+      - text: Perku bet kurį kitą.
+        why: Pirma pasidomėkite, ar jis tinka jūsų poreikiams.
+  - question: DI pasiūlė tris nešiojamuosius kompiuterius. Ką darote prieš pirkdami?
+    answers:
+      - text: Iškart perku pirmąjį iš sąrašo.
+        why: Neskubėkite. Pirma patikrinkite kainą ir pažiūrėkite jį parduotuvėje.
+      - text: Perku pigiausią iš trijų internetu.
+        why: Pigiausias nebūtinai tinka – pažiūrėkite, kuo jie skiriasi.
+      - text: Patikrinu kainą ir pažiūriu kompiuterį parduotuvėje.
+        right: true
+        why: Renkatės jūs – DI tik padeda.

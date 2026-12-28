@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 373 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Fotografuojate seną vestuvių nuotrauką, o ant jos – lempos atspindys. Kaip jo atsikratyti?
+    answers:
+      - text: Fotografuoju su blykste.
+        why: Blykstė atspindį tik padidins.
+      - text: Nuskaitau nuotrauką programėle „PhotoScan“.
+        right: true
+        why: Programėlė atspindį pašalins pati.
+      - text: Nuotrauką nuvalau drėgna šluoste.
+        why: Atspindys – nuo šviesos, ne nuo dulkių.
+  - question: Ant nuskaitomos nuotraukos atsirado keturi balti taškai. Ką darote?
+    answers:
+      - text: Paspaudžiu kiekvieną tašką pirštu iš eilės.
+        why: Taškus uždengia apskritimas, kai judinate telefoną.
+      - text: Lėtai judinu telefoną, kad apskritimas uždengtų kiekvieną.
+        right: true
+        why: Programėlė kadrus padarys pati.
+      - text: Padedu telefoną ant stalo ir laukiu.
+        why: Telefoną reikia laikyti virš nuotraukos ir judinti.
+  - question: Nuskaitėte seną šeimos nuotrauką. Kur ją rasite?
+    answers:
+      - text: Tik pačioje „PhotoScan“ programėlėje.
+        why: Ji išsaugoma kartu su kitomis nuotraukomis.
+      - text: Elektroniniame pašte.
+        why: Niekur siųsti nereikia, ji jau telefone.
+      - text: Telefono galerijoje, kaip ir kitas nuotraukas.
+        right: true
+        why: Iš ten ją galėsite nusiųsti ar išsaugoti debesyje.

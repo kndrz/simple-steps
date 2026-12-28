@@ -35,7 +35,7 @@ const words = config.features.progressSync;
 <Base lang={lang} title={t('card.title')} description={t('card.intro')}>
   <h1 class="no-print">{t('card.title')}</h1>
   <p class="lead measure no-print">{t('card.intro')}</p>
-  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+  <p class="note" data-needs-js>{t('progress.needsJs')}</p>
   <p class="no-print" data-print-row hidden>
     <button type="button" class="button" data-print><Printer class="icon" />{t('card.printButton')}</button>
   </p>
@@ -121,7 +121,7 @@ const words = config.features.progressSync;
     qrSvgElement,
   } from '../../lib/progress/card';
   import { countLine } from '../../lib/progress/state';
-  import { $, fmt, pageData } from '../../lib/client/ui';
+  import { $, fmt, pageData, scriptsRan } from '../../lib/client/ui';
   import { nameOf } from '../../scripts/learner';
   import { shareKey } from '../../scripts/share';
 
@@ -272,6 +272,7 @@ const words = config.features.progressSync;
   });
 
   draw();
+  scriptsRan();
   onProgressChange(draw);
   $<HTMLButtonElement>('[data-print]').addEventListener('click', () => {
     draw();

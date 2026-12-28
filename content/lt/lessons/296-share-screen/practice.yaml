@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 296 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rodote ekraną, ir ateina žinutė su banko kodu. Ar žmogus ją mato?
+    image:
+      src: media/shared/screenshare/both.svg
+      alt: 'Kairėje – telefonas su pranešimu, kuriame kodas. Rodyklė į dešinę – kito žmogaus vaizdo skambutis, kuriame matyti tas pats pranešimas.'
+    answers:
+      - text: Taip – jis mato viską, kas ekrane.
+        right: true
+        why: Pranešimai irgi matyti. Todėl ekraną rodykite tik tam, kuo pasitikite.
+      - text: Ne – pranešimai paslėpti.
+        why: Nepaslėpti. Žmogus mato visą ekraną, pranešimus taip pat.
+      - text: Tik jei pranešimą atidarau.
+        why: Jis matys ir neatidarytą pranešimą ekrano viršuje.
+  - question: Skambina „banko darbuotojas“ ir prašo parodyti ekraną, kad „apsaugotų sąskaitą“. Ką darote?
+    answers:
+      - text: Padedu ragelį ir skambinu į banką kortelėje nurodytu numeriu.
+        right: true
+        why: Tai sukčiai. Bankas taip nedaro, o tikras numeris yra kortelės nugarėlėje.
+      - text: Parodau – juk skambina bankas.
+        why: Sukčiai pamatytų jūsų kodus ir išsineštų pinigus.
+      - text: Parodau, bet tik trumpam, kol jis patikrins.
+        why: Užtenka kelių sekundžių, kad pamatytų kodą.
+  - question: Draugas padėjo susitvarkyti telefone. Kaip baigti rodyti ekraną?
+    answers:
+      - text: Sustabdau rodymą arba baigiu pokalbį.
+        right: true
+        why: Abiem atvejais draugas nebematys jūsų ekrano.
+      - text: Išjungiu mikrofoną.
+        why: Mikrofonas rodymo nesustabdo – ekranas vis dar matomas.
+      - text: Uždarau programėlę, kurią rodžiau.
+        why: Draugas matys ir tai, ką atidarysite toliau.

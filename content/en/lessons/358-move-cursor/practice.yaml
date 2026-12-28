@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 358 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You typed “suitcose” instead of “suitcase”. The line is at the end of the sentence. What do you do?
+    image:
+      src: media/shared/cursor/miss.svg
+      alt: 'A phone shows a chat and the keyboard, with words in the box. On the right, the box is enlarged: a finger covers some of the letters.'
+    answers:
+      - text: I move the line after the “o” and fix it.
+        right: true
+        why: You fix one letter, and the rest stays.
+      - text: I delete the whole sentence and start again.
+        why: Too much work – fixing one letter is enough.
+      - text: I send it as it is – they'll understand.
+        why: Maybe, but fixing it takes a few seconds.
+  - question: The blinking line is right after a wrong letter. Which key do you press?
+    answers:
+      - text: The arrow with a cross.
+        right: true
+        why: It deletes the letter before the line.
+      - text: The space bar.
+        why: That adds a space, and the wrong letter stays.
+      - text: The arrow pointing up.
+        why: That one is for a capital letter. The arrow with a cross deletes.
+  - question: On an iPhone, you slide along the space bar, but the line doesn't move. What do you do?
+    answers:
+      - text: I hold the space bar first.
+        right: true
+        why: On an iPhone, you hold it first – then the keyboard turns grey and the line moves.
+      - text: I press the space bar a few times.
+        why: That only adds spaces.
+      - text: I restart the phone.
+        why: No need – just hold the space bar.

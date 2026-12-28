@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 483 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Pokalbio metu norite sukosėti, kad pašnekovas negirdėtų. Ką spaudžiate?
+    answers:
+      - text: Mygtuką su perbrauktu mikrofonu.
+        right: true
+        why: Pašnekovas jūsų negirdės, kol vėl nepaspausite mygtuko.
+      - text: Raudoną mygtuką.
+        why: Juo baigsite pokalbį.
+      - text: Garso mygtuką telefono šone.
+        why: Juo tik pagarsinsite ar pritildysite pašnekovą.
+  - question: Nutildėte mikrofoną. Ar girdite pašnekovą?
+    answers:
+      - text: Taip, girdžiu kaip anksčiau.
+        right: true
+        why: Nutildomas tik jūsų balsas.
+      - text: Ne, pokalbis sustabdytas.
+        why: Pokalbis tęsiasi, nutildytas tik jūsų mikrofonas.
+      - text: Ne, pokalbis baigėsi.
+        why: Pokalbis tęsiasi – baigia jį tik raudonas mygtukas.
+  - question: Pašnekovas sako, kad jūsų negirdi, nors kalbate. Ką patikrinate?
+    answers:
+      - text: Ar neliko nutildytas mikrofonas.
+        right: true
+        why: Mygtukas su perbrauktu mikrofonu pakeitęs spalvą? Paspauskite jį dar kartą.
+      - text: Ar įjungtas garsiakalbis.
+        why: Garsiakalbis lemia, kaip garsiai girdite jūs, o ne pašnekovas.
+      - text: Ar pakankamai ryškus ekranas.
+        why: Ekranas pokalbiui nesvarbus.

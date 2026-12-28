@@ -1,0 +1,33 @@
+# Check yourself for lesson 244 (docs/LESSONS.md): every question gives a new case. The AI's words here are made up.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're telling the AI what job you're applying for. What is best to give?
+    answers:
+      - text: My name and ID number.
+        why: The AI doesn't need these. The job title is enough.
+      - text: The job and what it involves.
+        right: true
+        why: Then the AI asks the kind of questions you can expect in that job.
+      - text: Nothing; let the AI guess.
+        why: Then the questions are general. Write the job title.
+  - question: 'After your answer, the AI wrote: “Add an example from your work.” What do you do?'
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer below it. On the right, the answer enlarged and ringed.'
+    answers:
+      - text: I start all over again.
+        why: No need. Just improve this answer.
+      - text: I write my answer again, with an example.
+        right: true
+        why: That's how you learn. The AI will say whether it's better now.
+      - text: I learn the AI's example by heart, word for word.
+        why: Better in your own words; it sounds more natural in a real interview.
+  - question: The AI advised you to say in the interview that you speak German. You don't. What do you do?
+    answers:
+      - text: I'll say it; the AI knows best.
+        why: The AI can give wrong advice. Tell the employer only the truth.
+      - text: 'I write to the AI: “I don''t speak German.”'
+        right: true
+        why: The AI will correct its tip. Say only what's true.
+      - text: I don't go to the interview.
+        why: No need. Just don't say anything that isn't true.

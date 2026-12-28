@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 445 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: A glass of water spilled on a laptop that's on. What do you do first?
+    answers:
+      - text: I pull out the charger and turn the computer off.
+        right: true
+        why: The sooner, the less damage.
+      - text: I finish writing my email, then clean up.
+        why: No. While the computer is on, liquid can damage the parts.
+      - text: I wipe it and go on working.
+        why: No. Liquid may have got inside.
+  - question: You turned the computer off and wiped it. When do you turn it on again?
+    answers:
+      - text: When it's completely dry.
+        right: true
+        why: Better to wait too long than not long enough.
+      - text: In five minutes.
+        why: Too soon. Liquid may still be inside.
+      - text: Straight away, to check that it works.
+        why: No. Turning on a computer that's still damp can ruin it.
+  - question: Sweet tea spilled on the keyboard. The computer is already off and wiped. What do you do next?
+    answers:
+      - text: I take it to a repair shop.
+        right: true
+        why: A technician will clean the sticky liquid out of it.
+      - text: I leave it to dry and forget about it.
+        why: No. A sweet liquid stays on the parts when it dries.
+      - text: I rinse the keyboard under running water.
+        why: No. Water will do even more damage.

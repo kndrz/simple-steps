@@ -7,7 +7,7 @@ check:
       alt: 'A computer desktop. A purple game icon with a small arrow in its corner, and an arrow from it to a bin.'
     answers:
       - text: The room becomes free only the next day.
-        why: No. However long you wait, the game stays on the computer.
+        why: However long you wait, the game stays on the computer.
       - text: The game is still on the computer.
         right: true
         why: Only the icon is gone. The game has to be removed from the list of programs.

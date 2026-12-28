@@ -45,9 +45,10 @@ export function initZoom() {
     link.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return; // "open in a new tab" still works
       e.preventDefault();
-      const small = link.querySelector('img');
+      // What the picture shows stands before the link (Figure.astro), the small picture's own alt is empty.
+      const said = document.getElementById(link.getAttribute('aria-describedby') ?? '');
       img.src = link.href;
-      img.alt = small?.alt ?? '';
+      img.alt = said?.textContent?.trim() ?? '';
       scroll.setAttribute('aria-label', img.alt);
       openDialog(dialog, link);
       // Start whole, the picture fitted to the screen (owner on an iPhone, lesson 33: opened wider than

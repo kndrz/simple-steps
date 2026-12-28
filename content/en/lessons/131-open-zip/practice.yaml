@@ -16,7 +16,7 @@ check:
         right: true
         why: The folder appears in the same place, with the same name.
       - text: They're gone; only the ZIP file is left.
-        why: No. Look for a new folder next to the ZIP.
+        why: Look for a new folder next to the ZIP.
       - text: On the computer's desktop, at the bottom.
         why: No, the folder appears where the ZIP file is.
   - question: An email from someone you don't know has a ZIP called “Invoice”. You weren't expecting it. What do you do?

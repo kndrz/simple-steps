@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 300 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: „Windows“ saugoje viena plytelė su raudonu kryžiuku. Ką darote?
+    only: [windows]
+    image:
+      src: media/shared/winsec/tiles.svg
+      alt: '„Windows“ saugos langas su šešiomis plytelėmis. Penkios – su žalia varnele, viena – su raudonu kryžiuku ir mėlynu mygtuku.'
+    answers:
+      - text: Spusteliu mygtuką po ja.
+        right: true
+        why: Raudonas kryžiukas – kažkas išjungta. Mygtukas tai įjungs.
+      - text: Nieko – kitos plytelės žalios.
+        why: Raudonas kryžiukas reiškia, kad apsauga ne visa.
+      - text: Perku kitą antivirusinę programą.
+        why: Nebūtina. Užtenka įjungti tai, kas išjungta.
+  - question: 'Svetainėje iššoko langas: „Rasti 5 virusai! Skambinkite!“ Kas tai?'
+    answers:
+      - text: Apgavystė – uždarau skirtuką.
+        right: true
+        why: Tikri „Windows“ įspėjimai neprašo skambinti telefonu.
+      - text: Skambinu – reikia išvalyti virusus.
+        why: Tai sukčiai. Jie paprašys pinigų ar prieigos prie kompiuterio.
+      - text: Spaudžiu „Valyti“ tame lange.
+        why: Taip galite įsidiegti kenkėjišką programą. Uždarykite skirtuką.
+  - question: Turite „Mac“ ar „Chromebook“. Ką verta daryti dėl virusų?
+    only: [mac, chromebook]
+    answers:
+      - text: Neatidėti sistemos naujinių.
+        right: true
+        why: Apsauga jau įmontuota. Naujiniai užlopo neseniai rastas spragas.
+      - text: Įsidiegti pirmą rastą antivirusinę.
+        why: Nebūtina – apsauga jau įmontuota.
+      - text: Nieko – „Mac“ virusų nebūna.
+        why: Būna, tik rečiau. Todėl apsauga ir įmontuota.

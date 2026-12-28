@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 435 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Įdiegiate spausdintuvo programą, atsisiųstą iš gamintojo svetainės. Ekranas patamsėja, lange – tos programos pavadinimas. Ką darote?
+    answers:
+      - text: Spusteliu „Taip“.
+        right: true
+        why: Tai programa, kurią paleidote patys.
+      - text: Išjungiu kompiuterį.
+        why: Nereikia. Tai įprastas „Windows“ klausimas.
+      - text: Spusteliu „Ne“ – šitaip saugiau.
+        why: Tada programa neįsidiegs, nors ją paleidote patys.
+  - question: Žiūrite filmą, nieko nediegiate, o „Windows“ staiga klausia leidimo nežinomai programai. Ką darote?
+    answers:
+      - text: Spusteliu „Ne“.
+        right: true
+        why: Neleiskite to, ko nepaleidote patys.
+      - text: Spusteliu „Taip“, kad netrukdytų.
+        why: Šitaip galite įsileisti kenkėjišką programą.
+      - text: Palieku langą ir žiūriu toliau.
+        why: Nepavyks – kol neatsakysite, nieko kito spustelėti negalėsite. Spustelėkite „Ne“.
+  - question: 'Skambina „Microsoft“ darbuotojas: liepia atsisiųsti programą ir lange spustelėti „Taip“. Ką darote?'
+    answers:
+      - text: Padedu ragelį.
+        right: true
+        why: Tai sukčiai – „Microsoft“ taip neskambina.
+      - text: Darau, kaip liepia – jis padės.
+        why: Programa leis sukčiams valdyti jūsų kompiuterį.
+      - text: Spusteliu „Taip“, bet tik vieną kartą.
+        why: Užtenka vieno karto, kad sukčiai valdytų kompiuterį.

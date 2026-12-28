@@ -20,7 +20,7 @@ check:
   - question: On your phone, you delete an old contact you no longer need. What happens in your account?
     answers:
       - text: It stays in your account forever.
-        why: No. Your account shows the same as your phone.
+        why: Your account shows the same as your phone.
       - text: The phone won't let you delete it.
         why: It will. So delete only what you no longer need.
       - text: It goes from your account too.

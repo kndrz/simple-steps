@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 385 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Skrendate po dviejų dienų pigių skrydžių bendrove. Kaip išvengti mokesčio oro uoste?
+    answers:
+      - text: Užsiregistruoti internetu.
+        right: true
+        why: Registruokitės, kai tik registracija prasidės.
+      - text: Atvykti į oro uostą anksčiau.
+        why: Anksčiau atvykę mokesčio neišvengsite.
+      - text: Nusipirkti vietą lėktuve.
+        why: Vietos pirkti nebūtina – užtenka užsiregistruoti internetu.
+  - question: Registruojantis siūloma pirkti vietą prie lango, bagažą ir draudimą. Ar to reikia?
+    answers:
+      - text: Taip, be jų neužsiregistruosiu.
+        why: Užsiregistruoti galite ir jų nepirkę.
+      - text: Ne, tai papildomos paslaugos.
+        right: true
+        why: Pirkite tik tai, ko tikrai reikia.
+      - text: Reikia bent vienos iš jų.
+        why: Nė vienos jų pirkti nebūtina.
+  - question: Užsiregistravote. Ką rodysite oro uoste?
+    answers:
+      - text: Užsakymo laišką ir kvitą.
+        why: Oro uoste reikia įlaipinimo kortelės.
+      - text: Banko kortelę, kuria mokėjau.
+        why: Mokėjimo kortelės oro uoste nereikia.
+      - text: Įlaipinimo kortelę ir dokumentą.
+        right: true
+        why: Kortelės kodą ir asmens dokumentą parodysite prie patikros.

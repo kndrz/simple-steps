@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 399 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Skelbime parduodamas veislinis šuniukas už 100 €, nors kiti tokie kainuoja kelis kartus daugiau. Pardavėjas siūlo jį atvežti. Ką darote?
+    answers:
+      - text: Prašau vaizdo skambučio ir nemoku iš anksto.
+        right: true
+        why: Per maža kaina – dažnas sukčių masalas.
+      - text: Sumoku už pristatymą, kol kiti nenupirko.
+        why: Skubinimas – sukčių triukas.
+      - text: Nusiunčiu asmens tapatybės kortelės nuotrauką.
+        why: Tokios nuotraukos nesiųskite nepažįstamiems.
+  - question: Sumokėjote už pristatymą. Dabar prašoma dar 200 € už draudimą. Ką darote?
+    answers:
+      - text: Sumoku – juk jau tiek sumokėjau.
+        why: Sukčiai prašys vis daugiau.
+      - text: Daugiau nemoku ir skambinu bankui.
+        right: true
+        why: Tai sukčiai. Kuo greičiau kreipsitės, tuo geriau.
+      - text: Laukiu – gal šuniuką vis tiek atveš.
+        why: Šuniuko greičiausiai nėra.
+  - question: Kas rodo, kad pardavėjas tikras?
+    answers:
+      - text: Jis atsiuntė daug gražių nuotraukų.
+        why: Nuotraukas lengva paimti iš interneto.
+      - text: Jis atsako labai greitai.
+        why: Sukčiai irgi atsako greitai.
+      - text: Jis parodo gyvūną vaizdo skambučiu ar gyvai.
+        right: true
+        why: Sukčius gyvūno parodyti negali.

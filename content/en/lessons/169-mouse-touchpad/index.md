@@ -23,7 +23,7 @@
 # cross and the mouse wheel; a window of folders with the pointer (for the question).
 id: 169-mouse-touchpad
 status: published
-translatedFrom: {lang: lt, source: "99f113492627", practice: "df81be621979"}
+translatedFrom: {lang: lt, source: "99f113492627", practice: "ed2146fda9d8"}
 order: 409
 group: device
 reviewed: 2026-12-26

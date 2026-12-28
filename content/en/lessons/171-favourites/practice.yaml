@@ -25,6 +25,6 @@ check:
         right: true
         why: They always come first there.
       - text: In Photos.
-        why: No. They're in the Phone app.
+        why: They're in the Phone app.
       - text: Only in the phone's settings, deep in a menu.
-        why: No. They're in the Phone app, in plain sight.
+        why: They're in the Phone app, in plain sight.

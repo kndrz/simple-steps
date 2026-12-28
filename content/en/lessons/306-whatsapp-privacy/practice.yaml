@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 306 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You chose “My contacts”. What does a stranger see now?
+    image:
+      src: media/shared/waprivacy/after.svg
+      alt: 'A WhatsApp profile on a phone: a grey outline instead of a photo, no time under the name, no about card.'
+    answers:
+      - text: A grey outline instead of your photo.
+        right: true
+        why: Now only your contacts see your photo, your time and your about line.
+      - text: Everything, as before.
+        why: No – the setting hid your photo and your time.
+      - text: Your messages and photos.
+        why: They can't see your messages anyway. Now the photo is hidden too.
+  - question: You hid when you were last online. Will you see when others were online?
+    answers:
+      - text: No – that's how it works.
+        right: true
+        why: If you don't show your time, you don't see theirs.
+      - text: Yes, just as before.
+        why: Once you hide your time, you can't see theirs.
+      - text: Only in group chats.
+        why: No, you won't see it anywhere.
+  - question: Does “My contacts” hide your photo from your friends too?
+    answers:
+      - text: No – if their numbers are saved, they see it.
+        right: true
+        why: “My contacts” means the people whose numbers are saved in your phone.
+      - text: Yes – nobody will see it.
+        why: No, that would be “Nobody”. Your contacts still see it.
+      - text: Only people with an iPhone see it.
+        why: The phone doesn't matter. All your contacts see it.

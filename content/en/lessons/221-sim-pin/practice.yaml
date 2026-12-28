@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 221 (docs/LESSONS.md): each question is a new situation. Translating: translate the
+# words, keep the order of answers and right:.
+check:
+  - question: The phone updated itself, started again and asks for the “SIM PIN”. You don't remember it. What do you do?
+    image:
+      src: media/shared/sim/ask-pin.svg
+      alt: 'A phone screen with a SIM card sign, room for four digits and number buttons.'
+    answers:
+      - text: I type the code I unlock the screen with every day.
+        why: That's a different code. You would only lose one of a few tries.
+      - text: I look for the plastic card the SIM came in.
+        right: true
+        why: The SIM PIN and PUK are often on it or in the papers you got with it.
+      - text: I try 1234, because many people have that code.
+        why: That's a guess. After three mistakes the card usually gets blocked.
+  - question: Your son typed a wrong PIN three times, and your phone asks for the PUK. You can't find the plastic card. What do you do?
+    answers:
+      - text: I call the operator from my son's phone.
+        right: true
+        why: The operator will check who you are and help you get the PUK.
+      - text: I type my date of birth. It has 8 digits too.
+        why: You don't choose the PUK yourself. Guessing can block the card for good.
+      - text: I try the same PIN once more, only slowly.
+        why: The phone now asks for another code. The PIN won't help here.
+  - question: Someone calls “from your operator”. They say your SIM will be switched off soon and ask you to read out the PUK. What do you do?
+    answers:
+      - text: I read it out, so my number stays on.
+        why: Scammers hurry and scare people. Don't tell a caller your codes.
+      - text: I tell them the PIN, but keep the PUK to myself.
+        why: The PIN protects your number too. Don't tell them either code.
+      - text: I hang up and call the operator myself.
+        right: true
+        why: Take the number from the operator's website or your bill, not from the caller.

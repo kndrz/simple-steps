@@ -373,6 +373,17 @@ html.has-bottom-keys {
   overscroll-behavior: contain;
   background: var(--sunken);
 }
+/* A laptop zoomed in far (a screen under 20em tall): the bar and the picture scroll as one, so
+   the picture keeps a height to see. */
+@media (max-height: 20em) {
+  .zoom[open] {
+    display: block;
+    overflow: auto;
+  }
+  .zoom[open] .zoom-scroll {
+    height: 80vh;
+  }
+}
 .zoom-scroll:focus-visible {
   outline-offset: -0.3rem;
 }
@@ -791,6 +802,9 @@ html[data-js] main .help:not(:target) {
   background: var(--paper);
   overflow: auto;
   overscroll-behavior: contain;
+  /* Shift+Tab never leaves a key wholly under the pinned "Back to the step" row (same switch as the
+     row's own: none on a screen too low to pin it). */
+  scroll-padding-block: max(0px, min(7rem, calc((100vh - 24rem) * 100)));
 }
 .sheet[open] {
   animation: sheet-up var(--dur-4) var(--ease-out) both;
@@ -1870,6 +1884,7 @@ main:has(> .player) {
   }
   .player-head .step-count {
     flex: none;
+    max-width: 100%; /* "Žingsnis 10 iš 11" twice as big on a 320px phone: two lines, not past the page */
     margin: 0;
   }
   .example {

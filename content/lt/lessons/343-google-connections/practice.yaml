@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 343 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Prieš dvejus metus per „Google“ prisijungėte prie žaidimo, kurio nebežaidžiate. Ką darote?
+    answers:
+      - text: Nieko – ryšys pats išsitrins.
+        why: Ryšys lieka, kol jo neatjungsite.
+      - text: Atjungiu žaidimą paskyros puslapyje.
+        right: true
+        why: Paskyra liks susieta tik su tuo, ką naudojate.
+      - text: Keičiu „Google“ paskyros slaptažodį.
+        why: Slaptažodžio keisti nereikia. Užtenka atjungti žaidimą.
+  - question: Atjungėte parduotuvės svetainę. Kas nutiks jūsų užsakymams joje?
+    answers:
+      - text: Jie išsitrins kartu su ryšiu.
+        why: Duomenys svetainėje lieka, trinami pačioje svetainėje.
+      - text: Jie liks svetainėje.
+        right: true
+        why: Atjungus svetainę, „Google“ tik nebeprijungs jūsų automatiškai.
+      - text: Jie persikels į jūsų „Google“ paskyrą.
+        why: Jie niekur nepersikels, duomenys lieka svetainėje.
+  - question: Ką svetainė gauna, kai prie jos prisijungiate per „Google“?
+    answers:
+      - text: Jūsų „Google“ slaptažodį ir telefono numerį.
+        why: Slaptažodžio ir numerio svetainė negauna.
+      - text: Visus jūsų el. laiškus ir kontaktus.
+        why: Laiškų ir kontaktų svetainė negauna.
+      - text: Vardą, el. pašto adresą ir profilio nuotrauką.
+        right: true
+        why: Todėl verta atjungti svetaines, kurių nebenaudojate.

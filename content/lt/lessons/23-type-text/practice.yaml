@@ -1,5 +1,5 @@
 # „Išbandykite“ ir „Pasitikrinkite“ 23 pamokai (docs/LESSONS.md, „Try it“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ išgalvotas.
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ išgalvotas: tai draugė, tad ji kreipiasi „tu“; pirmas žingsnis pasako, kad pokalbis bandomasis.
 # accept: kas laikoma teisingai parašytu. start: ką laukelis jau rodo – su klaida, kurią reikia ištaisyti.
 # „Pasitikrinkite“: klausimai duoda naują pavyzdį ir prašo jį įvertinti (docs/LESSONS.md, „See, Do, Your own, Test“);
 # verčiant palikite atsakymų tvarką ir right:.
@@ -11,7 +11,7 @@ try:
     placeholder: Žinutė
     messages:
       - id: question
-        text: Labas! Ar atvažiuosite šeštadienį?
+        text: Labas, čia Ana! Ar atvažiuosi pas mus šeštadienį?
   tasks:
     - do: tap
       target: box
@@ -21,7 +21,7 @@ try:
         question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
       feedback:
         right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
-        again: Laukelis – ilgas baltas laukas po žinutėmis.
+        again: Laukelis – ilgas laukas po žinutėmis, jame parašyta „Žinutė“.
         hint: Paspauskite laukelį su pilku žodžiu „Žinutė“.
     - do: type
       target: box
@@ -35,7 +35,7 @@ try:
       target: box
       start: Atvažiuosui
       typos: false
-      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
+      ask: 'Dabar pataisykite mūsų įrašytą klaidą: **Atvažiuosui**. Ištrinkite paskutines dvi raides rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
       accept: [atvažiuosiu]
       feedback:
         right: Ištaisyta – ištrynėte ir parašėte iš naujo.
@@ -47,8 +47,8 @@ try:
       ask: Išsiųskite žinutę. Paspauskite apvalų mygtuką su rodykle šalia laukelio.
       feedback:
         right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
-        again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
-        hint: Paspauskite tamsų apskritimą laukelio dešinėje.
+        again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
+        hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
   done:
     text: Parašėte, ištaisėte klaidą ir išsiuntėte. Toliau tą patį darysite tikruose laukeliuose.
     show: sent
@@ -64,15 +64,17 @@ check:
       - text: Rašau visą žinutę iš naujo.
         why: Gaila darbo. Užtenka pataisyti vieną žodį.
   - question: Kompiuteryje parašėte „penktadeni“. Kaip ištaisote?
+    only: [windows, mac, chromebook]
     answers:
       - text: Viską ištrinu ir rašau iš naujo.
         why: Nereikia. Užtenka pataisyti vieną žodį.
-      - text: Spustelėju už žodžio ir trinu.
+      - text: Spusteliu už žodžio ir trinu.
         right: true
         why: Backspace („Mac“ – delete) ištrina raidę prieš brūkšnelį. Tada parašote žodį iš naujo.
       - text: Paspaudžiu Enter ir siunčiu taip.
         why: Taip žinutė išeis su klaida. Spustelėkite už žodžio ir pataisykite.
   - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
+    only: [android, iphone]
     answers:
       - text: Palaikau pirštą ant „u“.
         right: true

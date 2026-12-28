@@ -1,0 +1,30 @@
+# Practice for lesson 253 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're going away for two weeks. What do you write in the responder?
+    answers:
+      - text: Where I'm on holiday and that nobody's at home.
+        why: Strangers get the reply too. Don't say your home is empty.
+      - text: When I'll be back and who to call if it's urgent.
+        right: true
+        why: People will know when to expect a reply and what to do if it's urgent.
+      - text: Nothing; turning the responder on is enough.
+        why: An empty reply says nothing. Write the date you're back.
+  - question: You're back on the last day you entered. Do you need to turn the responder off?
+    answers:
+      - text: Yes, otherwise it will run forever.
+        why: With a last day entered, it turns itself off.
+      - text: I need to delete my Gmail account.
+        why: Definitely not. The responder turns itself off.
+      - text: No, it turns itself off after that day.
+        right: true
+        why: At 23:59 on the last day, the responder stops.
+  - question: While you were away, a client emailed you. What did they get?
+    answers:
+      - text: Your message saying when you'll be back.
+        right: true
+        why: The responder replied for you, and the email is waiting in your inbox.
+      - text: Nothing; their email got lost.
+        why: It didn't get lost. It's waiting in your inbox.
+      - text: A notice that your address doesn't work.
+        why: They got the message you entered.

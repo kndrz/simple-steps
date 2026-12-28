@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 374 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A child bought a game on your phone by mistake. What do you do first?
+    answers:
+      - text: I fill in the store's form to get the money back.
+        right: true
+        why: The sooner you ask, the better.
+      - text: I block my bank card.
+        why: No need. It isn't theft; the form is enough.
+      - text: I wait; maybe the money comes back in a week.
+        why: It won't. You have to ask for it.
+  - question: In your Google Play purchases, you find an app you bought by mistake. What do you press?
+    answers:
+      - text: Buy again.
+        why: Then you'd pay a second time.
+      - text: Report a problem.
+        right: true
+        why: That's where you ask for your money back.
+      - text: Delete the account.
+        why: That won't bring the money back.
+  - question: You've already sent the form. Is it worth sending it a few more times?
+    answers:
+      - text: Yes, every hour.
+        why: It won't be any faster.
+      - text: Yes, until someone answers.
+        why: One form is already waiting for a decision.
+      - text: No, it won't be any faster.
+        right: true
+        why: The decision usually comes within a few days.

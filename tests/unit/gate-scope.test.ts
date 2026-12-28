@@ -46,11 +46,11 @@ function scope(files: Record<string, string>, event = 'pull_request'): Record<st
 const sorted = (list: string) => list.split(',').sort().join(',');
 
 describe('gate-scope.sh', () => {
-  it("a pull request of lessons' own files walks those lessons, in two jobs", () => {
+  it("a pull request of lessons' own files walks those lessons, in nine jobs", () => {
     const out = scope({ 'content/lt/lessons/02-other/index.md': 'new\n', 'changes/x.md': 'x\n' });
     // 03-detour names 02-other (a detour): its pages are walked too.
     expect(sorted(out.lessons ?? '')).toBe('02-other,03-detour');
-    expect(JSON.parse(out.matrix ?? '').map((j: { tests: string }) => j.tests)).toEqual(['all', 'all']);
+    expect(JSON.parse(out.matrix ?? '')).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((part) => ({ part, of: 9 })));
   });
 
   it('a changed picture walks the lessons that name it, in any language', () => {
@@ -62,14 +62,14 @@ describe('gate-scope.sh', () => {
     const many = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`content/en/lessons/${String(i + 10)}-new/index.md`, 'new\n']));
     const out = scope(many);
     expect(out.lessons).toBe('');
-    expect(JSON.parse(out.matrix ?? '').length).toBe(8);
+    expect(JSON.parse(out.matrix ?? '').length).toBe(17);
   });
 
   it('notes only walk no lesson', () => {
     expect(scope({ 'docs/NOTE.md': 'x\n' }).lessons).toBe('none');
   });
 
-  it('any other file, or main, walks every lesson in eight jobs', () => {
+  it('any other file, or main, walks every lesson in seventeen jobs', () => {
     // capture/: its marks and numbers feed every lesson's screenshots.
     for (const out of [
       scope({ 'src/a.ts': 'x' }),
@@ -78,7 +78,7 @@ describe('gate-scope.sh', () => {
       scope({ 'changes/x.md': 'x' }, 'push'),
     ]) {
       expect(out.lessons).toBe('');
-      expect(JSON.parse(out.matrix ?? '').length).toBe(8);
+      expect(JSON.parse(out.matrix ?? '').length).toBe(17);
     }
   });
 });

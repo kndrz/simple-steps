@@ -1,0 +1,33 @@
+# Check yourself for lesson 438 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Instead of your bank's website, the browser shows what's in the picture and says your clock is behind. What do you do?
+    image:
+      src: media/shared/clocktime/error.svg
+      alt: 'A laptop with a browser. Instead of a website, there is a big red clock sign, a few lines of text and a blue button.'
+    answers:
+      - text: Turn on automatic time on the computer.
+        right: true
+        why: Once the clock is right, the website opens again.
+      - text: Install another browser from the internet.
+        why: Another browser checks the same clock and shows the same error.
+      - text: Call the bank and read out my password.
+        why: Never tell anyone your password. Only the computer's clock is to blame.
+  - question: The computer shows 7:10, but the real time is 8:10. What is worth turning on?
+    answers:
+      - text: The automatic time zone.
+        right: true
+        why: When the time is off by exactly an hour, the time zone is usually to blame.
+      - text: Airplane mode on the computer.
+        why: Airplane mode cuts the connection, but doesn't fix the time.
+      - text: Dark mode.
+        why: Dark mode changes only the colours, not the time.
+  - question: Why is automatic time better than setting it by hand?
+    answers:
+      - text: The computer keeps the time right itself.
+        right: true
+        why: It takes the time from the internet and fixes the clock when it starts to run ahead or behind.
+      - text: The battery lasts longer that way.
+        why: It hardly affects the battery. What matters is the right time.
+      - text: The computer works faster that way.
+        why: It doesn't change the speed. The time is simply right.

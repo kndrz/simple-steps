@@ -1,6 +1,37 @@
 # „Pasitikrinkite“ 5 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
-# „Try it“ ekrano nėra: klausiama tikrame „ChatGPT“ (2–4 žingsniai).
+# „Išbandykite čia“ (1 žingsnis): bandomasis pokalbis su DI, atsakymas parašytas iš anksto (reply:). Tikrame „ChatGPT“ – 2–4 žingsniai.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Dirbtinis intelektas
+    note: Tai tik pavyzdys. Atsakymas parašytas iš anksto.
+    placeholder: Klauskite bet ko
+    draft: Kaip pašalinti kalkes iš virdulio?
+    messages:
+      - id: hello
+        text: Sveiki! Ko norite paklausti?
+    reply: |-
+      Įpilkite į virdulį vandens ir įberkite šaukštą citrinos rūgšties.
+      Užvirinkite ir palaukite 15 minučių.
+      Išpilkite ir gerai išskalaukite.
+  tasks:
+    - do: tap
+      target: send
+      show: chat
+      ask: Paspauskite apvalų mygtuką su rodykle – **Siųsti**.
+      wrong:
+        hello: Tai DI pasisveikinimas. Siuntimo mygtukas – apačioje, laukelio dešinėje.
+        box: Klausimas jau laukelyje. Dabar jį išsiųskite – mygtukas su rodykle dešinėje.
+      feedback:
+        right: Štai ir viskas.
+        again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
+        hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
+  done:
+    text: Paklausėte DI ir gavote atsakymą. Toliau – tas pats tikrame „ChatGPT“, tada jūsų pačių klausimas.
+    show: sent
+
 check:
   - question: Kurį klausimą DI supras geriausiai?
     answers:

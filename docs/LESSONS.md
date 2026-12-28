@@ -45,8 +45,8 @@ And one line is for facts that go stale:
 
 ## See, Do, Your own, Test
 
-Every new or rewritten lesson has this one shape. Lesson 12 is the model to copy (lessons 5 and 25
-too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-lesson)).
+Every new or rewritten lesson has this one shape. Lesson 12 is the model to copy (lessons 16 and 25
+too; lesson 5 left the shape on purpose: it is the first task "Start here" opens, a practice before anything to read, [decision 013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-lesson)).
 
 1. **See** it done once, with real words in the page, never a grey drawing:
    - `example:` a chat (`got:` what was received, `turns:` with `me:` and `ai:`, and `app:`), a
@@ -969,6 +969,9 @@ check:                          # "Check yourself": 2 or 3 questions
         why: Ads say **Sponsored** or **Ad**. They want to sell you something.   # every answer has one
       - text: It is the best recipe.
         why: The first place of an ad is bought, not earned.
+  - question: On a computer you typed "tursday". How do you fix it?
+    only: [windows, mac, chromebook]   # optional: asked only on these devices (the lesson's last step says which); without one known, every question is asked
+    answers: [...]
 
 own: Find the opening hours of a shop near you. Skip the ads on the way.   # optional: on the end page
 ```

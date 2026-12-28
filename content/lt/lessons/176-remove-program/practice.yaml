@@ -7,7 +7,7 @@ check:
       alt: 'Kompiuterio darbalaukis. Violetinė žaidimo piktograma su maža rodykle kampe, nuo jos rodyklė į šiukšlinę.'
     answers:
       - text: Vieta atsilaisvins tik kitą dieną.
-        why: Ne. Kad ir kiek lauktumėte, žaidimas liks kompiuteryje.
+        why: Kad ir kiek lauktumėte, žaidimas liks kompiuteryje.
       - text: Žaidimas tebėra kompiuteryje.
         right: true
         why: Dingo tik piktograma. Žaidimą reikia pašalinti iš programų sąrašo.

@@ -16,9 +16,9 @@ check:
         right: true
         why: Open the sound panel and drag the slider to the right; the sound comes back.
       - text: The speakers are broken and need replacing.
-        why: No. The sound is just muted; drag the slider.
+        why: The sound is just muted; drag the slider.
       - text: The computer has a virus.
-        why: No. It's just muted sound.
+        why: It's just muted sound.
   - question: You put on headphones, but music still plays from the speakers. What do you do?
     answers:
       - text: The arrow by the slider, then the headphones.

@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 455 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Parašėte žinutę, o prie jos atsirado raudonas šauktukas, kaip paveikslėlyje. Ar gavėjas ją gavo?
+    image:
+      src: media/shared/smsfail/seen.svg
+      alt: 'Du telefonai su pokalbiu. 1 – abiejuose apibrėžta paskutinė žinutė su raudonu šauktuku ir raudonu brūkšniu po ja.'
+    answers:
+      - text: Ne, žinutė neišsiųsta.
+        right: true
+        why: Raudonas šauktukas reiškia, kad žinutė neišėjo. Išsiųskite ją dar kartą.
+      - text: Taip, tik dar neperskaitė.
+        why: Raudonas šauktukas rodo, kad žinutė visai neišėjo.
+      - text: Taip, bet gavėjas jus užblokavo.
+        why: Šauktukas rodo, kad žinutė neišsiųsta, – dažniausiai dėl prasto ryšio.
+  - question: „iPhone“ telefone prie žinutės raudonas šauktukas. Ką paspausite pirmiausia?
+    answers:
+      - text: Raudoną šauktuką.
+        right: true
+        why: Atsiras mygtukai – viršutinis išsiųs žinutę dar kartą.
+      - text: Mygtuką pokalbiui ištrinti.
+        why: Ištrynus pokalbį, dings ir žinutė – teks rašyti iš naujo.
+      - text: Gavėjo nuotrauką viršuje.
+        why: Taip atsidarys gavėjo informacija, o žinutė liks neišsiųsta.
+  - question: Žinutės vis nepavyksta išsiųsti, o ekrano viršuje vietoj ryšio stulpelių matyti lėktuvas. Ką darote?
+    answers:
+      - text: Išjungiu lėktuvo režimą.
+        right: true
+        why: Kol jis įjungtas, telefonas žinučių nesiunčia. Išjungę išsiųskite žinutę dar kartą.
+      - text: Laukiu, kol žinutė išeis pati.
+        why: Kol įjungtas lėktuvo režimas, ji neišeis.
+      - text: Perku naują SIM kortelę.
+        why: Kortelė tvarkinga – tiesiog įjungtas lėktuvo režimas.

@@ -1,0 +1,33 @@
+# Check yourself for lesson 376 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: 'The sender is “Post office” and the address is `delivery@parcel-post.example`. The real post office writes from `post.example`. What is it?'
+    answers:
+      - text: A fake email. I don't press anything in it.
+        right: true
+        why: After “@” there isn't the real post office's name. Report the email and delete it.
+      - text: A real email – the name says “Post office”.
+        why: The sender types the name themselves. A scammer can type any name.
+      - text: I'll press the link and see what's there.
+        why: No need – the address already showed the email is fake.
+  - question: On your phone you opened an email from “Bank”. How do you see the sender's address?
+    image:
+      src: media/shared/sender/card-phone.svg
+      alt: 'Two phones. 1, at the top left of an open email, the sender''s round picture, outlined. 2, in the card that opened, a line with an envelope sign and “@”, outlined.'
+    answers:
+      - text: I press the sender's picture or letter.
+        right: true
+        why: A card with the address opens.
+      - text: I scroll to the bottom of the email.
+        why: The address isn't there – it's in the card that opens when you press the picture.
+      - text: You can't see the address on a phone.
+        why: You can – press the sender's picture or letter.
+  - question: The address looks completely right, but the email rushes you – “confirm your details within 24 hours”. What do you do?
+    answers:
+      - text: I open the bank's app and check there.
+        right: true
+        why: If the bank really needs something, you'll see it in the app. An address can be faked.
+      - text: I press the link – the address is real.
+        why: An address can be faked, and rushing you is a scammer's sign.
+      - text: I reply and ask if it's really the bank.
+        why: The same scammers will answer. Check in the app or call the bank yourself.

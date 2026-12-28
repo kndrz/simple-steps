@@ -25,6 +25,6 @@ check:
         right: true
         why: Nieko daryti nereikia. Patikrinkite vėl po mėnesio.
       - text: Naujiniai išjungti.
-        why: Ne. Tai reiškia, kad viskas įdiegta.
+        why: Tai reiškia, kad viskas įdiegta.
       - text: Reikia ieškoti naujinio internete, svetainėse.
-        why: Ne. Tikri naujiniai ateina tik per nustatymus.
+        why: Tikri naujiniai ateina tik per nustatymus.

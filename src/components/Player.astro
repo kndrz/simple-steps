@@ -33,7 +33,7 @@ import WayBack from './WayBack.astro';
 import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { comeBackStep, wayBackLines } from '../lib/come-back';
-import { askKey, backWay, isSensitive } from '../lib/stuck';
+import { askKey, backWay, isSensitive, unquoted } from '../lib/stuck';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
@@ -256,7 +256,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} phoneTask={phonesOnly} path={family} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
-          wayBack?.site !== undefined && !step.prompt && (
+          wayBack?.site !== undefined && (
             <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} reopenSite={wayBack.opened} lang={lang} labelLang={labelLang} family={family} usual={usual} />
           )
         }
@@ -418,6 +418,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         <ArrowRight class="icon icon-dir" />
       </a>
     </nav>
+    <link rel="prefetch" href={next.split('#')[0]} />
   </div>
 
   {/* "Stuck?": this step's own help first (the tip, the way between the tabs), then ask AI (never on a step whose screen holds a secret), then a person. */}
@@ -427,10 +428,10 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     from={lesson}
     position={position}
     title={step.title}
-    ask={t(askKey(step.kind), { lesson: f(lesson.data.title), step: f(step.title) })}
+    ask={t(askKey(step.kind), { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) })}
     stepHelp={extra.length > 0}
     sensitive={isSensitive(lesson.data, step)}
-    phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: f(lesson.data.title), step: f(step.title) }) : undefined}
+    phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) }) : undefined}
     labelLang={labelLang}
   >
   {

@@ -41,7 +41,7 @@ short:
   - Įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“.
   - Nerado? Įrašykite vietą, mėnesį arba metus.
   - „Android“ telefone paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
-  - Vis tiek nėra? Slinkite nuotraukas iki to laiko, kai fotografavote.
+  - Vis tiek neradote? Slinkite nuotraukas iki to laiko, kai fotografavote.
 steps:
   - title: Kokį žodį rašyti?
     kind: read
@@ -66,7 +66,7 @@ steps:
       alt: 'Telefonas su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas skirtukas su didinamuoju stiklu.'
       marked: [Paieška]
       unmarked: {Nuotraukos: earlier}
-    tip: Atsarginės kopijos neturite? Nuotrauką rasite slinkdami, kaip paskutiniame žingsnyje. Telefonas siūlo įjungti „Klausti Nuotraukų“? Nebūtina – paprasta paieška veikia ir be to.
+    tip: Atsarginės kopijos neturite? Nuotrauką rasite slinkdami, kaip paskutiniame žingsnyje. Telefonas siūlo įjungti „Klausti Nuotraukų“? Nebūtina – paprasta paieška veikia ir be šito.
   - title: Atidarykite paiešką
     kind: do
     only: [iphone]
@@ -77,7 +77,7 @@ steps:
       alt: '„iPhone“ su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas apvalus mygtukas su didinamuoju stiklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nuotraukos: earlier}
-    tip: Didinamojo stiklo apačioje nėra? Uždarykite atidarytą nuotrauką.
+    tip: Apačioje didinamojo stiklo nėra? Uždarykite atidarytą nuotrauką.
   - title: Įrašykite, kas nuotraukoje
     kind: do
     only: [android]

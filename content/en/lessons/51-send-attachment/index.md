@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-*.svg).
 id: 51-send-attachment
 status: published
-translatedFrom: {lang: lt, source: "dcd810485026", practice: "13375764188c"}
+translatedFrom: {lang: lt, source: "fecaa5080da9", practice: "13375764188c"}
 order: 276
 group: internet
 reviewed: 2026-12-25
@@ -109,6 +109,7 @@ steps:
     tip: No email? Wait one more minute and check that the address in the “To” line has no typo.
   - title: Now a real document
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: |
@@ -122,6 +123,7 @@ steps:
     tip: 'Got the address in a message? Copy it and paste it: not one letter wrong.'
   - title: Now a real document
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: |
       Send your bill, form or photo the same way, with their address in the “To” line. In the “Subject” line, say what it is, for example “Bill”.

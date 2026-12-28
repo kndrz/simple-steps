@@ -16,7 +16,7 @@ check:
         right: true
         why: Aplankas atsiranda ten pat, tuo pačiu pavadinimu.
       - text: Jie dingo, liko tik ZIP failas.
-        why: Ne. Ieškokite naujo aplanko šalia ZIP.
+        why: Ieškokite naujo aplanko šalia ZIP.
       - text: Kompiuterio darbalaukyje, apačioje.
         why: Ne, aplankas atsiranda ten, kur ZIP failas.
   - question: Iš nepažįstamo siuntėjo gavote laišką, kurio nelaukėte, su ZIP failu „Sąskaita“. Ką darote?

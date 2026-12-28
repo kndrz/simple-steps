@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 269 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
+check:
+  - question: DI liepė indus supakuoti pirmą savaitę, bet jų reikės iki pat kraustymosi. Ką darote?
+    answers:
+      - text: Pakuoju indus pirmą savaitę, kaip parašė DI.
+        why: DI nežino, kaip gyvenate. Parašykite jam, kad indų reikės iki galo.
+      - text: Paprašau DI pataisyti – indų reikės iki galo.
+        right: true
+        why: DI perkels šį darbą į paskutinę savaitę.
+      - text: Išmetu visą planą ir darau be jo.
+        why: Nereikia – užtenka paprašyti pataisyti vieną darbą.
+  - question: Plane kiekvienai savaitei – po dešimt darbų. Ką rašote DI?
+    answers:
+      - text: „Blogai.“
+        why: DI nežinos, ką taisyti. Parašykite, ko norite, pavyzdžiui, po 3 darbus savaitei.
+      - text: „Trumpiau – po 3 svarbiausius darbus savaitei.“
+        right: true
+        why: DI sutrumpins planą ir paliks svarbiausius darbus.
+      - text: Nieko – stengsiuosi padaryti viską.
+        why: Tokio plano sunku laikytis. Paprašykite trumpesnio.
+  - question: Planuojate remontą. Ką verta parašyti DI?
+    answers:
+      - text: Tik žodį „remontas“.
+        why: Iš vieno žodžio DI atspės mažai. Parašykite, kiek turite laiko ir kam samdysite meistrą.
+      - text: Savo vardą, adresą ir telefono numerį.
+        why: Planui jų nereikia. Parašykite, kiek turite laiko ir kam samdysite meistrą.
+      - text: Kiek turiu laiko ir kuriems darbams samdysiu meistrą.
+        right: true
+        why: Kuo daugiau DI žino apie darbą, tuo tikslesnis planas.

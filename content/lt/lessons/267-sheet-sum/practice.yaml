@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 267 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys dirba tikroje lentelėje.
+check:
+  - question: Lentelėje surašėte penkias mėnesio sąskaitas. Norite greitai sužinoti, kiek iš viso. Ką darote?
+    answers:
+      - text: Sudedu skaičiuotuvu po vieną sumą.
+        why: Galima, bet lėčiau ir lengva suklysti. Pažymėkite sumas – lentelė parodys sumą apačioje dešinėje.
+      - text: Pažymiu sumas ir pažiūriu apačioje dešinėje.
+        right: true
+        why: Ten lentelė iškart parodo pažymėtų skaičių sumą.
+      - text: Perrašau sumas į popierių ir sudedu.
+        why: To nereikia. Pažymėkite sumas – lentelė parodys sumą apačioje dešinėje.
+  - question: Klijai pabrango nuo 35 iki 40. Po kainomis jau įrašyta formulė. Ką darote su suma?
+    answers:
+      - text: Ištrinu sumą ir skaičiuoju iš naujo.
+        why: Nereikia – formulė perskaičiuoja pati. Tik pakeiskite kainą.
+      - text: Pakeičiu kainą, o suma pasikeis pati.
+        right: true
+        why: Formulė sudeda tai, kas langeliuose, todėl suma visada teisinga.
+      - text: Prie sumos ranka pridedu 5.
+        why: Taip suma nebeatitiks kainų. Pakeiskite kainą – formulė perskaičiuos pati.
+  - question: Vakar pradėjote lentelę, o šiandien jos nerandate. Kur ieškoti?
+    answers:
+      - text: Ji dingo, nes neišsaugojau.
+        why: Lentelė išsisaugo pati. Ją rasite adresu sheets.google.com.
+      - text: Adresu sheets.google.com.
+        right: true
+        why: Ten matysite visas savo lenteles.
+      - text: Pradedu naują tuščią lentelę.
+        why: Tai bus kita lentelė. Senąją rasite adresu sheets.google.com.

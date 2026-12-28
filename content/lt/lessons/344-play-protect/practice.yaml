@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 344 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Naršant iššoko reklama „Telefone rasti 3 virusai! Įdiekite valymo programėlę“. Ką darote?
+    answers:
+      - text: Diegiu – geriau apsisaugoti.
+        why: Tokia reklama dažniausiai apgaulė, o programėlė gali pati kenkti.
+      - text: Uždarau reklamą ir patikrinu „Play Protect“.
+        right: true
+        why: Apsauga jau yra telefone.
+      - text: Paleidžiu telefoną iš naujo ir diegiu programėlę.
+        why: Paleisti iš naujo galima, bet programėlės iš reklamos nediekite.
+  - question: „Play Protect“ atsiuntė pranešimą apie pavojingą programėlę. Ką darote?
+    answers:
+      - text: Paspaudžiu pranešimą, tada „Pašalinti“.
+        right: true
+        why: Taip pavojinga programėlė dings iš telefono.
+      - text: Nekreipiu dėmesio – programėlė man reikalinga.
+        why: Pavojinga programėlė gali pavogti duomenis. Geriau ją pašalinti.
+      - text: Išjungiu „Play Protect“, kad netrukdytų.
+        why: Tada telefonas liktų be apsaugos.
+  - question: Kur ieškoti „Play Protect“ jungiklio?
+    answers:
+      - text: „Google Play“ programėlėje, paspaudus profilio piktogramą.
+        right: true
+        why: Ten jungiklis turi būti įjungtas.
+      - text: Telefono nustatymuose, skiltyje „Ekranas“.
+        why: „Play Protect“ yra „Google Play“ programėlėje.
+      - text: „WhatsApp“ programėlės nustatymuose.
+        why: „Play Protect“ yra „Google Play“ programėlėje.

@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 401 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Ruošiatės pervesti užstatą už nuomojamą butą. Bankas rodo, kad gavėjo vardas nesutampa. Ką darote?
+    answers:
+      - text: Siunčiu – bankas gal suklydo.
+        why: Pinigai gali nueiti sukčiams.
+      - text: Nesiunčiu, kol neįsitikinu, kam moku.
+        right: true
+        why: Nesutapimas – rimtas ženklas.
+      - text: Keičiu vardą, kol bankas parodys „sutampa“.
+        why: Pinigai vis tiek nueitų į tą pačią sąskaitą.
+  - question: Bankas atsako „beveik sutampa“ ir parodo tikrą gavėjo vardą. Ką darote?
+    answers:
+      - text: Iškart atšaukiu – tai tikrai sukčiai.
+        why: Nebūtinai. Pirmiausia palyginkite parodytą vardą.
+      - text: Palyginu vardą ir tęsiu, jei tai tas pats žmogus.
+        right: true
+        why: Dažnai tai tik rašybos klaida.
+      - text: Siunčiu ir nieko netikrinu.
+        why: Pirmiausia pažiūrėkite, kam siunčiate.
+  - question: 'Gavote SMS: „Patvirtinkite gavėją paspaudę nuorodą.“ Ką darote?'
+    answers:
+      - text: Spaudžiu nuorodą.
+        why: Nuoroda gali vesti į netikrą banko puslapį.
+      - text: Atsakau ir klausiu, kas rašo.
+        why: Taip sukčiai sužinos, kad numeris veikia.
+      - text: Ištrinu žinutę – tai sukčiai.
+        right: true
+        why: Gavėjas tikrinamas tik jūsų banke, kai darote pervedimą.

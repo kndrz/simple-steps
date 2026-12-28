@@ -14,7 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = makeT(lang);
 ---
-<div class="lesson-search field" role="search" data-lesson-search data-found={t('lessons.searchFound', { n: '{n}' })} data-none={t('lessons.searchNone')} hidden>
+<div class="lesson-search field" role="search" data-lesson-search data-found={t('lessons.searchFound', { n: '{n}' })} data-none={t('lessons.searchNone')} data-same={t('lessons.searchSame')} hidden>
   <label for="lesson-search"><Search class="icon" />{t('lessons.search')}</label>
   <p class="hint" id="lesson-search-hint">{t('lessons.searchHint')}</p>
   <input type="search" id="lesson-search" aria-describedby="lesson-search-hint" autocomplete="off" spellcheck="false" enterkeyhint="search" />

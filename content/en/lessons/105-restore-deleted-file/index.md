@@ -13,7 +13,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/restore/).
 id: 105-restore-deleted-file
 status: published
-translatedFrom: {lang: lt, source: "f8620d20a90e", practice: "ae9a9421b7f9"}
+translatedFrom: {lang: lt, source: "780de9a88d8d", practice: "7347ba619dcd"}
 order: 345
 group: device
 reviewed: 2026-12-26

@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 503 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
+check:
+  - question: Norite, kad DI paaiškintų jūsų algalapį. Ką jam parašote?
+    answers:
+      - text: Savo vardą ir asmens kodą.
+        why: Paaiškinimui jų nereikia – DI jų neduokite.
+      - text: Eilučių pavadinimus.
+        right: true
+        why: Užtenka pavadinimų, pavyzdžiui, GPM ar VSD.
+      - text: Banko sąskaitos numerį.
+        why: Paaiškinimui jo nereikia.
+  - question: DI sako, kad GPM per didelis. Ką darote?
+    answers:
+      - text: Iš karto skundžiuosi darbdaviui.
+        why: Neskubėkite. Pirmiausia pasitikslinkite buhalterijoje – DI gali klysti.
+      - text: Darbe klausiu buhalterijos.
+        right: true
+        why: DI gali klysti, o buhalterija mato visus skaičius.
+      - text: Nieko nedarau.
+        why: Paklauskite – gal tai tikrai klaida, o gal suklydo DI.
+  - question: Darbdavys algalapio neduoda. Ką darote?
+    answers:
+      - text: Paprašau – darbdavys privalo jį duoti.
+        right: true
+        why: Bent kartą per mėnesį darbdavys turi pranešti, kiek priskaičiavo, išmokėjo ir išskaičiavo.
+      - text: Nieko – algalapis nebūtinas.
+        why: Darbdavys privalo jį duoti bent kartą per mėnesį.
+      - text: Prašau DI atspėti sumas.
+        why: DI jūsų sumų nežino.

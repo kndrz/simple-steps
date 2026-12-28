@@ -1,0 +1,33 @@
+# "Test yourself" for lesson 277 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A friend is sitting next to you, and you want to send them 20 photos from a party. What's quickest?
+    image:
+      src: media/shared/nearby/two-phones.svg
+      alt: 'Two phones side by side. On the left, a photo; on the right, a window with the same photo and a blue button. Arcs between them.'
+    answers:
+      - text: Quick Share or AirDrop.
+        right: true
+        why: All the photos go at once, at full quality.
+      - text: One by one in a chat app.
+        why: That works too, but it takes a long time. And the app may shrink the photos.
+      - text: By email, in several emails.
+        why: You can't attach many full-size photos to an email. For someone next to you, sending them directly is quicker.
+  - question: Your neighbour wants to send you a photo, but their phone can't see yours. What do you do?
+    answers:
+      - text: I let everyone send to me for 10 minutes.
+        right: true
+        why: If your neighbour isn't in your contacts, their phone can't see yours until you let everyone send.
+      - text: I give them my phone's PIN.
+        why: Never tell anyone your PIN. Letting everyone send for 10 minutes is enough.
+      - text: I restart my phone.
+        why: That won't help. Your phone has to let people outside your contacts send too.
+  - question: On a bus, your phone shows that a stranger is sending you a photo. What do you do?
+    answers:
+      - text: I decline and accept nothing.
+        right: true
+        why: Don't accept anything from strangers. Let everyone send only for a short while, and only when you need to.
+      - text: I accept – it might be something important.
+        why: Strangers send nasty pictures this way. Decline.
+      - text: I accept and show it to others.
+        why: You don't know what's in it. Decline, and let only your contacts send to you.

@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 479 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Per vaizdo skambutį pašnekovas mato tik juodą langelį. Ką patikrinate pirmiausia?
+    answers:
+      - text: Ar kamera neuždengta dangteliu.
+        right: true
+        why: Tai dažniausia priežastis.
+      - text: Ar įkrautas akumuliatorius.
+        why: Ne. Akumuliatorius kameros vaizdo nepakeičia.
+      - text: Ar gerai girdėti garsas.
+        why: Ne. Garsas su kamera nesusijęs.
+  - question: Dangtelio nėra, o klaviatūroje yra klavišas su perbraukta kamera. Ką darote?
+    answers:
+      - text: Paspaudžiu jį.
+        right: true
+        why: Tas klavišas įjungia ir išjungia kamerą.
+      - text: Nešu kompiuterį į taisyklą.
+        why: Per anksti. Pirmiausia paspauskite klavišą.
+      - text: Perku atskirą kamerą.
+        why: Nereikia. Pirmiausia paspauskite klavišą.
+  - question: Naujo kompiuterio kamera rodo neryškų vaizdą. Kas gali būti?
+    answers:
+      - text: Ant kameros liko apsauginė plėvelė.
+        right: true
+        why: Nuimkite ją, ir vaizdas bus ryškus.
+      - text: Kamera sugedusi ir ją reikia keisti.
+        why: Neskubėkite. Pirmiausia patikrinkite, ar ant jos nėra plėvelės.
+      - text: Per lėtas internetas.
+        why: Ne visada. Naujo kompiuterio kamerą dažnai dengia plėvelė.

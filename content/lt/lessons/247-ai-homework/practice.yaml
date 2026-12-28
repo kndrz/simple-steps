@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 247 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Norite, kad DI padėtų vaikui, bet užduoties už jį neatliktų. Kurį prašymą rinktis?
+    answers:
+      - text: „Išspręsk šią užduotį.“
+        why: DI parašys atsakymą, o vaikas nieko neišmoks.
+      - text: „Neduok atsakymo. Paaiškink po žingsnį.“
+        right: true
+        why: DI ves vaiką po žingsnį, o atsakymą jis ras pats.
+      - text: „Parašyk tik atsakymą, be paaiškinimo.“
+        why: Taip vaikas nesupras, kaip spręsti.
+  - question: DI atsakymas nesutampa su atsakymu vadovėlio gale. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'
+    answers:
+      - text: Tikiu DI – vadovėlyje tikriausiai klaida.
+        why: DI suklysta dažniau nei vadovėlis, ypač skaičiuodamas.
+      - text: Dar kartą patikrinu arba klausiu mokytojo.
+        right: true
+        why: Taip sužinosite, kur klaida.
+      - text: Ištrinu vaiko atsakymą ir įrašau DI atsakymą.
+        why: Vaiko atsakymas gali būti teisingas. Pirmiausia patikrinkite.
+  - question: Ką galima parašyti DI apie vaiką?
+    answers:
+      - text: Klasę ir užduotį.
+        right: true
+        why: DI to užteks, kad paaiškintų tinkamu lygiu.
+      - text: Vardą, pavardę ir mokyklą.
+        why: To DI nereikia. Asmens duomenų nerašykite.
+      - text: Namų adresą.
+        why: To DI tikrai nereikia.

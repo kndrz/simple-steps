@@ -51,7 +51,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nusiųskite etiketės tekstą „ChatGPT“ ir palyginkite atsakymą su 1 žingsniu.
+      Nusiųskite etiketės tekstą „ChatGPT“ ir palyginkite atsakymą su pavyzdžiu 1 žingsnyje.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.

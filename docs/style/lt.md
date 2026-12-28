@@ -160,6 +160,9 @@ name that already reads in the right case stays as it is (*pasirinkite **Asmenin
 | type | įrašykite (into a field), parašykite (a message) | įveskite | |
 | choose | pasirinkite | išsirinkite | |
 
+*Spustelėti* goes like *turėti*: *spusteliu, spusteli, spustelime, spustelite*, never *spustelėju,
+spustelėja, spustelėjate*. The past and the participles keep *-ėj-*: *spustelėjau, spustelėjote, spustelėjus*.
+
 
 The banned words of these tables that a machine can find are in `locales/lt.json` › `meta.avoidWords`:
 `npm run lessons:check` fails a lesson that uses one (rule `glossary`). Add a word there when a review

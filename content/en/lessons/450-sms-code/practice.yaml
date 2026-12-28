@@ -1,0 +1,29 @@
+# Check questions for lesson 450 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You've been waiting for an SMS code for half a minute. What do you do?
+    answers:
+      - text: I wait another couple of minutes.
+        right: true
+        why: Text messages are sometimes late.
+      - text: I press “Send again” ten times.
+        why: No. Often only the newest code works; you'll get mixed up.
+      - text: I call the bank straight away.
+        why: No. Wait first; messages are sometimes late.
+  - question: You asked for the code twice, and two messages came. Which one do you take the code from?
+    answers:
+      - text: The newest one.
+        right: true
+        why: Often only the newest code works.
+      - text: The first one.
+        why: No. The older code often no longer works.
+      - text: Both, one after the other.
+        why: No. Enter just one, the newest.
+  - question: A “bank employee” calls and asks you to tell them the code you've just received. What do you do?
+    answers:
+      - text: I end the call and don't tell the code.
+        right: true
+        why: Real employees never ask for the code.
+      - text: I tell it; it's the bank calling, after all.
+        why: No. With the code, scammers get into your account.
+      - text: I tell only the first digits.
+        why: No. Don't tell a single digit.

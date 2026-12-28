@@ -42,6 +42,25 @@
   border-radius: var(--r-2);
   background: var(--sunken);
 }
+.try-noscript-chat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.try-noscript-chat p {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--card);
+  white-space: pre-line;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.try-noscript-chat .is-mine {
+  justify-self: end;
+  font-weight: 600;
+}
 
 /* ---- The frame ---- */
 .try-screen {
@@ -1098,6 +1117,13 @@
 .try-ai-note {
   color: var(--ink-soft);
 }
+.try-screen .try-chat-note {
+  margin: var(--s-2) 0 0;
+}
+/* An AI chat's answer: its lines as written (practice.yaml, reply:). */
+.try-reply {
+  white-space: pre-line;
+}
 .try-ai-box {
   display: grid;
   gap: var(--s-2);
@@ -1313,4 +1339,25 @@
   padding: 0.5rem;
   color: var(--ink-soft);
   font-size: 0.85em;
+}
+
+/* Windows high contrast drops backgrounds and shadows: the hint and a switch's state get lines and
+   system colours of their own. */
+@media (forced-colors: active) {
+  .try-part.is-hinted,
+  .try-field.is-typing.is-hinted {
+    outline: 0.3rem dashed Highlight;
+    outline-offset: 0.2rem;
+  }
+  .try-switch span {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  [data-switch='true'] .try-switch span {
+    background: HighlightText;
+  }
 }

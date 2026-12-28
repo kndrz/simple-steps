@@ -1,0 +1,29 @@
+# Check questions for lesson 399 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: An ad sells a pedigree puppy for 100, though others like it cost several times more. The seller offers to bring it. What do you do?
+    answers:
+      - text: Ask for a video call and pay nothing in advance.
+        right: true
+        why: A price that's too low is a common scam bait.
+      - text: Pay for delivery before others buy it.
+        why: Hurrying you is a scammer's trick.
+      - text: Send a photo of my ID card.
+        why: Don't send a photo like that to strangers.
+  - question: You paid for delivery. Now they ask for another 200 for insurance. What do you do?
+    answers:
+      - text: Pay; I've already paid so much.
+        why: The scammers will ask for more and more.
+      - text: Pay nothing more and call my bank.
+        right: true
+        why: It's a scam. The sooner you act, the better.
+      - text: Wait; maybe they'll bring the puppy anyway.
+        why: The puppy most likely doesn't exist.
+  - question: What shows that the seller is real?
+    answers:
+      - text: They sent lots of lovely photos.
+        why: Photos are easy to take from the internet.
+      - text: They answer very quickly.
+        why: Scammers answer quickly too.
+      - text: They show the animal on video or in person.
+        right: true
+        why: A scammer can't show the animal.

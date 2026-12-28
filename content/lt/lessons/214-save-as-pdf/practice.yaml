@@ -9,14 +9,14 @@ check:
         right: true
         why: Taip. Biliete parašyta, kur jį rodyti. Pasitikrinkite iš anksto, namie.
       - text: Atsispausdinu išsaugotą PDF failą.
-        why: Ne. Popierius – ta pati kopija, o biliete prašoma programėlės.
+        why: Popierius – ta pati kopija, o biliete prašoma programėlės.
   - question: Išsaugojote traukinio bilietą ir atidarėte failą. Ten, kur turėtų būti kodas, tuščia. Ką darote?
     image:
       src: media/shared/savepdf/ticket-plain.svg
       alt: 'Telefone atidarytas bilietas: traukinys, laikas ir vieta. Apačioje – tuščias punktyrinis kvadratas.'
     answers:
       - text: Palieku taip, nes laikas ir vieta matyti.
-        why: Ne. Kodas biliete yra ne šiaip sau, o faile jo trūksta.
+        why: Kodas biliete yra ne šiaip sau, o faile jo trūksta.
       - text: Failą pervadinu „Traukinio bilietas“.
         why: Taip failą lengviau rasti, bet kodas jame neatsiras.
       - text: Atidarau bilietą svetainėje ir išsaugau iš naujo.

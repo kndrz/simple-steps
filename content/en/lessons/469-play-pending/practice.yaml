@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 469 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: Why does the app wait in line in Google Play?
+    answers:
+      - text: Other apps are downloading.
+        right: true
+        why: Google Play downloads one at a time.
+      - text: The app isn't free.
+        why: No. A paid app shows a price instead of the Install button.
+      - text: The phone is too old.
+        why: No. Then the app wouldn't install at all.
+  - question: Where can you see what's updating right now?
+    answers:
+      - text: On the Manage apps & device line.
+        right: true
+        why: Press your picture or letter at the top right to find it.
+      - text: In the phone's Display settings.
+        why: No. Downloads show in Google Play.
+      - text: In the list of text messages.
+        why: No. Downloads show in Google Play.
+  - question: You waited, but the app is still waiting. What do you do?
+    answers:
+      - text: I restart the phone.
+        right: true
+        why: No luck? Check that the phone has free space.
+      - text: I download the app from another website.
+        why: No. Apps from other websites can be dangerous.
+      - text: I buy a new phone.
+        why: No. Restarting the phone is usually enough.

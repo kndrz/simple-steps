@@ -8,7 +8,8 @@
  * (when their steps tell it) comes first and says "You were here last time". Nothing more: no
  * jump, nothing stored.
  */
-import { onProgressChange, progressStore } from '../lib/progress';
+import { myDevices, onProgressChange, progressStore } from '../lib/progress';
+import { saidDevice } from '../lib/progress/my-device';
 import { parseVariants, viewHref } from '../lib/progress/devices';
 import { continueHref, lessonView, parseTicks } from '../lib/progress/state';
 import { initDetour } from './detour';
@@ -35,7 +36,8 @@ if (cover) {
   const choices = cover.querySelector<HTMLElement>('[data-device-choices]');
   const paint = () => {
     const p = progressStore().get().lessons[cover.dataset.cover!];
-    const lv = lessonView(p, facts, cover.dataset.device);
+    // The device they said they have counts as known: "Continue" opens the step, not this page again (my-device.ts › saidDevice).
+    const lv = lessonView(p, facts, cover.dataset.device, saidDevice(myDevices().get(progressStore().activeProfile().id)));
     const { status, view } = lv;
     if (go) {
       go.href = built.href;

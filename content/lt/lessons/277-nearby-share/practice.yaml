@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 277 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas sėdi šalia, o jūs norite jam nusiųsti 20 nuotraukų iš šventės. Kaip greičiausia?
+    image:
+      src: media/shared/nearby/two-phones.svg
+      alt: 'Du telefonai vienas šalia kito. Kairiajame – nuotrauka, dešiniajame – langas su ta pačia nuotrauka ir mėlynu mygtuku. Tarp jų – lankai.'
+    answers:
+      - text: Spartusis bendrinimas arba „AirDrop“.
+        right: true
+        why: Visos nuotraukos nueina iš karto ir visa kokybe.
+      - text: Po vieną pokalbių programėle.
+        why: Taip irgi veiks, bet ilgai. Be to, programėlė nuotraukas gali suspausti.
+      - text: El. paštu, keliais laiškais.
+        why: Prie laiško daug nuotraukų visa kokybe neprisegsite. Žmogui šalia greičiau nusiųsti tiesiai.
+  - question: Kaimynas nori jums nusiųsti nuotrauką, bet jo telefonas jūsiškio nemato. Ką darote?
+    answers:
+      - text: Leidžiu siųsti visiems dešimt minučių.
+        right: true
+        why: Jei kaimyno nėra jūsų kontaktuose, jo telefonas jūsiškio nemato, kol neleidžiate siųsti visiems.
+      - text: Duodu jam savo telefono PIN.
+        why: PIN niekam nesakykite. Užtenka leisti siųsti visiems dešimt minučių.
+      - text: Išjungiu ir vėl įjungiu telefoną.
+        why: Tai nepadės. Jūsų telefonas turi leisti siųsti ir tiems, kurių nėra kontaktuose.
+  - question: Autobuse telefonas rodo, kad nepažįstamasis jums siunčia nuotrauką. Ką darote?
+    answers:
+      - text: Atmetu ir nieko nepriimu.
+        right: true
+        why: Iš nepažįstamųjų nieko nepriimkite. Siųsti visiems leiskite tik trumpam ir tik tada, kai reikia.
+      - text: Priimu – gal kas svarbaus.
+        why: Nepažįstamieji taip siunčia nemalonius vaizdus. Atmeskite.
+      - text: Priimu ir parodau kitiems.
+        why: Nežinote, kas ten. Atmeskite, o siųsti leiskite tik kontaktams.

@@ -29,6 +29,12 @@ its source.
   words don't swap: someone who types "tausojimo" on an iPhone or a Samsung finds nothing.
 - **Ring and call volume.** Google's Lithuanian help calls both the ring slider and the in-call slider
   **Skambučio garsumas** (en: Ring volume, Call volume). Lesson 154 names the ring slider by its bell.
+- **Touchpad.** Microsoft's and Apple's Lithuanian help say **jutiklinis pultas** ("Jutiklinio pulto gestai",
+  [Windows touch gestures, lt](https://support.microsoft.com/lt-lt/windows/-windows-lietimo-gestai-a9d28305-4818-a5df-4e2b-e5590f850741);
+  "Jutiklinis pultas", [MacBook Air guide, lt](https://support.apple.com/lt-lt/guide/macbook-air/apdbd44531c5/2026/mac/26)).
+  Lessons say **jutiklinis pultas** in their own words. Never write "jutiklinė planšetė" (on this site a
+  planšetė is a tablet) or "jutiklinis kilimėlis" (a shop word), except when quoting a menu: the Windows
+  settings page is **Jutiklinė dalis**, and Chromebook's is **Žymeklis ir jutiklinė planšetė** (lesson 107).
 - **Contact.** Apple says **adresatas** (**Sukurti naują adresatą**, **Blokuoti adresatą**).
   Google says **kontaktas** (**Kurti naują kontaktą**). Samsung says **adresatas**.
 - **Alarm.** Google Clock's tab is **Signalas**. iPhone Clock's tab is **Žadintuvas**.
@@ -102,6 +108,7 @@ given so anyone can look it up again (`/api/ios/26/search?q=<key or text>&l=Lith
 | Wi-Fi | Wi-Fi | Settings | [Apple lt guide](https://support.apple.com/lt-lt/guide/iphone/iphd1cf4268/ios) | high |
 | Slaptažodžiai › Wi-Fi › Rodyti tinklo QR kodą · Bendrinti slaptažodį | Passwords › Wi-Fi › Show Network QR Code · Share Password | Passwords app (lesson 109) | [Apple lt guide iph96e6aa9bb](https://support.apple.com/lt-lt/guide/iphone/iph96e6aa9bb/ios), read 2026-12-26 | medium |
 | paieškos laukas (no word: a magnifier) | search field | Settings: at the bottom on iOS 27, at the top on iOS 26 (lesson 134) | [Apple lt guide iph079e1fe9d](https://support.apple.com/lt-lt/guide/iphone/iph079e1fe9d/ios) | medium |
+| Programos › Telefonas | Apps › Phone | Settings (lesson 121: your number is the top line) | [Apple lt guide iph6e5e72b79](https://support.apple.com/lt-lt/guide/iphone/iph6e5e72b79/ios) | high |
 | Gauti | Get | App Store, free app | AppStoreKit | high |
 | Atidaryti | Open | App Store, installed app | AppStoreKit | high |
 | Reklama | Ad | App Store, paid placement | AppStoreKit | high |
@@ -131,6 +138,7 @@ so a step teaches the Settings search (magnifier) and gives the word to type.
 | Šiukšliadėžė | Trash | Settings › Storage | AOSP `storage_trash` | high |
 | Išvalyti šiukšliadėžę | Empty trash | Trash dialog | AOSP `storage_trash_dialog_confirm` | high |
 | Programos | Apps | Settings | AOSP `apps_dashboard_title` | high |
+| Apie telefoną · SIM būsena | About phone · SIM status | Settings, at the bottom of the list (lesson 121: your number) | [Pixel help 10402530](https://support.google.com/pixelphone/answer/10402530?hl=lt) | high |
 | Pašalinti | Uninstall | app page | AOSP `uninstall_text`; [Play help 13627402](https://support.google.com/googleplay/answer/13627402?hl=lt) | high |
 | Akumuliatorius | Battery | Settings | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) | high |
 | Akumuliatoriaus tausojimo priemonė | Battery Saver | Settings › Battery | [help 7664692](https://support.google.com/android/answer/7664692?hl=lt) (Android 13+) | high |
@@ -196,6 +204,7 @@ Windows and ChromeOS have Lithuanian menus; macOS has none, so lessons name a Ma
 |---|---|---|---|---|
 | Failai (the help page: „Failų programa“) · Mano failai · Atsisiuntimai | Files · My files · Downloads | ChromeOS, the Files app, opened from the launcher (lessons 53, 105) | [Chromebook help 1700055](https://support.google.com/chromebook/answer/1700055?hl=lt) (read 2026-12-26); the launcher's „Failai“ follows from „Failų programa“, not seen on a real screen | medium |
 | Šiukšliadėžė · Atkurti iš šiukšliadėžės · Perkelti į šiukšliadėžę | Trash · Restore from trash · Move to trash | ChromeOS, the Files app (lesson 105) | the same page | medium |
+| Nustatymai › Apie telefoną | Settings › About phone | Settings (lesson 121: your number) | [Samsung lt, 2021-04-29](https://www.samsung.com/lt/support/mobile-devices/kaip-patikrinti-kokia-android-versija-veikia-mano-irenginyje/) | medium (old page) |
 
 ## Websites (Lithuanian)
 
@@ -271,6 +280,7 @@ row.
 |---|---|---|
 | Samsung Clock: the save key after setting an alarm ("Išsaugoti"?) | Samsung | No Lithuanian Samsung help page for the phone's Clock (searched 2026-12-25). |
 | Samsung Contacts: the save key ("Įrašyti" or "Išsaugoti"?) | Samsung | No Lithuanian Samsung page shows adding a contact (searched 2026-12-25). A reviewer recalls "Įrašyti" (low). |
+| iPhone Settings › Apps › Phone: the top line with your own number ("My Number" in English) | iPhone | No Lithuanian source found (searched 2026-12-26). Lesson 121 shows the place, not the word. |
 | Samsung's quick-panel tile for power saving | Samsung | The setting is "Energijos taupymas"; no page names the tile itself. |
 | Samsung's quick-panel tile for airplane mode ("Lėktuvo režimas"?) | Samsung | The status icon is "Lėktuvo režimas įjungtas"; no page names the tile. Lesson 124 names it from Google's help. |
 | Flashlight tile on a Pixel ("Žibintuvėlis"?) | Pixel | Not looked up in AOSP SystemUI yet. Samsung's word is checked. |

@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 497 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Gaunate el. laišką: „Muzikos prenumerata sustabdyta, mokėjimas nepavyko“ su mygtuku „Atnaujinti“. Ką darote?'
+    answers:
+      - text: Spaudžiu mygtuką – muzikos klausau kasdien.
+        why: Mygtukas gali vesti į netikrą puslapį.
+      - text: Atidarau muzikos programėlę ir patikrinu paskyrą.
+        right: true
+        why: Tikrą mokėjimo būseną matysite ten.
+      - text: Atsakau į laišką ir klausiu, kas nutiko.
+        why: Nereikia. Atsakymas parodo sukčiams, kad adresas tikras.
+  - question: Programėlėje matote, kad prenumerata galioja. Ką darote su žinute?
+    image:
+      src: media/shared/payscam/check.svg
+      alt: 'Du telefonai: kairėje – programėlės piktograma, dešinėje – paskyros puslapis su žalia varnele.'
+    answers:
+      - text: Ištrinu ją.
+        right: true
+        why: Žinutė buvo netikra.
+      - text: Vis tiek spaudžiu nuorodą ir įrašau kortelės duomenis.
+        why: Puslapis netikras, o paslauga ir taip veikia.
+      - text: Atšaukiu prenumeratą, kad būtų ramiau.
+        why: Nebūtina. Paslauga veikia, o žinutė – sukčių.
+  - question: Puslapyje įrašėte kortelės numerį, o bankas atsiuntė kodą mokėjimui patvirtinti. Ką darote?
+    answers:
+      - text: Įrašau kodą – to prašo puslapis.
+        why: Kodu patvirtintumėte sukčių mokėjimą.
+      - text: Kodo neįrašau ir skambinu bankui.
+        right: true
+        why: Paprašykite užblokuoti kortelę.
+      - text: Laukiu – gal nieko neatsitiks.
+        why: Kortelės duomenys jau pas sukčius. Skambinkite bankui.

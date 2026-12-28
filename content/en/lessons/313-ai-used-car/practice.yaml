@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 313 (docs/LESSONS.md): every question gives a new example.
+# Translated from the Lithuanian practice; keep the order of the answers and right:.
+check:
+  - question: The AI suggested a list of questions. Can you buy the car now?
+    answers:
+      - text: Yes; the AI has checked everything.
+        why: The AI hasn't seen the car. Only a mechanic can check it.
+      - text: No; I take it to a garage first.
+        right: true
+        why: A mechanic notices what neither the AI nor you can see.
+      - text: Yes, if the seller answered every question.
+        why: The seller may not tell the truth. Have it checked at a garage.
+  - question: What is worth writing to the AI?
+    answers:
+      - text: The seller's name and phone number.
+        why: The AI doesn't need them. The car's facts are enough.
+      - text: The year, mileage, fuel and price from the ad.
+        right: true
+        why: From these, the AI suggests questions.
+      - text: My bank account number.
+        why: The AI doesn't need it; the car's facts are enough.
+  - question: The AI uses a word you don't understand. What do you do?
+    answers:
+      - text: I ask it to explain simply.
+        right: true
+        why: The AI will explain in other words.
+      - text: I skip it; maybe it doesn't matter.
+        why: It may matter. Ask the AI to explain.
+      - text: I close the chat.
+        why: No need. Ask it to explain simply.

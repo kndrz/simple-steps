@@ -1,0 +1,30 @@
+# Check yourself for lesson 275 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: Which sentence will convince your manager most?
+    answers:
+      - text: '“The firm next door pays more.”'
+        why: Comparing with others won't convince anyone. Talk about your own work.
+      - text: '“This year I took on three new clients.”'
+        right: true
+        why: A specific result is the best argument.
+      - text: '“I really need the money.”'
+        why: A manager pays for work, not for needs. Say what you've achieved.
+  - question: What's worth telling the AI as you prepare for the talk?
+    answers:
+      - text: What I do and what I've achieved this year.
+        right: true
+        why: From that, the AI will put together your arguments.
+      - text: My company's name and my manager's name.
+        why: No need; the AI only needs to know what you do and what you've achieved.
+      - text: My ID number, so the AI knows who I am.
+        why: Never give the AI your ID number. Telling it about your work is enough.
+  - question: In the rehearsal, the AI, as your manager, said “not now”. What do you do?
+    answers:
+      - text: I close the chat; my manager won't agree anyway.
+        why: That's exactly what you're rehearsing for. Try answering.
+      - text: I try answering, then ask how I could have done better.
+        right: true
+        why: That way, in the real talk you'll already know what to say.
+      - text: I start again until the AI finally says “yes”.
+        why: A real manager may say “not now” too. Rehearse your answer.

@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 370 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want to show your family a concert from YouTube on the TV. What do you check first?
+    answers:
+      - text: Whether you have a cable for the phone.
+        why: No need. The video goes over Wi-Fi, without a cable.
+      - text: Whether the phone and the TV are on the same Wi-Fi.
+        right: true
+        why: Otherwise the phone won't find the TV.
+      - text: Whether the phone is fully charged.
+        why: Not needed. The phone only tells the TV what to play.
+  - question: While a video plays on the TV, a message arrives on your phone. Will everyone see it?
+    answers:
+      - text: Yes, the message appears on the TV.
+        why: That happens when you show the whole phone screen.
+      - text: Yes, if the phone isn't locked.
+        why: When you send a video, the TV doesn't show the phone's screen.
+      - text: No, the TV shows only the video.
+        right: true
+        why: Only the video goes to the TV, not the phone's screen.
+  - question: Others want to watch their own show on the TV. How do you bring the video back to the phone?
+    answers:
+      - text: I press the Cast sign and pick the phone in the list.
+        right: true
+        why: The video comes back to the phone.
+      - text: I pull the TV's plug out of the socket.
+        why: No need. The Cast sign on the phone is enough.
+      - text: I delete the YouTube app.
+        why: You'll still need the app.

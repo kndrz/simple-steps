@@ -1,0 +1,33 @@
+# Check yourself for lesson 380 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You got a plane ticket for next month. How do you find it fast on the day you fly?
+    answers:
+      - text: I mark the email with a star.
+        right: true
+        why: On the day you fly, open “Starred” – the ticket is there.
+      - text: I forward it to myself again.
+        why: Then you have two identical emails, and both sink under new mail.
+      - text: I leave it – I'll find it somehow.
+        why: Plenty of mail comes in a month. A star saves you time.
+  - question: Where do you find all your starred emails?
+    image:
+      src: media/shared/star/star-phone.svg
+      alt: 'A phone with an email open in Gmail. 1, at the top right next to the subject, a yellow star, outlined.'
+    answers:
+      - text: Under “Starred” in the menu.
+        right: true
+        why: Only the marked emails are there.
+      - text: Under “Spam” in the menu.
+        why: No – that's where suspicious emails go.
+      - text: Under “Bin” in the menu.
+        why: No – that's where deleted emails go.
+  - question: The trip is over and you don't need the ticket any more. What do you do with the star?
+    answers:
+      - text: I press it again.
+        right: true
+        why: The star goes out, and the email stays.
+      - text: I delete the email, or the star won't go.
+        why: No need – pressing the star is enough.
+      - text: Nothing – a star can't be removed.
+        why: It can – press it again.

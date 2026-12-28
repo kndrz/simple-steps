@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/alerts/alert-check.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    tip: „Android“ telefonas gali paklausti pats – „Ar ką tik prisijungėte?“ Atsakykite ten pat. Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.
+    tip: '„Android“ telefonas gali paklausti pats: „Ar ką tik prisijungėte?“ Atsakykite ten pat. Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį.'
   - title: Patikrinkite paskyroje
     kind: do
     only: [windows, mac, chromebook]
@@ -61,6 +61,6 @@ steps:
     image:
       src: media/shared/alerts/alert-check-computer.svg
       alt: 'Du naršyklės langai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
-    tip: Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats – „Ar ką tik prisijungėte?“ Atsakykite ten pat.
+    tip: 'Prisijungimo, apie kurį rašoma laiške, paskyroje nėra? Vadinasi, laiškas netikras – ištrinkite jį. Jei turite „Android“ telefoną, jis gali paklausti pats: „Ar ką tik prisijungėte?“ Atsakykite ten pat.'
 ---
 Naują slaptažodį sukurkite taip, kaip rodo pamoka „Saugūs slaptažodžiai“. Įjunkite ir patvirtinimą dviem veiksmais, kaip rodo pamoka „Apsaugokite el. paštą telefonu“.

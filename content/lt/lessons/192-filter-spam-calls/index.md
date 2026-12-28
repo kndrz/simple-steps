@@ -36,7 +36,7 @@ uses: [save-contact]
 skills: {filter-calls: Įjungti šlamšto skambučių filtrą}
 platforms: [android, iphone]
 short:
-  - "Pirmiausia išsaugokite svarbius numerius: registratūros, kurjerio, darbdavio. Išsaugotų numerių filtras neliečia."
+  - "Pirmiausia išsaugokite svarbius numerius: registratūros, kurjerio, darbdavio. Filtras išsaugotų numerių neliečia."
   - „Android“ telefone programėlėje **Telefonas** paspauskite ⋮ › **Nustatymai** › **Skambintojo ID ir šlamštas** ir įjunkite jungiklį **Filtruoti šlamšto skambučius**.
   - „iPhone“ telefone nustatymuose paspauskite **Programos** › **Telefonas** › **Tikrinti nežinomus skambintojus** ir pasirinkite **Nutildyti**.
   - Atsijotas skambutis gali nesuskambėti, ir pranešimo apie jį gali nebūti, todėl kartais peržiūrėkite skambučių sąrašą.

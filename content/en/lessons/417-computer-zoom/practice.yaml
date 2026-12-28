@@ -1,0 +1,33 @@
+# Check yourself for lesson 417 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The computer screen suddenly looks like this, and the picture follows the mouse. What happened?
+    image:
+      src: media/shared/pczoom/zoomed.svg
+      alt: 'A laptop whose screen shows only a greatly enlarged part of a window: thick lines are cut off at the edge, and the mouse pointer is big.'
+    answers:
+      - text: Screen zoom came on.
+        right: true
+        why: Two or three keys turn it off.
+      - text: The screen broke.
+        why: The screen is fine. It only shows an enlarged picture.
+      - text: The resolution changed.
+        why: A new resolution doesn't make the picture follow the mouse. That's zoom.
+  - question: On a Windows computer, Magnifier came on. How do you close it?
+    answers:
+      - text: The Windows key and Esc.
+        right: true
+        why: This combination closes Magnifier at once.
+      - text: The Windows key and plus.
+        why: Plus makes the picture even bigger.
+      - text: Ctrl, Alt and Delete.
+        why: This combination opens another menu. It doesn't turn off zoom.
+  - question: Only one website got bigger, and the taskbar and other windows look the same. What is it?
+    answers:
+      - text: The page size changed.
+        right: true
+        why: It's a browser setting. Ctrl and zero set it back (Cmd and zero on a Mac).
+      - text: Screen zoom came on.
+        why: Zoom would enlarge the whole screen, not one website.
+      - text: The website broke.
+        why: The website is fine. Only its size in the browser changed.

@@ -1,0 +1,33 @@
+# Check yourself for lesson 242 (docs/LESSONS.md): every question is a new situation.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've joined the computer and the TV with an HDMI cable, but the TV still shows the usual channel. What do you do?
+    answers:
+      - text: I choose HDMI with the remote.
+        right: true
+        why: The TV shows what comes down the cable.
+      - text: I restart the computer.
+        why: That won't help. Choose HDMI on the TV.
+      - text: I buy a new cable.
+        why: No need. First choose HDMI with the remote.
+  - question: The TV shows only the computer's desktop background, not the film you opened. What do you do?
+    image:
+      src: media/shared/hdmi/hdmi-windows.svg
+      alt: 'A screen. At the bottom right, a panel with four tiles. 1: the second tile, with two identical screens, is ringed.'
+    answers:
+      - text: I turn the TV off.
+        why: No need. Just choose the same picture on both screens.
+      - text: I choose the same picture on both screens.
+        right: true
+        why: On Windows “Duplicate”, on a Mac “Mirror”. The TV shows the same as the computer.
+      - text: I wait for the film to appear.
+        why: It won't. The TV is working as a second screen; choose the same picture.
+  - question: There's a picture on the TV, but the sound comes from the computer. What do you do?
+    answers:
+      - text: I turn up the computer.
+        why: The sound will still come from the computer.
+      - text: I pull out the cable.
+        why: Then the picture goes too.
+      - text: In the sound panel, I choose the TV.
+        right: true
+        why: The sound comes from the TV.

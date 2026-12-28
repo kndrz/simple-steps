@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 311 (docs/LESSONS.md): every question gives a new example.
+# Translated from the Lithuanian practice; keep the order of the answers and right:.
+check:
+  - question: A voting page asks you to scan a QR code in the WhatsApp app. What do you do?
+    answers:
+      - text: I scan it; it's only a vote.
+        why: That links the scammers' computer to your WhatsApp.
+      - text: I close the page.
+        right: true
+        why: Voting never needs you to scan anything.
+      - text: I scan it, then delete the message.
+        why: Deleting the message leaves the scammers' device linked.
+  - question: A friend asks you to vote for their son. How do you check they really wrote?
+    answers:
+      - text: I write to them in the same chat.
+        why: The scammers will answer; they control that account.
+      - text: I call them with an ordinary call.
+        right: true
+        why: An ordinary call reaches your friend, not the scammers.
+      - text: I check the message has no mistakes.
+        why: Scammers write without mistakes too. It proves nothing.
+  - question: You've already typed the code. Where do you check that no strange device is linked to your WhatsApp?
+    answers:
+      - text: In the phone's Wi-Fi settings.
+        why: There you'll see networks, not WhatsApp devices.
+      - text: In the chat with your friend.
+        why: Linked devices aren't there. Look under “Linked devices”.
+      - text: Under “Linked devices”.
+        right: true
+        why: Press a device you don't know and log it out.

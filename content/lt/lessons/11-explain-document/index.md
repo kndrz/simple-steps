@@ -101,10 +101,11 @@ steps:
     tip: 'Telefone įklijuosite taip: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Parodykite savo sutartį
     kind: do
+    sensitive: true
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Uždenkite vardus ir asmens kodą. Nufotografuokite dalis apie kainą, terminą ir nutraukimą.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukos** (2). Įklijuokite klausimą ir spauskite rodyklę.
     image:
@@ -114,10 +115,11 @@ steps:
     tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do
+    sensitive: true
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite dalis apie kainą, terminą ir nutraukimą, be vardų ir asmens kodo.
+      Uždenkite vardus ir asmens kodą. Nufotografuokite dalis apie kainą, terminą ir nutraukimą.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
     there: Ten spauskite **+** (1), tada **Nuotraukų biblioteka** (2). Įklijuokite klausimą ir spauskite rodyklę.
     image:
@@ -127,6 +129,7 @@ steps:
     tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

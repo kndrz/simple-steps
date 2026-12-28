@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 479 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: In a video call, the other person sees only a black box. What do you check first?
+    answers:
+      - text: Whether a cover hides the camera.
+        right: true
+        why: It's the most common cause.
+      - text: Whether the battery is charged.
+        why: No. The battery doesn't change the camera picture.
+      - text: Whether the sound is clear.
+        why: No. The sound has nothing to do with the camera.
+  - question: There's no cover, but the keyboard has a key with a crossed-out camera. What do you do?
+    answers:
+      - text: I press it.
+        right: true
+        why: That key turns the camera on and off.
+      - text: I take the computer to a repair shop.
+        why: Too soon. Press the key first.
+      - text: I buy a separate camera.
+        why: No need. Press the key first.
+  - question: The camera of a new computer shows a blurry picture. What could it be?
+    answers:
+      - text: A protective film is still on the camera.
+        right: true
+        why: Peel it off, and the picture will be sharp.
+      - text: The camera is broken and needs replacing.
+        why: Don't rush. First check for a film on it.
+      - text: The internet is too slow.
+        why: Not always. A new computer's camera is often covered with film.

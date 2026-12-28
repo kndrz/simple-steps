@@ -1,0 +1,33 @@
+# Practice for lesson 247 (docs/LESSONS.md): each question is a new situation. The AI's words are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want the AI to help the child but not do the task for them. Which request do you pick?
+    answers:
+      - text: “Solve this task.”
+        why: The AI writes the answer, and the child learns nothing.
+      - text: “Don't give the answer. Explain step by step.”
+        right: true
+        why: The AI leads the child step by step, and they find the answer themselves.
+      - text: “Give only the answer, no explanation.”
+        why: Then the child won't see how to solve it.
+  - question: The AI's answer doesn't match the one at the back of the textbook. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer below it. On the right, the answer enlarged and ringed.'
+    answers:
+      - text: Trust the AI; the textbook must be wrong.
+        why: The AI makes mistakes more often than the textbook, especially with sums.
+      - text: Check it again, or ask the teacher.
+        right: true
+        why: That way you find out where the mistake is.
+      - text: Rub out the child's answer and copy the AI's.
+        why: The child's answer may be right. Check first.
+  - question: What can you tell the AI about the child?
+    answers:
+      - text: The school year and the task.
+        right: true
+        why: That's enough for the AI to explain at the right level.
+      - text: Their full name and school.
+        why: The AI doesn't need that. Leave out personal details.
+      - text: Your home address.
+        why: The AI certainly doesn't need that.

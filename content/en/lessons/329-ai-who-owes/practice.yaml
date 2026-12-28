@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 329 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'Three of you had lunch for 90. Jo paid the whole bill. How much should the other two send Jo?'
+    answers:
+      - text: 30 each.
+        right: true
+        why: 90 divided by 3 is 30. Jo has already paid their own share.
+      - text: 45 each.
+        why: Then Jo would get all 90 back and pay nothing for their own lunch.
+      - text: 90 each.
+        why: That's what you all spent together, not each.
+  - question: 'AI says: “Each person''s share is 120.” The calculator shows 110. What do you do?'
+    image:
+      src: media/shared/materials/calc.svg
+      alt: 'A phone calculator. At the top, a grey line of the sum typed in, and under it the answer.'
+    answers:
+      - text: Trust the calculator and tell AI.
+        right: true
+        why: AI sometimes gets it wrong and sounds sure. Tell it what the calculator shows.
+      - text: Trust AI – it's quicker.
+        why: Quick isn't the same as right. A calculator won't slip if you typed it in right.
+      - text: Take the middle – 115.
+        why: That number means nothing. Only one is right.
+  - question: What do you give AI when you split costs?
+    answers:
+      - text: Names and who paid how much.
+        right: true
+        why: Names and amounts are enough. AI needs nothing more.
+      - text: Everyone's bank account numbers.
+        why: AI doesn't need them. Keep account numbers out of the chat.
+      - text: How much each person earns.
+        why: Not needed – you're splitting it equally.

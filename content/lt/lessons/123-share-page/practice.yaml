@@ -12,7 +12,7 @@ check:
         right: true
         why: Taip. Visos programėlės iš karto netelpa – perbraukite, ir pamatysite kitas.
       - text: Įsidiegiu iš parduotuvės dar vieną programėlę.
-        why: Ne. Ta, kurioje susirašinėjate, jau telefone – tik toliau.
+        why: Ta, kurioje susirašinėjate, jau telefone – tik toliau.
   - question: 'Sesė prašo: „Atsiųsk tą buto skelbimą.“ Ką siunčiate?'
     answers:
       - text: Ekrano kopiją su kaina.

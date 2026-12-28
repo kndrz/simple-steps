@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 438 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Naršyklė vietoj banko svetainės parodė tai, kas paveikslėlyje, ir rašo, kad laikrodis atsilieka. Ką darote?
+    image:
+      src: media/shared/clocktime/error.svg
+      alt: 'Nešiojamasis kompiuteris su naršykle. Vietoj svetainės – didelis raudonas laikrodžio ženklas, kelios teksto eilutės ir mėlynas mygtukas.'
+    answers:
+      - text: Įjungiu automatinį laiką kompiuteryje.
+        right: true
+        why: Kai laikrodis teisingas, svetainė vėl atsidarys.
+      - text: Įsidiegiu kitą naršyklę iš interneto.
+        why: Ir kita naršyklė patikrins tą patį laikrodį ir parodys tą pačią klaidą.
+      - text: Skambinu į banką ir diktuoju slaptažodį.
+        why: Slaptažodžio nesakykite niekam – kaltas tik kompiuterio laikrodis.
+  - question: Kompiuteris rodo 7:10, o tikrasis laikas – 8:10. Ką verta įjungti?
+    answers:
+      - text: Automatinę laiko juostą.
+        right: true
+        why: Kai skiriasi lygiai valanda, dažniausiai kalta laiko juosta.
+      - text: Lėktuvo režimą kompiuteryje.
+        why: Lėktuvo režimas atjungia ryšį, bet laiko nepataiso.
+      - text: Tamsų režimą.
+        why: Tamsus režimas keičia tik spalvas, o ne laiką.
+  - question: Kodėl geriau įjungti automatinį laiką, o ne nustatyti jį ranka?
+    answers:
+      - text: Kompiuteris pats rodys tikslų laiką.
+        right: true
+        why: Jis laiką ima iš interneto ir pats jį pataiso, jei laikrodis pradeda skubėti ar atsilikti.
+      - text: Taip ilgiau laikys akumuliatorius.
+        why: Akumuliatoriaus tai beveik nepaveikia – svarbu tikslus laikas.
+      - text: Taip kompiuteris veiks greičiau.
+        why: Greičio tai nepakeičia – tiesiog laikas bus teisingas.

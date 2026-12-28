@@ -134,7 +134,7 @@ steps:
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Du telefonai su tuo pačiu pokalbiu. 1 – laukelio gale apibrėžtas paveikslėlio ženklas. 2 – po pridėtu gėlių paveikslėliu apibrėžtas parašytas tekstas. 3 – siuntimo rodyklė.'
-    tip: Paveikslėlio ženklo nėra? Paspauskite pliusą ar sąvaržėlę. Naujojo paveikslėlio nematyti? Ieškokite tarp atsisiuntimų. Paveikslėlis išsisiuntė iš karto? Sveikinimą parašykite kita žinute.
+    tip: Paveikslėlio ženklo nėra? Paspauskite pliusą ar sąvaržėlę. Naujojo paveikslėlio nematyti? Ieškokite tarp atsisiuntimų. Paveikslėlis išsiųstas iš karto? Sveikinimą parašykite kita žinute.
   - title: Nusiųskite su savo sveikinimu
     kind: do
     only: [windows, mac, chromebook]

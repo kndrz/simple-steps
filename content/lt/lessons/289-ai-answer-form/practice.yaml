@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 289 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI atsakė ilgu tekstu, o jums reikia tik esmės. Ką rašote?
+    image:
+      src: media/shared/aianswer/short.svg
+      alt: 'Kairėje – didelis debesėlis su daug teksto eilučių. Rodyklė į dešinę – mažas debesėlis su trimis eilutėmis ir žalia varnele.'
+    answers:
+      - text: „Trumpiau – trimis sakiniais.“
+        right: true
+        why: Pasakėte, kokio ilgio atsakymo reikia, ir DI jį sutrumpins.
+      - text: Tą patį klausimą užduodu dar kartą.
+        why: Atsakymas gali vėl būti ilgas. Pasakykite, ko norite.
+      - text: Uždarau – DI man netinka.
+        why: Užtenka vieno prašymo, ir atsakymas pasikeis.
+  - question: Norite instrukcijos, kurią būtų lengva sekti darant. Ko paprašote?
+    answers:
+      - text: „Atsakyk sunumeruotais žingsniais.“
+        right: true
+        why: Žingsnius lengva sekti po vieną ir nepasimesti.
+      - text: „Parašyk kuo išsamiau.“
+        why: Gausite ilgą tekstą. Žingsnius sekti lengviau.
+      - text: „Parašyk gražiai.“
+        why: DI nesupras, ko tiksliai reikia. Pasakykite formą – žingsniais.
+  - question: Atsakyme daug angliškų žodžių, kurių nesuprantate. Ką darote?
+    answers:
+      - text: 'Parašau: „Be angliškų žodžių.“'
+        right: true
+        why: DI perrašys taip, kad suprastumėte.
+      - text: Kiekvieną žodį susirandu žodyne internete.
+        why: Galima, bet ilgai. Paprašykite DI pasakyti paprasčiau.
+      - text: Nieko – daugmaž vis tiek suprasiu.
+        why: Darant ką nors svarbaus, daugmaž gali neužtekti. Paprašykite paprasčiau.

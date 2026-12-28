@@ -71,7 +71,7 @@ steps:
       src: media/shared/email/email-attach-phone.svg
       alt: 'Telefonas su nauju laišku ir apačioje atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje apibrėžta sąvaržėlė, 2 – meniu apibrėžta pirmoji eilutė su paveikslėliu.'
       marked: [Pridėti, Nuotraukos]
-    tip: Dokumentas – ne nuotrauka? Vietoj „Nuotraukos“ pasirinkite „Failai“. Telefonas klausia, ar leisti „Gmail“ matyti nuotraukas? Leiskite.
+    tip: Dokumentas – ne nuotrauka? Vietoj eilutės „Nuotraukos“ pasirinkite „Failai“. Telefonas klausia, ar leisti „Gmail“ matyti nuotraukas? Leiskite.
   - title: Pridėkite nuotrauką
     kind: do
     only: [windows, mac, chromebook]
@@ -108,6 +108,7 @@ steps:
     tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresas eilutėje „Kam“ įrašytas be klaidų.
   - title: Dabar – tikras dokumentas
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: |
@@ -121,6 +122,7 @@ steps:
     tip: Adresą gavote žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
   - title: Dabar – tikras dokumentas
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: |
       Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik eilutėje „Kam“ įrašykite gavėjo adresą. Eilutėje „Tema“ parašykite, ką siunčiate, pavyzdžiui, „Sąskaita“.

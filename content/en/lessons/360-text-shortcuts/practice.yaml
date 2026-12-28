@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 360 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Which text is worth saving with a shortcut?
+    answers:
+      - text: An address you type often.
+        right: true
+        why: Type a few letters, and the keyboard offers the whole address.
+      - text: Your bank card number.
+        why: The keyboard would offer it anywhere – to other eyes too.
+      - text: Your email password.
+        why: Don't keep a password in the keyboard.
+  - question: You made the shortcut “adr”. You type it in a chat, but the whole address doesn't show. What do you check?
+    image:
+      src: media/shared/textshort/idea.svg
+      alt: 'A phone shows a chat and the keyboard. Three letters are typed in the box; above the keyboard, a suggestion with a long text on blue.'
+    answers:
+      - text: That I typed the shortcut exactly.
+        right: true
+        why: The shortcut has to match letter for letter – as you saved it.
+      - text: That the internet is on.
+        why: A shortcut doesn't need the internet – it's kept on the phone.
+      - text: That the other person has the same shortcut.
+        why: The other person needs nothing – the shortcut works on your phone.
+  - question: Which shortcut is best?
+    answers:
+      - text: A rare mix of letters, like “adr”.
+        right: true
+        why: Then the keyboard won't offer the address when you don't need it.
+      - text: A common word, like “hello”.
+        why: Then the address pops up every time you say hello.
+      - text: One letter, like “a”.
+        why: One letter turns up everywhere – the suggestion gets in the way.

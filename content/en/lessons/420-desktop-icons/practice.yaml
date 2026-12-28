@@ -1,0 +1,33 @@
+# Check yourself for lesson 420 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You switched on the computer, and the desktop looks like this. Where did your files go?
+    image:
+      src: media/shared/desktopicons/empty.svg
+      alt: 'A laptop whose desktop shows only the background and the taskbar, without a single icon.'
+    answers:
+      - text: Nowhere, the icons are only hidden.
+        right: true
+        why: You show them again in the desktop menu.
+      - text: The computer deleted them itself.
+        why: Nothing was deleted. The icons are only not shown.
+      - text: A computer virus stole them.
+        why: A virus has nothing to do with it. It's one desktop setting.
+  - question: Where do you find the line that shows the icons again?
+    answers:
+      - text: In the desktop menu, under “View”.
+        right: true
+        why: Right-click an empty part of the desktop.
+      - text: In the Recycle Bin, with deleted files.
+        why: The icons weren't deleted, so they aren't in the Recycle Bin.
+      - text: In the browser settings.
+        why: The browser doesn't control the desktop.
+  - question: All the icons are on the desktop, only one file is missing. Where do you look first?
+    answers:
+      - text: In the Recycle Bin.
+        right: true
+        why: Maybe the file was deleted. You can bring it back from the Recycle Bin.
+      - text: In the desktop menu.
+        why: The menu hides all the icons at once, not just one.
+      - text: On the taskbar.
+        why: It holds only programs, not files.

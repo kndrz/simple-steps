@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 446 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Paspaudėte „Spausdinti“, bet nieko neįvyko. Ką darote pirmiausia?
+    answers:
+      - text: Patikrinu, ar spausdintuvas įjungtas ir ar yra popieriaus.
+        right: true
+        why: Dažnai kalta būtent tai.
+      - text: Spaudžiu „Spausdinti“ dar penkis kartus.
+        why: Ne. Visi penki lapai lauks eilėje ir vėliau gali išlįsti iš karto.
+      - text: Iškart perku naują spausdintuvą.
+        why: Ne. Dažniausiai pakanka spausdintuvą paleisti iš naujo.
+  - question: Ištraukėte spausdintuvo laidą iš lizdo. Kiek palaukiate, kol jį įkišate?
+    answers:
+      - text: Apie 30 sekundžių.
+        right: true
+        why: Tada spausdintuvą įjunkite.
+      - text: Visą parą, kad gerai atvėstų.
+        why: Ne. Pakanka pusės minutės.
+      - text: Nė kiek – įkišu iškart.
+        why: Ne. Palaukite apie 30 sekundžių, kad spausdintuvas tikrai išsijungtų.
+  - question: Spausdinimo eilėje laukia trys seni dokumentai, o spausdintuvas tyli. Ką darote?
+    answers:
+      - text: Atšaukiu visus ir spausdinu dar kartą.
+        right: true
+        why: Užstrigę darbai neleidžia spausdinti naujų.
+      - text: Laukiu, kol jie išsispausdins patys.
+        why: Ne. Užstrigę darbai patys nepajudės.
+      - text: Siunčiu tą patį dokumentą dar kartą.
+        why: Ne. Jis tik atsistos eilės gale.

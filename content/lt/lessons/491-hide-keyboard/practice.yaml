@@ -1,0 +1,32 @@
+# „Pasitikrinkite“ 491 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Parašėte el. pašto adresą, o mygtuką „Prisijungti“ uždengė klaviatūra. Ką darote?
+    image:
+      src: media/shared/hidekb/form.svg
+      alt: Telefone – forma su dviem laukeliais, apačioje atidaryta klaviatūra.
+    answers:
+      - text: Paslepiu klaviatūrą ir paspaudžiu mygtuką.
+        right: true
+        why: Tai, ką parašėte, liks.
+      - text: Uždarau programėlę ir pradedu iš naujo.
+        why: Teks viską rašyti iš naujo – užtenka paslėpti klaviatūrą.
+      - text: Ištrinu adresą.
+        why: Mygtuką uždengė klaviatūra, ne adresas.
+  - question: Paslėpėte klaviatūrą. Ar liko tai, ką parašėte?
+    answers:
+      - text: Ne, viskas ištrinta.
+        why: Pasislėpė tik klaviatūra – tekstas liko.
+      - text: Taip, liko laukelyje.
+        right: true
+        why: Paslėpus klaviatūrą, nieko neištrinama.
+      - text: Ne, viskas išsiųsta.
+        why: Išsiunčiama tik tada, kai paspaudžiate mygtuką.
+  - question: Klaviatūrą paslėpėte, bet reikia pataisyti vieną raidę. Ką darote?
+    answers:
+      - text: Paleidžiu telefoną iš naujo.
+        why: Užtenka paspausti laukelį.
+      - text: Laukiu, kol klaviatūra atsiras pati.
+        why: Pati ji neatsiras – paspauskite laukelį.
+      - text: Paspaudžiu laukelį.
+        right: true
+        why: Klaviatūra vėl atsiras.

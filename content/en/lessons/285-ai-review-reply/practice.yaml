@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 285 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: A customer's review complains about the job but leaves out that they never paid. How do you reply in public?
+    answers:
+      - text: Say they owe you money, and how much.
+        why: A public argument about money puts other customers off. Talk to them about the debt directly.
+      - text: Calmly, with no blame, offering to talk.
+        right: true
+        why: Other customers see that you solve problems calmly.
+      - text: Reply as angrily as they wrote.
+        why: You'd look worse than the angry customer. Reply calmly.
+  - question: What shouldn't you give the AI when asking for a reply to a review?
+    answers:
+      - text: What the customer wrote and what happened.
+        why: That's exactly what the AI needs for a reply that fits.
+      - text: The customer's name and phone number.
+        right: true
+        why: The AI doesn't need them, and in the reply they'd be public.
+      - text: How long you want the reply to be.
+        why: That helps; a short reply reads better.
+  - question: A customer wrote a good review. Is it worth replying?
+    answers:
+      - text: No, you only reply to bad ones.
+        why: A short “Thank you” shows you value people.
+      - text: Yes; a short “Thank you” is enough.
+        right: true
+        why: Other customers see that you value people.
+      - text: Yes; tell them all about your work at length.
+        why: A long reply to thanks looks like an ad. “Thank you” is enough.

@@ -1,7 +1,7 @@
 /**
  * Ask after, never before (decision 010; docs/DESIGN.md, "Home"). With "save my progress" on, a
  * newcomer meets no offer to save by email on the way to a first lesson's end page: not on home,
- * the start question, the lesson's first page or any of its steps, practice and questions included. The offer
+ * the start question, "Before you start", the lesson's first page or any of its steps, practice and questions included. The offer
  * waits on My progress. (Without the backend there is no offer anywhere: nothing to test.)
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -33,6 +33,11 @@ test('a newcomer meets no offer to save by email before the end page of a first 
   }
   // "Start here", then on through the first lesson with its own keys, every step, to its end page.
   await page.locator('[data-start]').click();
+  // "Start here" opens "Before you start" first (2026-12-28), whose one key opens the first practice.
+  if (/\/welcome\/$/.test(new URL(page.url()).pathname)) {
+    seen.push(...(await offers(page)));
+    await page.locator('[data-welcome-go]').click();
+  }
   const lesson = new URL(page.url()).pathname.match(/\/lessons\/([^/]+)\//)?.[1];
   expect(lesson, `"Start here" opened ${page.url()}`).toBeTruthy();
   await page.goto(`lessons/${lesson}/`);

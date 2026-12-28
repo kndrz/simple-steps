@@ -4,12 +4,12 @@ check:
   - question: You were writing a complaint in Google Docs, and the power went out. What's left?
     answers:
       - text: Everything's gone because I didn't save; I'll write it again.
-        why: No. The document saves by itself while you type.
+        why: The document saves by itself while you type.
       - text: The text is still there, at docs.google.com.
         right: true
         why: Google Docs saves every change.
       - text: Only the title is left.
-        why: No. Everything you managed to type is still there.
+        why: Everything you managed to type is still there.
   - question: An office asks you to send the application as a file. Which do you pick?
     answers:
       - text: A screenshot.

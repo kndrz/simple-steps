@@ -1,0 +1,24 @@
+# „Pasitikrinkite“ 340 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Dešine ranka laikote telefoną, kaire – maišelį. Nykštys nesiekia kairiųjų raidžių. Prie kurio krašto glausti klaviatūrą?
+    answers:
+      - text: Prie dešinio.
+        right: true
+        why: Telefoną laikote dešine, todėl klaviatūrą glauskite dešinėn – nykštys pasieks visas raides.
+      - text: Prie kairio.
+        why: Tada raidės nuo nykščio nutols dar labiau.
+      - text: Prie viršutinio.
+        why: Klaviatūra glaudžiama tik į šoną – kairėn arba dešinėn.
+  - question: Klaviatūra prigludusi prie krašto, o jums vėl reikia plačios. Ką darote?
+    image:
+      src: media/shared/onehand/narrow.svg
+      alt: 'Telefone klaviatūra susiaurėjusi ir prigludusi prie dešinio krašto, kairėje – siaura tuščia juosta su dviem ženklais.'
+    answers:
+      - text: Spaudžiu ženklą tuščioje juostoje.
+        right: true
+        why: Ženklas tuščioje juostoje grąžina plačią klaviatūrą. „Android“ telefone – tas, kuris su dviem rodyklėmis.
+      - text: Paleidžiu telefoną iš naujo.
+        why: Nereikia – užtenka vieno paspaudimo.
+      - text: Ištrinu klaviatūros programėlę.
+        why: Ne – plačią klaviatūrą grąžina ženklas tuščioje juostoje.

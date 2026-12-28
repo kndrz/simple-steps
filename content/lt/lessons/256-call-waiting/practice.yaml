@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 256 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:. 3 klausimo „Baigti ir priimti“ – „iPhone“ mygtukas: imkite
+# jo vardą iš „Apple“ vadovo savo kalba (https://support.apple.com/<lang-country>/guide/iphone/iph3c9951d7/ios).
+check:
+  - question: Kalbate su klientu dėl rytojaus darbo. Pypteli – skambina vaiko mokykla. Ką darote?
+    image:
+      src: media/shared/callwait/beep.svg
+      alt: 'Telefonas, kuriuo kalbama. Ekrano viršuje – kito skambinančiojo juostelė su raudonu ir žaliu rageliais.'
+    answers:
+      - text: Atsiliepiu mokyklai, o pokalbį su klientu sulaikau.
+        right: true
+        why: Išgirsite mokyklą ir grįšite prie kliento, nė vieno nepraradę.
+      - text: Baigiu pokalbį su klientu ir atsiliepiu mokyklai.
+        why: Klientas liks nebaigęs pokalbio. Užtenka jį sulaikyti.
+      - text: Leidžiu mokyklai skambinti, kol nustos.
+        why: Gal kas nors skubaus. Atsiliepti galite ir neprarasdami kliento.
+  - question: Kalbate su mokykla, o pokalbis su klientu sulaikytas. Klientui reikia trumpai atsakyti, bet mokykla dar nebaigė. Ką darote?
+    answers:
+      - text: Paspaudžiu mygtuką su dviem rodyklėmis.
+        right: true
+        why: Dabar lauks mokykla, o jūs kalbėsite su klientu. Paskui vėl perjungsite.
+      - text: Paspaudžiu raudoną ragelį.
+        why: Taip baigtumėte pokalbį su mokykla, o jis dar nebaigtas.
+      - text: Iš naujo paskambinu klientui.
+        why: Jis ir taip laukia – užtenka perjungti.
+  - question: Kalbate svarbiu reikalu. Skambina nepažįstamas numeris. Ką darote?
+    answers:
+      - text: Nieko nespaudžiu, o vėliau, jei reikia, perskambinu.
+        right: true
+        why: Svarbus pokalbis nenutrūks, o praleistą skambutį rasite skambučių sąraše.
+      - text: Paspaudžiu „Baigti ir priimti“.
+        why: Svarbus pokalbis baigtųsi dėl nežinomo skambučio.
+      - text: Atsiliepiu, o svarbų pokalbį palieku ilgai laukti.
+        why: Ilgai laukdamas žmogus gali padėti ragelį. Nežinomam numeriui galite perskambinti vėliau.

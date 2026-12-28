@@ -4,7 +4,7 @@ status: published
 order: 358
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3f7f5c1dc545", practice: "2c136dac2f3c"}
+translatedFrom: {lang: lt, source: "f13a11aab860", practice: "9f88a93666c2"}
 unverified: "The phone's questions and the Windows Photos buttons are described from the English help; no one has seen the Lithuanian words on a real screen"
 title: Photos from your phone to a computer with a cable
 summary: Want to print your photos or look at them on a big screen? Copy them to the computer with a cable.

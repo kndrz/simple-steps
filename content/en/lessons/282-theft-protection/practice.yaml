@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 282 (docs/LESSONS.md): each question gives a new example.
+# Translated from the Lithuanian; keep the order of the answers and right:.
+check:
+  - question: The protection is on. In the street, someone snatches your unlocked Android phone and runs. What happens?
+    answers:
+      - text: The phone locks itself.
+        right: true
+        why: Only someone who knows your code can unlock it.
+      - text: The phone starts beeping loudly.
+        why: The protection locks the phone; it doesn't beep.
+      - text: The phone wipes everything at once.
+        why: It only locks; your data stays.
+  - question: A thief watched you type your code and stole your iPhone. Away from home, what can't they do without your face?
+    answers:
+      - text: Call another number.
+        why: They can still call. The protection guards passwords and your account.
+      - text: Open your saved passwords.
+        right: true
+        why: Without your face or finger, nobody sees them.
+      - text: See what time it is.
+        why: Anyone can see the clock. The protection guards passwords.
+  - question: On an Android phone, the “Theft Detection Lock” switch is grey and won't turn on. What does it mean?
+    answers:
+      - text: The phone is broken.
+        why: This phone just doesn't have this protection.
+      - text: You have to pay for the protection.
+        why: It's free, but not every phone has it.
+      - text: This phone doesn't have this protection.
+        right: true
+        why: Google's help says so too.

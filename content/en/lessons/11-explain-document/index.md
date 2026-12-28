@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "0dc1834a0ccc", practice: "0a427b8caf3e"}
+translatedFrom: {lang: lt, source: "e0487a87467f", practice: "0a427b8caf3e"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -103,6 +103,7 @@ steps:
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
   - title: Show your own contract
     kind: do
+    sensitive: true
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -116,6 +117,7 @@ steps:
     tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
     kind: do
+    sensitive: true
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -129,6 +131,7 @@ steps:
     tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

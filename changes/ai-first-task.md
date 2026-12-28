@@ -1,0 +1,3 @@
+section: Changed
+
+**The first task is a question to AI.** "Start here" now leads, through a short "What is AI?" page, to lesson 5's new step 1: a drawn AI chat with its question already written, where the learner presses Send and reads the answer (written in advance, and the screen says so). The typing lesson stays in the list. The `messages` practice screen takes `draft:`, `reply:` and `note:` for this. Forks: translate `welcome` in `locales/<lang>.json` and lesson 5's `practice.yaml`. When the practice ends, the answer stays in view and takes the focus; without JavaScript the question and answer show as text. "Continue" after a finished first shared step leads to the device question instead of the same task again.

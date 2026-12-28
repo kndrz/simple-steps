@@ -45,7 +45,7 @@ short:
   - Kol režimas įjungtas, ekrano viršuje matyti lėktuvas – skambučiai ir mobilusis internetas neveikia.
   - Nusileidę paspauskite tą patį mygtuką dar kartą – ryšys grįš.
 steps:
-  - title: Lėktuvas ruošiasi kilti
+  - title: Lėktuvas tuoj kils
     kind: read
     text: |
       Įgula prašo įjungti skrydžio režimą. Telefone jis vadinasi lėktuvo režimu.

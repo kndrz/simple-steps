@@ -5,14 +5,14 @@
 # - Asked live 2026-12-23 on chatgpt.com, signed out, in Lithuanian, on a phone-sized screen (360x640,
 #   Chromium set up as a phone, not a real phone): „Kaip pašalinti kalkes iš virdulio?“, then „Trumpiau.“,
 #   then „Ką pagaminti vakarienei iš bulvių ir kiaušinių?“. All three in one chat, no sign-in wall.
-#   Step 1 shows the first two answers, shortened: the first went on with a second way (vinegar) and
-#   advice; emojis dropped. ChatGPT answers with „tu“: kept, that is how it talks.
+#   The practice of step 1 (practice.yaml, reply:) shows the first answer, shortened to its citric-acid
+#   way and put in „Jūs“ (ChatGPT itself answers with „tu“). 2026-12-28: step 1 is that practice
+#   (practiceFirst; "Start here" opens it, decision 013) in place of the worked example.
 # - Read off the same page that day: a cookie window first, „Naudojame slapukus“, keys „Atmesti nebūtinus“ /
 #   „Priimti visus“ (the Open key names it); the box says „Klauskite „ChatGPT““; a microphone
 #   („Diktavimo pradžia“) shows while signed out (step 4 tip; dictation itself not tried); the send key
 #   is round, with an arrow; „Prisijungti“ at the top right; under the box „„ChatGPT“ yra DI ir gali klysti.“
-# - 2026-12-23, rewritten (See, Do, Your own, Test). A do step cannot carry an example (rule kind wants a
-#   picture, rule example refuses both), so the „Trumpiau“ turn of step 3 is shown in step 1.
+# - 2026-12-23, rewritten (See, Do, Your own, Test).
 # Every picture is a drawing of ChatGPT in a phone's browser, without its words (public/media/shared/chatgpt/).
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask the question once in your
 #   language, signed out, and use that answer, shortened.
@@ -25,10 +25,10 @@ title: Pirmasis klausimas dirbtiniam intelektui
 summary: Užduokite pirmąjį klausimą „ChatGPT“ paprastais žodžiais. Paskyros nereikia.
 minutes: 5
 recipe: how-to
-level: confident
+practiceFirst: true
+level: start
 ai-stage: ask
 teaches: [ask-ai]
-uses: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais.
@@ -46,34 +46,9 @@ explain:
     - Atsakymą sudeda iš to, ką prisimena. Kartais suklysta, bet kalba vis tiek užtikrintai.
     - Todėl tai, kas svarbu, pasitikrinkite ir kitur.
 steps:
-  - title: 'Pažiūrėkite: klausimas ir atsakymas'
-    kind: read
-    text: Klauskite paprastais žodžiais, kaip žmogaus. Atsakymas per ilgas? Parašykite „Trumpiau“.
-    example:
-      app: ChatGPT
-      turns:
-        - me: Kaip pašalinti kalkes iš virdulio?
-        - ai: |
-            Kalkes iš virdulio lengvai pašalinsi naudodamas actą arba citrinos rūgštį. Štai du veiksmingi būdai:
-
-            **1. Su citrinos rūgštimi**
-
-            - Įpilk į virdulį apie 0,5–1 l vandens.
-            - Įberk 1–2 valgomuosius šaukštus citrinos rūgšties.
-            - Užvirink vandenį.
-            - Palik 15–20 minučių.
-            - Išpilk vandenį ir gerai išskalauk virdulį.
-            - Dar kartą užvirink švarų vandenį ir jį išpilk.
-
-            **2. Su actu** …
-        - me: Trumpiau.
-        - ai: |
-            Į virdulį įpilk 1 litrą vandens, įberk 1–2 šaukštus citrinos rūgšties.
-
-            1. Užvirink.
-            2. Palik 15–20 min.
-            3. Išpilk ir išskalauk.
-            4. Užvirink švarų vandenį ir išpilk.
+  - title: Užduokite klausimą DI
+    kind: do
+    text: Tai bandomasis pokalbis su dirbtiniu intelektu (DI). Klausimas jau parašytas – išsiųskite jį ir pažiūrėkite, kaip DI atsako.
   - title: Paklauskite to paties
     kind: do
     only: [android, iphone]

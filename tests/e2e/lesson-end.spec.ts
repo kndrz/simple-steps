@@ -9,7 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { builtPages, config, finishGuide, guideStepsToDo, guideUrl, storedProgress, t, tIn } from './helpers';
+import { builtPages, config, finishGuide, guide, guideStepsToDo, guideUrl, practise, storedProgress, t, tIn } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 /** A page title that starts with `text`. */
@@ -250,7 +250,8 @@ test('every task skipped: "You reached the end", 0 of n done, Start from the fir
   await expect(page).toHaveTitle(titled(t('player.lessonEnd')));
   await expect(page.locator('.done-badge')).toBeHidden();
   await expect(page.locator('[data-can-now]')).toBeHidden();
-  await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: 0, total: toDo.length }));
+  // None done: looked through, not "0 of n" (live review 2026-12-28, finding 3).
+  await expect(page.locator('[data-done-count]')).toHaveText(t('player.viewedOnly'));
   const go = page.locator('[data-done-continue]');
   await expect(go).toHaveClass(/button-secondary/); // the amber key stays "Next lesson"
   // Nothing ticked: it starts the tasks ("Start from step n"), there is nothing to continue.
@@ -265,6 +266,23 @@ test('every task skipped: "You reached the end", 0 of n done, Start from the fir
   await expect(page).toHaveTitle(titled(t('player.lessonDone')));
   await expect(page.locator('[data-can-now]')).toBeVisible();
   await expect(page.locator('[data-done-left]')).toBeHidden();
+});
+
+/**
+ * Live review 2026-12-28, finding 3: every exercise skipped still gave "Tasks done: 1 of 3" and "Now
+ * you can". A task with a practice counts only once the practice was done; going on is still free.
+ */
+test('a task with a practice: "Continue" without doing it goes on and ticks nothing; done, it ticks', async ({ page }) => {
+  const path = guideStepsToDo().find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('data-try hidden'));
+  test.skip(!path, 'no task of the guide lesson has a practice');
+  const ticks = async () => (await storedProgress(page)).lessons?.[guide]?.doneSteps ?? [];
+  await page.goto(path!);
+  await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path!)), page.locator('[data-did-it-next]').click()]);
+  expect(await ticks()).toEqual([]);
+  await page.goto(path!);
+  await practise(page);
+  await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path!)), page.locator('[data-did-it-next]').click()]);
+  await expect.poll(async () => (await ticks()).length).toBe(1);
 });
 
 /**
@@ -392,4 +410,25 @@ test.describe('only a phone kept, read on a laptop (review of 224)', () => {
     await expect(page.locator('[data-device-choices]')).toBeVisible();
     await expect(page).toHaveURL(/31-take-screenshot\/$/);
   });
+});
+
+test("an end page walked on the browser's own device keeps that device; another device's link keeps nothing", async ({ browser }, info) => {
+  test.skip(info.project.name === 'phone', 'a Windows browser');
+  const end = ends.find(({ p }) => /\/windows\/done\/$/.test(p))?.p;
+  const mac = ends.find(({ p }) => /\/mac\/done\/$/.test(p))?.p;
+  test.skip(!end, 'no lesson with steps for Windows');
+  const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+  const kept = async (page: import('@playwright/test').Page) =>
+    page.evaluate(() => Object.entries(localStorage).find(([k]) => k.endsWith(':device:v1'))?.[1] ?? '');
+  const context = await browser.newContext({ userAgent: windows });
+  const page = await context.newPage();
+  if (mac) {
+    await page.goto(mac);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(await kept(page)).not.toContain('mac');
+  }
+  await page.goto(end!);
+  await expect(page.locator('h1')).toBeVisible();
+  await expect.poll(() => kept(page)).toContain('"computer":"windows"');
+  await context.close();
 });

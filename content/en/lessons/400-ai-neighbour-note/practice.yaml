@@ -1,0 +1,29 @@
+# Check questions for lesson 400 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You wrote that the work goes on until 6, but the AI's note says “until 8”. What do you do?
+    answers:
+      - text: Correct the time in the note.
+        right: true
+        why: The note must give the real time.
+      - text: Leave it; the neighbours will understand.
+        why: The neighbours would expect noise in the evening for nothing.
+      - text: Delete the whole note.
+        why: No need. Correcting one line is enough.
+  - question: What is better to add yourself than to give the AI?
+    answers:
+      - text: What work is planned.
+        why: You can tell the AI that; without it there's no note.
+      - text: When the work will end.
+        why: You can tell the AI that. The neighbours will know when it gets quiet again.
+      - text: Your phone number.
+        right: true
+        why: Add the number yourself once the note is ready.
+  - question: When is the best time to put up the note?
+    answers:
+      - text: When the work is already finished.
+        why: Too late. The note should warn in advance.
+      - text: A few days before the work starts.
+        right: true
+        why: The neighbours will have time to get ready.
+      - text: On the first day, just before the drilling.
+        why: Too late. The neighbours won't have time to get ready.

@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 422 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: Your bank app shows only a white screen. What do you do first?
+    answers:
+      - text: I close it fully and open it again.
+        right: true
+        why: Often that's enough.
+      - text: I delete it from the phone at once.
+        why: That's the last step; you'd have to sign in again.
+      - text: I buy a new phone.
+        why: The trouble is usually in the app, not the phone.
+  - question: You closed and reopened it, but the app still closes. What next?
+    answers:
+      - text: I update it in the store.
+        right: true
+        why: The new version has often fixed the fault.
+      - text: I wait for it to fix itself.
+        why: An out-of-date app won't fix itself.
+      - text: I install a similar one from a website.
+        why: Install apps only from your phone's store.
+  - question: You're about to delete the app and install it again. What's worth doing first?
+    answers:
+      - text: Checking that I know the password.
+        right: true
+        why: After installing it again, you'll have to sign in.
+      - text: Turning off the phone's internet.
+        why: Without the internet, you can't install the app again.
+      - text: Deleting all my photos.
+        why: Your photos have nothing to do with the app.

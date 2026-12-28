@@ -209,8 +209,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 8. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Home offers one lesson above its title, a short link for visitors who came for it: `featured:` in
-`site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
-title). Name another lesson, or leave the line out for none.
+`site.config.yaml` (the link shows the lesson's title). Upstream has none, because "Start here"
+already leads to lesson 5, a first question to AI. Name a lesson, or leave the line out for none.
 
 Your own look, if you want one: the logo is `public/favicon.svg` (the build draws the Home screen
 icons from it, and their name is `siteName`; a shared link shows it too, on the page colour, unless

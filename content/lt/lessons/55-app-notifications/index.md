@@ -44,7 +44,7 @@ steps:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj „Naujausios“ pasirinkite „Visos programos“.
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj žodžio „Naujausios“ pasirinkite „Visos programos“.
   - title: Išjunkite vieną programėlę
     kind: do
     only: [android]
@@ -53,7 +53,7 @@ steps:
     text: Raskite programėlę, kuri jums trukdo. Neseniai pranešimų siuntusios programėlės būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis pasislinktų į kairę ir taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
     image:
       src: media/shared/notifications/notifications-off-android.svg
-      alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis išjungtas, pilkas.'
+      alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis dar įjungtas, žalias.'
       marked: [jungiklį]
   - title: Atidarykite pranešimų sąrašą
     kind: do

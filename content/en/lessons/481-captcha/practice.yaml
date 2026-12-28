@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 481 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: An empty box appears on the page, with words saying you're not a robot. What do you do?
+    answers:
+      - text: I tick the box.
+        right: true
+        why: Often that's all it takes.
+      - text: I close the page.
+        why: It's a normal check; without it, the form won't send.
+      - text: I call the company.
+        why: No need to call; just tick the box.
+  - question: You chose the pictures, but new ones appeared. What does it mean?
+    answers:
+      - text: I need to choose again.
+        right: true
+        why: Sometimes the check repeats a few times.
+      - text: The website is broken.
+        why: The website works; just choose again.
+      - text: I've been blocked for good.
+        why: Nobody blocked you; choose again.
+  - question: A page tells you to press keys and paste some text, supposedly to prove you're not a robot. What do you do?
+    answers:
+      - text: I close the page.
+        right: true
+        why: A real check never asks for that; it's a scam.
+      - text: I do as it says.
+        why: That would run the scammers' command.
+      - text: I ask a relative to do it.
+        why: Nobody should run a scammer's command.

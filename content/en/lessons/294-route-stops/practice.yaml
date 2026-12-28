@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 294 (docs/LESSONS.md): each question brings a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: On the way home you need the pharmacy, the shop and your mum's place. How do you plan the way?
+    answers:
+      - text: I put all three places in one route.
+        right: true
+        why: The map shows the whole way and how long it takes.
+      - text: I'll search for each place separately while driving.
+        why: That wastes time and makes it easier to get lost. One route is simpler.
+      - text: I'll ask the way at each place.
+        why: The map does that for you; put the places in one route.
+  - question: The places in your route aren't in order. What do you do?
+    answers:
+      - text: I drag a place up or down until they're in order.
+        right: true
+        why: On a phone, hold your finger on the two short lines; on a computer, drag with the mouse.
+      - text: I delete all the places and start again.
+        why: No need; you can move the places.
+      - text: I drive the way it shows, even if it's longer.
+        why: Put the places in order and you'll save time.
+  - question: You want to visit three places by bus. Will a route with several places work?
+    answers:
+      - text: No, it doesn't work for buses.
+        right: true
+        why: It works by car, on foot and by bike, but not by public transport. Look up the way to each place separately.
+      - text: Yes, but only for up to three places.
+        why: It doesn't work for buses at all; other ways take up to nine places.
+      - text: Yes, if you choose the train.
+        why: It works neither for buses nor for trains.

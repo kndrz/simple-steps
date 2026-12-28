@@ -4,27 +4,27 @@ check:
   - question: Skambina „Microsoft“ ir sako, kad kompiuteryje virusas. Prašo įsidiegti programą, kad jį pašalintų. Ką darote?
     answers:
       - text: Įsidiegiu – virusas pavojingas.
-        why: Ne. „Microsoft“ taip neskambina. Tai sukčiai.
+        why: „Microsoft“ taip neskambina. Tai sukčiai.
       - text: Paklausiu skambinančiojo vardo ir tada įsidiegsiu programą.
         why: Vardą sukčius sugalvos. Programos nediekite.
       - text: Padedu ragelį.
         right: true
-        why: Teisingai. Įmonės telefonu neprašo nieko diegti.
+        why: Įmonės telefonu neprašo nieko diegti.
   - question: Paprašėte sūnaus pagalbos. Jis paskambina iš savo įprasto numerio ir paprašo įsidiegti programą, kad galėtų sutvarkyti kompiuterį per atstumą. Ar galima?
     answers:
       - text: Galima – jūs patys paprašėte pagalbos ir žinote, kas prisijungia.
         right: true
-        why: Teisingai. Pavojinga, kai programą liepia diegti nepažįstamas skambinantysis.
+        why: Pavojinga, kai programą liepia diegti nepažįstamas skambinantysis.
       - text: Niekada negalima.
         why: Su savo žmogumi galima. Pavojinga, kai liepia nepažįstamasis.
       - text: Galima, jei kas nors paskambins ir pasakys, kad jis sūnus.
-        why: Ne. Taip apsimeta sukčiai. Skambinkite sūnui patys.
+        why: Taip apsimeta sukčiai. Skambinkite sūnui patys.
   - question: Įsidiegėte programą, ir „bankininkas“ jau mato ekraną. Ką darote?
     answers:
       - text: Išjungiu įrenginį, skambinu bankui.
         right: true
-        why: Teisingai. Išjungus įrenginį, jis nebematys ekrano.
+        why: Išjungus įrenginį, jis nebematys ekrano.
       - text: Laukiu ir žiūriu, ką jis toliau darys ekrane.
-        why: Ne. Jis gali pervesti pinigus. Išjunkite įrenginį.
+        why: Jis gali pervesti pinigus. Išjunkite įrenginį.
       - text: Prašau jo, kad nieko neliestų.
         why: Neklausys. Išjunkite įrenginį ir skambinkite bankui.

@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 485 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Rašote adresą ir reikia namo numerio 12. Ką spaudžiate?
+    answers:
+      - text: Klavišą ?123.
+        right: true
+        why: Atsiras skaičiai.
+      - text: Tarpo klavišą.
+        why: Juo tik atskiriate žodžius.
+      - text: Rodyklę į viršų.
+        why: Ja parašysite didžiąją raidę.
+  - question: Parašėte skaičius, o dabar vėl reikia raidžių. Kurį klavišą spaudžiate?
+    answers:
+      - text: ABC.
+        right: true
+        why: Jis grąžina raides.
+      - text: Rodyklę su kryželiu.
+        why: Ja ištrinsite paskutinį ženklą.
+      - text: Klavišą su gaubliu.
+        why: Juo perjungsite klaviatūros kalbą.
+  - question: Skaičių klaviatūroje nerandate ženklo %. Ką darote?
+    answers:
+      - text: Spaudžiu klavišą virš ABC.
+        right: true
+        why: Atsiras daugiau ženklų.
+      - text: Rašau žodį „procentai“.
+        why: Galima, bet ženklas – vos vienu klavišu toliau.
+      - text: Paleidžiu telefoną iš naujo.
+        why: Telefonas veikia – ženklas tiesiog paslėptas po kitu klavišu.

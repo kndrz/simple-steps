@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 435 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You're installing a printer program downloaded from the maker's website. The screen dims, and the window shows that program's name. What do you do?
+    answers:
+      - text: I click “Yes”.
+        right: true
+        why: It's a program you started yourself.
+      - text: I turn off the computer.
+        why: No need. It's Windows' usual question.
+      - text: I click “No”; it's safer.
+        why: Then the program won't install, although you started it yourself.
+  - question: You're watching a film, not installing anything, and suddenly Windows asks permission for a program you don't know. What do you do?
+    answers:
+      - text: I click “No”.
+        right: true
+        why: Don't allow what you didn't start yourself.
+      - text: I click “Yes”, so it stops bothering me.
+        why: You might let in a harmful program.
+      - text: I leave the window and go on watching.
+        why: You can't; until you answer, you can't click anything else. Click “No”.
+  - question: 'A “Microsoft” employee calls: they tell you to download a program and click “Yes” in the window. What do you do?'
+    answers:
+      - text: I hang up.
+        right: true
+        why: They're scammers; Microsoft doesn't call like that.
+      - text: I do as they say; they'll help.
+        why: The program will let scammers control your computer.
+      - text: I click “Yes”, but only once.
+        why: Once is enough for scammers to control the computer.

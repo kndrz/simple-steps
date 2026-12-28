@@ -32,7 +32,7 @@ steps:
   - title: Graži pažintis
     kind: read
     text: |
-      Jis rašo kasdien, rūpinasi jumis, nuotraukose atrodo gražiai. Susitikti vis nepavyksta, vaizdo skambučiui „neveikia kamera“. Po kelių savaičių – bėda.
+      Jis rašo kasdien, rūpinasi jumis, nuotraukose atrodo gražiai. Susitikti vis nepavyksta, per vaizdo skambutį vis „neveikia kamera“. Po kelių savaičių – bėda.
     example:
       got:
         from: Tomas
@@ -69,4 +69,4 @@ country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Profilio nuotraukos dažnai būna pavogtos iš kitų žmonių. Kas jus myli, tas neprašo pinigų iš žmogaus, kurio nėra matęs. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).
+Profilio nuotraukos dažnai būna pavogtos iš kitų žmonių. Žmogus, kuris jus myli, neprašo pinigų, jei jūsų niekada nematė. Daugiau sukčių ženklų – [4 pamokoje](lesson:04-scams).

@@ -1,0 +1,35 @@
+# Check yourself for lesson 216 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:. The answers of question 2 are real ready
+# answers (Android: "I'll call you later.", "I'll call you right back."; iPhone: "I'm on my way."): take their words in
+# your language.
+check:
+  - question: You're at the doctor's when your phone rings. A client who is waiting for your answer is calling. What do you do?
+    image:
+      src: media/shared/callreply/reply-ring.svg
+      alt: 'A ringing phone''s screen: a person sign, a round button with a speech bubble, a red and a green handset.'
+    answers:
+      - text: I reply with a text from the ringing screen.
+        right: true
+        why: The phone goes quiet, and the client knows you'll call back.
+      - text: I answer and explain in a whisper.
+        why: That's awkward in a doctor's room. A text says the same, and you don't have to speak.
+      - text: I let it ring until it stops.
+        why: The client is left wondering and may call again. A text takes a few seconds.
+  - question: You're working under a sink and won't be free until the evening. A friend calls. Which ready answer do you choose?
+    answers:
+      - text: “I'll call you later.”
+        right: true
+        why: It's true. You'll call back in the evening, not right away.
+      - text: “I'll call you right back.”
+        why: Your friend will wait for a call in a few minutes, but you'll call only in the evening.
+      - text: “I'm on my way.”
+        why: Your friend will think you're coming over. Choose the answer that fits.
+  - question: In a meeting, you replied with “I'll call you later.” The meeting is over. What do you do?
+    answers:
+      - text: I call back from the list of calls.
+        right: true
+        why: You promised to call. Now is the time.
+      - text: I wait for them to call again.
+        why: You promised to call back, so it's your turn now.
+      - text: I send the same text again.
+        why: It has already arrived. Better to call back now.

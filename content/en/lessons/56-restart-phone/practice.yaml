@@ -14,16 +14,16 @@ check:
   - question: What does the phone lose when you restart it?
     answers:
       - text: Photos and messages.
-        why: No. They stay on the phone.
+        why: They stay on the phone.
       - text: The apps you installed.
-        why: No. The apps stay where they were.
+        why: The apps stay where they were.
       - text: Nothing important.
         right: true
         why: Only the open apps close. After the restart you open them again.
   - question: The phone came back on, but it won't unlock with your face. Why?
     answers:
       - text: The phone is broken.
-        why: No. After a restart it always asks for the code first.
+        why: After a restart it always asks for the code first.
       - text: It asks for the code first.
         right: true
         why: Type the code, and your face works again.

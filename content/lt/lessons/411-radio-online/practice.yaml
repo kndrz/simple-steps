@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 411 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Darbe norite klausytis mėgstamos stoties. Kur geriausia ją rasti?
+    answers:
+      - text: Pačios stoties svetainėje.
+        right: true
+        why: Ten transliuojama nemokamai ir be svetimų reklamų.
+      - text: Svetainėje, kurioje daugybė stočių.
+        why: Galima, bet ten daug reklamų, o dalis stočių neveikia.
+      - text: Niekur – reikia radijo imtuvo.
+        why: Užtenka telefono ar kompiuterio.
+  - question: Ką įrašysite paieškoje, kad greitai rastumėte stoties transliaciją?
+    answers:
+      - text: Stoties pavadinimą ir „tiesiogiai“.
+        right: true
+        why: Rezultatuose bus pačios stoties svetainė.
+      - text: Tik žodį „radijas“ ir miestą.
+        why: Rasite daugybę stočių, o ne savąją.
+      - text: Žodį „muzika“ ir šiandienos datą.
+        why: Taip stoties nerasite.
+  - question: Telefone radijo klausotės kasdien. Kas patogiausia?
+    answers:
+      - text: Įsidiegti stoties programėlę.
+        right: true
+        why: Ji groja ir užrakinus ekraną.
+      - text: Kaskart ieškoti stoties paieškoje.
+        why: Galima, bet programėlė greitesnė.
+      - text: Visą dieną nerakinti telefono.
+        why: Nereikia. Programėlė groja ir užrakinus ekraną.

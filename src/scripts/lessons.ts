@@ -17,7 +17,7 @@
 import { $ } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants } from '../lib/progress/devices';
-import { notForMine } from '../lib/progress/my-device';
+import { notForMine, ownHref, saidDevice } from '../lib/progress/my-device';
 import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -59,18 +59,28 @@ function render(data: ProgressData) {
     const id = card.dataset.lessonId ?? '';
     const p = at(id);
     const go = $<HTMLAnchorElement>('[data-go]', card);
-    const base = $<HTMLAnchorElement>('[data-lesson-link]', card).pathname;
+    const link = $<HTMLAnchorElement>('[data-lesson-link]', card);
+    card.dataset.base ??= link.pathname;
+    const base = card.dataset.base;
+    const first = ownHref(base, parseVariants(card.dataset.variants), mine);
+    link.href = first;
     // Back to the built state first, so drawing twice (after a sync) gives the same result.
     go.dataset.href ??= go.getAttribute('href') ?? '';
     go.dataset.text ??= go.textContent ?? '';
-    go.href = go.dataset.href;
+    go.href = first === base ? go.dataset.href : first;
     go.textContent = go.dataset.text;
     go.classList.remove('button-secondary');
     card.classList.remove('is-done', 'is-next');
     show($<HTMLElement>('[data-done]', card), false);
     show($<HTMLElement>('[data-next]', card), false);
 
-    const lv = lessonView(p, facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] });
+    // The device they said they have counts as known: "Continue" opens the step itself (my-device.ts › saidDevice).
+    const lv = lessonView(
+      p,
+      facts.get(id) ?? { steps: parseVariants(card.dataset.variants) ?? Number(card.dataset.steps), ticks: [] },
+      undefined,
+      saidDevice(mine),
+    );
     const { status, view } = lv;
     if (status.state === 'finished') {
       card.classList.add('is-done');

@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 383 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You turned on a used phone, and a screen with a list of languages appeared. What does it mean?
+    answers:
+      - text: The phone is broken.
+        why: Every erased phone looks like this.
+      - text: It has been erased; I can check on.
+        right: true
+        why: Start the setup and see whether the phone asks for someone else's account.
+      - text: The seller's data is still on the phone.
+        why: An erased phone has no data left on it.
+  - question: The phone asks for the previous owner's account password, and the seller says they forgot it. What do you do?
+    answers:
+      - text: I buy it; they'll send the password later.
+        why: If you don't get the password, you can't use the phone.
+      - text: I don't buy it.
+        right: true
+        why: Without the previous owner's password, the phone can't be used.
+      - text: I buy it cheaper and take it to a repair shop.
+        why: Only the person whose account is on the phone can remove this lock.
+  - question: The phone shows a lock screen and asks for a code. What do you ask the seller?
+    answers:
+      - text: To tell me the code.
+        why: With the code, the phone still stays tied to their account.
+      - text: To erase the phone in front of me.
+        right: true
+        why: Then you'll see the greeting screen and can check on.
+      - text: Nothing; it's enough that the phone turns on.
+        why: A phone that isn't erased stays tied to the seller's account.

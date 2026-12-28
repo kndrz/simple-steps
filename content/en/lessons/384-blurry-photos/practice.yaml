@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 384 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: All your phone's photos come out as if through fog. What do you do first?
+    answers:
+      - text: I wipe the lens with a soft cloth.
+        right: true
+        why: Often wiping off the fingerprints is enough.
+      - text: I install another camera app.
+        why: Wipe the lens first; an app won't wipe off a smudge.
+      - text: I take photos with the flash on.
+        why: Through a smudge, the photo comes out blurry with the flash too.
+  - question: You're photographing a bill, but only the edge of the table is sharp, not the letters. What do you do?
+    answers:
+      - text: I turn the phone sideways.
+        why: First show the camera what should be sharp.
+      - text: On the screen, I press the letters.
+        right: true
+        why: The camera makes sharp the place you pressed.
+      - text: I move even closer to the bill.
+        why: From too close, the letters may stay blurry.
+  - question: The photo is taken. How do you quickly check whether it's sharp?
+    answers:
+      - text: I open it and make it bigger with two fingers.
+        right: true
+        why: Made bigger, you see at once whether the letters are sharp.
+      - text: I send it to a friend and ask.
+        why: You can check it yourself; make the photo bigger.
+      - text: I look at the small picture in the corner.
+        why: In the small picture you can't see the blur.

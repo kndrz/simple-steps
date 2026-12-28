@@ -1,0 +1,33 @@
+# Practice for lesson 248 (docs/LESSONS.md): each question is a new situation. The stories are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'You get a message: “Tomorrow the water will be cut off in the whole town! Forward this to everyone!” What do you do first?'
+    answers:
+      - text: Forward it; better safe than sorry.
+        why: If the story isn't true, you'll frighten others for nothing. Check it first.
+      - text: Type a few of its words into a search.
+        right: true
+        why: In a minute you'll see whether news sites report it.
+      - text: Rush to fill the bath with water.
+        why: First check whether it's true.
+  - question: You've typed a few words of the story into a search. What shows that it's true?
+    image:
+      src: media/shared/search/search-phone.svg
+      alt: 'A phone with a search page. 1: the field in the middle of the page, circled, with the pasted words. Enlarged on the right, the bottom of the keyboard: 2, the key with a magnifying glass, circled.'
+    answers:
+      - text: Ten more people have forwarded the same text.
+        why: Lots of forwards don't make it true.
+      - text: Two well-known sites report it today.
+        right: true
+        why: Then the story is probably true.
+      - text: The message has lots of exclamation marks and capitals.
+        why: That's more a sign of a lie.
+  - question: The search found the same story, but it's three years old. What do you do?
+    answers:
+      - text: Pass it on; it must be true, then.
+        why: It may have been true then, but not today.
+      - text: Don't pass it on; it's old news.
+        right: true
+        why: Old news tells you nothing about today.
+      - text: Pass it on, but change the date.
+        why: Then you'd be spreading an untruth yourself.
