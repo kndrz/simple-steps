@@ -18,12 +18,12 @@
 # Pictures: wordless drawings (media/shared/chromeupdate/).
 id: 500-chrome-update
 status: published
-translatedFrom: {lang: lt, source: "55683e1eca2d", practice: "25c698d683c7"}
+translatedFrom: {lang: lt, source: "aa4f74501b27", practice: "25c698d683c7"}
 order: 769
 group: internet
 reviewed: 2026-12-28
-title: An update button next to Chrome's three dots? Click it, no worries
-summary: Chrome downloads its updates by itself but installs them only when it restarts. The button next to the three dots does just that, and your tabs open again.
+title: An update button at the top right of Chrome? Click it, no worries
+summary: Chrome downloads its updates by itself but installs them only when it restarts. The button at the top right does just that, and your tabs open again.
 minutes: 3
 recipe: how-to
 level: everyday
