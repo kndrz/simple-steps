@@ -35,7 +35,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-28, after a walk as a newcomer: line 3 of step 3 left out choosing the photos; it is now lesson 40's line
 #   (paste the question, **+**, **Nuotraukos**, the photos, the arrow). Step 2's tip is the learner's own device's
 #   (it explained both devices on each). The computer's line 3 is under 90 characters; where the file is, is in its tip.
-#   Read again 2026-12-28: https://vgtpt.lrv.lt/lt/duk/ („Asmeniui skiriama nemokama vienos valandos konsultacija
+#   Read again 2026-12-28 (a copy of 2026-12-23): https://vgtpt.lrv.lt/lt/duk/ („Asmeniui skiriama nemokama vienos valandos konsultacija
 #   kiekvienu jam rūpimu klausimu“). help.openai.com could not be read again; the button names stay as read live on
 #   2026-12-24.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.

@@ -11,8 +11,9 @@
 #   that juices are clear, not pink“ (PSO Europa,
 #   https://www.who.int/europe/news-room/fact-sheets/item/public-health-advice-on-food-safety-during-summer).
 # - Ko nevalgote: DI to nežino, kol nepasakote; pavyzdys – „Be riešutų“ (pageidavimas, ne sveikatos duomenys).
-# - 2026-12-28, perėjus pamoką naujoko akimis: PSO puslapis perskaitytas dar kartą, abu sakiniai tie patys. 4 žingsnio
-#   tekstas pirma pasako, ką paruošti (apžiūrėti šaldytuvą), tada – ko nevalgote; kad DI to nežino, moko 2 klausimas.
+# - 2026-12-28, perėjus pamoką naujoko akimis: PSO puslapis perskaitytas dar kartą (2026-12-27 kopija), abu sakiniai
+#   tie patys. 4 žingsnio tekstas pirma pasako, ką paruošti (apžiūrėti šaldytuvą), tada – ko nevalgote; kad DI to
+#   nežino, moko 2 klausimas.
 # Pokalbis 1 žingsnyje – mūsų sugalvotas, ne DI atsakymas; žingsnis tai pasako. „ChatGPT“ nieko neklausėme.
 # Sąrašas: 4 kiaušiniai, 3 bulvės, svogūnas, sūris, grietinė – iš jų išeina omletas, bulvių apkepas ir bulviniai blynai.
 # Paveikslėliai – iš 225, 213 ir 203 pamokų (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg,

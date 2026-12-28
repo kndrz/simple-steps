@@ -11,8 +11,9 @@
 #   that juices are clear, not pink" (WHO Europe,
 #   https://www.who.int/europe/news-room/fact-sheets/item/public-health-advice-on-food-safety-during-summer).
 # - What you don't eat: AI doesn't know until you say; the example is "No nuts" (a preference, not health data).
-# - 2026-12-28, after a walk as a newcomer: the WHO page read again, both sentences unchanged. Step 4's text first says
-#   what to get ready (look in the fridge), then what you don't eat; that AI doesn't know it is taught by question 2.
+# - 2026-12-28, after a walk as a newcomer: the WHO page read again (a copy of 2026-12-27), both sentences unchanged.
+#   Step 4's text first says what to get ready (look in the fridge), then what you don't eat; that AI doesn't know
+#   it is taught by question 2.
 # The chat in step 1 is made up by us, not an AI answer; the step says so. We asked ChatGPT nothing.
 # The list: 4 eggs, 3 potatoes, an onion, cheese, sour cream; it makes an omelette, a potato bake and potato pancakes.
 # Pictures: from lessons 225, 213 and 203 (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg,
@@ -23,7 +24,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 508
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c00332db104e", practice: "133b97d9dac6"}
+translatedFrom: {lang: lt, source: "b44570c45864", practice: "133b97d9dac6"}
 title: What can you cook from what's in the fridge? Ask AI
 summary: A few things in the fridge and no ideas? AI suggests a few dishes and writes a recipe in steps. No trip to the shop.
 minutes: 5

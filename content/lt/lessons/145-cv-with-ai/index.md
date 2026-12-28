@@ -31,6 +31,9 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - Step 1's answer is made up to show an added line, so it stands under „DI programėlė“, never under a product's
 #   name (builder rule 6). Step 2's prompt has not been asked live yet: a walker asks it once on chatgpt.com and
 #   notes what ChatGPT adds.
+# - 2026-12-28, after a walk as a newcomer: the last step sends the text „į dokumentą ar laišką“, and no step makes a
+#   document, so its tip names the way that needs none: a letter to yourself. The EU youth portal's two lines read
+#   again (a copy of 2026-10-13), unchanged. Step 2's prompt is still not asked live.
 # Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/) and lesson 07's
 #   copy drawing (chatgpt/phone-copy.svg), shared by every language.
 short:
@@ -110,7 +113,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
+    tip: Dokumento neturite? Įklijuokite tekstą į laišką sau – taip jis neprapuls. Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
   - title: Nukopijuokite ir užbaikite
     kind: do
     only: [windows, mac, chromebook]
@@ -120,7 +123,7 @@ steps:
     image:
       src: media/shared/chatgpt/copy.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
+    tip: Dokumento neturite? Įklijuokite tekstą į laišką sau – taip jis neprapuls. Patogiau taisyti pokalbyje? Parašykite DI, ką ištrinti, pavyzdžiui, „Ištrink eilutę apie komandą“. Tada nukopijuokite naują atsakymą. Siunčiate kitam darbdaviui? Įklijuokite skelbimą ir paprašykite pritaikyti, bet nieko nepridėti.
 ---
 Ką dirbote, žinote jūs. DI iš jūsų užrašų padaro tvarkingą tekstą.
 

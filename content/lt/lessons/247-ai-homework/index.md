@@ -15,7 +15,8 @@
 # - „ChatGPT“ galima naudotis nuo 13 metų, iki 18 – su tėvų leidimu (https://openai.com/policies/eu-terms-of-use/,
 #   atnaujinta 2026-01-16): pamokoje rašo ir siunčia suaugęs žmogus, vaikas tik atsako.
 # - „ChatGPT“ turi mokymosi režimą („Study and learn“), bet tik prisijungus
-#   (https://openai.com/index/chatgpt-study-mode/); pamoka jo nemini, nes jos prašymas veikia ir be paskyros.
+#   (https://openai.com/index/chatgpt-study-mode/, 2026-12-19 kopija); pamoka jo nemini, nes jos prašymas veikia ir
+#   be paskyros.
 # Paveikslėliai – esami „ChatGPT“ piešiniai (media/shared/chatgpt/), kaip 244 ir 245 pamokose.
 id: 247-ai-homework
 status: published
