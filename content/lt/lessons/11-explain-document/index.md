@@ -100,6 +100,7 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.'
     tip: 'Telefone įklijuosite taip: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Parodykite savo sutartį
+    sensitive: true
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -113,6 +114,7 @@ steps:
       marked: [+, Nuotraukos]
     tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
+    sensitive: true
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -126,6 +128,7 @@ steps:
       marked: [+, Nuotraukų biblioteka]
     tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

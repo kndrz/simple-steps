@@ -128,6 +128,7 @@ steps:
       alt: 'The ChatGPT page, chatgpt.com in the address bar. 1 is the note, ringed. 2 is the three lines with question marks under it, ringed.'
     tip: 'Something in the note that was not in the notes? In the same chat, write “Use only my notes”. Too long? Write “Shorter”.'
   - title: 'Now, your own notes'
+    sensitive: true
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -142,6 +143,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the three lines you wrote, ringed.'
     tip: 'For example: “I have slept badly for two weeks, I take no medicines.” No visit planned? Skip this step.'
   - title: 'Now, your own notes'
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

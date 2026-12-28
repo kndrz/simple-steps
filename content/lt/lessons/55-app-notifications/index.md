@@ -53,7 +53,7 @@ steps:
     text: Raskite programėlę, kuri jums trukdo. Neseniai pranešimų siuntusios programėlės būna viršuje. Paspauskite jungiklį šalia jos (1), kad jis pasislinktų į kairę ir taptų pilkas. Banko ir „Smart-ID“ jungiklių nelieskite.
     image:
       src: media/shared/notifications/notifications-off-android.svg
-      alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis išjungtas, pilkas.'
+      alt: 'Programėlių sąrašas su jungikliais. 1 – apibrėžtas antros eilutės jungiklis, jis dar įjungtas, žalias.'
       marked: [jungiklį]
   - title: Atidarykite pranešimų sąrašą
     kind: do

@@ -102,6 +102,7 @@ steps:
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
   - title: Show your own contract
+    sensitive: true
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -115,6 +116,7 @@ steps:
       marked: [+, Photos]
     tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
+    sensitive: true
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -128,6 +130,7 @@ steps:
       marked: [+, Photo Library]
     tip: Find each clause AI names on the paper, and read the other pages yourself. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
   - title: Show your own contract
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

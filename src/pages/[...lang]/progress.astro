@@ -158,7 +158,8 @@ const lists = [
   <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save', 'who'])} />
 </Base>
 <script>
-  import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
+  import { clientSettings, deleteProgress, myDevices, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
+  import { saidDevice } from '../../lib/progress/my-device';
   import { parseVariants } from '../../lib/progress/devices';
   import { continueHref, countLine, type LessonState, lessonToContinue, lessonView, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
@@ -194,7 +195,8 @@ const lists = [
     box.hidden = !li;
     if (!li) return;
     const link = $<HTMLAnchorElement>('a', li);
-    const lv = lessonView(lessons[li.dataset.lessonId!], factsOf(li));
+    // The device they said they have counts as known: the key opens the step itself (my-device.ts › saidDevice).
+    const lv = lessonView(lessons[li.dataset.lessonId!], factsOf(li), undefined, saidDevice(myDevices().get(progressStore().activeProfile().id)));
     const { view } = lv;
     $<HTMLAnchorElement>('[data-continue-link]', box).href = continueHref(link.getAttribute('href') ?? '', lv);
     // Only the questions left: the key says so ("Answer the questions"), as the cover and the lists do.

@@ -20,7 +20,7 @@ status: published
 order: 522
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "ef7eba55acad", practice: "b481186de819"}
+translatedFrom: {lang: lt, source: "8383d77b6476", practice: "b481186de819"}
 unverified: "The screens are drawn from Google's help pages, not from a real screen"
 title: Going away? Let your email reply for you
 summary: On holiday or in hospital? Gmail will politely tell everyone who writes when you'll be back.
@@ -95,7 +95,7 @@ steps:
     text: Press your address, then **Vacation responder** (1). Turn on the switch (2). Enter the dates, subject and message (3). At the top, press **Done** (4).
     image:
       src: media/shared/email/vacation-android.svg
-      alt: 'Two screens. First: a list of settings, 1: one row circled. Second: 2: a switch turned on, circled, 3: two dates, a subject and a message, 4: a button at the top right.'
+      alt: 'Two screens. First: a list of settings, 1: one row circled. Second: 2: a switch, still off, circled, 3: two dates, a subject and a message, 4: a button at the top right.'
       marked: [Vacation responder, Done]
   - title: Turn on the responder
     kind: do
@@ -104,7 +104,7 @@ steps:
     text: Press **Vacation responder** (1). Turn on the switch (2). Enter the dates, subject and message (3). At the top right, press **Save** (4).
     image:
       src: media/shared/email/vacation-iphone.svg
-      alt: 'Two screens. First: a list of settings, 1: one row circled. Second: 2: a switch turned on, circled, 3: two dates, a subject and a message, 4: a button at the top right.'
+      alt: 'Two screens. First: a list of settings, 1: one row circled. Second: 2: a switch, still off, circled, 3: two dates, a subject and a message, 4: a button at the top right.'
       marked: [Vacation responder, Save]
 ---
 The responder starts at 00:00 on the first day and stops at 23:59 on the last day. Back early? Turn it off in the same place.

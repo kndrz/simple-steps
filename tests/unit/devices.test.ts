@@ -105,6 +105,17 @@ describe('which device', () => {
     expect(deviceFor([], variants)).toEqual({ device: 'android', known: false });
   });
 
+  it('the device the learner said they have tells it when the steps seen fit it (live review 2026-12-28, finding 6)', () => {
+    // Steps 1 to 3 are every device's: without the hint "Continue" would open the page that asks again.
+    expect(deviceFor([1, 2, 3], variants, undefined, [], () => 'iphone')).toEqual({ device: 'iphone', known: true });
+    // A hint the steps seen do not fit is no answer (they walked Android's step 5).
+    expect(deviceFor([5], variants, undefined, [], () => 'iphone')).toEqual({ device: 'android', known: true });
+    // No hint, or one for a device the lesson does not have: still not known.
+    expect(deviceFor([1, 2, 3], variants, undefined, [], () => undefined)).toEqual({ device: 'android', known: false });
+    // The address still wins over the hint.
+    expect(deviceFor([1, 2, 3], variants, 'android', [], () => 'iphone')).toEqual({ device: 'android', known: true });
+  });
+
   it('steps that fit more than one device do not tell it, even when those devices have the same steps', () => {
     // The review's case: step 2 for Windows, step 3 for Mac and Chromebook. A Chromebook learner
     // who saw 1 and 3 must not be sent to the Mac pages: links ask for the device instead.
