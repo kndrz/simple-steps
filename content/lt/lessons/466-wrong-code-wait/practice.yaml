@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 466 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Telefonas rašo „Bandykite dar kartą po 30 sekundžių“. Kodėl?
+  - question: 'Telefone parašyta: „Bandykite dar kartą po 30 sekundžių“. Kodėl?'
     answers:
       - text: Kodas kelis kartus įvestas neteisingai.
         right: true

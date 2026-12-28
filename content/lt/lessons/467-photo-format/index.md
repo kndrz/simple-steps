@@ -23,7 +23,7 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [photo-format]
-skills: {photo-format: 'Išsaugoti „iPhone“ nuotraukas kompiuteriui suderinamu formatu'}
+skills: {photo-format: 'Išsaugoti „iPhone“ nuotraukas kompiuteriui tinkamu formatu'}
 uses: [photos-cable]
 platforms: [iphone]
 short:
@@ -80,4 +80,4 @@ steps:
 ---
 Kaip nukopijuoti nuotraukas laidu, rodo pamoka [„Nuotraukos iš telefono į kompiuterį laidu“](lesson:118-photos-cable).
 
-Nuotrauka atsidaro ne ta programa? Padės pamoka [„Failas atsidaro ne ta programa? Pasirinkite tinkamą“](lesson:321-open-with).
+Nuotrauką atidaro ne ta programa? Padės pamoka [„Failas atsidaro ne ta programa? Pasirinkite tinkamą“](lesson:321-open-with).

@@ -24,7 +24,7 @@ order: 737
 group: device
 reviewed: 2026-12-28
 title: „Word“ programoje rašant dingsta raidės dešinėje? Paspauskite Insert
-summary: Taisote žodį „Word“ dokumente, o nauji ženklai užrašomi ant senų ir šie dingsta? Įjungtas rašymas ant viršaus. Paspauskite klavišą Insert – raidės vėl bus įterpiamos, o dingusias grąžinsite su Ctrl ir Z.
+summary: Taisote žodį „Word“ dokumente, o nauji ženklai užrašomi ant senų ir šie dingsta? Įjungtas rašymas ant viršaus. Paspauskite klavišą Insert – raidės vėl bus įterpiamos, o dingusias grąžinsite klavišais Ctrl ir Z.
 minutes: 3
 recipe: how-to
 level: everyday

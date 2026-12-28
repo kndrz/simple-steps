@@ -23,27 +23,27 @@ order: 738
 group: device
 reviewed: 2026-12-28
 title: „Google Play“ neatsisiunčia programėlės? Leiskite baigtis kitiems atsisiuntimams
-summary: Norėjote įsidiegti programėlę, bet aplink jos ženklą tik sukasi ratas? „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje. Leiskite baigtis kitiems atsisiuntimams, o nepadėjus paleiskite telefoną iš naujo.
+summary: Norėjote įsidiegti programėlę, bet aplink jos piktogramą tik sukasi ratas? „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje. Leiskite baigtis kitiems atsisiuntimams, o nepadėjus paleiskite telefoną iš naujo.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [play-pending]
-skills: {play-pending: 'Pradėti įstrigusį „Google Play“ programėlės atsisiuntimą'}
+skills: {play-pending: 'Pradėti įstrigusį programėlės atsisiuntimą iš „Google Play“'}
 uses: [install-app, restart-phone]
 platforms: [android]
 short:
   - „Google Play“ atsisiunčia po vieną programėlę. Jūsiškė laukia, kol baigsis kiti atsisiuntimai.
   - Parduotuvės viršuje paspauskite savo nuotrauką ar raidę, tada **Tvarkyti programas ir įrenginį** – ten matyti, ar atnaujinamos kitos programėlės.
   - Palaukite, kol jos bus atnaujintos, – tada prasidės ir jūsų atsisiuntimas.
-  - Vis tiek laukia? Paleiskite telefoną iš naujo ir patikrinkite, ar jame yra laisvos vietos.
+  - Programėlė vis tiek laukia? Paleiskite telefoną iš naujo ir patikrinkite, ar jame yra laisvos vietos.
 steps:
   - title: Kas tai?
     kind: read
     text: |
-      Norėjote įsidiegti programėlę, bet aplink jos ženklą tik sukasi ratas (1), o atsisiuntimas neprasideda. „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje.
+      Norėjote įsidiegti programėlę, bet aplink jos piktogramą tik sukasi ratas (1). Atsisiuntimas neprasideda. „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje.
     image:
       src: media/shared/playwait/spinner.svg
-      alt: 'Programėlės puslapis „Google Play“ parduotuvėje. 1 – apibrėžtas programėlės ženklas, aplink jį – besisukantis ratas.'
+      alt: 'Programėlės puslapis „Google Play“ parduotuvėje. 1 – apibrėžta programėlės piktograma, aplink ją – besisukantis ratas.'
   - title: Ką darote?
     kind: read
     text: |
@@ -66,10 +66,10 @@ steps:
   - title: Palaukite
     kind: do
     away: none
-    text: Padėkite telefoną kelioms minutėms (1). Kai kiti atsisiuntimai baigsis, ratas aplink jūsų programėlės ženklą ims pildytis – atsisiuntimas prasidėjo.
+    text: Padėkite telefoną kelioms minutėms (1). Kai kiti atsisiuntimai baigsis, ratas aplink jūsų programėlės piktogramą ims pildytis – atsisiuntimas prasidėjo.
     image:
       src: media/shared/playwait/progress.svg
-      alt: 'Programėlės ženklas su iš dalies užpildytu žaliu ratu ir laikrodis šalia. 1 – apibrėžtas laikrodis.'
+      alt: 'Programėlės piktograma su iš dalies užpildytu žaliu ratu ir laikrodis šalia. 1 – apibrėžtas laikrodis.'
   - title: Vis tiek laukia?
     kind: do
     away: true
@@ -78,7 +78,7 @@ steps:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Du telefonai. 1 – dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane du apvalūs mygtukai, apibrėžtas apatinis su rodykle ratu.'
       marked: [Paleisti iš naujo]
-    tip: Po paleidimo vis tiek laukia? Gal telefone trūksta vietos – padės pamoka „Atlaisvinkite vietos telefono atmintyje“.
+    tip: Po paleidimo programėlė vis tiek laukia? Gal telefone trūksta vietos – padės pamoka „Atlaisvinkite vietos telefono atmintyje“.
 ---
 Kaip įsidiegti programėlę, rodo pamoka [„Įsidiekite programėlę“](lesson:34-install-app).
 

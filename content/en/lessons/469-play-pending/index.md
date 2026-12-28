@@ -21,7 +21,7 @@ unverified: "nobody has seen the words Google Play shows next to a waiting app"
 order: 738
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "5144b0a101fb", practice: "a3bdd6ddf852"}
+translatedFrom: {lang: lt, source: "649c47d1e02a", practice: "42b913949cdd"}
 title: Google Play won't download the app? Let the other downloads finish
 summary: You wanted to install an app, but a ring just spins around its icon? Google Play downloads one app at a time, so yours waits in line. Let the other downloads finish; if that doesn't help, restart the phone.
 minutes: 3

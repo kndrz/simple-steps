@@ -23,7 +23,7 @@ status: published
 order: 739
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "328933859b8a", practice: "ee1e8e613083"}
+translatedFrom: {lang: lt, source: "3cc4f72918c3", practice: "a5ba6fd78917"}
 title: The phone stops charging at 80%? It's protecting the battery
 summary: The phone charges to 80% and stops? It isn't broken; this way the battery lasts longer. Need a full charge? You can have one straight away.
 minutes: 3

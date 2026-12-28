@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 469 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Kodėl programėlė „Google Play“ parduotuvėje laukia eilėje?
+  - question: Kodėl „Google Play“ parduotuvėje programėlė laukia eilėje?
     answers:
       - text: Atsisiunčiamos kitos programėlės.
         right: true

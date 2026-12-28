@@ -52,7 +52,7 @@ steps:
   - title: Ką darote?
     kind: read
     text: |
-      Vaikas pažaidė su jūsų telefonu. Dabar telefonas liepia palaukti 5 minutes. Ką darote?
+      Vaikas pažaidė jūsų telefonu. Dabar telefonas liepia palaukti 5 minutes. Ką darote?
     compare:
       - text: Bandau kitus kodus – gal kuris tiks
         why: Ne. Kiekviena klaida laukimą pailgins.
@@ -81,8 +81,8 @@ steps:
     text: Kad kodo nereikėtų spėlioti, užsirašykite jį ant lapelio (1). Lapelį laikykite namuose, ne prie telefono.
     image:
       src: media/shared/lockout/note.svg
-      alt: 'Atidarytas stalčius, jame sąsiuvinis. 1 – apibrėžtas lapelis su keturiais skaitmenimis taškais.'
+      alt: 'Atidarytas stalčius, jame sąsiuvinis. 1 – apibrėžtas lapelis su keturiais taškais vietoj skaitmenų.'
 ---
-Kodo visai neprisimenate? Nebespėliokite – telefoną teks ištrinti ir nustatyti iš naujo. Nuotraukos sugrįš, jei jų kopija saugoma internete: kaip tai padaryti, rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup).
+Kodo visai neprisimenate? Nebespėliokite – telefoną teks išvalyti ir nustatyti iš naujo. Nuotraukos sugrįš, jei jų kopija saugoma internete: kaip tai padaryti, rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup).
 
 Telefoną dažnai duodate vaikui? Padės pamoka [„Duodate telefoną vaikui? Palikite jam tik vieną programėlę“](lesson:291-one-app).

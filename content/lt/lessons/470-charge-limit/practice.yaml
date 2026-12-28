@@ -7,7 +7,7 @@ check:
         why: Teisingai. Pilnas akumuliatorius greičiau sensta.
       - text: Sugedo kroviklis.
         why: Ne. Kroviklis veikia – telefonas sustoja tyčia.
-      - text: Baigėsi elektra namuose.
+      - text: Namuose dingo elektra.
         why: Ne. Tada telefonas visai nesikrautų.
   - question: Rytoj ilga kelionė. Ką darote su telefonu?
     answers:

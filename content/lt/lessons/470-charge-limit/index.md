@@ -38,7 +38,7 @@ short:
   - Daug telefonų įsikrauna iki 80 % ir sustoja. Tai ne gedimas – taip akumuliatorius ilgiau tarnauja.
   - Kasdien 80 % dažniausiai užtenka.
   - „iPhone“ telefone palaikykite pirštą ant pranešimo apie įkrovimą ir paspauskite **Įkrauti dabar**.
-  - "„Samsung“ telefone: **Nustatymai** › **Akumuliatorius** › **Akumuliatoriaus apsauga** › **Pagrindinis**."
+  - "„Samsung“ telefone atidarykite programėlę **Nustatymai** ir paspauskite **Akumuliatorius** › **Akumuliatoriaus apsauga** › **Pagrindinis**."
 steps:
   - title: Kas tai?
     kind: read
@@ -75,7 +75,7 @@ steps:
       src: media/shared/charge80/now-iphone.svg
       alt: '„iPhone“ užrakinimo ekranas, pranešimas išskleistas. 1 – po juo apibrėžtas mygtukas.'
       marked: [Įkrauti dabar]
-    tip: Pranešimo nėra? Programėlėje „Nustatymai“ atidarykite „Akumuliatorius“, tada „Įkrovimas“, ir slankiklį patraukite iki 100 %.
+    tip: Pranešimo nėra? Programėlėje „Nustatymai“ paspauskite „Akumuliatorius“, tada „Įkrovimas“, ir slankiklį patraukite iki 100 %.
   - title: Atidarykite apsaugą
     kind: do
     only: [android]
