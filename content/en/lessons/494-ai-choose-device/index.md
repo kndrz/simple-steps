@@ -41,6 +41,7 @@ steps:
             - A: the battery lasts two days, and the screen is big; photos in the dark are weaker.
             - B: the best camera of the three; the battery lasts about a day.
             - C: small and light; the screen is smaller.
+
             In the shop, check the price and whether the phone feels comfortable in your hand.
   - title: Try our example
     kind: do
