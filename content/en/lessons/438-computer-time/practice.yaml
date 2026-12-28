@@ -21,7 +21,7 @@ check:
       - text: Airplane mode on the computer.
         why: Airplane mode cuts the connection, but doesn't fix the time.
       - text: Dark mode.
-        why: Dark mode changes only the colors, not the time.
+        why: Dark mode changes only the colours, not the time.
   - question: Why is automatic time better than setting it by hand?
     answers:
       - text: The computer keeps the time right itself.

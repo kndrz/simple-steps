@@ -22,21 +22,21 @@ translatedFrom: {lang: lt, source: "0dac49e2c6cb", practice: "fabf785aeb02"}
 order: 705
 group: device
 reviewed: 2026-12-28
-title: The computer screen is black, grey or like a negative? Bring the colors back
-summary: The screen suddenly turned black with bright letters, grey, or like a negative? The computer isn't broken. A color setting came on. You'll find it and turn it off.
+title: The computer screen is black, grey or like a negative? Bring the colours back
+summary: The screen suddenly turned black with bright letters, grey, or like a negative? The computer isn't broken. A colour setting came on. You'll find it and turn it off.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [computer-colours]
 uses: [mouse-touchpad]
-skills: {computer-colours: Bring back the usual colors of a computer screen}
+skills: {computer-colours: Bring back the usual colours of a computer screen}
 platforms: [windows, mac, chromebook]
 short:
-  - The computer isn't broken. A color setting came on, and you can turn it off.
+  - The computer isn't broken. A colour setting came on, and you can turn it off.
   - Windows screen black with bright letters? Hold the left Alt and the left Shift, then press Print Screen.
   - Windows screen grey or like a negative? “Settings” › “Accessibility” › “Color filters”, and turn off the switch.
   - On a Mac, open “System Settings” › “Accessibility” › “Display”. Turn off “Invert colors” and “Color filters”.
-  - On a Chromebook, open “Settings” › “Accessibility” › “Display and magnification”. Turn off color inversion and color correction.
+  - On a Chromebook, open “Settings” › “Accessibility” › “Display and magnification”. Turn off colour inversion and colour correction.
 steps:
   - title: What it looks like
     kind: read
@@ -57,13 +57,13 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: This is a color filter. Open “Settings” and click **Accessibility** on the left (1), then “Color filters”. Turn off the **Color filters** switch (2).
+    text: This is a colour filter. Open “Settings” and click **Accessibility** on the left (1), then “Color filters”. Turn off the **Color filters** switch (2).
     image:
       src: media/shared/pccolours/windows-filters.svg
       alt: 'A Settings window. 1: in the list on the left, the line with a person sign is ringed. 2: at the top right, a line with a switch that is on is ringed, with a list of round choices below it.'
       marked: [Accessibility, Color filters]
-    tip: The colors changed when you pressed the Windows key, Ctrl and C? Press them again, and the filter turns off.
-  - title: Inverted or grey colors
+    tip: The colours changed when you pressed the Windows key, Ctrl and C? Press them again, and the filter turns off.
+  - title: Inverted or grey colours
     kind: do
     away: true
     only: [mac]
@@ -73,7 +73,7 @@ steps:
       alt: 'A settings window. 1: in the list on the left, the blue highlighted line is ringed. 2: on the right, two lines with switches that are on are ringed.'
       marked: [Accessibility, Invert colors, Color filters]
     tip: Letters and edges became very sharp and dark? Turn off “Increase contrast” in the same place.
-  - title: Inverted or grey colors
+  - title: Inverted or grey colours
     kind: do
     away: true
     only: [chromebook]
@@ -83,4 +83,4 @@ steps:
       alt: 'A settings window. 1: in the list on the left, the highlighted line with a person sign is ringed. 2: on the right, the top two lines with switches that are on are ringed.'
       marked: [Accessibility, Color inversion, Color correction]
 ---
-The same happened on your phone? [Here's how to bring the colors back](lesson:395-screen-colours).
+The same happened on your phone? [Here's how to bring the colours back](lesson:395-screen-colours).
