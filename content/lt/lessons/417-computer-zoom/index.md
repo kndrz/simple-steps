@@ -1,0 +1,70 @@
+---
+# Kompiuterio pamoka: ekranas netyčia padidėjo ir slenka paskui pelę – išjungti didinamąjį stiklą („Windows“), „Zoom“
+#   („Mac“) ar ekrano didinimą („Chromebook“). Ne mokinio tekstas.
+# Kodėl ši pamoka: „Windows“ klavišas su pliusu ar kitas klavišų derinys padidina visą ekraną, matosi tik jo dalis, ir
+#   atrodo, kad kompiuteris sugedo. Telefono dvynė – 408 pamoka.
+# Faktai (skaityta 2026-12-28):
+# - „Microsoft“ sparčiųjų klavišų puslapis (lietuviškai): „Windows“ + pliusas – „Didinti mastelį naudojant didinamąjį
+#   stiklą“; „Windows“ + Esc – „Uždaryti didinamąjį stiklą“; „Windows“ + minusas – sumažinti.
+# - „Apple“ „Mac“ naudotojo vadovas mchl779716b8 (angliškai, macOS lietuviškai neišverstas): „Press Option-Command-8 to
+#   quickly switch between zoomed in and zoomed out“ (kai įjungta „Use keyboard shortcuts to zoom“); mastelis keičiamas ir
+#   laikant modifikavimo klavišą (iš pradžių – Control) bei slenkant; „System Settings“ › „Accessibility“ › „Zoom“.
+# - „Chromebook“ pagalba 6320705 (lietuviškai): „Viso ekrano didinimas“ – Ctrl + paieškos klavišas + m; „Ekrano dalies
+#   didinimas“ – Ctrl + paieškos klavišas + d. Kad tie patys klavišai didinimą išjungia, puslapyje neparašyta (žr.
+#   unverified).
+# Paveikslėliai – piešiniai be žodžių (media/shared/pczoom/).
+id: 417-computer-zoom
+status: published
+unverified: "kad „Chromebook“ didinimą išjungia tie patys klavišai, pagalboje neparašyta; klaviatūros nupieštos pagal pagalbą"
+order: 686
+group: device
+reviewed: 2026-12-28
+title: Kompiuterio ekranas padidėjo ir juda paskui pelę? Išjunkite didinimą
+summary: Raidės staiga milžiniškos, matosi tik ekrano dalis, o vaizdas juda paskui pelę? Kompiuteris nesugedo – įsijungė didinimas. Išjungsite jį dviem ar trimis klavišais.
+minutes: 3
+recipe: how-to
+level: everyday
+teaches: [computer-zoom-off]
+skills: {computer-zoom-off: Išjungti netyčia įsijungusį kompiuterio ekrano didinimą}
+platforms: [windows, mac, chromebook]
+short:
+  - Kompiuteris nesugedo – įsijungė didinimas, pagalba tiems, kam sunku įžiūrėti smulkų tekstą.
+  - „Windows“ – laikykite „Windows“ klavišą ir paspauskite Esc.
+  - „Mac“ – laikykite Option (⌥) ir Command (⌘), tada paspauskite 8.
+  - „Chromebook“ – laikykite Ctrl ir paieškos klavišą, tada paspauskite M.
+steps:
+  - title: Kaip tai atrodo
+    kind: read
+    text: Ekrane staiga matosi tik maža jo dalis – raidės milžiniškos, o vaizdas juda paskui pelę. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
+    image:
+      src: media/shared/pczoom/zoomed.svg
+      alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės rodyklė didelė.'
+  - title: Išjunkite klavišais
+    kind: do
+    away: true
+    only: [windows]
+    text: Laikykite nuspaudę „Windows“ klavišą (1) ir paspauskite Esc viršuje kairėje (2). Ekranas grįš į įprastą dydį.
+    image:
+      src: media/shared/pczoom/windows-keys.svg
+      alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas „Windows“ klavišas su keturiais langeliais. 2 – viršuje kairėje apibrėžtas klavišas Esc.'
+    tip: Norite tik šiek tiek sumažinti? Laikykite „Windows“ klavišą ir spauskite minusą.
+  - title: Išjunkite klavišais
+    kind: do
+    away: true
+    only: [mac]
+    text: Laikykite nuspaudę Option (1) ir Command (2), tada paspauskite 8 (3). Ekranas grįš į įprastą dydį. Option pažymėtas ženklu ⌥, Command – ženklu ⌘.
+    image:
+      src: media/shared/pczoom/mac-keys.svg
+      alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su ženklu ⌥. 2 – šalia jo apibrėžtas klavišas su ženklu ⌘. 3 – skaičių eilėje apibrėžtas klavišas 8.'
+    tip: Niekas nepasikeitė? Laikykite Control ir slinkite dviem pirštais jutikliniu pultu ar pelės ratuku – ta kryptimi, kuria vaizdas mažėja.
+  - title: Išjunkite klavišais
+    kind: do
+    away: true
+    only: [chromebook]
+    text: Laikykite nuspaudę Ctrl (1) ir paieškos klavišą su didinamuoju stiklu (2), tada paspauskite M (3). Ekranas grįš į įprastą dydį.
+    image:
+      src: media/shared/pczoom/chromebook-keys.svg
+      alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas Ctrl. 2 – kairiajame krašte apibrėžtas klavišas su didinamuoju stiklu. 3 – apibrėžtas klavišas M.'
+    tip: Padidinta tik viršutinė ekrano dalis? Tada spauskite Ctrl, paieškos klavišą ir D.
+---
+Padidėjo tik svetainė, o užduočių juosta tokia pati? Tai puslapio dydis – [kaip jį grąžinti](lesson:94-zoom-page). Priartėjo telefono ekranas? [Tai kitas nustatymas](lesson:408-screen-zoom).
