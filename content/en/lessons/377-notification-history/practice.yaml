@@ -1,0 +1,33 @@
+# Check yourself for lesson 377 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: On your Android phone you want swiped notifications not to vanish. What do you do ahead of time?
+    answers:
+      - text: I switch on the notification history.
+        right: true
+        why: Then you'll find swiped notifications in the history for a day.
+      - text: I switch off all notifications.
+        why: Then you'd miss the important ones too – codes, messages, reminders.
+      - text: Nothing – they're kept anyway.
+        why: Without the history, a swiped notification is gone.
+  - question: You swiped a notification away yesterday morning, and now it's evening. Is it still in the history?
+    image:
+      src: media/shared/nothist/open-android.svg
+      alt: 'Two phones. 1, at the bottom left of the pulled-down notifications, a key with a clock sign, outlined. 2, in the history list, the second notification, outlined.'
+    answers:
+      - text: No – the history keeps only a day.
+        right: true
+        why: The message or the email still waits in the app – look there.
+      - text: Yes – the history keeps everything.
+        why: No, the history keeps only the last day.
+      - text: Yes, if the phone was charged.
+        why: Charging doesn't matter here – the history keeps only the last day.
+  - question: On your iPhone you cleared a notification about money you received. Where do you see the payment now?
+    answers:
+      - text: In the bank's app.
+        right: true
+        why: The notification is gone, but the payment shows in the app.
+      - text: In Notification Centre.
+        why: A cleared notification isn't there any more.
+      - text: Nowhere.
+        why: The payment didn't go anywhere – the bank's app shows it.
