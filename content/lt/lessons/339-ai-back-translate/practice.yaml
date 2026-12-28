@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 339 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: 'Jūsų tekstas: „Atvyksiu penktadienį 10 val.“ Išvertus atgal: „Atvyksiu šeštadienį 10 val.“ Ką darote?'
+    answers:
+      - text: Prašau DI pataisyti dieną.
+        right: true
+        why: Diena pasikeitė – toks vertimas suklaidintų. Paprašykite pataisyti ir patikrinkite dar kartą.
+      - text: Siunčiu – skirtumas mažas.
+        why: Viena diena – didelis skirtumas. Žmogus jūsų lauks ne tą dieną.
+      - text: Siunčiu lietuviškai.
+        why: Gavėjas lietuviškai nesupras. Geriau pataisykite vertimą.
+  - question: Kodėl atgal versti geriau naujame pokalbyje?
+    image:
+      src: media/shared/backtr/roundtrip.svg
+      alt: 'Trys kortelės su teksto eilutėmis. Rodyklės veda nuo pirmosios prie antrosios, mėlynos, ir nuo jos prie trečiosios, kurioje viena eilutė raudona.'
+    answers:
+      - text: Ten DI nemato jūsų teksto.
+        right: true
+        why: Tada DI išvers tai, kas parašyta, o ne tai, ką prisimena iš jūsų žinutės.
+      - text: Senas pokalbis jau dingo.
+        why: Ne – jis lieka. Bet jame DI mato ir jūsų žinutę.
+      - text: Naujame pokalbyje DI greitesnis.
+        why: Greitis tas pats. Svarbu, kad DI nematytų jūsų žinutės.
+  - question: 'Išvertus atgal, vietoje „Atvažiuosiu“ parašyta „Atvyksiu“. Ką darote?'
+    answers:
+      - text: Siunčiu vertimą.
+        right: true
+        why: Žodžiai skiriasi, bet prasmė ta pati – vertimas geras.
+      - text: Verčiu, kol žodžiai sutaps.
+        why: Nebūtina – kalbos skiriasi, todėl žodžiai retai sutampa visiškai.
+      - text: Rašau be DI.
+        why: Nereikia – vertimas geras, prasmė išliko.
