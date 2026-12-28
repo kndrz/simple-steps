@@ -1,5 +1,5 @@
 ---
-# Pamoka: „Windows“ diegia naujinimus, paleisdama kompiuterį iš naujo; ekrane sukasi taškai, bėga procentai ir prašoma
+# Pamoka: „Windows“ diegia naujinimus, paleisdama kompiuterį iš naujo; ekrane sukasi ratukas, bėga procentai ir prašoma
 #   kompiuterio neišjungti. Prijungti kroviklį ir laukti; užstrigus ilgam – išjungti mygtuku ir vėl įjungti. Ne mokinio
 #   tekstas.
 # Kodėl ši pamoka: ekranas atrodo amžinas, žmonės išjungia kompiuterį naujinimo viduryje ar ištraukia laidą. Šalia –
@@ -23,7 +23,7 @@ order: 726
 group: device
 reviewed: 2026-12-28
 title: Kompiuteris diegia naujinimus ir prašo jo neišjungti? Palaukite, prijungę kroviklį
-summary: Ekrane sukasi taškai, bėga procentai ir parašyta neišjungti kompiuterio? „Windows“ diegia naujinimus. Prijunkite kroviklį ir palaukite, kol jie bus įdiegti.
+summary: Ekrane sukasi ratukas, bėga procentai ir parašyta neišjungti kompiuterio? „Windows“ diegia naujinimus. Prijunkite kroviklį ir palaukite, kol jie bus įdiegti.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -32,7 +32,7 @@ skills: {update-wait: 'Palaukti, kol „Windows“ įdiegs naujinimus'}
 uses: [update-computer]
 platforms: [windows]
 short:
-  - Ekrane sukasi taškai ir bėga procentai? „Windows“ diegia naujinimus.
+  - Ekrane sukasi ratukas ir bėga procentai? „Windows“ diegia naujinimus.
   - Kompiuterio neišjunkite. Nešiojamąjį prijunkite prie kroviklio.
   - Užsiimkite kuo nors kitu ir grįžkite po pusvalandžio.
   - Procentai nejuda daugiau nei dvi valandas? Palaikykite nuspaudę įjungimo mygtuką, kol kompiuteris išsijungs, tada vėl jį įjunkite.
@@ -40,10 +40,10 @@ steps:
   - title: Kas vyksta?
     kind: read
     text: |
-      Ekrane sukasi taškai (1), po jais bėga procentai. Tekste prašoma kompiuterio neišjungti. „Windows“ diegia naujinimus – tai gali užtrukti.
+      Ekrane sukasi ratukas (1), po juo bėga procentai. Tekste prašoma kompiuterio neišjungti. „Windows“ diegia naujinimus – tai gali užtrukti.
     image:
       src: media/shared/updatewait/screen.svg
-      alt: 'Kompiuterio ekranas mėlynu fonu. 1 – apibrėžtas taškų ratas. Po juo – procentai ir dvi teksto eilutės.'
+      alt: 'Kompiuterio ekranas mėlynu fonu. 1 – apibrėžtas ratukas iš taškelių. Po juo – procentai ir dvi teksto eilutės.'
     tip: Ekranas kelis kartus užgeso ir vėl įsijungė? Taip ir turi būti.
   - title: Ką darote?
     kind: read

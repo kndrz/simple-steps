@@ -86,7 +86,7 @@ steps:
     text: Paskambinkite operatoriui iš kito telefono arba nueikite į jo saloną. Operatorius patikrins, ar numeris veikia. Jei kortelė sugedusi, gausite naują (1) – numeris liks tas pats.
     image:
       src: media/shared/nosim/new-card.svg
-      alt: 'Sena SIM kortelė su raudonu kryželiu, rodyklė ir nauja kortelė. Virš abiejų – tas pats numeris taškais. 1 – apibrėžta nauja kortelė su žalia varnele.'
+      alt: 'Sena SIM kortelė su raudonu kryželiu, rodyklė ir nauja kortelė. Virš abiejų – tas pats numeris, nupieštas taškeliais. 1 – apibrėžta nauja kortelė su žalia varnele.'
 ---
 Kaip paleisti iš naujo užstrigusį telefoną, rodo pamoka [„Telefonas užstrigo? Paleiskite jį iš naujo“](lesson:56-restart-phone).
 
