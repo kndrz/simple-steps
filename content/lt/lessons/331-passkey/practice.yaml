@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 331 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Sukūrėte prieigos raktą. Kas nutiks kitą kartą jungiantis prie „Google“ paskyros?
+    answers:
+      - text: Telefonas paprašys piršto atspaudo, veido ar PIN kodo.
+        right: true
+        why: Teisingai. Slaptažodžio rašyti nereikės.
+      - text: Reikės sugalvoti naują slaptažodį.
+        why: Ne. Užteks atrakinti telefoną.
+      - text: Ateis laiškas su nuoroda prisijungti.
+        why: Ne. Prisijungsite telefono užraktu.
+  - question: Atėjo laiškas su nuoroda. Puslapis su „Google“ ženklu prašo slaptažodžio, nors visada prisijungiate piršto atspaudu. Ką darote?
+    answers:
+      - text: Įrašau slaptažodį – juk „Google“ ženklas.
+        why: Netikri puslapiai kopijuoja ženklus. Taip slaptažodį ir išvilioja.
+      - text: Įrašau slaptažodį, bet tik šį kartą.
+        why: Užtenka vieno karto – sukčiai gaus slaptažodį.
+      - text: Uždarau puslapį ir paskyrą atidarau ne per nuorodą.
+        right: true
+        why: Teisingai. Per nuorodą galėjo atsidaryti netikras puslapis.
+  - question: Telefone nėra ekrano užrakto. Ar pavyks sukurti prieigos raktą?
+    answers:
+      - text: Taip, užrakto nereikia.
+        why: Reikia. Prieigos raktas atrakinamas telefono užraktu.
+      - text: Ne. Pirma reikia nustatyti ekrano užraktą.
+        right: true
+        why: Teisingai. Nustatykite PIN kodą ar piršto atspaudą, tada kurkite raktą.
+      - text: Taip, jei prisijungsite per kompiuterį.
+        why: Telefonui vis tiek reikės užrakto. Pirma jį nustatykite.
