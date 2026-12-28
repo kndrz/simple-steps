@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/radio/play.svg
       alt: 'Stoties puslapis, viršuje – tamsus grotuvas. Dešinėje jis padidintas: raudonas taškas, radijo bokšto ženklas ir 1 – apibrėžtas baltas apskritimas su trikampiu.'
-    tip: Nieko negirdėti? Pagarsinkite garsą.
+    tip: Nieko negirdėti? Padidinkite garsą.
 ---
 Klausotės dažnai? Įsidiekite stoties programėlę – ji groja ir užrakinus telefono ekraną. Kaip įsidiegti programėlę, rodo pamoka [„Įsidiekite programėlę“](lesson:34-install-app).
 

@@ -30,7 +30,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone vieną kartą paspauskite vaizdą, tada jo viršuje – jungiklį. Jis persijungs į kairę.
   - Kompiuteryje jungiklis yra vaizdo apačioje, dešinėje.
-  - Išjungus pasibaigęs vaizdo įrašas sustos, o kitas nebeprasidės.
+  - Išjungus jungiklį, pasibaigęs vaizdo įrašas sustos, o kitas nebeprasidės.
   - Telefone ir kompiuteryje jungiklis atskiras – išjunkite abiejuose.
 steps:
   - title: Kodėl išjungti?
@@ -63,11 +63,11 @@ steps:
   - title: Išjunkite jungiklį
     kind: do
     only: [windows, mac, chromebook]
-    text: Užveskite pelę ant vaizdo. Apačioje dešinėje spustelėkite jungiklį (1) – jis persijungs į kairę.
+    text: Užveskite pelės žymeklį ant vaizdo. Apačioje dešinėje spustelėkite jungiklį (1) – jis persijungs į kairę.
     image:
       src: media/shared/autoplay/computer.svg
       alt: 'Naršyklė su „YouTube“ vaizdo įrašu. 1 – vaizdo apačioje dešinėje apibrėžtas jungiklis. Žemiau padidinta: jungiklis su trikampiu, rodyklė, tas pats jungiklis kairėje su dviem juostelėmis.'
-    tip: Įrašas baigiasi, o kitas jau ruošiasi prasidėti? Spustelėkite **Atšaukti**.
+    tip: Įrašas baigiasi, o kitas tuoj prasidės? Spustelėkite **Atšaukti**.
 ---
 Jungiklis telefone ir kompiuteryje atskiras, todėl išjunkite jį abiejuose.
 

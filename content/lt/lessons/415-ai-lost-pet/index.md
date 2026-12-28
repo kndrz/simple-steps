@@ -24,7 +24,7 @@ order: 684
 group: life
 reviewed: 2026-12-28
 title: Dingo šuo ar katė? DI greitai parašys skelbimą
-summary: Parašykite DI, kur ir kada dingo augintinis ir kaip jis atrodo. Jis sudės aiškų skelbimą. Vieną ženklą pasilikite sau – pagal jį atpažinsite tikrąjį radėją.
+summary: Parašykite DI, kur ir kada dingo augintinis ir kaip jis atrodo. DI sudės aiškų skelbimą. Vieną ženklą pasilikite sau – pagal jį atpažinsite tikrąjį radėją.
 minutes: 3
 recipe: how-to
 level: confident
@@ -35,7 +35,7 @@ skills: {ai-lost-pet: Parašyti dingusio augintinio skelbimą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Parašyk trumpą skelbimą apie dingusį augintinį.“ Pridėkite, kur, kada ir kaip jis atrodo.'
+  - 'Parašykite: „Parašyk trumpą skelbimą apie dingusį augintinį.“ Pridėkite, kur ir kada jis dingo ir kaip atrodo.'
   - Vieno ženklo nerašykite – pagal jį atpažinsite tikrąjį radėją.
   - „Radėjas“ prašo pinigų iš anksto ar kodo iš SMS? Tai sukčius.
 open: https://chatgpt.com

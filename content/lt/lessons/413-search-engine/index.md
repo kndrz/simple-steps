@@ -58,7 +58,7 @@ steps:
     text: Kairėje pasirinkite **Paieškos variklis** (1). Šalia dabartinio variklio spustelėkite **Keisti** (2).
     image:
       src: media/shared/searchengine/settings.svg
-      alt: 'Nustatymų puslapis. 1 – kairiajame meniu apibrėžta eilutė su didinamuoju stiklu. 2 – dešinėje, kortelėje šalia pasaulio ženklo, apibrėžtas mygtukas.'
+      alt: 'Nustatymų puslapis. 1 – kairiajame meniu apibrėžta eilutė su didinamuoju stiklu. 2 – dešinėje, kortelėje šalia gaublio ženklo, apibrėžtas mygtukas.'
       marked: [Paieškos variklis, Keisti]
     tip: Kairėje meniu nematyti? Viršuje kairėje spustelėkite tris brūkšnelius.
   - title: Pasirinkite „Google“
@@ -67,7 +67,7 @@ steps:
     text: Sąraše pažymėkite **Google** (1). Tada spustelėkite **Nustatyti kaip numatytąjį** (2).
     image:
       src: media/shared/searchengine/choose.svg
-      alt: 'Langas su trijų eilučių sąrašu, kiekvienoje – pasaulio ženklas ir apskritimas dešinėje. 1 – apibrėžtas pirmosios eilutės pažymėtas apskritimas. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Langas su trijų eilučių sąrašu, kiekvienoje – gaublio ženklas ir apskritimas dešinėje. 1 – apibrėžtas pirmosios eilutės pažymėtas apskritimas. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Google, Nustatyti kaip numatytąjį]
     tip: Nustatymų viršuje parašyta „Jūsų naršyklę tvarko jūsų organizacija“, nors kompiuteris ne darbo? Tai gali būti kenkėjiška programa – paprašykite meistro patikrinti kompiuterį.
 ---

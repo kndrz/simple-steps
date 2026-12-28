@@ -76,7 +76,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
-    tip: Trumpa užuojauta – ne blogai. Svarbu, kad žodžiai būtų nuoširdūs.
+    tip: Trumpa užuojauta – nieko blogo. Svarbu, kad žodžiai būtų nuoširdūs.
   - title: Paprašykite trumpiau
     kind: do
     only: [windows, mac, chromebook]
@@ -85,7 +85,7 @@ steps:
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
-    tip: Trumpa užuojauta – ne blogai. Svarbu, kad žodžiai būtų nuoširdūs.
+    tip: Trumpa užuojauta – nieko blogo. Svarbu, kad žodžiai būtų nuoširdūs.
   - title: Dabar – jūsų užuojauta
     kind: do
     only: [android, iphone]

@@ -18,7 +18,7 @@ check:
         why: Rasite daugybę stočių, o ne savąją.
       - text: Žodį „muzika“ ir šiandienos datą.
         why: Taip stoties nerasite.
-  - question: Radijo telefone klausotės kasdien. Kas patogiausia?
+  - question: Telefone radijo klausotės kasdien. Kas patogiausia?
     answers:
       - text: Įsidiegti stoties programėlę.
         right: true

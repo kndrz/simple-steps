@@ -2,7 +2,7 @@
 check:
   - question: Katė dingo. Ko geriau skelbime nerašyti?
     answers:
-      - text: Baltą dėmę ant jos pilvo.
+      - text: Baltos dėmės ant jos pilvo.
         right: true
         why: Teisingai. Pagal ją atpažinsite tikrąjį radėją.
       - text: Kada ir kur ji dingo.
@@ -14,7 +14,7 @@ check:
       - text: Nemoku ir prašau naujos nuotraukos.
         right: true
         why: Teisingai. Tikras radėjas nuotrauką atsiųs.
-      - text: Pervedu – šuo svarbiau už pinigus.
+      - text: Pervedu – šuo svarbesnis už pinigus.
         why: Ne. Sukčius pinigus paims, o šuns negrąžins.
       - text: Siunčiu pusę sumos dėl visa ko.
         why: Ne. Sukčiui užtenka ir pusės.
@@ -23,7 +23,7 @@ check:
       - text: Kodo nesakau ir pokalbį baigiu.
         right: true
         why: Teisingai. Kodu sukčiai užvaldo paskyras.
-      - text: Pasakau kodą – juk tai tik skaičiai.
+      - text: Pasakau kodą – juk tai tik skaitmenys.
         why: Ne. Kodu gali būti užvaldyta jūsų paskyra.
-      - text: Pasakau kodą, jei jis atrodo malonus.
+      - text: Pasakau kodą, jei „radėjas“ atrodo malonus.
         why: Ne. Sukčiai dažnai būna labai malonūs.

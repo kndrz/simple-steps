@@ -15,7 +15,7 @@ unverified: "Nobody has seen any station's player on a real screen: the play sig
 order: 680
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1a4aa1c46998", practice: "f49c6dd149ce"}
+translatedFrom: {lang: lt, source: "c430a586c1ab", practice: "f1fb8c8d4970"}
 title: No radio set? Listen to your favourite station online
 summary: At work, in the garden or on a trip there's often no radio set. Stations broadcast online too; a phone or a computer is enough.
 minutes: 2

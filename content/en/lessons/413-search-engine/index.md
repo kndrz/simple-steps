@@ -18,7 +18,7 @@ status: published
 order: 682
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "0695f47ea132", practice: "86c93dbe8d11"}
+translatedFrom: {lang: lt, source: "23144bf03ac7", practice: "86c93dbe8d11"}
 title: Searching opens a strange site instead of Google? Set the search back
 summary: A program or an extension can change the search in your browser. In Chrome's settings you'll set Google back in a minute.
 minutes: 3
