@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 355 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI parašė gražią užuojautą, bet joje minima, kad mirusysis mėgo žvejoti. Jūs to nežinote. Ką darote?
+    answers:
+      - text: Siunčiu, nes skamba gražiai.
+        why: Ne. DI tai prisigalvojo, o artimieji netiesą pastebės.
+      - text: Išbraukiu tai ir įrašau savo prisiminimą.
+        right: true
+        why: Teisingai. Siųskite tik tai, kas tikra.
+      - text: Paprašau DI parašyti ilgiau.
+        why: Ne. Ilgesnė žinutė netiesos neištaisys.
+  - question: Kurį sakinį geriau išbraukti iš užuojautos?
+    answers:
+      - text: „Jei reikės, galiu pavedžioti jūsų šunį.“
+        why: Ne. Aiškus pasiūlymas padėti – vienas geriausių dalykų užuojautoje.
+      - text: „Labai užjaučiu dėl mamos.“
+        why: Ne. Paprasta ir nuoširdu – to ir užtenka.
+      - text: „Laikas viską užgydys.“
+        right: true
+        why: Teisingai. Tokie žodžiai skuba paguosti, bet liūdinčiam žmogui dažnai skamba tuščiai.
+  - question: Ką parašyti DI, kad žinutė skambėtų kaip jūsų?
+    answers:
+      - text: Kam rašote, kas mirė, ir vieną prisiminimą.
+        right: true
+        why: Teisingai. Tada DI parašys apie tą žmogų, o ne bendrą frazę.
+      - text: Tik vieną žodį – „užuojauta“.
+        why: Ne. Tada DI parašys bendrą frazę, tinkančią bet kam.
+      - text: Mirusiojo pavardę, gimimo datą ir adresą.
+        why: Ne. Jų DI nereikia – užtenka vardo ir prisiminimo.

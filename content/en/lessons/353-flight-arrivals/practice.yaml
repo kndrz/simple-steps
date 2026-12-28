@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 353 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your sister is flying home, and you're meeting her. What do you ask her, so you can check the flight?
+    answers:
+      - text: The flight number.
+        right: true
+        why: Right. With it, you'll find the flight on the airport's website.
+      - text: Her seat number on the plane.
+        why: No. A seat doesn't show when the flight lands.
+      - text: The colour of the plane.
+        why: No. The airport's list shows flights by their numbers.
+  - question: The first search result is an ad promising flight status. What do you open?
+    answers:
+      - text: The ad; it's first.
+        why: No. Ads often lead to ticket sellers' sites.
+      - text: Any of them; they're all the same.
+        why: No. The most accurate information is on the airport's own website.
+      - text: The airport's website.
+        right: true
+        why: Right. You can trust the airport's own list.
+  - question: The list says the flight is 40 minutes late. What do you do?
+    answers:
+      - text: Go home; the flight is cancelled.
+        why: No. Late doesn't mean cancelled.
+      - text: Set off later, and check again.
+        right: true
+        why: Right. The time can change, so check just before you leave.
+      - text: Nothing; the lists are often wrong.
+        why: No. The airport's list is the most reliable source.
