@@ -1,0 +1,29 @@
+# Check questions for lesson 405 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: The AI's notes say “feed three times a day”, but your cat eats twice. What do you do?
+    answers:
+      - text: Leave it; the cat won't mind.
+        why: No. The cat will get too much food.
+      - text: Correct it in the notes.
+        right: true
+        why: Right. The notes must give the real times.
+      - text: Delete all the notes.
+        why: No need. Correcting one line is enough.
+  - question: What is better not to give the AI?
+    answers:
+      - text: When to feed the cat.
+        why: You can tell the AI that; that's what the notes are for.
+      - text: When to water the plants.
+        why: You can tell the AI that; otherwise the plants dry out.
+      - text: The door code.
+        right: true
+        why: Right. Tell the code to your neighbour yourself.
+  - question: Where is the best place to leave the notes?
+    answers:
+      - text: On the fridge, and I send a copy in a message.
+        right: true
+        why: Right. The notes will always be at hand.
+      - text: In the AI chat; it's all there.
+        why: No. Your neighbour won't see that chat.
+      - text: Nowhere; I tell my neighbour everything.
+        why: Small things are soon forgotten. Better to write them down.
