@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Per ilga? Parašykite: „Trumpiau, ne daugiau kaip trys sakiniai.“'
+    tip: 'Skelbimas per ilgas? Parašykite: „Sutrumpink skelbimą iki trijų sakinių.“'
   - title: Paprašykite pavadinimo
     kind: do
     only: [windows, mac, chromebook]
@@ -80,7 +80,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Per ilga? Parašykite: „Trumpiau, ne daugiau kaip trys sakiniai.“'
+    tip: 'Skelbimas per ilgas? Parašykite: „Sutrumpink skelbimą iki trijų sakinių.“'
   - title: Dabar – jūsų daiktas
     kind: do
     only: [android, iphone]

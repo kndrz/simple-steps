@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 640
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ac7057bec936", practice: "349ce0388836"}
+translatedFrom: {lang: lt, source: "f37ecd4ad352", practice: "349ce0388836"}
 title: Selling something you no longer need? AI can help write the ad
 summary: A bike, a pram or tools? Tell AI what it is, what condition it's in and the price. Then check it hasn't made anything up.
 minutes: 4
@@ -73,7 +73,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 – a short request typed in the box, 2 – the round button with an arrow.'
-    tip: "Too long? Write: “Shorter, three sentences at most.”"
+    tip: "Is the ad too long? Write: “Shorten the ad to three sentences.”"
   - title: Ask for a title
     kind: do
     only: [windows, mac, chromebook]
@@ -82,7 +82,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 – a short request typed in the box, 2 – the round button with an arrow.'
-    tip: "Too long? Write: “Shorter, three sentences at most.”"
+    tip: "Is the ad too long? Write: “Shorten the ad to three sentences.”"
   - title: Now your own item
     kind: do
     only: [android, iphone]
