@@ -1,0 +1,33 @@
+# Check yourself for lesson 471 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You pressed a link in a message about a parcel, and Chrome shows a red “Dangerous site” page. What do you do?
+    answers:
+      - text: I go back and close the tab.
+        right: true
+        why: That keeps your passwords and card details safe.
+      - text: I click “Details” and continue.
+        why: Google itself doesn't recommend it. The site may steal your details.
+      - text: I quickly type my details before the page closes.
+        why: That's exactly what scammers are waiting for.
+  - question: What do the words “Your connection is not private” mean?
+    answers:
+      - text: Others may see or change what you type.
+        right: true
+        why: So don't enter passwords or card details here.
+      - text: The site is down for maintenance.
+        why: Maintenance looks different. This warning is about an unsafe connection.
+      - text: Your paid internet plan has run out.
+        why: Your plan has nothing to do with it. The warning is about the connection to this site.
+  - question: You see a page like this. What do you click?
+    image:
+      src: media/shared/unsafesite/back.svg
+      alt: 'The same red page. 1 – the white button at the bottom right is circled.'
+    answers:
+      - text: The one marked 1.
+        right: true
+        why: The browser goes back, to a safe place.
+      - text: The small button on the left.
+        why: It leads towards the unsafe site.
+      - text: Nothing, I'll wait.
+        why: The page stays blocked. Go back.
