@@ -20,7 +20,7 @@ group: services
 reviewed: 2026-12-28
 translatedFrom: {lang: lt, source: "e8a66bba333f", practice: "943540647538"}
 title: A video too small on your phone? Watch it full screen
-summary: A YouTube video fills only the top of the screen? Press the picture, then the four-corners sign, and turn the phone sideways; the picture fills the whole screen.
+summary: A YouTube video fills only the top of the screen? Press the picture, then the sign with four corners, and turn the phone sideways; the picture fills the whole screen.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -29,7 +29,7 @@ skills: {video-full-screen: Watch a video full screen}
 platforms: [android, iphone]
 short:
   - Press the picture once; buttons appear on it.
-  - At the bottom right, press the four-corners sign.
+  - At the bottom right, press the sign with four corners.
   - Turn the phone sideways; the picture fills the whole screen.
   - When you're done, press the picture and the same sign, or swipe down on the picture.
 steps:
@@ -40,10 +40,10 @@ steps:
     image:
       src: media/shared/fullvid/small.svg
       alt: 'On the left, an upright phone; 1: a small video at the top, outlined, with a list under it. An arrow to the right; 2: a phone on its side, the picture filling the screen, outlined.'
-  - title: Press the four-corners sign
+  - title: Press the sign with four corners
     kind: do
     away: true
-    text: Open a video on YouTube. Press the picture once, then the four-corners sign at the bottom right (1).
+    text: Open a video on YouTube. Press the picture once, then the sign with four corners at the bottom right (1).
     image:
       src: media/shared/fullvid/button.svg
       alt: 'A video at the top of the phone, with buttons on it. Enlarged on the right, the bottom right corner of the video; 1: a sign of four corners, outlined.'
