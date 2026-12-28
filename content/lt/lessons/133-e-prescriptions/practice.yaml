@@ -25,7 +25,7 @@ check:
       alt: 'Telefonas su skambučiu iš nežinomo numerio, šalia – kalbos debesėlis su keturiais taškais ir klaustuku.'
     answers:
       - text: Pasakau kodą – receptai svarbūs.
-        why: Niekada. Su kodu svetimas žmogus prisijungtų jūsų vardu.
+        why: Niekada. Turėdamas kodą, svetimas žmogus prisijungtų jūsų vardu.
       - text: Paklausiu, kas skambina, ir tada pasakau.
         why: Kodo nesakykite niekam. Sukčiai prisistato bet kuo.
       - text: Kodo nesakau ir padedu ragelį.

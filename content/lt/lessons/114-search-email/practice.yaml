@@ -13,7 +13,7 @@ check:
         why: Jis po adreso eilute ir ieško tik jūsų laiškuose.
       - text: Naujo laiško lange.
         why: Ten rašomas naujas laiškas, o ne ieškoma.
-  - question: Užsisakėte prekę internetu, bet parduotuvės patvirtinimo paieška neranda. Ką darote?
+  - question: Užsisakėte prekę internetu, bet paieška parduotuvės patvirtinimo neranda. Ką darote?
     answers:
       - text: Pažiūriu aplanke „Šlamštas“.
         right: true

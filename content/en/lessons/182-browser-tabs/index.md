@@ -12,7 +12,7 @@
 # Pictures: drawings without words (media/shared/browser/tabs-new.svg; reopen-close.svg from lesson 103).
 id: 182-browser-tabs
 status: published
-translatedFrom: {lang: lt, source: "9c986d5bfda2", practice: "dbe709bc4f20"}
+translatedFrom: {lang: lt, source: "9c986d5bfda2", practice: "565caaf870c2"}
 order: 455
 group: internet
 reviewed: 2026-12-26

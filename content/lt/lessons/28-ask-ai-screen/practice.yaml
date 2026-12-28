@@ -24,7 +24,7 @@ check:
     answers:
       - text: Parašau tik tą užrašą, be numerio.
         right: true
-        why: DI užtenka paties užrašo. Kortelės numerio jam nereikia.
+        why: Užtenka paties užrašo. Kortelės numerio DI nereikia.
       - text: Siunčiu viso ekrano kopiją, kaip visada.
         why: Kortelės numerio niekam siųsti nereikia. Perrašykite tik užrašą.
       - text: Nieko neklausiu. Čia DI nepadės.

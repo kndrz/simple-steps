@@ -13,7 +13,7 @@ check:
     answers:
       - text: Patikrinu, ar spausdintuvas įjungtas ir prijungtas prie to paties „Wi-Fi“.
         right: true
-        why: Išjungto ar prie kito tinklo prijungto spausdintuvo kompiuteris nemato.
+        why: Kompiuteris nemato išjungto ar prie kito tinklo prijungto spausdintuvo.
       - text: Vis tiek spaudžiu „Spausdinti“ – gal atsiras pats.
         why: Be pasirinkto spausdintuvo lapas niekur neišlįs.
       - text: Perku naują spausdintuvą, nes šis turbūt sugedo.
