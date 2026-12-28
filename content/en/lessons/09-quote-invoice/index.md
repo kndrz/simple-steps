@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "6af4b73b8ef0", practice: "dbc4760880d5"}
+translatedFrom: {lang: lt, source: "f044b6195d85", practice: "dbc4760880d5"}
 countryChecked: [step 3 tip]
 order: 9
 group: work
@@ -34,6 +34,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
 # Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
 #   shared by every language.
+# - 2026-12-28, after a walk as a newcomer: step 3 says "paste the text" where the Lithuanian said "it"; the tax
+#   office's phone of the Lithuanian lesson read again on its site, unchanged.
 # Translating: the prices have no currency; add yours. The tip of step 3 is a country fact (country: below).
 short:
   - Press **Open chatgpt.com** below. No account needed.
@@ -107,7 +109,7 @@ steps:
     text: |
       In the same chat, in the box (1), write your notes: the job, its size, when and for how much. Add: “Write a short, clear price quote for a client.” Press the arrow (2).
 
-      Compare the numbers with your notes. Looks right? Under the answer, press the two sheets and paste it into a letter to the client.
+      Compare the numbers with your notes. Under the answer, press the two sheets and paste it into a letter to the client.
     image:
       src: media/shared/chatgpt/shorter-devices.svg
       alt: 'ChatGPT on a phone and a computer, chatgpt.com at the top. On both, under the answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'

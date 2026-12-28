@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "b1c935ab34a7", practice: "7d5e2fdf95a1"}
+translatedFrom: {lang: lt, source: "a8811ccdebfd", practice: "7d5e2fdf95a1"}
 order: 10
 group: work
 reviewed: 2026-12-24
@@ -30,6 +30,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   the Do block high); steps 2 and 3 draw pasting on a phone and on a computer side by side (paste-devices.svg).
 # - 2026-12-26, 320 px check: steps 2 and 3 are split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
 #   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
+# - 2026-12-28, after a walk as a newcomer: the short version asks for "Write a polite, short reply." and step 3 did
+#   not, so its tip now has the sentence for the case AI answers something else.
 # Pictures: drawings of ChatGPT in a phone's browser beside a computer's (public/media/shared/chatgpt/), shared by
 #   every language.
 # Translating: the client's name, the job and the amount are made up; use a name common in your language and add your
@@ -104,7 +106,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: hold your finger on it and press **Copy**. No such message right now? Make one up.'
+    tip: 'Too soft? Write **Firmer**. Not the reply you asked for? Add: “Write a polite, short reply to the client.” Wrong promises? Tell ChatGPT what to fix. Copy a message: hold your finger on it and press **Copy**. No such message right now? Make one up.'
   - title: Now, a client of yours
     kind: do
     only: [windows, mac, chromebook]
@@ -118,7 +120,7 @@ steps:
       src: media/shared/chatgpt/paste-computer.svg
       alt: 'ChatGPT on a computer, chatgpt.com in the address bar. The pointer in the text box; on the keyboard below, the keys Ctrl and V ringed.'
       marked: [Ctrl, V]
-    tip: 'Too soft? Write **Firmer**. Wrong promises? Tell ChatGPT what to fix. Copy a message: select it, then hold down Ctrl (on a Mac, ⌘ Cmd) and press C. No such message right now? Make one up.'
+    tip: 'Too soft? Write **Firmer**. Not the reply you asked for? Add: “Write a polite, short reply to the client.” Wrong promises? Tell ChatGPT what to fix. Copy a message: select it, then hold down Ctrl (on a Mac, ⌘ Cmd) and press C. No such message right now? Make one up.'
 ---
 You decide what to answer. AI helps you say it politely and briefly.
 
