@@ -1,0 +1,24 @@
+# "Check yourself" for lesson 340 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You hold the phone in your right hand and a bag in your left. Your thumb can't reach the letters on the left. Which edge should the keyboard move to?
+    answers:
+      - text: The right one.
+        right: true
+        why: You hold the phone in your right hand, so move the keyboard right – your thumb will reach every letter.
+      - text: The left one.
+        why: Then the letters move even further from your thumb.
+      - text: The top one.
+        why: The keyboard only moves sideways – left or right.
+  - question: The keyboard sits at the edge and you need the wide one again. What do you do?
+    image:
+      src: media/shared/onehand/narrow.svg
+      alt: 'On a phone, the keyboard is narrower and sits at the right edge; on the left, a narrow empty strip with two signs.'
+    answers:
+      - text: I press the sign in the empty strip.
+        right: true
+        why: The sign in the empty strip brings the wide keyboard back. On an Android phone, it's the one with two arrows.
+      - text: I restart the phone.
+        why: No need – one press is enough.
+      - text: I delete the keyboard app.
+        why: No – the sign in the empty strip brings it all back.
