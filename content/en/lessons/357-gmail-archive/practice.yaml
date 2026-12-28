@@ -10,7 +10,7 @@ check:
         right: true
         why: Archived emails wait there. Search finds them too.
       - text: Nowhere – it's gone for good.
-        why: No. An archived email stays in your account.
+        why: An archived email stays in your account.
       - text: I'll ask the sender to send it again.
         why: No need – the email didn't go anywhere.
   - question: Your inbox holds hundreds of old emails you've read, and you can't see the new ones. What do you do with the old ones?

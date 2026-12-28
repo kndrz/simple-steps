@@ -27,4 +27,4 @@ check:
       - text: Yes, I need to press a Save button.
         why: There's no such button. The change already works.
       - text: Yes, or it'll be small again tomorrow.
-        why: No. The setting stays until you change it.
+        why: The setting stays until you change it.

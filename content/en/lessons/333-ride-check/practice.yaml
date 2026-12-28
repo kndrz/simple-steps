@@ -7,7 +7,7 @@ check:
         why: It's another car. Get in only where the plate matches.
       - text: I stay out and wait for my car.
         right: true
-        why: Right. The app shows where your car is now.
+        why: The app shows where your car is now.
       - text: I ask the driver whether he's taking me.
         why: He may say yes. The plate in the app is what you can trust.
   - question: The plate matches. What else do you ask the driver?
@@ -16,15 +16,15 @@ check:
         why: It's easy to answer “yes”. Ask who they're picking up.
       - text: “Who are you picking up?”
         right: true
-        why: Right. The driver should say your name.
+        why: The driver should say your name.
       - text: “How much will the trip cost?”
         why: The app shows the price. It matters more that it's your booking.
   - question: It's raining, and the car is still 5 minutes away. Where do you wait?
     answers:
       - text: Inside, until the app shows the car has arrived.
         right: true
-        why: Right. The app shows when to go out.
+        why: The app shows when to go out.
       - text: By the road, so the driver can see me.
         why: No need. The app shows when the car arrives.
       - text: In any car that's waiting.
-        why: No. Get in only your own car.
+        why: Get in only your own car.

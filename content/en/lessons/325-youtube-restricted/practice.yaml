@@ -4,27 +4,27 @@ check:
   - question: You turned on Restricted Mode in one browser. The child opens YouTube in another browser on the same computer. Will it work?
     answers:
       - text: Yes, it works on the whole computer.
-        why: No. It works only in the browser where you turned it on.
+        why: It works only in the browser where you turned it on.
       - text: Yes, if the computer is on the same Wi-Fi.
         why: Wi-Fi doesn't matter here. What matters is the browser where you turned it on.
       - text: No, it has to be turned on again in the other browser.
         right: true
-        why: Right. Turn it on in every browser the child uses.
+        why: Turn it on in every browser the child uses.
   - question: Restricted Mode is on, but the child still saw an unsuitable video. How could that happen?
     answers:
       - text: It hides most such videos, but not all.
         right: true
-        why: Right. That's why it's worth sometimes watching together.
+        why: That's why it's worth sometimes watching together.
       - text: It hides only music.
-        why: No. It hides videos meant for adults.
+        why: It hides videos meant for adults.
       - text: It has to be turned on again every morning.
-        why: No. It stays on in that browser.
+        why: It stays on in that browser.
   - question: After you turned on Restricted Mode, the comments under videos disappeared. Why?
     answers:
       - text: The browser is broken.
         why: The browser works fine. Restricted Mode hides the comments.
       - text: It's meant to be; Restricted Mode hides them.
         right: true
-        why: Right. The comments come back when you turn it off.
+        why: The comments come back when you turn it off.
       - text: The video's author deleted all of them.
         why: Most likely not. With Restricted Mode on, comments aren't shown.

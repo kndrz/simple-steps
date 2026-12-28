@@ -14,7 +14,7 @@ unverified: "Nobody has sent these requests to ChatGPT: what kind of message it 
 order: 624
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "7344604167e2", practice: "0e6e8f8cfdc8"}
+translatedFrom: {lang: lt, source: "7344604167e2", practice: "3483fde7441c"}
 title: Can't find words of sympathy? AI can help with a first draft
 summary: We often write nothing because we're afraid of getting it wrong. AI writes a short first draft, and you add a memory of your own.
 minutes: 4

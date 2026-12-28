@@ -16,7 +16,7 @@ check:
         right: true
         why: Then the Wi-Fi works on their phone.
       - text: They copy the code by hand.
-        why: No. The phone reads the code itself.
+        why: The phone reads the code itself.
       - text: They take a photo of the code.
         why: No need. Pointing the camera is enough.
   - question: A stranger asks to take a photo of your Wi-Fi code. What do you do?

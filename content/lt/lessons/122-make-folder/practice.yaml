@@ -25,6 +25,6 @@ check:
         right: true
         why: Perkeliant failas iš senos vietos dingsta.
       - text: Abiejose vietose.
-        why: Ne. Tempiamas kompiuteryje failas perkeliamas, o ne kopijuojamas.
+        why: Tempiamas kompiuteryje failas perkeliamas, o ne kopijuojamas.
       - text: Ji ištrinta.
-        why: Ne. Atidarykite aplanką – ji ten.
+        why: Atidarykite aplanką – ji ten.

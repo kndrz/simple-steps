@@ -12,7 +12,7 @@
 id: 360-text-shortcuts
 status: published
 unverified: "the Gboard dictionary menu not seen on a real phone; the iPhone check mark for saving is drawn from the iOS 26 look"
-translatedFrom: {lang: lt, source: "88bfeed481f8", practice: "bbc85be0304e"}
+translatedFrom: {lang: lt, source: "88bfeed481f8", practice: "463b3c732816"}
 order: 629
 group: device
 reviewed: 2026-12-28

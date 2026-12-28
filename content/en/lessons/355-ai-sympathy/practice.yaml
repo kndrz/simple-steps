@@ -4,27 +4,27 @@ check:
   - question: AI wrote a lovely message, but it says the person who died loved fishing. You don't know that. What do you do?
     answers:
       - text: Send it, because it sounds nice.
-        why: No. AI made that up, and the family will notice what isn't true.
+        why: AI made that up, and the family will notice what isn't true.
       - text: Cross it out and put in a memory of my own.
         right: true
-        why: Right. Send only what's true.
+        why: Send only what's true.
       - text: Ask AI to make it longer.
-        why: No. A longer message won't fix what isn't true.
+        why: A longer message won't fix what isn't true.
   - question: Which sentence is better left out of a message of sympathy?
     answers:
       - text: “If you need, I can walk your dog.”
-        why: No. A clear offer of help is one of the best things in a message of sympathy.
+        why: A clear offer of help is one of the best things in a message of sympathy.
       - text: “I'm so sorry about your mum.”
-        why: No. Plain and sincere; that's enough.
+        why: Plain and sincere; that's enough.
       - text: “Time heals everything.”
         right: true
-        why: Right. Words like these rush to comfort, but to someone grieving they often sound empty.
+        why: Words like these rush to comfort, but to someone grieving they often sound empty.
   - question: What do you tell AI so the message sounds like you?
     answers:
       - text: Who it's for, who died and one memory.
         right: true
-        why: Right. Then AI writes about that person, not a general phrase.
+        why: Then AI writes about that person, not a general phrase.
       - text: Just one word, “sympathy”.
-        why: No. Then AI writes a general phrase that fits anyone.
+        why: Then AI writes a general phrase that fits anyone.
       - text: Their surname, date of birth and address.
-        why: No. AI doesn't need them; a first name and a memory are enough.
+        why: AI doesn't need them; a first name and a memory are enough.

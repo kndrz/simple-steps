@@ -22,7 +22,7 @@ status: published
 order: 651
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "92ee1eac21e9", practice: "5afbb206b356"}
+translatedFrom: {lang: lt, source: "92ee1eac21e9", practice: "c54cdc374d92"}
 title: Phone too hot? Let it cool down
 summary: In the sun, in a car or while charging, a phone can get too hot and show a warning. Here's how to cool it down safely.
 minutes: 3

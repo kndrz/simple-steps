@@ -16,7 +16,7 @@ check:
         right: true
         why: They say what to open the file with. Put “.pdf” back.
       - text: The file is broken for good.
-        why: No. Put “.pdf” back and it opens again.
+        why: Put “.pdf” back and it opens again.
       - text: The computer needs to be restarted.
         why: That won't help. The letters after the dot are missing.
   - question: You renamed a photo. What happened to the photo itself?
@@ -25,6 +25,6 @@ check:
         right: true
         why: Renaming changes only the name.
       - text: It got smaller.
-        why: No. A name doesn't change the size.
+        why: A name doesn't change the size.
       - text: Now there are two, with the old and the new name.
-        why: No. There's still one, with the new name.
+        why: There's still one, with the new name.

@@ -22,9 +22,9 @@ check:
   - question: Spustelėjote kryželį ant skirtuko. Kas užsidarys?
     answers:
       - text: Visa naršyklė.
-        why: Ne. Kryželis ant skirtuko uždaro tik jį.
+        why: Kryželis ant skirtuko uždaro tik jį.
       - text: Visi skirtukai.
-        why: Ne. Kiti skirtukai liks atidaryti.
+        why: Kiti skirtukai liks atidaryti.
       - text: Tik tas skirtukas.
         right: true
         why: Kiti skirtukai ir jų puslapiai liks savo vietose.

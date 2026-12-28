@@ -28,6 +28,6 @@ check:
         right: true
         why: A grey Android button and a red iPhone button both mean the orientation is locked.
       - text: The phone is locked.
-        why: No. You use the phone as usual; only the screen doesn't turn.
+        why: You use the phone as usual; only the screen doesn't turn.
       - text: The battery is running low.
-        why: No. The battery's colour shows elsewhere.
+        why: The battery's colour shows elsewhere.

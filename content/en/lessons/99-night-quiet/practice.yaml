@@ -27,7 +27,7 @@ check:
       - text: The phone stays quiet the second time too.
         why: A second call within a few minutes gets through if repeat callers are on.
       - text: The phone switches off.
-        why: No. The phone only stays quiet or rings.
+        why: The phone only stays quiet or rings.
       - text: The second call will most likely ring.
         right: true
         why: Someone who calls again may have something urgent, so the phone lets it through.

@@ -16,7 +16,7 @@ check:
         right: true
         why: Tada „Wi-Fi“ jo telefone veiks.
       - text: Jis perrašo kodą ranka.
-        why: Ne. Telefonas kodą perskaito pats.
+        why: Telefonas kodą perskaito pats.
       - text: Jis nufotografuoja kodą.
         why: Nereikia. Užtenka nukreipti fotoaparatą.
   - question: Nepažįstamas žmogus prašo leisti nufotografuoti jūsų „Wi-Fi“ kodą. Ką darote?

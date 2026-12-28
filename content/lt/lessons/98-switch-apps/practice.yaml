@@ -22,9 +22,9 @@ check:
   - question: Ar reikia kasdien uždaryti visas programėles?
     answers:
       - text: Taip, kitaip telefonas suges.
-        why: Ne. Telefonas pats tvarko atidarytas programėles.
+        why: Telefonas pats tvarko atidarytas programėles.
       - text: Ne, tik tą, kuri užstrigo.
         right: true
         why: Atidarytos programėlės nekenkia. Uždarykite tik nereaguojančią.
       - text: Taip, kitaip jos sunaudos mobiliuosius duomenis.
-        why: Ne. Telefonas pats sustabdo programėles, kurių nenaudojate.
+        why: Telefonas pats sustabdo programėles, kurių nenaudojate.

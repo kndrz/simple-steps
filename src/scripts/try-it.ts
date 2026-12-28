@@ -611,6 +611,8 @@ function setUp(root: HTMLElement) {
     if (ended && start) ended = carried(ended, start, keep());
     run = passTurn(run, hasVariant);
     const finished = !turnNow(run);
+    // Done right to the end: the step's "Continue" may tick it (did-it.ts). Kept after "Practise again".
+    if (finished) root.dataset.tryFinished = '';
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
@@ -649,7 +651,14 @@ function setUp(root: HTMLElement) {
     if (current.do === 'type') {
       // Pressing the field again: the typing happens in our own field under the screen.
       if (current.target.includes(id)) typeHere();
-      else {
+      else if (judge(input!.value, current.accept, { typos: current.typos, lang: data!.lang }) === 'right') {
+        // The words are right and the learner went on without Enter (the send arrow, as in a real
+        // chat): the words count, and the press counts too when it is the next task's (live review
+        // 2026-12-28, finding 2: "Not here" on the send arrow, because a second Enter was needed).
+        right();
+        const next = now();
+        if (next?.do === 'tap' && next.target.includes(id)) pressPart(part);
+      } else {
         missed();
         sayWhy(`again-${key()}`, form!);
       }

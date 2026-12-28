@@ -4,26 +4,26 @@ check:
     answers:
       - text: I make Chrome the default browser.
         right: true
-        why: Right. You do it once.
+        why: You do it once.
       - text: I delete all my bookmarks and start again.
-        why: No. The bookmarks aren't to blame; the default browser needs changing.
+        why: The bookmarks aren't to blame; the default browser needs changing.
       - text: I reinstall Windows.
-        why: No. One setting is enough.
+        why: One setting is enough.
   - question: You changed the default browser. Where are your bookmarks in Chrome now?
     answers:
       - text: Where they were before.
         right: true
-        why: Right. Only the browser that opens links has changed.
+        why: Only the browser that opens links has changed.
       - text: Gone; I'll have to make them again.
-        why: No. The bookmarks stay in Chrome.
+        why: The bookmarks stay in Chrome.
       - text: Moved to the other browser.
-        why: No. Bookmarks stay where you saved them.
+        why: Bookmarks stay where you saved them.
   - question: You made Chrome the default. Do you need to delete the other browser?
     answers:
       - text: No, it can stay.
         right: true
-        why: Right. Links will open in Chrome anyway.
+        why: Links will open in Chrome anyway.
       - text: Yes, or links won't work.
-        why: No. Links work without deleting it.
+        why: Links work without deleting it.
       - text: Yes, two browsers can't be on one computer.
         why: They can. A computer can have several browsers.

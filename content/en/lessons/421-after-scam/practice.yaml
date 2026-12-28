@@ -4,26 +4,26 @@ check:
     answers:
       - text: I call my bank.
         right: true
-        why: Right. The sooner you call, the more can be saved.
+        why: The sooner you call, the more can be saved.
       - text: I wait a week; maybe it will still come.
-        why: No. Time runs out, and the money gets further away.
+        why: Time runs out, and the money gets further away.
       - text: I write them an angry message.
-        why: No. The scammer won't answer, and time runs out.
+        why: The scammer won't answer, and time runs out.
   - question: 'A week later a “lawyer” calls: they will get your money back if you pay a fee of 50. What do you do?'
     answers:
       - text: I hang up.
         right: true
-        why: Right. That's a second scam. Your bank and the police don't charge for help.
+        why: That's a second scam. Your bank and the police don't charge for help.
       - text: I pay; 50 is less than 200.
-        why: No. You'll lose these 50 as well.
+        why: You'll lose these 50 as well.
       - text: I tell them my card number.
-        why: No. That's a second scam; they'll take even more.
+        why: That's a second scam; they'll take even more.
   - question: You told a scammer your email password. What do you do?
     answers:
       - text: I change the password right away.
         right: true
-        why: Right. Change it everywhere you use the same one, too.
+        why: Change it everywhere you use the same one, too.
       - text: Nothing; it's only email.
-        why: No. Through your email, scammers can change the passwords of your other accounts too.
+        why: Through your email, scammers can change the passwords of your other accounts too.
       - text: I delete the email app.
-        why: No. The account stays with the scammers; the password has to change.
+        why: The account stays with the scammers; the password has to change.

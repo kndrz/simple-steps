@@ -7,7 +7,7 @@ check:
         why: You'll get several versions. Share one document instead.
       - text: I share the document with everyone.
         right: true
-        why: Right. Everyone writes in the same document.
+        why: Everyone writes in the same document.
       - text: I print it and take it door to door.
         why: It works, but it's slow. A shared document can be filled in from home.
   - question: A client should read your quote and leave notes, but not change the text. What do you choose?
@@ -16,7 +16,7 @@ check:
         why: Then they could change your text.
       - text: That they can only comment.
         right: true
-        why: Right. They can leave notes but can't change the text.
+        why: They can leave notes but can't change the text.
       - text: I don't share it at all.
         why: Then they won't see the quote.
   - question: What can you write in a document you share with others?
@@ -25,6 +25,6 @@ check:
         why: Everyone you share it with will see them.
       - text: A shared to-do list.
         right: true
-        why: Right. That's what a shared document is for.
+        why: That's what a shared document is for.
       - text: My passwords.
         why: Everyone you share it with will see them.

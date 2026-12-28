@@ -16,7 +16,7 @@ check:
         right: true
         why: Look for the file with your surname. Not there? Then the form needs saving.
       - text: The computer deleted what you typed by itself.
-        why: No. Your entries stay only once you save.
+        why: Your entries stay only once you save.
       - text: PDF files are always read-only and can't be filled in.
         why: Forms can be filled in. You just need to save.
   - question: You click an empty spot, but nothing gets typed. Why?
@@ -25,6 +25,6 @@ check:
         right: true
         why: Then print it, fill it in by hand and scan it.
       - text: The keyboard is broken and needs replacing.
-        why: No. It's a scanned page, not a form.
+        why: It's a scanned page, not a form.
       - text: You need an expensive PDF program.
         why: Not necessarily. It's a page without boxes, so print it and fill it in by hand.

@@ -14,7 +14,7 @@ status: published
 order: 590
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "a01409e37660", practice: "204b569679f8"}
+translatedFrom: {lang: lt, source: "a01409e37660", practice: "47fe2b49d4f3"}
 unverified: "The Windows words “Open with”, “Choose another app” and “Always” aren't in Microsoft's help; the Mac words come from Apple's help"
 title: A file opens in the wrong program? Choose the right one
 summary: A photo opens in a paint program, and a PDF not where you'd like? Tell the computer the right program once.

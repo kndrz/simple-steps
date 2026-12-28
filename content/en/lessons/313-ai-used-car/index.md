@@ -12,7 +12,7 @@ unverified: "nobody has sent this request to ChatGPT: what questions the AI sugg
 order: 582
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "f5c7f32c3776", practice: "f69b581f4114"}
+translatedFrom: {lang: lt, source: "f5c7f32c3776", practice: "4e245a70297f"}
 title: Buying a used car? AI lists the questions to ask the seller
 summary: Don't know what to ask the seller or what to look at when you see the car? Paste the facts from the ad, and AI suggests what to ask and what to check.
 minutes: 5

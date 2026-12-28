@@ -4,27 +4,27 @@ check:
   - question: 'A colleague writes “Look what I found!” in Messenger and sends a link. She never writes like that. What do you do?'
     answers:
       - text: I press it; I know her.
-        why: No. Her account may have been taken over.
+        why: Her account may have been taken over.
       - text: I call her and ask.
         right: true
-        why: Right. She'll tell you whether she really sent it.
+        why: She'll tell you whether she really sent it.
       - text: I forward the link to others.
-        why: No. That way the trick reaches even more people.
+        why: That way the trick reaches even more people.
   - question: You pressed a friend's link, and a Facebook sign-in window opened. What do you do?
     answers:
       - text: I sign in; it's Facebook.
-        why: No. The page only looks like Facebook.
+        why: The page only looks like Facebook.
       - text: I close the window and type nothing.
         right: true
-        why: Right. You don't need to sign in again to watch a video.
+        why: You don't need to sign in again to watch a video.
       - text: I write to my friend in the same app.
         why: Not enough. The scammers may answer there. Close the window, and call your friend.
   - question: Yesterday you typed your password into a page like that. What do you do now?
     answers:
       - text: I wait; maybe nothing will happen.
-        why: No. The scammers can take over the account at any time.
+        why: The scammers can take over the account at any time.
       - text: I write to the scammers to stop.
-        why: No. That won't change anything.
+        why: That won't change anything.
       - text: I change my password right away.
         right: true
-        why: Right. The old password won't work for the scammers any more.
+        why: The old password won't work for the scammers any more.

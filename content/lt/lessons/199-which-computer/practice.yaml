@@ -18,13 +18,13 @@ check:
       - text: Ant kompiuterio dėžės.
         why: Ten – versija, kuri buvo pirkimo dieną. Nuo tada sistema galėjo atsinaujinti.
       - text: Naršyklės pradžios puslapyje.
-        why: Ne. Sistemos versija parašyta nustatymuose.
+        why: Sistemos versija parašyta nustatymuose.
   - question: Meistras telefonu prašo kompiuterio slaptažodžio, kad „patikrintų sistemą“. Ką darote?
     answers:
       - text: Pasakau – juk jis meistras.
-        why: Ne. Modeliui ir sistemai sužinoti slaptažodžio nereikia.
+        why: Modeliui ir sistemai sužinoti slaptažodžio nereikia.
       - text: Nesakau. Pažiūriu nustatymuose.
         right: true
         why: Taip. Modelį ir sistemą rasite patys, o slaptažodžio niekam nesakykite.
       - text: Nusiunčiu jį žinute.
-        why: Ne. Slaptažodžio niekam nesiųskite.
+        why: Slaptažodžio niekam nesiųskite.

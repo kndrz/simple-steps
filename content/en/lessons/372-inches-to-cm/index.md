@@ -16,7 +16,7 @@ unverified: "Nobody has seen the converter card's words in Lithuanian"
 order: 641
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "52b924112c1f", practice: "312f38d6c794"}
+translatedFrom: {lang: lt, source: "52b924112c1f", practice: "53d6850e4923"}
 title: A size in inches? Google turns it into centimetres
 summary: TV screens, wheel rims, pipes and spanners are often measured in inches. Google Search shows at once how many centimetres that is.
 minutes: 2

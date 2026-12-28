@@ -13,7 +13,7 @@ check:
   - question: Grasinantis laiškas atėjo iš jūsų pačių el. pašto adreso. Ar tai įrodo, kad sukčiai įsilaužė?
     answers:
       - text: Taip – reikia mokėti.
-        why: Ne. Siuntėjo adresą suklastoti lengva, tai ne įrodymas.
+        why: Siuntėjo adresą suklastoti lengva, tai ne įrodymas.
       - text: Ne – siuntėjo adresą lengva suklastoti.
         right: true
         why: Ant voko irgi galima užrašyti bet kokį siuntėjo adresą. Pažymėkite laišką kaip šlamštą.

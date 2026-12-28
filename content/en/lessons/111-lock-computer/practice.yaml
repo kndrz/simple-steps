@@ -16,9 +16,9 @@ check:
         right: true
         why: Locking only hides the screen.
       - text: They closed.
-        why: No. They only close when you turn the computer off.
+        why: They only close when you turn the computer off.
       - text: Unsaved text is gone.
-        why: No. Everything stays as you left it.
+        why: Everything stays as you left it.
   - question: You pressed the first key, let go, and only then pressed the letter. Nothing happened. Why?
     answers:
       - text: The keys have to be pressed together.

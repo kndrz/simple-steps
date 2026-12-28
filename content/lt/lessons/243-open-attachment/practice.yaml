@@ -25,7 +25,7 @@ check:
   - question: Priedą atsisiuntėte į kompiuterį, bet dabar nerandate, kur jis. Kur ieškoti?
     answers:
       - text: Šiukšliadėžėje.
-        why: Ne. Failas atsisiųstas, o ne ištrintas.
+        why: Failas atsisiųstas, o ne ištrintas.
       - text: Darbalaukyje.
         why: Dažniausiai ne. Pirmiausia pažiūrėkite atsisiuntimų aplanke.
       - text: Atsisiuntimų aplanke.

@@ -4,26 +4,26 @@ check:
     answers:
       - text: Ask for a video call and pay nothing in advance.
         right: true
-        why: Right. A price that's too low is a common scam bait.
+        why: A price that's too low is a common scam bait.
       - text: Pay for delivery before others buy it.
-        why: No. Hurrying you is a scammer's trick.
+        why: Hurrying you is a scammer's trick.
       - text: Send a photo of my ID card.
-        why: No. Don't send a photo like that to strangers.
+        why: Don't send a photo like that to strangers.
   - question: You paid for delivery. Now they ask for another 200 for insurance. What do you do?
     answers:
       - text: Pay; I've already paid so much.
-        why: No. The scammers will ask for more and more.
+        why: The scammers will ask for more and more.
       - text: Pay nothing more and call my bank.
         right: true
-        why: Right. It's a scam. The sooner you act, the better.
+        why: It's a scam. The sooner you act, the better.
       - text: Wait; maybe they'll bring the puppy anyway.
-        why: No. The puppy most likely doesn't exist.
+        why: The puppy most likely doesn't exist.
   - question: What shows that the seller is real?
     answers:
       - text: They sent lots of lovely photos.
-        why: No. Photos are easy to take from the internet.
+        why: Photos are easy to take from the internet.
       - text: They answer very quickly.
-        why: No. Scammers answer quickly too.
+        why: Scammers answer quickly too.
       - text: They show the animal on video or in person.
         right: true
-        why: Right. A scammer can't show the animal.
+        why: A scammer can't show the animal.

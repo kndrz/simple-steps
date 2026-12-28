@@ -25,6 +25,6 @@ check:
         right: true
         why: Kopijuojant jos neištrinamos.
       - text: Nieko – jos persikėlė į kompiuterį.
-        why: Ne. Tai kopija, telefone jos lieka.
+        why: Tai kopija, telefone jos lieka.
       - text: Tik tos, kurių nepažymėjau.
-        why: Ne. Lieka visos.
+        why: Lieka visos.

@@ -9,7 +9,7 @@ check:
         right: true
         why: The number will be under every email you send.
       - text: A signature protects the email from scammers.
-        why: No. It only shows who's writing and how to get in touch.
+        why: It only shows who's writing and how to get in touch.
   - question: What do you put in your signature?
     answers:
       - text: My ID number and bank account.

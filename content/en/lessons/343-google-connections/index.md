@@ -14,7 +14,7 @@ status: published
 order: 612
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "28d001429388", practice: "2d80df9bc488"}
+translatedFrom: {lang: lt, source: "28d001429388", practice: "29202f48c349"}
 title: Signed in with Google to a site you no longer use? Disconnect it
 summary: Games, shops and apps you once signed in to with Google are still linked to your account. Look through the list and disconnect the ones you don't need.
 minutes: 3

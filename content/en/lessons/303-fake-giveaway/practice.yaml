@@ -7,7 +7,7 @@ check:
         why: The scammers want your card details, not the fee.
       - text: Don't pay; a real prize costs nothing.
         right: true
-        why: Right. A fee for a prize is a sign of scammers.
+        why: A fee for a prize is a sign of scammers.
       - text: Pay, but with another card.
         why: Scammers will use any card's details.
   - question: How do you check if the shop really gives away vouchers?
@@ -18,12 +18,12 @@ check:
         why: People who were fooled share it too. It proves nothing.
       - text: Find the shop's website with a search.
         right: true
-        why: Right. A real giveaway will be announced there too.
+        why: A real giveaway will be announced there too.
   - question: You've already entered your card details in the form. What do you do first?
     answers:
       - text: Call the bank and ask them to block the card.
         right: true
-        why: Right. The sooner you call, the less the scammers can take.
+        why: The sooner you call, the less the scammers can take.
       - text: Wait; maybe nothing will happen.
         why: Scammers can take money within minutes. Call your bank.
       - text: Write to the page and ask it to delete my details.

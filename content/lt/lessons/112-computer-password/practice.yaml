@@ -25,6 +25,6 @@ check:
         right: true
         why: Ir kai jį užrakinsite (111 pamoka).
       - text: Tik kartą per mėnesį, ne dažniau.
-        why: Ne. Kiekvieną kartą, kai jį atidarysite.
+        why: Kiekvieną kartą, kai jį atidarysite.
       - text: Tik kai prisijungsiu prie banko svetainės.
-        why: Ne. Bankas turi savo prisijungimą.
+        why: Bankas turi savo prisijungimą.

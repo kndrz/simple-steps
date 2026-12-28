@@ -34,4 +34,4 @@ check:
       - text: The setting was not saved. I have to do it all again.
         why: 'It was saved: the words in your messages are already bigger. No need to repeat it.'
       - text: The phone is too old for big words.
-        why: No. If the words got bigger elsewhere, the phone can do it.
+        why: If the words got bigger elsewhere, the phone can do it.

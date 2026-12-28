@@ -7,9 +7,9 @@ check:
         right: true
         why: Free up space, and mail works again.
       - text: The friend typed your address wrong.
-        why: No. The address is fine; your storage is full.
+        why: The address is fine; your storage is full.
       - text: Gmail is down for everyone today.
-        why: No. Gmail works; only your storage is full.
+        why: Gmail works; only your storage is full.
   - question: The manager offers to delete 3,000 photos. You have them nowhere else. What do you do?
     answers:
       - text: I delete them all; I need the space.

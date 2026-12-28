@@ -12,14 +12,14 @@ check:
         right: true
         why: Taip. Dings tik tai, ko ieškojote per tą valandą.
       - text: Laikotarpio nereikia – istorija išsitrins pati, uždarius naršyklę.
-        why: Ne. Įprastame lange istorija lieka, kol jos neištrinate.
+        why: Įprastame lange istorija lieka, kol jos neištrinate.
   - question: Ištrynėte istoriją. Kas liko naršyklėje?
     answers:
       - text: Išsaugoti slaptažodžiai ir žymės.
         right: true
         why: Taip. Jie lieka, nebent juos ištrintumėte atskirai.
       - text: Nieko – naršyklė dabar visai kaip nauja.
-        why: Ne. Slaptažodžiai, žymės ir atsisiųsti failai lieka.
+        why: Slaptažodžiai, žymės ir atsisiųsti failai lieka.
       - text: Tik lankytų svetainių sąrašas.
         why: Atvirkščiai. Būtent jį ir ištrynėte.
   - question: Prieš savaitę ieškojote dovanos, o dabar svetainės rodo jos reklamas. Ką darote?
@@ -30,4 +30,4 @@ check:
         right: true
         why: Taip. Dings ir duomenys, pagal kuriuos dalis reklamų parenkama.
       - text: Išjungiu kompiuterį ir vėl įjungiu, kad viskas dingtų.
-        why: Ne. Kompiuterį išjungus ir vėl įjungus, istorija ir duomenys lieka.
+        why: Kompiuterį išjungus ir vėl įjungus, istorija ir duomenys lieka.

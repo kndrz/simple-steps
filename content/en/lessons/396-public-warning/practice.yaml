@@ -3,27 +3,27 @@ check:
   - question: Your phone sounded loudly and shows a storm warning. What do you do?
     answers:
       - text: Close it; it may be an advert.
-        why: No. Then you won't know what's coming.
+        why: Then you won't know what's coming.
       - text: Read it and follow the instructions.
         right: true
-        why: Right. The warning says what to do.
+        why: The warning says what to do.
       - text: Turn off all warnings.
-        why: No. Next time you won't hear about the danger.
+        why: Next time you won't hear about the danger.
   - question: A message about danger asks you to pay 5 “for protection”. What do you do?
     answers:
       - text: Pay; it's a small sum.
-        why: No. The money would go to scammers.
+        why: The money would go to scammers.
       - text: Forward the message to friends.
-        why: No. That way the scam reaches more people.
+        why: That way the scam reaches more people.
       - text: Don't pay; it's a scam.
         right: true
-        why: Right. A public warning doesn't ask for money.
+        why: A public warning doesn't ask for money.
   - question: How can you find out more about the danger your phone warned you about?
     answers:
       - text: Turn on the radio or TV.
         right: true
-        why: Right. They say what's happening and what to do.
+        why: They say what's happening and what to do.
       - text: Ask about it on social media.
         why: There may be rumours there. Better turn on the radio or TV.
       - text: Wait until someone calls.
-        why: No. Maybe nobody will call.
+        why: Maybe nobody will call.

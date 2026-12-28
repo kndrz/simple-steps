@@ -3,27 +3,27 @@ check:
   - question: 'Gaunate SMS: „Nesumokėtas kelių mokestis. Sumokėkite 7,80 € šiandien“ su nuoroda. Ką darote?'
     answers:
       - text: Sumoku – suma juk nedidelė.
-        why: Ne. Sukčiams reikia kortelės duomenų, o ne kelių eurų.
+        why: Sukčiams reikia kortelės duomenų, o ne kelių eurų.
       - text: Nespaudžiu ir patikrinu oficialioje svetainėje.
         right: true
-        why: Teisingai. Tikra skola ten matyti ir be nuorodos.
+        why: Tikra skola ten matyti ir be nuorodos.
       - text: Atsakau ir paklausiu, už ką mokestis.
         why: Nereikia. Atsakymas parodo sukčiams, kad numeris tikras.
   - question: Paspaudėte nuorodą žinutėje apie baudą. Atsidarė puslapis su herbu, jame prašoma kortelės numerio. Ką darote?
     answers:
       - text: Uždarau puslapį ir nieko neįrašau.
         right: true
-        why: Teisingai. Herbą nukopijuoti lengva – jis nieko neįrodo.
+        why: Herbą nukopijuoti lengva – jis nieko neįrodo.
       - text: Įrašau – puslapyje juk yra herbas.
-        why: Ne. Kortelės duomenys atitektų sukčiams.
+        why: Kortelės duomenys atitektų sukčiams.
       - text: Paskambinu puslapyje nurodytu numeriu.
-        why: Ne. Ten atsilieps tie patys sukčiai.
+        why: Ten atsilieps tie patys sukčiai.
   - question: Įrašėte kortelės duomenis, o po valandos skambina „bankas“ ir prašo kodo iš SMS, kad „sustabdytų mokėjimą“. Ką darote?
     answers:
       - text: Pasakau kodą – juk bankas padeda.
-        why: Ne. Turėdami kodą, sukčiai išleis jūsų pinigus.
+        why: Turėdami kodą, sukčiai išleis jūsų pinigus.
       - text: Paprašau perskambinti vėliau.
-        why: Ne. Sukčiai perskambins ir vėl prašys kodo.
+        why: Sukčiai perskambins ir vėl prašys kodo.
       - text: Padedu ragelį ir skambinu į banką.
         right: true
-        why: Teisingai. Bankas kodo neprašo. Skambinkite numeriu, parašytu ant kortelės.
+        why: Bankas kodo neprašo. Skambinkite numeriu, parašytu ant kortelės.

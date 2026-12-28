@@ -7,9 +7,9 @@ check:
         right: true
         why: Atsidarys puslapis – pažymėkite langelį ir paspauskite mygtuką.
       - text: Telefonas sugedo.
-        why: Ne. Tinklas laukia, kol sutiksite su taisyklėmis.
+        why: Tinklas laukia, kol sutiksite su taisyklėmis.
       - text: Ligoninėje internetas uždraustas visiems lankytojams.
-        why: Ne. Tinklas laukia, kol sutiksite su taisyklėmis.
+        why: Tinklas laukia, kol sutiksite su taisyklėmis.
   - question: Kavinės „Wi-Fi“ puslapyje prašoma kortelės numerio. Ką darote?
     answers:
       - text: Įrašau – kavinė tikra, kodėl gi ne.
@@ -27,4 +27,4 @@ check:
       - text: Tą, kurio signalas stipresnis.
         why: Signalas nieko nepasako. Paklauskite darbuotojų.
       - text: Bet kurį – jie vienodi, juk abu vadinasi kavine.
-        why: Ne. Paklauskite darbuotojų.
+        why: Paklauskite darbuotojų.

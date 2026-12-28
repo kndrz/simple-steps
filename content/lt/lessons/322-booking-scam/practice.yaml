@@ -7,7 +7,7 @@ check:
         why: Skubinimas – dažnas sukčių ženklas. Pinigai atitektų jiems.
       - text: Užsakymą atidarau programėlėje, ne per nuorodą.
         right: true
-        why: Teisingai. Jei kas nors tikrai negerai, tai bus matyti užsakyme.
+        why: Jei kas nors tikrai negerai, tai bus matyti užsakyme.
       - text: Atsakau žinute ir paprašau kito mokėjimo būdo.
         why: Galbūt rašytumėte sukčiams. Patikrinkite užsakymą patys.
   - question: Norite paklausti viešbučio, ar jie tikrai rašė. Kaip susisiekti?
@@ -18,12 +18,12 @@ check:
         why: Tą numerį galėjo parašyti sukčiai.
       - text: Paskambinti numeriu iš užsakymo ar viešbučio svetainės.
         right: true
-        why: Teisingai. Šis numeris ten buvo dar prieš įtartiną žinutę.
+        why: Šis numeris ten buvo dar prieš įtartiną žinutę.
   - question: Kortelės duomenis jau įrašėte tame puslapyje. Ką darote pirmiausia?
     answers:
       - text: Užrakinu kortelę ir skambinu į banką.
         right: true
-        why: Teisingai. Kuo greičiau, tuo mažiau pinigų sukčiai spės paimti.
+        why: Kuo greičiau, tuo mažiau pinigų sukčiai spės paimti.
       - text: Palaukiu, gal nieko neatsitiks.
         why: Sukčiai kortele gali pasinaudoti per kelias minutes.
       - text: Ištrinu žinutę iš programėlės.

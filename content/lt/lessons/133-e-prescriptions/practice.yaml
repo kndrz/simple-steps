@@ -16,9 +16,9 @@ check:
         right: true
         why: Taip. Kreipkitės į gydytoją, kad išrašytų naują receptą.
       - text: Programėlė sugedo, reikia ją ištrinti.
-        why: Ne. Data rodo, iki kada receptas galiojo.
+        why: Data rodo, iki kada receptas galiojo.
       - text: Vaistą galima pirkti dar mėnesį.
-        why: Ne. Po šios datos pagal tą receptą vaisto nebeparduos.
+        why: Po šios datos pagal tą receptą vaisto nebeparduos.
   - question: Skambina „iš sveikatos sistemos“ ir prašo kodo iš telefono, kad „atnaujintų receptus“. Ką darote?
     image:
       src: media/shared/health/rx-call.svg

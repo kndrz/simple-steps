@@ -6,24 +6,24 @@ check:
         why: That takes longer; the phone keeps ringing while you turn it off.
       - text: Press the volume button on the side.
         right: true
-        why: Right. The phone goes quiet at once.
+        why: The phone goes quiet at once.
       - text: Open the settings and turn the sound down.
         why: That takes too long. One button is enough.
   - question: You've silenced a call. Can you still answer it?
     answers:
       - text: No, the call is already rejected.
-        why: No. A silenced call isn't rejected.
+        why: A silenced call isn't rejected.
       - text: Only after restarting the phone.
-        why: No. There's no need to restart anything.
+        why: There's no need to restart anything.
       - text: Yes, until the call ends.
         right: true
-        why: Right. Silencing doesn't end the call.
+        why: Silencing doesn't end the call.
   - question: What does the caller hear when you silence the call?
     answers:
       - text: The usual ringing, as if nobody's answering.
         right: true
-        why: Right. The call goes on as usual.
+        why: The call goes on as usual.
       - text: A message that you rejected the call.
-        why: No. The caller doesn't know you silenced it.
+        why: The caller doesn't know you silenced it.
       - text: Silence; the call ends at once.
-        why: No. The call goes on until you answer or it ends.
+        why: The call goes on until you answer or it ends.

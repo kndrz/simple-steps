@@ -16,7 +16,7 @@ check:
       alt: 'Telefonas su telefono informacija. Eilutėje su ragelio ženklu vietoj numerio – tik trumpas brūkšnys.'
     answers:
       - text: Perku naują SIM kortelę, nes ši sugedusi.
-        why: Ne. Kai kurios kortelės numerio tiesiog nesaugo, o skambinti leidžia.
+        why: Kai kurios kortelės numerio tiesiog nesaugo, o skambinti leidžia.
       - text: Ieškau numerio „Wi-Fi“ nustatymuose.
         why: Ten jo nėra. Paprasčiau paskambinti artimam žmogui.
       - text: Paskambinu artimam žmogui.

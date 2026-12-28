@@ -7,7 +7,7 @@ check:
         why: DI nemato šių metų orų. Šalna pomidorus nušaldys.
       - text: Palaukiu, kol šalnos baigsis.
         right: true
-        why: Teisingai. Prognozė apie šiuos metus pasako daugiau nei DI.
+        why: Prognozė apie šiuos metus pasako daugiau nei DI.
       - text: Sodinu dabar – vėliau bus per vėlu.
         why: Savaitė nieko nepakeis, o šalna pomidorus nušaldys.
   - question: Kodėl prašyme verta parašyti, ar turite šiltnamį?
@@ -16,14 +16,14 @@ check:
         why: Atsakys, tik kalendorius tiks lauko daržui.
       - text: Šiltnamyje galima sodinti anksčiau.
         right: true
-        why: Teisingai. Kuo daugiau DI žino, tuo tikslesnis kalendorius.
+        why: Kuo daugiau DI žino, tuo tikslesnis kalendorius.
       - text: Kad DI parinktų, kur pirkti sėklų.
-        why: Ne. Šiltnamis keičia sodinimo laiką.
+        why: Šiltnamis keičia sodinimo laiką.
   - question: Sėklų pakelyje parašyta viena data, o DI sako kitą. Kuo tikėti?
     answers:
       - text: Pakeliu.
         right: true
-        why: Teisingai. Pakelyje parašytas laikas tinka būtent tai veislei.
+        why: Pakelyje parašytas laikas tinka būtent tai veislei.
       - text: DI.
         why: DI kalba bendrai, o pakelyje rašoma apie jūsų veislę.
       - text: Tuo, kas skamba geriau.

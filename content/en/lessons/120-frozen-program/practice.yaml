@@ -16,9 +16,9 @@ check:
         right: true
         why: Only the chosen program closes.
       - text: They closed too.
-        why: No. Only one closes.
+        why: Only one closes.
       - text: They lost their unsaved work.
-        why: No. Only the closed program's work is lost.
+        why: Only the closed program's work is lost.
   - question: You see several programs in the list. Which do you close?
     answers:
       - text: The one that froze.

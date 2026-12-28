@@ -7,7 +7,7 @@ check:
         why: Galima, bet taip reikės daryti kiekvieną kartą.
       - text: Vieną kartą nurodau kompiuteriui tinkamą programą.
         right: true
-        why: Teisingai. Nuo šiol PDF failai atsidarys joje.
+        why: Nuo šiol PDF failai atsidarys joje.
       - text: Ištrinu naršyklę.
         why: Naršyklės reikia internetui. Užtenka PDF failams pasirinkti kitą programą.
   - question: „Mac“ kompiuteryje skiltyje „Open with“ pasirinkote programą. Ko dar reikia, kad taip atsidarytų visi tokie failai?
@@ -18,13 +18,13 @@ check:
         why: Kol kas pasikeitė tik šis failas. Visiems tokiems failams spustelėkite „Change All“.
       - text: Spustelėti „Change All“ ir patvirtinti.
         right: true
-        why: Teisingai. Tada visi tokie failai atsidarys pasirinkta programa.
+        why: Tada visi tokie failai atsidarys pasirinkta programa.
   - question: Reikiamos programos sąraše nėra. Ką darote?
     answers:
       - text: Atsisiunčiu ją iš pirmos svetainės, kurią randu.
         why: Taip nesunku atsisiųsti kenkėjišką programą. Rinkitės gamintojo svetainę ar programų parduotuvę.
       - text: Įsidiegiu ją iš gamintojo svetainės ar programų parduotuvės.
         right: true
-        why: Teisingai. Paskui ją galėsite pasirinkti sąraše.
+        why: Paskui ją galėsite pasirinkti sąraše.
       - text: Spustelėju bet kurią programą iš sąrašo.
         why: Failas gali atsidaryti keistai arba visai neatsidaryti.

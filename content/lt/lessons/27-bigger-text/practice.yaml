@@ -34,4 +34,4 @@ check:
       - text: Nustatymas neišsisaugojo, reikia viską daryti iš naujo.
         why: Išsisaugojo – žinutėse raidės jau didesnės. Kartoti nereikia.
       - text: Telefonas per senas didelėms raidėms.
-        why: Ne. Jei kitur raidės padidėjo, telefonas tai moka.
+        why: Jei kitur raidės padidėjo, telefonas tai moka.

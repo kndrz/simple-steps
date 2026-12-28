@@ -27,7 +27,7 @@ check:
       - text: Telefonas tylės ir antrą kartą.
         why: Kas per kelias minutes skambina antrą kartą, prisiskambina, jei leidote pakartotinius skambintojus.
       - text: Telefonas išsijungs.
-        why: Ne. Telefonas tik tyli arba skamba.
+        why: Telefonas tik tyli arba skamba.
       - text: Antrą kartą jis greičiausiai prisiskambins.
         right: true
         why: Kas skambina dar kartą, gali turėti skubų reikalą, todėl telefonas suskamba.

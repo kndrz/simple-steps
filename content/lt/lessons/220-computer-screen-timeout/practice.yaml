@@ -13,7 +13,7 @@ check:
   - question: Pakeitėte ekrano užgesimo laiką, bet be kroviklio ekranas vis tiek užgęsta greitai. Kodėl?
     answers:
       - text: Sugedo akumuliatorius, todėl jį reikia pakeisti.
-        why: Ne. Laikas, kai kompiuteris veikia su akumuliatoriumi, tiesiog nustatomas atskirai.
+        why: Laikas, kai kompiuteris veikia su akumuliatoriumi, tiesiog nustatomas atskirai.
       - text: Pakeistas tik laikas, kai prijungtas kroviklis.
         right: true
         why: Taip. Pakeiskite ir laiką, kai kompiuteris veikia su akumuliatoriumi.

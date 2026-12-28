@@ -18,7 +18,7 @@ check:
       - text: Ant namų interneto dėžutės.
         why: Ten – namų „Wi-Fi“ slaptažodis. Telefono tinklo slaptažodis rodomas telefone.
       - text: Operatoriaus sąskaitoje.
-        why: Ne. Slaptažodį rodo telefonas, saitvietės puslapyje.
+        why: Slaptažodį rodo telefonas, saitvietės puslapyje.
   - question: Baigėte dirbti kompiuteriu. Ką darote su saitviete?
     answers:
       - text: Palieku įjungtą – gal prireiks.

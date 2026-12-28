@@ -15,7 +15,7 @@ check:
       - text: Bėda kompiuteryje ir planšetėje.
         why: Vargu ar abu sutriktų kartu. Telefonas veikia ne per namų „Wi-Fi“.
       - text: Namų internetas veikia.
-        why: Ne. „4G“ rodo, kad telefonas naudoja mobiliuosius duomenis.
+        why: „4G“ rodo, kad telefonas naudoja mobiliuosius duomenis.
       - text: Neveikia visų namų internetas.
         right: true
         why: Taip. Telefonas naudoja mobiliuosius duomenis, todėl jam namų interneto nereikia.

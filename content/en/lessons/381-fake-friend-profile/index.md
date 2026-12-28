@@ -17,7 +17,7 @@ unverified: "Nobody has seen Facebook's words for reporting a profile in this la
 order: 650
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "0499a20c4fc5", practice: "61d67efd8bea"}
+translatedFrom: {lang: lt, source: "0499a20c4fc5", practice: "0077f2562374"}
 title: A friend sends you a friend request again? It may be a fake copy of their profile
 summary: Scammers copy a friend's photo and name, and once you accept, they ask for money or a code. Before you accept, ask the friend themselves.
 minutes: 3

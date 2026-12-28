@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "395b24425f18", practice: "1e6f49f5c3c0"}
+translatedFrom: {lang: lt, source: "395b24425f18", practice: "63b76152a56a"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3

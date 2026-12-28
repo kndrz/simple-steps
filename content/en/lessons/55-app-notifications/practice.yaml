@@ -14,12 +14,12 @@ check:
   - question: You turned off a game's notifications. What happens to the game?
     answers:
       - text: It is deleted from the phone.
-        why: No. The game stays; it just stops sending notifications.
+        why: The game stays; it just stops sending notifications.
       - text: It stays. It just stops buzzing.
         right: true
         why: You open it and play as before.
       - text: It stops working.
-        why: No. Only the notifications go off.
+        why: Only the notifications go off.
   - question: Which app's notifications are better left on?
     answers:
       - text: A game's.

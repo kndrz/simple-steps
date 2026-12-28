@@ -16,9 +16,9 @@ check:
   - question: Aplanke „System“ radote labai didelį failą nesuprantamu pavadinimu. Ką darote?
     answers:
       - text: Ištrinu, nes jis didelis.
-        why: Ne. Dydis nepasako, ar failas reikalingas. Šis aplankas priklauso pačiam kompiuteriui.
+        why: Dydis nepasako, ar failas reikalingas. Šis aplankas priklauso pačiam kompiuteriui.
       - text: Perkeliu į kitą aplanką.
-        why: Ne. Perkeltas failas vietos užims tiek pat. Be to, jis priklauso pačiam kompiuteriui.
+        why: Perkeltas failas vietos užims tiek pat. Be to, jis priklauso pačiam kompiuteriui.
       - text: Palieku jį ramybėje.
         right: true
         why: Trinkite tik tai, ką atpažįstate. Vietos ieškokite tarp savo failų.

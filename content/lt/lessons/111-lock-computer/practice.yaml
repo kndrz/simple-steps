@@ -16,9 +16,9 @@ check:
         right: true
         why: Užrakinimas tik paslepia ekraną.
       - text: Jie užsidarė.
-        why: Ne. Užsidaro tik išjungus kompiuterį.
+        why: Užsidaro tik išjungus kompiuterį.
       - text: Neišsaugotas tekstas dingo.
-        why: Ne. Viskas lieka, kaip palikote.
+        why: Viskas lieka, kaip palikote.
   - question: Paspaudėte pirmą klavišą, jį atleidote ir tik tada paspaudėte raidę. Nieko neįvyko. Kodėl?
     answers:
       - text: Spausti reikia kartu.

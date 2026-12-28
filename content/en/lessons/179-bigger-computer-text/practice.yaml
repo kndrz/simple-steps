@@ -16,9 +16,9 @@ check:
       alt: 'A window on a computer with three files. Their names are very big.'
     answers:
       - text: The computer deleted them to make room.
-        why: No. The size of the words doesn't delete or move files.
+        why: The size of the words doesn't delete or move files.
       - text: They moved to another folder.
-        why: No. The files are where they were. Fewer of them fit in the window.
+        why: The files are where they were. Fewer of them fit in the window.
       - text: Further down; I need to scroll.
         right: true
         why: Bigger words take up more room, so you scroll a little more.

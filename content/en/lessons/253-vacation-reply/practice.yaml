@@ -13,7 +13,7 @@ check:
   - question: You're back on the last day you entered. Do you need to turn the responder off?
     answers:
       - text: Yes, otherwise it will run forever.
-        why: No. With a last day entered, it turns itself off.
+        why: With a last day entered, it turns itself off.
       - text: I need to delete my Gmail account.
         why: Definitely not. The responder turns itself off.
       - text: No, it turns itself off after that day.
@@ -27,4 +27,4 @@ check:
       - text: Nothing; their email got lost.
         why: It didn't get lost. It's waiting in your inbox.
       - text: A notice that your address doesn't work.
-        why: No. They got the message you entered.
+        why: They got the message you entered.

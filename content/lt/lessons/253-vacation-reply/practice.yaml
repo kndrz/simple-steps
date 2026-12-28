@@ -13,7 +13,7 @@ check:
   - question: Grįžote paskutinę dieną, kurią įrašėte. Ar reikia atsakiklį išjungti?
     answers:
       - text: Taip, kitaip jis veiks visada.
-        why: Ne. Įrašius paskutinę dieną, jis išsijungs pats.
+        why: Įrašius paskutinę dieną, jis išsijungs pats.
       - text: Reikia ištrinti „Gmail“ paskyrą.
         why: Tikrai ne. Atsakiklis išsijungs pats.
       - text: Ne, po tos dienos jis išsijungs pats.
@@ -27,4 +27,4 @@ check:
       - text: Nieko – jo laiškas dingo.
         why: Laiškas nedingo. Jis laukia jūsų pašto dėžutėje.
       - text: Pranešimą, kad jūsų adresas neveikia.
-        why: Ne. Jis gavo žinutę, kurią įrašėte.
+        why: Jis gavo žinutę, kurią įrašėte.

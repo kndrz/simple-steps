@@ -16,9 +16,9 @@ check:
   - question: In the “System” folder you find a very big file with a name that means nothing to you. What do you do?
     answers:
       - text: Delete it, because it's big.
-        why: No. Size doesn't tell you if a file is needed. This folder belongs to the computer itself.
+        why: Size doesn't tell you if a file is needed. This folder belongs to the computer itself.
       - text: Move it to another folder.
-        why: No. A moved file takes up just as much space. And it belongs to the computer itself.
+        why: A moved file takes up just as much space. And it belongs to the computer itself.
       - text: Leave it alone.
         right: true
         why: Delete only what you recognise. Look for space among your own files.

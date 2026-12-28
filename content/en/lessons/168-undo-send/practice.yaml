@@ -18,7 +18,7 @@ check:
         right: true
         why: The time has passed. A second email with the fix is the best way.
       - text: Yes, if I call Google.
-        why: No. Google doesn’t bring back a sent email.
+        why: Google doesn’t bring back a sent email.
   - question: You often notice too late. What can you do on a computer?
     answers:
       - text: Set “Undo Send” to 30.

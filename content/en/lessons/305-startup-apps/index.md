@@ -12,7 +12,7 @@ status: published
 order: 574
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c0c9adb697a0", practice: "6b1cda843c38"}
+translatedFrom: {lang: lt, source: "c0c9adb697a0", practice: "e11ce1b5e7ee"}
 unverified: "The Windows words come from Microsoft's help page and the Mac words from Apple's guide; nobody has seen the screens on a real computer"
 title: The computer takes ages to start? Turn off programs that start by themselves
 summary: When you switch the computer on, chat, music and update programs start with it, and everything is slow. Turn off the ones you don't need; nothing gets deleted.

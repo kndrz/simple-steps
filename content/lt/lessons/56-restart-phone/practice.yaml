@@ -14,16 +14,16 @@ check:
   - question: Ką prarasite, kai telefoną paleisite iš naujo?
     answers:
       - text: Nuotraukas ir žinutes.
-        why: Ne. Jos lieka telefone.
+        why: Jos lieka telefone.
       - text: Įdiegtas programėles.
-        why: Ne. Programėlės lieka savo vietose.
+        why: Programėlės lieka savo vietose.
       - text: Nieko svarbaus.
         right: true
         why: Užsidarys tik atidarytos programėlės. Po paleidimo jas atidarysite iš naujo.
   - question: Telefonas įsijungė, bet neatsirakina veidu. Kodėl?
     answers:
       - text: Telefonas sugedo.
-        why: Ne. Po paleidimo jis visada pirmą kartą prašo kodo.
+        why: Po paleidimo jis visada pirmą kartą prašo kodo.
       - text: Po paleidimo pirmą kartą reikia įrašyti kodą.
         right: true
         why: Įrašykite kodą – kitą kartą telefonas atsirakins veidu.

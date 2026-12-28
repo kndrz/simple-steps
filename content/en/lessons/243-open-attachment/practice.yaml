@@ -25,7 +25,7 @@ check:
   - question: You downloaded an attachment to the computer, but now you can't find it. Where do you look?
     answers:
       - text: In the bin.
-        why: No. The file was downloaded, not deleted.
+        why: The file was downloaded, not deleted.
       - text: On the desktop.
         why: Usually not. Look in the downloads folder first.
       - text: In the downloads folder.

@@ -22,7 +22,7 @@ check:
   - question: You turned auto-correction off and typed “goof morning”. What happens?
     answers:
       - text: The phone corrects it anyway.
-        why: No. When it is off, it no longer changes words.
+        why: When it is off, it no longer changes words.
       - text: The message won't send.
         why: It sends. You just fix the typo yourself.
       - text: “goof” stays; you fix it yourself.

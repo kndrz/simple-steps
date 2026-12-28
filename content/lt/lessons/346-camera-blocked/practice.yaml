@@ -4,26 +4,26 @@ check:
   - question: Pokalbyje kiti sako, kad jūsų nemato. Adreso eilutėje – perbraukta kamera. Kodėl?
     answers:
       - text: Sugedo kamera, reikia naujos.
-        why: Ne. Perbraukta kamera reiškia, kad naršyklė šiai svetainei kamerą draudžia.
+        why: Perbraukta kamera reiškia, kad naršyklė šiai svetainei kamerą draudžia.
       - text: Naršyklė draudžia šiai svetainei kamerą.
         right: true
-        why: Teisingai. Leiskite kamerą svetainės nustatymuose ir atnaujinkite puslapį.
+        why: Leiskite kamerą svetainės nustatymuose ir atnaujinkite puslapį.
       - text: Per silpnas interneto ryšys.
-        why: Ne. Silpnas ryšys stabdo vaizdą, bet kameros neperbraukia.
+        why: Silpnas ryšys stabdo vaizdą, bet kameros neperbraukia.
   - question: Kur grąžinti svetainei leidimą naudoti kamerą?
     answers:
       - text: Kompiuterio garso nustatymuose.
-        why: Ne. Garso nustatymuose kameros leidimų nėra.
+        why: Garso nustatymuose kameros leidimų nėra.
       - text: Pokalbio lange, prie savo vardo.
-        why: Ne. Leidimą duoda ne pokalbis, o naršyklė.
+        why: Leidimą duoda ne pokalbis, o naršyklė.
       - text: Spustelėjus ženklą adreso kairėje.
         right: true
-        why: Teisingai. Ten rasite svetainės nustatymus, o juose – kameros leidimą.
+        why: Ten rasite svetainės nustatymus, o juose – kameros leidimą.
   - question: Kamerai pasirinkote „Leisti“, bet jūsų vis dar nemato. Ką darote pirmiausia?
     answers:
       - text: Atnaujinu pokalbio puslapį.
         right: true
-        why: Teisingai. Naujas leidimas pradeda veikti, kai puslapis atsinaujina.
+        why: Naujas leidimas pradeda veikti, kai puslapis atsinaujina.
       - text: Perku naują kamerą.
         why: Per anksti. Pirmiausia atnaujinkite puslapį.
       - text: Išjungiu ir vėl įjungiu internetą.

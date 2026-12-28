@@ -22,7 +22,7 @@ check:
   - question: Automatinį taisymą išjungėte ir parašėte „labs rytas“. Kas bus?
     answers:
       - text: Telefonas vis tiek pataisys.
-        why: Ne. Išjungus taisymą, telefonas žodžių nebekeičia.
+        why: Išjungus taisymą, telefonas žodžių nebekeičia.
       - text: Žinutė nebus išsiųsta.
         why: Bus išsiųsta. Tik klaidą teks pataisyti patiems.
       - text: Liks „labs“ – pataisysite patys.

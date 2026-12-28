@@ -3,27 +3,27 @@ check:
   - question: Brolio numeris kontaktuose – 8 600 00000. Kaip jį įrašyti dabar?
     answers:
       - text: +370 8 600 00000
-        why: Ne. 8 reikia ištrinti, o ne palikti.
+        why: 8 reikia ištrinti, o ne palikti.
       - text: +370 600 00000
         right: true
-        why: Teisingai. Vietoj 8 – +370.
+        why: Vietoj 8 – +370.
       - text: 0 8 600 00000
-        why: Ne. 8 pradžioje nebereikia, jį keičia +370.
+        why: 8 pradžioje nebereikia, jį keičia +370.
   - question: Sūnus gyvena Anglijoje, jo numeris – 07700 900123. Kaip jį įrašyti?
     answers:
       - text: +44 07700 900123
-        why: Ne. Pradinį 0 reikia ištrinti.
+        why: Pradinį 0 reikia ištrinti.
       - text: +370 7700 900123
-        why: Ne. +370 – Lietuvos kodas, o Anglijos – +44.
+        why: +370 – Lietuvos kodas, o Anglijos – +44.
       - text: +44 7700 900123
         right: true
-        why: Teisingai. Šalies kodas, o pradinio 0 nebėra.
+        why: Šalies kodas, o pradinio 0 nebėra.
   - question: Atostogaujate užsienyje ir skambinate mamai į Lietuvą. Kaip turi prasidėti jos numeris?
     answers:
       - text: '+370'
         right: true
-        why: Teisingai. Toks numeris veikia iš bet kurios šalies.
+        why: Toks numeris veikia iš bet kurios šalies.
       - text: '8'
-        why: Ne. 8 numerio pradžioje nebeveikia.
+        why: 8 numerio pradžioje nebeveikia.
       - text: '0'
-        why: Ne. 0 tinka tik skambinant Lietuvoje.
+        why: 0 tinka tik skambinant Lietuvoje.

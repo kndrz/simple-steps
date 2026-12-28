@@ -16,7 +16,7 @@ unverified: "“Enhance” and “Save” come from Google Photos Help and the i
 order: 617
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1279d61e6676", practice: "d4e83ab56d46"}
+translatedFrom: {lang: lt, source: "1279d61e6676", practice: "b3acb8fca74c"}
 title: A dark photo? Brighten it with one press
 summary: A photo taken indoors or in the evening came out dark, with faded colours? Your phone fixes it by itself; one press is enough.
 minutes: 2

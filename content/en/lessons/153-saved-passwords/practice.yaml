@@ -25,6 +25,6 @@ check:
         right: true
         why: Only you can unlock it, so only you see the passwords.
       - text: Because the password has expired.
-        why: No. The phone is only checking that it’s you.
+        why: The phone is only checking that it’s you.
       - text: Because the phone is broken.
-        why: No. It’s the usual protection.
+        why: It’s the usual protection.

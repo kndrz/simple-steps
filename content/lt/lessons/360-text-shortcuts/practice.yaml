@@ -7,9 +7,9 @@ check:
         right: true
         why: Parašysite kelias raides, ir klaviatūra pasiūlys visą adresą.
       - text: Banko kortelės numerį.
-        why: Ne. Klaviatūra jį pasiūlytų bet kur – ir svetimoms akims.
+        why: Klaviatūra jį pasiūlytų bet kur – ir svetimoms akims.
       - text: Slaptažodį nuo el. pašto.
-        why: Ne. Slaptažodžio klaviatūroje nelaikykite.
+        why: Slaptažodžio klaviatūroje nelaikykite.
   - question: Sukūrėte trumpinį „adr“. Parašote jį pokalbyje, bet viso adreso nematote. Ką tikrinate?
     image:
       src: media/shared/textshort/idea.svg

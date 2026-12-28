@@ -16,9 +16,9 @@ check:
   - question: Your phone got soaked in heavy rain. You have wiped it and got the water out of the connector. Where do you put it?
     answers:
       - text: In a bowl of rice.
-        why: No. Small bits of rice can damage the phone.
+        why: Small bits of rice can damage the phone.
       - text: On a warm heater.
-        why: No. Heat can harm the phone.
+        why: Heat can harm the phone.
       - text: On a table in an airy room.
         right: true
         why: Yes. It needs a dry place where the air moves.

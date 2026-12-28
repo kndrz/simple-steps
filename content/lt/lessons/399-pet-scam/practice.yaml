@@ -4,26 +4,26 @@ check:
     answers:
       - text: Prašau vaizdo skambučio ir nemoku iš anksto.
         right: true
-        why: Teisingai. Per maža kaina – dažnas sukčių masalas.
+        why: Per maža kaina – dažnas sukčių masalas.
       - text: Sumoku už pristatymą, kol kiti nenupirko.
-        why: Ne. Skubinimas – sukčių triukas.
+        why: Skubinimas – sukčių triukas.
       - text: Nusiunčiu asmens tapatybės kortelės nuotrauką.
-        why: Ne. Tokios nuotraukos nesiųskite nepažįstamiems.
+        why: Tokios nuotraukos nesiųskite nepažįstamiems.
   - question: Sumokėjote už pristatymą. Dabar prašoma dar 200 € už draudimą. Ką darote?
     answers:
       - text: Sumoku – juk jau tiek sumokėjau.
-        why: Ne. Sukčiai prašys vis daugiau.
+        why: Sukčiai prašys vis daugiau.
       - text: Daugiau nemoku ir skambinu bankui.
         right: true
-        why: Teisingai. Tai sukčiai. Kuo greičiau kreipsitės, tuo geriau.
+        why: Tai sukčiai. Kuo greičiau kreipsitės, tuo geriau.
       - text: Laukiu – gal šuniuką vis tiek atveš.
-        why: Ne. Šuniuko greičiausiai nėra.
+        why: Šuniuko greičiausiai nėra.
   - question: Kas rodo, kad pardavėjas tikras?
     answers:
       - text: Jis atsiuntė daug gražių nuotraukų.
-        why: Ne. Nuotraukas lengva paimti iš interneto.
+        why: Nuotraukas lengva paimti iš interneto.
       - text: Jis atsako labai greitai.
-        why: Ne. Sukčiai irgi atsako greitai.
+        why: Sukčiai irgi atsako greitai.
       - text: Jis parodo gyvūną vaizdo skambučiu ar gyvai.
         right: true
-        why: Teisingai. Sukčius gyvūno parodyti negali.
+        why: Sukčius gyvūno parodyti negali.

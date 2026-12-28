@@ -14,7 +14,7 @@ check:
   - question: Atsarginė kopija įjungta. Telefone ištrinate nuotrauką. Kas nutinka?
     answers:
       - text: Ji lieka atsarginėje kopijoje visam laikui.
-        why: Ne. Kopija rodo tą patį, ką telefonas, todėl ištrinta nuotrauka dingsta ir iš jos.
+        why: Kopija rodo tą patį, ką telefonas, todėl ištrinta nuotrauka dingsta ir iš jos.
       - text: Dingsta ir iš kopijos, bet 30 dienų ją galima susigrąžinti.
         right: true
         why: Taip. Per klaidą ištrintą nuotrauką galima susigrąžinti per 30 dienų.

@@ -9,7 +9,7 @@ check:
       - text: Telefonas sugedęs ir skaičiuoja per daug.
         why: Nesugedęs. Jis skaičiuoja laiką, kai ekranas įjungtas ir naudojate programėles.
       - text: Telefonas nuo šiol pats ribos vaizdo įrašus.
-        why: Ne. Jis tik skaičiuoja. Riboti galite patys, jei norite.
+        why: Jis tik skaičiuoja. Riboti galite patys, jei norite.
   - question: Draugas sako, kad ekrano laikas – tai po kiek laiko užgęsta ekranas. Ar jis teisus?
     answers:
       - text: Ne, tai kiek laiko naudojatės telefonu.
@@ -18,7 +18,7 @@ check:
       - text: Taip, tai tas pats.
         why: Ne tas pats. Ekrano laikas skaičiuoja, kiek naudojatės telefonu.
       - text: Ne, tai kiek laiko kraunasi akumuliatorius.
-        why: Ne. Ekrano laikas skaičiuoja, kiek naudojatės telefonu ir kokiomis programėlėmis.
+        why: Ekrano laikas skaičiuoja, kiek naudojatės telefonu ir kokiomis programėlėmis.
   - question: Vakare pamatėte, kad šiandien telefone praleidote daugiau nei 5 valandas. Ką darote?
     image:
       src: media/shared/screentime/day-plain.svg

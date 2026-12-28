@@ -23,7 +23,7 @@ check:
   - question: Your dentist appointment is cancelled. What happens in the calendar?
     answers:
       - text: It deletes itself.
-        why: No. The calendar doesn't know it was cancelled.
+        why: The calendar doesn't know it was cancelled.
       - text: It stays until you delete it.
         right: true
         why: Open it and delete it, so the phone doesn't remind you for nothing.

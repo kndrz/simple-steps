@@ -19,15 +19,15 @@ check:
         right: true
         why: Kontaktų sąraše paieškokite antro mamos įrašo ir pakeiskite jį taip pat.
       - text: Nauja melodija ims veikti tik po savaitės.
-        why: Ne. Ji veikia iš karto.
+        why: Ji veikia iš karto.
       - text: Mama turi įjungti melodiją savo telefone.
-        why: Ne. Melodija nustatoma jūsų telefone.
+        why: Melodija nustatoma jūsų telefone.
   - question: Telefonas nutildytas. Ar išgirsite to žmogaus melodiją, kai jis paskambins?
     answers:
       - text: Taip, jo melodija skamba visada.
-        why: Ne. Nutildytas telefonas neskamba jokia melodija.
+        why: Nutildytas telefonas neskamba jokia melodija.
       - text: Taip, bet tik naktį.
-        why: Ne. Nutildytas telefonas neskamba jokia melodija.
+        why: Nutildytas telefonas neskamba jokia melodija.
       - text: Ne, kol telefonas nutildytas.
         right: true
         why: Įjunkite garsą – tada melodija skambės.

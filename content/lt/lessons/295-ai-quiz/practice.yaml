@@ -7,7 +7,7 @@ check:
         why: DI kartais klysta. Tą sakinį patikrinkite pačiame tekste.
       - text: Patikrinu tą sakinį savo tekste.
         right: true
-        why: Teisingai. Jūsų tekstas svarbesnis už DI atsakymą.
+        why: Jūsų tekstas svarbesnis už DI atsakymą.
       - text: Išmokstu taip, kaip sako DI.
         why: Jei DI suklydo, išmoksite neteisingai. Pirma patikrinkite tekste.
   - question: Kodėl prašyme verta parašyti „tik iš šio teksto“?
@@ -18,12 +18,12 @@ check:
         why: Klaus, tik gali klausti ir to, ko jūsų tekste nėra.
       - text: Kad neklaustų to, ko tekste nėra.
         right: true
-        why: Teisingai. Kitaip DI gali klausti iš kitur ar net išsigalvoti taisyklę.
+        why: Kitaip DI gali klausti iš kitur ar net išsigalvoti taisyklę.
   - question: DI jau išklausinėjo jus iš viso teksto. Ką dar verta padaryti prieš egzaminą?
     answers:
       - text: Išspręsti oficialius pavyzdinius testus, jei jų yra.
         right: true
-        why: Teisingai. Tikri egzamino klausimai gali būti kitokie.
+        why: Tikri egzamino klausimai gali būti kitokie.
       - text: Nieko – DI klausimai bus ir egzamine.
         why: DI nežino tikrų egzamino klausimų.
       - text: Paprašyti DI atspėti egzamino klausimus.

@@ -14,12 +14,12 @@ check:
   - question: Išjungėte žaidimo pranešimus. Kas nutiks pačiam žaidimui?
     answers:
       - text: Jis išsitrins iš telefono.
-        why: Ne. Žaidimas lieka, tik nebesiunčia pranešimų.
+        why: Žaidimas lieka, tik nebesiunčia pranešimų.
       - text: Jis liks, tik nebezyzs.
         right: true
         why: Atidaryti ir žaisti galite kaip anksčiau.
       - text: Jis nustos veikti.
-        why: Ne. Išsijungia tik pranešimai.
+        why: Išsijungia tik pranešimai.
   - question: Kurios programėlės pranešimus geriau palikti įjungtus?
     answers:
       - text: Žaidimo.

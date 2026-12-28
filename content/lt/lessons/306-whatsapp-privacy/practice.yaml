@@ -19,7 +19,7 @@ check:
         right: true
         why: Kas neparodo savo laiko, nemato ir kitų.
       - text: Taip, kaip ir anksčiau.
-        why: Ne. Paslėpę savo laiką, nematysite ir kitų.
+        why: Paslėpę savo laiką, nematysite ir kitų.
       - text: Tik grupėse.
         why: Ne, nematysite niekur.
   - question: Ar „Mano kontaktai“ paslepia nuotrauką ir nuo draugų?

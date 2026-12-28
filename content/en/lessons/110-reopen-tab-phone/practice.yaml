@@ -16,15 +16,15 @@ check:
         right: true
         why: All recently opened websites are there.
       - text: In Downloads.
-        why: No. That's where downloaded files are.
+        why: That's where downloaded files are.
       - text: In Settings.
-        why: No. Closed websites are in History.
+        why: Closed websites are in History.
   - question: You reopened the tab, but the form is empty. Why?
     answers:
       - text: The website didn't keep it.
         right: true
         why: The page is back, but sometimes you have to type the text again.
       - text: You reopened the wrong website.
-        why: No. It's the same website, just without the typed text.
+        why: It's the same website, just without the typed text.
       - text: The phone is broken.
-        why: No. This happens when a website doesn't keep the form.
+        why: This happens when a website doesn't keep the form.

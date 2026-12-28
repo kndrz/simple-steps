@@ -15,7 +15,7 @@ check:
       - text: Spaudžiu nuorodą – gal tikrai laimėjau.
         why: Tai sukčiai. Tokių nuorodų nespauskite.
       - text: Žymiu „Ne šlamštas“, kad nepasimestų.
-        why: Ne. Tai tikras šlamštas – palikite jį ten.
+        why: Tai tikras šlamštas – palikite jį ten.
       - text: Palieku jį šlamšte, nieko nespaudžiu.
         right: true
         why: Šlamštas ten ir turi būti. Jis išsitrins pats.

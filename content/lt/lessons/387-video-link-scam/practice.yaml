@@ -3,27 +3,27 @@ check:
   - question: 'Kolegė „Messenger“ programėlėje parašė: „Žiūrėk, ką radau!“ – ir atsiuntė nuorodą. Ji niekada taip nerašo. Ką darote?'
     answers:
       - text: Paspaudžiu – juk ją pažįstu.
-        why: Ne. Jos paskyra gali būti užvaldyta.
+        why: Jos paskyra gali būti užvaldyta.
       - text: Paskambinu kolegei ir paklausiu.
         right: true
-        why: Teisingai. Ji pasakys, ar tikrai siuntė.
+        why: Ji pasakys, ar tikrai siuntė.
       - text: Persiunčiu nuorodą kitiems.
-        why: Ne. Taip apgaulė pasieks dar daugiau žmonių.
+        why: Taip apgaulė pasieks dar daugiau žmonių.
   - question: Paspaudėte draugo nuorodą, ir atsidarė „Facebook“ prisijungimo langas. Ką darote?
     answers:
       - text: Prisijungiu – juk tai „Facebook“.
-        why: Ne. Puslapis tik atrodo kaip „Facebook“.
+        why: Puslapis tik atrodo kaip „Facebook“.
       - text: Uždarau langą ir nieko neįrašau.
         right: true
-        why: Teisingai. Vaizdo įrašui pamatyti iš naujo prisijungti nereikia.
+        why: Vaizdo įrašui pamatyti iš naujo prisijungti nereikia.
       - text: Parašau draugui toje pačioje programėlėje.
         why: Neužtenka. Ten gali atsakyti sukčiai. Langą uždarykite, o draugui paskambinkite.
   - question: Vakar tokiame puslapyje įrašėte slaptažodį. Ką darote dabar?
     answers:
       - text: Laukiu, gal nieko neatsitiks.
-        why: Ne. Sukčiai paskyrą gali užvaldyti bet kada.
+        why: Sukčiai paskyrą gali užvaldyti bet kada.
       - text: Parašau sukčiams, kad nesinaudotų.
-        why: Ne. Tai nieko nepakeis.
+        why: Tai nieko nepakeis.
       - text: Iškart pasikeičiu slaptažodį.
         right: true
-        why: Teisingai. Senasis slaptažodis sukčiams nebetiks.
+        why: Senasis slaptažodis sukčiams nebetiks.

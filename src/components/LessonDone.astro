@@ -94,7 +94,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} ticks={ticksOf(lesson.data)} />}
       {/* Not finished yet (src/lib/progress/state.ts): how many tasks are done, and the way back to the first one skipped. */}
       <div class="done-left" data-done-left hidden>
-        <p class="done-count" data-done-count data-text={t('progress.ticked', { n: '{n}', total: '{total}' })}></p>
+        <p class="done-count" data-done-count data-text={t('progress.ticked', { n: '{n}', total: '{total}' })} data-none={t('player.viewedOnly')}></p>
         <p>
           <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug)} data-done-continue data-text={t('lessons.continue', { n: '{n}' })} data-start={t('lessons.startAt', { n: '{n}' })}></a>
         </p>
@@ -257,7 +257,8 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       if (can) can.hidden = !finished;
       left.hidden = finished || !kept;
       count.hidden = status.toDo === 0;
-      count.textContent = fmt(count.dataset.text ?? '', { n: status.ticked, total: status.toDo });
+      // No task done (each skipped, or its practice left): looked through, not "0 of n" (live review 2026-12-28, finding 3).
+      count.textContent = status.ticked === 0 ? (count.dataset.none ?? '') : fmt(count.dataset.text ?? '', { n: status.ticked, total: status.toDo });
       const missed = finished ? undefined : missedTask(p, facts, view);
       go.hidden = !missed;
       if (missed) {

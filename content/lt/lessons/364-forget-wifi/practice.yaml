@@ -4,7 +4,7 @@ check:
     answers:
       - text: Liepiu planšetei pamiršti tinklą ir jungiuosi iš naujo.
         right: true
-        why: Teisingai. Tada planšetė paprašys naujojo slaptažodžio.
+        why: Tada planšetė paprašys naujojo slaptažodžio.
       - text: Laukiu kelias dienas, kol planšetė prisijungs pati.
         why: Nesulauksite – ji vis bandys senąjį slaptažodį.
       - text: Kelis kartus iš eilės išjungiu ir įjungiu modemą.
@@ -12,18 +12,18 @@ check:
   - question: Ką įrašysite jungdamiesi prie tinklo iš naujo?
     answers:
       - text: Telefono PIN kodą.
-        why: Ne. PIN kodas atrakina telefoną, o ne tinklą.
+        why: PIN kodas atrakina telefoną, o ne tinklą.
       - text: Naująjį „Wi-Fi“ slaptažodį.
         right: true
-        why: Teisingai. Senasis nebetinka.
+        why: Senasis nebetinka.
       - text: Senąjį slaptažodį dar kartą.
-        why: Ne. Jis jau pakeistas, todėl netiks.
+        why: Jis jau pakeistas, todėl netiks.
   - question: Paspaudėte „Pamiršti“. Ką telefonas pamiršo?
     answers:
       - text: Visas nuotraukas ir žinutes.
-        why: Ne. Nuotraukos, žinutės ir programėlės lieka.
+        why: Nuotraukos, žinutės ir programėlės lieka.
       - text: Visus kitus išsaugotus tinklus.
-        why: Ne. Pamirštamas tik tas vienas tinklas.
+        why: Pamirštamas tik tas vienas tinklas.
       - text: Tik to tinklo išsaugotą slaptažodį.
         right: true
-        why: Teisingai. Kitą kartą jį įrašysite iš naujo.
+        why: Kitą kartą jį įrašysite iš naujo.

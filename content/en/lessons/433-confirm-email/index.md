@@ -17,7 +17,7 @@ status: published
 order: 702
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4a67c56b960e", practice: "5cd2fb6867b9"}
+translatedFrom: {lang: lt, source: "4a67c56b960e", practice: "c680d4aa20dd"}
 title: A website asks you to confirm your email address? Press the button in its email
 summary: Once you sign up on a website, you'll get an email with a button or a code. Open your email and press the button; that confirms the address is really yours.
 minutes: 2

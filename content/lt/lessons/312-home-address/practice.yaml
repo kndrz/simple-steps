@@ -7,18 +7,18 @@ check:
         why: Galima, bet nebereikia. Užteks žodžio „namai“.
       - text: Žodį „namai“.
         right: true
-        why: Teisingai. Žemėlapiai ras išsaugotą adresą.
+        why: Žemėlapiai ras išsaugotą adresą.
       - text: Žodį „atgal“.
         why: Tokio žodžio žemėlapiai nesupras. Parašykite „namai“.
   - question: Kas mato jūsų išsaugotą namų adresą?
     answers:
       - text: Visi jūsų kontaktai.
-        why: Ne. Namų adresą matote tik jūs.
+        why: Namų adresą matote tik jūs.
       - text: Tik jūs.
         right: true
-        why: Teisingai. Taip rašoma „Google“ pagalboje.
+        why: Taip rašoma „Google“ pagalboje.
       - text: Visi, kurie ieško jūsų vardo.
-        why: Ne. Jo nemato niekas, išskyrus jus.
+        why: Jo nemato niekas, išskyrus jus.
   - question: Persikraustėte. Kaip pakeisti namų adresą?
     answers:
       - text: Ištrinu žemėlapių programėlę.
@@ -27,4 +27,4 @@ check:
         why: Patys nesužinos. Pakeiskite adresą „Google“ paskyroje.
       - text: Paskyroje paspaudžiu „Namų adresas“.
         right: true
-        why: Teisingai. Įrašykite naują adresą ir paspauskite „Išsaugoti“.
+        why: Įrašykite naują adresą ir paspauskite „Išsaugoti“.

@@ -28,6 +28,6 @@ check:
         right: true
         why: You keep the time you paid for. Next year nothing is charged.
       - text: It stops that very minute.
-        why: No. You can use the paid period until it ends.
+        why: You can use the paid period until it ends.
       - text: The money comes back by itself.
         why: Cancelling does not refund you, but no new charge is taken.

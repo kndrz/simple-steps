@@ -25,6 +25,6 @@ check:
         right: true
         why: Atrakinti galite tik jūs, todėl ir slaptažodžius matote tik jūs.
       - text: Nes slaptažodis nebegalioja.
-        why: Ne. Telefonas tik tikrina, ar tai jūs.
+        why: Telefonas tik tikrina, ar tai jūs.
       - text: Nes telefonas sugedo.
-        why: Ne. Tai įprasta apsauga.
+        why: Tai įprasta apsauga.

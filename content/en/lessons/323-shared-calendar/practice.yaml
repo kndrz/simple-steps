@@ -9,12 +9,12 @@ check:
         why: She'll see the appointments but can't add any herself.
       - text: Make changes and see all the details.
         right: true
-        why: Right. She'll see the appointments and can add new ones.
+        why: She'll see the appointments and can add new ones.
   - question: You invited your son, but the calendar hasn't appeared for him. What could have happened?
     answers:
       - text: He hasn't clicked the link in the email yet.
         right: true
-        why: Right. The email may also have gone to spam.
+        why: The email may also have gone to spam.
       - text: A calendar can be shared with only one person.
         why: You can share it with several people.
       - text: The calendar appears only after a week.
@@ -22,9 +22,9 @@ check:
   - question: Who will see the events in the shared calendar?
     answers:
       - text: Everyone who has a Google account.
-        why: No. Only the people you invited will.
+        why: Only the people you invited will.
       - text: Only the people you invited.
         right: true
-        why: Right. They see all the events in that calendar.
+        why: They see all the events in that calendar.
       - text: Everyone who lives at the same address.
         why: The address doesn't matter here. Only the people you invited will.

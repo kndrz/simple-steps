@@ -26,7 +26,7 @@
 # and removing one on each computer, emptying a Mac's Trash; for question 1, an icon with an arrow and a bin.
 id: 176-remove-program
 status: published
-translatedFrom: {lang: lt, source: "7292a9a111ae", practice: "1bd3a9c9dbb4"}
+translatedFrom: {lang: lt, source: "7292a9a111ae", practice: "99a6deab8d05"}
 order: 416
 group: device
 reviewed: 2026-12-26

@@ -3,27 +3,27 @@ check:
   - question: Ruošiatės pervesti užstatą už nuomojamą butą. Bankas rodo, kad gavėjo vardas nesutampa. Ką darote?
     answers:
       - text: Siunčiu – bankas gal suklydo.
-        why: Ne. Pinigai gali nueiti sukčiams.
+        why: Pinigai gali nueiti sukčiams.
       - text: Nesiunčiu, kol neįsitikinu, kam moku.
         right: true
-        why: Teisingai. Nesutapimas – rimtas ženklas.
+        why: Nesutapimas – rimtas ženklas.
       - text: Keičiu vardą, kol bankas parodys „sutampa“.
-        why: Ne. Pinigai vis tiek nueitų į tą pačią sąskaitą.
+        why: Pinigai vis tiek nueitų į tą pačią sąskaitą.
   - question: Bankas atsako „beveik sutampa“ ir parodo tikrą gavėjo vardą. Ką darote?
     answers:
       - text: Iškart atšaukiu – tai tikrai sukčiai.
         why: Nebūtinai. Pirmiausia palyginkite parodytą vardą.
       - text: Palyginu vardą ir tęsiu, jei tai tas pats žmogus.
         right: true
-        why: Teisingai. Dažnai tai tik rašybos klaida.
+        why: Dažnai tai tik rašybos klaida.
       - text: Siunčiu ir nieko netikrinu.
-        why: Ne. Pirmiausia pažiūrėkite, kam siunčiate.
+        why: Pirmiausia pažiūrėkite, kam siunčiate.
   - question: 'Gavote SMS: „Patvirtinkite gavėją paspaudę nuorodą.“ Ką darote?'
     answers:
       - text: Spaudžiu nuorodą.
-        why: Ne. Nuoroda gali vesti į netikrą banko puslapį.
+        why: Nuoroda gali vesti į netikrą banko puslapį.
       - text: Atsakau ir klausiu, kas rašo.
-        why: Ne. Taip sukčiai sužinos, kad numeris veikia.
+        why: Taip sukčiai sužinos, kad numeris veikia.
       - text: Ištrinu žinutę – tai sukčiai.
         right: true
-        why: Teisingai. Gavėjas tikrinamas tik jūsų banke, kai darote pervedimą.
+        why: Gavėjas tikrinamas tik jūsų banke, kai darote pervedimą.

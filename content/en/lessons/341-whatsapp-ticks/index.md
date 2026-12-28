@@ -14,7 +14,7 @@ status: published
 order: 610
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b34db4dcaecb", practice: "32da70512a18"}
+translatedFrom: {lang: lt, source: "b34db4dcaecb", practice: "c6f179f7c478"}
 title: What the ticks next to a WhatsApp message mean
 summary: Sent a message and waiting for an answer? The ticks next to it show whether it reached their phone and whether it's been read.
 minutes: 2

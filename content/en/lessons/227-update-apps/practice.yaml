@@ -25,7 +25,7 @@ check:
   - question: You opened the updates in the store, but there is no key to update them all. What does it mean?
     answers:
       - text: The store is broken.
-        why: No. It simply has nothing to update.
+        why: It simply has nothing to update.
       - text: The apps must be deleted and installed again.
         why: No need. They are already up to date.
       - text: Every app is already up to date.

@@ -4,16 +4,16 @@ check:
     answers:
       - text: Pačios stoties svetainėje.
         right: true
-        why: Teisingai. Ten transliuojama nemokamai ir be svetimų reklamų.
+        why: Ten transliuojama nemokamai ir be svetimų reklamų.
       - text: Svetainėje, kurioje daugybė stočių.
         why: Galima, bet ten daug reklamų, o dalis stočių neveikia.
       - text: Niekur – reikia radijo imtuvo.
-        why: Ne. Užtenka telefono ar kompiuterio.
+        why: Užtenka telefono ar kompiuterio.
   - question: Ką įrašysite paieškoje, kad greitai rastumėte stoties transliaciją?
     answers:
       - text: Stoties pavadinimą ir „tiesiogiai“.
         right: true
-        why: Teisingai. Rezultatuose bus pačios stoties svetainė.
+        why: Rezultatuose bus pačios stoties svetainė.
       - text: Tik žodį „radijas“ ir miestą.
         why: Rasite daugybę stočių, o ne savąją.
       - text: Žodį „muzika“ ir šiandienos datą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Įsidiegti stoties programėlę.
         right: true
-        why: Teisingai. Ji groja ir užrakinus ekraną.
+        why: Ji groja ir užrakinus ekraną.
       - text: Kaskart ieškoti stoties paieškoje.
         why: Galima, bet programėlė greitesnė.
       - text: Visą dieną nerakinti telefono.

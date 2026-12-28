@@ -9,7 +9,7 @@ check:
       - text: Sugedo klavišas.
         why: Klavišas veikia, tik rašo kitos klaviatūros raidę.
       - text: Kompiuteris užsikrėtė virusu.
-        why: Ne. Tai tik kita klaviatūra – ją perjungsite dviem klavišais.
+        why: Tai tik kita klaviatūra – ją perjungsite dviem klavišais.
   - question: Lietuvių klaviatūra pridėta, bet kompiuteris vis tiek rašo be ą ir š. Ką darote?
     answers:
       - text: Pridedu dar vieną lietuvių klaviatūrą.

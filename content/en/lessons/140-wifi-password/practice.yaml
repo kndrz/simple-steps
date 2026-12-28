@@ -13,7 +13,7 @@ check:
   - question: The sticker's password doesn't work, but your phone is already connected. What do you do?
     answers:
       - text: I press “Reset” on the router.
-        why: No. That erases all the router's settings.
+        why: That erases all the router's settings.
       - text: I look on my phone.
         right: true
         why: Yes. A connected phone shows it.

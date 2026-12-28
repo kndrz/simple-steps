@@ -9,7 +9,7 @@ check:
         right: true
         why: Numeris bus po kiekvienu jūsų laišku.
       - text: Parašas apsaugo laišką nuo sukčių.
-        why: Ne. Jis tik parodo, kas rašo ir kaip susisiekti.
+        why: Jis tik parodo, kas rašo ir kaip susisiekti.
   - question: Ką įrašyti į parašą?
     answers:
       - text: Asmens kodą ir banko sąskaitą.

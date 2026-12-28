@@ -5,26 +5,26 @@ check:
     answers:
       - text: The phone locks itself.
         right: true
-        why: Right. Only someone who knows your code can unlock it.
+        why: Only someone who knows your code can unlock it.
       - text: The phone starts beeping loudly.
-        why: No. The protection locks the phone; it doesn't beep.
+        why: The protection locks the phone; it doesn't beep.
       - text: The phone wipes everything at once.
-        why: No. It only locks; your data stays.
+        why: It only locks; your data stays.
   - question: A thief watched you type your code and stole your iPhone. Away from home, what can't they do without your face?
     answers:
       - text: Call another number.
         why: They can still call. The protection guards passwords and your account.
       - text: Open your saved passwords.
         right: true
-        why: Right. Without your face or finger, nobody sees them.
+        why: Without your face or finger, nobody sees them.
       - text: See what time it is.
         why: Anyone can see the clock. The protection guards passwords.
   - question: On an Android phone, the “Theft Detection Lock” switch is grey and won't turn on. What does it mean?
     answers:
       - text: The phone is broken.
-        why: No. This phone just doesn't have this protection.
+        why: This phone just doesn't have this protection.
       - text: You have to pay for the protection.
-        why: No. It's free, but not every phone has it.
+        why: It's free, but not every phone has it.
       - text: This phone doesn't have this protection.
         right: true
-        why: Right. Google's help says so too.
+        why: Google's help says so too.

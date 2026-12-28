@@ -4,26 +4,26 @@ check:
     answers:
       - text: No; first I choose the file, then I send the form.
         right: true
-        why: Right. The button only opens the choice of files.
+        why: The button only opens the choice of files.
       - text: Yes; the button sent everything.
-        why: No. The button only lets you choose a file.
+        why: The button only lets you choose a file.
       - text: I don't know; I'll have to call the employer.
         why: No need. Choose the file first, then send the form.
   - question: In the window that opened, you can't see the bill you downloaded. Where do you look?
     answers:
       - text: On the left, in the Downloads folder.
         right: true
-        why: Right. Downloaded files usually go there.
+        why: Downloaded files usually go there.
       - text: In the computer's recycle bin.
-        why: No. Only deleted files go there.
+        why: Only deleted files go there.
       - text: In the browser's settings.
-        why: No. There are no files in the settings.
+        why: There are no files in the settings.
   - question: The school asks for a certificate, and it's on paper. How do you add it with your phone?
     answers:
       - text: I take a photo of it with my phone.
         right: true
-        why: Right. Then choose that photo on the website.
+        why: Then choose that photo on the website.
       - text: I describe the certificate in words.
-        why: No. The school needs the certificate itself.
+        why: The school needs the certificate itself.
       - text: I post it; there's no other way.
         why: There is. You'll add a photo in a minute.

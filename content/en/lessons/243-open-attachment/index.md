@@ -17,7 +17,7 @@ status: published
 order: 512
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "39f5955fc811", practice: "84e22ec43e4b"}
+translatedFrom: {lang: lt, source: "39f5955fc811", practice: "49684f80c742"}
 unverified: "Nobody has seen on a real screen whether the iPhone Gmail app shows the same row of signs at the bottom for a PDF as for a photo, or whether Esc closes the attachment preview on a computer"
 title: Open a file sent by email
 summary: Got an email with a bill or a photo? Open the attachment and, if you need to, save it on your device.

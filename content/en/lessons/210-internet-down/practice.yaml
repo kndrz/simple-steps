@@ -15,7 +15,7 @@ check:
       - text: The computer and the tablet have a problem.
         why: Both are unlikely to fail together. The phone isn't using the home Wi-Fi.
       - text: The internet at home works.
-        why: No. “4G” shows that the phone is using mobile data.
+        why: “4G” shows that the phone is using mobile data.
       - text: The internet is down in the whole home.
         right: true
         why: Yes. The phone uses mobile data, so it doesn't need the internet at home.

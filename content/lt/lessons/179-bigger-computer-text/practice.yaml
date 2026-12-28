@@ -16,9 +16,9 @@ check:
       alt: 'Kompiuterio lange – trys failai labai dideliais pavadinimais.'
     answers:
       - text: Kompiuteris juos ištrynė, kad tilptų raidės.
-        why: Ne. Raidžių dydis failų netrina ir neperkelia.
+        why: Raidžių dydis failų netrina ir neperkelia.
       - text: Jie persikėlė į kitą aplanką.
-        why: Ne. Failai liko ten, kur buvo, tik į langą jų telpa mažiau.
+        why: Failai liko ten, kur buvo, tik į langą jų telpa mažiau.
       - text: Žemiau – reikia paslinkti.
         right: true
         why: Didesnės raidės užima daugiau vietos, todėl slinksite šiek tiek daugiau.

@@ -22,9 +22,9 @@ check:
   - question: When does a scheduled message go out?
     answers:
       - text: Straight away; the person just sees it later.
-        why: No. It goes out only at the time you chose.
+        why: It goes out only at the time you chose.
       - text: The next time you unlock your phone.
-        why: No. You don't need to unlock it; it goes out by itself.
+        why: You don't need to unlock it; it goes out by itself.
       - text: At the time you chose.
         right: true
         why: The phone sends it for you.

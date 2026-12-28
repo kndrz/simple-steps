@@ -25,6 +25,6 @@ check:
         right: true
         why: Ten jie visada pirmi.
       - text: Nuotraukose.
-        why: Ne. Jie programėlėje „Telefonas“.
+        why: Jie programėlėje „Telefonas“.
       - text: Tik telefono nustatymuose, giliai meniu.
-        why: Ne. Jie programėlėje „Telefonas“, iš karto matomi.
+        why: Jie programėlėje „Telefonas“, iš karto matomi.

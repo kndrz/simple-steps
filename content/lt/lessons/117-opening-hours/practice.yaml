@@ -7,12 +7,12 @@ check:
       alt: 'Telefonas su vietos kortele. Po pavadinimu – raudonas žodis, o šalia – laikas.'
     answers:
       - text: Ji uždaryta visam laikui.
-        why: Ne. Raudonas žodis reiškia, kad dabar ji nedirba. Uždaryta visam laikui? Taip ir bus parašyta.
+        why: Raudonas žodis reiškia, kad dabar ji nedirba. Uždaryta visam laikui? Taip ir bus parašyta.
       - text: Dabar ji nedirba.
         right: true
         why: Taip. Šalia parašyta, kada ji vėl atsidarys.
       - text: Telefonas neturi interneto ryšio.
-        why: Ne. Raudonas žodis – apie vietą, ne apie jūsų telefoną.
+        why: Raudonas žodis – apie vietą, ne apie jūsų telefoną.
   - question: Rytoj – šventė, o žemėlapis rodo, kad paštas dirbs kaip visada. Ką darote?
     answers:
       - text: Einu – žemėlapis visada teisus.

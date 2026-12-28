@@ -23,7 +23,7 @@ check:
   - question: You are writing to another job, and the ad asks for other skills. What do you do with your CV?
     answers:
       - text: I ask AI to add the skills the ad names.
-        why: No. Write only what you really can do. At the interview, they will ask about it.
+        why: Write only what you really can do. At the interview, they will ask about it.
       - text: I ask AI to fit it to the ad.
         right: true
         why: Yes. Paste the ad and ask AI to bring forward what fits it, adding nothing.

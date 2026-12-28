@@ -4,7 +4,7 @@ status: published
 order: 430
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "8d02acbb1a7c", practice: "684926e1a313"}
+translatedFrom: {lang: lt, source: "8d02acbb1a7c", practice: "9b186fd37b35"}
 unverified: "No one has seen the Gmail phone app's “Unsubscribe” key next to the sender's name in this language on a real screen"
 title: Too many shop emails? Unsubscribe
 summary: Ad emails clog the inbox, and real ones get lost. One key and they stop coming.

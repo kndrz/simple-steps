@@ -4,12 +4,12 @@ check:
   - question: A recipe is for six people, and twelve guests are coming. What do you multiply the amounts by?
     answers:
       - text: By 6.
-        why: No. That would feed 36 people.
+        why: That would feed 36 people.
       - text: By 2.
         right: true
-        why: Right. 12 ÷ 6 = 2, so double every amount.
+        why: 12 ÷ 6 = 2, so double every amount.
       - text: By 12.
-        why: No. That would feed 72 people.
+        why: That would feed 72 people.
   - question: The recipe has 2 eggs for four, and you'll be ten. AI says you need 7 eggs. What do you do?
     answers:
       - text: Believe it; AI works things out fast.
@@ -18,13 +18,13 @@ check:
         why: No need to guess. The calculator gives the exact number.
       - text: 'Check on the calculator: 2 × 2.5 = 5.'
         right: true
-        why: Right. You need 5 eggs, not 7. Trust the calculator.
+        why: You need 5 eggs, not 7. Trust the calculator.
   - question: Why ask AI to show what it multiplied by?
     answers:
       - text: So you can spot a mistake yourself.
         right: true
-        why: Right. With the multiplier, you can check any amount in a minute.
+        why: With the multiplier, you can check any amount in a minute.
       - text: So AI answers faster.
-        why: No. That doesn't change the speed.
+        why: That doesn't change the speed.
       - text: So the answer is shorter.
-        why: No. The answer is longer, but clearer.
+        why: The answer is longer, but clearer.

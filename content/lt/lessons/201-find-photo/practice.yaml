@@ -4,12 +4,12 @@ check:
   - question: Meistras prašo jūsų seno dviračio nuotraukos. Ką įrašote paieškoje?
     answers:
       - text: „Nuotrauka meistrui“
-        why: Ne. Kam nuotraukos reikia, joje nematyti. Rašykite, kas joje yra.
+        why: Kam nuotraukos reikia, joje nematyti. Rašykite, kas joje yra.
       - text: „Dviratis“
         right: true
         why: Taip. Dviratis matyti nuotraukoje, todėl tai gera užuomina.
       - text: „Labai sena nuotrauka“
-        why: Ne. „Sena“ gali būti bet kuri. Geriau įrašykite metus arba daiktą.
+        why: „Sena“ gali būti bet kuri. Geriau įrašykite metus arba daiktą.
   - question: Paieška pagal žodį „tortas“ nieko nerado, bet prisimenate, kad gimtadienis buvo gegužę. Ką darote?
     answers:
       - text: Įrašau „gegužė“.
@@ -18,7 +18,7 @@ check:
       - text: Nusprendžiu, kad nuotrauka ištrinta.
         why: Nebūtinai. Paieška galėjo nesuprasti žodžio. Pirma pabandykite mėnesį.
       - text: Dar kelis kartus įrašau „tortas“.
-        why: Ne. Tas pats žodis vargu ar padės. Pabandykite kitą užuominą.
+        why: Tas pats žodis vargu ar padės. Pabandykite kitą užuominą.
   - question: Įrašėte „paplūdimys“, o telefonas rado šimtus nuotraukų. Jums reikia darytų Nidoje. Ką darote?
     image:
       src: media/shared/findphoto/many.svg
@@ -27,7 +27,7 @@ check:
       - text: Peržiūriu visas iš eilės.
         why: Galima, bet ilgai užtruksite. Tikslesnė užuomina paliks mažiau nuotraukų.
       - text: Ištrinu nereikalingas, kad liktų mažiau.
-        why: Ne. Ištrintos nuotraukos dingtų iš telefono, o ne tik iš paieškos.
+        why: Ištrintos nuotraukos dingtų iš telefono, o ne tik iš paieškos.
       - text: Vietoj „paplūdimys“ įrašau „Nida“.
         right: true
         why: Taip. Tada liks Nidoje darytos nuotraukos, o kitų paplūdimių nebus.

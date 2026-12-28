@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 681
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6b691cd04af3", practice: "ba264a1c929b"}
+translatedFrom: {lang: lt, source: "6b691cd04af3", practice: "643619b354ba"}
 title: Want to send condolences but can't find the words? AI suggests a start
 summary: Tell AI who the message is for and why. It suggests a few simple sentences, and you add your own memory.
 minutes: 3

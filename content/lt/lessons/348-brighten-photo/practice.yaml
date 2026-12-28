@@ -7,18 +7,18 @@ check:
         why: Galima, bet tamsioje nuotraukoje veidų beveik nematyti.
       - text: Pašviesinti ją telefone.
         right: true
-        why: Teisingai. Vienas paspaudimas, ir nuotrauka šviesesnė.
+        why: Vienas paspaudimas, ir nuotrauka šviesesnė.
       - text: Ištrinti ir pamiršti.
         why: Nereikia. Tamsią nuotrauką telefonas pataiso pats.
   - question: Kokio ženklo ieškoti, norint pataisyti nuotrauką?
     answers:
       - text: Slankiklių po nuotrauka.
         right: true
-        why: Teisingai. Paspaudus slankiklius, atsidaro redagavimas.
+        why: Paspaudus slankiklius, atsidaro redagavimas.
       - text: Šiukšliadėžės apačioje dešinėje.
-        why: Ne. Šiukšliadėžė nuotrauką ištrina.
+        why: Šiukšliadėžė nuotrauką ištrina.
       - text: Širdelės po nuotrauka.
-        why: Ne. Širdelė nuotrauką tik pažymi kaip mėgstamą.
+        why: Širdelė nuotrauką tik pažymi kaip mėgstamą.
   - question: Pašviesinta nuotrauka atrodo per ryški. Ką darote?
     answers:
       - text: Išsaugau – vis tiek geriau.
@@ -27,4 +27,4 @@ check:
         why: Nereikia. Pradinė nuotrauka dar nepakeista.
       - text: Neišsaugau ir grįžtu prie pradinės.
         right: true
-        why: Teisingai. Kol neišsaugojote, pradinė nuotrauka nepasikeitė.
+        why: Kol neišsaugojote, pradinė nuotrauka nepasikeitė.

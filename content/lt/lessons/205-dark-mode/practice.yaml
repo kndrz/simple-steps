@@ -19,9 +19,9 @@ check:
         right: true
         why: Patamsėja fonas ir meniu, o nuotraukos nesikeičia.
       - text: Jos taps nespalvotos.
-        why: Ne. Nuotraukų spalvos nesikeičia.
+        why: Nuotraukų spalvos nesikeičia.
       - text: Jos taps tamsesnės.
-        why: Ne. Patamsėja tik fonas ir meniu.
+        why: Patamsėja tik fonas ir meniu.
   - question: Lauke, ryškioje saulėje, tamsų ekraną sunku įžiūrėti. Ką darote?
     answers:
       - text: Pasirenku šviesų ekraną.

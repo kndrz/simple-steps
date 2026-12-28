@@ -16,9 +16,9 @@ check:
         right: true
         why: Typing goes into the window you clicked last.
       - text: Into the email, on the left.
-        why: No. You clicked the form last.
+        why: You clicked the form last.
       - text: Into both windows.
-        why: No. It goes into only one, the one you clicked.
+        why: It goes into only one, the one you clicked.
   - question: You've finished and want the window back at its usual size. What do you do?
     answers:
       - text: I drag it to the middle of the screen.
@@ -27,4 +27,4 @@ check:
       - text: I turn the computer off and on again.
         why: No need. Just drag the window.
       - text: Nothing, it stays like this for good.
-        why: No. Drag the window and it goes back to its usual size.
+        why: Drag the window and it goes back to its usual size.

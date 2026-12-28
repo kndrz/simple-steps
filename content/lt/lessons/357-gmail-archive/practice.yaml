@@ -10,7 +10,7 @@ check:
         right: true
         why: Archyvuoti laiškai laukia ten. Rasite juos ir paieškoje.
       - text: Niekur – jis dingo visam laikui.
-        why: Ne. Archyvuotas laiškas lieka jūsų paskyroje.
+        why: Archyvuotas laiškas lieka jūsų paskyroje.
       - text: Paprašysiu siuntėjo atsiųsti dar kartą.
         why: Nereikia – laiškas niekur nedingo.
   - question: Gautuosiuose – šimtai senų, jau perskaitytų laiškų, ir naujų nebematote. Ką darote su senais?

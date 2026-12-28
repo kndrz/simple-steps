@@ -3,27 +3,27 @@ check:
   - question: Naršant iššoko reklama „Telefone rasti 3 virusai! Įdiekite valymo programėlę“. Ką darote?
     answers:
       - text: Diegiu – geriau apsisaugoti.
-        why: Ne. Tokia reklama dažniausiai apgaulė, o programėlė gali pati kenkti.
+        why: Tokia reklama dažniausiai apgaulė, o programėlė gali pati kenkti.
       - text: Uždarau reklamą ir patikrinu „Play Protect“.
         right: true
-        why: Teisingai. Apsauga jau yra telefone.
+        why: Apsauga jau yra telefone.
       - text: Paleidžiu telefoną iš naujo ir diegiu programėlę.
         why: Paleisti iš naujo galima, bet programėlės iš reklamos nediekite.
   - question: „Play Protect“ atsiuntė pranešimą apie pavojingą programėlę. Ką darote?
     answers:
       - text: Paspaudžiu pranešimą, tada „Pašalinti“.
         right: true
-        why: Teisingai. Taip pavojinga programėlė dings iš telefono.
+        why: Taip pavojinga programėlė dings iš telefono.
       - text: Nekreipiu dėmesio – programėlė man reikalinga.
         why: Pavojinga programėlė gali pavogti duomenis. Geriau ją pašalinti.
       - text: Išjungiu „Play Protect“, kad netrukdytų.
-        why: Ne. Tada telefonas liktų be apsaugos.
+        why: Tada telefonas liktų be apsaugos.
   - question: Kur ieškoti „Play Protect“ jungiklio?
     answers:
       - text: „Google Play“ programėlėje, paspaudus profilio piktogramą.
         right: true
-        why: Teisingai. Ten jungiklis turi būti įjungtas.
+        why: Ten jungiklis turi būti įjungtas.
       - text: Telefono nustatymuose, skiltyje „Ekranas“.
-        why: Ne. „Play Protect“ yra „Google Play“ programėlėje.
+        why: „Play Protect“ yra „Google Play“ programėlėje.
       - text: „WhatsApp“ programėlės nustatymuose.
-        why: Ne. „Play Protect“ yra „Google Play“ programėlėje.
+        why: „Play Protect“ yra „Google Play“ programėlėje.

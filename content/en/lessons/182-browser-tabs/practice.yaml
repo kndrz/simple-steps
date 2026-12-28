@@ -22,9 +22,9 @@ check:
   - question: You clicked the cross on a tab. What closes?
     answers:
       - text: The whole browser.
-        why: No. The cross on a tab closes only that tab.
+        why: The cross on a tab closes only that tab.
       - text: All the tabs.
-        why: No. The other tabs stay open.
+        why: The other tabs stay open.
       - text: Only that tab.
         right: true
         why: The other tabs and their pages stay where they are.

@@ -25,6 +25,6 @@ check:
         right: true
         why: Both Google and Shazam recognise songs for free.
       - text: You pay for each song.
-        why: No. You don't pay anything.
+        why: You don't pay anything.
       - text: You need a monthly subscription.
-        why: No. No subscription is needed.
+        why: No subscription is needed.
