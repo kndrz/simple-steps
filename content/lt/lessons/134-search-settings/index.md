@@ -41,7 +41,7 @@ short:
   - Atidarykite programėlę **Nustatymai** ir paspauskite paieškos laukelį su didinamuoju stiklu.
   - „Android“ telefone jis viršuje, „iPhone“ – apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn.
   - Parašykite kelias pirmas žodžio raides, pvz., „šviesum“, ir paspauskite rastą eilutę.
-  - Nieko nerado? Parašykite kitą žodį – „Samsung“ šviesumą vadina ryškumu.
+  - Nieko nerado? Parašykite kitą žodį – šviesumą „Samsung“ vadina ryškumu.
 steps:
   - title: Kur ta eilutė?
     kind: read

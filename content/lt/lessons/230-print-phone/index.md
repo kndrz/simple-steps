@@ -30,7 +30,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Bendrinti“ ir „Spausdinti“ – iš „Google“ ir „Apple“ pagalbos lietuviškai; nuo tikro ekrano niekas neperskaitė"
 title: Atsispausdinkite iš telefono
-summary: Bilietas, prašymas ar nuotrauka – telefone? Atsispausdinkite tiesiai iš jo „Wi-Fi“ spausdintuvu, kompiuterio nereikia.
+summary: Bilietas, prašymas ar nuotrauka – telefone? Tiesiai iš jo atsispausdinkite „Wi-Fi“ spausdintuvu, kompiuterio nereikia.
 minutes: 3
 recipe: how-to
 level: confident
@@ -67,7 +67,7 @@ steps:
       src: media/shared/printphone/print-open-android.svg
       alt: 'Dvi padidintos „Android“ telefono vietos. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su bendrinimo ženklu. 3 – apačios sąraše apibrėžtas spausdintuvo ženklas.'
       marked: [tris taškus, Bendrinti, Spausdinti]
-    tip: Trijų taškų viršuje nėra? Adreso eilutė gali būti apačioje – tada ir jie ten. Spausdintuvo ženklo nematote? Paslinkite apatinę eilutę į kairę.
+    tip: Viršuje trijų taškų nėra? Adreso eilutė gali būti apačioje – tada ir jie ten. Spausdintuvo ženklo nematote? Paslinkite apatinę eilutę į kairę.
   - title: Atidarykite spausdinimą čia pat
     kind: do
     only: [iphone]
@@ -86,7 +86,7 @@ steps:
     image:
       src: media/shared/printphone/print-send-android.svg
       alt: 'Telefonas su spausdinimo langu ir padidinta jo viršutine dalimi. 1 – viršuje apibrėžtas laukelis su spausdintuvo ženklu. 2 – dešinėje apibrėžtas apvalus tamsus mygtukas su spausdintuvu.'
-    tip: Spausdintuvo sąraše nėra? Patikrinkite, ar jis įjungtas ir tame pačiame „Wi-Fi“. Nenorite eikvoti popieriaus? Laukelyje pasirinkite „Išsaugoti kaip PDF“.
+    tip: Sąraše spausdintuvo nėra? Patikrinkite, ar jis įjungtas ir tame pačiame „Wi-Fi“. Nenorite eikvoti popieriaus? Laukelyje pasirinkite „Išsaugoti kaip PDF“.
   - title: Pasirinkite spausdintuvą
     kind: do
     only: [iphone]
@@ -95,7 +95,7 @@ steps:
     image:
       src: media/shared/printphone/print-send-iphone.svg
       alt: 'Telefonas su spausdinimo parinktimis ir padidinta jų viršutine dalimi. 1 – apibrėžta pirmoji eilutė su rodykle dešinėje. 2 – viršuje dešinėje apibrėžtas tamsus mygtukas.'
-    tip: Spausdintuvo sąraše nėra? Patikrinkite, ar jis įjungtas ir tame pačiame „Wi-Fi“. „iPhone“ mato tik spausdintuvus su „AirPrint“ – ar jūsų toks, parašyta spausdintuvo instrukcijoje.
+    tip: Sąraše spausdintuvo nėra? Patikrinkite, ar jis įjungtas ir tame pačiame „Wi-Fi“. „iPhone“ mato tik spausdintuvus su „AirPrint“ – ar jūsų toks, parašyta spausdintuvo instrukcijoje.
   - title: Dabar – jūsų bilietas
     kind: do
     only: [android]

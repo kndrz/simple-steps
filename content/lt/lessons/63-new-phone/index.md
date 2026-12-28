@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
-    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba darykite, ką telefonas siūlo dėl eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: „WhatsApp“ › Nustatymai › Pokalbiai.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba darykite, ką telefonas siūlo dėl eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: programėlėje paspauskite „Nustatymai“, tada „Pokalbiai“.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]

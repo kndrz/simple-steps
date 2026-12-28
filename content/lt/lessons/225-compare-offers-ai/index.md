@@ -74,7 +74,7 @@ steps:
       Planas B: 13 € per mėnesį. Prijungimas – 10 € vieną kartą. Internetas įskaičiuotas. Sutartis – 12 mėnesių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašoma prisijungti? Užteks nemokamos paskyros.
   - title: Išbandykite mūsų pasiūlymus
@@ -90,7 +90,7 @@ steps:
       Planas B: 13 € per mėnesį. Prijungimas – 10 € vieną kartą. Internetas įskaičiuotas. Sutartis – 12 mėnesių.
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašoma prisijungti? Užteks nemokamos paskyros.
   - title: Paklauskite, kiek kainuos per metus
     kind: do
@@ -112,7 +112,7 @@ steps:
       Turi išeiti: A – 186 €, B – 166 €. Kitus skaičius palyginkite su pasiūlymais savo žinutėje.
     image:
       src: media/shared/chatgpt/offers-ask-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Atsakymas – sąrašas. Po juo 1 – laukelyje įrašytas klausimas, 2 – apvalus mygtukas su rodykle.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Atsakymas – sąrašas. Po juo 1 – laukelyje įrašytas klausimas, 2 – apvalus mygtukas su rodykle.'
     tip: 'A: 3 × 8 + 9 × 18 = 186. B: 12 × 13 + 10 = 166. DI gavo kitaip? Parašykite jam, kur klaida. „Nenurodyta“ turi būti prie A sutarties trukmės ir B interneto kiekio.'
   - title: Dabar – jūsų pasiūlymai
     kind: do
@@ -136,7 +136,7 @@ steps:
     prompt: 'Palygink du pasiūlymus. Naudok tik jų tekstą. Ko trūksta, rašyk „nenurodyta“. Nerekomenduok, kurį rinktis. Rašyk sąrašą, ne lentelę: kaina, trukmė, kas įskaičiuota, kuo skiriasi. Pasiūlymai:'
     image:
       src: media/shared/chatgpt/offers-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžti du jūsų parašyti pasiūlymai.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžti du jūsų parašyti pasiūlymai.'
     tip: Pasiūlymas ilgas? Užtenka kainų, trukmės ir to, kas įskaičiuota. Neturite dviejų? Perrašykite du planus iš reklamų ar svetainių. Mokėsite kas mėnesį? Vėl paklauskite, kiek kainuotų per 12 mėnesių.
   - title: Patikrinkite ir klauskite pardavėjo
     kind: do
@@ -158,7 +158,7 @@ steps:
       DI tik sudėlioja juos greta. Kurį rinktis, sprendžiate jūs.
     image:
       src: media/shared/chatgpt/offers-missing-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Atsakymas – sąrašas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Atsakymas – sąrašas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'
     tip: 'Ko dar paklausti: kiek kainuos pasibaigus nuolaidai? Kiek laiko įsipareigoju? Kas bus, jei sutartį nutrauksiu anksčiau?'
 ---
 Du pasiūlymus lyginti lengviau, kai jie surašyti vienodai. Tą padaro DI.

@@ -19,7 +19,7 @@
 # settings on a computer; the list of sites with a three-dot menu.
 id: 88-site-notifications
 status: published
-translatedFrom: {lang: lt, source: "37e47af15ccf", practice: "61e4d20a023d"}
+translatedFrom: {lang: lt, source: "f55f7ee5ad12", practice: "61e4d20a023d"}
 order: 320
 group: safe
 reviewed: 2026-12-25

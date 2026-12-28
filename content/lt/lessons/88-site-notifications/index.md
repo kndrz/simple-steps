@@ -87,4 +87,4 @@ steps:
       alt: 'Naršyklės langas su svetainių sąrašu. 1 – prie antrosios svetainės apibrėžti trys taškai. 2 – jų meniu apibrėžta pirmoji eilutė.'
       marked: [tris taškus, Blokuoti]
 ---
-Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“ – ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: „Nustatymai“ › „Pranešimai“.
+Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“ – ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: atidarykite programėlę „Nustatymai“ ir paspauskite „Pranešimai“.

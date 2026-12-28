@@ -80,7 +80,7 @@ steps:
     text: |
       Pokalbio klaida – klaidingas sakinys. Agento klaida – veiksmas: pavyzdžiui, jis nuperka du bilietus vietoj vieno.
 
-      Jį gali apgauti ir tinklalapis: paslėptas tekstas gali liepti agentui nusiųsti jūsų duomenis svetimiems.
+      Jį gali apgauti ir tinklalapis: paslėptame tekste jam gali būti liepta nusiųsti jūsų duomenis svetimiems.
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.

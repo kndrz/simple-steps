@@ -18,7 +18,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "0b7830e31260", practice: "4069e42ca6c9"}
+translatedFrom: {lang: lt, source: "204308812a4d", practice: "4069e42ca6c9"}
 order: 255
 group: device
 reviewed: 2026-12-24

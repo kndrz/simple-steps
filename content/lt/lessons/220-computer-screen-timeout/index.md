@@ -41,7 +41,7 @@ steps:
     text: Skaitote receptą ekrane, o jis vis užgęsta. Ką daryti?
     compare:
       - text: Nustatymuose pailginti laiką, po kurio ekranas užgęsta
-        why: Tinka. Ekranas lauks ilgiau, o pasitraukus vis tiek užges.
+        why: Tinka. Ekranas švies ilgiau, o pasitraukus vis tiek užges.
         good: true
       - text: Kas minutę pajudinti pelę
         why: Veikia, bet vargina. Geriau vieną kartą pakeisti nustatymą.

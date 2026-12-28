@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. Telefono ekrane iššokęs langas parodytas dar kartą, padidintas. 1 – jame apibrėžta pirmoji parinktis.'
-    tip: „Android“ nieko neklausia? Braukite nuo ekrano viršaus žemyn ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunasi? Kai kurie laidai tik krauna – pabandykite kitą.
+    tip: „Android“ nieko neklausia? Braukite nuo ekrano viršaus žemyn ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunamas? Kai kurie laidai tik krauna – pabandykite kitą.
   - title: Importuokite nuotraukas
     kind: do
     only: [windows]
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/photocable/import-windows.svg
       alt: 'Nuotraukų programos langas. 1 – viršuje dešinėje apibrėžtas mygtukas su rodykle žemyn. Trys nuotraukos pažymėtos varnele. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
-    tip: Turite „iPhone“? Pirmiausia iš „Microsoft Store“ įsidiekite programą „Apple Devices“ – be jos „Windows“ telefono gali nematyti.
+    tip: Turite „iPhone“? Pirmiausia iš „Microsoft Store“ įsidiekite programą „Apple Devices“ – be jos „Windows“ gali nematyti telefono.
   - title: Importuokite nuotraukas
     kind: do
     only: [mac]

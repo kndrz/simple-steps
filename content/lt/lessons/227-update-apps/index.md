@@ -87,7 +87,7 @@ steps:
       src: media/shared/appupdate/all-android.svg
       alt: 'Puslapis „Tvarkyti programas ir įrenginį“. Dešinėje padidinta naujinių kortelė: apibrėžtas tamsus mygtukas dešinėje (1).'
       marked: [Atnaujinti viską]
-    tip: Mygtuko nematote? Paspauskite **Žr. išsamią informaciją**. Naujinių skilties nėra? Visos programėlės jau naujausios. Kad atsinaujintų pačios, profilio meniu atidarykite **Nustatymai**, **Tinklo nuostatos**, **Automatiškai atnaujinti programas**.
+    tip: Mygtuko nematote? Paspauskite **Žr. išsamią informaciją**. Naujinių skilties nėra? Visos programėlės jau naujausios. Kad atsinaujintų pačios, profilio meniu paspauskite **Nustatymai**, **Tinklo nuostatos** ir **Automatiškai atnaujinti programas**.
   - title: Atnaujinkite viską
     kind: do
     only: [iphone]

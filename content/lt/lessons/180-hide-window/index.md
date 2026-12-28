@@ -38,13 +38,13 @@ platforms: [windows, mac, chromebook]
 short:
   - "„Windows“ ir „Chromebook“ – langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Į kitą langą pereisite laikydami nuspaustą Alt ir paspaudę Tab."
   - "„Mac“ – langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Į kitą programą pereisite laikydami nuspaustą Command ir paspaudę Tab."
-  - Paslėptas langas laukia apatinėje juostoje. Spustelėkite jo piktogramą, ir jis grįš.
+  - Paslėptas langas lieka apatinėje juostoje. Spustelėkite jo piktogramą, ir jis grįš.
 steps:
   - title: Paslėpti ar uždaryti?
     kind: read
     text: Langas dabar trukdo, bet netrukus jo vėl reikės. Ką su juo darote?
     compare:
-      - text: Paslepiu – jis palauks apatinėje juostoje
+      - text: Paslepiu – jis liks apatinėje juostoje
         why: Tinka. Paslėptas langas lieka atidarytas, tik jo nematyti.
         good: true
       - text: Uždarau ir vėliau atidarysiu iš naujo
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/window/window-hide.svg
       alt: 'Ekranas su langu ir apatine juosta. 1 – lango viršuje dešinėje apibrėžtas brūkšnelis. 2 – apatinėje juostoje apibrėžta pirmoji piktograma, gaublys; virš jo rodyklė žemyn.'
-    tip: Mygtukų viršuje nėra? Naršyklė užima visą ekraną – paspauskite F11 („Chromebook“ – viso ekrano klavišą viršutinėje eilėje). F11 neveikia? Laikydami nuspaustą Fn, paspauskite F11.
+    tip: Viršuje mygtukų nėra? Naršyklė užima visą ekraną – paspauskite F11 („Chromebook“ – viso ekrano klavišą viršutinėje eilėje). F11 neveikia? Laikydami nuspaustą Fn, paspauskite F11.
   - title: Paslėpkite šį langą ir susigrąžinkite
     kind: do
     only: [mac]

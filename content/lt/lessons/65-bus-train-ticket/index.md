@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/ticket/ticket-pay.svg
       alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
-    warning: Kortelės numerio ir banko kodų niekam nesiųskite – nei žinute, nei ekrano kopija, nei DI.
+    warning: Kortelės numerio ir banko kodų nesiųskite niekam, net DI, – nei žinute, nei ekrano kopija.
   - title: Parodykite bilietą
     kind: do
     away: true

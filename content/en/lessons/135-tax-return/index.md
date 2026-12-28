@@ -12,7 +12,7 @@ group: services
 reviewed: 2026-12-26
 unverified: "The words come from the tax office’s help pages; nobody saw the screens after sign-in"
 countryChecked: [short 1, step 1 open, short 2, short 4, step 1 tip, step 2 tip, step 3 tip, step 4 tip, step 5 tip]
-translatedFrom: {lang: lt, source: "dad74578491b", practice: "0e96ff1ee2bd"}
+translatedFrom: {lang: lt, source: "d6668df38351", practice: "0e96ff1ee2bd"}
 title: Check and file your tax return
 summary: The tax office often fills in your return for you. You check the numbers and press one button.
 minutes: 6

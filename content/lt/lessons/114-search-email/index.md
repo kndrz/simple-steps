@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/email/email-search-phone.svg
       alt: 'Du telefonai. Kairėje el. laiškų sąrašas, 1 – viršuje apibrėžtas paieškos laukelis. Dešinėje atsidariusi klaviatūra, 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas su didinamuoju stiklu.'
-    tip: Nerado? Pabandykite įrašyti žodį iš laiško temos. Vis tiek nėra? Įprasta paieška neieško aplanke „Šlamštas“ ar šiukšliadėžėje – pažiūrėkite ir ten.
+    tip: Nerado? Pabandykite įrašyti žodį iš laiško temos. Nepadėjo? Įprasta paieška neieško aplanke „Šlamštas“ ar šiukšliadėžėje – pažiūrėkite ir ten.
   - title: Dabar – tikras laiškas
     kind: do
     only: [windows, mac, chromebook]
@@ -84,6 +84,6 @@ steps:
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
-    tip: Nerado? Pabandykite įrašyti žodį iš laiško temos. Vis tiek nėra? Įprasta paieška neieško aplanke „Šlamštas“ ar šiukšliadėžėje – pažiūrėkite ir ten.
+    tip: Nerado? Pabandykite įrašyti žodį iš laiško temos. Nepadėjo? Įprasta paieška neieško aplanke „Šlamštas“ ar šiukšliadėžėje – pažiūrėkite ir ten.
 ---
 Paieška laiško neranda? Įprasta paieška neieško aplanke „Šlamštas“ ar šiukšliadėžėje – pažiūrėkite ir ten. Naudojatės kitu el. paštu? Paieškos laukelis beveik visada būna viršuje – ieškokite didinamojo stiklo.

@@ -54,7 +54,7 @@ uses: [restart-phone]
 skills: {phone-charging: "Išsiaiškinti, kodėl telefonas nesikrauna"}
 platforms: [android, iphone]
 short:
-  - Įjunkite kroviklį į kitą elektros lizdą. Nepadėjo? Pabandykite kitą laidą ir kroviklį.
+  - Įkiškite kroviklį į kitą elektros lizdą. Nepadėjo? Pabandykite kitą laidą ir kroviklį.
   - Pašvieskite į krovimo prievadą. Laikydami jį nukreiptą žemyn, švelniai patapšnokite telefonu per delną. Nieko į prievadą nekiškite.
   - Paleiskite telefoną iš naujo. Vis tiek nesikrauna? Neškite jį į taisyklą ir pasakykite modelį.
   - Pažeistu laidu nekraukite. Šlapią telefoną pirma palikite išdžiūti, o išsipūtusį ar labai karštą neškite į taisyklą.
@@ -62,15 +62,15 @@ steps:
   - title: Kitas elektros lizdas
     kind: do
     away: none
-    text: Įjunkite kroviklį į kitą elektros lizdą (1). Kraunamas telefonas rodo žaibo ženklą (2). Pažeistu laidu nekraukite. Šlapio telefono taip pat nekraukite.
+    text: Įkiškite kroviklį į kitą elektros lizdą (1). Kraunamas telefonas rodo žaibo ženklą (2). Pažeistu laidu nekraukite. Šlapio telefono taip pat nekraukite.
     image:
       src: media/shared/charging/socket.svg
-      alt: 'Du elektros lizdai, rodyklė nuo tuščiojo prie kito. 1 – apibrėžtas kitas lizdas su įjungtu krovikliu. 2 – prijungto telefono ekrane apibrėžtas akumuliatorius su žaibu.'
+      alt: 'Du elektros lizdai, rodyklė nuo tuščiojo prie kito. 1 – apibrėžtas kitas lizdas su įkištu krovikliu. 2 – prijungto telefono ekrane apibrėžtas akumuliatorius su žaibu.'
     tip: Ekranas lieka tamsus? Visai išsikrovęs telefonas ne iš karto parodo, kad kraunasi. Palikite jį prijungtą pusvalandį.
   - title: Kitas laidas ir kroviklis
     kind: do
     away: none
-    text: Pabandykite kitą laidą ir kroviklį (1), tinkančius jūsų telefonui, pavyzdžiui, šeimos nario. Jei su jais telefonas kraunasi, pakeiskite savo laidą ar kroviklį.
+    text: Pabandykite kitą laidą ir kroviklį (1), tinkančius jūsų telefonui, pavyzdžiui, šeimos nario. Jei jais telefonas kraunasi, pakeiskite savo laidą ar kroviklį.
     image:
       src: media/shared/charging/cable.svg
       alt: 'Kairėje pilkas senas kroviklis su susuktu laidu, rodyklė. 1 – apibrėžtas kitas, tamsus kroviklis lizde; jo laidas eina į telefoną, kurio ekrane akumuliatorius su žaibu.'
@@ -92,7 +92,7 @@ steps:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Du telefonai. 1 – dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane du apvalūs mygtukai, apibrėžtas apatinis su rodykle ratu.'
       marked: [Paleisti iš naujo]
-    tip: Kitoks telefonas? Pabandykite su vienu garsumo mygtuku, paskui su kitu. Nieko neatsiranda? Palaikykite nuspaudę vien šoninį.
+    tip: Kitoks telefonas? Bandykite vienu garsumo mygtuku, paskui kitu. Nieko neatsiranda? Palaikykite nuspaudę vien šoninį.
   - title: Paleiskite iš naujo
     kind: do
     only: [iphone]

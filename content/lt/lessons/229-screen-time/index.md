@@ -34,9 +34,9 @@ teaches: [screen-time]
 skills: {screen-time: "Pažiūrėti, kiek laiko naudojatės telefonu"}
 platforms: [android, iphone]
 short:
-  - Telefonas pats skaičiuoja, kiek laiko šiandien juo naudojotės ir kokiose programėlėse.
-  - „Android“ telefone atidarykite „Nustatymai“, tada „Skaitmeninė gerovė ir tėvų kontrolė“ ir paspauskite diagramą.
-  - „iPhone“ telefone atidarykite „Nustatymai“, tada „Ekrano laikas“, paspauskite diagramą ir pasirinkite „Diena“.
+  - Telefonas pats skaičiuoja, kiek laiko šiandien juo naudojotės ir kokiomis programėlėmis.
+  - „Android“ telefone atidarykite programėlę „Nustatymai“, tada „Skaitmeninė gerovė ir tėvų kontrolė“ ir paspauskite diagramą.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“, tada „Ekrano laikas“, paspauskite diagramą ir pasirinkite „Diena“.
   - Skaičius nei geras, nei blogas – jis tik parodo, kur nueina laikas.
 steps:
   - title: Kaip sužinoti, kur nueina laikas?
@@ -47,7 +47,7 @@ steps:
       - text: Spėti iš akies
         why: Dažnai apsirinkame – laikas telefone bėga nepastebimai.
         good: false
-      - text: Skaičiuoti su laikrodžiu
+      - text: Skaičiuoti laikrodžiu
         why: Per daug vargo, ir vis tiek ką nors praleisite.
         good: false
       - text: Pažiūrėti telefono nustatymuose
@@ -63,7 +63,7 @@ steps:
       alt: '„Android“ telefono nustatymai. Šalia padidinta: 1 – apibrėžtas paieškos laukelis su didinamuoju stiklu; 2 – paieškos rezultatuose apibrėžta eilutė su apskritimo ženklu.'
       marked: [paieškoje, Skaitmeninė gerovė ir tėvų kontrolė]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? Slinkite nustatymų sąrašą žemyn – eilutė su apskritimo ženklu. Telefono kalba – anglų? Parašykite „wellbeing“.
+    tip: Paieška nieko nerado? Slinkite nustatymų sąrašą žemyn iki eilutės su apskritimo ženklu. Telefono kalba – anglų? Parašykite „wellbeing“.
   - title: Paspauskite diagramą
     kind: do
     only: [android]
@@ -77,13 +77,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **Ekrano laikas** (1).
+    text: Programėlėje **Nustatymai** paspauskite **Ekrano laikas** (1).
     image:
       src: media/shared/screentime/open-iphone.svg
       alt: '„iPhone“ nustatymų sąrašas. Šalia padidinta: 1 – apibrėžta eilutė su smėlio laikrodžio ženklu.'
       marked: [Ekrano laikas]
       unmarked: {Nustatymai: earlier}
-    tip: Diagramos nėra? Ekrano laikas dar neįjungtas – įjunkite programų ir svetainių veiklą. Laikas skaičiuosis nuo šiandien.
+    tip: Diagramos nėra? Ekrano laikas dar neįjungtas – įjunkite programų ir svetainių veiklą. Laikas bus skaičiuojamas nuo šiandien.
   - title: Paspauskite diagramą
     kind: do
     only: [iphone]

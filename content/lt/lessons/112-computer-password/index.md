@@ -58,7 +58,7 @@ steps:
     text: Laikydami nuspaustą „Windows“ klavišą, paspauskite I. Kairėje pasirinkite **Paskyros**, tada **Prisijungimo parinktys**. Paspauskite **PIN (Windows Hello)** ir nustatymo mygtuką (1). Du kartus įrašykite naują PIN kodą (2).
     image:
       src: media/shared/signin/signin-windows.svg
-      alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo langeliai.'
+      alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo laukeliai.'
       marked: [PIN (Windows Hello)]
       unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
     tip: Kompiuteris pirma prašo dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ sako, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.

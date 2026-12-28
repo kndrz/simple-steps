@@ -11,7 +11,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/ticket/*.svg).
 id: 65-bus-train-ticket
 status: published
-translatedFrom: {lang: lt, source: "a77c10f0f6f1", practice: "f62a421dbab7"}
+translatedFrom: {lang: lt, source: "4ee5ed3c3c53", practice: "f62a421dbab7"}
 countryChecked: [short 5, step 2 tip]
 order: 264
 group: life

@@ -74,7 +74,7 @@ steps:
     image:
       src: media/shared/sim/card.svg
       alt: 'Plastikinė kortelė. 1 – kairėje apibrėžta tuščia vieta, iš kurios išimta SIM. 2 – dešinėje apibrėžti du kodai: keturių ir aštuonių skaitmenų.'
-    tip: Savitarnos vadinasi „Mano Telia“, „Mano Bitė“ ir „Mano Tele2“. Savitarna prisijungimui siunčia SMS kodą? Užrakinta SIM jo negaus, todėl skambinkite. Operatorius paprašys patvirtinti, kas esate.
+    tip: Savitarnos vadinasi „Mano Telia“, „Mano Bitė“ ir „Mano Tele2“. Prisijungiant prie savitarnos siunčiamas SMS kodas? Užrakinta SIM jo negaus, todėl skambinkite. Operatorius paprašys patvirtinti, kas esate.
   - title: Kai telefonas prašo kodo
     kind: read
     text: Jei telefonas prašo PIN, įrašykite rastąjį. Jei prašo PUK, įrašykite jį (1), tada sugalvokite naują 4 skaitmenų PIN ir įrašykite jį du kartus (2). Kodas netiko? Daugiau nebandykite, skambinkite operatoriui.

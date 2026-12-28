@@ -78,7 +78,7 @@ steps:
       Pasirinkite žmogų ir paspauskite siuntimo mygtuką (2).
     image:
       src: media/shared/share/share-sheet.svg
-      alt: 'Du telefonai. 1 – apačioje atsidariusiame lange apibrėžta mėlyna programėlė. 2 – pokalbyje virš laukelio laukia nuoroda, apibrėžtas siuntimo mygtukas.'
+      alt: 'Du telefonai. 1 – apačioje atsidariusiame lange apibrėžta mėlyna programėlė. 2 – pokalbyje virš laukelio matyti nuoroda, apibrėžtas siuntimo mygtukas.'
     tip: Galite nusiųsti ir sau. Langą uždarėte? Vėl atidarykite tą patį meniu ir paspauskite **Bendrinti**. Persigalvojote? Langą perbraukite žemyn – nieko nebus išsiųsta.
 ---
 Patys gavote nuorodą? Paspauskite ją – puslapis atsidarys. Netikėtos nuorodos neatidarykite, net jei rašo pažįstamas: pirma jo paklauskite.

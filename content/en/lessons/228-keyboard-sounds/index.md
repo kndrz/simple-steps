@@ -17,7 +17,7 @@ status: published
 order: 497
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "284d11bc26b9", practice: "b496d565a9f3"}
+translatedFrom: {lang: lt, source: "85d1dce1f72e", practice: "b496d565a9f3"}
 unverified: "The words come from Google's and Apple's pages and the system's own strings, but nobody has seen Gboard's switches or the Samsung Keyboard way on a real phone"
 title: Stop the keyboard clicking
 summary: Every key clicks and buzzes? Turn off the keyboard sound and vibration, and type in silence.

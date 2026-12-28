@@ -16,7 +16,7 @@ order: 455
 group: internet
 reviewed: 2026-12-26
 title: Atidarykite kelis puslapius skirtukuose
-summary: Norite pažiūrėti kitą puslapį, bet neprarasti šio? Atidarykite naują skirtuką – šis puslapis lauks greta.
+summary: Norite pažiūrėti kitą puslapį, bet neprarasti šio? Atidarykite naują skirtuką – šis puslapis liks greta.
 minutes: 2
 recipe: how-to
 level: start

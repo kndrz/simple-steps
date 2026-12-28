@@ -4,7 +4,7 @@ status: published
 order: 495
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "41938e459a09", practice: "ddef748d6c5f"}
+translatedFrom: {lang: lt, source: "faf835c9e443", practice: "ddef748d6c5f"}
 unverified: "The code *#06# and the way in Settings come from help pages; nobody has checked them on a real phone"
 title: Find and save your phone's IMEI
 summary: If your phone is stolen, your mobile operator or the police will ask for its IMEI. Find it now; it takes a minute.

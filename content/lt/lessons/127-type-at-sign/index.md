@@ -42,7 +42,7 @@ steps:
   - title: Kur yra @
     kind: read
     text: |
-      Ant klavišo apačioje – 2, viršuje – @. Viršutinį ženklą parašysite su Shift (1): laikykite jį nuspaudę ir paspauskite klavišą su @ ir 2 (2).
+      Ant klavišo apačioje – 2, viršuje – @. Viršutiniam ženklui reikia Shift (1): laikykite jį nuspaudę ir paspauskite klavišą su @ ir 2 (2).
     image:
       src: media/shared/keyboard/at-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'

@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Įjunkite jungiklį **Sinchronizuoti šį „iPhone“**. Planšetėje vietoj „iPhone“ parašyta „iPad“. Jau įjungtas? Kopijos jau daromos.
+    text: Įjunkite jungiklį **Sinchronizuoti šį „iPhone“**. Planšetėje vietoj žodžio „iPhone“ parašyta „iPad“. Jau įjungtas? Kopijos jau daromos.
     image:
       src: media/shared/backup/iphone-switch.svg
       alt: „iPhone“ nuotraukų nustatymų puslapis. Apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas. Dešinėje ta pati eilutė padidinta.

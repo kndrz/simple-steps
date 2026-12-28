@@ -72,4 +72,4 @@ steps:
       alt: 'Du telefonai. 1 – prie pirmojo failo apibrėžti trys taškai. 2 – apačioje atsiradusiame sąraše apibrėžta paskutinė eilutė su grandinės ženklu.'
       marked: [Kopijuoti nuorodą]
 ---
-„Gmail“ didelį priedą dažnai pats paverčia disko nuoroda – kaip pridėti failą, rodo 51 pamoka. Šios pamokos būdas tinka bet kuriam paštui ir pokalbiui. Nuorodą galite išjungti bet kada: vėl paspauskite „Tvarkyti prieigą“ ir pasirinkite „Apribota“.
+Didelį priedą „Gmail“ dažnai pats paverčia disko nuoroda – kaip pridėti failą, rodo 51 pamoka. Šios pamokos būdas tinka bet kuriam paštui ir pokalbiui. Nuorodą galite išjungti bet kada: vėl paspauskite „Tvarkyti prieigą“ ir pasirinkite „Apribota“.
