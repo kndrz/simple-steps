@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 338 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Only the middle of the video matters – a child blowing out candles. What do you do?
+    image:
+      src: media/shared/trimvideo/strip.svg
+      alt: 'Editing a video on a phone. The start and the end of the strip of frames are darkened, the middle between two white handles is bright.'
+    answers:
+      - text: I drag both edges of the strip inwards.
+        right: true
+        why: Only what's between the edges stays – the candles.
+      - text: I drag only the left edge.
+        why: That cuts off only the start, and the long end stays.
+      - text: I delete it and film it again.
+        why: No need – trimming is quicker, and the candles are already out.
+  - question: On an Android phone you trimmed a video and pressed “Save”. What happened to the original?
+    answers:
+      - text: It stayed, with a copy beside it.
+        right: true
+        why: Google Photos saves a copy, so you lose nothing.
+      - text: It's gone for good.
+        why: No – a copy is saved and the original stays.
+      - text: It was sent to friends.
+        why: No – the phone sends nothing by itself.
+  - question: Why trim a video before sending it?
+    answers:
+      - text: A short one sends faster.
+        right: true
+        why: A shorter video is smaller, and the other person sees only what matters.
+      - text: A long one won't open.
+        why: A long one opens too – it's just slower to send.
+      - text: The picture gets sharper.
+        why: The quality stays the same; only the length gets shorter.
