@@ -26,4 +26,4 @@ check:
       - text: Darau, kaip liepiama.
         why: Taip paleistumėte sukčių komandą.
       - text: Paprašau artimojo, kad padarytų.
-        why: Sukčių komandos negalima paleisti niekam.
+        why: Sukčių komandos negali paleisti niekas.
