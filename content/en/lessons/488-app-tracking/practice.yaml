@@ -1,0 +1,33 @@
+# Check yourself for lesson 488 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You installed a weather app, and it shows this question straight away. What do you do?
+    image:
+      src: media/shared/apptrack/ask.svg
+      alt: 'A phone with a question over an app: a bold heading, three lines, two buttons one under the other.'
+    answers:
+      - text: I ask the app not to track me.
+        right: true
+        why: It shows the weather just the same, without tracking you elsewhere.
+      - text: I allow it, or it won't show the weather.
+        why: It will. The app has to work without tracking.
+      - text: I delete the app.
+        why: No need. Asking it not to track is enough.
+  - question: Why do apps want to track what you do elsewhere?
+    answers:
+      - text: To show you ads aimed at you.
+        right: true
+        why: That's how the app and its partners earn.
+      - text: To make the phone faster.
+        why: No. Tracking doesn't speed up the phone.
+      - text: To protect you from viruses.
+        why: No. Tracking is for ads.
+  - question: You're tired of every new app asking the same thing. What do you do?
+    answers:
+      - text: I switch off the questions in Tracking.
+        right: true
+        why: Then apps can't ask any more.
+      - text: I allow it every time to make it go away.
+        why: That lets them all track you. Switch the questions off instead.
+      - text: I stop installing new apps.
+        why: No need. One switch is enough.
