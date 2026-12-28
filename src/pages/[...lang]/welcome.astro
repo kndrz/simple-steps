@@ -9,6 +9,7 @@
  * the start question, else the first lesson. All words from locales/<lang>.json › welcome.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Compass from '@lucide/astro/icons/compass';
 import Base from '../../layouts/Base.astro';
 import { loadConfig } from '../../lib/config';
 import { fill, lessonsFor, startLessonsFor } from '../../lib/content';
@@ -72,9 +73,14 @@ const how = ['one', 'tryIt', 'saved', 'stuck'].map((k) => t(`welcome.how.${k}`, 
     }
     {
       question && tryFirst && (
-        <p>
-          <a href={localeHref(lang, 'start')} data-welcome-choose>{t('welcome.choose')}</a>
-        </p>
+        <ul class="link-list">
+          <li>
+            <a class="icon-link" href={localeHref(lang, 'start')} data-welcome-choose>
+              <Compass class="icon" />
+              {t('welcome.choose')}
+            </a>
+          </li>
+        </ul>
       )
     }
   </div>
