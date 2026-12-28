@@ -74,37 +74,44 @@ const lists = [
       lists.map(({ group, title }) => (
         <section class="progress-group" aria-labelledby={`list-${group}`} data-group={group} hidden={group !== 'new'}>
           <h2 id={`list-${group}`}>{title}</h2>
-          <ul class:list={['progress-list', { 'progress-list-short': group === 'new' }]}>
-            {group === 'new' &&
-              lessons.map((l) => (
-                <li
-                  class="progress-row"
-                  data-lesson-id={l.slug}
-                  data-steps={l.data.steps.length}
-                  data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
-                  data-ticks={JSON.stringify(ticksOf(l.data))}
-                  data-check={checks.has(l.slug) ? '' : undefined}
-                  data-state="new"
-                  lang={l.fallback ? l.lang : undefined}
-                >
-                  <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
-                  <span class="progress-state" lang={lang}>
-                    <Icon name="circle-check" class="icon" data-icon="done" />
-                    <Icon name="flag" class="icon" data-icon="end" />
-                    <Icon name="footprints" class="icon" data-icon="started" />
-                    <Icon name="circle-question-mark" class="icon" data-icon="questions" />
-                    <Icon name="circle-dashed" class="icon" data-icon="new" />
-                    <span>
-                      <span data-state-text>{t('progress.notStarted')}</span>{' '}
-                      <span class="lesson-updated" data-updated hidden>
-                        {t('lessons.updated')}
+          {/* The lessons not started: folded, so the tools under them are not 300 rows away (live review 2026-12-28, finding 7). */}
+          {group !== 'new' && <ul class="progress-list" />}
+          {group === 'new' && (
+          <details class="progress-more">
+            <summary>{t('progress.showNew')}</summary>
+            <ul class="progress-list progress-list-short">
+              {
+                lessons.map((l) => (
+                  <li
+                    class="progress-row"
+                    data-lesson-id={l.slug}
+                    data-steps={l.data.steps.length}
+                    data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
+                    data-ticks={JSON.stringify(ticksOf(l.data))}
+                    data-check={checks.has(l.slug) ? '' : undefined}
+                    data-state="new"
+                    lang={l.fallback ? l.lang : undefined}
+                  >
+                    <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
+                    <span class="progress-state" lang={lang}>
+                      <Icon name="circle-check" class="icon" data-icon="done" />
+                      <Icon name="flag" class="icon" data-icon="end" />
+                      <Icon name="footprints" class="icon" data-icon="started" />
+                      <Icon name="circle-question-mark" class="icon" data-icon="questions" />
+                      <Icon name="circle-dashed" class="icon" data-icon="new" />
+                      <span>
+                        <span data-state-text>{t('progress.notStarted')}</span>{' '}
+                        <span class="lesson-updated" data-updated hidden>
+                          {t('lessons.updated')}
+                        </span>
+                        <span class="progress-count" data-count-text hidden />
                       </span>
-                      <span class="progress-count" data-count-text hidden />
                     </span>
-                  </span>
-                </li>
-              ))}
-          </ul>
+                  </li>
+                ))}
+            </ul>
+          </details>
+          )}
         </section>
       ))
     }
