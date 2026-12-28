@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 309 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A friend sent you hearts. Where do you find pictures like that to reply?
+    image:
+      src: media/shared/emoji/chat.svg
+      alt: 'A chat on a phone. Your green message has three smileys; the reply has two hearts and a smiley.'
+    answers:
+      - text: On the keyboard, under the smiley.
+        right: true
+        why: The smiley key opens all the pictures.
+      - text: In the phone's photos.
+        why: Those are your photos. The pictures are on the keyboard.
+      - text: You need a new app.
+        why: No need – they're already on the phone's keyboard.
+  - question: You put in a heart and want to keep typing. How do you get the letters back?
+    answers:
+      - text: Press ABC.
+        right: true
+        why: ABC brings the letters back at once.
+      - text: Delete the heart.
+        why: No need – ABC brings the letters back and keeps the heart.
+      - text: Leave the chat.
+        why: That takes long. ABC brings the letters back at once.
+  - question: You reply with a short “OK”. How do you show you're not cross?
+    answers:
+      - text: Add a smiley.
+        right: true
+        why: One smiley shows you're being friendly.
+      - text: Write it in capitals.
+        why: CAPITALS look like shouting.
+      - text: Add three dots.
+        why: “OK...” can sound even more cross.

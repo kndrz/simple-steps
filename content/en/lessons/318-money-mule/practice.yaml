@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 318 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'An ad on a social network: “Work from home. Receive transfers and keep 10%.” What do you do?'
+    image:
+      src: media/shared/moneymule/ad.svg
+      alt: 'A social network post on a phone: a briefcase, a banknote, a percent badge and a big blue button.'
+    answers:
+      - text: Scroll past – it's a scam.
+        right: true
+        why: An honest employer doesn't pay for transfers through your account.
+      - text: Try it once.
+        why: Even one transfer would drag you into money laundering.
+      - text: Write and ask for more.
+        why: Not worth it – scammers will start persuading and pushing.
+  - question: Someone you know asks to use your account, “just for one transfer”. What do you do?
+    answers:
+      - text: Say no.
+        right: true
+        why: You're responsible for what happens in your account.
+      - text: Agree if they're trustworthy.
+        why: Don't lend your account even to someone you trust – you'll be responsible.
+      - text: Agree if it's a small sum.
+        why: The sum doesn't matter – it's still your account.
+  - question: 'A large sum arrived in your account from a stranger. They write: “By mistake, please send it back.” What do you do?'
+    answers:
+      - text: Call my bank.
+        right: true
+        why: The bank checks it, and a real sender gets the money back through their own bank.
+      - text: Send it back myself at once.
+        why: No – it may be a scammers' trick.
+      - text: Keep it – their mistake.
+        why: No – someone else's money isn't yours.
