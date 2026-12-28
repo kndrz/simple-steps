@@ -22,7 +22,7 @@ order: 636
 group: life
 reviewed: 2026-12-28
 title: Kiek tai toli? Išmatuokite atstumą žemėlapyje
-summary: Kiek kilometrų aplink ežerą, kiek metrų tvoros reikės? „Google Žemėlapiai“ išmatuos atstumą tarp kelių taškų – be ruletės ir be spėliojimo.
+summary: Kiek kilometrų aplink ežerą, kiek metrų tvoros reikės? „Google Žemėlapiai“ išmatuos atstumą tarp kelių vietų – be ruletės ir be spėliojimo.
 minutes: 3
 recipe: how-to
 level: everyday

@@ -18,9 +18,9 @@ unverified: "Nobody has seen the iPhone app's keys (Measure distance, Add point,
 order: 636
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "07a5944f0e07", practice: "7b0a92a6fad9"}
+translatedFrom: {lang: lt, source: "27c679cb1048", practice: "7b0a92a6fad9"}
 title: How far is it? Measure the distance on the map
-summary: How many kilometres round the lake, how many metres of fence? Google Maps measures the distance between several points; no tape measure and no guessing.
+summary: How many kilometres round the lake, how many metres of fence? Google Maps measures the distance between several places; no tape measure and no guessing.
 minutes: 3
 recipe: how-to
 level: everyday
