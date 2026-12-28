@@ -6,7 +6,7 @@ check:
       - text: I paste my whole bank statement.
         why: A statement holds your account number and everything you bought. Sums are enough.
       - text: My card number, so the AI can look.
-        why: Never tell anyone your card number. The AI doesn't need it either.
+        why: A budget doesn't need your card number, so don't give it to the AI.
       - text: Rough sums; what I earn and what I spend.
         right: true
         why: Round numbers are enough.
@@ -21,10 +21,10 @@ check:
         why: Check first; maybe that much isn't left.
   - question: To save money, the AI suggests giving up the internet at home. What do you do?
     answers:
-      - text: Give up the internet; the AI knows best.
+      - text: Give up the internet; that saves the most.
         why: The AI doesn't know why you need the internet. You decide.
       - text: Ask for another idea; I need the internet.
         right: true
         why: The AI only suggests; you decide.
       - text: Never ask the AI anything again.
-        why: No need. Write what you can't give up, and the AI will suggest something else.
+        why: One poor idea is no reason to stop. Write what you can't give up, and the AI will suggest something else.
