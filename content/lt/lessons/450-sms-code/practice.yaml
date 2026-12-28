@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 450 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: SMS kodo laukiate jau pusę minutės. Ką darote?
+    answers:
+      - text: Palaukiu dar porą minučių.
+        right: true
+        why: Teisingai. SMS žinutės kartais vėluoja.
+      - text: Spaudžiu „Siųsti dar kartą“ dešimt kartų.
+        why: Ne. Dažnai tinka tik naujausias kodas – susipainiosite.
+      - text: Iškart skambinu į banką.
+        why: Ne. Pirmiausia palaukite – žinutės kartais vėluoja.
+  - question: Paprašėte kodo du kartus, ir atėjo dvi žinutės. Iš kurios įrašote kodą?
+    answers:
+      - text: Iš naujausios.
+        right: true
+        why: Teisingai. Dažnai tinka tik naujausias kodas.
+      - text: Iš pirmosios.
+        why: Ne. Senesnis kodas dažnai nebegalioja.
+      - text: Iš abiejų, vieną po kito.
+        why: Ne. Įrašykite tik vieną, naujausią.
+  - question: Skambina „banko darbuotojas“ ir prašo pasakyti ką tik gautą kodą. Ką darote?
+    answers:
+      - text: Baigiu pokalbį ir kodo nesakau.
+        right: true
+        why: Teisingai. Tikri darbuotojai kodo neklausia.
+      - text: Pasakau – juk skambina bankas.
+        why: Ne. Su kodu sukčiai pateks į jūsų paskyrą.
+      - text: Pasakau tik pirmus skaitmenis.
+        why: Ne. Nesakykite nė vieno skaitmens.
