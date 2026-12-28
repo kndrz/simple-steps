@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 443 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Pakeitėte „Wi-Fi“ slaptažodį. Kompiuteris jau prisijungė, o telefonas rašo, kad nepavyksta. Ką darote telefone?
+    answers:
+      - text: Pamirštu tinklą ir prisijungiu iš naujo.
+        right: true
+        why: Teisingai. Tada telefonas paprašys naujo slaptažodžio.
+      - text: Perku naują telefoną – šis sugedo.
+        why: Ne. Telefonas veikia, tik bando senąjį slaptažodį.
+      - text: Išjungiu „Wi-Fi“ visam laikui.
+        why: Nereikia. Užtenka tinklą pamiršti ir prisijungti iš naujo.
+  - question: Įsirengėte naują modemą, o telefono sąraše atsirado naujas tinklo pavadinimas. Ką darote?
+    answers:
+      - text: Prisijungiu prie naujojo tinklo.
+        right: true
+        why: Teisingai. Slaptažodį rasite modemo lipduke.
+      - text: Laukiu, kol telefonas prisijungs pats.
+        why: Ne. Prie naujo tinklo telefonas pats neprisijungs.
+      - text: Ieškau senojo tinklo pavadinimo.
+        why: Ne. Senojo modemo tinklo nebėra.
+  - question: Kur rasite naujo modemo „Wi-Fi“ slaptažodį?
+    answers:
+      - text: Lipduke ant modemo.
+        right: true
+        why: Teisingai. Jis dažnai pažymėtas „Password“ arba „Key“.
+      - text: Telefono nustatymuose.
+        why: Ne. Telefonas naujo slaptažodžio dar nežino.
+      - text: Banko programėlėje.
+        why: Ne. Bankas su „Wi-Fi“ nesusijęs.

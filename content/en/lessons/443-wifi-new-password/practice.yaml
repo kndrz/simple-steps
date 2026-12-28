@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 443 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You changed the Wi-Fi password. The computer has connected again, but the phone says it can't. What do you do on the phone?
+    answers:
+      - text: I forget the network and join again.
+        right: true
+        why: Right. Then the phone asks for the new password.
+      - text: I buy a new phone; this one is broken.
+        why: No. The phone works; it's just trying the old password.
+      - text: I turn Wi-Fi off for good.
+        why: No need. Forget the network and join again.
+  - question: You've got a new router, and a new network name has appeared in the phone's list. What do you do?
+    answers:
+      - text: I join the new network.
+        right: true
+        why: Right. The password is on the router's sticker.
+      - text: I wait for the phone to join by itself.
+        why: No. The phone won't join a new network by itself.
+      - text: I look for the old network's name.
+        why: No. The old router's network is gone.
+  - question: Where do you find the Wi-Fi password of a new router?
+    answers:
+      - text: On the router's sticker.
+        right: true
+        why: Right. It's often marked “Password” or “Key”.
+      - text: In the phone's settings.
+        why: No. The phone doesn't know the new password yet.
+      - text: In your bank's app.
+        why: No. The bank has nothing to do with Wi-Fi.
