@@ -57,3 +57,5 @@ steps:
     tip: Įspėjimas rodomas svetainėje, kuria pasitikite, pavyzdžiui, banko? Neikite toliau. Įveskite jos adresą patys arba paskambinkite tai įstaigai.
 ---
 Naršyklė užblokavo atsisiunčiamą failą? [Taip ir palikite](lesson:452-dangerous-download). Nežinote, ar žinutė tikra? [Štai kaip atpažinti sukčius](lesson:04-scams).
+
+Naršyklė rašo „Jūsų ryšys nėra privatus“? [Ir čia neikite toliau](lesson:432-not-private).

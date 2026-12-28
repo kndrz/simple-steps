@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/clocktime/).
 id: 438-computer-time
 status: published
-translatedFrom: {lang: lt, source: "0eeb31413c42", practice: "979021f6569d"}
+translatedFrom: {lang: lt, source: "f39498ec7e29", practice: "979021f6569d"}
 order: 707
 group: device
 reviewed: 2026-12-28
@@ -81,5 +81,5 @@ steps:
         why: That's it. The computer picks the time zone for where you are.
         good: true
 ---
-Is the time still wrong? Check that the computer is connected to the internet, and [restart it](lesson:125-restart-computer).
+Is the time still wrong? Check that the computer is connected to the internet, and [restart it](lesson:125-restart-computer). The phone shows the wrong time? [Turn on automatic time there too](lesson:431-auto-time).
 Is the time right now? You can [write an email that Gmail sends later](lesson:337-schedule-email).

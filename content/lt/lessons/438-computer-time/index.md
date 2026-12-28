@@ -83,5 +83,5 @@ steps:
         why: Tinka. Kompiuteris pats parinks laiko juostą pagal tai, kur esate.
         good: true
 ---
-Laikas vis tiek netikslus? Patikrinkite, ar kompiuteris prisijungęs prie interneto, ir [paleiskite jį iš naujo](lesson:125-restart-computer).
+Laikas vis tiek netikslus? Patikrinkite, ar kompiuteris prisijungęs prie interneto, ir [paleiskite jį iš naujo](lesson:125-restart-computer). Neteisingą laiką rodo telefonas? [Įjunkite automatinį laiką ir jame](lesson:431-auto-time).
 Laikas teisingas? Dabar galite [parašyti laišką, kurį „Gmail“ išsiųs vėliau](lesson:337-schedule-email).

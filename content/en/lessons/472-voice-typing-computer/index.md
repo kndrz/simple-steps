@@ -11,7 +11,7 @@
 # Pictures: drawings with no words (media/shared/pcvoice/). The keys drawing holds only the Windows sign and the letter H.
 id: 472-voice-typing-computer
 status: published
-translatedFrom: {lang: lt, source: "e4f3984c0294", practice: "a57feb21a20d"}
+translatedFrom: {lang: lt, source: "66dff9717579", practice: "a57feb21a20d"}
 order: 741
 group: device
 reviewed: 2026-12-28
@@ -73,4 +73,4 @@ steps:
       src: media/shared/pcvoice/stop.svg
       alt: 'The same email. 1 – the blue microphone in the bar is circled.'
 ---
-You can also [type by speaking](lesson:66-voice-typing) on your phone.
+You can also [type by speaking](lesson:66-voice-typing) on your phone. Writing in Google Docs? There you can [dictate right in the document](lesson:354-voice-docs).

@@ -73,4 +73,4 @@ steps:
       src: media/shared/pcvoice/stop.svg
       alt: 'Tas pats laiškas. 1 – juostoje apibrėžtas mėlynas mikrofonas.'
 ---
-Telefone irgi galite [rašyti balsu](lesson:66-voice-typing).
+Telefone irgi galite [rašyti balsu](lesson:66-voice-typing). Rašote „Google“ dokumentuose? Ten [diktuoti galima tiesiai dokumente](lesson:354-voice-docs).

@@ -13,7 +13,7 @@
 id: 471-unsafe-site
 status: published
 unverified: "the warning pages are drawn from the help pages, not from screenshots"
-translatedFrom: {lang: lt, source: "cd8b3a3bdf18", practice: "47d6de11b76b"}
+translatedFrom: {lang: lt, source: "75c28422882d", practice: "47d6de11b76b"}
 order: 740
 group: safe
 reviewed: 2026-12-28
@@ -58,3 +58,5 @@ steps:
     tip: Does the warning appear on a site you trust, such as your bank's? Don't go on. Type its address yourself, or phone the bank.
 ---
 The browser blocked a download? [Leave it blocked](lesson:452-dangerous-download). Not sure a message is real? [Here's how to spot scammers](lesson:04-scams).
+
+The browser says “Your connection is not private”? [Don't go on there either](lesson:432-not-private).
