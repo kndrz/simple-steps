@@ -70,7 +70,7 @@ steps:
   - title: Look in the Play store
     kind: do
     away: true
-    text: Do you really need the app? Open the Play store (1) and type its name in the search box (2). Real bank and courier apps are there.
+    text: Do you really need the app? Open the Play store (1) and type the app's name in the search box (2). Real bank and courier apps are there.
     image:
       src: media/shared/apps/store-android.svg
       alt: 'Two Android phones. 1, on the home screen the icon of the store, a triangle, is ringed. 2, at the top of the opened store the search box with a magnifying glass is ringed.'

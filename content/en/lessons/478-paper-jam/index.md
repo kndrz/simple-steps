@@ -62,7 +62,7 @@ steps:
     text: Open the cover where you can see the sheet. Hold the sheet with both hands (1) and pull slowly, so it doesn't tear.
     image:
       src: media/shared/paperjam/pull.svg
-      alt: 'Two hands pull a sheet out of a printer with its cover open, an arrow beside them. 1: both hands on the sheet, outlined.'
+      alt: 'Two hands pull a sheet out of the open printer, an arrow beside them. 1: both hands on the sheet, outlined.'
     tip: Don't turn the printer over or on its side. The sheet won't come out? Don't force it; take the printer to a repair shop.
   - title: Take out the scraps
     kind: do

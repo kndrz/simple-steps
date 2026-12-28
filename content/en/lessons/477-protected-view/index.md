@@ -48,7 +48,7 @@ steps:
       A company you don't know sends an email, “Invoice to pay”, with a document attached. It opens with a yellow bar. What do you do?
     compare:
       - text: I click “Enable Editing” to see everything
-        why: No. You can see everything now; enabling could start a virus hidden in the file.
+        why: No. You see everything now; once you enable editing, a virus hidden in the file could start.
         good: false
       - text: I only read it, and if in doubt, I call the company
         why: Right. Reading is safe; find the company's number yourself, not in the email.

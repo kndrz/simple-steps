@@ -46,7 +46,7 @@ steps:
       The other person says they see only a black box. What do you do?
     compare:
       - text: I decide the camera is broken and talk without video
-        why: Not so fast. Usually the camera is only covered or turned off with a key.
+        why: Too soon. Usually the camera is only covered or turned off with a key.
         good: false
       - text: I check whether the camera is covered
         why: Right. It's the simplest and most common cause.

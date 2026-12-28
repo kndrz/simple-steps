@@ -24,6 +24,6 @@ check:
         right: true
         why: Right. Peel it off, and the picture will be sharp.
       - text: The camera is broken and needs replacing.
-        why: Not so fast. First check for a film on it.
+        why: Don't rush. First check for a film on it.
       - text: The internet is too slow.
         why: Not always. A new computer's camera is often covered with film.
