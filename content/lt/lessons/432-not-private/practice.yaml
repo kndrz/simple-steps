@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 432 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Norite pirkti el. parduotuvėje, o naršyklė rašo „Jūsų ryšys nėra privatus“. Ką darote?
+    answers:
+      - text: Grįžtu ir kortelės duomenų neįrašau.
+        right: true
+        why: Teisingai. Tokiame puslapyje kortelės duomenys nesaugūs.
+      - text: Spaudžiu „Išplėstiniai“ ir perku.
+        why: Ne. Kortelės duomenis gali pamatyti sukčiai.
+      - text: Išjungiu naršyklės įspėjimus.
+        why: Ne. Įspėjimai saugo jus nuo sukčių.
+  - question: Įspėjimą rodo visos svetainės – ir paieška, ir naujienos. Kas greičiausiai kaltas?
+    answers:
+      - text: Neteisingas laikas įrenginyje.
+        right: true
+        why: Teisingai. Pataisykite datą ir laiką.
+      - text: Sugedusios svetainės.
+        why: Vargu. Dažniausiai kaltas įrenginio laikrodis.
+      - text: Dingęs internetas.
+        why: Ne. Be interneto naršyklė rašytų, kad ryšio nėra.
+  - question: Skambina „banko darbuotojas“ ir liepia nekreipti dėmesio į naršyklės įspėjimą ir prisijungti. Ką darote?
+    answers:
+      - text: Padedu ragelį.
+        right: true
+        why: Teisingai. Bankas niekada to neprašo.
+      - text: Darau, kaip sako – jis iš banko.
+        why: Ne. Tikras bankas neliepia apeiti įspėjimų.
+      - text: Pasakau jam slaptažodį, kad prisijungtų pats.
+        why: Ne. Slaptažodžio nesakykite niekam.
