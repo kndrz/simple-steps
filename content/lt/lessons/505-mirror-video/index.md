@@ -19,7 +19,7 @@ unverified: "„Google Meet“, „WhatsApp“, „Viber“ ir „Messenger“ p
 order: 774
 group: talk
 reviewed: 2026-12-28
-title: Vaizdo skambutyje užrašas atrodo atvirkščias? Taip mato tik jūs
+title: Vaizdo skambutyje užrašas atrodo atvirkščias? Taip matote tik jūs
 summary: Mažas jūsų vaizdas skambutyje rodomas kaip veidrodyje, todėl raidės ant lapo jums atrodo atvirkščios. Kiti jas mato teisingai, tad laikykite lapą taip, kaip skaitote.
 minutes: 2
 recipe: understand
@@ -35,7 +35,7 @@ short:
   - Daug teksto? Nufotografuokite lapą ir nusiųskite nuotrauką žinute.
 explain:
   image: media/shared/explain/mirror.svg
-  alt: Kairėje rankose laikomas lapas su skaičiais 123. Dešinėje – veidrodis, jame tas pats lapas, bet skaičiai atrodo atvirkščiai.
+  alt: Kairėje – rankose laikomas lapas su skaičiais 123. Dešinėje – veidrodis, jame tas pats lapas, bet skaičiai atrodo atvirkščiai.
   lines:
     - Mažas jūsų vaizdas skambutyje – kaip veidrodis.
     - Veidrodyje užrašas atrodo atvirkščias, nors ant lapo jis teisingas.

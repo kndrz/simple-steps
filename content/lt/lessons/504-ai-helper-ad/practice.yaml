@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 504 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
 check:
-  - question: 'DI skelbime parašė: „Ieškome jauno, energingo vyro.“ Ką darote?'
+  - question: 'Skelbime DI parašė: „Ieškome jauno, energingo vyro.“ Ką darote?'
     answers:
       - text: Ištrinu „jauno“ ir „vyro“.
         right: true
@@ -10,16 +10,16 @@ check:
         why: Ne. Toks skelbimas nesąžiningas, o Lietuvoje ir draudžiamas.
       - text: Ištrinu visą skelbimą.
         why: Nereikia – užtenka ištrinti du žodžius.
-  - question: Ko DI geriau nežinoti?
+  - question: Ko geriau nesakyti DI?
     answers:
       - text: Kokio darbo reikia.
-        why: Ne. Be to DI nežinos, ką rašyti.
+        why: Ne. Be šito DI nežinos, ką rašyti.
       - text: Savo telefono numerio.
         right: true
         why: Teisingai. Jį įrašysite patys, kai skelbimą nukopijuosite.
       - text: Kiek mokėsite.
         why: Ne. Užmokestis – svarbiausia skelbimo dalis.
-  - question: DI skelbime parašė 15 eurų už valandą, nors siūlote 12. Ką darote?
+  - question: Skelbime DI parašė 15 eurų už valandą, nors siūlote 12. Ką darote?
     answers:
       - text: Skelbiu – pataisysiu, kai paskambins.
         why: Ne. Paskambinę žmonės jausis apgauti.

@@ -19,7 +19,7 @@ level: confident
 ai-stage: create
 teaches: [ai-job-report]
 uses: [copy-paste, ask-ai]
-skills: {ai-job-report: Parašyti ataskaitą klientui padedant DI}
+skills: {ai-job-report: Parašyti klientui ataskaitą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -72,7 +72,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Palyginkite su užrašais: jungiklis, du lizdai, senas laidas. DI pridėjo, ko nedarėte? Parašykite „Ištrink tai, ko nėra užrašuose“ (1) ir paspauskite rodyklę (2).
+      Palyginkite su užrašais: jungiklis, du lizdai, senas laidas. DI pridėjo, ko nedarėte? Laukelyje (1) parašykite: „Ištrink tai, ko nėra užrašuose.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -81,7 +81,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Palyginkite su užrašais: jungiklis, du lizdai, senas laidas. DI pridėjo, ko nedarėte? Parašykite „Ištrink tai, ko nėra užrašuose“ (1) ir paspauskite rodyklę (2).
+      Palyginkite su užrašais: jungiklis, du lizdai, senas laidas. DI pridėjo, ko nedarėte? Laukelyje (1) parašykite: „Ištrink tai, ko nėra užrašuose.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

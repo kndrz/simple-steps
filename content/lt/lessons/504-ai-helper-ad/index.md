@@ -28,7 +28,7 @@ skills: {ai-helper-ad: Parašyti darbo skelbimą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Parašyk trumpą darbo skelbimą, nieko nepridėk.“ Po prašymu – darbas, laikas, vieta, kokių įgūdžių reikia ir užmokestis.'
+  - 'Parašykite: „Parašyk trumpą darbo skelbimą, nieko nepridėk.“ Po prašymu – darbas, laikas, vieta, reikalingi įgūdžiai ir užmokestis.'
   - Prašykite įgūdžių, ne amžiaus ar lyties – to skelbime rašyti negalima.
   - Telefono numerį įrašykite patys, kai skelbimą nukopijuosite.
 open: https://chatgpt.com
@@ -77,7 +77,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Patikrinkite laiką ir užmokestį: birželis–rugpjūtis, 12 eurų už valandą. DI pridėjo, ko nesiūlote? Parašykite „Ištrink tai, ko neparašiau“ (1) ir paspauskite rodyklę (2).
+      Patikrinkite laiką ir užmokestį: birželis–rugpjūtis, 12 eurų už valandą. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -86,7 +86,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Patikrinkite laiką ir užmokestį: birželis–rugpjūtis, 12 eurų už valandą. DI pridėjo, ko nesiūlote? Parašykite „Ištrink tai, ko neparašiau“ (1) ir paspauskite rodyklę (2).
+      Patikrinkite laiką ir užmokestį: birželis–rugpjūtis, 12 eurų už valandą. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -98,7 +98,7 @@ steps:
     text: |
       Telefono numerio DI neduokite – įrašysite patys, kai skelbimą nukopijuosite.
     there: Ten įklijuokite prašymą, po juo parašykite apie darbą ir paspauskite rodyklę.
-    prompt: 'Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas, kada, kur, kokių įgūdžių reikia ir užmokestis:'
+    prompt: 'Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas, kada, kur, reikalingi įgūdžiai ir užmokestis:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
@@ -110,7 +110,7 @@ steps:
     text: |
       Telefono numerio DI neduokite – įrašysite patys, kai skelbimą nukopijuosite.
     there: Ten įklijuokite prašymą, po juo parašykite apie darbą ir paspauskite Enter.
-    prompt: 'Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas, kada, kur, kokių įgūdžių reikia ir užmokestis:'
+    prompt: 'Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas, kada, kur, reikalingi įgūdžiai ir užmokestis:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'

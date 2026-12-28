@@ -8,7 +8,7 @@
 # The example is made up: a car repair shop, an oil change, opening hours, booking (no names, addresses or numbers).
 id: 502-ai-ready-replies
 status: published
-translatedFrom: {lang: lt, source: "25b9ff3d667b", practice: "fc73ccd8068e"}
+translatedFrom: {lang: lt, source: "645f3bacffb9", practice: "5f15c8d4bc78"}
 unverified: "nobody has sent this request to ChatGPT: the answers AI writes have not been seen on a real screen"
 order: 771
 group: work

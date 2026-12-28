@@ -14,7 +14,7 @@ check:
     answers:
       - text: Iš karto skundžiuosi darbdaviui.
         why: Neskubėkite. Pirmiausia pasitikslinkite buhalterijoje – DI gali klysti.
-      - text: Klausiu buhalterijos darbe.
+      - text: Darbe klausiu buhalterijos.
         right: true
         why: Teisingai. DI gali klysti, o buhalterija mato visus skaičius.
       - text: Nieko nedarau.

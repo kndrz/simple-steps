@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Parašykite „Ištrink tai, ko neparašiau“ (1) ir paspauskite rodyklę (2).
+      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Parašykite „Ištrink tai, ko neparašiau“ (1) ir paspauskite rodyklę (2).
+      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

@@ -18,7 +18,7 @@ order: 772
 group: work
 reviewed: 2026-12-28
 title: Nesuprantate algalapio? DI paaiškins kiekvieną eilutę
-summary: Algalapyje pilna santrumpų, o į sąskaitą ateina mažiau nei priskaičiuota? DI užteks eilučių pavadinimų – jis paaiškins paprastai. Vardo ir asmens kodo jam neduokite.
+summary: Algalapyje pilna santrumpų, o į sąskaitą ateina mažiau nei priskaičiuota? Užteks eilučių pavadinimų – DI paaiškins paprastai. Vardo ir asmens kodo jam neduokite.
 minutes: 4
 recipe: how-to
 level: confident
@@ -31,7 +31,7 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Paaiškink paprastai šias algalapio eilutes.“ Po prašymu – eilučių pavadinimai, pavyzdžiui, GPM, VSD, PSD.'
   - Vardo, asmens kodo ir sąskaitos numerio DI neduokite.
-  - Suma atrodo neteisinga? Paklauskite buhalterijos darbe – DI gali klysti.
+  - Suma atrodo neteisinga? Darbe paklauskite buhalterijos – DI gali klysti.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: algalapio eilutės'
@@ -74,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Atsakyme turėtų būti: GPM – pajamų mokestis, VSD – įmokos „Sodrai“, o NPD – dalis atlyginimo, nuo kurios mokesčio nemokate. Neaišku? Parašykite „Paaiškink su pavyzdžiu“ (1) ir paspauskite rodyklę (2).
+      Atsakyme turėtų būti: GPM – pajamų mokestis, VSD – įmokos „Sodrai“, o NPD – dalis atlyginimo, nuo kurios mokesčio nemokate. Neaišku? Laukelyje (1) parašykite: „Paaiškink pavyzdžiu.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -83,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Atsakyme turėtų būti: GPM – pajamų mokestis, VSD – įmokos „Sodrai“, o NPD – dalis atlyginimo, nuo kurios mokesčio nemokate. Neaišku? Parašykite „Paaiškink su pavyzdžiu“ (1) ir paspauskite rodyklę (2).
+      Atsakyme turėtų būti: GPM – pajamų mokestis, VSD – įmokos „Sodrai“, o NPD – dalis atlyginimo, nuo kurios mokesčio nemokate. Neaišku? Laukelyje (1) parašykite: „Paaiškink pavyzdžiu.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -99,7 +99,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Suma atrodo neteisinga? Paklauskite buhalterijos darbe – DI gali klysti.
+    tip: Suma atrodo neteisinga? Darbe paklauskite buhalterijos – DI gali klysti.
   - title: Dabar – jūsų algalapis
     kind: do
     only: [windows, mac, chromebook]
@@ -111,7 +111,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Suma atrodo neteisinga? Paklauskite buhalterijos darbe – DI gali klysti.
+    tip: Suma atrodo neteisinga? Darbe paklauskite buhalterijos – DI gali klysti.
 ---
 Algalapio negaunate? Paprašykite: darbdavys privalo bent kartą per mėnesį pranešti, kiek valandų dirbote ir kiek jums priskaičiavo, išskaičiavo ir išmokėjo.
 

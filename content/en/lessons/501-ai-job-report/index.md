@@ -8,7 +8,7 @@
 #   prices).
 id: 501-ai-job-report
 status: published
-translatedFrom: {lang: lt, source: "6c2de4ee40f6", practice: "0db1eda67d12"}
+translatedFrom: {lang: lt, source: "1a74c074e422", practice: "b4111317ba27"}
 unverified: "nobody has sent this request to ChatGPT: the report AI writes has not been seen on a real screen"
 order: 770
 group: work
