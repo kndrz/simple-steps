@@ -12,7 +12,7 @@
 id: 461-allow-popup
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "412f835ced83", practice: "8479589d34b6"}
+translatedFrom: {lang: lt, source: "eb4371665426", practice: "4f0ef9ea0627"}
 order: 730
 group: internet
 reviewed: 2026-12-28
@@ -30,9 +30,9 @@ short:
   - Click the sign, choose “Always allow…” and click **Done**. Then click the site's button again.
   - Only allow a site you trust, such as your bank, a public office or a shop you buy from.
 steps:
-  - title: What happened?
+  - title: The button doesn't work?
     kind: read
-    text: On a shop's website you clicked “Pay”, but nothing opened.
+    text: On a shop's website you clicked “Pay”, but nothing opened. What do you do?
     compare:
       - text: Click the button again and again
         why: It won't help. Chrome blocks the new window the site wants to open every time.

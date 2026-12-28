@@ -29,7 +29,7 @@ short:
   - Svetainė klausia, ar gali žinoti, kur esate? Po adreso eilute matysite tris mygtukus.
   - Žemėlapiui ar paštomatų paieškai tinka „Leisti šį kartą“.
   - Svetainei, kuriai to nereikia, rinkitės „Niekada neleisti“.
-  - Persigalvojote? Spustelėkite ženklą adreso eilutės kairėje ir išjunkite „Vietovė“.
+  - Persigalvojote? Spustelėkite ženklą adreso eilutės kairėje ir išjunkite jungiklį „Vietovė“.
 steps:
   - title: Kaip atrodo klausimas
     kind: read
@@ -39,7 +39,7 @@ steps:
       alt: 'Kompiuteris su parduotuvės puslapiu ir langeliu po adreso eilute. 1 – apibrėžta eilutė su vietos ženklu. 2 – apibrėžti trys mygtukai vienas po kito.'
   - title: Kurį mygtuką rinktis
     kind: read
-    text: Naujienų svetainė nori žinoti, kur esate.
+    text: Naujienų svetainė nori žinoti, kur esate. Kurį mygtuką spustelite?
     compare:
       - text: Leisti lankantis svetainėje
         why: Ji matys jūsų vietą kaskart užėjus. Naujienoms to nereikia.
@@ -50,7 +50,7 @@ steps:
     tip: Žemėlapiui ar paštomatų paieškai tinka „Leisti šį kartą“. Kitą kartą svetainė vėl paklaus.
   - title: Pabandykite žemėlapyje
     kind: do
-    text: Pabandykite su žemėlapiu.
+    text: Paprašykite žemėlapio parodyti, kur esate.
     open: {url: https://www.google.com/maps, name: Google Žemėlapiai}
     there: Spustelėkite taikinio ženklą apačioje dešinėje (1), tada **Leisti šį kartą** (2).
     image:
@@ -61,11 +61,11 @@ steps:
   - title: Persigalvojote?
     kind: do
     away: browser
-    text: Spustelėkite ženklą adreso eilutės kairėje (1). Atsidariusiame lange išjunkite **Vietovė** (2).
+    text: Spustelėkite ženklą adreso eilutės kairėje (1). Atsidariusiame langelyje išjunkite jungiklį **Vietovė** (2).
     image:
       src: media/shared/sitelocation/change.svg
       alt: 'Kompiuteryje – žemėlapis ir langelis po adreso eilute. 1 – apibrėžtas ženklas adreso eilutės kairėje. 2 – apibrėžtas jungiklis eilutėje su vietos ženklu.'
       marked: [Vietovė]
     tip: Kurioms svetainėms jau leidote? Meniu su trimis taškais pasirinkite **Nustatymai**, tada **Privatumas ir sauga**, **Svetainės nustatymai** ir **Vietovė**.
 ---
-Panašiai svetainės klausia, ar galima siųsti pranešimus – [kaip juos sustabdyti](lesson:88-site-notifications). Telefone tą patį tikrina [programėlių leidimai](lesson:156-app-permissions).
+Panašiai svetainės klausia, ar galima siųsti pranešimus – [kaip juos sustabdyti](lesson:88-site-notifications). Telefone tą patį lemia [programėlių leidimai](lesson:156-app-permissions).

@@ -8,19 +8,19 @@ check:
     answers:
       - text: Įsijungė kontrastinga tema.
         right: true
-        why: Ji nudažo ekraną juodai, o raides ryškiomis spalvomis. Ją galima išjungti.
+        why: Ji nudažo ekraną juodai, o raides – ryškiomis spalvomis. Ją galima išjungti.
       - text: Sugedo vaizdo plokštė.
-        why: Kompiuteris sveikas – tai tik nustatymas.
+        why: Plokštė sveika – tai tik nustatymas.
       - text: Kompiuteris užsikrėtė virusu.
         why: Virusas taip ekrano nenudažo – įsijungė spalvų nustatymas.
-  - question: Rašant laišką, „Windows“ ekranas pajuodo, o raidės tapo geltonos. Kokius klavišus spaudžiate?
+  - question: Rašant laišką, „Windows“ ekranas pajuodo, o raidės tapo geltonos. Kuriuos klavišus spaudžiate?
     answers:
       - text: Kairįjį Alt, kairįjį Shift ir Print Screen.
         right: true
         why: Tie patys klavišai kontrastingą temą įjungia ir išjungia.
       - text: Ctrl ir Z, kol spalvos grįš.
         why: Taip atšaukiamas paskutinis veiksmas tekste, o ekrano spalvos lieka.
-      - text: Kelis kartus paspaudžiu Esc klavišą.
+      - text: Esc klavišą – kelis kartus iš eilės.
         why: Esc uždaro meniu ir langelius, bet spalvų nekeičia.
   - question: „Mac“ ekranas atrodo kaip negatyvas. Kur jį sutvarkysite?
     answers:
@@ -30,4 +30,4 @@ check:
       - text: Naršyklės nustatymuose, skiltyje „Išvaizda“.
         why: Naršyklė keičia tik savo langą, o ne visą ekraną.
       - text: Programoje „Photos“, prie nuotraukų spalvų.
-        why: Ji tvarko nuotraukas – ekrano spalvos nustatomos „System Settings“.
+        why: Ji tvarko nuotraukas – ekrano spalvos nustatomos programoje „System Settings“.

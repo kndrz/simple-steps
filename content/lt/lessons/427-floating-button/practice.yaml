@@ -19,7 +19,7 @@ check:
         right: true
         why: Mygtukas liks, bet nebetrukdys.
       - text: Iš naujo paleisti telefoną.
-        why: Mygtukas po to vėl bus vietoje – jį reikia nutempti kitur.
+        why: Mygtukas po to vėl kabos ten pat – jį reikia nutempti kitur.
       - text: Ištrinti programą, kurią jis dengia.
         why: Programa niekuo dėta – mygtuką galima tiesiog nutempti.
   - question: „iPhone“ mygtukas trukdo, ir jo visai nereikia. Kurį jungiklį išjungiate?

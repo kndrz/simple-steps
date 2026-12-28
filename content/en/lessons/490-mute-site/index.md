@@ -11,7 +11,7 @@
 # Pictures: wordless drawings (media/shared/mutesite/).
 id: 490-mute-site
 status: published
-translatedFrom: {lang: lt, source: "d0f88e582bfe", practice: "ac62eff556a5"}
+translatedFrom: {lang: lt, source: "a5067b6b7fdc", practice: "0ea27a9c7feb"}
 order: 759
 group: internet
 reviewed: 2026-12-28
@@ -38,7 +38,7 @@ steps:
   - title: Mute the site
     kind: do
     away: browser
-    text: Try it with this lesson's tab. Right-click it (1). In the menu, click **Mute site** (2).
+    text: Try muting this lesson's tab. Right-click it (1). In the menu, click **Mute site** (2).
     image:
       src: media/shared/mutesite/menu.svg
       alt: 'A browser on a computer with a tab menu. 1: the tab with a speaker sign is ringed. 2: a line in the middle of the menu is ringed.'

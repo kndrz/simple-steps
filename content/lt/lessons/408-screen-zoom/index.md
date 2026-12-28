@@ -19,7 +19,7 @@ order: 677
 group: device
 reviewed: 2026-12-28
 title: Ekranas priartėjo ir matosi tik dalis? Grąžinkite įprastą dydį
-summary: Netyčia įsijungęs didinimas padidina visą ekraną, ir nieko nepavyksta paspausti kaip įprasta. Tas pats judesys jį išjungia, o nustatymuose jį galima išjungti visam laikui.
+summary: Netyčia įsijungęs didinimas padidina visą ekraną, ir nieko nepavyksta paspausti kaip įprasta. Jį išjungia tas pats judesys, kuris įjungė, o nustatymuose jį galima išjungti visam laikui.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -28,10 +28,10 @@ uses: [settings-search]
 skills: {screen-zoom: Išjungti netyčia įsijungusį ekrano didinimą}
 platforms: [android, iphone]
 short:
-  - Telefonas nesugedo – įsijungė didinimas. Tas pats judesys jį išjungia.
+  - Telefonas nesugedo – įsijungė didinimas. Jį išjungia tas pats judesys, kuris įjungė.
   - „iPhone“ – dukart paspauskite ekraną trimis pirštais.
   - „Android“ – paspauskite žmogaus ženklą ekrano apačioje. Jo nėra? Greitai tris kartus paspauskite ekraną.
-  - Kad neįsijungtų vėl, išjunkite jį nustatymuose.
+  - Kad didinimas neįsijungtų vėl, išjunkite jį nustatymuose.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -46,13 +46,13 @@ steps:
     text: Ekrano apačioje paspauskite žmogaus ženklą (1) – ekranas grįš į įprastą dydį. Ženklo nėra? Greitai tris kartus paspauskite ekraną arba palaikykite nuspaudę abu garsumo mygtukus.
     image:
       src: media/shared/screenzoom/android-button.svg
-      alt: 'Telefonas su priartintu ekranu. Apačioje dešinėje apibrėžtas apvalus mygtukas su žmogaus ženklu.'
+      alt: 'Telefonas su priartintu ekranu. 1 – apačioje dešinėje apibrėžtas apvalus mygtukas su žmogaus ženklu.'
     tip: Norite pamatyti, kas už krašto? Vilkite ekraną dviem pirštais.
   - title: Kad neįsijungtų vėl
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“ › „Pritaikomumas“ ir paspauskite **Didinimas** (1). Išjunkite **Didinimo spartusis klavišas** (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir paspauskite **Didinimas** (1). Išjunkite **Didinimo spartusis klavišas** (2).
     image:
       src: media/shared/screenzoom/android-settings.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su didinamojo stiklo ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
@@ -65,13 +65,13 @@ steps:
     text: Dukart paspauskite ekraną trimis pirštais iš karto (1) – ekranas grįš į įprastą dydį.
     image:
       src: media/shared/screenzoom/iphone-fingers.svg
-      alt: '„iPhone“ su priartintu ekranu. Apibrėžti trys pirštų galiukai ekrano viduryje, virš jų – du lankeliai.'
+      alt: '„iPhone“ su priartintu ekranu. 1 – apibrėžti trys pirštų galiukai ekrano viduryje, virš jų – du lankeliai.'
     tip: Norite pamatyti, kas už krašto? Vilkite ekraną trimis pirštais.
   - title: Kad neįsijungtų vėl
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Prieinamumas“ ir paspauskite **Mastelio keitimas** (1). Išjunkite jungiklį viršuje (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Prieinamumas“ ir paspauskite **Mastelio keitimas** (1). Išjunkite jungiklį viršuje (2).
     image:
       src: media/shared/screenzoom/iphone-settings.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su didinamojo stiklo ženklu juodame langelyje. 2 – kitame ekrane viršuje apibrėžta eilutė su įjungtu jungikliu.'

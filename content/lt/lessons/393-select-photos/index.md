@@ -26,7 +26,7 @@ skills: {select-photos: Pažymėti kelias nuotraukas iš karto}
 platforms: [android, iphone]
 short:
   - „Android“ telefone „Google“ programėlėje „Nuotraukos“ palaikykite pirštą ant pirmos nuotraukos, tada paspauskite kitas.
-  - „iPhone“ programėlėje „Nuotraukos“ viršuje paspauskite „Pasirinkti“, tada nuotraukas.
+  - „iPhone“ telefone programėlėje „Nuotraukos“ viršuje paspauskite „Pasirinkti“, tada nuotraukas.
   - Ant pažymėtų atsiras varnelės. Apačioje paspauskite bendrinimo ženklą arba šiukšliadėžę – tai galios visoms pažymėtoms.
 steps:
   - title: Kada tai pravers
@@ -74,7 +74,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Apačioje kairėje paspauskite bendrinimo ženklą (1), kad nusiųstumėte, arba dešinėje šiukšliadėžę (2), kad ištrintumėte.
+    text: Apačioje kairėje paspauskite bendrinimo ženklą (1), kad nusiųstumėte, arba šiukšliadėžę dešinėje (2), kad ištrintumėte.
     image:
       src: media/shared/multiselect/send-iphone.svg
       alt: '„iPhone“ ekranas su nuotraukų tinkleliu, trys nuotraukos su varnelėmis. 1 – apačioje kairėje apibrėžtas bendrinimo ženklas. 2 – apačioje dešinėje apibrėžta šiukšliadėžė.'

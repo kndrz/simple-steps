@@ -16,7 +16,7 @@
 id: 409-assistant-button
 status: published
 unverified: "settings on Samsung and other phones may have other names; the English iPhone names follow the Lithuanian guide; the settings screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "ffe22b74772d", practice: "a9ea62f59ce9"}
+translatedFrom: {lang: lt, source: "f5d8a2041187", practice: "00c9c70471b4"}
 order: 678
 group: device
 reviewed: 2026-12-28

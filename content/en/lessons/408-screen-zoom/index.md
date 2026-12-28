@@ -14,7 +14,7 @@
 id: 408-screen-zoom
 status: published
 unverified: "lines on Samsung and other phones may have other names; the settings screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "10e10b4f8041", practice: "b408b86c3cfb"}
+translatedFrom: {lang: lt, source: "572c90e237be", practice: "82b503cce1a0"}
 order: 677
 group: device
 reviewed: 2026-12-28
@@ -46,7 +46,7 @@ steps:
     text: At the bottom of the screen, press the person sign (1). The screen goes back to its usual size. No sign? Quickly press the screen three times, or hold down both volume buttons.
     image:
       src: media/shared/screenzoom/android-button.svg
-      alt: 'A phone with a zoomed-in screen. At the bottom right, a round button with a person sign is ringed.'
+      alt: 'A phone with a zoomed-in screen. 1: at the bottom right, a round button with a person sign is ringed.'
     tip: Want to see what's past the edge? Drag the screen with two fingers.
   - title: Keep it from coming back
     kind: do
@@ -65,7 +65,7 @@ steps:
     text: Press the screen twice with three fingers at once (1). The screen goes back to its usual size.
     image:
       src: media/shared/screenzoom/iphone-fingers.svg
-      alt: 'An iPhone with a zoomed-in screen. Three fingertips in the middle of the screen are ringed, with two small arcs above them.'
+      alt: 'An iPhone with a zoomed-in screen. 1: three fingertips in the middle of the screen are ringed, with two small arcs above them.'
     tip: Want to see what's past the edge? Drag the screen with three fingers.
   - title: Keep it from coming back
     kind: do

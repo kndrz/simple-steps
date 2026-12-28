@@ -40,6 +40,6 @@ steps:
       src: media/shared/desktopicons/menu.svg
       alt: 'Darbalaukis su atidarytu meniu. 1 – apibrėžta pirmoji meniu eilutė su rodykle į dešinę. 2 – šone atsiradusio sąrašo apačioje apibrėžta paskutinė eilutė be varnelės.'
       marked: [Rodyti, Rodyti darbalaukio piktogramas]
-    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko spustelėkite pultą dviem pirštais vienu metu.
+    tip: Naudojatės jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
 ---
 Dingo tik vienas failas? Gal jis ištrintas – [patikrinkite šiukšliadėžę](lesson:105-restore-deleted-file).

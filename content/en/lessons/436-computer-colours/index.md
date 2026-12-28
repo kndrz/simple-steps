@@ -18,7 +18,7 @@
 id: 436-computer-colours
 status: published
 unverified: "the Mac and Chromebook settings screens are drawn from the help pages; the order of their lines may differ on a real screen"
-translatedFrom: {lang: lt, source: "0dac49e2c6cb", practice: "f3864645670e"}
+translatedFrom: {lang: lt, source: "9dce4d030f22", practice: "1eed193cecf7"}
 order: 705
 group: device
 reviewed: 2026-12-28
@@ -48,7 +48,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: This is a contrast theme. Hold down the left Alt (1) and the left Shift (2), then press Print Screen (3). This key often says PrtSc.
+    text: This is a contrast theme. Hold down the left Alt (1) and the left Shift (2), then press Print Screen (3). Shift often shows an arrow up, and Print Screen often says PrtSc.
     image:
       src: media/shared/pccolours/windows-keys.svg
       alt: 'A keyboard. 1: in the bottom row, left of the space bar, Alt is ringed. 2: at the left edge, one row up, the key with an arrow up is ringed. 3: in the top row on the right, PrtSc is ringed.'

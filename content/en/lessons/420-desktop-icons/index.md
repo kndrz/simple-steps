@@ -8,7 +8,7 @@
 id: 420-desktop-icons
 status: published
 unverified: "the menu is drawn from the Microsoft help and wasn't checked on a real screen"
-translatedFrom: {lang: lt, source: "4f6b45172548", practice: "9ce95113e31c"}
+translatedFrom: {lang: lt, source: "2ebe3b0f2042", practice: "456e85c0fa74"}
 order: 689
 group: device
 reviewed: 2026-12-28

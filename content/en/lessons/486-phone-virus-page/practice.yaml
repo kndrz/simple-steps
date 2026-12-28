@@ -24,10 +24,10 @@ check:
         why: No need. Closing the tab is enough.
   - question: The page talked you into installing a “cleaning” app, and now it asks for your card. What do you do?
     answers:
-      - text: I delete the app and don't type my card.
+      - text: I delete the app and don't type in my card details.
         right: true
         why: Your phone doesn't need an app like that.
-      - text: I type my card in, just this once.
+      - text: I type in my card details, just this once.
         why: A costly subscription starts. Delete the app.
       - text: I keep the app but don't pay.
         why: It can show ads or collect data. Delete it.

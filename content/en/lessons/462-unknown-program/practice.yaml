@@ -24,7 +24,7 @@ check:
         why: Well-known programs install without such warnings.
   - question: You really need a program the computer blocked. Where is it better to download it from?
     answers:
-      - text: From an app store or the company's website.
+      - text: From an app store or the developer's website.
         right: true
         why: Programs in the Microsoft Store and the App Store are checked, so the computer knows them.
       - text: From a page where it's offered for free.

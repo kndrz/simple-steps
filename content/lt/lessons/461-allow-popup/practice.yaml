@@ -24,7 +24,7 @@ check:
         why: Tada naujus langus galės atidaryti ir sukčių svetainės.
   - question: Leidote svetainei atidaryti naujus langus ir spustelėjote „Atlikta“. Ką darote toliau?
     answers:
-      - text: Spustelėju svetainės mygtuką dar kartą.
+      - text: Spusteliu svetainės mygtuką dar kartą.
         right: true
         why: Dabar naujas langas atsidarys.
       - text: Paleidžiu kompiuterį iš naujo.

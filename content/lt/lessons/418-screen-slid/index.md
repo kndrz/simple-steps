@@ -32,8 +32,8 @@ platforms: [android, iphone]
 short:
   - Telefonas nesugedo – įsijungė vienos rankos režimas. Jis nuleidžia vaizdą, kad nykščiu pasiektumėte viršų.
   - Paspauskite tuščią ekrano viršų – vaizdas grįš į vietą.
-  - Kad neįsijungtų vėl, „iPhone“ telefone atidarykite „Nustatymai“ › „Prieinamumas“ › „Lietimas“ ir išjunkite jungiklį „Pasiekiamumas“.
-  - „Android“ telefone nustatymuose ieškokite „Vienos rankos režimas“ ir išjunkite jungiklį.
+  - Kad neįsijungtų vėl, „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ ir išjunkite jungiklį „Pasiekiamumas“.
+  - „Android“ telefone nustatymų paieškoje parašykite „Vienos rankos režimas“ ir išjunkite jungiklį.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -57,12 +57,12 @@ steps:
     image:
       src: media/shared/reach/back-android.svg
       alt: 'Telefonas, kurio vaizdas nusileidęs. 1 – apibrėžta tuščia viršutinė ekrano dalis.'
-    tip: „Samsung“ telefone visas vaizdas sumažėjo į kampą? Užrakinkite telefoną ir vėl atrakinkite – vaizdas grįš į įprastą dydį.
+    tip: „Samsung“ telefone visas vaizdas susitraukė į kampą? Užrakinkite telefoną ir vėl atrakinkite – vaizdas grįš į įprastą dydį.
   - title: Kad neįsijungtų vėl
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Prieinamumas“ ir paspauskite **Lietimas** (1). Išjunkite jungiklį **Pasiekiamumas** (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Prieinamumas“ ir paspauskite **Lietimas** (1). Išjunkite jungiklį **Pasiekiamumas** (2).
     image:
       src: media/shared/reach/settings-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
@@ -72,7 +72,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“. Viršuje paspauskite paieškos laukelį, parašykite „Vienos rankos režimas“ ir atidarykite pirmąją rastą eilutę (1). Išjunkite jungiklį **Naudoti vienos rankos režimą** (2).
+    text: Atidarykite programėlę „Nustatymai“. Viršuje paspauskite paieškos laukelį, parašykite „Vienos rankos režimas“ ir atidarykite pirmąją rastą eilutę (1). Išjunkite jungiklį **Naudoti vienos rankos režimą** (2).
     image:
       src: media/shared/reach/settings-android.svg
       alt: 'Du telefonai. 1 – nustatymų paieškos rezultatuose apibrėžta pirmoji eilutė. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'

@@ -13,7 +13,7 @@
 id: 392-spell-check
 status: published
 unverified: "on Windows and a Mac the menu line “Add to dictionary” may have another name"
-translatedFrom: {lang: lt, source: "320b7fe2f65c", practice: "8eac24b9ed80"}
+translatedFrom: {lang: lt, source: "da0a492dd0ec", practice: "8eac24b9ed80"}
 order: 661
 group: device
 reviewed: 2026-12-28
@@ -52,7 +52,7 @@ steps:
     text: The browser also underlines names and rare words. Right-click such a word and choose **Add to dictionary** (1).
     image:
       src: media/shared/spell/dictionary-computer.svg
-      alt: 'A computer screen with an email being written. The mouse pointer on the underlined word; in the menu that opens, a line with a book sign, circled.'
+      alt: 'A computer screen with an email being written. The mouse pointer on the underlined word. 1: in the menu that opens, a line with a book sign is circled.'
       marked: [Add to dictionary]
     tip: You don't have to add it – the line doesn't bother anyone.
   - title: No lines at all

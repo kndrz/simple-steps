@@ -23,7 +23,7 @@ order: 663
 group: internet
 reviewed: 2026-12-28
 title: Puslapis įsikėlė ne iki galo? Įkelkite jį iš naujo
-summary: Pusiau įsikėlusį puslapį ar senas naujienas dažnai pataiso vienas mygtukas – apskrita rodyklė.
+summary: Pusiau įsikėlusį ar pasenusį puslapį dažnai pataiso vienas mygtukas – apskrita rodyklė.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -34,7 +34,7 @@ short:
   - Apskrita rodyklė įkelia puslapį iš naujo.
   - Kompiuteryje „Chrome“ – ji viršuje kairėje, šalia adreso.
   - „Android“ telefone „Chrome“ – trys taškai, tada apskrita rodyklė viršuje.
-  - „iPhone“ „Safari“ – apskrita rodyklė apatinėje juostoje. Telefone galima ir patraukti puslapį žemyn.
+  - „iPhone“ telefone „Safari“ naršyklėje – apskrita rodyklė apatinėje juostoje. Telefone galima ir patraukti puslapį žemyn.
 steps:
   - title: Kada tai padės
     kind: read
@@ -46,7 +46,7 @@ steps:
       - text: Naujienų puslapis vis dar rodo rytines naujienas
         why: Tinka. Pamatysite naujausias.
         good: true
-      - text: Apmokate pirkinį, ir puslapis ilgai kraunasi
+      - text: Mokate už pirkinį, ir puslapis ilgai neįsikelia
         why: Ne. Palaukite – mokėjimo puslapiai dažnai prašo jų neįkelti iš naujo, kad mokėjimas nepasikartotų.
         good: false
   - title: Kompiuteryje
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/reload/android.svg
       alt: 'Du telefonai. 1 – puslapio viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusio meniu viršutinėje eilėje apibrėžta apskrita rodyklė.'
-    tip: Greičiau – puslapio viršuje patraukite pirštu žemyn ir paleiskite.
+    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir paleiskite.
   - title: „iPhone“ telefone
     kind: do
     away: none
@@ -75,8 +75,8 @@ steps:
     image:
       src: media/shared/reload/iphone.svg
       alt: '„iPhone“ ekrane – pusiau įsikėlęs puslapis su pilku langeliu. 1 – apatinėje juostoje, adreso dešinėje, apibrėžta apskrita rodyklė.'
-    tip: Greičiau – puslapio viršuje patraukite pirštu žemyn ir paleiskite.
+    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir paleiskite.
 ---
 Puslapis vis tiek neįsikelia? Patikrinkite, ar gerai įrašytas adresas. Neatsidaro joks puslapis? Tikriausiai kaltas internetas – [raskite, kur bėda](lesson:210-internet-down).
 
-„Chrome“ vietoj puslapio rodo užrašą „Oi!“? Spustelėkite po juo esantį mygtuką „Įkelti iš naujo“ – jis daro tą patį. Kartojasi? Uždarykite nereikalingus skirtukus.
+„Chrome“ vietoj puslapio rodo užrašą „Oi!“? Paspauskite po juo esantį mygtuką „Įkelti iš naujo“ – jis daro tą patį. Kartojasi? Uždarykite nereikalingus skirtukus.

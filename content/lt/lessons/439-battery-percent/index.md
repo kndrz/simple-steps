@@ -18,7 +18,7 @@ unverified: "„Samsung“ ir kitų telefonų eilutės gali vadintis kitaip; ekr
 order: 708
 group: device
 reviewed: 2026-12-28
-title: Kiek liko akumuliatoriaus? Rodykite procentais
+title: Kiek liko akumuliatoriaus? Įjunkite procentus
 summary: Iš mažo akumuliatoriaus ženklo sunku pasakyti, kiek energijos liko. Įjunkite procentus – matysite tikslų skaičių.
 minutes: 2
 recipe: how-to
@@ -41,17 +41,17 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus energijos lygis procentais** (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus energijos lygis procentais** (2).
     image:
       src: media/shared/batterypct/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – kitame ekrane, po dideliu žaliu akumuliatoriumi, apibrėžta eilutė su išjungtu jungikliu.'
       marked: [Akumuliatorius, Akumuliatoriaus energijos lygis procentais]
-    tip: „Samsung“ telefone tokio jungiklio ieškokite skiltyje „Akumuliatorius“ arba „Įrenginio priežiūra“. Naujausiuose „Samsung“ telefonuose procentai rodomi iš karto.
+    tip: „Samsung“ telefonuose tokio jungiklio ieškokite skiltyje „Akumuliatorius“ arba „Įrenginio priežiūra“. Naujausiuose „Samsung“ telefonuose procentai rodomi iš pat pradžių.
   - title: Įjunkite procentus
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus procentas** (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus procentas** (2).
     image:
       src: media/shared/batterypct/iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su žaliu akumuliatoriaus ženklu. 2 – kitame ekrane apibrėžta viršutinė eilutė su išjungtu jungikliu, žemiau – stulpelių diagrama.'

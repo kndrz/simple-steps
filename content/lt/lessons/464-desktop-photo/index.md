@@ -19,7 +19,7 @@ order: 733
 group: device
 reviewed: 2026-12-28
 title: Šeimos nuotrauka kompiuterio ekrane
-summary: Norite, kad įjungus kompiuterį jus pasitiktų šeima, augintinis ar kelionės vaizdas? Savo nuotrauką ekrano fone įsidėsite per minutę.
+summary: Norite, kad įjungus kompiuterį jus pasitiktų šeima, augintinis ar kelionės vaizdas? Savo nuotrauką į ekrano foną įsidėsite per minutę.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -30,7 +30,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Nuotrauka turi būti kompiuteryje, pavyzdžiui, atsisiųsta iš laiško į aplanką „Atsisiuntimai“.
   - „Windows“ – dešiniuoju pelės mygtuku spustelėkite nuotrauką ir pasirinkite **Nustatyti kaip darbalaukio foną**.
-  - „Mac“ – laikydami nuspaustą „Control“ spustelėkite nuotrauką ir pasirinkite ekrano foną (**Set Desktop Picture**).
+  - „Mac“ – laikydami nuspaustą Control, spustelėkite nuotrauką ir pasirinkite ekrano foną (**Set Desktop Picture**).
   - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite ekraną › „Nustatyti ekrano foną ir stilių“ › „Ekrano fonas“ › „Mano vaizdai“.
 steps:
   - title: Raskite nuotrauką
@@ -66,12 +66,12 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Laikydami nuspaustą klavišą „Control“, spustelėkite nuotrauką. Meniu apačioje spustelėkite **Set Desktop Picture** (1).
+    text: Laikydami nuspaustą Control, spustelėkite nuotrauką. Meniu apačioje spustelėkite **Set Desktop Picture** (1).
     image:
       src: media/shared/deskphoto/mac-set.svg
       alt: 'Tas pats failų langas. Ant antros nuotraukos – pelės žymeklis, šalia atidarytas meniu. 1 – apibrėžta priešpaskutinė meniu eilutė.'
       marked: [Set Desktop Picture]
-  - title: Atidarykite ekrano foną
+  - title: Atidarykite ekrano fono nustatymus
     kind: do
     away: true
     only: [chromebook]
@@ -80,7 +80,7 @@ steps:
       src: media/shared/deskphoto/chromebook-menu.svg
       alt: 'Nešiojamojo kompiuterio ekranas be langų. Prie pelės žymeklio atidarytas meniu iš trijų eilučių. 1 – apibrėžta trečia.'
       marked: [Nustatyti ekrano foną ir stilių]
-    tip: Pelės nėra? Spustelėkite jutiklinį pultą dviem pirštais iš karto.
+    tip: Pelės nėra? Spustelėkite jutiklinį pultą dviem pirštais vienu metu.
   - title: Raskite savo nuotraukas
     kind: do
     away: true
@@ -105,4 +105,4 @@ steps:
       src: media/shared/deskphoto/done.svg
       alt: 'Nešiojamojo kompiuterio ekranas, visą jį užima nuotrauka su kalvomis ir saule.'
 ---
-Nerandate atsisiųstos nuotraukos? [Taip ją rasite](lesson:53-find-download). Norite tos pačios nuotraukos ir telefone? [Įsidėkite ją ten](lesson:204-photo-wallpaper).
+Nerandate atsisiųstos nuotraukos? [Štai kaip ją rasti](lesson:53-find-download). Norite tos pačios nuotraukos ir telefone? [Įsidėkite ją ten](lesson:204-photo-wallpaper).

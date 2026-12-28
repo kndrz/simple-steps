@@ -1,10 +1,10 @@
 # „Pasitikrinkite“ 419 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Braukiate pirštu per jutiklinį pultą, o rodyklė nejuda. Klaviatūra veikia. Kas greičiausiai nutiko?
+  - question: Braukiate pirštu per jutiklinį pultą, o pelės žymeklis nejuda. Klaviatūra veikia. Kas greičiausiai nutiko?
     image:
       src: media/shared/touchpadoff/frozen.svg
-      alt: 'Nešiojamasis kompiuteris su atidarytu langu ir pelės rodykle. Po juo – jutiklinis pultas su pirštu ant jo, bet rodyklė nejuda.'
+      alt: 'Nešiojamasis kompiuteris su atidarytu langu ir pelės žymekliu. Po juo – jutiklinis pultas su pirštu ant jo, bet žymeklis nejuda.'
     answers:
       - text: Pultas išjungtas.
         right: true
@@ -15,13 +15,13 @@ check:
         why: Pirmiausia patikrinkite, ar jis neišjungtas – dažniausiai taip ir būna.
   - question: Paspaudėte klavišą su jutiklinio pulto ženklu, bet niekas nepasikeitė. Ką darote toliau?
     answers:
-      - text: Laikau Fn ir spaudžiu jį dar kartą.
+      - text: Laikau Fn ir spaudžiu tą klavišą dar kartą.
         right: true
         why: Kai kuriuose kompiuteriuose viršutinės eilės klavišai veikia tik kartu su Fn.
       - text: Dešimt kartų paleidžiu kompiuterį iš naujo.
         why: Paleidus kompiuterį iš naujo, išjungtas pultas neįsijungs.
       - text: Spaudžiu tą klavišą be perstojo.
-        why: Kiekvienas paspaudimas pultą įjungia arba išjungia, todėl taip tik sumaišysite.
+        why: Kiekvienas paspaudimas pultą įjungia arba išjungia, todėl taip tik susipainiosite.
   - question: Pultas veikia, bet vos prijungus pelę išsijungia. Kur tai pakeisite?
     answers:
       - text: „Windows“ parametruose.

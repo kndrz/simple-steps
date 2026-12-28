@@ -13,15 +13,15 @@ check:
         why: Ekranas sveikas – pasikeitė tik valdymo būdas.
       - text: Baigėsi telefono atmintis.
         why: Atmintis su mygtukais nesusijusi – tai nustatymas.
-  - question: Mygtukų nėra, o jums reikia grįžti į ankstesnį langą. Ką darote?
+  - question: Mygtukų nėra, o jums reikia grįžti į ankstesnį ekraną. Ką darote?
     answers:
       - text: Braukiu nuo ekrano krašto link vidurio.
         right: true
         why: Šis gestas atstoja mygtuką „Atgal“.
       - text: Palaikau įjungimo mygtuką.
-        why: Taip atsiras išjungimo meniu, o ne ankstesnis langas.
+        why: Taip atsiras išjungimo meniu, o ne ankstesnis ekranas.
       - text: Spaudžiu garsumo mygtuką.
-        why: Jis keičia tik garsą – atgal grįšite brūkštelėję nuo krašto.
+        why: Jis keičia tik garsą – atgal grįšite braukdami nuo krašto.
   - question: Gestai nepatinka. Kaip grąžinti tris mygtukus?
     answers:
       - text: Nustatymuose pasirinkti „Naršymas trim mygtukais“.

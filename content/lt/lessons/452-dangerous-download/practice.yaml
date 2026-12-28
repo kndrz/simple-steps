@@ -12,8 +12,8 @@ check:
       - text: Taip, bet jis sugadintas.
         why: Failas visai neatsisiųstas – „Chrome“ jį sustabdė.
       - text: Taip, ir jau užkrėtė kompiuterį.
-        why: Kol failas užblokuotas, jis nieko nepadarė.
-  - question: Puslapis su nemokamu filmu rašo – „Chrome“ įspės, bet spauskite „Vis tiek atsisiųsti“. Ką darote?
+        why: Užblokuotas failas kompiuteriui nieko nepadarė.
+  - question: Puslapyje su nemokamu filmu rašoma, kad „Chrome“ įspės, bet reikia spausti „Vis tiek atsisiųsti“. Ką darote?
     answers:
       - text: Nespaudžiu ir uždarau puslapį.
         right: true

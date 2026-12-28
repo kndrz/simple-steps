@@ -1,12 +1,12 @@
 # „Pasitikrinkite“ 406 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Užvedėte pelę ant orų užduočių juostoje, ir iššoko langas su naujienomis. Kas tai?
+  - question: Užvedėte pelės žymeklį ant orų užduočių juostoje, ir iššoko langas su naujienomis. Kas tai?
     answers:
       - text: „Windows“ valdikliai – naujienos ir reklama.
         right: true
         why: Tai „Windows“ dalis, ne virusas. Galite ją išjungti.
-      - text: Virusas, kuris perėmė kompiuterį.
+      - text: Virusas, kuris užvaldė kompiuterį.
         why: Ne – tai įprasta „Windows 11“ dalis.
       - text: Svarbus pranešimas iš banko.
         why: Bankas taip nerašo. Tai tik naujienos ir reklama.
@@ -21,10 +21,10 @@ check:
         why: Nieko šalinti nereikia – užtenka vieno jungiklio.
   - question: Atsidarė toks langas. Ką spustelėsite?
     image:
-      src: media/shared/newspanel/switch.svg
-      alt: 'Parametrų langas, kairėje pažymėtas pieštukas. Dešinėje – eilutės; 1 – apibrėžta trečioji, su keturių langelių ženklu ir įjungtu jungikliu.'
+      src: media/shared/newspanel/switch-plain.svg
+      alt: 'Parametrų langas, kairėje pažymėtas pieštukas. Dešinėje – eilutės; trečioji su keturių langelių ženklu ir įjungtu jungikliu.'
     answers:
-      - text: Jungiklį eilutėje, pažymėtoje skaičiumi 1.
+      - text: Jungiklį eilutėje su keturių langelių ženklu.
         right: true
         why: Jis išjungs valdiklius – orai ir naujienos dings.
       - text: Pirmosios eilutės išskleidžiamąjį sąrašą.

@@ -21,7 +21,7 @@ order: 685
 group: device
 reviewed: 2026-12-28
 title: Kompiuteris viską skaito balsu? Išjunkite ekrano skaitytuvą
-summary: Kompiuteris ėmė garsiai skaityti kiekvieną mygtuką, o aplink jį atsirado rėmelis? Jis nesugedo – įsijungė ekrano skaitytuvas. Tie patys klavišai jį ir išjungia.
+summary: Kompiuteris ėmė garsiai skaityti kiekvieną mygtuką, o aplink jį atsirado rėmelis? Kompiuteris nesugedo – įsijungė ekrano skaitytuvas. Jį išjungia tie patys klavišai, kurie įjungė.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -49,7 +49,7 @@ steps:
     image:
       src: media/shared/readaloud/windows-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas klavišas Ctrl. 2 – apibrėžtas „Windows“ klavišas su keturiais langeliais. 3 – dešinėje apibrėžtas platus klavišas Enter su lenkta rodykle.'
-    tip: Kompiuteris vis dar kalba? Laikykite „Windows“ klavišą ir Ctrl, tada paspauskite N – atsidarys „Diktoriaus“ parametrai. Ten išjunkite viršutinį jungiklį.
+    tip: Kompiuteris vis dar kalba? Laikydami nuspaustus „Windows“ ir Ctrl klavišus, paspauskite N – atsidarys „Diktoriaus“ parametrai. Ten išjunkite viršutinį jungiklį.
   - title: Išjunkite klavišais
     kind: do
     away: true

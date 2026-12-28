@@ -45,7 +45,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Paspauskite „Windows“ klavišą ir I – atsidarys „Parametrai“. Kairėje turi būti pažymėta „Sistema“. Dešinėje spustelėkite **Pranešimai** (1).
+    text: Laikydami nuspaustą „Windows“ klavišą, paspauskite I – atsidarys „Parametrai“. Kairėje turi būti pažymėta „Sistema“. Dešinėje spustelėkite **Pranešimai** (1).
     image:
       src: media/shared/compnotif/windows-open.svg
       alt: 'Parametrų langas, kairėje pažymėta pirma sąrašo eilutė. 1 – dešinėje apibrėžta trečia eilutė su varpelio ženklu.'
@@ -57,7 +57,7 @@ steps:
     text: Žemiau, programų sąraše, raskite įkyrią programą. Spustelėkite jos jungiklį (1), kad jis išsijungtų.
     image:
       src: media/shared/compnotif/windows-off.svg
-      alt: 'Pranešimų puslapis su keturiomis programų eilutėmis, kiekviena su įjungtu jungikliu. 1 – apibrėžtas antros eilutės jungiklis.'
+      alt: 'Pranešimų puslapis: viršuje didelis jungiklis, žemiau keturios programų eilutės, kiekviena su įjungtu jungikliu. 1 – apibrėžtas antros eilutės jungiklis.'
     tip: Viršuje esantis didelis jungiklis išjungia visus pranešimus iš karto. Jo nelieskite.
   - title: Atidarykite pranešimų nustatymus
     kind: do

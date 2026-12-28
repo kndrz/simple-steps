@@ -6,25 +6,25 @@ check:
       - text: Grįžtu atgal ir uždarau skirtuką.
         right: true
         why: Taip apsaugosite slaptažodžius ir kortelės duomenis.
-      - text: Spustelėju „Išsami informacija“ ir einu toliau.
+      - text: Spusteliu „Išsami informacija“ ir einu toliau.
         why: Pati „Google“ to nerekomenduoja. Svetainė gali pavogti jūsų duomenis.
-      - text: Greitai įvedu duomenis, kol puslapis neužsidarė.
+      - text: Greitai įrašau duomenis, kol puslapis neužsidarė.
         why: Būtent to ir laukia sukčiai.
   - question: Draugė atsiuntė nuorodą į „nuolaidų akciją“, o „Chrome“ rodo raudoną puslapį „Pavojinga svetainė“. Ką darote?
     answers:
       - text: Grįžtu atgal ir parašau draugei, kad nuoroda pavojinga.
         right: true
         why: Jos paskyrą galėjo perimti sukčiai. Tegul ji žino.
-      - text: Spustelėju „Išsami informacija“, nes drauge pasitikiu.
+      - text: Spusteliu „Išsami informacija“, nes drauge pasitikiu.
         why: Žinutę galėjo parašyti ne ji. Įspėjimu pasitikėkite.
       - text: Persiunčiu nuorodą kitiems – gal jiems atsidarys.
         why: Taip pavojų išplatinsite. Grįžkite atgal.
   - question: Matote tokį puslapį. Ką spustelėsite?
     image:
-      src: media/shared/unsafesite/back.svg
-      alt: 'Tas pats raudonas puslapis. 1 – apačioje dešinėje apibrėžtas baltas mygtukas.'
+      src: media/shared/unsafesite/back-plain.svg
+      alt: 'Naršyklė su raudonu puslapiu: viršuje įspėjimo trikampis ir antraštė, apačioje mažas mygtukas kairėje ir baltas mygtukas dešinėje.'
     answers:
-      - text: Pažymėtą skaičiumi 1.
+      - text: Baltą mygtuką apačioje dešinėje.
         right: true
         why: Naršyklė grįš atgal, į saugią vietą.
       - text: Mažą mygtuką kairėje.

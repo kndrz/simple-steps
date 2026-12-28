@@ -13,7 +13,7 @@ check:
         why: Maybe, but in the picture the sound goes to other devices.
       - text: The phone's earpiece broke.
         why: The earpiece is fine. The sound simply plays somewhere else.
-  - question: You came in from the car, you make a call, and you hear nothing. What will most likely help?
+  - question: You got out of the car, you make a call, and you hear nothing. What will help?
     answers:
       - text: Choose the phone in the list during the call.
         right: true

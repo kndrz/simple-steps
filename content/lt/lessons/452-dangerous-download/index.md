@@ -19,7 +19,7 @@ order: 721
 group: safe
 reviewed: 2026-12-28
 title: „Chrome“ užblokavo pavojingą failą? Palikite, kaip yra
-summary: Atsisiunčiant failą, „Chrome“ parašė, kad jis pavojingas, ir jį užblokavo? Naršyklė jus apsaugojo – nieko daryti nereikia. Tik neatsisiųskite jo vis tiek.
+summary: Atsisiunčiant failą, „Chrome“ parašė, kad jis pavojingas, ir jį užblokavo? Naršyklė jus apsaugojo – nieko daryti nereikia. Tik įspėjimo neapeikite.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -30,7 +30,7 @@ short:
   - „Chrome“ užblokavo failą ir parašė, kad jis pavojingas? Failas neatsisiųstas – kompiuteris saugus.
   - Nieko daryti nereikia. Įspėjimas po valandos dings pats, o spustelėję „Ištrinti iš istorijos“ jį pašalinsite iš karto.
   - Nespustelėkite „Vis tiek atsisiųsti“, net jei laiške ar puslapyje to prašoma.
-  - Laukėte šio failo? Atsisiųskite jį iš įmonės ar įstaigos svetainės, kurios adresą įvesite patys.
+  - Laukėte šio failo? Atsisiųskite jį iš įmonės ar įstaigos svetainės, kurios adresą įrašysite patys.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -42,7 +42,7 @@ steps:
     kind: read
     text: Laiške rašoma, kad naršyklė gali įspėti, bet failą vis tiek reikia atsisiųsti.
     compare:
-      - text: Atsisiųsti failą vis tiek
+      - text: Vis tiek atsisiųsti failą
         why: Taip dažnai prašo sukčiai. Toks failas gali pavogti slaptažodžius ar užrakinti kompiuterį.
         good: false
       - text: Palikti failą užblokuotą
@@ -58,6 +58,6 @@ steps:
       marked: [Privatumas ir sauga, Įprasta apsauga]
     tip: Pažymėta „Apsaugos nėra“? Pasirinkite „Įprasta apsauga“ – kitaip „Chrome“ apie pavojingus failus neįspės.
 ---
-Laukėte šio failo? Neatsisiųskite jo vis tiek. Įveskite įmonės ar įstaigos adresą patys ir atsisiųskite failą iš jų svetainės. Vėl blokuoja? Paskambinkite jiems numeriu iš sutarties ar jų svetainės.
+Laukėte šio failo? Įspėjimo vis tiek neapeikite. Įrašykite įmonės ar įstaigos adresą patys ir atsisiųskite failą iš jų svetainės. „Chrome“ vėl blokuoja? Paskambinkite jiems numeriu iš sutarties ar jų svetainės.
 
 „Windows“ kompiuteryje dar [patikrinkite, ar jis apsaugotas nuo virusų](lesson:300-windows-security). Kaip atpažinti sukčių laiškus ir skambučius, rodo [pamoka apie sukčius](lesson:04-scams).

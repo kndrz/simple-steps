@@ -15,7 +15,7 @@
 id: 473-sign-in-prompt
 status: published
 unverified: "the prompt is drawn from Google's help, not from a screenshot"
-translatedFrom: {lang: lt, source: "6be8b976dd54", practice: "45e71a4ac3f3"}
+translatedFrom: {lang: lt, source: "3f43aeff0fd0", practice: "eed9e0cd6d76"}
 order: 742
 group: safe
 reviewed: 2026-12-28
@@ -42,7 +42,7 @@ steps:
       alt: 'A phone with a question. 1: the big heading under a four-colour sign is ringed. Below it, a computer, a place and a clock sign; at the bottom, two buttons.'
   - title: Allow it or not
     kind: read
-    text: Allow it only when you're signing in yourself, this minute. Every other time, don't allow it.
+    text: The phone asks whether it's you who's trying to sign in. When do you allow it?
     compare:
       - text: Allow it, so the question goes away faster
         why: Dangerous. You'd let a stranger into your email.

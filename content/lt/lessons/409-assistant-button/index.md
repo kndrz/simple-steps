@@ -44,7 +44,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“ › „Sistema“ › **Gestai** (1) › „Paspauskite ir palaikykite maitinimo mygtuką“. Vietoj „Skaitmeninis pagelbiklis“ pasirinkite kitą veiksmą – išjungimo meniu (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Sistema“ › **Gestai** (1) › „Paspauskite ir palaikykite maitinimo mygtuką“. Vietoj eilutės „Skaitmeninis pagelbiklis“ pasirinkite kitą – išjungimo meniu (2).
     image:
       src: media/shared/assistant/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame ekrane, po telefono su pažymėtu šoniniu mygtuku piešiniu, dvi pasirinkimo eilutės: pažymėta pirmoji, apibrėžta antroji.'
@@ -54,7 +54,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“, paspauskite **Siri** (1), tada „Užklausos“. Išjunkite **Suaktyvinti „Siri“ šoniniu mygtuku** (2).
+    text: Atidarykite programėlę „Nustatymai“, paspauskite **Siri** (1), tada „Užklausos“. Išjunkite **Suaktyvinti „Siri“ šoniniu mygtuku** (2).
     image:
       src: media/shared/assistant/iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su spalvotu apskritimu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'

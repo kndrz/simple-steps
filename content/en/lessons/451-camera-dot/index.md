@@ -16,7 +16,7 @@
 id: 451-camera-dot
 status: published
 unverified: "older Android phones may not show the dot; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "0e99fe57acf9", practice: "7f8bad1e3b9b"}
+translatedFrom: {lang: lt, source: "6e024cf9c2b8", practice: "b523857ce994"}
 order: 720
 group: safe
 reviewed: 2026-12-28
@@ -48,9 +48,9 @@ steps:
     image:
       src: media/shared/camdot/seen-iphone.svg
       alt: 'Two iPhone status bars with the time and signal icons. 1: in the top one, a green dot is circled. 2: in the bottom one, an orange dot in the same place is circled.'
-  - title: Is that how it should be?
+  - title: The dot is on for no reason?
     kind: read
-    text: The dot lit up, but you're not taking photos or talking to anyone.
+    text: The dot lit up, but you're not taking photos or talking to anyone. What do you do?
     compare:
       - text: Delete all your apps
         why: No need. Find that one app and take away its permission.

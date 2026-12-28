@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 440 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Spustelėjote ekrano apačioje dešinėje ir liko tik tuščias darbalaukis, kaip kairėje paveikslėlio pusėje. Ar langai dingo?
+  - question: Spustelėjote ekrano apačioje dešinėje, ir liko tik tuščias darbalaukis, kaip kairėje paveikslėlio pusėje. Ar langai dingo?
     image:
       src: media/shared/corners/seen.svg
       alt: 'Du nešiojamieji kompiuteriai. Kairėje – tuščias darbalaukis, pelės žymeklis pačiame juostos dešiniajame gale. Dešinėje – geltonas užrašų lapelis apatiniame dešiniajame kampe, ten pat ir žymeklis.'
@@ -13,7 +13,7 @@ check:
         why: Langai neužsidarė – jie tik pasislėpė.
       - text: Taip, kompiuteris viską ištrynė.
         why: Kampas nieko netrina – tik paslepia langus.
-  - question: Kokius klavišus paspaudę taip pat grąžinsite pasislėpusius „Windows“ langus?
+  - question: Kuriais klavišais dar galima grąžinti pasislėpusius „Windows“ langus?
     answers:
       - text: „Windows“ klavišą ir D.
         right: true
@@ -22,12 +22,12 @@ check:
         why: Taip atidaromas spausdinimo langas, o langai lieka paslėpti.
       - text: Alt ir F4 kelis kartus.
         why: Alt ir F4 uždaro programas – galite prarasti neišsaugotą darbą.
-  - question: „Mac“ kompiuteryje kaskart, kai pelė pasiekia apatinį dešinįjį kampą, atsidaro užrašas. Ką darote?
+  - question: „Mac“ kompiuteryje kaskart, kai pelės žymeklis pasiekia apatinį dešinįjį kampą, atsidaro užrašų lapelis. Ką darote?
     answers:
       - text: To kampo meniu pasirenku brūkšnį.
         right: true
-        why: Tai daroma „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Kampas daugiau nieko neatidarys.
+        why: Tai daroma „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Kampas nieko nebeatidarys.
       - text: Ištrinu programą „Notes“ iš kompiuterio.
         why: Užrašai praverčia – užtenka išjungti kampą.
-      - text: Laikau pelę ekrano viduryje.
+      - text: Laikau pelės žymeklį ekrano viduryje.
         why: Taip nepatogu dirbti – geriau išjungti kampą nustatymuose.

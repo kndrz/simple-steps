@@ -16,7 +16,7 @@
 id: 418-screen-slid
 status: published
 unverified: "the Google help doesn't say how to bring the picture back on Android; the Samsung names weren't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "69cde058c2c8", practice: "22a8b81a1fef"}
+translatedFrom: {lang: lt, source: "d2e3cf677c64", practice: "1092ab29850c"}
 order: 687
 group: device
 reviewed: 2026-12-28

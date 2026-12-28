@@ -21,7 +21,7 @@ order: 695
 group: device
 reviewed: 2026-12-28
 title: Dingo apatinė juosta su programomis? Grąžinkite ją
-summary: Ekrano apačioje nebeliko juostos su programų piktogramomis? Ji niekur nedingo – tik slepiasi. Nuvedę pelę į ekrano apačią, ją pamatysite, o nustatymuose paliksite matomą visada.
+summary: Ekrano apačioje nebeliko juostos su programų piktogramomis? Ji niekur nedingo – tik slepiasi. Nuveskite pelės žymeklį į ekrano apačią – juosta pasirodys. Nustatymuose paliksite ją matomą visada.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -30,9 +30,9 @@ uses: [mouse-touchpad]
 skills: {taskbar-back: Grąžinti dingusią apatinę ekrano juostą}
 platforms: [windows, mac, chromebook]
 short:
-  - Juosta nedingo – ji tik slepiasi. Nuveskite pelės žymeklį į pačią ekrano apačią – ji pasirodys.
+  - Juosta nedingo – ji tik slepiasi. Nuveskite pelės žymeklį į pačią ekrano apačią – juosta pasirodys.
   - „Windows“ – dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Užduočių juostos parametrai“. Ten nuimkite varnelę nuo „Automatiškai slėpti užduočių juostą“.
-  - „Mac“ – laikykite Option ir Command, tada paspauskite D.
+  - „Mac“ – laikydami nuspaustus Option ir Command, paspauskite D.
   - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Visada rodyti lentyną“.
 steps:
   - title: Kaip tai atrodo
@@ -58,7 +58,7 @@ steps:
     text: Spustelėkite **Užduočių juostos veikimas** (1) ir nuimkite varnelę nuo **Automatiškai slėpti užduočių juostą** (2). Juosta liks matoma visada.
     image:
       src: media/shared/taskbar/windows-settings.svg
-      alt: 'Nustatymų langas. 1 – dešinėje apibrėžta išskleista skiltis. 2 – po ja apibrėžta pirmoji eilutė su pažymėtu langeliu.'
+      alt: 'Parametrų langas. 1 – dešinėje apibrėžta išskleista skiltis. 2 – po ja apibrėžta pirmoji eilutė su pažymėtu langeliu.'
       marked: [Užduočių juostos veikimas, Automatiškai slėpti užduočių juostą]
   - title: Grąžinkite juostą klavišais
     kind: do

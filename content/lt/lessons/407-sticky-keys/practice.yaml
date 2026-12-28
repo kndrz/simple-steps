@@ -1,12 +1,12 @@
 # „Pasitikrinkite“ 407 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Rašėte ir penkis kartus iš eilės paspaudėte Shift. Iššoko langas, klausiantis, ar įjungti klavišų fiksavimą. Ką spaudžiate?
+  - question: Rašėte ir penkis kartus iš eilės paspaudėte Shift. Iššoko langas, klausiantis, ar įjungti klavišų fiksavimą. Ką darote?
     answers:
-      - text: Spustelėju „Ne“.
+      - text: Spusteliu „Ne“.
         right: true
         why: Funkcija neįsijungs, ir rašysite kaip įprastai.
-      - text: Spustelėju „Taip“.
+      - text: Spusteliu „Taip“.
         why: Tada funkcija įsijungs, ir klaviatūra elgsis keistai.
       - text: Išjungiu kompiuterį.
         why: Nereikia – užtenka atsakyti „Ne“.

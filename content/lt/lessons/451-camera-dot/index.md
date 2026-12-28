@@ -31,7 +31,7 @@ platforms: [android, iphone]
 short:
   - Žalias taškelis ekrano viršuje reiškia, kad kuri nors programėlė dabar naudoja kamerą ar mikrofoną. „iPhone“ telefone oranžinis taškelis rodo, kad naudojamas tik mikrofonas.
   - Fotografuojate, kalbate vaizdo skambučiu ar ieškote balsu? Tada taip ir turi būti.
-  - 'Kuri programėlė? „Android“ – perbraukite žemyn nuo ekrano viršaus ir paspauskite žalią ženklą. „iPhone“ – atidarykite valdymo centrą: jos pavadinimas bus viršuje.'
+  - 'Kuri programėlė? „Android“ – perbraukite žemyn nuo ekrano viršaus ir paspauskite žalią ženklą. „iPhone“ – atidarykite valdymo centrą: programėlės pavadinimas bus viršuje.'
   - Programėlės neatpažįstate? Atimkite iš jos leidimą naudoti kamerą ir mikrofoną.
 steps:
   - title: Kaip tai atrodo
@@ -48,9 +48,9 @@ steps:
     image:
       src: media/shared/camdot/seen-iphone.svg
       alt: 'Dvi „iPhone“ ekrano viršutinės juostos su laikrodžiu ir ryšio ženklais. 1 – viršutinėje apibrėžtas žalias taškelis. 2 – apatinėje toje pačioje vietoje apibrėžtas oranžinis taškelis.'
-  - title: Ar taip turi būti?
+  - title: Taškelis dega be priežasties?
     kind: read
-    text: Taškelis užsidegė, nors nieko nefotografuojate ir su niekuo nekalbate.
+    text: Taškelis užsidegė, nors nieko nefotografuojate ir su niekuo nekalbate. Ką daryti?
     compare:
       - text: Ištrinti visas programėles
         why: Nereikia. Užtenka rasti tą vieną ir atimti iš jos leidimą.
@@ -62,7 +62,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Perbraukite žemyn nuo pat ekrano viršaus ir paspauskite žalią ženklą su kamera ar mikrofonu (1). Atsidarys langelis – jame matysite, kuri programėlė juos naudoja (2).
+    text: Perbraukite žemyn nuo pat ekrano viršaus ir paspauskite žalią ženklą su kamera ar mikrofonu (1). Atsidarys langelis – jame matysite, kuri programėlė naudoja kamerą ar mikrofoną (2).
     image:
       src: media/shared/camdot/which-android.svg
       alt: 'Du telefonai. 1 – atitrauktoje viršutinėje juostoje apibrėžtas žalias ženklas su kamera, šalia – rodyklė žemyn. 2 – kitame ekrane apibrėžta langelio eilutė su kameros ženklu ir programėlės pavadinimu.'
@@ -71,7 +71,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1) – atsidarys valdymo centras. Jo viršuje bus užrašas, kuri programėlė naudoja ar ką tik naudojo kamerą ar mikrofoną (2).
+    text: Perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo (1) – atsidarys valdymo centras. Jo viršuje bus parašyta, kuri programėlė naudoja ar ką tik naudojo kamerą ar mikrofoną (2).
     image:
       src: media/shared/camdot/which-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – viršutiniame dešiniajame kampe apibrėžta rodyklė žemyn. 2 – valdymo centro viršuje apibrėžtas užrašas su žaliu taškeliu.'

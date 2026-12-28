@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/winmax/).
 id: 453-fill-screen
 status: published
-translatedFrom: {lang: lt, source: "64fe076b6499", practice: "cc45f78d46bb"}
+translatedFrom: {lang: lt, source: "2a65710aa7bd", practice: "604be8d92fbf"}
 order: 722
 group: device
 reviewed: 2026-12-28

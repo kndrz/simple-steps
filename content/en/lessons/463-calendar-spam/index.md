@@ -14,7 +14,7 @@
 id: 463-calendar-spam
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "f023d3ed52a1", practice: "f5b029562ddd"}
+translatedFrom: {lang: lt, source: "2158d7b273e5", practice: "4ea477caa429"}
 order: 732
 group: safe
 reviewed: 2026-12-28

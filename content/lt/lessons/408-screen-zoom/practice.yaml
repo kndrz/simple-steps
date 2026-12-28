@@ -8,7 +8,7 @@ check:
     answers:
       - text: Įsijungė didinimas.
         right: true
-        why: Tas pats judesys jį išjungia, o nustatymuose – visam laikui.
+        why: Jį išjungia tas pats judesys, kuris įjungė. Nustatymuose išjungsite visam laikui.
       - text: Sugedo ekranas.
         why: Ekranas sveikas – tik įjungtas nustatymas.
       - text: Baigiasi baterija.

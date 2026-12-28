@@ -21,13 +21,13 @@ check:
         why: The speakers aren't needed here. The computer listens through the microphone.
   - question: You've finished dictating. What do you click so the computer stops listening?
     image:
-      src: media/shared/pcvoice/stop.svg
-      alt: 'An email with three written lines. 1 – the blue microphone in the bar is circled.'
+      src: media/shared/pcvoice/stop-plain.svg
+      alt: 'An email with three written lines. Below them, a dark bar with a blue microphone.'
     answers:
-      - text: The microphone marked 1.
+      - text: The blue microphone in the bar.
         right: true
         why: The computer stops listening, and the text you dictated stays.
       - text: The blue button at the bottom of the email.
         why: That would send the email, and you should read it first.
-      - text: I'll turn the whole computer off.
-        why: No need. Clicking the microphone is enough.
+      - text: The power button.
+        why: That would turn the whole computer off. Clicking the microphone is enough.

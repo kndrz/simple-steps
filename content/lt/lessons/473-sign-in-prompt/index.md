@@ -19,7 +19,7 @@ order: 742
 group: safe
 reviewed: 2026-12-28
 title: Telefonas klausia „Bandote prisijungti?“, o tai ne jūs? Neleiskite
-summary: „Google“ telefone klausia, ar tai jūs prisijungiate prie paskyros. Jei ne jūs, kažkas bando patekti į jūsų paštą. Vienas paspaudimas jį sustabdys.
+summary: Telefone „Google“ klausia, ar tai jūs prisijungiate prie paskyros. Jei ne jūs, kažkas bando patekti į jūsų paštą. Vienu paspaudimu tą žmogų sustabdysite.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -31,7 +31,7 @@ short:
   - „Bandote prisijungti?“ – „Google“ klausia, ar tai jūs prisijungiate prie paskyros.
   - Prisijungiate patys, dabar? Tada galite leisti.
   - Ne jūs? Paspauskite „Ne, neleisti“ ir pasikeiskite slaptažodį.
-  - Prašo patvirtinti skambinantis „banko“ ar „Google“ darbuotojas? Padėkite ragelį.
+  - Patvirtinti prisijungimą prašo skambinantis „banko“ ar „Google“ darbuotojas? Padėkite ragelį.
 steps:
   - title: Ką reiškia šis klausimas
     kind: read
@@ -41,7 +41,7 @@ steps:
       alt: 'Telefonas su klausimu. 1 – apibrėžta didelė antraštė po keturių spalvų ženklu. Žemiau – kompiuterio, vietos ir laikrodžio ženklai, apačioje du mygtukai.'
   - title: Leisti ar neleisti
     kind: read
-    text: Leiskite tik tada, kai prisijungiate patys, šią minutę. Visais kitais atvejais neleiskite.
+    text: Telefonas klausia, ar tai jūs bandote prisijungti. Kada leisti?
     compare:
       - text: Leisti, kad klausimas greičiau dingtų
         why: Pavojinga. Taip įleisite į savo paštą svetimą žmogų.
@@ -58,17 +58,17 @@ steps:
       alt: 'Du telefonai. 1 – užrakinto ekrano viršuje apibrėžtas pranešimas su keturių spalvų ženklu. 2 – atsidariusiame klausime apibrėžtas kairysis, baltas mygtukas.'
       marked: ["Ne, neleisti"]
     warning: Skambinantis „banko“, „Google“ ar policijos darbuotojas prašo patvirtinti prisijungimą? Tai sukčius. Padėkite ragelį.
-    tip: Klausimas prašo paspausti skaičių? Tai darykite tik prisijungdami patys – skaičius turi sutapti su rodomu jūsų kompiuteryje.
+    tip: Prašoma paspausti skaičių? Spauskite tik tada, kai prisijungiate patys – skaičius turi sutapti su rodomu jūsų kompiuteryje.
   - title: Pasikeiskite slaptažodį
     kind: do
     sensitive: true
     open: {url: https://myaccount.google.com/smartlink/password, name: Google}
-    text: Kažkas gali žinoti jūsų slaptažodį. Mygtukas žemiau atidaro jo keitimą.
-    there: Du kartus įveskite naują slaptažodį (1) ir paspauskite **Keisti slaptažodį** (2).
+    text: Kažkas gali žinoti jūsų slaptažodį. Mygtukas žemiau atidaro puslapį, kuriame jį pakeisite.
+    there: Du kartus įrašykite naują slaptažodį (1) ir paspauskite **Keisti slaptažodį** (2).
     image:
       src: media/shared/signprompt/password.svg
       alt: 'Telefono naršyklėje – slaptažodžio keitimo puslapis. 1 – apibrėžti du laukeliai su taškais. 2 – apibrėžtas mėlynas mygtukas po jais.'
       marked: [Keisti slaptažodį]
-    tip: Paprašė prisijungti? Pirmiausia įveskite dabartinį slaptažodį. Naujojo niekur kitur nenaudokite.
+    tip: Prašoma prisijungti? Pirmiausia įrašykite dabartinį slaptažodį. Naujojo niekur kitur nenaudokite.
 ---
 Gavote laišką apie naują prisijungimą? [Patikrinkite, ar tai buvote jūs](lesson:158-sign-in-alert). Kaip sugalvoti gerą slaptažodį, rodo pamoka [„Saugūs slaptažodžiai“](lesson:03-passwords).

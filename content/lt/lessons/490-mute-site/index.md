@@ -15,7 +15,7 @@ status: published
 order: 759
 group: internet
 reviewed: 2026-12-28
-title: Kažkur groja garsas, bet nerandate kur? Nutildykite tą svetainę
+title: Kažkur skamba garsas, bet nerandate kur? Nutildykite tą svetainę
 summary: Atidaryta daug skirtukų, ir viename groja reklama? Raskite garsiakalbio ženklą ir nutildykite tik tą svetainę.
 minutes: 3
 recipe: how-to
@@ -25,26 +25,26 @@ uses: [browser-tabs]
 skills: {mute-site: Nutildyti vieną svetainę naršyklėje}
 platforms: [windows, mac, chromebook]
 short:
-  - Skirtukas, kuriame groja garsas, rodo garsiakalbio ženklą.
+  - Skirtukas, iš kurio sklinda garsas, rodo garsiakalbio ženklą.
   - Dešiniuoju pelės mygtuku spustelėkite tą skirtuką ir pasirinkite „Nutildyti svetainės garsą“.
-  - Garso reikės vėl? Tame pačiame meniu pasirinkite „Įjungti svetainės garsą“.
+  - Vėl prireikė garso? Tame pačiame meniu pasirinkite „Įjungti svetainės garsą“.
 steps:
-  - title: Kur groja
+  - title: Kur skamba
     kind: read
-    text: Kai skirtuke groja vaizdo įrašas ar reklama, ant jo atsiranda garsiakalbio ženklas (1). Taip rasite, iš kur sklinda garsas.
+    text: Kai skirtuke groja vaizdo įrašas ar reklama, ant to skirtuko atsiranda garsiakalbio ženklas (1). Taip rasite, iš kur sklinda garsas.
     image:
       src: media/shared/mutesite/sound.svg
       alt: 'Kompiuteryje – naršyklė su keturiais skirtukais. 1 – ant trečiojo skirtuko apibrėžtas garsiakalbio ženklas.'
   - title: Nutildykite svetainę
     kind: do
     away: browser
-    text: Pabandykite su šios pamokos skirtuku. Dešiniuoju pelės mygtuku spustelėkite jį (1). Meniu spustelėkite **Nutildyti svetainės garsą** (2).
+    text: Pabandykite nutildyti šios pamokos skirtuką. Dešiniuoju pelės mygtuku spustelėkite jį (1). Meniu spustelėkite **Nutildyti svetainės garsą** (2).
     image:
       src: media/shared/mutesite/menu.svg
       alt: 'Kompiuteryje – naršyklė su skirtuko meniu. 1 – apibrėžtas skirtukas su garsiakalbio ženklu. 2 – meniu viduryje apibrėžta eilutė.'
       marked: [Nutildyti svetainės garsą]
-    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko spustelėkite pultą dviem pirštais vienu metu.
-  - title: Įjunkite garsą atgal
+    tip: Naudojatės jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
+  - title: Vėl įjunkite garsą
     kind: do
     away: browser
     text: Dar kartą dešiniuoju pelės mygtuku spustelėkite tą skirtuką (1). Meniu spustelėkite **Įjungti svetainės garsą** (2).

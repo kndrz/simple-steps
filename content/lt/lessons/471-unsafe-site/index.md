@@ -30,9 +30,9 @@ short:
   - Spustelėkite didelį mygtuką dešinėje – naršyklė grįš atgal. Tada uždarykite skirtuką.
   - „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite.
 steps:
-  - title: Kodėl naršyklė sustabdo
+  - title: Kodėl naršyklė jus sustabdo
     kind: read
-    text: „Chrome“ tikrina svetaines. Jei svetainė vagia slaptažodžius ar platina kenkėjiškas programas, vietoj jos parodo įspėjimą.
+    text: „Chrome“ tikrina svetaines. Jei svetainė vagia slaptažodžius ar platina kenkėjiškas programas, vietoj jos „Chrome“ parodo įspėjimą. Ką daryti, kai jį matote?
     compare:
       - text: Ieškoti, kaip vis tiek patekti į svetainę
         why: Sukčiai būtent to ir nori. Jų žinutės skubina, kad nespėtumėte pagalvoti.
@@ -54,7 +54,7 @@ steps:
       src: media/shared/unsafesite/back.svg
       alt: 'Tas pats raudonas puslapis. 1 – apačioje dešinėje apibrėžtas baltas mygtukas.'
     warning: „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite – pati „Google“ to nerekomenduoja.
-    tip: Įspėjimas rodomas svetainėje, kuria pasitikite, pavyzdžiui, banko? Neikite toliau. Įveskite jos adresą patys arba paskambinkite tai įstaigai.
+    tip: Įspėjimą matote vietoj svetainės, kuria pasitikite, pavyzdžiui, banko? Neikite toliau. Įrašykite jos adresą patys arba paskambinkite į tą įstaigą.
 ---
 Naršyklė užblokavo atsisiunčiamą failą? [Taip ir palikite](lesson:452-dangerous-download). Nežinote, ar žinutė tikra? [Štai kaip atpažinti sukčius](lesson:04-scams).
 

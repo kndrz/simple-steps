@@ -31,7 +31,7 @@ uses: [fake-virus-page]
 skills: {phone-virus-page: Atpažinti netikrą „virusų“ puslapį telefone ir uždaryti skirtuką}
 platforms: [android, iphone]
 short:
-  - Puslapis rašo, kad telefone virusai, ir liepia skubiai „išvalyti“ ar ką nors įdiegti? Tai apgaulė.
+  - Puslapyje rašoma, kad telefone virusai, ir liepiama skubiai „išvalyti“ ar ką nors įdiegti? Tai apgaulė.
   - Tikri įspėjimai nieko diegti neliepia ir sekundžių neskaičiuoja. Puslapyje nieko nespauskite.
   - Uždarykite tą skirtuką. Vien uždaryti naršyklę neužtenka.
   - Jau įdiegėte ar sumokėjote? Ištrinkite programėlę ir skambinkite į banką.
@@ -44,13 +44,13 @@ steps:
       alt: 'Du telefonai, naršyklėje – raudonas puslapis su viruso ženklu ir laikrodžiu 0:59. 1 – apibrėžtas didelis žalias mygtukas puslapio apačioje.'
   - title: Ką daryti?
     kind: read
-    text: Puslapis grasina, kad po minutės telefonas suges.
+    text: Puslapyje grasinama, kad po minutės telefonas suges.
     compare:
       - text: Paspausti mygtuką ir įdiegti, ką siūlo
-        why: Gausite brangią prenumeratą ar kenkėjišką programėlę. Gali paprašyti ir kortelės duomenų.
+        why: Gausite brangią prenumeratą ar kenkėjišką programėlę. Puslapis gali paprašyti ir kortelės duomenų.
         good: false
       - text: Uždaryti naršyklę
-        why: Neužtenka. Vėl atidarius naršyklę, tas pats puslapis lauks vietoje.
+        why: Neužtenka. Vėl atidarę naršyklę, rasite tą patį puslapį.
         good: false
       - text: Uždaryti tą skirtuką
         why: Tinka. Dings ir puslapis, ir vibracija.
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: Viršuje paspauskite kvadratėlį su skaičiumi (1). Matysite visus atidarytus puslapius; tokį puslapį uždarytumėte kryžiuku (2). Dabar paspauskite šios pamokos puslapį – grįšite čia.
+    text: Viršuje paspauskite kvadratėlį su skaičiumi (1). Matysite visus atidarytus puslapius; apgaulingą puslapį uždarytumėte jo kryžiuku (2). Dabar paspauskite šios pamokos puslapį – grįšite čia.
     image:
       src: media/shared/phonevirus/android-tabs.svg
       alt: 'Du telefonai. 1 – pirmojo viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – antrajame matyti du puslapiai, ant raudonojo apibrėžtas kryžiukas.'
@@ -68,12 +68,12 @@ steps:
     kind: do
     only: [iphone]
     away: browser
-    text: Apačioje dešinėje paspauskite du kvadratėlius (1). Matysite visus atidarytus puslapius; tokį puslapį uždarytumėte kryžiuku (2). Dabar paspauskite šios pamokos puslapį – grįšite čia.
+    text: Apačioje dešinėje paspauskite du kvadratėlius (1). Matysite visus atidarytus puslapius; apgaulingą puslapį uždarytumėte jo kryžiuku (2). Dabar paspauskite šios pamokos puslapį – grįšite čia.
     image:
       src: media/shared/phonevirus/iphone-tabs.svg
       alt: 'Du telefonai. 1 – pirmojo apatinėje juostoje dešinėje apibrėžti du kvadratėliai. 2 – antrajame matyti du puslapiai, ant raudonojo apibrėžtas kryžiukas.'
     tip: Apačioje tik adreso eilutė? Paspauskite tris taškus, tada **Visi skirtukai**.
 ---
-Jau įdiegėte, ką siūlė puslapis? Ištrinkite tą programėlę, o „Android“ telefoną patikrinkite su [„Play Protect“](lesson:344-play-protect). Užsiprenumeravote? [Atšaukite prenumeratą](lesson:90-cancel-subscription). Įvedėte kortelės duomenis? Skambinkite į banką numeriu, nurodytu ant kortelės.
+Jau įdiegėte, ką siūlė puslapis? Ištrinkite tą programėlę, o „Android“ telefoną patikrinkite [„Play Protect“ apsauga](lesson:344-play-protect). Užsiprenumeravote? [Atšaukite prenumeratą](lesson:90-cancel-subscription). Įrašėte kortelės duomenis? Skambinkite į banką kortelėje nurodytu numeriu.
 
 Įspėjimai iššoka net uždarius puslapį? Tai svetainės pranešimai – [išjunkite juos](lesson:88-site-notifications). Raudonas puslapis „Pavojinga svetainė“ – tikras naršyklės įspėjimas: jis siūlo grįžti atgal, o ne ką nors įdiegti ([471 pamoka](lesson:471-unsafe-site)). Kompiuteryje toks pat triukas – [141 pamoka](lesson:141-fake-virus-page).

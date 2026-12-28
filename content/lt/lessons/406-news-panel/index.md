@@ -16,8 +16,8 @@ unverified: "meniu ir jungiklio žodžiai paimti iš lietuviškos „Microsoft�
 order: 675
 group: device
 reviewed: 2026-12-28
-title: Užvedus pelę ant orų, iššoka naujienų langas? Išjunkite jį
-summary: „Windows 11“ užduočių juostoje rodo orus. Užvedus ant jų pelę, iššoka didelis langas su naujienomis ir reklama. Tai ne virusas, ir jį galima išjungti.
+title: Užvedus pelės žymeklį ant orų, iššoka naujienų langas? Išjunkite jį
+summary: „Windows 11“ užduočių juostoje rodomi orai. Užvedus ant jų pelės žymeklį, iššoka didelis langas su naujienomis ir reklama. Tai ne virusas, ir langą galima išjungti.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -32,7 +32,7 @@ short:
 steps:
   - title: Kas tai
     kind: read
-    text: Užduočių juostos kairėje rodomi orai (1). Užvedus ant jų pelę, iššoka langas su naujienomis (2). Tai „Windows“ valdikliai. Antraštės ten dažnai gąsdina ar vilioja, bet tai tik naujienos ir reklama.
+    text: Užduočių juostos kairėje rodomi orai (1). Užvedus ant jų pelės žymeklį, iššoka langas su naujienomis (2). Tai „Windows“ valdikliai. Antraštės ten dažnai gąsdina ar vilioja, bet tai tik naujienos ir reklama.
     image:
       src: media/shared/newspanel/board.svg
       alt: 'Nešiojamasis kompiuteris. 1 – užduočių juostos kairėje apibrėžti orai: saulė, debesis ir temperatūra. 2 – virš jų apibrėžtas didelis langas su orų kortele, kreive ir dviem naujienomis.'
@@ -44,7 +44,7 @@ steps:
       src: media/shared/newspanel/menu.svg
       alt: 'Darbalaukis. 1 – apibrėžta tuščia užduočių juostos vieta su pelės rodykle. 2 – virš jos apibrėžta vienintelė meniu eilutė su krumpliaračiu.'
       marked: [Užduočių juostos parametrai]
-    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko spustelėkite pultą dviem pirštais vienu metu.
+    tip: Naudojatės jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
   - title: Išjunkite valdiklius
     kind: do
     away: true
@@ -53,6 +53,6 @@ steps:
       src: media/shared/newspanel/switch.svg
       alt: 'Parametrų langas, kairėje pažymėtas pieštukas. Dešinėje – eilutės; 1 – apibrėžta trečioji, su keturių langelių ženklu ir įjungtu jungikliu.'
       marked: [Užduočių juostos elementai, Valdikliai]
-    tip: Norėsite orų atgal? Vėl įjunkite tą patį jungiklį.
+    tip: Norėsite susigrąžinti orus? Vėl įjunkite tą patį jungiklį.
 ---
 Iš ekrano apačios dingo visa juosta su programomis? [Grąžinkite apatinę juostą](lesson:426-taskbar-gone). Ekrano kampe nuolat iššoka pranešimai? [Nutildykite vieną programą](lesson:465-computer-notifications).

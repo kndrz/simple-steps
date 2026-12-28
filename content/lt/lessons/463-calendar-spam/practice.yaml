@@ -13,13 +13,13 @@ check:
         why: Telefonas apie virusus kalendoriuje neįspėja. Tai šlamštas.
       - text: Banko priminimas.
         why: Bankas į jūsų kalendorių įvykių nerašo.
-  - question: Įvykyje parašyta – laimėjote telefoną, paspauskite nuorodą ir atsiimkite. Ką darote?
+  - question: 'Įvykyje parašyta: „Laimėjote telefoną! Paspauskite nuorodą ir atsiimkite.“ Ką darote?'
     answers:
       - text: Nespaudžiu ir pašalinu tą kalendorių.
         right: true
         why: Nuoroda veda į sukčių svetainę, o kalendorių pašalinus šlamštas dings.
       - text: Paspaudžiu – gal tikrai laimėjau.
-        why: Tai apgaulė. Ten prašys sumokėti „siuntimą“ ar įvesti kortelės duomenis.
+        why: Tai apgaulė. Ten prašys sumokėti už „siuntimą“ ar įrašyti kortelės duomenis.
       - text: Persiunčiu draugams.
         why: Tada ir jie gali užkibti ant sukčių kabliuko.
   - question: Kur „iPhone“ telefone rasite keisto kalendoriaus mygtuką „Atsisakyti prenumeratos“?

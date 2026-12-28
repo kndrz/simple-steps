@@ -20,7 +20,7 @@ order: 732
 group: safe
 reviewed: 2026-12-28
 title: Kalendoriuje keisti įvykiai? Pašalinkite sukčių kalendorių
-summary: Telefono kalendoriuje atsirado įvykių, kurių nekūrėte – „Telefonas užkrėstas!“ ar „Laimėjote prizą!“? Tai sukčių šlamštas. Nespauskite jų nuorodų ir pašalinkite tą kalendorių.
+summary: Telefono kalendoriuje atsirado įvykių, kurių nekūrėte, – „Telefonas užkrėstas!“ ar „Laimėjote prizą!“? Tai sukčių šlamštas. Nespauskite jų nuorodų ir pašalinkite tą kalendorių.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -42,7 +42,7 @@ steps:
       alt: 'Du telefonai su kalendoriaus įvykių sąrašu. 1 – abiejuose apibrėžti du raudoni įvykiai su įspėjimo trikampiu.'
   - title: Ką daryti?
     kind: read
-    text: Įvykyje rašoma, kad telefone virusas ir jį išvalysite paspaudę nuorodą.
+    text: Įvykyje rašoma, kad telefone virusas, o pašalinsite jį paspaudę nuorodą.
     compare:
       - text: Paspausti nuorodą
         why: Ji veda į sukčių svetainę. Ten prašys mokėti ar įdiegti programėlę.

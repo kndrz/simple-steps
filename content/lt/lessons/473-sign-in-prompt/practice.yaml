@@ -22,7 +22,7 @@ check:
   - question: Prisijungiate ne jūs. Kurį mygtuką spausite?
     image:
       src: media/shared/signprompt/prompt.svg
-      alt: 'Telefonas su klausimu. 1 – apibrėžta didelė antraštė po keturių spalvų ženklu. Žemiau – kompiuterio, vietos ir laikrodžio ženklai, apačioje du mygtukai.'
+      alt: 'Telefonas su klausimu. 1 – apibrėžta didelė antraštė po keturių spalvų ženklu. Žemiau – kompiuterio, vietos ir laikrodžio ženklai, apačioje du mygtukai: baltas kairėje ir mėlynas dešinėje.'
     answers:
       - text: Baltą, kairėje.
         right: true

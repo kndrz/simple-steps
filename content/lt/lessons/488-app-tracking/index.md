@@ -28,8 +28,8 @@ skills: {app-tracking: Neleisti programėlėms sekti jūsų veiklos kitur}
 platforms: [iphone]
 short:
   - Programėlė klausia, ar leisti jai sekti jūsų veiklą kitose programėlėse ir svetainėse? Tai reklamai.
-  - Rinkitės viršutinį mygtuką – juo prašote nesekti. Programėlė veiks taip pat.
-  - Kad nebeklaustų, atidarykite „Nustatymai“, „Privatumas ir saugumas“, „Sekimas“ ir išjunkite viršutinį jungiklį.
+  - Rinkitės viršutinį mygtuką – juo prašote nesekti. Programėlė veiks kaip veikusi.
+  - Kad programėlės nebeklaustų, atidarykite programėlę „Nustatymai“ › „Privatumas ir saugumas“ › „Sekimas“ ir išjunkite viršutinį jungiklį.
 steps:
   - title: Ką reiškia klausimas
     kind: read
@@ -39,7 +39,7 @@ steps:
       alt: 'Telefonas su klausimu ant programėlės ekrano: paryškinta antraštė, trys eilutės, du mygtukai vienas po kito. 1 – apibrėžtas viršutinis mygtukas.'
   - title: Leisti ar ne
     kind: read
-    text: Programėlė veiks taip pat, ką bepasirinktumėte.
+    text: Kad ir ką pasirinktumėte, programėlė veiks vienodai. Ką pasirinksite?
     compare:
       - text: Leisti sekti
         why: Programėlė ir jos partneriai matys, ką veikiate kitur, ir rodys tam pritaikytą reklamą.
@@ -50,7 +50,7 @@ steps:
   - title: Raskite sekimo nustatymus
     kind: do
     away: true
-    text: Atidarykite „Nustatymai“ ir paspauskite **Privatumas ir saugumas** (1). Tada paspauskite **Sekimas** (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Privatumas ir saugumas** (1). Tada paspauskite **Sekimas** (2).
     image:
       src: media/shared/apptrack/settings.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su mėlynu delno ženklu. 2 – kitame sąraše apibrėžta antroji eilutė su oranžiniu ženklu.'
@@ -59,7 +59,7 @@ steps:
   - title: Išjunkite klausimus
     kind: do
     away: true
-    text: Išjunkite **Leisti programoms teikti sekimo prašymą** (1). Nuo šiol programėlės nebegalės klausti, ar jus sekti.
+    text: Išjunkite jungiklį **Leisti programoms teikti sekimo prašymą** (1). Nuo šiol programėlės nebegalės klausti, ar jus sekti.
     image:
       src: media/shared/apptrack/switch.svg
       alt: 'Telefonas su sekimo nustatymais. 1 – viršuje apibrėžta eilutė su įjungtu jungikliu. Žemiau – programėlių sąrašas su jungikliais.'

@@ -26,7 +26,7 @@ skills: {voice-typing-computer: Rašyti balsu kompiuteryje}
 platforms: [windows]
 short:
   - Spustelėkite ten, kur turi atsirasti tekstas, pavyzdžiui, laiške.
-  - Paspauskite „Windows“ klavišą ir H. Kai pasirodys „Klausos...“, kalbėkite.
+  - Laikydami nuspaustą „Windows“ klavišą, paspauskite H. Kai pasirodys „Klausos...“, kalbėkite.
   - Baigę spustelėkite mikrofoną. Perskaitykite ir pataisykite klaidas.
   - Reikia interneto. Slaptažodžių ir kortelių numerių nediktuokite.
 steps:
@@ -46,7 +46,7 @@ steps:
     text: Atidarykite laišką, dokumentą ar kitą vietą, kur rašote. Spustelėkite ten, kur turi atsirasti tekstas (1) – ten ims mirksėti brūkšnelis.
     image:
       src: media/shared/pcvoice/field.svg
-      alt: 'Nešiojamasis kompiuteris su nauju laišku. 1 – apibrėžtas laiško teksto laukas su mirksinčiu brūkšneliu.'
+      alt: 'Nešiojamasis kompiuteris su nauju laišku. 1 – apibrėžtas laiško teksto laukelis su mirksinčiu brūkšneliu.'
   - title: Įjunkite rašymą balsu
     kind: do
     away: true
@@ -54,7 +54,7 @@ steps:
     image:
       src: media/shared/pcvoice/keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su keturių langelių ženklu. 2 – vidurinėje eilėje apibrėžtas klavišas H.'
-    tip: Nieko neįvyko? Pirmiausia spustelėkite teksto lauką, tada vėl paspauskite klavišus.
+    tip: Nieko neįvyko? Pirmiausia spustelėkite teksto laukelį, tada vėl paspauskite klavišus.
   - title: Kalbėkite
     kind: do
     away: true
@@ -63,7 +63,7 @@ steps:
       src: media/shared/pcvoice/listening.svg
       alt: 'Laiškas su trimis parašytomis eilutėmis. 1 – po jomis apibrėžta tamsi juosta su mėlynu mikrofonu.'
     tip: Kablelius ir taškus paprasčiausia vėliau įrašyti klaviatūra.
-    warning: Ką sakote, kompiuteris siunčia per internetą į „Microsoft“, kad paverstų tekstu. Slaptažodžių ir kortelių numerių nediktuokite.
+    warning: Tai, ką sakote, kompiuteris internetu siunčia bendrovei „Microsoft“ – ji kalbą paverčia tekstu. Slaptažodžių ir kortelių numerių nediktuokite.
     sensitive: false
   - title: Baikite ir perskaitykite
     kind: do

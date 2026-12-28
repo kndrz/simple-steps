@@ -28,8 +28,8 @@ skills: {extra-dim-off: Išjungti papildomą ekrano pritemdymą}
 platforms: [android, iphone]
 short:
   - Šviesumas iki galo, o ekranas vis tiek tamsus? Įjungtas papildomas pritemdymas.
-  - „Android“ – atidarykite „Nustatymai“ › „Pritaikomumas“ ir išjunkite jungiklį „Itin blanku“.
-  - „iPhone“ – atidarykite „Nustatymai“ › „Prieinamumas“ › „Ekranas ir teksto dydis“ ir išjunkite jungiklį „Sumažinti baltąjį tašką“.
+  - „Android“ – atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir išjunkite jungiklį „Itin blanku“.
+  - „iPhone“ – atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Ekranas ir teksto dydis“ ir išjunkite jungiklį „Sumažinti baltąjį tašką“.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“ ir paspauskite **Pritaikomumas** (1). Išjunkite jungiklį **Itin blanku** (2). Ekranas iškart pašviesės.
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Pritaikomumas** (1). Išjunkite jungiklį **Itin blanku** (2). Ekranas iškart pašviesės.
     image:
       src: media/shared/extradim/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su žmogeliuko ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Prieinamumas“ ir paspauskite **Ekranas ir teksto dydis** (1). Slinkite žemyn ir išjunkite jungiklį **Sumažinti baltąjį tašką** (2). Ekranas iškart pašviesės.
+    text: Atidarykite programėlę „Nustatymai“ › „Prieinamumas“ ir paspauskite **Ekranas ir teksto dydis** (1). Slinkite žemyn ir išjunkite jungiklį **Sumažinti baltąjį tašką** (2). Ekranas iškart pašviesės.
     image:
       src: media/shared/extradim/iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta trečioji eilutė su raidžių ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'

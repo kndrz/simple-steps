@@ -20,7 +20,7 @@ order: 664
 group: device
 reviewed: 2026-12-28
 title: Ekranas pilkas ar kaip negatyvas? Grąžinkite spalvas
-summary: Pilką ar kaip negatyvas atrodantį ekraną beveik visada lemia vienas nustatymas. Rasite jį ir išjungsite.
+summary: Ekranas tampa pilkas ar kaip negatyvas beveik visada dėl vieno nustatymo. Rasite jį ir išjungsite.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -44,7 +44,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“, paspauskite **Pritaikomumas** (1), tada „Spalva ir judesys“ › „Spalvų inversija“. Išjunkite **Naudoti spalvų inversiją** (2).
+    text: Atidarykite programėlę „Nustatymai“, paspauskite **Pritaikomumas** (1), tada „Spalva ir judesys“ › „Spalvų inversija“. Išjunkite **Naudoti spalvų inversiją** (2).
     image:
       src: media/shared/colours/invert-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su žmogaus ženklu. 2 – kitame ekrane viršuje apibrėžta eilutė su įjungtu jungikliu.'
@@ -57,14 +57,14 @@ steps:
     text: Toje pačioje vietoje („Spalva ir judesys“) paspauskite „Spalvų taisymas“ ir išjunkite **Naudoti spalvų taisymą** (1).
     image:
       src: media/shared/colours/correction-android.svg
-      alt: 'Telefonas. Viršuje apibrėžta eilutė su įjungtu jungikliu, žemiau – keturios pasirinkimo eilutės su apskritimais.'
+      alt: 'Telefonas. 1 – viršuje apibrėžta eilutė su įjungtu jungikliu, žemiau – keturios pasirinkimo eilutės su apskritimais.'
       marked: [Naudoti spalvų taisymą]
-    tip: Ekranas pilkas tik vakare? Tai miego režimas. Nustatymų paieškoje įrašykite „miego režimas“ ir išjunkite „Pilkumo tonas“.
+    tip: Ekranas pilkas tik vakare? Tai miego režimas. Nustatymų paieškoje įrašykite „miego režimas“ ir išjunkite jungiklį „Pilkumo tonas“.
   - title: Apverstos spalvos
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Prieinamumas“ ir paspauskite **Ekranas ir teksto dydis** (1). Išjunkite **Išmanusis invertavimas** ir **Klasikinis invertavimas** (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Prieinamumas“ ir paspauskite **Ekranas ir teksto dydis** (1). Išjunkite **Išmanusis invertavimas** ir **Klasikinis invertavimas** (2).
     image:
       src: media/shared/colours/invert-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su dviem raidėmis A mėlyname langelyje. 2 – kitame ekrane apibrėžtos dvi eilutės su įjungtais jungikliais.'
@@ -76,7 +76,7 @@ steps:
     text: Tame pačiame sąraše paspauskite „Spalvų filtrai“ ir išjunkite jungiklį viršuje (1).
     image:
       src: media/shared/colours/filters-iphone.svg
-      alt: '„iPhone“ ekranas. Viršuje apibrėžta eilutė su įjungtu jungikliu, žemiau – keturios eilutės.'
+      alt: '„iPhone“ ekranas. 1 – viršuje apibrėžta eilutė su įjungtu jungikliu, žemiau – keturios eilutės.'
     tip: Spalvos pasikeitė, kai tris kartus paspaudėte šoninį mygtuką? Vėl paspauskite jį tris kartus.
 ---
 Spalvos grįžo, bet ekranas per tamsus? Gal įjungtas [tamsus ekranas](lesson:205-dark-mode) arba reikia jį [pašviesinti](lesson:236-screen-brightness).

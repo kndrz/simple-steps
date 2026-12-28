@@ -16,18 +16,18 @@ check:
         right: true
         why: Kompiuteris rašo ten, kur mirksi brūkšnelis.
       - text: Ar kompiuteris prijungtas prie elektros.
-        why: Diktuoti galima ir be laido. Pirmiausia spustelėkite teksto lauką.
+        why: Diktuoti galima ir be laido. Pirmiausia spustelėkite teksto laukelį.
       - text: Ar garsiakalbiai įjungti pakankamai garsiai.
         why: Garsiakalbiai čia nereikalingi. Kompiuteris klausosi mikrofonu.
   - question: Baigėte diktuoti. Ką spustelėsite, kad kompiuteris nustotų klausytis?
     image:
-      src: media/shared/pcvoice/stop.svg
-      alt: 'Laiškas su trimis parašytomis eilutėmis. 1 – juostoje apibrėžtas mėlynas mikrofonas.'
+      src: media/shared/pcvoice/stop-plain.svg
+      alt: 'Laiškas su trimis parašytomis eilutėmis. Po jomis – tamsi juosta su mėlynu mikrofonu.'
     answers:
-      - text: Mikrofoną, pažymėtą skaičiumi 1.
+      - text: Mėlyną mikrofoną juostoje.
         right: true
         why: Kompiuteris nustos klausytis, o parašytas tekstas liks.
       - text: Mėlyną mygtuką laiško apačioje.
         why: Jis išsiųstų laišką, o jį pirma reikia perskaityti.
-      - text: Išjungsiu visą kompiuterį.
-        why: Nereikia. Užtenka spustelėti mikrofoną.
+      - text: Įjungimo mygtuką.
+        why: Taip išjungtumėte visą kompiuterį. Užtenka spustelėti mikrofoną.

@@ -21,7 +21,7 @@ check:
       - text: Nieko – 20 procentų užteks visai dienai.
         why: Penktadalio įkrovos ilgai dienai dažniausiai neužtenka.
       - text: Laukiu, kol telefonas išsijungs pats.
-        why: Išsijungęs kelyje telefonas neleis nei paskambinti, nei rasti kelio.
+        why: Kelyje išsikrovęs telefonas neleis nei paskambinti, nei rasti kelio.
   - question: „iPhone“ telefone norite matyti procentus. Kur ieškote jungiklio?
     answers:
       - text: „Nustatymai“ › „Akumuliatorius“.
@@ -30,4 +30,4 @@ check:
       - text: „Nustatymai“ › „Garsai ir lytėjimas“.
         why: Ten nustatomi skambučio garsai, o ne akumuliatorius.
       - text: Programėlėje „Laikrodis“.
-        why: Laikrodis rodo laiką – akumuliatorius nustatomas „Nustatymuose“.
+        why: Ten tik laikrodis ir žadintuvai. Akumuliatorių rasite programėlėje „Nustatymai“.

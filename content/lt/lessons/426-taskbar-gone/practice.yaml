@@ -13,7 +13,7 @@ check:
         why: Programos niekur nedingo – pasislėpė tik juosta.
       - text: Sugedo ekrano apačia.
         why: Ekranas sveikas – juosta tik slepiasi.
-  - question: Juostos nėra, o jums reikia programos iš jos. Kaip greičiausiai ją pamatyti?
+  - question: Juostos nėra, o jums reikia joje esančios programos. Kaip greičiausiai pamatyti juostą?
     answers:
       - text: Nuvesti pelės žymeklį į ekrano apačią.
         right: true

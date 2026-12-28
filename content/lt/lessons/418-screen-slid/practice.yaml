@@ -22,7 +22,7 @@ check:
         why: Taip irgi grįš, bet tai užtruks – užtenka paspausti viršų.
       - text: Nešti telefoną į taisyklą.
         why: Taisyti nėra ko – tai telefono funkcija.
-  - question: „iPhone“ vaizdas vis nusileidžia, kai netyčia braukiate per ekrano apačią. Kurį jungiklį išjungiate?
+  - question: „iPhone“ vaizdas vis nusileidžia, kai netyčia braukiate žemyn ties apatiniu ekrano kraštu. Kurį jungiklį išjungiate?
     answers:
       - text: „Pasiekiamumas“.
         right: true

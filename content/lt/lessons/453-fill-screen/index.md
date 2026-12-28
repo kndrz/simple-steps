@@ -19,7 +19,7 @@ order: 722
 group: device
 reviewed: 2026-12-28
 title: Langas per mažas? Išskleiskite jį per visą ekraną
-summary: Programa ar puslapis atsidarė mažame lange ir sunku įskaityti? Vienu spustelėjimu langas užims visą ekraną, o kitu – grįš į ankstesnį dydį.
+summary: Programa ar puslapis atsidarė mažame lange, ir sunku įskaityti? Vienu spustelėjimu langas užims visą ekraną, o kitu – grįš į ankstesnį dydį.
 minutes: 2
 recipe: how-to
 level: start
@@ -94,4 +94,4 @@ steps:
       src: media/shared/winmax/chromebook-back.svg
       alt: 'Langas per visą nešiojamojo kompiuterio ekraną, apačioje tamsi juosta. 1 – viršuje dešinėje, tarp brūkšnelio ir kryželio, apibrėžtas mygtukas.'
 ---
-Norite matyti du langus greta? [Taip juos sudėsite](lesson:106-side-by-side). Langą paslėpėte ir neberandate? [Taip jį susigrąžinsite](lesson:180-hide-window).
+Norite matyti du langus greta? [Štai kaip juos sudėti](lesson:106-side-by-side). Langą paslėpėte ir neberandate? [Štai kaip jį susigrąžinti](lesson:180-hide-window).

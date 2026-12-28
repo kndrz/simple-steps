@@ -1,15 +1,15 @@
 # „Pasitikrinkite“ 462 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Atidarėte atsisiųstą žaidimą, o „Windows“ parodė tokį langą. Ką darote?
+  - question: Paleidote atsisiųstą žaidimą, o „Windows“ parodė tokį langą. Ką darote?
     image:
       src: media/shared/unsafeapp/windows-seen.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas didelis mėlynas langas su antrašte, keliomis eilutėmis, pabraukta nuoroda ir vienu mygtuku apačioje dešinėje.'
     answers:
-      - text: Spustelėju mygtuką apačioje dešinėje.
+      - text: Spusteliu mygtuką apačioje dešinėje.
         right: true
         why: Langas užsidarys, o nepažįstama programa nebus paleista.
-      - text: Spustelėju pabrauktą užrašą.
+      - text: Spusteliu pabrauktą užrašą.
         why: Jis veda prie mygtuko, kuris programą vis tiek paleidžia.
       - text: Išjungiu kompiuterio apsaugą.
         why: Tada kompiuteris nebeįspės ir apie kitas pavojingas programas.
@@ -24,10 +24,10 @@ check:
         why: Žinomos programos diegiamos be tokių įspėjimų.
   - question: Jums tikrai reikia programos, kurią kompiuteris užblokavo. Iš kur ją geriau atsisiųsti?
     answers:
-      - text: Iš programų parduotuvės ar bendrovės svetainės.
+      - text: Iš programų parduotuvės ar programos kūrėjo svetainės.
         right: true
         why: „Microsoft Store“ ir „App Store“ programos patikrintos, todėl kompiuteris jas pažįsta.
       - text: Iš puslapio, kuriame ji siūloma nemokamai.
         why: Tokiuose puslapiuose dažnai platinamos užkrėstos programos.
-      - text: Iš nuorodos, kurią kažkas atsiuntė laiške.
+      - text: Per nuorodą, kurią kas nors atsiuntė laiške.
         why: Nuorodos laiškuose dažnai veda į sukčių puslapius.

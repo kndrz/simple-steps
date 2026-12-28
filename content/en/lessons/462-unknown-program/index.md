@@ -15,7 +15,7 @@
 id: 462-unknown-program
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "8cb22e05f6b5", practice: "cb0f514fe103"}
+translatedFrom: {lang: lt, source: "73d5bdf736c9", practice: "ab6dcd07bb08"}
 order: 731
 group: safe
 reviewed: 2026-12-28
@@ -32,7 +32,7 @@ short:
   - You downloaded a program, and the computer won't open it and warns you? It doesn't know this program and won't let it run.
   - Don't get round it. On Windows, click the button at the bottom right of the window. On a Mac, click “Move to Trash”.
   - A page or an email teaches you how to get round the warning? That's what scammers do.
-  - Really need the program? Download it from the Microsoft Store, the App Store or the company's own website.
+  - Really need the program? Download it from the Microsoft Store, the App Store or the developer's own website.
 steps:
   - title: What it looks like
     kind: read
@@ -76,6 +76,6 @@ steps:
       src: media/shared/unsafeapp/mac-trash.svg
       alt: 'The same box. 1: a grey button at the bottom left is circled.'
       marked: [Move to Trash]
-    tip: Really need the program? Download it from the App Store or the company's own website.
+    tip: Really need the program? Download it from the App Store or the developer's own website.
 ---
 The browser does the same: [Chrome blocked a dangerous file?](lesson:452-dangerous-download) If someone phones and asks you to install a program that will “fix” your computer, [that's a scam](lesson:04-scams).

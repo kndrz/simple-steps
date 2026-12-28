@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Tai kontrastinga tema. Laikykite nuspaudę kairįjį Alt (1) ir kairįjį Shift (2), tada paspauskite Print Screen (3). Ant šio klavišo dažnai parašyta PrtSc.
+    text: Tai kontrastinga tema. Laikykite nuspaudę kairįjį Alt (1) ir kairįjį Shift (2), tada paspauskite Print Screen (3). Shift dažnai pažymėtas rodykle aukštyn, o Print Screen – užrašu PrtSc.
     image:
       src: media/shared/pccolours/windows-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, kairėje nuo tarpo, apibrėžtas Alt. 2 – kairiajame krašte eile aukščiau apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje dešinėje apibrėžtas PrtSc.'
@@ -66,21 +66,21 @@ steps:
       alt: 'Parametrų langas. 1 – kairiajame sąraše apibrėžta eilutė su žmogaus ženklu. 2 – dešinėje viršuje apibrėžta eilutė su įjungtu jungikliu, po ja – pasirinkimų sąrašas su apskritimais.'
       marked: [Pritaikymas neįgaliesiems, Spalvų filtrai]
     tip: Spalvos pasikeitė, kai paspaudėte „Windows“ klavišą, Ctrl ir C? Paspauskite juos dar kartą – filtras išsijungs.
-  - title: Apverstos ar pilkos spalvos
+  - title: Negatyvas ar pilkos spalvos
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite „System Settings“ ir kairėje spustelėkite **Accessibility** (1), tada „Display“. Išjunkite **Invert colors** ir **Color filters** (2).
+    text: Atidarykite „System Settings“ ir kairėje spustelėkite **Accessibility** (1), tada „Display“. Išjunkite jungiklius **Invert colors** ir **Color filters** (2).
     image:
       src: media/shared/pccolours/mac.svg
       alt: 'Nustatymų langas. 1 – kairiajame sąraše apibrėžta pažymėta mėlyna eilutė. 2 – dešinėje apibrėžtos dvi eilutės su įjungtais jungikliais.'
       marked: [Accessibility, Invert colors, Color filters]
     tip: Raidės ir rėmeliai tapo labai ryškūs? Ten pat išjunkite „Increase contrast“.
-  - title: Apverstos ar pilkos spalvos
+  - title: Negatyvas ar pilkos spalvos
     kind: do
     away: true
     only: [chromebook]
-    text: Apačioje dešinėje spustelėkite laiką, tada nustatymų ženklą. Kairėje spustelėkite **Pritaikomumas** (1), tada „Ekranas ir didinimas“. Išjunkite **Spalvų inversija** ir **Spalvų taisymas** (2).
+    text: Apačioje dešinėje spustelėkite laiką, tada nustatymų ženklą. Kairėje spustelėkite **Pritaikomumas** (1), tada „Ekranas ir didinimas“. Išjunkite jungiklius **Spalvų inversija** ir **Spalvų taisymas** (2).
     image:
       src: media/shared/pccolours/chromebook.svg
       alt: 'Nustatymų langas. 1 – kairiajame sąraše apibrėžta pažymėta eilutė su žmogaus ženklu. 2 – dešinėje apibrėžtos dvi viršutinės eilutės su įjungtais jungikliais.'

@@ -28,6 +28,6 @@ check:
         right: true
         why: Gal failas ištrintas – iš šiukšliadėžės jį grąžinsite.
       - text: Darbalaukio meniu.
-        why: Meniu slepia visas piktogramas iš karto, ne vieną.
+        why: Meniu slepia visas piktogramas kartu, ne po vieną.
       - text: Užduočių juostoje.
         why: Ten – tik programos, ne failai.

@@ -26,7 +26,7 @@ check:
     answers:
       - text: Kai nebus atidarytų langų.
         right: true
-        why: Langai ją uždengia. Juos uždarius ar sumažinus, nuotrauka vėl matosi.
+        why: Langai ją uždengia. Juos uždarius ar sumažinus, nuotrauką vėl matyti.
       - text: Tik įjungdami kompiuterį.
         why: Ji lieka fone visą laiką – tiesiog langai ją uždengia.
       - text: Tik aplanke „Atsisiuntimai“.

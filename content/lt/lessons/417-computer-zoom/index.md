@@ -29,13 +29,13 @@ skills: {computer-zoom-off: Išjungti netyčia įsijungusį kompiuterio ekrano d
 platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris nesugedo – įsijungė didinimas, pagalba tiems, kam sunku įžiūrėti smulkų tekstą.
-  - „Windows“ – laikykite „Windows“ klavišą ir paspauskite Esc.
-  - „Mac“ – laikykite Option (⌥) ir Command (⌘), tada paspauskite 8.
-  - „Chromebook“ – laikykite Ctrl ir paieškos klavišą, tada paspauskite M.
+  - „Windows“ – laikykite nuspaudę „Windows“ klavišą ir paspauskite Esc.
+  - „Mac“ – laikydami nuspaustus Option (⌥) ir Command (⌘), paspauskite 8.
+  - „Chromebook“ – laikydami nuspaustus Ctrl ir paieškos klavišą, paspauskite M.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Ekrane staiga matosi tik maža jo dalis – raidės milžiniškos, o vaizdas juda paskui pelę. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
+    text: Staiga matyti tik maža ekrano dalis – raidės milžiniškos, o vaizdas juda paskui pelę. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
     image:
       src: media/shared/pczoom/zoomed.svg
       alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės rodyklė didelė.'
@@ -47,7 +47,7 @@ steps:
     image:
       src: media/shared/pczoom/windows-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas „Windows“ klavišas su keturiais langeliais. 2 – viršuje kairėje apibrėžtas klavišas Esc.'
-    tip: Norite tik šiek tiek sumažinti? Laikykite „Windows“ klavišą ir spauskite minusą.
+    tip: Norite tik šiek tiek sumažinti? Laikydami nuspaustą „Windows“ klavišą, spauskite minusą.
   - title: Išjunkite klavišais
     kind: do
     away: true
@@ -56,7 +56,7 @@ steps:
     image:
       src: media/shared/pczoom/mac-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su ženklu ⌥. 2 – šalia jo apibrėžtas klavišas su ženklu ⌘. 3 – skaičių eilėje apibrėžtas klavišas 8.'
-    tip: Niekas nepasikeitė? Laikykite Control ir slinkite dviem pirštais per jutiklinį pultą arba sukite pelės ratuką – ta kryptimi, kuria vaizdas mažėja.
+    tip: Niekas nepasikeitė? Laikydami nuspaustą Control, braukite dviem pirštais per jutiklinį pultą arba sukite pelės ratuką – ta kryptimi, kuria vaizdas mažėja.
   - title: Išjunkite klavišais
     kind: do
     away: true

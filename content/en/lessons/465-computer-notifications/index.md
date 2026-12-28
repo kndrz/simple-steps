@@ -11,7 +11,7 @@
 id: 465-computer-notifications
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "a1c839b7a61b", practice: "f432d150eef2"}
+translatedFrom: {lang: lt, source: "ee8f968acf3a", practice: "b25154705927"}
 order: 734
 group: device
 reviewed: 2026-12-28

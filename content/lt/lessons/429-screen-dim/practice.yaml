@@ -9,25 +9,25 @@ check:
       - text: Įjungtas papildomas pritemdymas.
         right: true
         why: Jis tamsina ekraną labiau, nei leidžia slankiklis. Išjungsite nustatymuose.
-      - text: Senka telefono baterija.
-        why: Baterija ekrano taip netamsina – kaltas papildomas pritemdymas.
+      - text: Senka telefono akumuliatorius.
+        why: Akumuliatorius ekrano taip netamsina – kaltas papildomas pritemdymas.
       - text: Sugedo ekranas.
         why: Ekranas sveikas – jį tamsina nustatymas.
-  - question: „Android“ telefono ekranas per tamsus net ir šviesiausias. Kurį jungiklį išjungiate?
+  - question: „Android“ telefono ekranas per tamsus, nors šviesumas didžiausias. Kurį jungiklį išjungiate?
     answers:
       - text: „Itin blanku“.
         right: true
         why: Jis yra skiltyje „Pritaikomumas“.
       - text: „Wi-Fi“.
-        why: „Wi-Fi“ jungia internetą, ekrano šviesumas su juo nesusijęs.
+        why: „Wi-Fi“ jungia prie interneto, ekrano šviesumas su juo nesusijęs.
       - text: „Lėktuvo režimas“.
         why: Jis išjungtų ryšį, o ekranas liktų tamsus.
   - question: „iPhone“ ekranas blankus, nors slankiklis iki galo. Kur ieškote jungiklio „Sumažinti baltąjį tašką“?
     answers:
-      - text: „Prieinamumas“ › „Ekranas ir teksto dydis“.
+      - text: Prieinamumo nustatymuose.
         right: true
-        why: Jis beveik šio sąrašo apačioje.
+        why: Kelias – „Prieinamumas“ › „Ekranas ir teksto dydis“. Jungiklis beveik sąrašo apačioje.
       - text: Ten, kur prisijungiate prie „Wi-Fi“.
         why: Ten interneto ryšys, ekrano šviesumas su juo nesusijęs.
-      - text: Baterijos ir krovimo nustatymuose.
+      - text: Akumuliatoriaus ir krovimo nustatymuose.
         why: Ten rasite energijos taupymą, bet ne šį jungiklį.

@@ -3,7 +3,7 @@
 check:
   - question: Kaip „Windows“ kompiuteryje greičiausiai pamatyti, kiek liko akumuliatoriaus?
     answers:
-      - text: Užvesti pelę ant akumuliatoriaus ženklo.
+      - text: Užvesti žymeklį ant akumuliatoriaus ženklo.
         right: true
         why: Po akimirkos pasirodys skaičius procentais.
       - text: Paleisti kompiuterį iš naujo.
@@ -19,7 +19,7 @@ check:
         why: Jis taupo energiją, bet skaičiaus neparodo.
       - text: „Night Shift“ ekrano nustatymuose.
         why: Jis vakare keičia ekrano spalvas.
-  - question: Užvedus pelę ant akumuliatoriaus ženklo, pasirodė toks skaičius. Ką jis reiškia?
+  - question: Užvedus pelės žymeklį ant akumuliatoriaus ženklo, pasirodė toks skaičius. Ką jis reiškia?
     image:
       src: media/shared/laptoppct/windows.svg
       alt: 'Nešiojamasis kompiuteris. 1 – užduočių juostos dešinėje apibrėžtas akumuliatoriaus ženklas, virš jo – langelis su skaičiumi 76 %.'

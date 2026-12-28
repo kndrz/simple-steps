@@ -9,22 +9,22 @@ check:
       - text: Įjungtas netrukdymo režimas.
         right: true
         why: Mėnulis ekrano viršuje reiškia, kad telefonas neskambės, kol režimo neišjungsite.
-      - text: Draugas rinko neteisingą numerį.
+      - text: Draugas surinko ne tą numerį.
         why: Tada nebūtų pranešimo apie praleistą skambutį, o jis yra.
       - text: Sugedo telefono garsiakalbis.
         why: Garsiakalbis sveikas – telefoną nutildė įjungtas režimas.
   - question: „Android“ telefone norite išjungti netrukdymo režimą. Kur greičiausiai jį rasite?
     answers:
-      - text: Perbraukę žemyn nuo ekrano viršaus.
+      - text: Sparčiuosiuose nustatymuose, ekrano viršuje.
         right: true
-        why: Sparčiuosiuose nustatymuose paspauskite mėlyną plytelę su mėnuliu.
+        why: Perbraukite žemyn nuo ekrano viršaus ir paspauskite mėlyną plytelę su mėnuliu.
       - text: Kontaktų sąraše, prie savo vardo.
         why: Kontaktuose saugomi numeriai, o ne telefono garso režimai.
       - text: Kameros programėlės nustatymuose.
         why: Kamera su skambučių garsu nesusijusi.
   - question: Išjungėte mėnulį, bet norite, kad naktį telefonas vėl tylėtų. Ką darote?
     answers:
-      - text: Nustatau, kad tyla įsijungtų pati tam tikromis valandomis.
+      - text: Nustatau, kad telefonas pats nutiltų tam tikromis valandomis.
         right: true
         why: Taip telefonas tylės naktį, o dieną skambės, ir nereikės to prisiminti.
       - text: Kiekvieną vakarą išimu SIM kortelę iš telefono.

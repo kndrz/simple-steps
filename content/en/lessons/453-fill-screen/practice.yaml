@@ -3,8 +3,8 @@
 check:
   - question: On a Windows computer, an email opened in a small window, as in the picture. What do you click?
     image:
-      src: media/shared/winmax/windows-fill.svg
-      alt: 'A laptop with a small window on the desktop. 1: at the top right of the window, the square between the line and the cross is circled.'
+      src: media/shared/winmax/windows-fill-plain.svg
+      alt: 'A laptop with a small window on the desktop. At the top right of the window there are a line, a square and a cross.'
     answers:
       - text: The square between the line and the cross.
         right: true

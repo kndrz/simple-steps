@@ -13,7 +13,7 @@
 id: 407-sticky-keys
 status: published
 unverified: "the window's buttons and the switch names follow Microsoft Support and weren't checked on a real screen"
-translatedFrom: {lang: lt, source: "d2a33a5fee34", practice: "d0677593b22e"}
+translatedFrom: {lang: lt, source: "295d3adebe8b", practice: "afdf358db41a"}
 order: 676
 group: device
 reviewed: 2026-12-28
@@ -43,7 +43,7 @@ steps:
     text: The window asks whether to turn on sticky keys? Click “No” (1). The feature stays off, and you can keep typing.
     image:
       src: media/shared/stickykeys/window-no.svg
-      alt: 'A laptop with a window in the middle of the screen. The second button of the window is ringed.'
+      alt: 'A laptop with a window in the middle of the screen. 1: the second button of the window is ringed.'
   - title: Switch them off in Settings
     kind: do
     away: true

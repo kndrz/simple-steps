@@ -10,9 +10,9 @@ check:
         why: Galima, bet užtenka įkelti puslapį iš naujo.
       - text: Ieškau kitos svetainės.
         why: Nereikia – ši svetainė veikia, tik puslapis senas.
-  - question: Perkate bilietą, paspaudėte „Mokėti“, ir puslapis ilgai kraunasi. Ką darote?
+  - question: Perkate bilietą, paspaudėte „Mokėti“, ir puslapis ilgai neįsikelia. Ką darote?
     answers:
-      - text: Palaukiu, kol jis baigs.
+      - text: Palaukiu, kol jis įsikels.
         right: true
         why: Mokėjimas gali užtrukti. Įkėlus iš naujo, jis gali pasikartoti.
       - text: Įkeliu jį iš naujo.

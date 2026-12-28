@@ -11,9 +11,9 @@ check:
         why: Telefonas prie jų prisijungė per „Bluetooth“ – grąžinkite garsą į telefoną.
       - text: Pašnekovas išjungė savo mikrofoną.
         why: Gal ir taip, bet paveikslėlyje garsas keliauja į kitus prietaisus.
-      - text: Sugedo telefono ausinė.
-        why: Ausinė sveika – garsas tiesiog skamba kitur.
-  - question: Grįžote iš automobilio, skambinate, bet nieko negirdite. Kas greičiausiai padės?
+      - text: Sugedo telefono garsiakalbis prie ausies.
+        why: Garsiakalbis sveikas – garsas tiesiog skamba kitur.
+  - question: Išlipote iš automobilio, skambinate, bet nieko negirdite. Kas padės?
     answers:
       - text: Pokalbio metu pasirinkti telefoną sąraše.
         right: true

@@ -14,12 +14,12 @@
 id: 452-dangerous-download
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "fc0e456f416e", practice: "dfb83742f434"}
+translatedFrom: {lang: lt, source: "571902e19dd2", practice: "9a7141191c74"}
 order: 721
 group: safe
 reviewed: 2026-12-28
 title: Chrome blocked a dangerous file? Leave it that way
-summary: Chrome said a file you were downloading is dangerous and blocked it? The browser protected you, so there's nothing to do. Just don't download it anyway.
+summary: Chrome said a file you were downloading is dangerous and blocked it? The browser protected you, so there's nothing to do. Just don't get around the warning.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -30,7 +30,7 @@ short:
   - Chrome blocked a file and said it's dangerous? The file didn't download, so your computer is safe.
   - There's nothing to do. The warning goes by itself after an hour, and “Delete from history” removes it at once.
   - Don't click “Download anyway”, even if an email or a page tells you to.
-  - Expecting this file? Download it from the company's website, typing its address yourself.
+  - Expecting this file? Download it from the website of the company or organisation, typing its address yourself.
 steps:
   - title: What it looks like
     kind: read
@@ -58,6 +58,6 @@ steps:
       marked: [Privacy and security, Standard protection]
     tip: “No protection” is chosen? Choose “Standard protection”, or Chrome won't warn you about dangerous files.
 ---
-Expecting this file? Don't download it anyway. Type the company's address yourself and download the file from their website. Still blocked? Call them on a number from your contract or their website.
+Expecting this file? Still, don't get around the warning. Type the address of the company or organisation yourself and download the file from their website. Still blocked? Call them on a number from your contract or their website.
 
 On Windows, also [check your computer is protected against viruses](lesson:300-windows-security). To spot scam emails and calls, see the [lesson on scams](lesson:04-scams).

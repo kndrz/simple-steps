@@ -27,27 +27,27 @@ skills: {allow-popup: Leisti patikimai svetainei atidaryti naują langą}
 platforms: [windows, mac, chromebook]
 short:
   - Spustelėjote svetainėje mygtuką, bet niekas neatsidarė? Pažiūrėkite į adreso juostos dešinį kraštą.
-  - Ten perbraukto langelio ženklas? Vadinasi, „Chrome“ užblokavo naują langą, kurį svetainė norėjo atidaryti.
+  - Ten perbraukto lango ženklas? Vadinasi, „Chrome“ užblokavo naują langą, kurį svetainė norėjo atidaryti.
   - Spustelėkite ženklą, pažymėkite „Visada leisti…“ ir spustelėkite **Atlikta**. Tada svetainės mygtuką spustelėkite dar kartą.
   - Leiskite tik svetainei, kuria pasitikite. Pavyzdžiui, bankui, įstaigai ar parduotuvei, kurioje perkate.
 steps:
-  - title: Kas nutiko?
+  - title: Mygtukas neveikia?
     kind: read
-    text: Parduotuvės svetainėje spustelėjote „Mokėti“, bet niekas neatsidarė.
+    text: Parduotuvės svetainėje spustelėjote „Mokėti“, bet niekas neatsidarė. Ką daryti?
     compare:
       - text: Spustelėti mygtuką vėl ir vėl
         why: Nepadės. „Chrome“ kaskart užblokuos naują langą, kurį svetainė nori atidaryti.
         good: false
       - text: Pažiūrėti į adreso juostą
-        why: Tinka. Jei ten perbraukto langelio ženklas, tą langą galite leisti.
+        why: Tinka. Jei ten perbraukto lango ženklas, tą langą galite leisti.
         good: true
   - title: Spustelėkite ženklą
     kind: do
     away: browser
-    text: Adreso juostos dešinėje spustelėkite perbraukto langelio ženklą (1). Atsidarys langelis, kuriame parašyta, kad iššokantieji langai buvo užblokuoti.
+    text: Adreso juostos dešinėje spustelėkite perbraukto lango ženklą (1). Atsidarys langelis, kuriame parašyta, kad iššokantieji langai buvo užblokuoti.
     image:
       src: media/shared/popup/blocked.svg
-      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso juostos dešinėje apibrėžtas perbraukto langelio ženklas.'
+      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso juostos dešinėje apibrėžtas perbraukto lango ženklas.'
     tip: Ženklo nėra? Vadinasi, „Chrome“ nieko neužblokavo. Palaukite kelias sekundes ir pabandykite dar kartą.
   - title: Leiskite šiai svetainei
     kind: do

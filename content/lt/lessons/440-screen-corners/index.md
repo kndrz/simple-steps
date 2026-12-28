@@ -22,7 +22,7 @@ order: 709
 group: device
 reviewed: 2026-12-28
 title: Spustelėjus kampe dingo langai? Grąžinkite juos
-summary: Spustelėjote ekrano kampe ir visi langai dingo? O gal nuvedus pelę į kampą kažkas atsidaro? Tai kampo veiksmas. Langus grąžinsite vienu spustelėjimu, o nereikalingą kampą išjungsite.
+summary: Spustelėjote ekrano kampe, ir visi langai dingo? O gal nuvedus pelės žymeklį į kampą kas nors atsidaro? Tai kampo veiksmas. Langus grąžinsite vienu spustelėjimu, o nereikalingą kampą išjungsite.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -37,7 +37,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: „Windows“ kompiuteryje spustelėjus pačiame apatiniame dešiniajame ekrano kampe, visi langai pasislepia ir lieka tuščias darbalaukis. „Mac“ kompiuteryje, nuvedus pelę į kampą, gali atsidaryti užrašų lapelis ar kas kita. Tai kampų veiksmai – jie nieko neištrina.
+    text: „Windows“ kompiuteryje spustelėjus pačiame apatiniame dešiniajame ekrano kampe, visi langai pasislepia ir lieka tuščias darbalaukis. „Mac“ kompiuteryje, nuvedus pelės žymeklį į kampą, gali atsidaryti užrašų lapelis ar kas kita. Tai kampų veiksmai – jie nieko neištrina.
     image:
       src: media/shared/corners/seen.svg
       alt: 'Du nešiojamieji kompiuteriai. Kairėje – tuščias darbalaukis, pelės žymeklis pačiame juostos dešiniajame gale. Dešinėje – geltonas užrašų lapelis apatiniame dešiniajame kampe, ten pat ir žymeklis.'
@@ -59,7 +59,7 @@ steps:
       src: media/shared/corners/windows-settings.svg
       alt: 'Parametrų langas. 1 – dešinėje apibrėžta išskleista skiltis. 2 – jos apačioje apibrėžta paskutinė eilutė su pažymėtu langeliu.'
       marked: [Užduočių juostos veikimas, 'Pasirinkite tolimiausią užduočių juostos kampą, kad būtų rodomas darbalaukis']
-    tip: Parametrus atidarysite užduočių juostą spustelėję dešiniuoju pelės mygtuku – „Užduočių juostos parametrai“.
+    tip: Kaip atidaryti parametrus? Dešiniuoju pelės mygtuku spustelėkite užduočių juostą ir pasirinkite „Užduočių juostos parametrai“.
   - title: Atidarykite kampų nustatymus
     kind: do
     away: true
@@ -78,6 +78,6 @@ steps:
       src: media/shared/corners/mac-corners.svg
       alt: 'Langas su mažu ekrano paveikslėliu viduryje ir keturiais meniu aplink jį. 1 – apibrėžtas apatinis dešinysis meniu su brūkšniu. 2 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
       marked: [Done]
-    tip: Naujame „Mac“ kompiuteryje apatinis dešinysis kampas iš karto atidaro užrašų lapelį. Kampą norite palikti? Jo meniu pasirinkite kitą veiksmą.
+    tip: Naujame „Mac“ kompiuteryje apatinis dešinysis kampas iš pat pradžių atidaro užrašų lapelį. Kampą norite palikti? Jo meniu pasirinkite kitą veiksmą.
 ---
-Dingo apatinė juosta su programomis? [Taip ją grąžinsite](lesson:426-taskbar-gone).
+Dingo apatinė juosta su programomis? [Štai kaip ją grąžinti](lesson:426-taskbar-gone).

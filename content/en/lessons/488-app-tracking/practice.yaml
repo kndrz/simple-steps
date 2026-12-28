@@ -3,7 +3,7 @@
 check:
   - question: You installed a weather app, and it shows this question straight away. What do you do?
     image:
-      src: media/shared/apptrack/ask.svg
+      src: media/shared/apptrack/ask-plain.svg
       alt: 'A phone with a question over an app: a bold heading, three lines, two buttons one under the other.'
     answers:
       - text: I ask the app not to track me.

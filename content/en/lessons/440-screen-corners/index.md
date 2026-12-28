@@ -16,7 +16,7 @@
 id: 440-screen-corners
 status: published
 unverified: "the Mac dash in a corner's menu isn't from Apple's help; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "2af359dfd64b", practice: "8076bab152a9"}
+translatedFrom: {lang: lt, source: "aa5a7ca196d3", practice: "17a42345ad99"}
 order: 709
 group: device
 reviewed: 2026-12-28

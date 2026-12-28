@@ -26,7 +26,7 @@ check:
     answers:
       - text: Calendars › the info button.
         right: true
-        why: It's next to every calendar, and you can unsubscribe at the bottom of it.
+        why: This button is next to every calendar. Press it, and you'll find “Unsubscribe” at the bottom.
       - text: In Settings, next to the screen brightness.
         why: That's where you change the screen, not the calendars.
       - text: By pressing the event's link.

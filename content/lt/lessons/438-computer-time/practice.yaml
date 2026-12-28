@@ -24,7 +24,7 @@ check:
         why: Tamsus režimas keičia tik spalvas, o ne laiką.
   - question: Kodėl geriau įjungti automatinį laiką, o ne nustatyti jį ranka?
     answers:
-      - text: Kompiuteris pats laikys tikslų laiką.
+      - text: Kompiuteris pats rodys tikslų laiką.
         right: true
         why: Jis laiką ima iš interneto ir pats jį pataiso, jei laikrodis pradeda skubėti ar atsilikti.
       - text: Taip ilgiau laikys akumuliatorius.

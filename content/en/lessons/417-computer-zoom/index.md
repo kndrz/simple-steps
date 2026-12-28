@@ -15,7 +15,7 @@
 id: 417-computer-zoom
 status: published
 unverified: "the Chromebook help doesn't say that the same keys turn the magnifier off; the keyboards are drawn from the help pages"
-translatedFrom: {lang: lt, source: "2c09f4a5bcd0", practice: "5840d9de8f6e"}
+translatedFrom: {lang: lt, source: "1514b5ac45ad", practice: "109828b0695f"}
 order: 686
 group: device
 reviewed: 2026-12-28

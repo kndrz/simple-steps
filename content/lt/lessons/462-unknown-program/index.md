@@ -20,42 +20,42 @@ order: 731
 group: safe
 reviewed: 2026-12-28
 title: Kompiuteris neleidžia paleisti programos? Ir nepaleiskite
-summary: Atsisiuntėte programą, o kompiuteris jos neatidaro ir įspėja? Jis jus saugo – tokios programos jis nepažįsta. Neatidarykite jos.
+summary: Atsisiuntėte programą, o kompiuteris jos nepaleidžia ir įspėja? Jis jus saugo – tokios programos jis nepažįsta. Nepaleiskite jos.
 minutes: 3
 recipe: stay-safe
 level: everyday
 teaches: [unknown-program]
 uses: [download-warning]
-skills: {unknown-program: Neatidaryti kompiuteriui nepažįstamos programos}
+skills: {unknown-program: Nepaleisti kompiuteriui nepažįstamos programos}
 platforms: [windows, mac]
 short:
-  - Atsisiuntėte programą, o kompiuteris jos neatidaro ir įspėja? Jis tokios programos nepažįsta ir neleidžia jos paleisti.
+  - Atsisiuntėte programą, o kompiuteris ją sustabdė ir įspėja? Jis tokios programos nepažįsta ir neleidžia jos paleisti.
   - Įspėjimo neapeikite. „Windows“ kompiuteryje spustelėkite mygtuką lango apačioje dešinėje. „Mac“ kompiuteryje – „Move to Trash“.
   - Puslapis ar laiškas moko, kaip įspėjimą apeiti? Taip elgiasi sukčiai.
-  - Programos tikrai reikia? Atsisiųskite ją iš „Microsoft Store“, „App Store“ ar pačios bendrovės svetainės.
+  - Programos tikrai reikia? Atsisiųskite ją iš „Microsoft Store“, „App Store“ ar programos kūrėjo svetainės.
 steps:
   - title: Kaip tai atrodo
     kind: read
     only: [windows]
-    text: Atidarėte atsisiųstą programą, o vietoj jos – mėlynas langas (1). Jame parašyta, kad „Windows“ apsaugojo kompiuterį, nes programos neatpažįsta.
+    text: Paleidote atsisiųstą programą, o vietoj jos – mėlynas langas (1). Jame parašyta, kad „Windows“ apsaugojo kompiuterį, nes programos neatpažįsta.
     image:
       src: media/shared/unsafeapp/windows-seen.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas didelis mėlynas langas su antrašte, keliomis eilutėmis, pabraukta nuoroda ir vienu mygtuku apačioje dešinėje.'
   - title: Kaip tai atrodo
     kind: read
     only: [mac]
-    text: Atidarėte atsisiųstą programą, o vietoj jos – langelis su įspėjimo ženklu (1). Jame parašyta, kad „Apple“ negali patikrinti, ar programoje nėra kenkėjiškų programų.
+    text: Paleidote atsisiųstą programą, o vietoj jos – langelis su įspėjimo ženklu (1). Jame parašyta, kad „Apple“ negali patikrinti, ar programa nekenkėjiška.
     image:
       src: media/shared/unsafeapp/mac-seen.svg
       alt: '„Mac“ kompiuterio ekranas. 1 – apibrėžtas langelis su programos ženklu ir geltonu trikampiu, keliomis eilutėmis ir dviem mygtukais apačioje.'
   - title: Ką daryti?
     kind: read
-    text: Atsisiuntėte nemokamą programą iš nežinomo puslapio, o kompiuteris jos neatidaro.
+    text: Atsisiuntėte nemokamą programą iš nežinomo puslapio, o kompiuteris jos nepaleidžia.
     compare:
       - text: Ieškoti, kaip ją vis tiek paleisti
         why: Taip sukčiai ir moko. Tokia programa gali pavogti slaptažodžius ar užrakinti failus.
         good: false
-      - text: Neatidaryti ir failą išmesti
+      - text: Nepaleisti ir failą išmesti
         why: Tinka. Kompiuteris jus apsaugojo, o be programos nieko neprarasite.
         good: true
   - title: Uždarykite langą
@@ -76,6 +76,6 @@ steps:
       src: media/shared/unsafeapp/mac-trash.svg
       alt: 'Tas pats langelis. 1 – apačioje kairėje apibrėžtas pilkas mygtukas.'
       marked: [Move to Trash]
-    tip: Programos tikrai reikia? Atsisiųskite ją iš „App Store“ ar pačios bendrovės svetainės.
+    tip: Programos tikrai reikia? Atsisiųskite ją iš „App Store“ ar programos kūrėjo svetainės.
 ---
 Panašiai elgiasi ir naršyklė: [„Chrome“ užblokavo pavojingą failą?](lesson:452-dangerous-download) Jei kas nors skambina ir prašo įdiegti programą, kuri „sutvarkys“ kompiuterį, [tai sukčiai](lesson:04-scams).

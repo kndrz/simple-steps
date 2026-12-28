@@ -13,11 +13,11 @@ check:
         why: Ekranas sveikas – jis tik rodo padidintą vaizdą.
       - text: Pasikeitė ekrano raiška.
         why: Pakeitus raišką vaizdas nejuda paskui pelę – tai didinimas.
-  - question: „Windows“ kompiuteryje įsijungė didinamasis stiklas. Kaip jį uždaryti?
+  - question: „Windows“ kompiuteryje įsijungė ekrano didinimas. Kaip jį išjungti?
     answers:
       - text: „Windows“ klavišas ir Esc.
         right: true
-        why: Šis derinys didinamąjį stiklą uždaro iš karto.
+        why: Šis derinys didinimą išjungia iš karto.
       - text: „Windows“ klavišas ir pliusas.
         why: Pliusas vaizdą dar padidins.
       - text: Ctrl, Alt ir Delete.

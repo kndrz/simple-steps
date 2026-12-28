@@ -3,8 +3,8 @@
 check:
   - question: „Windows“ kompiuteryje laiškas atsidarė mažame lange, kaip paveikslėlyje. Ką spustelėsite?
     image:
-      src: media/shared/winmax/windows-fill.svg
-      alt: 'Nešiojamasis kompiuteris, darbalaukyje nedidelis langas. 1 – lango viršuje dešinėje apibrėžtas kvadratėlis tarp brūkšnelio ir kryželio.'
+      src: media/shared/winmax/windows-fill-plain.svg
+      alt: 'Nešiojamasis kompiuteris, darbalaukyje nedidelis langas; jo viršuje dešinėje – brūkšnelis, kvadratėlis ir kryželis.'
     answers:
       - text: Kvadratėlį tarp brūkšnelio ir kryželio.
         right: true
@@ -17,14 +17,14 @@ check:
     answers:
       - text: Žalią mygtuką lango viršuje kairėje.
         right: true
-        why: Langas užims visą ekraną. Grąžinsite tuo pačiu žaliu mygtuku.
+        why: Langas užims visą ekraną. Ankstesnį dydį grąžinsite tuo pačiu žaliu mygtuku.
       - text: Raudoną mygtuką lango viršuje kairėje.
         why: Raudonas mygtukas uždaro langą.
       - text: Programos ženklą juostoje apačioje.
         why: Taip programa tik atsidarys ar pasirodys, bet langas liks toks pat.
   - question: Išskleidėte langą per visą ekraną, bet dabar norite matyti ir darbalaukį. Ką darote?
     answers:
-      - text: Spustelėju tą patį mygtuką dar kartą.
+      - text: Spusteliu tą patį mygtuką dar kartą.
         right: true
         why: Langas grįš į ankstesnį dydį, ir vėl matysite darbalaukį.
       - text: Paleidžiu kompiuterį iš naujo.

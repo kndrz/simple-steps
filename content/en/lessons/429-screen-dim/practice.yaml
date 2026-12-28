@@ -24,9 +24,9 @@ check:
         why: It would cut the connection, and the screen would stay dark.
   - question: Your iPhone screen looks dark, though the slider is all the way up. Where do you look for the “Reduce White Point” switch?
     answers:
-      - text: “Accessibility” › “Display & Text Size”.
+      - text: In the Accessibility settings.
         right: true
-        why: It's near the bottom of that list.
+        why: The route is “Accessibility” › “Display & Text Size”. The switch is near the bottom of the list.
       - text: Where you connect to Wi-Fi.
         why: That's for the internet. Screen brightness has nothing to do with it.
       - text: In the battery and charging settings.

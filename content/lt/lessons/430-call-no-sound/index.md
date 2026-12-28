@@ -27,7 +27,7 @@ skills: {call-audio-phone: Grąžinti pokalbio garsą į telefoną}
 platforms: [android, iphone]
 short:
   - Garsas nukeliavo per „Bluetooth“ į ausines, automobilį ar kolonėlę.
-  - Pokalbio metu paspauskite garsiakalbio ženklą – atsiras sąrašas.
+  - Pokalbio metu paspauskite garsiakalbio mygtuką – atsiras sąrašas.
   - Sąraše pasirinkite eilutę su telefono ragelio ženklu („iPhone“ – eilutę „iPhone“).
   - Greičiausias būdas – išjungti „Bluetooth“. Garsas iškart grįš į telefoną.
 steps:
@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Pokalbio metu paspauskite garsiakalbio ženklą (1). Atsiradusiame sąraše pasirinkite eilutę su telefono ragelio ženklu (2). Pašnekovą vėl girdėsite prie ausies.
+    text: Pokalbio metu paspauskite garsiakalbio mygtuką (1). Atsiradusiame sąraše pasirinkite eilutę su telefono ragelio ženklu (2). Pašnekovą vėl girdėsite prie ausies.
     image:
       src: media/shared/callaudio/android.svg
       alt: 'Du telefonai su pokalbio ekranu. 1 – apibrėžtas garsiakalbio mygtukas. 2 – kitame ekrane atsiradusiame sąraše apibrėžta pirmoji eilutė su ragelio ženklu.'
@@ -57,4 +57,4 @@ steps:
       marked: [iPhone]
     tip: Greičiausias būdas – valdymo centre išjungti „Bluetooth“. Garsas iškart grįš į telefoną.
 ---
-Girdite, bet per tyliai? [Pagarsinkite pokalbį](lesson:59-call-sound). Norite kalbėti per automobilį? [Prijunkite prie jo telefoną](lesson:177-car-bluetooth).
+Girdite, bet per tyliai? [Pagarsinkite pokalbį](lesson:59-call-sound). Norite kalbėti per automobilio garsiakalbius? [Prijunkite prie jo telefoną](lesson:177-car-bluetooth).

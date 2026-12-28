@@ -21,10 +21,10 @@ check:
         why: That's where you manage accounts, not notifications.
   - question: On the notifications page you see switches like the ones in the picture. Which do you click to silence the second program?
     image:
-      src: media/shared/compnotif/windows-off.svg
-      alt: 'The notifications page with four app lines, each with its switch on. 1: the switch on the second line is circled.'
+      src: media/shared/compnotif/windows-off-plain.svg
+      alt: 'The notifications page: a big switch at the top, and below it four app lines, each with its switch on.'
     answers:
-      - text: The one marked 1.
+      - text: The switch on the second line.
         right: true
         why: It turns off just that program's notifications.
       - text: The big switch at the top.

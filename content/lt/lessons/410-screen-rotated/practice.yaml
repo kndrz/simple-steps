@@ -8,7 +8,7 @@ check:
     answers:
       - text: Pasikeitė vaizdo padėtis.
         right: true
-        why: Ją grąžinsite nustatymuose arba klavišais.
+        why: Ją grąžinsite parametruose arba klavišais.
       - text: Sugedo vaizdo plokštė.
         why: Plokštė sveika – užtenka pakeisti nustatymą.
       - text: Kompiuteris užkrėstas virusu.

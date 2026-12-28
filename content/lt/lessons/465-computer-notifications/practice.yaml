@@ -21,10 +21,10 @@ check:
         why: Ten tvarkomos paskyros, ne pranešimai.
   - question: Pranešimų puslapyje matote jungiklius, kaip paveikslėlyje. Kurį spustelėsite, kad nutildytumėte antrą programą?
     image:
-      src: media/shared/compnotif/windows-off.svg
-      alt: 'Pranešimų puslapis su keturiomis programų eilutėmis, kiekviena su įjungtu jungikliu. 1 – apibrėžtas antros eilutės jungiklis.'
+      src: media/shared/compnotif/windows-off-plain.svg
+      alt: 'Pranešimų puslapis: viršuje didelis jungiklis, žemiau keturios programų eilutės, kiekviena su įjungtu jungikliu.'
     answers:
-      - text: Pažymėtą skaičiumi 1.
+      - text: Antros eilutės jungiklį.
         right: true
         why: Jis išjungs tik tos programos pranešimus.
       - text: Didįjį jungiklį viršuje.

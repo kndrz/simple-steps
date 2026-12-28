@@ -11,7 +11,7 @@
 # Pictures: drawings with no words (media/shared/pcvoice/). The keys drawing holds only the Windows sign and the letter H.
 id: 472-voice-typing-computer
 status: published
-translatedFrom: {lang: lt, source: "66dff9717579", practice: "a57feb21a20d"}
+translatedFrom: {lang: lt, source: "8ed20852f18e", practice: "7c5cd749df32"}
 order: 741
 group: device
 reviewed: 2026-12-28

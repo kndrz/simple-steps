@@ -15,9 +15,9 @@ check:
         why: The speaker is fine. The mode that's on silenced the phone.
   - question: You want to turn off Do Not Disturb on an Android phone. Where is the quickest place to find it?
     answers:
-      - text: Swipe down from the top of the screen.
+      - text: In Quick Settings, at the top of the screen.
         right: true
-        why: In Quick Settings, press the blue tile with the moon.
+        why: Swipe down from the top of the screen and press the blue tile with the moon.
       - text: In your contacts, next to your own name.
         why: Contacts keep numbers, not the phone's sound modes.
       - text: In the camera app's settings.

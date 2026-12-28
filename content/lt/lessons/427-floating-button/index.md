@@ -28,8 +28,8 @@ skills: {floating-button-off: Paslėpti ekrane kabantį apvalų mygtuką}
 platforms: [android, iphone]
 short:
   - Tai pagalbos funkcija, kuri įsijungė netyčia. Telefonas nesugedo.
-  - Trukdo tik vieta? Paspauskite mygtuką ir neatleisdami nutempkite jį kitur.
-  - „iPhone“ – atidarykite „Nustatymai“ › „Prieinamumas“ › „Lietimas“ › „AssistiveTouch“ ir išjunkite jungiklį.
+  - Mygtukas tik kabo ne vietoje? Paspauskite mygtuką ir neatleisdami nutempkite jį kitur.
+  - „iPhone“ – atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ › „AssistiveTouch“ ir išjunkite jungiklį.
   - „Android“ – paspauskite mygtuką ir neatleisdami nutempkite jį ant ženklo „Pašalinti“ ekrano apačioje.
 steps:
   - title: Kaip tai atrodo
@@ -42,7 +42,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Prieinamumas“ › „Lietimas“ ir paspauskite **AssistiveTouch** (1). Išjunkite jungiklį **AssistiveTouch** (2). Mygtukas dings.
+    text: Atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ ir paspauskite **AssistiveTouch** (1). Išjunkite jungiklį **AssistiveTouch** (2). Mygtukas dings.
     image:
       src: media/shared/floatbutton/iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta pirmoji eilutė. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu, apačioje dar matyti apvalus mygtukas.'
@@ -52,11 +52,11 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite mygtuką ir neatleisdami tempkite jį žemyn (1). Ekrano apačioje pasirodys ženklas **Pašalinti** – nutempkite mygtuką ant jo ir atleiskite pirštą (2).
+    text: Paspauskite mygtuką ir neatleisdami tempkite jį žemyn (1). Ekrano apačioje pasirodys ženklas **Pašalinti** – nutempkite mygtuką ant jo ir pakelkite pirštą (2).
     image:
       src: media/shared/floatbutton/android.svg
       alt: 'Telefonas. 1 – apibrėžtas apvalus mygtukas su žmogeliuko ženklu, nuo jo žemyn veda punktyrinė linija. 2 – ekrano apačioje apibrėžtas tamsus ratas su kryželiu.'
       marked: [Pašalinti]
-    tip: Ženklas nepasirodė? Atidarykite „Nustatymai“ › „Pritaikomumas“, raskite įjungtą funkciją ir išjunkite jos spartųjį klavišą. Norite mygtuką palikti? Nutempkite jį prie ekrano krašto – jis susitrauks.
+    tip: Ženklas nepasirodė? Atidarykite programėlę „Nustatymai“ › „Pritaikomumas“, raskite įjungtą funkciją ir išjunkite jos spartųjį klavišą. Norite mygtuką palikti? Nutempkite jį prie ekrano krašto – jis susitrauks.
 ---
 Telefonas dar ir viską skaito balsu? [Išjunkite ekrano skaitytuvą](lesson:235-screen-reader-off).

@@ -15,7 +15,7 @@
 id: 395-screen-colours
 status: published
 unverified: "lines on Samsung and other phones may have other names; the settings screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "29e83879d7f1", practice: "3c59f5d43639"}
+translatedFrom: {lang: lt, source: "d811d54664e6", practice: "9f550884ad25"}
 order: 664
 group: device
 reviewed: 2026-12-28
@@ -57,7 +57,7 @@ steps:
     text: In the same place (“Colour and motion”), press “Colour correction” and switch off **Use colour correction** (1).
     image:
       src: media/shared/colours/correction-android.svg
-      alt: 'A phone. The top line with a switch that is on, circled; below it, four lines to choose from, with circles.'
+      alt: 'A phone. 1: the top line with a switch that is on is circled; below it, four lines to choose from, with circles.'
       marked: [Use colour correction]
     tip: Screen grey only in the evening? That's bedtime mode. Type “bedtime mode” in the settings search and switch off “Greyscale”.
   - title: Inverted colours
@@ -76,7 +76,7 @@ steps:
     text: In the same list, press “Colour Filters” and turn off the switch at the top (1).
     image:
       src: media/shared/colours/filters-iphone.svg
-      alt: 'An iPhone screen. The top line with a switch that is on, circled; below it, four lines.'
+      alt: 'An iPhone screen. 1: the top line with a switch that is on is circled; below it, four lines.'
     tip: Colours changed after you pressed the side button three times? Press it three times again.
 ---
 Colours back, but the screen is too dark? Maybe [dark mode](lesson:205-dark-mode) is on, or it needs [more brightness](lesson:236-screen-brightness).

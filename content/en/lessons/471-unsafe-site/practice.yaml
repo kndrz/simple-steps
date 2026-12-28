@@ -21,10 +21,10 @@ check:
         why: That spreads the danger. Go back.
   - question: You see a page like this. What do you click?
     image:
-      src: media/shared/unsafesite/back.svg
-      alt: 'The same red page. 1 – the white button at the bottom right is circled.'
+      src: media/shared/unsafesite/back-plain.svg
+      alt: 'A browser with a red page: a warning triangle and a heading at the top, and at the bottom a small button on the left and a white button on the right.'
     answers:
-      - text: The one marked 1.
+      - text: The white button at the bottom right.
         right: true
         why: The browser goes back, to a safe place.
       - text: The small button on the left.

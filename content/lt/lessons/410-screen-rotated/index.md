@@ -28,7 +28,7 @@ skills: {screen-rotated: Grąžinti pasisukusį kompiuterio vaizdą}
 platforms: [windows, chromebook]
 short:
   - Kompiuteris nesugedo – pasikeitė vaizdo padėtis, dažniausiai netyčia paspaudus klavišų derinį.
-  - „Windows“ – „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Prie „Ekrano padėtis“ pasirinkite „Gulsčias“ ir sutikite palikti.
+  - „Windows“ – „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Prie „Ekrano padėtis“ pasirinkite „Gulsčias“ ir sutikite palikti pakeitimus.
   - „Chromebook“ – laikykite Ctrl ir Shift ir spauskite atnaujinimo klavišą, kol vaizdas atsistos tiesiai.
 steps:
   - title: Kaip tai atrodo
@@ -41,12 +41,12 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Spustelėkite „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Spustelėkite laukelį prie **Ekrano padėtis** (1) ir pasirinkite pirmąją eilutę – „Gulsčias“ (2). Kompiuteris paklaus, ar palikti pakeitimus. Sutikite, kitaip po kelių sekundžių vaizdas vėl apsivers.
+    text: Spustelėkite „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Spustelėkite laukelį prie **Ekrano padėtis** (1) ir pasirinkite pirmąją eilutę – „Gulsčias“ (2). Kompiuteris paklaus, ar palikti pakeitimus. Sutikite, kitaip po kelių sekundžių vaizdas vėl pasisuks ant šono.
     image:
       src: media/shared/rotated/windows.svg
       alt: 'Nešiojamasis kompiuteris su ekrano parametrais. 1 – trečioje eilutėje apibrėžtas laukelis su rodykle žemyn. 2 – po juo atsidariusiame sąraše apibrėžta pirmoji eilutė.'
       marked: [Ekrano padėtis]
-    tip: Pele valdyti sunku? Parametrus atidarysite paspaudę „Windows“ klavišą ir I.
+    tip: Pele valdyti sunku? Parametrus atidarysite, jei laikydami nuspaustą „Windows“ klavišą paspausite I.
   - title: Atsukite klavišais
     kind: do
     away: true

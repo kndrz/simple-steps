@@ -15,7 +15,7 @@
 id: 488-app-tracking
 status: published
 unverified: "the question is drawn from Apple's descriptions, not from a screenshot"
-translatedFrom: {lang: lt, source: "b513d437961f", practice: "6f86a5850556"}
+translatedFrom: {lang: lt, source: "5c3da860490a", practice: "7b3f2c759c8f"}
 order: 757
 group: safe
 reviewed: 2026-12-28
@@ -40,7 +40,7 @@ steps:
       alt: 'A phone with a question over an app: a bold heading, three lines, two buttons one under the other. 1: the top button is ringed.'
   - title: Allow it or not
     kind: read
-    text: The app works just the same, whichever you choose.
+    text: The app works just the same, whichever you choose. Which do you choose?
     compare:
       - text: Allow tracking
         why: The app and its partners see what you do elsewhere and show you ads to match.

@@ -10,7 +10,7 @@ check:
         right: true
         why: Tai apgaulė. Uždarius skirtuką, dings ir puslapis.
       - text: Spaudžiu žalią mygtuką, kad išvalytų.
-        why: Tai ir yra spąstai – įdiegs, ką nori sukčiai.
+        why: Tai ir yra spąstai – mygtukas įdiegs tai, ko nori sukčiai.
       - text: Laukiu, kol baigsis laikas.
         why: Nieko neįvyks, bet puslapis gąsdins toliau. Uždarykite jį.
   - question: Uždarėte naršyklę, o ją atidarę vėl matote tą patį raudoną puslapį. Kodėl?
@@ -24,10 +24,10 @@ check:
         why: Nereikia. Užtenka uždaryti skirtuką.
   - question: Puslapio siūlymu įdiegėte „valymo“ programėlę, ir ji prašo kortelės duomenų. Ką darote?
     answers:
-      - text: Ištrinu programėlę ir kortelės neįvedu.
+      - text: Ištrinu programėlę ir kortelės duomenų neįrašau.
         right: true
         why: Telefonui tokios programėlės nereikia.
-      - text: Įvedu kortelės duomenis – tik vieną kartą.
+      - text: Įrašau kortelės duomenis – tik vieną kartą.
         why: Prasidės brangi prenumerata. Ištrinkite programėlę.
       - text: Palieku programėlę, bet nemoku.
         why: Ji gali rodyti reklamas ar rinkti duomenis. Ištrinkite ją.

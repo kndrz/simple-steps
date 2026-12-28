@@ -21,7 +21,7 @@ order: 707
 group: device
 reviewed: 2026-12-28
 title: Kompiuteris rodo neteisingą laiką? Įjunkite automatinį laiką
-summary: Priminimai iššoka ne laiku, o kai kurios svetainės neatsidaro? Įjunkite automatinį laiką – kompiuteris jį pasiims iš interneto ir laikys tikslų.
+summary: Priminimai iššoka ne laiku, o kai kurios svetainės neatsidaro? Įjunkite automatinį laiką – kompiuteris jį pasiims iš interneto ir visada rodys tikslų.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -30,7 +30,7 @@ uses: [mouse-touchpad]
 skills: {computer-time: Nustatyti tikslų laiką kompiuteryje}
 platforms: [windows, mac]
 short:
-  - Įjunkite automatinį laiką – kompiuteris jį pasiims iš interneto ir laikys tikslų.
+  - Įjunkite automatinį laiką – kompiuteris jį pasiims iš interneto ir visada rodys tikslų.
   - „Windows“ – „Parametrai“ › „Laikas ir kalba“ › „Data ir laikas“. Įjunkite „Nustatyti laiką automatiškai“.
   - „Mac“ – „System Settings“ › „General“ › „Date & Time“. Įjunkite „Set time and date automatically“.
   - Laikas skiriasi lygiai valanda ar keliomis? Ten pat įjunkite ir automatinę laiko juostą.

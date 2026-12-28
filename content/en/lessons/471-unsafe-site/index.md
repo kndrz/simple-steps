@@ -13,7 +13,7 @@
 id: 471-unsafe-site
 status: published
 unverified: "the warning pages are drawn from the help pages, not from screenshots"
-translatedFrom: {lang: lt, source: "721a33da5476", practice: "339f5115df32"}
+translatedFrom: {lang: lt, source: "67fbf926d45e", practice: "1264bbf0a523"}
 order: 740
 group: safe
 reviewed: 2026-12-28
@@ -33,7 +33,7 @@ short:
 steps:
   - title: Why the browser stops you
     kind: read
-    text: Chrome checks websites. If a site steals passwords or spreads harmful programs, Chrome shows a warning instead.
+    text: Chrome checks websites. If a site steals passwords or spreads harmful programs, Chrome shows a warning instead. What do you do when you see it?
     compare:
       - text: Look for a way to get to the site anyway
         why: That's exactly what scammers want. The message rushes you so you don't stop to think.
@@ -55,7 +55,7 @@ steps:
       src: media/shared/unsafesite/back.svg
       alt: 'The same red page. 1 – the white button at the bottom right is circled.'
     warning: Don't click “Details” or “Visit this unsafe site”. Google itself doesn't recommend it.
-    tip: Does the warning appear on a site you trust, such as your bank's? Don't go on. Type its address yourself, or phone the bank.
+    tip: Do you see the warning instead of a site you trust, such as your bank's? Don't go on. Type its address yourself, or phone the bank.
 ---
 The browser blocked a download? [Leave it blocked](lesson:452-dangerous-download). Not sure a message is real? [Here's how to spot scammers](lesson:04-scams).
 

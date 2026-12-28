@@ -22,7 +22,7 @@ check:
         why: Ištrynus pokalbį, dings ir žinutė – teks rašyti iš naujo.
       - text: Gavėjo nuotrauką viršuje.
         why: Taip atsidarys gavėjo informacija, o žinutė liks neišsiųsta.
-  - question: Žinutė vis neišsiunčiama, o ekrano viršuje vietoje ryšio stulpelių matyti lėktuvas. Ką darote?
+  - question: Žinutės vis nepavyksta išsiųsti, o ekrano viršuje vietoj ryšio stulpelių matyti lėktuvas. Ką darote?
     answers:
       - text: Išjungiu lėktuvo režimą.
         right: true

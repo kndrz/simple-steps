@@ -29,7 +29,7 @@ uses: [take-photo]
 skills: {photo-location: Išjungti vietos įrašymą nuotraukose}
 platforms: [android, iphone]
 short:
-  - Telefonas prie nuotraukos gali įrašyti vietą, kur ją darėte. Nusiųsta el. paštu ar kaip failas, nuotrauka tą vietą nusineša.
+  - Telefonas prie nuotraukos gali įrašyti vietą, kur ją darėte. Nusiuntus el. paštu ar kaip failą, vieta keliauja kartu su nuotrauka.
   - Patikrinkite – atidarykite nuotrauką ir perbraukite ją aukštyn. Matote žemėlapį? Vieta įrašyta.
   - „Android“ telefone kameros nustatymuose išjunkite „Išsaugoti vietovę“.
   - „iPhone“ – „Nustatymai“ › „Privatumas ir saugumas“ › „Vietos nustatymo paslaugos“ › „Kamera“ › „Niekada“.
@@ -53,7 +53,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite kamerą ir jos nustatymus – dažniausiai tai krumpliaratis (1). Išjunkite **Išsaugoti vietovę** (2).
+    text: Atidarykite kamerą ir paspauskite nustatymų ženklą – dažniausiai krumpliaratį (1). Išjunkite **Išsaugoti vietovę** (2).
     image:
       src: media/shared/photoloc/camera-android.svg
       alt: 'Du telefonai. 1 – kameros ekrano viršuje kairėje apibrėžtas krumpliaratis. 2 – nustatymų sąraše apibrėžta eilutė su žymos ženklu ir įjungtu jungikliu.'
@@ -72,10 +72,10 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „Nustatymai“ › „Privatumas ir saugumas“ › „Vietos nustatymo paslaugos“. Paspauskite **Kamera** (1), tada **Niekada** (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Privatumas ir saugumas“ › „Vietos nustatymo paslaugos“. Paspauskite **Kamera** (1), tada **Niekada** (2).
     image:
       src: media/shared/photoloc/settings-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – programėlių sąraše apibrėžta eilutė su fotoaparato ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė su varnele.'
       marked: [Kamera, Niekada]
 ---
-Išjungus vietos neturės tik naujos nuotraukos – senosios ją išlaiko. Naujų nuotraukų nerasite žemėlapyje ir paieškoje pagal vietą. Kurios dar programėlės žino, kur esate, pažiūrėkite [leidimų pamokoje](lesson:156-app-permissions).
+Išjungus įrašymą, vietos neturės tik naujos nuotraukos – senosios ją išlaikys. Naujų nuotraukų nerasite žemėlapyje ir paieškoje pagal vietą. Kurios dar programėlės žino, kur esate, pažiūrėkite [leidimų pamokoje](lesson:156-app-permissions).

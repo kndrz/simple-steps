@@ -36,7 +36,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Prie paskutinės žinutės – raudonas šauktukas, po ja raudonas užrašas (1). Žinutė neišsiųsta, gavėjas jos negavo. Dažniausiai taip nutinka, kai trūksta ryšio.
+    text: Prie paskutinės žinutės – raudonas šauktukas, po ja raudonas užrašas (1). Žinutė neišsiųsta, gavėjas jos negavo. Dažniausiai taip nutinka, kai ryšys prastas.
     image:
       src: media/shared/smsfail/seen.svg
       alt: 'Du telefonai su pokalbiu. 1 – abiejuose apibrėžta paskutinė žinutė su raudonu šauktuku ir raudonu brūkšniu po ja.'
@@ -44,7 +44,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite neišsiųstą žinutę (1). Telefonas bandys ją išsiųsti dar kartą. Kai pavyks, raudonas užrašas dings, o jo vietoje bus pilkas (2).
+    text: Paspauskite neišsiųstą žinutę (1). Telefonas bandys ją išsiųsti dar kartą. Kai pavyks, raudonas užrašas dings, o vietoj jo bus pilkas (2).
     image:
       src: media/shared/smsfail/android.svg
       alt: 'Du telefonai su pokalbiu. 1 – apibrėžta žinutė su raudonu šauktuku. 2 – kitame ekrane ta pati žinutė jau be šauktuko, po ja apibrėžtas pilkas užrašas su varnele.'
@@ -60,10 +60,10 @@ steps:
   - title: Patikrinkite ryšį
     kind: do
     away: true
-    text: Pažiūrėkite į ekrano viršų – ten turi matytis ryšio stulpeliai (1). Vietoje jų matote lėktuvą (2)? Išjunkite lėktuvo režimą ir išsiųskite žinutę dar kartą.
+    text: Pažiūrėkite į ekrano viršų – ten turi būti ryšio stulpeliai (1). Vietoj jų matote lėktuvą (2)? Išjunkite lėktuvo režimą ir išsiųskite žinutę dar kartą.
     image:
       src: media/shared/smsfail/signal.svg
       alt: 'Dvi telefono ekrano viršutinės juostos su laikrodžiu. 1 – viršutinėje apibrėžti ryšio stulpeliai. 2 – apatinėje toje pačioje vietoje apibrėžtas lėktuvo ženklas.'
-    tip: Stulpelių mažai ar visai nėra? Nueikite ten, kur ryšys geresnis. Vis tiek neišsiunčia? Patikrinkite gavėjo numerį ir paleiskite telefoną iš naujo.
+    tip: Stulpelių mažai ar visai nėra? Nueikite ten, kur ryšys geresnis. Vis tiek nepavyksta? Patikrinkite gavėjo numerį ir paleiskite telefoną iš naujo.
 ---
-Nežinote, kaip išjungti lėktuvo režimą? [Taip tai padarysite](lesson:124-airplane-mode). Kaip parašyti ir išsiųsti žinutę, rodo [pamoka apie SMS](lesson:81-text-message).
+Nežinote, kaip išjungti lėktuvo režimą? [Štai kaip tai padaryti](lesson:124-airplane-mode). Kaip parašyti ir išsiųsti žinutę, rodo [pamoka apie SMS](lesson:81-text-message).

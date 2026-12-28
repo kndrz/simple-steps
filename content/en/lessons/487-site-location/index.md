@@ -13,7 +13,7 @@
 id: 487-site-location
 status: published
 unverified: "the question and the site panel are drawn from Chromium's strings, not from a screenshot"
-translatedFrom: {lang: lt, source: "91740a5e14a6", practice: "f3a3f6a87fe2"}
+translatedFrom: {lang: lt, source: "acf061698c70", practice: "0f8bf8ea424f"}
 order: 756
 group: safe
 reviewed: 2026-12-28
@@ -39,7 +39,7 @@ steps:
       alt: 'A computer with a shop page and a box under the address bar. 1: the line with a place sign is ringed. 2: three buttons, one under another, are ringed.'
   - title: Which button to choose
     kind: read
-    text: A news site wants to know where you are.
+    text: A news site wants to know where you are. Which button do you click?
     compare:
       - text: Allow while visiting the site
         why: It will see where you are every time you visit. News doesn't need that.
@@ -50,7 +50,7 @@ steps:
     tip: For a map or a search for the nearest parcel locker, “Allow this time” is right. Next time the site asks again.
   - title: Try it on a map
     kind: do
-    text: Try it with a map.
+    text: Ask the map to show where you are.
     open: {url: https://www.google.com/maps, name: Google Maps}
     there: Click the target sign at the bottom right (1), then **Allow this time** (2).
     image:

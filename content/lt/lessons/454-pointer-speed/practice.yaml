@@ -1,16 +1,16 @@
 # „Pasitikrinkite“ 454 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Žymeklis nuolat nušoka pro mygtuką, kurį norite spustelėti. Ką darote su slankikliu?
+  - question: Žymeklis nuolat pralekia pro mygtuką, kurį norite spustelėti. Ką darote su slankikliu?
     answers:
       - text: Patempiu jį kairėn.
         right: true
         why: Kairėn – lėčiau. Žymeklis judės ramiau ir lengviau pataikysite.
       - text: Patempiu jį dešinėn.
-        why: Dešinėn – greičiau. Žymeklis lėktų dar labiau.
+        why: Dešinėn – greičiau. Žymeklis lėktų dar greičiau.
       - text: Nieko – kalta pelė.
         why: Pelė tvarkinga, tiesiog nustatytas per didelis greitis.
-  - question: „Windows“ kompiuteryje atidarėte „Parametrai“. Kur rasite pelės greitį?
+  - question: „Windows“ kompiuteryje atidarėte programą „Parametrai“. Kur rasite pelės greitį?
     image:
       src: media/shared/pointerspeed/windows.svg
       alt: 'Parametrų langas. 1 – kairėje apibrėžta antra sąrašo eilutė. 2 – dešinėje apibrėžta eilutė su slankikliu.'

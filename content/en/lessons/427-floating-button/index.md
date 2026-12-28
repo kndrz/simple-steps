@@ -13,7 +13,7 @@
 id: 427-floating-button
 status: published
 unverified: "the names on older Android versions weren't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "5ffa79fab4ff", practice: "25d512ef3b37"}
+translatedFrom: {lang: lt, source: "9eb1c11f5fdd", practice: "053ce0456dba"}
 order: 696
 group: device
 reviewed: 2026-12-28

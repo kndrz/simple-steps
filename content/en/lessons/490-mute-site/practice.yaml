@@ -1,17 +1,17 @@
 # Check yourself for lesson 490 (docs/LESSONS.md): every question gives a new example.
 # Translating: translate the words, keep the order of the answers and right:.
 check:
-  - question: Music is playing somewhere, and lots of tabs are open. Where do you look?
+  - question: Music is playing somewhere, and lots of tabs are open. What do you do?
     image:
-      src: media/shared/mutesite/sound.svg
+      src: media/shared/mutesite/sound-plain.svg
       alt: 'A browser on a computer with four tabs; one of them has a small speaker sign.'
     answers:
-      - text: For the tab with a speaker sign.
+      - text: I look for the tab with a speaker sign.
         right: true
-        why: That sign shows where the sound plays.
+        why: That sign shows where the sound comes from.
       - text: I close tabs one by one until it stops.
         why: Slow, and you'll close ones you need. Look for the sign.
-      - text: In the computer's speakers.
+      - text: I check the computer's speakers.
         why: The sound comes from a tab. Look for the sign on it.
   - question: A news site keeps playing ads with sound. What do you do?
     answers:

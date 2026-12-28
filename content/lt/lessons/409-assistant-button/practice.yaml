@@ -17,11 +17,11 @@ check:
     answers:
       - text: „Nustatymai“ › „Sistema“ › „Gestai“.
         right: true
-        why: Ten pasirenkate, ką daro ilgas maitinimo mygtuko paspaudimas.
+        why: Ten pasirenkate, ką daro ilgas šoninio mygtuko paspaudimas.
       - text: „Nustatymai“ › „Garsas ir vibravimas“.
         why: Garso nustatymai šoninio mygtuko nevaldo.
-      - text: Programėlių sąraše, ištrinti „Gemini“.
-        why: Trinti nereikia – užtenka vieno jungiklio.
+      - text: Programėlių sąraše – ištrinu „Gemini“.
+        why: Trinti nereikia – užtenka vieno nustatymo.
   - question: „Siri“ atsiliepia, kai pokalbyje kas nors ištaria jos vardą. Ką darote?
     answers:
       - text: Prie „Siri“ pasirenku „Išjungta“.

@@ -23,7 +23,7 @@ order: 744
 group: device
 reviewed: 2026-12-28
 title: Kiek liko kompiuterio akumuliatoriaus? Pažiūrėkite procentus
-summary: Iš mažo akumuliatoriaus ženklo sunku pasakyti, ar užteks iki vakaro. Kompiuteris parodys tikslų skaičių procentais.
+summary: Akumuliatoriaus ženklas mažas – iš jo sunku pasakyti, ar užteks iki vakaro. Kompiuteris parodys tikslų skaičių procentais.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -32,7 +32,7 @@ uses: [mouse-touchpad]
 skills: {battery-percent-computer: Pažiūrėti kompiuterio akumuliatoriaus įkrovą procentais}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – užveskite pelę ant akumuliatoriaus ženklo dešinėje apačioje. Pasirodys skaičius procentais.
+  - „Windows“ – užveskite pelės žymeklį ant akumuliatoriaus ženklo dešinėje apačioje. Pasirodys skaičius procentais.
   - „Mac“ – „System Settings“ › „Menu Bar“ › „Battery“ › „Battery Options“. Įjunkite „Show Percentage“.
   - „Chromebook“ – spustelėkite laikrodį dešinėje apačioje. Skydelyje matysite procentus.
   - Liko mažiau nei 20 procentų? Prijunkite įkroviklį.
@@ -47,11 +47,11 @@ steps:
       - text: Pažiūrėti skaičių procentais
         why: Tinka. Iškart matysite, kiek liko.
         good: true
-  - title: Užveskite pelę ant akumuliatoriaus
+  - title: Užveskite pelės žymeklį ant akumuliatoriaus
     kind: do
     away: none
     only: [windows]
-    text: Dešinėje ekrano apačioje, šalia laikrodžio, raskite akumuliatoriaus ženklą (1). Užveskite ant jo pelę ir palaukite – pasirodys skaičius, pavyzdžiui, 76 %.
+    text: Dešinėje ekrano apačioje, šalia laikrodžio, raskite akumuliatoriaus ženklą (1). Užveskite ant jo pelės žymeklį ir palaukite – pasirodys skaičius, pavyzdžiui, 76 %.
     image:
       src: media/shared/laptoppct/windows.svg
       alt: 'Nešiojamasis kompiuteris. 1 – užduočių juostos dešinėje apibrėžtas akumuliatoriaus ženklas, virš jo – langelis su skaičiumi 76 %.'

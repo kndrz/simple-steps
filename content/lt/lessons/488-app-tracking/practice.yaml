@@ -3,12 +3,12 @@
 check:
   - question: Įdiegėte orų programėlę, ir ji iškart parodo tokį klausimą. Ką darote?
     image:
-      src: media/shared/apptrack/ask.svg
+      src: media/shared/apptrack/ask-plain.svg
       alt: 'Telefonas su klausimu ant programėlės ekrano: paryškinta antraštė, trys eilutės, du mygtukai vienas po kito.'
     answers:
-      - text: Prašau programėlės nesekti.
+      - text: Paprašau, kad programėlė manęs nesektų.
         right: true
-        why: Orus ji rodys taip pat, tik nesekdama jūsų kitur.
+        why: Orus ji rodys kaip rodžiusi, tik jūsų kitur neseks.
       - text: Leidžiu – kitaip orų nerodys.
         why: Rodys. Programėlė privalo veikti ir be sekimo.
       - text: Ištrinu programėlę.
@@ -24,7 +24,7 @@ check:
         why: Ne. Sekimas skirtas reklamai.
   - question: Nusibodo, kad kiekviena nauja programėlė klausia to paties. Ką darote?
     answers:
-      - text: Išjungiu klausimus „Sekimas“ nustatymuose.
+      - text: Skiltyje „Sekimas“ išjungiu klausimus.
         right: true
         why: Tada programėlės nebegalės klausti.
       - text: Kaskart leidžiu, kad greičiau dingtų.

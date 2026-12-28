@@ -29,7 +29,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Raudona banguota linija po žodžiu reiškia, kad naršyklė to žodžio nežino. Dažniausiai tai rašybos klaida.
   - Dešiniuoju pelės mygtuku spustelėkite žodį ir meniu viršuje pasirinkite teisingą.
-  - Pabrauktas vardas ar pavardė? Pasirinkite „Pridėti prie žodyno“ – naršyklė jo nebepabrauks.
+  - Pabrauktas vardas ar pavardė? Pasirinkite „Pridėti prie žodyno“ – naršyklė to žodžio nebepabrauks.
   - „Windows“ ar „Mac“ kompiuteryje linijų visai nėra? „Chrome“ nustatymuose, skiltyje „Kalbos“, įjunkite rašybos tikrinimą.
 steps:
   - title: Ką reiškia raudona linija
@@ -52,7 +52,7 @@ steps:
     text: Naršyklė pabraukia ir vardus, pavardes ar retus žodžius. Spustelėkite tokį žodį dešiniuoju pelės mygtuku ir pasirinkite **Pridėti prie žodyno** (1).
     image:
       src: media/shared/spell/dictionary-computer.svg
-      alt: 'Kompiuterio ekrane rašomas laiškas. Ant pabraukto žodžio – pelės rodyklė, atsidariusiame meniu apibrėžta eilutė su knygos ženklu.'
+      alt: 'Kompiuterio ekrane rašomas laiškas. Ant pabraukto žodžio – pelės rodyklė. 1 – atsidariusiame meniu apibrėžta eilutė su knygos ženklu.'
       marked: [Pridėti prie žodyno]
     tip: Žodžio pridėti nebūtina – pabraukimas niekam netrukdo.
   - title: Linijų visai nėra
@@ -65,4 +65,4 @@ steps:
       alt: 'Kompiuterio ekrane naršyklės nustatymai. 1 – kairiajame sąraše apibrėžta eilutė su gaublio ženklu. 2 – dešinėje apibrėžta eilutė su išjungtu jungikliu.'
       marked: [Kalbos]
 ---
-Rašybos tikrinimas nepastebi teisingai parašyto, bet ne to žodžio. Prieš siųsdami svarbų laišką, perskaitykite jį patys. Telefone žodžius taiso klaviatūra – apie tai [atskira pamoka](lesson:208-autocorrect).
+Rašybos tikrinimas nepastebi žodžio, kuris parašytas teisingai, bet yra ne tas. Prieš siųsdami svarbų laišką, perskaitykite jį patys. Telefone žodžius taiso klaviatūra – apie tai [atskira pamoka](lesson:208-autocorrect).

@@ -1,19 +1,19 @@
 # „Pasitikrinkite“ 490 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kažkur groja muzika, o atidaryta daug skirtukų. Kur ieškote?
+  - question: Kažkur groja muzika, o atidaryta daug skirtukų. Ką darote?
     image:
-      src: media/shared/mutesite/sound.svg
+      src: media/shared/mutesite/sound-plain.svg
       alt: 'Kompiuteryje – naršyklė su keturiais skirtukais; ant vieno iš jų mažas garsiakalbio ženklas.'
     answers:
-      - text: Skirtuko su garsiakalbio ženklu.
+      - text: Ieškau skirtuko su garsiakalbio ženklu.
         right: true
-        why: Toks ženklas rodo, kur groja garsas.
+        why: Toks ženklas rodo, iš kur sklinda garsas.
       - text: Uždarau skirtukus po vieną, kol nutils.
         why: Tai ilgai užtruks, be to, uždarysite ir reikalingus. Ieškokite ženklo.
-      - text: Kompiuterio garsiakalbiuose.
+      - text: Tikrinu kompiuterio garsiakalbius.
         why: Garsas sklinda iš skirtuko. Ieškokite ženklo ant jo.
-  - question: Naujienų svetainė vis groja reklamas su garsu. Ką darote?
+  - question: Naujienų svetainė vis rodo reklamas su garsu. Ką darote?
     answers:
       - text: Nutildau tą svetainę skirtuko meniu.
         right: true

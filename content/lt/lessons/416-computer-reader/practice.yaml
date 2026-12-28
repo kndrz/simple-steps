@@ -20,14 +20,14 @@ check:
         why: Tas pats derinys skaitytuvą ir įjungia, ir išjungia.
       - text: Ctrl, Alt ir Delete.
         why: Šis derinys atidaro kitą meniu, skaitytuvo jis neišjungia.
-      - text: Kelis kartus paspausti Esc.
+      - text: Kelis kartus Esc.
         why: Esc tik uždaro meniu ar langą – skaitytuvas kalbės toliau.
   - question: Kompiuteris nekalba. Ar verta dėl visa ko paspausti skaitytuvo klavišus?
     answers:
       - text: Ne – taip jį įjungsite.
         right: true
         why: Tie patys klavišai skaitytuvą ir įjungia. Spauskite juos tik tada, kai kompiuteris kalba.
-      - text: Taip – jis neįsijungs vėl.
-        why: Ne – kitą kartą paspaudus tuos pačius klavišus jis vėl įsijungs.
-      - text: Taip – taip patikrinsite garsą.
+      - text: Taip – tada jis nebeįsijungs.
+        why: Ne – paspaudus šiuos klavišus jis kaip tik įsijungs.
+      - text: Taip – šitaip patikrinsite garsą.
         why: Garso taip nepatikrinsite – tik įjungsite skaitytuvą.

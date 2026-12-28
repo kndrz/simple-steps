@@ -21,10 +21,10 @@ check:
         why: Nothing needs removing. One switch is enough.
   - question: This window opened. What do you click?
     image:
-      src: media/shared/newspanel/switch.svg
-      alt: 'The Settings window, with the pencil chosen on the left. On the right, rows; 1: the third one is ringed, with a four-square sign and a switch that is on.'
+      src: media/shared/newspanel/switch-plain.svg
+      alt: 'The Settings window, with the pencil chosen on the left. On the right, rows; the third one has a four-square sign and a switch that is on.'
     answers:
-      - text: The switch in the row marked 1.
+      - text: The switch in the row with the four-square sign.
         right: true
         why: It turns off the widgets, and the weather and the news are gone.
       - text: The drop-down list in the first row.
