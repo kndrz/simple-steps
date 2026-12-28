@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 366 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You need the clinic. At 10 o'clock the bar is low, at 5 in the afternoon it's tall. When do you go?
+    answers:
+      - text: At 10 o'clock.
+        right: true
+        why: Right. A low bar means fewer people.
+      - text: At 5 in the afternoon.
+        why: No. A tall bar means it's busiest then.
+      - text: Any time; it makes no difference.
+        why: It does. The bars show when it's busier.
+  - question: One bar is brighter than the others. What does it show?
+    answers:
+      - text: When the place closes.
+        why: No. The opening hours are under the name.
+      - text: How busy it is now.
+        right: true
+        why: Right. It tells you whether to go straight away.
+      - text: What the service costs.
+        why: No. The bars only show how many people there are.
+  - question: A small workshop's card has no bars. What do you do?
+    answers:
+      - text: Go any time, because it must be empty.
+        why: No. There are no bars when Google lacks the data.
+      - text: Delete the app and install it again.
+        why: It won't help. The bars just aren't shown for quiet places.
+      - text: Call and ask.
+        right: true
+        why: Right. A call tells you fastest.

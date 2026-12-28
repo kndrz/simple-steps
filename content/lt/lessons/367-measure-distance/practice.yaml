@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 367 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Norite sužinoti, kokio ilgio kabelio reikės nuo namo iki garažo. Ką darote žemėlapyje?
+    answers:
+      - text: Pažymiu namą ir pridedu tašką ant garažo.
+        right: true
+        why: Teisingai. Apačioje pamatysite atstumą metrais.
+      - text: Paspaudžiu maršruto mygtuką ir renkuosi automobilį.
+        why: Ne. Maršrutas eina keliais, o kabelis – tiesiai.
+      - text: Padidinu žemėlapį ir spėju iš akies.
+        why: Taip lengva suklysti. Geriau išmatuoti.
+  - question: Telefone pridėjote tašką ne ten. Ką darote?
+    answers:
+      - text: Uždarau programėlę ir pradedu iš naujo.
+        why: Galima, bet nereikia. Užtenka pašalinti paskutinį tašką.
+      - text: Paspaudžiu „Anuliuoti“.
+        right: true
+        why: Teisingai. Paskutinis taškas dings, kiti liks.
+      - text: Nieko – taško pašalinti neįmanoma.
+        why: Įmanoma. Tam ir yra „Anuliuoti“.
+  - question: Kur matysite visą išmatuotą atstumą?
+    answers:
+      - text: Paieškos laukelyje viršuje.
+        why: Ne. Atstumas rodomas apačioje.
+      - text: Atskiroje žinutėje telefone.
+        why: Ne. Atstumas rodomas tame pačiame ekrane, apačioje.
+      - text: Ekrano apačioje.
+        right: true
+        why: Teisingai. Pridėjus naują tašką, atstumas ten iškart pasikeičia.
