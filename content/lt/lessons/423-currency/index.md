@@ -34,7 +34,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Google“ paieškoje įrašykite kainą ir valiutos kodą, pavyzdžiui, 79 USD.
   - Rezultatų viršuje pamatysite sumą eurais.
-  - Paieška rodo kitą valiutą? Paspauskite jos pavadinimą ir pasirinkite reikiamą.
+  - Paieška rodo kitą valiutą? Paspauskite valiutos pavadinimą ir pasirinkite reikiamą.
   - Banko išraše suma gali būti šiek tiek didesnė – bankas taiko savo kursą ir mokestį.
 country:
   title: 'the money used in Lithuania: euros'
@@ -51,12 +51,12 @@ steps:
   - title: Įrašykite kainą
     kind: do
     open: {url: https://www.google.com, name: Google}
-    text: Kainą jūsų valiuta parodys „Google“ paieška.
+    text: „Google“ paieška parodys kainą jūsų valiuta.
     there: Įrašykite kainą ir kodą, pavyzdžiui, 79 USD (1). Viršuje matysite sumą jūsų valiuta (2).
     image:
       src: media/shared/currency/search.svg
       alt: 'Paieškos puslapis. 1 – viršuje apibrėžtas paieškos laukelis su įrašyta kaina. 2 – po juo, kortelėje su dviem eilutėmis, apibrėžta apatinė suma.'
-    tip: Paieška rodo kitą valiutą? Paspauskite jos pavadinimą ir sąraše pasirinkite savo.
+    tip: Paieška rodo kitą valiutą? Paspauskite valiutos pavadinimą ir sąraše pasirinkite savo.
   - title: Banko išraše suma bus kiek kitokia
     kind: read
     text: |

@@ -21,7 +21,7 @@ unverified: Choosing photos and files looks different from phone to phone; nobod
 order: 693
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "256a4ce392ee", practice: "6393530c88be"}
+translatedFrom: {lang: lt, source: "6496ced4edea", practice: "6393530c88be"}
 title: A website asks you to add a document? Choose the file or take a photo
 summary: A job, school or clinic website asks you to upload a document? The button only opens a choice; you choose the file, and it's sent with the whole form.
 minutes: 3

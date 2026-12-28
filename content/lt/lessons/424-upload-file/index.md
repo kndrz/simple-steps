@@ -21,7 +21,7 @@ unverified: "telefono nuotraukų ir failų pasirinkimas atrodo skirtingai; tikra
 order: 693
 group: internet
 reviewed: 2026-12-28
-title: Svetainė prašo pridėti dokumentą? Pasirinkite failą arba nufotografuokite
+title: Svetainė prašo pridėti dokumentą? Nufotografuokite jį arba pasirinkite failą
 summary: Darbo, mokyklos ar gydymo įstaigos svetainė prašo įkelti dokumentą? Mygtukas tik atidaro pasirinkimą – failą pasirenkate jūs, o išsiunčiate kartu su visa forma.
 minutes: 3
 recipe: how-to
@@ -39,7 +39,7 @@ steps:
   - title: Kur tas mygtukas
     kind: read
     text: |
-      Darbo skelbimas, mokykla ar poliklinika prašo pridėti dokumentą. Mygtukas vadinasi įvairiai: „Pasirinkti failą“, „Įkelti“, „Pridėti failą“, kartais tai tik sąvaržėlė. Paspaudus jį, dar niekas neišsiunčiama – pirma pasirinksite failą.
+      Darbo skelbime, mokykloje ar poliklinikoje prašoma pridėti dokumentą. Mygtukas vadinasi įvairiai: „Pasirinkti failą“, „Įkelti“, „Pridėti failą“, kartais tai tik sąvaržėlė. Paspaudus jį, dar nieko neišsiunčiama – pirma pasirinksite failą.
   - title: Pasirinkite failą
     kind: do
     only: [windows, mac, chromebook]

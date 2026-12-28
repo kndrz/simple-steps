@@ -25,8 +25,8 @@ unverified: "„Priverstinai sustabdyti“ ir „Gerai“ paimti iš „Samsung�
 order: 691
 group: device
 reviewed: 2026-12-28
-title: Programėlė užstringa ar pati užsidaro? Sutvarkykite per tris žingsnius
-summary: Neatsidaranti banko ar pokalbių programėlė nereiškia, kad sugedo telefonas. Dažniausiai padeda uždaryti ją iki galo, atnaujinti ir paleisti telefoną iš naujo.
+title: Programėlė užstringa ar pati užsidaro? Sutvarkykite ją per tris žingsnius
+summary: 'Neatsidaranti banko ar pokalbių programėlė nereiškia, kad sugedo telefonas. Dažniausiai padeda trys žingsniai: uždaryti ją iki galo, atnaujinti ir paleisti telefoną iš naujo.'
 minutes: 3
 recipe: how-to
 level: everyday
@@ -61,7 +61,7 @@ steps:
       alt: 'Du telefonai. 1 – kairėje, virš programėlės piktogramos atsidariusiame meniu, apibrėžtas „i“ ženklas apskritime. 2 – dešinėje, programėlės puslapio apačioje dešinėje, apibrėžtas mygtukas.'
       marked: [Priverstinai sustabdyti]
       unmarked: {Gerai: later}
-    tip: '„i“ ženklo nėra? Atidarykite nustatymus, skiltį „Programos“, ir sąraše raskite programėlę.'
+    tip: '„i“ ženklo nėra? Atidarykite nustatymus, tada skiltį „Programos“ ir sąraše raskite programėlę.'
   - title: Uždarykite programėlę
     kind: do
     only: [iphone]

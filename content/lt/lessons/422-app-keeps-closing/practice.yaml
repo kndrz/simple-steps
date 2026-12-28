@@ -9,7 +9,7 @@ check:
         why: Ne. Tai paskutinis žingsnis – teks iš naujo prisijungti.
       - text: Perku naują telefoną.
         why: Ne. Bėda dažniausiai ne telefone, o programėlėje.
-  - question: Uždarėte ir vėl atidarėte, bet programėlė vis tiek užsidaro. Kas toliau?
+  - question: Programėlę uždarėte ir vėl atidarėte, bet ji vis tiek užsidaro. Kas toliau?
     answers:
       - text: Atnaujinu ją parduotuvėje.
         right: true

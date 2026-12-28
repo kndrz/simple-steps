@@ -20,7 +20,7 @@ unverified: The Windows Settings words come from Microsoft's help page; nobody h
 order: 694
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "8d35b85259ce", practice: "d3214d21eb64"}
+translatedFrom: {lang: lt, source: "5c17899aaf5f", practice: "a81cc1d6f7f0"}
 title: Links open in the wrong browser? Make Chrome the default
 summary: You click a link in an email, and another browser opens, without your bookmarks and passwords? In Windows Settings, you'll make Chrome the default in a minute.
 minutes: 3

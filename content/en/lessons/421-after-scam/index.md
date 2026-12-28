@@ -21,7 +21,7 @@ status: published
 order: 690
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "2ecd1250de66", practice: "6f5d70219c82"}
+translatedFrom: {lang: lt, source: "ad6d7444a676", practice: "6f5d70219c82"}
 countryChecked: [short 4, step 4 tip]
 title: Paid scammers or told them a code? What to do straight away
 summary: Realised you've been scammed? Speed matters most. Call your bank first, then change your passwords and tell the police.

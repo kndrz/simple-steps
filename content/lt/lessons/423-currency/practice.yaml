@@ -18,12 +18,12 @@ check:
         why: Ne. „Google“ rodo dienos kursą, o bankas skaičiuoja savaip.
       - text: Pardavėjas pakėlė kainą.
         why: Greičiausiai ne. Skirtumą dažniausiai lemia banko kursas ir mokestis.
-  - question: 'Kavinėje užsienyje terminalas klausia, kokia valiuta mokėti: vietine ar jūsų. Kas dažniausiai pigiau?'
+  - question: 'Kavinėje užsienyje terminalas klausia, kokia valiuta mokėti: vietine ar jūsų. Kuria mokėti dažniausiai pigiau?'
     answers:
       - text: Vietine valiuta.
         right: true
         why: Teisingai. Perskaičiavimas terminale dažniausiai brangesnis.
-      - text: Jūsų valiuta – taip aiškiau.
+      - text: Savo valiuta – taip aiškiau.
         why: Aiškiau, bet dažniausiai brangiau – terminalas taiko savo kursą.
       - text: Nesvarbu – kaina ta pati.
         why: Ne. Terminalo kursas dažnai prastesnis nei banko.

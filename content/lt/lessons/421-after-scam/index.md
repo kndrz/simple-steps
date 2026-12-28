@@ -78,4 +78,4 @@ Kaip padaryti ekrano kopiją, rodo pamoka [„Padarykite ekrano kopiją“](less
 
 Slaptažodį pakeitėte? Apsaugokite paskyrą ir antru žingsniu – kaip, rodo pamoka [„Apsaugokite el. paštą telefonu“](lesson:80-two-step).
 
-Kodėl „pinigų grąžintojai“ – irgi sukčiai, paaiškina pamoka [„Žada grąžinti prarastus pinigus, jei sumokėsite? Tai antra apgaulė“](lesson:278-recovery-scam).
+Kodėl „pinigų grąžintojai“ – irgi sukčiai, paaiškinta pamokoje [„Žada grąžinti prarastus pinigus, jei sumokėsite? Tai antra apgaulė“](lesson:278-recovery-scam).

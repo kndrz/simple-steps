@@ -33,7 +33,7 @@ short:
   - Apačioje spustelėkite „Windows“ ženklą, tada **Parametrai**.
   - Kairėje pasirinkite **Programėlės**, tada **Numatytosios programėlės**.
   - Paieškoje įrašykite „Chrome“, spustelėkite „Google Chrome“, tada **Nustatyti numatytąją**.
-  - Dabar nuorodos iš laiškų ir programų atsidarys „Chrome“.
+  - Dabar nuorodos iš laiškų ir programų atsidarys „Chrome“ naršyklėje.
 steps:
   - title: Kodėl taip nutinka
     kind: read
@@ -59,7 +59,7 @@ steps:
   - title: Pasirinkite „Chrome“
     kind: do
     away: true
-    text: Paieškos laukelyje įrašykite „Chrome“ ir spustelėkite **Google Chrome** (1). Viršuje, šalia „Padaryti „Google Chrome“ numatytąja naršykle“, spustelėkite **Nustatyti numatytąją** (2).
+    text: Paieškos laukelyje įrašykite „Chrome“ ir spustelėkite **Google Chrome** (1). Viršuje, šalia užrašo „Padaryti „Google Chrome“ numatytąja naršykle“, spustelėkite **Nustatyti numatytąją** (2).
     image:
       src: media/shared/defaultbrowser/chrome.svg
       alt: 'Du langai. Kairėje paieškos laukelis su įrašytu žodžiu ir 1 – apibrėžta eilutė su apskrita piktograma. Dešinėje, viršuje, 2 – apibrėžtas mygtukas.'
@@ -68,8 +68,8 @@ steps:
   - title: Patikrinkite
     kind: read
     text: |
-      Paspauskite nuorodą laiške – ji atsidarys „Chrome“. Kitos naršyklės ištrinti nereikia.
+      Paspauskite nuorodą laiške – atsidarys „Chrome“. Kitos naršyklės ištrinti nereikia.
 ---
 Failas atsidaro ne ta programa? Padės pamoka [„Failas atsidaro ne ta programa? Pasirinkite tinkamą“](lesson:321-open-with).
 
-Svarbias svetaines „Chrome“ išsaugokite žymėse – kaip, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).
+Svarbias svetaines išsaugokite „Chrome“ žymėse – kaip, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).
