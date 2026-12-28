@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 364 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Interneto tiekėjas pakeitė modemą, o planšetė nebeprisijungia prie namų „Wi-Fi“. Ką darote?
+    answers:
+      - text: Liepiu planšetei pamiršti tinklą ir jungiuosi iš naujo.
+        right: true
+        why: Teisingai. Tada planšetė paprašys naujojo slaptažodžio.
+      - text: Laukiu kelias dienas, kol planšetė prisijungs pati.
+        why: Nesulauksite – ji vis bandys senąjį slaptažodį.
+      - text: Kelis kartus iš eilės išjungiu ir įjungiu modemą.
+        why: Nepadės – bėda ne modeme, o senajame slaptažodyje.
+  - question: Ką įrašysite, kai prisijungsite prie tinklo iš naujo?
+    answers:
+      - text: Telefono PIN kodą.
+        why: Ne. PIN kodas atrakina telefoną, o ne tinklą.
+      - text: Naująjį „Wi-Fi“ slaptažodį.
+        right: true
+        why: Teisingai. Senasis nebetinka.
+      - text: Senąjį slaptažodį dar kartą.
+        why: Ne. Jis jau pakeistas, todėl netiks.
+  - question: Paspaudėte „Pamiršti“. Ką telefonas pamiršo?
+    answers:
+      - text: Visas nuotraukas ir žinutes.
+        why: Ne. Nuotraukos, žinutės ir programėlės lieka.
+      - text: Visus kitus išsaugotus tinklus.
+        why: Ne. Pamirštamas tik tas vienas tinklas.
+      - text: Tik to tinklo išsaugotą slaptažodį.
+        right: true
+        why: Teisingai. Kitą kartą jį įrašysite iš naujo.
