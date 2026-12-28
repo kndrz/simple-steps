@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 326 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas pasidalijo įrašu apie apsemtą namą. Po juo – sąskaitos numeris. Ką darote?
+    image:
+      src: media/shared/fundraiser/shared.svg
+      alt: 'Socialinio tinklo įrašas telefone. Viršuje – draugo vardas ir pasidalijimo ženklas. Įraše – vandens apsemto namo nuotrauka, po ja – eilutė su kortelės ženklu ir ilgu numeriu.'
+    answers:
+      - text: Paskambinu draugui ir paklausiu, ar jis tuos žmones pažįsta.
+        right: true
+        why: Draugas galėjo pasidalyti nepatikrinęs. Be to, jo paskyrą galėjo užvaldyti sukčiai.
+      - text: Pervedu – draugas juk neapgaus.
+        why: Draugas gal ir neapgaus, bet įrašą galėjo sukurti kas nors kitas.
+      - text: Parašau sąskaitos savininkui ir paprašau įrodymų.
+        why: Sukčius atsiųs ir „įrodymų“ – nuotraukų, paimtų iš kitur.
+  - question: 'Įraše rašoma: „Liko tik dvi valandos, operacija jau rytoj!“ Ką tai rodo?'
+    answers:
+      - text: Skubinimas – dažnas sukčių ženklas.
+        right: true
+        why: Sukčiai skubina, kad nespėtumėte patikrinti.
+      - text: Reikia pervesti kuo greičiau.
+        why: Kaip tik ne. Pirma patikrinkite – tikra rinkliava dviejų valandų nelauks.
+      - text: Įrašas tikrai iš ligoninės.
+        why: Ligoninės pinigų į asmenines sąskaitas nerenka.
+  - question: Ieškojote pagal įrašo nuotrauką ir radote ją trijose svetainėse su skirtingais vardais. Ką tai reiškia?
+    answers:
+      - text: Nuotrauka paimta iš kitur – tai sukčiai.
+        right: true
+        why: Tikras žmogus neturi trijų vardų. Nieko neperveskite.
+      - text: Vaikui padeda daug žmonių.
+        why: Tada visur būtų tas pats vardas ir ta pati istorija.
+      - text: Svetainės dalijasi naujienomis.
+        why: Naujienos vardų nekeičia. Skirtingi vardai – sukčių ženklas.
