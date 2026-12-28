@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 370 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Norite šeimai parodyti koncertą iš „YouTube“ televizoriuje. Ką patikrinsite pirmiausia?
+    answers:
+      - text: Ar turite laidą telefonui prijungti.
+        why: Nereikia. Vaizdo įrašas perduodamas per „Wi-Fi“, be laido.
+      - text: Ar telefonas ir televizorius tame pačiame „Wi-Fi“.
+        right: true
+        why: Teisingai. Kitaip telefonas televizoriaus neras.
+      - text: Ar telefonas įkrautas iki galo.
+        why: Nebūtina. Telefonas tik pasako televizoriui, ką rodyti.
+  - question: Kol televizoriuje rodomas vaizdo įrašas, telefone gaunate žinutę. Ar ją pamatys visi?
+    answers:
+      - text: Taip, žinutė pasirodys televizoriuje.
+        why: Ne. Taip būna, kai rodote visą telefono ekraną.
+      - text: Taip, jei telefonas neužrakintas.
+        why: Ne. Perduodant telefono ekrano televizorius nerodo.
+      - text: Ne, televizorius rodo tik vaizdo įrašą.
+        right: true
+        why: Teisingai. Perduodamas tik vaizdo įrašas, ne telefono ekranas.
+  - question: Kiti nori žiūrėti per televizorių savo laidą. Kaip vaizdo įrašą grąžinti į telefoną?
+    answers:
+      - text: Spaudžiu perdavimo ženklą ir sąraše renkuosi telefoną.
+        right: true
+        why: Teisingai. Vaizdo įrašas grįš į telefoną.
+      - text: Ištraukiu televizoriaus laidą iš lizdo.
+        why: Nereikia. Užtenka perdavimo ženklo telefone.
+      - text: Ištrinu „YouTube“ programėlę.
+        why: Ne. Programėlė dar pravers.
