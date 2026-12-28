@@ -23,7 +23,7 @@ unverified: "The window's question isn't quoted; nobody has seen the Yes and No 
 order: 704
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "d8df213e4ca4", practice: "76c05ad02614"}
+translatedFrom: {lang: lt, source: "c1b03927d3e8", practice: "9916d7b9c430"}
 title: Windows asks permission for a program? Check that you started it yourself
 summary: When a program installs, the screen dims and Windows asks whether to allow it to make changes. Click “Yes” only if you've just started the program yourself.
 minutes: 3

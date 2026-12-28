@@ -17,8 +17,8 @@ status: published
 order: 702
 group: internet
 reviewed: 2026-12-28
-title: Svetainė prašo patvirtinti el. paštą? Paspauskite mygtuką jos laiške
-summary: Užsiregistravus, svetainė atsiunčia laišką su mygtuku ar kodu. Atidarykite el. paštą ir paspauskite mygtuką – taip svetainė sužinos, kad adresas tikrai jūsų.
+title: Svetainė prašo patvirtinti el. pašto adresą? Paspauskite mygtuką jos laiške
+summary: Užsiregistravę svetainėje, gausite laišką su mygtuku ar kodu. Atidarykite el. paštą ir paspauskite mygtuką – taip patvirtinsite, kad adresas tikrai jūsų.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -27,19 +27,19 @@ skills: {confirm-email: Patvirtinti el. pašto adresą}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Užsiregistravote, o svetainė prašo patvirtinti el. paštą? Ji jau atsiuntė jums laišką.
+  - Užsiregistravote, o svetainė prašo patvirtinti el. pašto adresą? Ji jau atsiuntė jums laišką.
   - Svetainės neuždarykite. Atidarykite el. paštą ir raskite naujausią tos svetainės laišką.
   - Paspauskite laiške esantį mygtuką arba įrašykite kodą svetainėje.
   - Laiško nėra? Palaukite minutę ir pažiūrėkite aplanke „Šlamštas“.
   - Patvirtinimo laiško neprašėte? Nieko nespauskite ir ištrinkite jį.
 steps:
-  - title: Ko laukia svetainė?
+  - title: Ko iš jūsų prašoma?
     kind: read
     text: |
-      Užsiregistravote parduotuvės ar poliklinikos svetainėje, o ji rašo: „Patvirtinkite el. pašto adresą.“ Ką darote?
+      Užsiregistravote parduotuvės ar poliklinikos svetainėje ir matote: „Patvirtinkite el. pašto adresą.“ Ką darote?
     compare:
       - text: Laukiu, kol svetainė atsinaujins
-        why: Nesulauksite. Svetainė laukia, kol paspausite mygtuką jos laiške.
+        why: Nesulauksite. Pirmiausia paspauskite mygtuką svetainės laiške.
         good: false
       - text: Atidarau el. paštą
         why: Tinka. Svetainė ten jau atsiuntė laišką.
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/confirmemail/button.svg
       alt: 'Du telefonai. 1 – atidaryto laiško viduryje apibrėžtas didelis spalvotas mygtukas. 2 – kitame telefone, svetainėje, apibrėžta žalia varnelė.'
-    tip: Laiške ne mygtukas, o skaičių kodas? Įrašykite jį svetainėje, kurią palikote atidarytą.
+    tip: Laiške ne mygtukas, o skaitmenų kodas? Įrašykite jį svetainėje, kurią palikote atidarytą.
   - title: Mygtukas veikia neilgai
     kind: read
     text: |

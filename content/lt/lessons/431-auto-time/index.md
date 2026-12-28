@@ -36,7 +36,7 @@ platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „data“ ir pasirinkite datos ir laiko nustatymus.
   - Įjunkite jungiklį „Automatiniai data ir laikas“.
-  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Data ir laikas**. Įjunkite „Nustatyti automatiškai“.
+  - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Data ir laikas**. Įjunkite jungiklį „Nustatyti automatiškai“.
   - Laikas vis tiek neteisingas? Prisijunkite prie interneto ir paleiskite telefoną iš naujo.
 steps:
   - title: Kodėl laikas svarbus
@@ -44,7 +44,7 @@ steps:
     text: |
       Telefono laikrodis skuba arba atsilieka. Dėl to žadintuvas suskamba ne laiku, priminimai vėluoja, o kai kurios svetainės ir banko programėlės gali neatsidaryti. Ką darote?
     compare:
-      - text: Laiką nusistatau pats
+      - text: Nustatau teisingą laiką
         why: Veiks, bet persukus laikrodžius vėl teks taisyti.
         good: false
       - text: Įjungiu automatinį laiką

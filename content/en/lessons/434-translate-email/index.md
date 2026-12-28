@@ -19,7 +19,7 @@ unverified: "“Translate message” comes from Gmail's help for computers and A
 order: 703
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "b36885fb7435", practice: "662b30626e3a"}
+translatedFrom: {lang: lt, source: "b36885fb7435", practice: "928cc79393a0"}
 title: An email in another language? Gmail translates it
 summary: Gmail translates an email from a shop or an employer abroad into your language in two presses. The translation appears in the same email.
 minutes: 2

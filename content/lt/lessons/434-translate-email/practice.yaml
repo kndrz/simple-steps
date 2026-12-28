@@ -17,12 +17,12 @@ check:
       - text: Tikiu vertimu – jis visada tikslus.
         why: Ne. Vertimas kartais klysta.
       - text: Iškart sumoku, kad nevėluočiau.
-        why: Ne. Pirmiau įsitikinkite, kiek tikrai reikia mokėti.
-  - question: Išverstas laiškas iš nepažįstamo siuntėjo žada prizą, jei sumokėsite mokestį. Ką darote?
+        why: Ne. Pirmiau pasitikrinkite, kiek tikrai reikia mokėti.
+  - question: Išverstame nepažįstamo siuntėjo laiške žadamas prizas, jei sumokėsite mokestį. Ką darote?
     answers:
       - text: Nieko nemoku – tai sukčiai.
         right: true
-        why: Teisingai. Tikras prizas mokesčio neprašo.
+        why: Teisingai. Už tikrą prizą mokėti nereikia.
       - text: Sumoku – juk laiškas išverstas.
         why: Ne. Vertimas laiško tikru nepadaro.
       - text: Atsakau ir paprašau daugiau informacijos.

@@ -50,7 +50,7 @@ steps:
       Nieko nediegiate, o ekranas staiga patamsėja ir „Windows“ klausia leidimo nežinomai programai. Ką darote?
     compare:
       - text: Spustelėju „Taip“, kad langas dingtų
-        why: Ne. Taip galite įsileisti kenkėjišką programą.
+        why: Ne. Šitaip galite įsileisti kenkėjišką programą.
         good: false
       - text: Spustelėju „Ne“
         why: Tinka. Neleiskite to, ko nepaleidote patys.
@@ -63,7 +63,7 @@ steps:
       src: media/shared/allowchanges/answer.svg
       alt: 'Padidintas langas. 1 – viršuje apibrėžta eilutė su programos ženklu ir pavadinimu. Apačioje 2 – apibrėžtas kairysis mygtukas, 3 – apibrėžtas dešinysis mygtukas.'
       marked: [Taip, Ne]
-    tip: Lango viršus geltonas? Tai reiškia, kad „Windows“ nežino, kas programą sukūrė. Spustelėkite „Taip“ tik tada, kai tikrai žinote, iš kur ją gavote.
+    tip: Lango viršus geltonas? Tai reiškia, kad programos kūrėjas nežinomas. Spustelėkite „Taip“ tik tada, kai tikrai žinote, iš kur ją gavote.
   - title: Kai liepia kitas
     kind: read
     text: |

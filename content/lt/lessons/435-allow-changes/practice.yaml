@@ -7,7 +7,7 @@ check:
         why: Teisingai. Tai programa, kurią paleidote patys.
       - text: Išjungiu kompiuterį.
         why: Nereikia. Tai įprastas „Windows“ klausimas.
-      - text: Spustelėju „Ne“ – taip saugiau.
+      - text: Spustelėju „Ne“ – šitaip saugiau.
         why: Tada programa neįsidiegs, nors ją paleidote patys.
   - question: Žiūrite filmą, nieko nediegiate, o „Windows“ staiga klausia leidimo nežinomai programai. Ką darote?
     answers:
@@ -15,9 +15,9 @@ check:
         right: true
         why: Teisingai. Neleiskite to, ko nepaleidote patys.
       - text: Spustelėju „Taip“, kad netrukdytų.
-        why: Ne. Taip galite įsileisti kenkėjišką programą.
+        why: Ne. Šitaip galite įsileisti kenkėjišką programą.
       - text: Palieku langą ir žiūriu toliau.
-        why: Nepavyks – kol neatsakysite, kompiuteris lauks. Spustelėkite „Ne“.
+        why: Nepavyks – kol neatsakysite, nieko kito spustelėti negalėsite. Spustelėkite „Ne“.
   - question: 'Skambina „Microsoft“ darbuotojas: liepia atsisiųsti programą ir lange spustelėti „Taip“. Ką darote?'
     answers:
       - text: Padedu ragelį.

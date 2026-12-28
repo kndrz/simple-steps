@@ -1,14 +1,14 @@
 # „Pasitikrinkite“ 433 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: 'Užsiregistravote internetinėje parduotuvėje, o ji rašo: „Išsiuntėme jums laišką.“ Ką darote?'
+  - question: 'Užsiregistravote internetinėje parduotuvėje, o joje rašoma: „Išsiuntėme jums laišką.“ Ką darote?'
     answers:
       - text: Atidarau el. paštą ir paspaudžiu mygtuką laiške.
         right: true
-        why: Teisingai. Tada parduotuvė žinos, kad adresas jūsų.
+        why: Teisingai. Taip patvirtinsite, kad adresas jūsų.
       - text: Registruojuosi dar kartą.
         why: Nereikia. Laiškas jau laukia el. pašte.
       - text: Uždarau svetainę ir laukiu skambučio.
-        why: Ne. Svetainė laukia, kol patvirtinsite adresą.
+        why: Ne. Pirmiausia reikia patvirtinti adresą.
   - question: Laiško nėra jau dešimt minučių. Kur jo ieškote?
     answers:
       - text: Aplanke „Šlamštas“.

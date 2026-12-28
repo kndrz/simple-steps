@@ -21,7 +21,7 @@ unverified: "The Android switch's name comes from Google's help page and may dif
 order: 700
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "891667ed2573", practice: "7356c6290817"}
+translatedFrom: {lang: lt, source: "b92762dae607", practice: "7356c6290817"}
 title: The phone shows the wrong time? Turn on automatic time
 summary: Alarms ring at the wrong time and some websites won't open? Turn on automatic time, and the phone always shows the right time, even when the clocks change.
 minutes: 2

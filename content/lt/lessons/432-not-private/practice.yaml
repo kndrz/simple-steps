@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 432 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Norite pirkti el. parduotuvėje, o naršyklė rašo „Jūsų ryšys nėra privatus“. Ką darote?
+  - question: Norite pirkti internetinėje parduotuvėje, o naršyklė rašo „Jūsų ryšys nėra privatus“. Ką darote?
     answers:
       - text: Grįžtu ir kortelės duomenų neįrašau.
         right: true
