@@ -1,0 +1,33 @@
+# Check yourself for lesson 464 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Your sister sent an email with a photo, and you downloaded it. Where do you look for it?
+    answers:
+      - text: In the Downloads folder.
+        right: true
+        why: That's where every downloaded file goes.
+      - text: In the Bin.
+        why: Only what you deleted goes there.
+      - text: On the screen background.
+        why: It only appears there once you set it.
+  - question: You found the photo on a Windows computer. How do you make it the screen background?
+    answers:
+      - text: Right-click it › “Set as desktop background”.
+        right: true
+        why: The photo appears on the screen background at once.
+      - text: Double-click it with the left button and wait.
+        why: That only opens the photo to view it.
+      - text: Drag it to the Bin and back.
+        why: That would only delete the photo and bring it back.
+  - question: Your photo is now the screen background, as in the picture. When will you see it?
+    image:
+      src: media/shared/deskphoto/done.svg
+      alt: 'A laptop screen, filled by a photo of hills and the sun.'
+    answers:
+      - text: Whenever no windows are open.
+        right: true
+        why: Windows cover it. Close or shrink them, and the photo shows again.
+      - text: Only when you turn on the computer.
+        why: It stays in the background all the time. Windows just cover it.
+      - text: Only in the Downloads folder.
+        why: That's where the file is. The background shows the photo all the time.
