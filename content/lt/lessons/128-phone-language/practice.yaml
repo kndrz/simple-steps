@@ -16,7 +16,7 @@ check:
         right: true
         why: Kiekvienos kalbos pavadinimas sąraše parašytas ta kalba, todėl ją rasite.
       - text: Ji visada pirma sąraše.
-        why: Ne, kalbos surikiuotos, o pirma dažnai būna dabartinė. Ieškokite žodžio „Lietuvių“.
+        why: Kalbos surikiuotos, o pirma dažnai būna dabartinė. Ieškokite žodžio „Lietuvių“.
       - text: Pažymėta vėliavėle.
         why: Vėliavėlių paprastai nėra. Ieškokite žodžio „Lietuvių“.
   - question: Pakeitėte kalbą, bet viena programėlė liko angliška. Ką tai reiškia?

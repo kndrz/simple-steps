@@ -15,7 +15,7 @@ status: published
 order: 736
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "46cd18640e76", practice: "44c24c90fd3b"}
+translatedFrom: {lang: lt, source: "46cd18640e76", practice: "10706ded3009"}
 title: iPhone photos won't open on the computer? Choose the compatible format on the phone
 summary: Copied iPhone photos won't open on the computer, and their names end in .HEIC? On the phone, choose the most compatible format; new photos will open on any computer.
 minutes: 3

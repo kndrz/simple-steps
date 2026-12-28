@@ -6,24 +6,24 @@ check:
         right: true
         why: Restart the phone, and it comes back.
       - text: A virus deleted it.
-        why: No. In safe mode, the apps you installed are only switched off.
+        why: In safe mode, the apps you installed are only switched off.
       - text: The bank closed it.
-        why: No. The bank has nothing to do with it; the phone is in safe mode.
+        why: The bank has nothing to do with it; the phone is in safe mode.
   - question: You restarted the phone, the label has gone, but the internet doesn't work. There's a plane at the top. What do you do?
     answers:
       - text: I turn off airplane mode.
         right: true
         why: Safe mode sometimes turns it on.
       - text: I restart the phone once more.
-        why: No. While airplane mode is on, there's no internet.
+        why: While airplane mode is on, there's no internet.
       - text: I call my internet provider.
-        why: No. Just turn off airplane mode.
+        why: Just turn off airplane mode.
   - question: The phone keeps starting in safe mode. What do you do?
     answers:
       - text: I take off the case and restart the phone.
         right: true
         why: The case may be pressing the volume button.
       - text: I delete all my apps.
-        why: No. Take off the case first; it may be pressing a button.
+        why: Take off the case first; it may be pressing a button.
       - text: I reset the phone to factory settings.
-        why: No. That erases everything. Take off the case first.
+        why: That erases everything. Take off the case first.

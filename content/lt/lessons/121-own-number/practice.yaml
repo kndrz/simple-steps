@@ -7,7 +7,7 @@ check:
         why: Ten kitų žmonių numeriai, ne jūsų.
       - text: Telefono nustatymuose.
         right: true
-        why: Taip. „Android“ telefone paspauskite „Apie telefoną“, „iPhone“ – „Programos“, tada „Telefonas“.
+        why: „Android“ telefone paspauskite „Apie telefoną“, „iPhone“ – „Programos“, tada „Telefonas“.
       - text: Ant telefono dėžutės lipduko.
         why: Ten paties telefono kodas (IMEI), ne numeris skambučiams.
   - question: Nustatymuose, kur turėtų būti numeris, tuščia – kaip paveikslėlyje. Ką darote?
@@ -21,12 +21,12 @@ check:
         why: Ten jo nėra. Paprasčiau paskambinti artimam žmogui.
       - text: Paskambinu artimam žmogui.
         right: true
-        why: Taip. Jo telefone bus matyti jūsų numeris – tegul perskaito.
+        why: Jo telefone bus matyti jūsų numeris – tegul perskaito.
   - question: 'Skambina nepažįstamasis: „Pasakykite savo numerį ir kodą, kurį ką tik gavote žinute.“ Ką darote?'
     answers:
       - text: Baigiu pokalbį.
         right: true
-        why: Taip. Numeris – ne paslaptis, bet kodas iš žinutės skirtas tik jums.
+        why: Numeris – ne paslaptis, bet kodas iš žinutės skirtas tik jums.
       - text: Pasakau abu – numeris juk ne paslaptis.
         why: Numeris – ne, bet kodas – taip. Turint kodą, galima prisijungti prie jūsų paskyrų.
       - text: Pasakau tik kodą, numerio – ne.

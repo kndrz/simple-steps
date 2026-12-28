@@ -19,9 +19,9 @@ check:
         right: true
         why: That's how the app and its partners earn.
       - text: To make the phone faster.
-        why: No. Tracking doesn't speed up the phone.
+        why: Tracking doesn't speed up the phone.
       - text: To protect you from viruses.
-        why: No. Tracking is for ads.
+        why: Tracking is for ads.
   - question: You're tired of every new app asking the same thing. What do you do?
     answers:
       - text: I switch off the questions in Tracking.

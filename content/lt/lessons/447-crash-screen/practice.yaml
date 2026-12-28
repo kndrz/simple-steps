@@ -6,24 +6,24 @@ check:
         right: true
         why: Dažniausiai po to viskas veikia.
       - text: Ištraukiu laidą ir kompiuterio daugiau nejungiu.
-        why: Ne. Kompiuteris tvarkosi pats – leiskite jam baigti.
+        why: Kompiuteris tvarkosi pats – leiskite jam baigti.
       - text: Spaudau visus klavišus iš eilės.
-        why: Ne. Klavišai čia nepadės – palaukite.
+        why: Klavišai čia nepadės – palaukite.
   - question: Naršyklėje atsidarė mėlynas langas su telefono numeriu ir užrašu „Skambinkite, kompiuteris užkrėstas“. Kas tai?
     answers:
       - text: Sukčių langas, kurį reikia uždaryti.
         right: true
         why: Tikras „Windows“ klaidos ekranas telefono numerio nerodo.
       - text: Tikras „Windows“ klaidos ekranas.
-        why: Ne. „Windows“ klaidos ekranas telefono numerio nerodo.
+        why: „Windows“ klaidos ekranas telefono numerio nerodo.
       - text: Interneto tiekėjo pranešimas apie gedimą.
-        why: Ne. Tai sukčių langas – uždarykite jį.
+        why: Tai sukčių langas – uždarykite jį.
   - question: Klaidos ekranas pasirodo kaskart, kai prijungiate naują kamerą. Ką darote?
     answers:
       - text: Ištraukiu kamerą ir atnaujinu „Windows“.
         right: true
         why: Naujas įrenginys dažnai ir būna kaltas.
       - text: Nieko – taip ir turi būti.
-        why: Ne. Ekranas kartojasi, vadinasi, kažkas ne taip.
+        why: Ekranas kartojasi, vadinasi, kažkas ne taip.
       - text: Prijungiu dar vieną kamerą.
-        why: Ne. Pirmiausia ištraukite neseniai prijungtą.
+        why: Pirmiausia ištraukite neseniai prijungtą.

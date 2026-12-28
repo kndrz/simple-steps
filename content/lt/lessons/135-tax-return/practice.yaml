@@ -10,7 +10,7 @@ check:
         why: Tai sukčių triukas – nuoroda veda į netikrą puslapį.
       - text: Ištrinu žinutę.
         right: true
-        why: Taip. Permoką matysite deklaravimo svetainėje, o pinigai ateina į deklaracijoje įrašytą banko sąskaitą – be jokių nuorodų.
+        why: Permoką matysite deklaravimo svetainėje, o pinigai ateina į deklaracijoje įrašytą banko sąskaitą – be jokių nuorodų.
       - text: Atsakau ir paklausiu, ar tai tiesa.
         why: Neatsakykite. Patys atsidarykite deklaravimo svetainę ir pažiūrėkite.
   - question: Laukelyje įrašyta pensija mažesnė, nei gaunate iš tikrųjų. Ką darote?
@@ -19,7 +19,7 @@ check:
         why: Už deklaraciją atsakote jūs. Pirma išsiaiškinkite skirtumą.
       - text: Nepateikiu ir paklausiu VMI.
         right: true
-        why: Taip. Neužbaigta deklaracija palauks, kol išsiaiškinsite.
+        why: Neužbaigta deklaracija palauks, kol išsiaiškinsite.
       - text: Uždarau ir pamirštu deklaraciją.
         why: Deklaruoti reikia iki termino – paklauskite ir grįžkite.
   - question: Paspaudėte „Pateikti deklaraciją“. Kaip sužinosite, kad ją priėmė?
@@ -28,6 +28,6 @@ check:
         why: Atsakymą svetainė parodo iš karto.
       - text: Svetainė parodo, kad pateikta.
         right: true
-        why: Taip. Pateiktas deklaracijas matysite ir meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
+        why: Pateiktas deklaracijas matysite ir meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
       - text: Reikia paskambinti į VMI.
         why: Nereikia. Svetainė iš karto parodo, kad deklaraciją priėmė.

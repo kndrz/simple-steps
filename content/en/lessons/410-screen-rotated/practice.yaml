@@ -19,7 +19,7 @@ check:
         right: true
         why: Changes you don't confirm are undone after a few seconds, so agree.
       - text: The new one stays.
-        why: No. The computer doesn't keep changes you didn't confirm.
+        why: The computer doesn't keep changes you didn't confirm.
       - text: The computer shuts down.
         why: It won't shut down. It only puts back the old orientation.
   - question: The Chromebook picture turned on its side. Which keys do you press?

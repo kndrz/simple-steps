@@ -16,18 +16,18 @@ check:
   - question: On a news site, a window pops up, “Your browser is out of date”, with a “Download” button. What do you do?
     answers:
       - text: I download it; the browser needs updating, after all.
-        why: No. That's how viruses spread. Chrome updates itself.
+        why: That's how viruses spread. Chrome updates itself.
       - text: I close the window and download nothing.
         right: true
         why: A real update is only the button next to the three dots.
       - text: I click “Download” but don't open the file.
-        why: No. Don't download anything – Chrome never asks you to get updates from websites.
+        why: Don't download anything – Chrome never asks you to get updates from websites.
   - question: You clicked “Relaunch to update”. What happens to your open tabs?
     answers:
       - text: They're gone for good.
-        why: No. Chrome opens them again.
+        why: Chrome opens them again.
       - text: They soon open again.
         right: true
         why: Only Incognito windows don't open again.
       - text: They open on another computer.
-        why: No. They open right here.
+        why: They open right here.

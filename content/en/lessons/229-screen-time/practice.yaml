@@ -5,7 +5,7 @@ check:
     answers:
       - text: That is how long you used the phone today.
         right: true
-        why: Yes, and videos took most of it. What to do about it is up to you.
+        why: Videos took most of it. What to do about it is up to you.
       - text: The phone is broken and counts too much.
         why: It isn't broken. It counts the time the screen is on and you use apps.
       - text: From now on, the phone will limit videos by itself.
@@ -14,7 +14,7 @@ check:
     answers:
       - text: No, it is how long you use the phone.
         right: true
-        why: Yes. When the screen goes dark is another setting (lesson 91).
+        why: When the screen goes dark is another setting (lesson 91).
       - text: Yes, it is the same thing.
         why: It is not the same. Screen time counts how long you use the phone.
       - text: No, it is how long the battery takes to charge.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: I look at which apps took the time.
         right: true
-        why: Yes. The list shows where the time went. What to change is your decision.
+        why: The list shows where the time went. What to change is your decision.
       - text: I delete all my apps.
         why: No need. First look at which apps took the time.
       - text: Nothing. That number isn't real anyway.

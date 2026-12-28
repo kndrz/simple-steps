@@ -7,7 +7,7 @@ check:
         why: No need. Other websites work, so the internet is there.
       - text: I wait and try again later.
         right: true
-        why: Yes. Most likely only that one website has trouble.
+        why: Most likely only that one website has trouble.
       - text: I call the internet provider.
         why: Too soon. Your internet works, because other websites open.
   - question: The internet is gone on the computer and the tablet. Websites open on the phone, but at the top it shows “4G”, not the Wi-Fi sign. What does that mean?
@@ -18,7 +18,7 @@ check:
         why: “4G” shows that the phone is using mobile data.
       - text: The internet is down in the whole home.
         right: true
-        why: Yes. The phone uses mobile data, so it doesn't need the internet at home.
+        why: The phone uses mobile data, so it doesn't need the internet at home.
   - question: The router's lights are on, but nothing works anywhere. A neighbour suggests pressing the “Reset” hole with a paper clip. What do you do?
     image:
       src: media/shared/internet/router-check.svg
@@ -26,7 +26,7 @@ check:
     answers:
       - text: I unplug the router, wait and plug it in again.
         right: true
-        why: Yes. The router starts again and keeps its settings.
+        why: The router starts again and keeps its settings.
       - text: I press it. It's the same as a restart.
         why: It isn't. “Reset” erases the router's settings, the Wi-Fi name and password too.
       - text: I press it, but only very briefly.

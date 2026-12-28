@@ -6,24 +6,24 @@ check:
         right: true
         why: Paleiskite telefoną iš naujo – ji grįš.
       - text: Ją ištrynė virusas.
-        why: Ne. Saugiuoju režimu jūsų įdiegtos programėlės tik išjungiamos.
+        why: Saugiuoju režimu jūsų įdiegtos programėlės tik išjungiamos.
       - text: Ją uždarė bankas.
-        why: Ne. Bankas čia niekuo dėtas – telefonas veikia saugiuoju režimu.
+        why: Bankas čia niekuo dėtas – telefonas veikia saugiuoju režimu.
   - question: Paleidote telefoną iš naujo, užrašo nebėra, bet neveikia internetas. Viršuje matyti lėktuvas. Ką darote?
     answers:
       - text: Išjungiu lėktuvo režimą.
         right: true
         why: Saugusis režimas kartais jį įjungia.
       - text: Dar kartą paleidžiu telefoną iš naujo.
-        why: Ne. Kol įjungtas lėktuvo režimas, interneto nebus.
+        why: Kol įjungtas lėktuvo režimas, interneto nebus.
       - text: Skambinu interneto tiekėjui.
-        why: Ne. Užtenka išjungti lėktuvo režimą.
+        why: Užtenka išjungti lėktuvo režimą.
   - question: Telefonas kaskart vėl pasileidžia saugiuoju režimu. Ką darote?
     answers:
       - text: Nuimu dėklą ir paleidžiu telefoną iš naujo.
         right: true
         why: Dėklas gali spausti garsumo mygtuką.
       - text: Ištrinu visas programėles.
-        why: Ne. Pirmiausia nuimkite dėklą – jis gali spausti mygtuką.
+        why: Pirmiausia nuimkite dėklą – jis gali spausti mygtuką.
       - text: Atkuriu gamyklinius nustatymus.
-        why: Ne. Taip ištrinsite viską. Pirmiausia nuimkite dėklą.
+        why: Taip ištrinsite viską. Pirmiausia nuimkite dėklą.

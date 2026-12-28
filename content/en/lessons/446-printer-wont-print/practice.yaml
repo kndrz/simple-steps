@@ -6,24 +6,24 @@ check:
         right: true
         why: That's often the whole problem.
       - text: I click “Print” five more times.
-        why: No. All five pages wait in the queue and may come out at once later.
+        why: All five pages wait in the queue and may come out at once later.
       - text: I buy a new printer straight away.
-        why: No. Restarting the printer is usually enough.
+        why: Restarting the printer is usually enough.
   - question: You've pulled the printer's plug out of the socket. How long do you wait before plugging it back in?
     answers:
       - text: About 30 seconds.
         right: true
         why: Then turn the printer on.
       - text: A whole day, so it cools down well.
-        why: No. Half a minute is enough.
+        why: Half a minute is enough.
       - text: Not at all; I plug it in at once.
-        why: No. Wait about 30 seconds, so the printer really turns off.
+        why: Wait about 30 seconds, so the printer really turns off.
   - question: Three old documents are waiting in the print queue, and the printer is silent. What do you do?
     answers:
       - text: I cancel them all and print again.
         right: true
         why: Stuck jobs stop new ones from printing.
       - text: I wait until they print by themselves.
-        why: No. Stuck jobs won't move by themselves.
+        why: Stuck jobs won't move by themselves.
       - text: I send the same document again.
-        why: No. It will just join the end of the queue.
+        why: It will just join the end of the queue.

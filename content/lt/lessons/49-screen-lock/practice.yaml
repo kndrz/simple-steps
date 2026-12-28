@@ -13,14 +13,14 @@ check:
         why: Kaimynai ir draugai juos žino. Rinkitės skaitmenis, kurių su jumis niekas nesusies.
       - text: Šeši atsitiktiniai skaitmenys.
         right: true
-        why: Taip. Užsirašykite juos ant lapelio ir laikykite namuose. Lengva jums, sunku kitiems.
+        why: Užsirašykite juos ant lapelio ir laikykite namuose. Lengva jums, sunku kitiems.
   - question: Kur geriausia laikyti užrašytą kodą?
     answers:
       - text: Ant lapelio telefono dėkle.
         why: Pametus telefoną, kodas būtų kartu su juo.
       - text: Namuose, saugioje vietoje.
         right: true
-        why: Taip. Pamiršę rasite, o radęs telefoną žmogus jo nematys.
+        why: Pamiršę rasite, o radęs telefoną žmogus jo nematys.
       - text: Žinutėje sau tame pačiame telefone.
         why: Užrakintame telefone jos neperskaitysite, kai kodą pamiršite.
   - question: Draugas prašo jūsų telefono kodo, „kad galėtų pažiūrėti nuotraukas“. Ką darote?
@@ -29,6 +29,6 @@ check:
         why: Kodas – kaip namų raktas. Geriau patys atrakinkite ir parodykite.
       - text: Atrakinu telefoną ir parodau nuotraukas.
         right: true
-        why: Taip. Nuotraukas pamatys, o kodas liks jūsų.
+        why: Nuotraukas pamatys, o kodas liks jūsų.
       - text: Išjungiu kodą, kad nereikėtų jo sakyti.
         why: Tada telefonas liktų neapsaugotas. Atrakinkite patys.

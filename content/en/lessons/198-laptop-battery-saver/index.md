@@ -15,7 +15,7 @@
 # Pictures: drawings without words (media/shared/computer-battery/).
 id: 198-laptop-battery-saver
 status: published
-translatedFrom: {lang: lt, source: "5746c791fd9f", practice: "5437d370f2ad"}
+translatedFrom: {lang: lt, source: "5746c791fd9f", practice: "a9f6180df83a"}
 order: 456
 group: device
 reviewed: 2026-12-27

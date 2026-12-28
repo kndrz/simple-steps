@@ -4,7 +4,7 @@ check:
   - question: 'You get an email: “Music subscription suspended, payment failed”, with an “Update” button. What do you do?'
     answers:
       - text: I press the button; I listen to music every day.
-        why: No. The button may lead to a fake page.
+        why: The button may lead to a fake page.
       - text: I open the music app and check my account.
         right: true
         why: You see the real state of the payment there.
@@ -19,15 +19,15 @@ check:
         right: true
         why: The message was fake.
       - text: I press the link anyway and enter my card details.
-        why: No. The page is fake, and the service works anyway.
+        why: The page is fake, and the service works anyway.
       - text: I cancel the subscription, to be safe.
         why: No need. The service works; the message is the scammers'.
   - question: You entered your card number on the page, and your bank sent a code to confirm a payment. What do you do?
     answers:
       - text: I enter the code; the page asks for it.
-        why: No. The code would confirm the scammers' payment.
+        why: The code would confirm the scammers' payment.
       - text: I don't enter it, and I call my bank.
         right: true
         why: Ask them to block the card.
       - text: I wait; maybe nothing will happen.
-        why: No. The scammers already have your card details. Call your bank.
+        why: The scammers already have your card details. Call your bank.

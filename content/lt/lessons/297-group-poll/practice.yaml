@@ -28,6 +28,6 @@ check:
         right: true
         why: Kas ką pasirinko, gali pažiūrėti kiekvienas grupės narys.
       - text: Ne – apklausa slapta.
-        why: Ne, balsus mato visi grupėje.
+        why: Balsus mato visi grupėje.
       - text: Mato tik tas, kas ją sukūrė.
         why: Ne tik – mato visi grupės nariai.

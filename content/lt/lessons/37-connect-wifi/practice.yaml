@@ -6,7 +6,7 @@ check:
     answers:
       - text: Paprašau pavadinimo ir slaptažodžio, tada renkuosi tinklą.
         right: true
-        why: Taip. Šeimininkai žino abu arba jie parašyti ant interneto dėžutės.
+        why: Šeimininkai žino abu arba jie parašyti ant interneto dėžutės.
       - text: Pasirenku bet kurį tinklą be spynos ženklo.
         why: Tai gali būti kaimynų ar parduotuvės tinklas. Paklauskite, kuris yra draugo.
       - text: Slaptažodį įrašau į interneto naršyklę.
@@ -28,4 +28,4 @@ check:
         why: Nereikia. Viskas jau nustatyta.
       - text: Nieko, telefonas prisijungs pats.
         right: true
-        why: Taip. Prie žinomo tinklo telefonas prisijungia pats.
+        why: Prie žinomo tinklo telefonas prisijungia pats.

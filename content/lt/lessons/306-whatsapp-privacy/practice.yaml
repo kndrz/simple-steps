@@ -21,13 +21,13 @@ check:
       - text: Taip, kaip ir anksčiau.
         why: Paslėpę savo laiką, nematysite ir kitų.
       - text: Tik grupėse.
-        why: Ne, nematysite niekur.
+        why: Nematysite niekur.
   - question: Ar „Mano kontaktai“ paslepia nuotrauką ir nuo draugų?
     answers:
       - text: Ne – jei jų numeriai įrašyti, jie mato.
         right: true
         why: „Mano kontaktai“ – žmonės, kurių numeriai įrašyti jūsų telefone.
       - text: Taip – nematys niekas.
-        why: Ne, tai būtų „Niekas“. Kontaktai nuotrauką mato.
+        why: Tai būtų „Niekas“. Kontaktai nuotrauką mato.
       - text: Mato tik tie, kurie turi „iPhone“.
         why: Telefonas neturi reikšmės. Mato visi jūsų kontaktai.

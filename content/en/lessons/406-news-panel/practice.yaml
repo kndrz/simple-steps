@@ -7,7 +7,7 @@ check:
         right: true
         why: It's part of Windows, not a virus. You can turn it off.
       - text: A virus that has taken over the computer.
-        why: No. It's a normal part of Windows 11.
+        why: It's a normal part of Windows 11.
       - text: An important message from the bank.
         why: Banks don't write like this. It's only news and ads.
   - question: Where do you turn off the news panel?

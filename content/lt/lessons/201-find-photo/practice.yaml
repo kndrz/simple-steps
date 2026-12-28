@@ -7,14 +7,14 @@ check:
         why: Kam nuotraukos reikia, joje nematyti. Rašykite, kas joje yra.
       - text: „Dviratis“
         right: true
-        why: Taip. Dviratis matyti nuotraukoje, todėl tai gera užuomina.
+        why: Dviratis matyti nuotraukoje, todėl tai gera užuomina.
       - text: „Labai sena nuotrauka“
         why: „Sena“ gali būti bet kuri. Geriau įrašykite metus arba daiktą.
   - question: Paieška pagal žodį „tortas“ nieko nerado, bet prisimenate, kad gimtadienis buvo gegužę. Ką darote?
     answers:
       - text: Įrašau „gegužė“.
         right: true
-        why: Taip. Mėnuo – kita užuomina. Jei nerastumėte ir taip, liktų slinkti iki gegužės.
+        why: Mėnuo – kita užuomina. Jei nerastumėte ir taip, liktų slinkti iki gegužės.
       - text: Nusprendžiu, kad nuotrauka ištrinta.
         why: Nebūtinai. Paieška galėjo nesuprasti žodžio. Pirma pabandykite mėnesį.
       - text: Dar kelis kartus įrašau „tortas“.
@@ -30,4 +30,4 @@ check:
         why: Ištrintos nuotraukos dingtų iš telefono, o ne tik iš paieškos.
       - text: Vietoj „paplūdimys“ įrašau „Nida“.
         right: true
-        why: Taip. Tada liks Nidoje darytos nuotraukos, o kitų paplūdimių nebus.
+        why: Tada liks Nidoje darytos nuotraukos, o kitų paplūdimių nebus.

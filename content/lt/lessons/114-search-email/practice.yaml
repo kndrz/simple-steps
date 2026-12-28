@@ -10,14 +10,14 @@ check:
         why: Ten ieškotumėte internete, ne savo laiškuose.
       - text: Pašto paieškos laukelyje.
         right: true
-        why: Taip. Jis po adreso eilute ir ieško tik jūsų laiškuose.
+        why: Jis po adreso eilute ir ieško tik jūsų laiškuose.
       - text: Naujo laiško lange.
         why: Ten rašomas naujas laiškas, o ne ieškoma.
   - question: Užsisakėte prekę internetu, bet parduotuvės patvirtinimo paieška neranda. Ką darote?
     answers:
       - text: Pažiūriu aplanke „Šlamštas“.
         right: true
-        why: Taip. Tokie laiškai kartais patenka į šį aplanką, o įprasta paieška jame neieško.
+        why: Tokie laiškai kartais patenka į šį aplanką, o įprasta paieška jame neieško.
       - text: Laukiu rytojaus ir ieškau vėl.
         why: Nebūtina. Laiškas jau gali būti aplanke „Šlamštas“ – pažiūrėkite ten.
       - text: Užsakau dar kartą.
@@ -30,4 +30,4 @@ check:
         why: Jūsų vardas yra daugelyje laiškų – rasite per daug.
       - text: Inspekcijos pavadinimą.
         right: true
-        why: Taip. Liks tik jos laiškai.
+        why: Liks tik jos laiškai.

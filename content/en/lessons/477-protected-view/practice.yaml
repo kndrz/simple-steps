@@ -6,9 +6,9 @@ check:
         right: true
         why: It's Protected View, not a fault.
       - text: The document is broken.
-        why: No. The document is fine; it was only opened safely.
+        why: The document is fine; it was only opened safely.
       - text: The sender has blocked reading it.
-        why: No. You can read it; you just can't type yet.
+        why: You can read it; you just can't type yet.
   - question: A colleague sent a report you were waiting for. It opened with a yellow bar. What do you do?
     answers:
       - text: I click “Enable Editing”.
@@ -24,6 +24,6 @@ check:
         right: true
         why: A red bar means a problem was found in the file.
       - text: I click “Edit Anyway”.
-        why: No. Such a file can harm the computer.
+        why: Such a file can harm the computer.
       - text: I forward the file to a friend to check.
-        why: No. That way a dangerous file reaches them too.
+        why: That way a dangerous file reaches them too.

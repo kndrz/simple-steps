@@ -7,14 +7,14 @@ check:
         why: Nereikia. Receptas jau sistemoje – vaistininkas jį ras pagal jūsų dokumentą.
       - text: Parodau asmens dokumentą.
         right: true
-        why: Taip. Pagal jį vaistininkas pats ras jūsų receptą.
+        why: Pagal jį vaistininkas pats ras jūsų receptą.
       - text: Prašau vaisto be recepto, sakau, kad pamiršau.
         why: Receptinio vaisto taip neparduos. Parodykite asmens dokumentą – receptas sistemoje.
   - question: Sąraše prie vaisto, kurį geriate kasdien, parašyta jau praėjusi data. Ką tai reiškia?
     answers:
       - text: Receptas nebegalioja.
         right: true
-        why: Taip. Kreipkitės į gydytoją, kad išrašytų naują receptą.
+        why: Kreipkitės į gydytoją, kad išrašytų naują receptą.
       - text: Programėlė sugedo, reikia ją ištrinti.
         why: Data rodo, iki kada receptas galiojo.
       - text: Vaistą galima pirkti dar mėnesį.
@@ -30,4 +30,4 @@ check:
         why: Kodo nesakykite niekam. Sukčiai prisistato bet kuo.
       - text: Kodo nesakau ir padedu ragelį.
         right: true
-        why: Taip. Receptus išrašo gydytojas, o kodas skirtas tik jums prisijungti.
+        why: Receptus išrašo gydytojas, o kodas skirtas tik jums prisijungti.
