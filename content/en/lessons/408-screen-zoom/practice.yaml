@@ -1,0 +1,33 @@
+# Check yourself for lesson 408 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Your phone screen suddenly looks like the one on the right. What happened?
+    image:
+      src: media/shared/screenzoom/zoomed.svg
+      alt: 'Two phones. On the left, a home screen with app signs. On the right, the same screen zoomed in a lot: a few big apps show, cut off at the edges.'
+    answers:
+      - text: Magnification came on.
+        right: true
+        why: The same gesture switches it off, and in Settings you can switch it off for good.
+      - text: The screen broke.
+        why: The screen is fine. A setting is on.
+      - text: The battery is low.
+        why: A low battery doesn't zoom the screen in.
+  - question: Your iPhone screen zoomed in, and nothing can be pressed. What do you do?
+    answers:
+      - text: I press the screen twice with three fingers.
+        right: true
+        why: The same gesture brings back the usual size.
+      - text: I hold the side button until the phone turns off.
+        why: No need to turn it off. The three-finger gesture is enough.
+      - text: I press the screen with one finger ten times.
+        why: One finger doesn't switch magnification off.
+  - question: Magnification keeps coming back when you press the screen quickly. What do you do?
+    answers:
+      - text: I switch it off in Settings.
+        right: true
+        why: Then it won't come on by accident.
+      - text: I press the screen more slowly.
+        why: It helps for a while, but the setting stays on.
+      - text: I reset the phone to factory settings.
+        why: That would erase everything on the phone, when one switch is enough.

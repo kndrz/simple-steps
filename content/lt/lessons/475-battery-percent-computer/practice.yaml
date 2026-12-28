@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 475 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kaip „Windows“ kompiuteryje greičiausiai pamatyti, kiek liko akumuliatoriaus?
+    answers:
+      - text: Užvesti žymeklį ant akumuliatoriaus ženklo.
+        right: true
+        why: Po akimirkos pasirodys skaičius procentais.
+      - text: Paleisti kompiuterį iš naujo.
+        why: Tai nieko neparodys, tik sugaišite laiko.
+      - text: Atidaryti naršyklę ir ieškoti.
+        why: Internetas nežino, kiek liko jūsų akumuliatoriaus.
+  - question: „Mac“ kompiuteryje norite, kad skaičius visada būtų ekrano viršuje. Ką įjungsite?
+    answers:
+      - text: „Show Percentage“ akumuliatoriaus nustatymuose.
+        right: true
+        why: Skaičius atsiras šalia akumuliatoriaus ženklo.
+      - text: „Low Power Mode“ energijos nustatymuose.
+        why: Jis taupo energiją, bet skaičiaus neparodo.
+      - text: „Night Shift“ ekrano nustatymuose.
+        why: Jis vakare keičia ekrano spalvas.
+  - question: Užvedus pelės žymeklį ant akumuliatoriaus ženklo, pasirodė toks skaičius. Ką jis reiškia?
+    image:
+      src: media/shared/laptoppct/windows.svg
+      alt: 'Nešiojamasis kompiuteris. 1 – užduočių juostos dešinėje apibrėžtas akumuliatoriaus ženklas, virš jo – langelis su skaičiumi 76 %.'
+    answers:
+      - text: Liko 76 procentai įkrovos.
+        right: true
+        why: Tai maždaug trys ketvirtadaliai pilno akumuliatoriaus.
+      - text: Liko 76 minutės darbo.
+        why: Skaičius rodo procentus, ne minutes.
+      - text: Išnaudoti 76 procentai.
+        why: Skaičius rodo, kiek liko, o ne kiek išnaudota.

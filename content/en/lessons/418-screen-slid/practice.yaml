@@ -1,0 +1,33 @@
+# Check yourself for lesson 418 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The phone picture suddenly looks like the one on the right. What happened?
+    image:
+      src: media/shared/reach/slid.svg
+      alt: 'Two phones with an arrow between them. On the left, the usual home screen. On the right, the same screen slid down: the top half is empty, and the apps are at the bottom.'
+    answers:
+      - text: One-handed mode came on.
+        right: true
+        why: It lowers the picture so that your thumb reaches the top.
+      - text: The top of the screen broke.
+        why: The screen is fine. The picture only slid down for a while.
+      - text: The phone is charging.
+        why: Charging doesn't lower the picture. That's one-handed mode.
+  - question: The picture slid down to the middle of the screen. What's the quickest way to bring it back?
+    answers:
+      - text: Press the empty top of the screen.
+        right: true
+        why: The picture goes back in place at once.
+      - text: Switch the phone off and on again.
+        why: That works too, but it takes a while. Pressing the top is enough.
+      - text: Take the phone to a repair shop.
+        why: There's nothing to repair. It's a feature of the phone.
+  - question: The iPhone picture keeps sliding down when you swipe across the bottom of the screen by accident. Which switch do you turn off?
+    answers:
+      - text: “Reachability”.
+        right: true
+        why: It's under “Accessibility” › “Touch”.
+      - text: “Zoom”.
+        why: This switch enlarges the screen. It doesn't lower the picture.
+      - text: “VoiceOver”.
+        why: That's the screen reader. It has nothing to do with a picture that slid down.

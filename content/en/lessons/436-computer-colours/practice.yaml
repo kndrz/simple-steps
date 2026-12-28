@@ -1,0 +1,33 @@
+# Check yourself for lesson 436 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The computer screen suddenly looks like the left side of the picture. What happened?
+    image:
+      src: media/shared/pccolours/seen.svg
+      alt: 'Two laptops. Left: a black screen, a window with a white edge, and yellow, white and cyan lines. Right: the usual desktop, only in shades of grey.'
+    answers:
+      - text: A contrast theme came on.
+        right: true
+        why: It paints the screen black and the letters in bright colours. You can turn it off.
+      - text: The graphics card broke.
+        why: The screen is fine. It's only a setting.
+      - text: The computer caught a virus.
+        why: A virus doesn't paint the screen like this. A colour setting came on.
+  - question: While you were writing an email, the Windows screen went black and the letters turned yellow. Which keys do you press?
+    answers:
+      - text: The left Alt, the left Shift and Print Screen.
+        right: true
+        why: The same keys turn a contrast theme on and off.
+      - text: Ctrl and Z until the colours come back.
+        why: That undoes your last action in the text, and the screen colours stay.
+      - text: The Esc key, a few times in a row.
+        why: Esc closes menus and small windows, but doesn't change colours.
+  - question: A Mac screen looks like a negative. Where do you fix it?
+    answers:
+      - text: In “System Settings”, under “Accessibility”.
+        right: true
+        why: Under “Display”, turn off “Invert colors” and “Color filters”, and the colours come back.
+      - text: In the browser settings, under “Appearance”.
+        why: The browser changes only its own window, not the whole screen.
+      - text: In the “Photos” app, next to photo colours.
+        why: It handles photos. Screen colours are set in “System Settings”.

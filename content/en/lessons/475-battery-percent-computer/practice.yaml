@@ -1,0 +1,33 @@
+# Check yourself for lesson 475 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: What's the quickest way to see how much battery a Windows computer has left?
+    answers:
+      - text: Point the mouse at the battery sign.
+        right: true
+        why: After a moment, a percentage appears.
+      - text: Restart the computer.
+        why: That shows nothing and only wastes time.
+      - text: Open the browser and search.
+        why: The internet doesn't know how much charge your battery has left.
+  - question: On a Mac, you want the number always at the top of the screen. What do you turn on?
+    answers:
+      - text: “Show Percentage” in the battery settings.
+        right: true
+        why: The number appears next to the battery sign.
+      - text: “Low Power Mode” in the energy settings.
+        why: It saves energy, but doesn't show the number.
+      - text: “Night Shift” in the display settings.
+        why: It changes the screen's colours in the evening.
+  - question: You pointed the mouse at the battery sign, and this number appeared. What does it mean?
+    image:
+      src: media/shared/laptoppct/windows.svg
+      alt: 'A laptop. 1 – the battery sign on the right of the taskbar is circled, with a small box above it showing 76 %.'
+    answers:
+      - text: 76 percent of the charge is left.
+        right: true
+        why: That's about three quarters of a full battery.
+      - text: 76 minutes of work are left.
+        why: The number shows a percentage, not minutes.
+      - text: 76 percent has been used.
+        why: The number shows what's left, not what's used.

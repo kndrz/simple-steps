@@ -8,19 +8,26 @@
 # tests/unit/translation-ready.test.ts reads this list: a name in a drawing that is not here fails,
 # and so does a name here that no drawing uses.
 names:
+  - Alt
   - ChatGPT
   - Claude
   - Copilot
   - Ctrl
+  - D
   - Del
   - Esc
+  - F5
   - Fn
   - G
   - Gemini
+  - H
   - Ins
   - KT-2050
+  - M
   - P
   - PDF
+  - PrtSc
   - Wi-Fi
   - Wikipedia
   - Wikimedia Foundation
+  - Z

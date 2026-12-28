@@ -1,0 +1,33 @@
+# Check yourself for lesson 498 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You and your son share one computer, and Chrome keeps opening his email. What do you do?
+    answers:
+      - text: We each sign in again whenever we sit down.
+        why: It takes long, and it's easy to forget to sign out. With a profile, there's no need.
+      - text: I make him a separate Chrome profile.
+        right: true
+        why: Right. His email and passwords stay in his window.
+      - text: I buy a second computer.
+        why: No need. A separate profile is enough.
+  - question: What do you click to add a profile?
+    image:
+      src: media/shared/chromeprofile/browser.svg
+      alt: 'A browser on a computer with a news page. At the top: tabs, a plus sign, the address bar and a round profile picture.'
+    answers:
+      - text: The profile picture at the top right.
+        right: true
+        why: That's where “Add Chrome profile” is.
+      - text: The address bar.
+        why: That's for addresses. Profiles are under the picture.
+      - text: The plus sign next to the tabs.
+        why: That opens a new tab, not a profile.
+  - question: A neighbour needs to check their email once on your computer. What do you suggest?
+    answers:
+      - text: Make them a profile and keep it.
+        why: No need. The profile stays, and they need it only once.
+      - text: Let them sign in to my profile.
+        why: Their password might stay saved in your Chrome.
+      - text: Open a private window.
+        right: true
+        why: Right. When the window closes, their sign-in is gone.

@@ -1,0 +1,33 @@
+# Check yourself for lesson 427 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: A button like this appeared on your phone screen and won't go away. What is it?
+    image:
+      src: media/shared/floatbutton/seen.svg
+      alt: 'Two phones with apps. On the right of the left screen, a grey round button with white rings floats. On the right phone, a round button with a person sign.'
+    answers:
+      - text: A help feature that came on by accident.
+        right: true
+        why: It helps people who find the phone's buttons hard to press. You turn it off in Settings.
+      - text: A virus you must remove right away.
+        why: No virus here. It's a feature of the phone itself.
+      - text: A stuck notification.
+        why: Notifications don't float like that. It's a help button.
+  - question: The button is useful, but it covers part of an app. What do you do?
+    answers:
+      - text: Press it and drag it somewhere else.
+        right: true
+        why: The button stays, but it's out of the way.
+      - text: Restart the phone.
+        why: The button comes back after that. Drag it somewhere else instead.
+      - text: Delete the app it covers.
+        why: The app isn't the problem. You can simply drag the button away.
+  - question: The iPhone button bothers you, and you don't need it at all. Which switch do you turn off?
+    answers:
+      - text: “AssistiveTouch”.
+        right: true
+        why: It's under “Accessibility” › “Touch”.
+      - text: “Bluetooth”.
+        why: Bluetooth connects earbuds and other devices. The button has nothing to do with it.
+      - text: “Airplane Mode”.
+        why: It would cut the connection, and the button would stay on the screen.

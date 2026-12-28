@@ -1,0 +1,33 @@
+# Check yourself for lesson 487 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're looking for the nearest parcel locker, and the site asks whether it may know where you are. What do you do?
+    image:
+      src: media/shared/sitelocation/ask.svg
+      alt: 'A computer with a shop page and a box under the address bar: a line with a place sign and three buttons.'
+    answers:
+      - text: I click “Allow this time”.
+        right: true
+        why: The site finds a locker near you, and next time it asks again.
+      - text: I close the site; it's a scam.
+        why: Not always. A locker search really needs your place.
+      - text: I close the box and choose nothing.
+        why: Then the site won't know where you are and can't find a locker nearby.
+  - question: A recipe site wants to know where you are. What do you do?
+    answers:
+      - text: I click “Never allow”.
+        right: true
+        why: Recipes don't need your place.
+      - text: I allow it, or the recipes won't open.
+        why: They'll open anyway. Recipes don't need your place.
+      - text: I turn off the computer.
+        why: No need. “Never allow” is enough.
+  - question: Yesterday you let a site know where you are; today you've changed your mind. What do you do?
+    answers:
+      - text: I switch off “Location” by the address bar.
+        right: true
+        why: That takes the permission back from that site.
+      - text: Nothing; it can't be taken back.
+        why: It can. Click the sign at the left of the address bar.
+      - text: I delete the browser and install it again.
+        why: No need. Switching off “Location” is enough.

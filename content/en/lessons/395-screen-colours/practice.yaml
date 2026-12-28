@@ -1,0 +1,33 @@
+# Check yourself for lesson 395 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: In the morning your phone screen turned grey, though it was in colour yesterday. What do you do?
+    answers:
+      - text: Switch off the colour setting.
+        right: true
+        why: The phone isn't broken – a setting is on, and you can switch it off.
+      - text: Take the phone in for repair.
+        why: No need – you can get the colours back yourself, in the settings.
+      - text: Restart the phone several times.
+        why: The setting stays on after a restart too.
+  - question: The screen looks like the phone on the right. Which setting do you look for?
+    image:
+      src: media/shared/colours/grey-negative.svg
+      alt: 'Two phones. On the left, the home screen in shades of grey. On the right, the same screen with inverted colours: a brown background and app signs in unusual colours.'
+    answers:
+      - text: Colour inversion.
+        right: true
+        why: It inverts the colours – white turns black.
+      - text: Screen brightness.
+        why: Brightness doesn't invert colours, it only makes the screen lighter or darker.
+      - text: Sound.
+        why: Sound has nothing to do with screen colours.
+  - question: Your iPhone screen turned grey after you pressed the side button three times. What do you do?
+    answers:
+      - text: Press it three times again.
+        right: true
+        why: The same presses switch the setting off.
+      - text: Wait for it to pass.
+        why: It won't pass by itself – the setting stays on.
+      - text: Delete the newest app.
+        why: The app has nothing to do with it – the shortcut is to blame.

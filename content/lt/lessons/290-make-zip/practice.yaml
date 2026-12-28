@@ -15,12 +15,12 @@ check:
         why: Galima, bet ilgai, ir lengva kurį nors praleisti. ZIP greičiau.
   - question: Kaip „Windows“ kompiuteryje pažymėti kelis failus?
     answers:
-      - text: Laikau nuspaustą Ctrl ir spustelėju kiekvieną.
+      - text: Laikau nuspaustą Ctrl ir spusteliu kiekvieną.
         right: true
         why: Taip pažymėsite tik tuos failus, kurių reikia.
-      - text: Dukart spustelėju kiekvieną failą.
+      - text: Dukart spusteliu kiekvieną failą.
         why: Taip failai atsidarys, o ne pasižymės.
-      - text: Spustelėju kiekvieną dešiniuoju mygtuku.
+      - text: Spusteliu kiekvieną dešiniuoju pelės mygtuku.
         why: Taip atsiras meniu, bet failai nepasižymės. Laikykite Ctrl.
   - question: Draugas gavo jūsų ZIP failą. Ką jis turi padaryti?
     answers:

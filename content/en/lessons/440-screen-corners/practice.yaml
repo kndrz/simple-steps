@@ -1,0 +1,33 @@
+# Check yourself for lesson 440 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You clicked at the bottom right of the screen. Only an empty desktop is left, as on the left of the picture. Are the windows gone?
+    image:
+      src: media/shared/corners/seen.svg
+      alt: 'Two laptops. Left: an empty desktop, the pointer at the very right end of the bar. Right: a yellow note in the bottom-right corner, with the pointer there too.'
+    answers:
+      - text: No, they're only hidden.
+        right: true
+        why: Click the same corner again, and the windows come back where they were.
+      - text: Yes, they closed for good.
+        why: The windows didn't close. They're only hidden.
+      - text: Yes, the computer deleted it all.
+        why: The corner deletes nothing. It only hides the windows.
+  - question: Which keys also bring back the hidden Windows windows?
+    answers:
+      - text: The Windows key and D.
+        right: true
+        why: Press them once to hide the windows, and again to bring them back.
+      - text: Ctrl and P, as for printing.
+        why: That opens the print window, and the windows stay hidden.
+      - text: Alt and F4, a few times.
+        why: Alt and F4 close programs, and you may lose unsaved work.
+  - question: On a Mac, a note opens every time the pointer reaches the bottom-right corner. What do you do?
+    answers:
+      - text: Choose the dash in that corner's menu.
+        right: true
+        why: It's in “System Settings” › “Desktop & Dock” › “Hot Corners”. The corner won't open anything after that.
+      - text: Delete the Notes app from the computer.
+        why: Notes are useful. Turning off the corner is enough.
+      - text: Keep the pointer in the middle of the screen.
+        why: That's awkward to work with. Better turn off the corner in the settings.

@@ -1,0 +1,33 @@
+# Check yourself for lesson 407 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: While typing, you pressed Shift five times in a row. A window asks whether to turn on sticky keys. What do you press?
+    answers:
+      - text: I click “No”.
+        right: true
+        why: The feature stays off, and you type as usual.
+      - text: I click “Yes”.
+        why: Then the feature comes on, and the keyboard behaves strangely.
+      - text: I shut down the computer.
+        why: No need. Just answer “No”.
+  - question: What happened to this computer?
+    image:
+      src: media/shared/stickykeys/shift-window.svg
+      alt: 'A laptop with a window in the middle of the screen, with two buttons. Next to the laptop, the Shift key with an up arrow and five short strokes.'
+    answers:
+      - text: A keyboard feature came on.
+        right: true
+        why: Five presses of Shift in a row bring up this window.
+      - text: The computer has a virus.
+        why: A virus has nothing to do with it. This is a window of Windows itself.
+      - text: The Shift key broke.
+        why: The key works. Its presses brought up the window.
+  - question: Letters only appear if you hold a key down for long. Which switch do you turn off?
+    answers:
+      - text: Filter keys.
+        right: true
+        why: This feature ignores short presses.
+      - text: Sticky keys.
+        why: It holds down Shift or Ctrl for you, but doesn't slow letters down.
+      - text: Pointer size.
+        why: The pointer has nothing to do with letters.

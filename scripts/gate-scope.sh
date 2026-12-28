@@ -19,8 +19,8 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":15},{"part":2,"of":15},{"part":3,"of":15},{"part":4,"of":15},{"part":5,"of":15},{"part":6,"of":15},{"part":7,"of":15},{"part":8,"of":15},{"part":9,"of":15},{"part":10,"of":15},{"part":11,"of":15},{"part":12,"of":15},{"part":13,"of":15},{"part":14,"of":15},{"part":15,"of":15}]'
-one='[{"part":1,"of":8},{"part":2,"of":8},{"part":3,"of":8},{"part":4,"of":8},{"part":5,"of":8},{"part":6,"of":8},{"part":7,"of":8},{"part":8,"of":8}]'
+full='[{"part":1,"of":17},{"part":2,"of":17},{"part":3,"of":17},{"part":4,"of":17},{"part":5,"of":17},{"part":6,"of":17},{"part":7,"of":17},{"part":8,"of":17},{"part":9,"of":17},{"part":10,"of":17},{"part":11,"of":17},{"part":12,"of":17},{"part":13,"of":17},{"part":14,"of":17},{"part":15,"of":17},{"part":16,"of":17},{"part":17,"of":17}]'
+one='[{"part":1,"of":9},{"part":2,"of":9},{"part":3,"of":9},{"part":4,"of":9},{"part":5,"of":9},{"part":6,"of":9},{"part":7,"of":9},{"part":8,"of":9},{"part":9,"of":9}]'
 
 whole() {
   echo "Every lesson: $1" >&2

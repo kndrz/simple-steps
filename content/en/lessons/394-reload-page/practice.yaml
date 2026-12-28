@@ -1,0 +1,33 @@
+# Check yourself for lesson 394 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You opened a weather page yesterday and left it open. Today it shows yesterday's forecast. What do you do?
+    answers:
+      - text: Reload the page.
+        right: true
+        why: It downloads again – with today's forecast.
+      - text: Restart the computer.
+        why: You can, but reloading the page is enough.
+      - text: Look for another website.
+        why: No need – this site works, the page is just old.
+  - question: You're buying a ticket, pressed “Pay”, and the page is taking a long time. What do you do?
+    answers:
+      - text: Wait for it to finish.
+        right: true
+        why: Payments can take a while. Reloading could make it go through twice.
+      - text: Reload it.
+        why: Better not reload a payment page – the payment could be made twice.
+      - text: Close the browser.
+        why: Then you won't know if the payment went through.
+  - question: You clicked this round arrow. What happens?
+    image:
+      src: media/shared/reload/computer.svg
+      alt: 'A computer screen with a half-loaded page and a grey box. 1 – the round arrow at the top left, next to the address, circled.'
+    answers:
+      - text: The page loads again.
+        right: true
+        why: It downloads once more, often in full this time.
+      - text: The previous page opens.
+        why: No – that's the arrow pointing left.
+      - text: The page closes.
+        why: No – the page stays and just loads again.

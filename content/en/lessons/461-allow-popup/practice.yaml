@@ -1,0 +1,33 @@
+# Check yourself for lesson 461 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You clicked “Print ticket”, but nothing opened. The address bar shows a sign like the one in the picture. What does it mean?
+    image:
+      src: media/shared/popup/blocked.svg
+      alt: 'A browser on a laptop, showing a shop page with a blue button. 1: a crossed-out window sign at the right end of the address bar is circled.'
+    answers:
+      - text: Chrome blocked a new window.
+        right: true
+        why: The site wanted to open the ticket in a new window, and Chrome held it back.
+      - text: The computer has a virus.
+        why: This sign only means a new window was blocked.
+      - text: The internet is down.
+        why: The page opened, so the internet works.
+  - question: An unknown site full of prizes wants to open new windows. What do you do?
+    answers:
+      - text: Leave “Continue blocking”.
+        right: true
+        why: Only allow sites you trust and whose windows you're expecting.
+      - text: Choose “Always allow…”.
+        why: Then this site can open any window it likes, even fake ads.
+      - text: Allow every site.
+        why: Then scam sites could open new windows too.
+  - question: You allowed a site to open new windows and clicked “Done”. What next?
+    answers:
+      - text: Click the site's button again.
+        right: true
+        why: Now the new window opens.
+      - text: Restart the computer.
+        why: No need. Just click the button again.
+      - text: Wait for the window to open by itself.
+        why: It won't open by itself. Click the button again.

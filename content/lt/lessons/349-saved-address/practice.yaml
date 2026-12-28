@@ -5,7 +5,7 @@ check:
     answers:
       - text: Rašau viską iš naujo.
         why: Nereikia. Spustelėjus adresą, laukeliai užsipildys patys.
-      - text: Spustelėju jį ir patikrinu laukelius.
+      - text: Spusteliu jį ir patikrinu laukelius.
         right: true
         why: Teisingai. Adresą jūs patys išsaugojote, o patikrinti visada verta.
       - text: Uždarau puslapį – gal tai apgaulė.

@@ -6,10 +6,10 @@ check:
       src: media/shared/mouse/mouse-folder.svg
       alt: 'Kompiuterio langas su šešiais aplankais; ant vieno – pelės žymeklis.'
     answers:
-      - text: Du kartus greitai spustelėju.
+      - text: Du kartus greitai spusteliu.
         right: true
         why: Aplankai ir failai atsidaro dviem greitais spustelėjimais.
-      - text: Spustelėju vieną kartą ir laukiu.
+      - text: Spusteliu vieną kartą ir laukiu.
         why: Vienas spustelėjimas aplanką tik pažymi. Spustelėkite du kartus.
       - text: Pasuku pelės ratuką.
         why: Sukant ratuką, puslapis slenka, bet aplankas neatsidaro. Spustelėkite du kartus.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Išjungiu kompiuterį.
         why: Nereikia. Užtenka paspausti Esc arba spustelėti šalia meniu.
-      - text: Spustelėju pirmą meniu eilutę.
+      - text: Spusteliu pirmą meniu eilutę.
         why: Taip pasirinksite veiksmą, o ne uždarysite meniu.
       - text: Paspaudžiu Esc.
         right: true

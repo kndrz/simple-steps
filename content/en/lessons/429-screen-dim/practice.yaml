@@ -1,0 +1,33 @@
+# Check yourself for lesson 429 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Brightness is all the way up, but the screen is dark, as on the right. What's most likely to blame?
+    image:
+      src: media/shared/extradim/dark.svg
+      alt: 'Two phones with an arrow between them. On both, the brightness slider is all the way up. The left screen is bright, the right one much darker.'
+    answers:
+      - text: An extra dimming is on.
+        right: true
+        why: It darkens the screen more than the slider can. You turn it off in Settings.
+      - text: The phone battery is running low.
+        why: The battery doesn't darken the screen like that. The extra dimming does.
+      - text: The screen broke.
+        why: The screen is fine. A setting darkens it.
+  - question: Your Android phone's screen is too dark even at full brightness. Which switch do you turn off?
+    answers:
+      - text: “Extra dim”.
+        right: true
+        why: It's under “Accessibility”.
+      - text: “Wi-Fi”.
+        why: Wi-Fi connects you to the internet. It has nothing to do with screen brightness.
+      - text: “Airplane mode”.
+        why: It would cut the connection, and the screen would stay dark.
+  - question: Your iPhone screen looks dark, though the slider is all the way up. Where do you look for the “Reduce White Point” switch?
+    answers:
+      - text: In the Accessibility settings.
+        right: true
+        why: The route is “Accessibility” › “Display & Text Size”. The switch is near the bottom of the list.
+      - text: Where you connect to Wi-Fi.
+        why: That's for the internet. Screen brightness has nothing to do with it.
+      - text: In the battery and charging settings.
+        why: You'll find power saving there, but not this switch.

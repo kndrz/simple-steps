@@ -1,0 +1,33 @@
+# Check yourself for lesson 426 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The bar with your apps is gone from the bottom of the screen, as in the picture. What most likely happened?
+    image:
+      src: media/shared/taskbar/gone.svg
+      alt: 'A laptop with a window open. There is no bar at the bottom of the screen, only the background picture.'
+    answers:
+      - text: The bar's auto-hide came on.
+        right: true
+        why: Move the pointer to the very bottom of the screen, and the bar shows up.
+      - text: The apps were deleted from the computer.
+        why: The apps are still there. Only the bar is hiding.
+      - text: The bottom of the screen broke.
+        why: The screen is fine. The bar is only hiding.
+  - question: The bar is gone, and you need an app from it. What's the quickest way to see it?
+    answers:
+      - text: Move the pointer to the bottom of the screen.
+        right: true
+        why: A hidden bar shows up when the pointer reaches the very bottom.
+      - text: Restart the computer and wait a few minutes.
+        why: The bar keeps hiding after that. Moving the pointer down is enough.
+      - text: Call someone who repairs computers.
+        why: There's nothing to repair. It's only a setting.
+  - question: The Windows bar keeps hiding. What do you do so that it always stays visible?
+    answers:
+      - text: Untick the auto-hide box.
+        right: true
+        why: The “Automatically hide the taskbar” box is in the bar's settings, under “Taskbar behaviors”.
+      - text: Pin more apps to the bar.
+        why: The apps stay in the bar, but it keeps hiding.
+      - text: Turn up the screen brightness.
+        why: Brightness has nothing to do with the bar. One box in its settings hides it.

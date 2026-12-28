@@ -1,0 +1,33 @@
+# Check yourself for lesson 428 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The bottom of your phone changed, as in the picture. What happened?
+    image:
+      src: media/shared/navbuttons/gone.svg
+      alt: 'Two phones with an arrow between them. At the bottom of the left one, three buttons: a triangle, a circle and a square. At the bottom of the right one, only a line.'
+    answers:
+      - text: The phone switched to gestures.
+        right: true
+        why: You can bring the buttons back in Settings and use gestures for now.
+      - text: The bottom of the screen broke.
+        why: The screen is fine. Only the way you get around changed.
+      - text: The phone ran out of storage.
+        why: Storage has nothing to do with the buttons. It's a setting.
+  - question: The buttons are gone, and you need to go back to the last screen. What do you do?
+    answers:
+      - text: Swipe in from the edge of the screen.
+        right: true
+        why: This gesture does the job of the Back button.
+      - text: Hold down the power button for a while.
+        why: That opens the power menu, not the last screen.
+      - text: Press the volume button twice.
+        why: It only changes the sound. Swipe from the edge to go back.
+  - question: You don't like gestures. How do you bring the three buttons back?
+    answers:
+      - text: Choose “3-button navigation” in Settings.
+        right: true
+        why: The quickest way to find it is the Settings search. Type “Navigation mode”.
+      - text: Reset the phone to factory settings.
+        why: That would erase everything on the phone. One choice is enough.
+      - text: Install an app that adds buttons.
+        why: There's nothing to install. The buttons come back in Settings.

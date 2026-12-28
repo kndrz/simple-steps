@@ -1,0 +1,33 @@
+# Check yourself for lesson 453 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: On a Windows computer, an email opened in a small window, as in the picture. What do you click?
+    image:
+      src: media/shared/winmax/windows-fill-plain.svg
+      alt: 'A laptop with a small window on the desktop. At the top right of the window there are a line, a square and a cross.'
+    answers:
+      - text: The square between the line and the cross.
+        right: true
+        why: The window fills the screen. Click it again, and it goes back to its old size.
+      - text: The cross at the top right.
+        why: The cross closes the window.
+      - text: The line next to the square.
+        why: The line hides the window. It stays only in the bar at the bottom.
+  - question: On a Mac, you want a window to fill the screen. What do you click?
+    answers:
+      - text: The green button at the top left of the window.
+        right: true
+        why: The window fills the screen. The same green button brings it back.
+      - text: The red button at the top left of the window.
+        why: The red button closes the window.
+      - text: The app's sign in the bar at the bottom.
+        why: That only opens or shows the app. The window stays the same size.
+  - question: You made a window fill the screen, but now you want to see the desktop too. What do you do?
+    answers:
+      - text: Click the same button again.
+        right: true
+        why: The window goes back to its old size, and you see the desktop again.
+      - text: Restart the computer.
+        why: No need. Clicking the same button again is enough.
+      - text: Close the app and delete it.
+        why: The app isn't to blame. Just click the same button again.

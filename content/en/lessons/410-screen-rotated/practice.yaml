@@ -1,0 +1,33 @@
+# Check yourself for lesson 410 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: Your computer screen suddenly looks like this. What happened?
+    image:
+      src: media/shared/rotated/sideways.svg
+      alt: 'A laptop whose picture is turned on its side: the taskbar runs down the left edge, and the window lies crosswise.'
+    answers:
+      - text: The orientation changed.
+        right: true
+        why: You put it back in Settings or with keys.
+      - text: The graphics card broke.
+        why: The card is fine. Changing a setting is enough.
+      - text: The computer has a virus.
+        why: A virus has nothing to do with it. Only the orientation changed.
+  - question: Windows asked whether to keep the new orientation, and you pressed nothing. What happens?
+    answers:
+      - text: The old one comes back.
+        right: true
+        why: Changes you don't confirm are undone after a few seconds, so agree.
+      - text: The new one stays.
+        why: No. The computer doesn't keep changes you didn't confirm.
+      - text: The computer shuts down.
+        why: It won't shut down. It only puts back the old orientation.
+  - question: The Chromebook picture turned on its side. Which keys do you press?
+    answers:
+      - text: Ctrl, Shift and the round arrow.
+        right: true
+        why: Each press turns the picture a quarter.
+      - text: Ctrl, Alt and Delete together.
+        why: This combination doesn't turn the picture.
+      - text: Shift five times in a row.
+        why: That's a Windows keyboard feature. It doesn't turn the picture.

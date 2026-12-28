@@ -1,0 +1,33 @@
+# Check yourself for lesson 452 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You're downloading a bill, and Chrome shows a red triangle, as in the picture. Is the file on your computer yet?
+    image:
+      src: media/shared/chromedl/blocked.svg
+      alt: 'A browser on a laptop. At the top right, a red download sign, with a list open below it. 1: a line with a red triangle and a red line is circled.'
+    answers:
+      - text: No, Chrome stopped it.
+        right: true
+        why: A blocked file doesn't download, so it can't harm the computer.
+      - text: Yes, but it's broken.
+        why: The file didn't download at all. Chrome stopped it.
+      - text: Yes, and it infected the computer.
+        why: While the file is blocked, it has done nothing.
+  - question: A page with a free film says Chrome will warn you, but to click “Download anyway”. What do you do?
+    answers:
+      - text: Don't click, and close the page.
+        right: true
+        why: That's how scammers talk people round. Such a file can steal passwords.
+      - text: Click, since the page warned you.
+        why: The page warns you so you'll get past the protection. That's a sign of a scam.
+      - text: Turn off Chrome's protection.
+        why: Then Chrome won't warn you about other dangerous files either.
+  - question: Where in Chrome's settings do you check the protection is on?
+    answers:
+      - text: “Privacy and security” › “Security”.
+        right: true
+        why: “Standard protection” or “Enhanced protection” should be chosen there.
+      - text: “Appearance” › “Theme”.
+        why: That's where you change the colours, not the protection.
+      - text: “Downloads” › “Location”.
+        why: That's where you choose where files are saved. The protection is elsewhere.
