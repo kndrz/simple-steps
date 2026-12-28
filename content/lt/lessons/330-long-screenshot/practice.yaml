@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 330 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Padarėte kopiją, bet mygtuko **Fiksuoti daugiau** nėra. Kodėl taip gali būti?
+    answers:
+      - text: Šio ekrano negalima slinkti.
+        right: true
+        why: Ilga kopija veikia tik ten, kur puslapį galima slinkti žemyn.
+      - text: Kopija nepavyko.
+        why: Pavyko – ji jau tarp nuotraukų, tik paprasta.
+      - text: Neįjungtas internetas.
+        why: Kopijai internetas nereikalingas.
+  - question: Kur rasite ilgą kopiją?
+    image:
+      src: media/shared/longshot/crop-android.svg
+      alt: 'Telefone – visas puslapis, sumažintas į siaurą juostą, su šviesiu rėmeliu ir išsaugojimo mygtuku viršuje kairėje.'
+    answers:
+      - text: Tarp nuotraukų, kaip ir paprastą.
+        right: true
+        why: Telefonas ją išsaugo kartu su kitomis ekrano kopijomis.
+      - text: Naršyklės žymėse.
+        why: Ne – kopija yra paveikslėlis, ne nuoroda.
+      - text: Elektroniniame pašte.
+        why: Ne – telefonas jos niekam nesiunčia.
+  - question: Kopijoje – užsakymas su jūsų adresu ir telefono numeriu. Norite parodyti ją DI. Ką darote?
+    answers:
+      - text: Pirma uždengiu adresą ir numerį.
+        right: true
+        why: DI jų nereikia. Užtepkite juos nuotraukos redagavimo pieštuku, kaip 279 pamokoje.
+      - text: Siunčiu kaip yra.
+        why: Tada DI gaus ir jūsų adresą, ir numerį.
+      - text: Visai nesiunčiu – DI vis tiek nepadės.
+        why: Padės, tik asmeninius duomenis pirma uždenkite.
