@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 314 (docs/LESSONS.md): every question gives a new example.
+# Translated from the Lithuanian practice; keep the order of the answers and right:.
+check:
+  - question: You're planning a party with your neighbours. How can everyone write in one document?
+    answers:
+      - text: I email the file to each of them.
+        why: You'll get several versions. Share one document instead.
+      - text: I share the document with everyone.
+        right: true
+        why: Right. Everyone writes in the same document.
+      - text: I print it and take it door to door.
+        why: It works, but it's slow. A shared document can be filled in from home.
+  - question: A client should read your quote and leave notes, but not change the text. What do you choose?
+    answers:
+      - text: That they can edit.
+        why: Then they could change your text.
+      - text: That they can only comment.
+        right: true
+        why: Right. They can leave notes but can't change the text.
+      - text: I don't share it at all.
+        why: Then they won't see the quote.
+  - question: What can you write in a document you share with others?
+    answers:
+      - text: My bank card details.
+        why: Everyone you share it with will see them.
+      - text: A shared to-do list.
+        right: true
+        why: Right. That's what a shared document is for.
+      - text: My passwords.
+        why: Everyone you share it with will see them.
