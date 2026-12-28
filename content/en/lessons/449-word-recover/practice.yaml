@@ -4,7 +4,7 @@ check:
     answers:
       - text: I open Word and look for the saved copy.
         right: true
-        why: Right. Word saves a copy by itself every few minutes.
+        why: Word saves a copy by itself every few minutes.
       - text: I write the whole letter again, from the first line.
         why: Not yet. Look for the copy first; it may still be there.
       - text: I look for the letter in the computer's Recycle Bin.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: The one from 10:40.
         right: true
-        why: Right. The newest has most of your text.
+        why: The newest has most of your text.
       - text: The one from 10:15.
         why: No. The older one lacks what you wrote later.
       - text: Neither; they aren't real.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Save the document as soon as you start writing.
         right: true
-        why: Right. Then save it again now and then.
+        why: Then save it again now and then.
       - text: Write only short documents, a page at most.
         why: No. A short one can close too.
       - text: Never turn the computer off at all.

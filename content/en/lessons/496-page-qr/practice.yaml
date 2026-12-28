@@ -17,7 +17,7 @@ check:
     answers:
       - text: The code carries only the address, not the sign-in.
         right: true
-        why: Right. Sign in on the phone yourself.
+        why: Sign in on the phone yourself.
       - text: The code is broken; I need a new one.
         why: The code works. It only carries the address.
       - text: This email doesn't work on phones.

@@ -19,7 +19,7 @@ unverified: "nobody has seen the Word Options window in Lithuanian; its words co
 order: 737
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6e123aedd13c", practice: "e0c4d93789d6"}
+translatedFrom: {lang: lt, source: "6e123aedd13c", practice: "59fa58af1d33"}
 title: Letters to the right disappear as you type in Word? Press Insert
 summary: Fixing a word in a Word document, new letters type over the old ones and they disappear? Overtype is on. Press the Insert key; letters go in between again, and Ctrl and Z bring back the lost ones.
 minutes: 3

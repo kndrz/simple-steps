@@ -4,7 +4,7 @@ check:
     answers:
       - text: „iPhone“ nuotraukų formatas.
         right: true
-        why: Teisingai. Kai kurie kompiuteriai jo neatidaro.
+        why: Kai kurie kompiuteriai jo neatidaro.
       - text: Kompiuterio virusas.
         why: Ne. Tai tik nuotraukos formatas.
       - text: Sugadinta nuotrauka.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Nustatymuose, eilutėje „Kamera“.
         right: true
-        why: Teisingai. Ten rasite eilutę „Formatai“.
+        why: Ten rasite eilutę „Formatai“.
       - text: Kompiuterio nustatymuose.
         why: Ne. Formatas keičiamas telefone.
       - text: Nuotraukų albume.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: JPEG.
         right: true
-        why: Teisingai. JPEG atidaro bet kuris kompiuteris.
+        why: JPEG atidaro bet kuris kompiuteris.
       - text: HEIC.
         why: Ne. HEIC lieka tik pasirinkus kitą formatą.
       - text: PDF.

@@ -7,7 +7,7 @@ check:
         why: It takes long, and it's easy to forget to sign out. With a profile, there's no need.
       - text: I make him a separate Chrome profile.
         right: true
-        why: Right. His email and passwords stay in his window.
+        why: His email and passwords stay in his window.
       - text: I buy a second computer.
         why: No need. A separate profile is enough.
   - question: What do you click to add a profile?
@@ -30,4 +30,4 @@ check:
         why: Their password might stay saved in your Chrome.
       - text: Open a private window.
         right: true
-        why: Right. When the window closes, their sign-in is gone.
+        why: When the window closes, their sign-in is gone.

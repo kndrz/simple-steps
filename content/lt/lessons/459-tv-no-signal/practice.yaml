@@ -4,7 +4,7 @@ check:
     answers:
       - text: Įjungiu priedėlį.
         right: true
-        why: Teisingai. Išjungtas priedėlis vaizdo nesiunčia.
+        why: Išjungtas priedėlis vaizdo nesiunčia.
       - text: Keičiu HDMI laidą.
         why: Ne. Pirmiausia įjunkite priedėlį – jis išjungtas.
       - text: Skambinu tiekėjui.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: HDMI 2.
         right: true
-        why: Teisingai. Šaltinis turi sutapti su lizdu.
+        why: Šaltinis turi sutapti su lizdu.
       - text: HDMI 1.
         why: Ne. Priedėlis prijungtas prie lizdo HDMI 2.
       - text: Bet kurį – vaizdas bus.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Ieškau šaltinių per mygtuką su nameliu.
         right: true
-        why: Teisingai. Šaltinių sąrašas dažnai būna ten.
+        why: Šaltinių sąrašas dažnai būna ten.
       - text: Perku naują pultelį.
         why: Ne. Šaltinį galima pasirinkti ir be to mygtuko.
       - text: Ištraukiu televizoriaus laidą iš elektros lizdo.

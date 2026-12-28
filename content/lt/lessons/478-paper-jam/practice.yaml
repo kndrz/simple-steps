@@ -4,7 +4,7 @@ check:
     answers:
       - text: Išjungiu spausdintuvą.
         right: true
-        why: Teisingai. Į išjungtą spausdintuvą kišti rankas saugu.
+        why: Į išjungtą spausdintuvą kišti rankas saugu.
       - text: Traukiu lapą, kol spausdintuvas dar veikia.
         why: Ne. Pirmiausia išjunkite spausdintuvą.
       - text: Spausdinu dar kartą, kad lapas išlįstų.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Išimu visas skiautes.
         right: true
-        why: Teisingai. Kitaip lapai vėl įstrigs.
+        why: Kitaip lapai vėl įstrigs.
       - text: Uždarau dangtį ir spausdinu toliau.
         why: Ne. Skiautės viduje vėl sustabdys spausdintuvą.
       - text: Pakratau spausdintuvą, kad skiautės iškristų.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Lygiai ir ne per daug.
         right: true
-        why: Teisingai. Lygūs lapai be vargo patenka į spausdintuvą.
+        why: Lygūs lapai be vargo patenka į spausdintuvą.
       - text: Kuo daugiau, tuo geriau.
         why: Ne. Perpildytame dėkle lapai stringa.
       - text: Bet kaip – spausdintuvas susitvarkys.

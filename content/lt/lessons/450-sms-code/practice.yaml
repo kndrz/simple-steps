@@ -4,7 +4,7 @@ check:
     answers:
       - text: Palaukiu dar porą minučių.
         right: true
-        why: Teisingai. SMS žinutės kartais vėluoja.
+        why: SMS žinutės kartais vėluoja.
       - text: Spaudžiu „Siųsti dar kartą“ dešimt kartų.
         why: Ne. Dažnai tinka tik naujausias kodas – susipainiosite.
       - text: Iškart skambinu į banką.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Iš naujausios.
         right: true
-        why: Teisingai. Dažnai tinka tik naujausias kodas.
+        why: Dažnai tinka tik naujausias kodas.
       - text: Iš pirmosios.
         why: Ne. Senesnis kodas dažnai nebegalioja.
       - text: Iš abiejų, vieną po kito.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Baigiu pokalbį ir kodo nesakau.
         right: true
-        why: Teisingai. Tikri darbuotojai kodo neklausia.
+        why: Tikri darbuotojai kodo neklausia.
       - text: Pasakau – juk skambina bankas.
         why: Ne. Turėdami kodą, sukčiai pateks į jūsų paskyrą.
       - text: Pasakau tik pirmus skaitmenis.

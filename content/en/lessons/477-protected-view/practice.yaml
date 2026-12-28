@@ -4,7 +4,7 @@ check:
     answers:
       - text: Word protects you from internet files.
         right: true
-        why: Right. It's Protected View, not a fault.
+        why: It's Protected View, not a fault.
       - text: The document is broken.
         why: No. The document is fine; it was only opened safely.
       - text: The sender has blocked reading it.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I click “Enable Editing”.
         right: true
-        why: Right. You know the sender and expected the file.
+        why: You know the sender and expected the file.
       - text: I print it and correct it by hand.
         why: No need. Once editing is enabled, you correct it on the computer.
       - text: I ask my colleague to send it again.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I close the file and ask for it to be sent again.
         right: true
-        why: Right. A red bar means a problem was found in the file.
+        why: A red bar means a problem was found in the file.
       - text: I click “Edit Anyway”.
         why: No. Such a file can harm the computer.
       - text: I forward the file to a friend to check.

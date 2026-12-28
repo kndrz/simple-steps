@@ -4,7 +4,7 @@ check:
     answers:
       - text: Pagalbos numeriu.
         right: true
-        why: Teisingai. Kiti skambučiai ir SMS kol kas neveikia.
+        why: Kiti skambučiai ir SMS kol kas neveikia.
       - text: Bet kuriuo numeriu iš kontaktų.
         why: Ne. Kol matote „SOS“, veikia tik pagalbos numeriai.
       - text: Jokiu – telefonas sugedo.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Įjungiu ir išjungiu lėktuvo režimą.
         right: true
-        why: Teisingai. Telefonas iš naujo ieškos tinklo.
+        why: Telefonas iš naujo ieškos tinklo.
       - text: Nešu telefoną į taisyklą.
         why: Per anksti. Dažniausiai padeda lėktuvo režimas.
       - text: Ištrinu kelias programėles.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Skambinu operatoriui iš kito telefono.
         right: true
-        why: Teisingai. Jis patikrins tinklą ir jūsų numerį.
+        why: Jis patikrins tinklą ir jūsų numerį.
       - text: Laukiu savaitę – gal pasitaisys.
         why: Nereikia laukti. Operatorius patikrins iš karto.
       - text: Perku naują telefoną.

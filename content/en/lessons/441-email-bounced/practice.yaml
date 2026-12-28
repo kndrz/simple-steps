@@ -4,7 +4,7 @@ check:
     answers:
       - text: The email didn't reach anyone.
         right: true
-        why: Right. Check the address and send it again.
+        why: Check the address and send it again.
       - text: The person has already read the email.
         why: No. Such a notice comes when an email isn't delivered.
       - text: The email will be delivered tomorrow.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: A letter is missing in “gmal”.
         right: true
-        why: Right. It should be “gmail”.
+        why: It should be “gmail”.
       - text: The dot between the name and the surname.
         why: No. An address may have a dot.
       - text: The address is in small letters.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I call the person and ask for the new address.
         right: true
-        why: Right. They may have changed it.
+        why: They may have changed it.
       - text: I send the same email every hour.
         why: No. It will come back every time.
       - text: I wait; maybe it will arrive anyway.

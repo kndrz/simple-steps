@@ -4,7 +4,7 @@ check:
     answers:
       - text: Palieku jį įjungtą ir prijungtą prie kroviklio.
         right: true
-        why: Teisingai. Naujinimai įsidiegs ir be jūsų.
+        why: Naujinimai įsidiegs ir be jūsų.
       - text: Išjungiu jį mygtuku.
         why: Ne. Ekrane prašoma neišjungti – leiskite naujinimams įsidiegti.
       - text: Ištraukiu kroviklį, kad nekaistų.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Naujinimai diegiami – laukiu toliau.
         right: true
-        why: Teisingai. Procentai didėja, vadinasi, viskas vyksta.
+        why: Procentai didėja, vadinasi, viskas vyksta.
       - text: Kompiuteris užstrigo – išjungiu jį.
         why: Ne. Procentai juda – naujinimai diegiami.
       - text: Kažkas sugedo – kviečiu meistrą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Išjungiu kompiuterį įjungimo mygtuku ir vėl jį įjungiu.
         right: true
-        why: Teisingai. Po tiek laiko taip ir reikia.
+        why: Po tiek laiko taip ir reikia.
       - text: Ištraukiu visus laidus ir nešu kompiuterį į parduotuvę.
         why: Ne. Pirmiausia išjunkite ir vėl įjunkite kompiuterį – dažnai to užtenka.
       - text: Laukiu dar savaitę.

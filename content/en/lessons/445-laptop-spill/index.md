@@ -18,7 +18,7 @@ status: published
 order: 714
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "8f4ec2a9de14", practice: "21f9bd231978"}
+translatedFrom: {lang: lt, source: "8f4ec2a9de14", practice: "ba0e946b7619"}
 title: Spilled a drink on the laptop? Unplug the charger and turn the computer off at once
 summary: Coffee or water on the keyboard? The first minute matters most; unplug the charger, turn the computer off and wipe it. Don't turn it on until it's completely dry.
 minutes: 2

@@ -4,7 +4,7 @@ check:
     answers:
       - text: Ant stalo.
         right: true
-        why: Teisingai. Ant kieto paviršiaus oras laisvai patenka į angas.
+        why: Ant kieto paviršiaus oras laisvai patenka į angas.
       - text: Ant pagalvės.
         why: Ne. Pagalvė uždengia angas, ir kompiuteris įkaista.
       - text: Ant antklodės lovoje.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Padedu jį ant kieto paviršiaus.
         right: true
-        why: Teisingai. Taip jis lengviau atvės.
+        why: Taip jis lengviau atvės.
       - text: Apkloju jį antklode.
         why: Ne. Antklodė sulaiko šilumą.
       - text: Nieko – taip ir turi būti.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Taisykla išvalys dulkes.
         right: true
-        why: Teisingai. Per kelerius metus viduje prisikaupia dulkių.
+        why: Per kelerius metus viduje prisikaupia dulkių.
       - text: Naujas pelės kilimėlis.
         why: Ne. Kilimėlis kompiuterio neatvėsins.
       - text: Ryškesnis ekranas.

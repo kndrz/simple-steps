@@ -4,7 +4,7 @@ check:
     answers:
       - text: Wi-Fi.
         right: true
-        why: Right. Wi-Fi works without the card.
+        why: Wi-Fi works without the card.
       - text: Calls.
         why: No. Without the card, you can't make calls.
       - text: Text messages.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I take the card out and put it back.
         right: true
-        why: Right. Then push the tray in all the way.
+        why: Then push the tray in all the way.
       - text: I buy a new phone.
         why: No. Check the card first.
       - text: I wait for the message to go away.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: It stays the same; I get a new card.
         right: true
-        why: Right. The new card comes with the same number.
+        why: The new card comes with the same number.
       - text: I have to take a new number.
         why: No. The new card comes with the same number.
       - text: It's gone for good.

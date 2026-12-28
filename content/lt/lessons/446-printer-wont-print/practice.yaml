@@ -4,7 +4,7 @@ check:
     answers:
       - text: Patikrinu, ar spausdintuvas įjungtas ir ar yra popieriaus.
         right: true
-        why: Teisingai. Dažnai kalta būtent tai.
+        why: Dažnai kalta būtent tai.
       - text: Spaudžiu „Spausdinti“ dar penkis kartus.
         why: Ne. Visi penki lapai lauks eilėje ir vėliau gali išlįsti iš karto.
       - text: Iškart perku naują spausdintuvą.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Apie 30 sekundžių.
         right: true
-        why: Teisingai. Tada spausdintuvą įjunkite.
+        why: Tada spausdintuvą įjunkite.
       - text: Visą parą, kad gerai atvėstų.
         why: Ne. Pakanka pusės minutės.
       - text: Nė kiek – įkišu iškart.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Atšaukiu visus ir spausdinu dar kartą.
         right: true
-        why: Teisingai. Užstrigę darbai neleidžia spausdinti naujų.
+        why: Užstrigę darbai neleidžia spausdinti naujų.
       - text: Laukiu, kol jie išsispausdins patys.
         why: Ne. Užstrigę darbai patys nepajudės.
       - text: Siunčiu tą patį dokumentą dar kartą.

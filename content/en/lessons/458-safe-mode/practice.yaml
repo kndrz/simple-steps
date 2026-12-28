@@ -4,7 +4,7 @@ check:
     answers:
       - text: It's only switched off for now.
         right: true
-        why: Right. Restart the phone, and it comes back.
+        why: Restart the phone, and it comes back.
       - text: A virus deleted it.
         why: No. In safe mode, the apps you installed are only switched off.
       - text: The bank closed it.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I turn off airplane mode.
         right: true
-        why: Right. Safe mode sometimes turns it on.
+        why: Safe mode sometimes turns it on.
       - text: I restart the phone once more.
         why: No. While airplane mode is on, there's no internet.
       - text: I call my internet provider.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I take off the case and restart the phone.
         right: true
-        why: Right. The case may be pressing the volume button.
+        why: The case may be pressing the volume button.
       - text: I delete all my apps.
         why: No. Take off the case first; it may be pressing a button.
       - text: I reset the phone to factory settings.

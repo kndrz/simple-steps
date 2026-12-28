@@ -4,7 +4,7 @@ check:
     answers:
       - text: Taip jis saugo akumuliatorių.
         right: true
-        why: Teisingai. Pilnas akumuliatorius greičiau sensta.
+        why: Pilnas akumuliatorius greičiau sensta.
       - text: Sugedo kroviklis.
         why: Ne. Kroviklis veikia – telefonas sustoja tyčia.
       - text: Namuose dingo elektra.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Įkraunu jį iki galo.
         right: true
-        why: Teisingai. Prieš ilgą dieną pravartu turėti 100 %.
+        why: Prieš ilgą dieną pravartu turėti 100 %.
       - text: Perku naują akumuliatorių.
         why: Ne. Akumuliatorius sveikas – užtenka įkrauti iki galo.
       - text: Kraunu tik iki 50 %.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Pranešime apie įkrovimą.
         right: true
-        why: Teisingai. Palaikykite pirštą ant pranešimo – atsiras mygtukas.
+        why: Palaikykite pirštą ant pranešimo – atsiras mygtukas.
       - text: Kameros programėlėje.
         why: Ne. Kamera su įkrovimu nesusijusi.
       - text: Laikrodžio programėlėje.

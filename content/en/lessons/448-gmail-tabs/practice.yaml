@@ -4,7 +4,7 @@ check:
     answers:
       - text: In Promotions.
         right: true
-        why: Right. Emails from shops often go there.
+        why: Emails from shops often go there.
       - text: In the list of contacts.
         why: No. That has only names and addresses, no emails.
       - text: In the phone's photos.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Emails from Facebook and other networks.
         right: true
-        why: Right. Notifications from social networks go there.
+        why: Notifications from social networks go there.
       - text: Emails from friends and family.
         why: No. Emails from people go to Primary.
       - text: All emails with photos.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I move it to Primary.
         right: true
-        why: Right. That way it's among your important emails.
+        why: That way it's among your important emails.
       - text: I delete it; I don't need adverts.
         why: No. The bill matters; move it to Primary.
       - text: I leave it there and forget it.

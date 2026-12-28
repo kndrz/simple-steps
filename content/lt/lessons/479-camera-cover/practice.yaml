@@ -4,7 +4,7 @@ check:
     answers:
       - text: Ar kamera neuždengta dangteliu.
         right: true
-        why: Teisingai. Tai dažniausia priežastis.
+        why: Tai dažniausia priežastis.
       - text: Ar įkrautas akumuliatorius.
         why: Ne. Akumuliatorius kameros vaizdo nepakeičia.
       - text: Ar gerai girdėti garsas.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Paspaudžiu jį.
         right: true
-        why: Teisingai. Tas klavišas įjungia ir išjungia kamerą.
+        why: Tas klavišas įjungia ir išjungia kamerą.
       - text: Nešu kompiuterį į taisyklą.
         why: Per anksti. Pirmiausia paspauskite klavišą.
       - text: Perku atskirą kamerą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Ant kameros liko apsauginė plėvelė.
         right: true
-        why: Teisingai. Nuimkite ją, ir vaizdas bus ryškus.
+        why: Nuimkite ją, ir vaizdas bus ryškus.
       - text: Kamera sugedusi ir ją reikia keisti.
         why: Neskubėkite. Pirmiausia patikrinkite, ar ant jos nėra plėvelės.
       - text: Per lėtas internetas.

@@ -4,7 +4,7 @@ check:
     answers:
       - text: The switch underneath and the batteries.
         right: true
-        why: Right. Flat batteries are the most common cause.
+        why: Flat batteries are the most common cause.
       - text: Whether the computer is out of space.
         why: No. Space has nothing to do with the mouse.
       - text: Whether the internet works.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I plug the receiver into another USB port.
         right: true
-        why: Right. Maybe that port or the connection failed.
+        why: Maybe that port or the connection failed.
       - text: I reinstall all the programs on the computer.
         why: No. Programs don't switch the mouse off.
       - text: I throw the mouse away and buy another.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I put a mat or a sheet of paper under the mouse.
         right: true
-        why: Right. Glass and shiny surfaces confuse a mouse.
+        why: Glass and shiny surfaces confuse a mouse.
       - text: I move the mouse faster across the glass.
         why: No. That won't make the pointer move more smoothly.
       - text: I restart the computer and try again.

@@ -4,7 +4,7 @@ check:
     answers:
       - text: I plug it straight into a port on the computer.
         right: true
-        why: Right. A keyboard's port may be too weak for the stick.
+        why: A keyboard's port may be too weak for the stick.
       - text: I throw the stick away and buy a new one.
         why: No. Try another port first.
       - text: I wait an hour; maybe it'll turn up.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: The “Cancel” button.
         right: true
-        why: Right. Formatting would erase the photos too.
+        why: Formatting would erase the photos too.
       - text: The “Format” button.
         why: No. Formatting erases all the files on the stick.
       - text: Either; it makes no difference.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: The stick is fine.
         right: true
-        why: Right. You can copy the files on that computer.
+        why: You can copy the files on that computer.
       - text: The stick is broken.
         why: No. A broken stick wouldn't open on another computer either.
       - text: The other computer is broken.

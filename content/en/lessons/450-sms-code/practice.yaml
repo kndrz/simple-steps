@@ -4,7 +4,7 @@ check:
     answers:
       - text: I wait another couple of minutes.
         right: true
-        why: Right. Text messages are sometimes late.
+        why: Text messages are sometimes late.
       - text: I press “Send again” ten times.
         why: No. Often only the newest code works; you'll get mixed up.
       - text: I call the bank straight away.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: The newest one.
         right: true
-        why: Right. Often only the newest code works.
+        why: Often only the newest code works.
       - text: The first one.
         why: No. The older code often no longer works.
       - text: Both, one after the other.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I end the call and don't tell the code.
         right: true
-        why: Right. Real employees never ask for the code.
+        why: Real employees never ask for the code.
       - text: I tell it; it's the bank calling, after all.
         why: No. With the code, scammers get into your account.
       - text: I tell only the first digits.

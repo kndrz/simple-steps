@@ -7,7 +7,7 @@ check:
         why: No. The button may lead to a fake page.
       - text: I open the music app and check my account.
         right: true
-        why: Right. You see the real state of the payment there.
+        why: You see the real state of the payment there.
       - text: I reply and ask what happened.
         why: No need. A reply tells the scammers the address is real.
   - question: In the app, you see the subscription is active. What do you do with the message?
@@ -17,7 +17,7 @@ check:
     answers:
       - text: I delete it.
         right: true
-        why: Right. The message was fake.
+        why: The message was fake.
       - text: I press the link anyway and enter my card details.
         why: No. The page is fake, and the service works anyway.
       - text: I cancel the subscription, to be safe.
@@ -28,6 +28,6 @@ check:
         why: No. The code would confirm the scammers' payment.
       - text: I don't enter it, and I call my bank.
         right: true
-        why: Right. Ask them to block the card.
+        why: Ask them to block the card.
       - text: I wait; maybe nothing will happen.
         why: No. The scammers already have your card details. Call your bank.

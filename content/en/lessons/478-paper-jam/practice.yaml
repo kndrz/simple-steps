@@ -4,7 +4,7 @@ check:
     answers:
       - text: I turn the printer off.
         right: true
-        why: Right. Reaching into a printer that's off is safe.
+        why: Reaching into a printer that's off is safe.
       - text: I pull the sheet while the printer is still on.
         why: No. Turn the printer off first.
       - text: I print again so the sheet comes out.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I take out all the scraps.
         right: true
-        why: Right. Otherwise sheets will jam again.
+        why: Otherwise sheets will jam again.
       - text: I close the cover and keep printing.
         why: No. Scraps inside will stop the printer again.
       - text: I shake the printer so the scraps fall out.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Evenly, and not too many.
         right: true
-        why: Right. Even sheets feed into the printer easily.
+        why: Even sheets feed into the printer easily.
       - text: The more, the better.
         why: No. Sheets jam in an overfilled tray.
       - text: Any old way; the printer will cope.

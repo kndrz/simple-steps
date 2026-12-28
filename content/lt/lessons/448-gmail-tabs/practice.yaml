@@ -4,7 +4,7 @@ check:
     answers:
       - text: Skiltyje „Reklamos“.
         right: true
-        why: Teisingai. Parduotuvių laiškai dažnai keliauja ten.
+        why: Parduotuvių laiškai dažnai keliauja ten.
       - text: Kontaktų sąraše.
         why: Ne. Ten – tik vardai ir adresai, laiškų nėra.
       - text: Telefono nuotraukose.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Laiškai iš „Facebook“ ir kitų tinklų.
         right: true
-        why: Teisingai. Ten keliauja socialinių tinklų pranešimai.
+        why: Ten keliauja socialinių tinklų pranešimai.
       - text: Laiškai iš draugų ir šeimos.
         why: Ne. Žmonių laiškai keliauja į „Pagrindinius“.
       - text: Visi laiškai su nuotraukomis.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Perkeliu ją į „Pagrindinius“.
         right: true
-        why: Teisingai. Taip ji bus tarp svarbių laiškų.
+        why: Taip ji bus tarp svarbių laiškų.
       - text: Ištrinu – reklamų man nereikia.
         why: Ne. Sąskaita svarbi – perkelkite ją į „Pagrindinius“.
       - text: Palieku ją ten ir pamirštu.

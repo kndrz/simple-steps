@@ -8,7 +8,7 @@ check:
     answers:
       - text: I click it and restart Chrome.
         right: true
-        why: Right. The update installs, and your tabs open again.
+        why: The update installs, and your tabs open again.
       - text: I ignore it; the browser works anyway.
         why: It works, but without the latest security fixes.
       - text: I delete Chrome and install it again.
@@ -19,7 +19,7 @@ check:
         why: No. That's how viruses spread. Chrome updates itself.
       - text: I close the window and download nothing.
         right: true
-        why: Right. A real update is only the button next to the three dots.
+        why: A real update is only the button next to the three dots.
       - text: I click “Download” but don't open the file.
         why: No. Don't download anything – Chrome never asks you to get updates from websites.
   - question: You clicked “Relaunch to update”. What happens to your open tabs?
@@ -28,6 +28,6 @@ check:
         why: No. Chrome opens them again.
       - text: They soon open again.
         right: true
-        why: Right. Only Incognito windows don't open again.
+        why: Only Incognito windows don't open again.
       - text: They open on another computer.
         why: No. They open right here.

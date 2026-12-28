@@ -4,7 +4,7 @@ check:
     answers:
       - text: Laiškas gavėjo nepasiekė.
         right: true
-        why: Teisingai. Patikrinkite adresą ir išsiųskite laišką dar kartą.
+        why: Patikrinkite adresą ir išsiųskite laišką dar kartą.
       - text: Gavėjas laišką jau perskaitė.
         why: Ne. Toks pranešimas ateina, kai laiškas nepristatytas.
       - text: Laiškas bus pristatytas rytoj.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Žodyje „gmal“ praleista raidė.
         right: true
-        why: Teisingai. Turi būti „gmail“.
+        why: Turi būti „gmail“.
       - text: Taškas tarp vardo ir pavardės.
         why: Ne. Taškas adrese gali būti.
       - text: Adresas parašytas mažosiomis raidėmis.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Paskambinu žmogui ir paklausiu naujo adreso.
         right: true
-        why: Teisingai. Gal jis adresą pakeitė.
+        why: Gal jis adresą pakeitė.
       - text: Siunčiu tą patį laišką kas valandą.
         why: Ne. Laiškas grįš kiekvieną kartą.
       - text: Laukiu – gal jis vis tiek nueis.

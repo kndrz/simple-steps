@@ -4,7 +4,7 @@ check:
     answers:
       - text: An iPhone photo format.
         right: true
-        why: Right. Some computers can't open it.
+        why: Some computers can't open it.
       - text: A computer virus.
         why: No. It's just a photo format.
       - text: A damaged photo.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: In Settings, on the Camera line.
         right: true
-        why: Right. There you'll find the Formats line.
+        why: There you'll find the Formats line.
       - text: In the computer's settings.
         why: No. You change the format on the phone.
       - text: In a photo album.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: JPEG.
         right: true
-        why: Right. Any computer opens JPEG.
+        why: Any computer opens JPEG.
       - text: HEIC.
         why: No. HEIC stays only if you choose the other format.
       - text: PDF.

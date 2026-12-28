@@ -4,7 +4,7 @@ check:
     answers:
       - text: Rašymas ant viršaus.
         right: true
-        why: Teisingai. Jį išjungia klavišas Insert.
+        why: Jį išjungia klavišas Insert.
       - text: Didžiosios raidės.
         why: Ne. Didžiąsias raides įjungia Caps Lock, bet jos nieko neištrina.
       - text: Kita kalba.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Insert.
         right: true
-        why: Teisingai. Jis dažnai pažymėtas Ins.
+        why: Jis dažnai pažymėtas Ins.
       - text: Enter.
         why: Ne. Enter pradeda naują eilutę.
       - text: Tarpo klavišą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Laikant nuspaustą Ctrl, paspausti Z.
         right: true
-        why: Teisingai. Spauskite tiek kartų, kiek reikia.
+        why: Spauskite tiek kartų, kiek reikia.
       - text: Uždaryti dokumentą neišsaugojus.
         why: Ne. Taip prarasite ir kitus pakeitimus.
       - text: Paspausti Insert dar kartą.

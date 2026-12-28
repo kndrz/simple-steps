@@ -4,7 +4,7 @@ check:
     answers:
       - text: An empty battery.
         right: true
-        why: Right. Plug in the charger and wait 15 minutes.
+        why: Plug in the charger and wait 15 minutes.
       - text: A broken screen.
         why: Unlikely. Plug in the charger first.
       - text: Lost files.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I press and hold the power button for about 10 seconds.
         right: true
-        why: Right. Then press it once as usual.
+        why: Then press it once as usual.
       - text: I unplug the charger and wait a week.
         why: No. Without the charger, the battery won't charge.
       - text: I press every key one after another.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I plug the charger into another socket.
         right: true
-        why: Right. That socket may not work.
+        why: That socket may not work.
       - text: I buy a new computer.
         why: Too soon. Try another socket first.
       - text: I wait for the light to come on by itself.

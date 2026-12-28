@@ -4,7 +4,7 @@ check:
     answers:
       - text: Išsikrovęs akumuliatorius.
         right: true
-        why: Teisingai. Prijunkite kroviklį ir palaukite 15 minučių.
+        why: Prijunkite kroviklį ir palaukite 15 minučių.
       - text: Sugedęs ekranas.
         why: Vargu. Pirmiausia prijunkite kroviklį.
       - text: Dingę failai.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Palaikau nuspaustą įjungimo mygtuką apie 10 sekundžių.
         right: true
-        why: Teisingai. Tada paspauskite jį vieną kartą įprastai.
+        why: Tada paspauskite jį vieną kartą įprastai.
       - text: Ištraukiu kroviklį ir laukiu savaitę.
         why: Ne. Be kroviklio akumuliatorius neprisikraus.
       - text: Spaudžiu visus klavišus iš eilės.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Įkišu kroviklį į kitą lizdą.
         right: true
-        why: Teisingai. Gal tas lizdas neveikia.
+        why: Gal tas lizdas neveikia.
       - text: Perku naują kompiuterį.
         why: Per anksti. Pirmiausia pabandykite kitą lizdą.
       - text: Laukiu, kol lemputė užsidegs pati.

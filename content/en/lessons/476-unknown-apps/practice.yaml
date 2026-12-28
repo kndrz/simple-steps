@@ -4,7 +4,7 @@ check:
     answers:
       - text: “Cancel”.
         right: true
-        why: Right. The phone stopped an app that isn't from the Play store.
+        why: The phone stopped an app that isn't from the Play store.
       - text: “Settings”.
         why: No. There you would allow installs from links.
       - text: Nothing; I wait for it to install.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I don't press the link.
         right: true
-        why: Right. Banks don't send apps by link; their app is in the Play store.
+        why: Banks don't send apps by link; their app is in the Play store.
       - text: I press the link and install the app.
         why: No. That's how scammers get into the phone.
       - text: I forward the link to my family.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: The Play store.
         right: true
-        why: Right. Google checks the apps there.
+        why: Google checks the apps there.
       - text: A link in a text message.
         why: No. Scammers often send such links.
       - text: A file sent in a chat.

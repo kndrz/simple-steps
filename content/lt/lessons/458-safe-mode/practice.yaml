@@ -4,7 +4,7 @@ check:
     answers:
       - text: Ji tik laikinai išjungta.
         right: true
-        why: Teisingai. Paleiskite telefoną iš naujo – ji grįš.
+        why: Paleiskite telefoną iš naujo – ji grįš.
       - text: Ją ištrynė virusas.
         why: Ne. Saugiuoju režimu jūsų įdiegtos programėlės tik išjungiamos.
       - text: Ją uždarė bankas.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Išjungiu lėktuvo režimą.
         right: true
-        why: Teisingai. Saugusis režimas kartais jį įjungia.
+        why: Saugusis režimas kartais jį įjungia.
       - text: Dar kartą paleidžiu telefoną iš naujo.
         why: Ne. Kol įjungtas lėktuvo režimas, interneto nebus.
       - text: Skambinu interneto tiekėjui.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Nuimu dėklą ir paleidžiu telefoną iš naujo.
         right: true
-        why: Teisingai. Dėklas gali spausti garsumo mygtuką.
+        why: Dėklas gali spausti garsumo mygtuką.
       - text: Ištrinu visas programėles.
         why: Ne. Pirmiausia nuimkite dėklą – jis gali spausti mygtuką.
       - text: Atkuriu gamyklinius nustatymus.

@@ -4,7 +4,7 @@ check:
     answers:
       - text: I leave it on, with the charger plugged in.
         right: true
-        why: Right. The updates will install without you.
+        why: The updates will install without you.
       - text: I turn it off with the button.
         why: No. The screen asks you not to turn it off; let the updates install.
       - text: I unplug the charger so it doesn't get hot.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: The updates are installing; I keep waiting.
         right: true
-        why: Right. The percentage is going up, so it's working.
+        why: The percentage is going up, so it's working.
       - text: The computer is stuck; I turn it off.
         why: No. The percentage is moving; the updates are installing.
       - text: Something's broken; I call a repair person.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I turn the computer off with the power button, then on again.
         right: true
-        why: Right. After that long, that's what to do.
+        why: After that long, that's what to do.
       - text: I pull out all the cables and take the computer back to the shop.
         why: No. First turn the computer off and on again; that's often enough.
       - text: I wait another week.

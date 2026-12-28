@@ -4,7 +4,7 @@ check:
     answers:
       - text: Ištraukiu kroviklį ir išjungiu kompiuterį.
         right: true
-        why: Teisingai. Kuo greičiau, tuo mažiau žalos.
+        why: Kuo greičiau, tuo mažiau žalos.
       - text: Baigiu rašyti laišką ir tik tada valau.
         why: Ne. Kol kompiuteris įjungtas, skystis gali sugadinti detales.
       - text: Nušluostau ir dirbu toliau.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Kai visiškai išdžius.
         right: true
-        why: Teisingai. Geriau palaukti per ilgai nei per trumpai.
+        why: Geriau palaukti per ilgai nei per trumpai.
       - text: Po penkių minučių.
         why: Per anksti. Viduje gali likti skysčio.
       - text: Tuoj pat – reikia patikrinti, ar veikia.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Nešu jį į taisyklą.
         right: true
-        why: Teisingai. Lipnų skystį iš vidaus išvalys meistras.
+        why: Lipnų skystį iš vidaus išvalys meistras.
       - text: Palieku džiūti ir pamirštu.
         why: Ne. Saldus skystis išdžiūvęs lieka ant detalių.
       - text: Plaunu klaviatūrą po tekančiu vandeniu.

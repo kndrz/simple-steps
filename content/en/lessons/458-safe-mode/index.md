@@ -24,7 +24,7 @@ unverified: "Samsung's page shows the \"Safe mode\" label in the corner; other m
 order: 727
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "9a4f77502b7e", practice: "3c0c569a3d5f"}
+translatedFrom: {lang: lt, source: "9a4f77502b7e", practice: "432abcafddd0"}
 title: “Safe mode” in the corner of the screen? Restart the phone
 summary: Some apps have gone, and the bottom of the screen says “Safe mode”? The phone has started in safe mode. The apps aren't deleted; they come back when you restart the phone.
 minutes: 2

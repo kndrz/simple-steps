@@ -18,7 +18,7 @@ status: published
 order: 749
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4eeb6a4eb073", practice: "eb2225a6bf32"}
+translatedFrom: {lang: lt, source: "4eeb6a4eb073", practice: "2a21b1ba6087"}
 title: The laptop gets hot and loud? Put it on a table, not on the bed
 summary: The computer cools itself with air it draws in through small holes. On a bed, a pillow or your lap, the holes get covered. The computer heats up, roars, slows down or even turns off. Put it on a hard, flat surface.
 minutes: 2

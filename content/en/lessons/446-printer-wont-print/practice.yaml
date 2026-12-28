@@ -4,7 +4,7 @@ check:
     answers:
       - text: I check that the printer is on and has paper.
         right: true
-        why: Right. That's often the whole problem.
+        why: That's often the whole problem.
       - text: I click “Print” five more times.
         why: No. All five pages wait in the queue and may come out at once later.
       - text: I buy a new printer straight away.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: About 30 seconds.
         right: true
-        why: Right. Then turn the printer on.
+        why: Then turn the printer on.
       - text: A whole day, so it cools down well.
         why: No. Half a minute is enough.
       - text: Not at all; I plug it in at once.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I cancel them all and print again.
         right: true
-        why: Right. Stuck jobs stop new ones from printing.
+        why: Stuck jobs stop new ones from printing.
       - text: I wait until they print by themselves.
         why: No. Stuck jobs won't move by themselves.
       - text: I send the same document again.

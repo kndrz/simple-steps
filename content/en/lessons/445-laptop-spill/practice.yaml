@@ -4,7 +4,7 @@ check:
     answers:
       - text: I pull out the charger and turn the computer off.
         right: true
-        why: Right. The sooner, the less damage.
+        why: The sooner, the less damage.
       - text: I finish writing my email, then clean up.
         why: No. While the computer is on, liquid can damage the parts.
       - text: I wipe it and go on working.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: When it's completely dry.
         right: true
-        why: Right. Better to wait too long than not long enough.
+        why: Better to wait too long than not long enough.
       - text: In five minutes.
         why: Too soon. Liquid may still be inside.
       - text: Straight away, to check that it works.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I take it to a repair shop.
         right: true
-        why: Right. A technician will clean the sticky liquid out of it.
+        why: A technician will clean the sticky liquid out of it.
       - text: I leave it to dry and forget about it.
         why: No. A sweet liquid stays on the parts when it dries.
       - text: I rinse the keyboard under running water.

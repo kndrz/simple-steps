@@ -4,7 +4,7 @@ check:
     answers:
       - text: I turn on the box.
         right: true
-        why: Right. A box that's off sends no picture.
+        why: A box that's off sends no picture.
       - text: I change the HDMI cable.
         why: No. Turn on the box first; it's off.
       - text: I call the provider.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: HDMI 2.
         right: true
-        why: Right. The source must match the port.
+        why: The source must match the port.
       - text: HDMI 1.
         why: No. The box is plugged into HDMI 2.
       - text: Any; the picture will come.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I look for sources via the house button.
         right: true
-        why: Right. The list of sources is often there.
+        why: The list of sources is often there.
       - text: I buy a new remote.
         why: No. You can choose the source without that button.
       - text: I pull the TV's plug out of the wall.

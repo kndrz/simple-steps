@@ -4,7 +4,7 @@ check:
     answers:
       - text: Other apps are downloading.
         right: true
-        why: Right. Google Play downloads one at a time.
+        why: Google Play downloads one at a time.
       - text: The app isn't free.
         why: No. A paid app shows a price instead of the Install button.
       - text: The phone is too old.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: On the Manage apps & device line.
         right: true
-        why: Right. Press your picture or letter at the top right to find it.
+        why: Press your picture or letter at the top right to find it.
       - text: In the phone's Display settings.
         why: No. Downloads show in Google Play.
       - text: In the list of text messages.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I restart the phone.
         right: true
-        why: Right. No luck? Check that the phone has free space.
+        why: No luck? Check that the phone has free space.
       - text: I download the app from another website.
         why: No. Apps from other websites can be dangerous.
       - text: I buy a new phone.

@@ -4,7 +4,7 @@ check:
     answers:
       - text: Kodas kelis kartus įvestas neteisingai.
         right: true
-        why: Teisingai. Taip telefonas saugo jūsų duomenis.
+        why: Taip telefonas saugo jūsų duomenis.
       - text: Telefonas sugedo.
         why: Ne. Tai apsauga, ne gedimas.
       - text: Sąskaitoje baigėsi pinigai.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Lėtai įvedu kodą ir žiūriu į kiekvieną mygtuką.
         right: true
-        why: Teisingai. Nesiskubinkite – kiekviena klaida laukimą pailgina.
+        why: Nesiskubinkite – kiekviena klaida laukimą pailgina.
       - text: Greitai bandau kelis kitus kodus.
         why: Ne. Kiekviena klaida laukimą pailgins.
       - text: Nešu telefoną į taisyklą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Laukti teks vis ilgiau.
         right: true
-        why: Teisingai. Todėl kodą įveskite lėtai.
+        why: Todėl kodą įveskite lėtai.
       - text: Telefonas pats pakeis kodą.
         why: Ne. Kodas liks tas pats.
       - text: Telefonas pats atsirakins.

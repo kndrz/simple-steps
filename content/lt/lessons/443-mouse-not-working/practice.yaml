@@ -4,7 +4,7 @@ check:
     answers:
       - text: Jungiklį apačioje ir baterijas.
         right: true
-        why: Teisingai. Dažniausiai kaltos išsikrovusios baterijos.
+        why: Dažniausiai kaltos išsikrovusios baterijos.
       - text: Ar kompiuteryje neliko vietos.
         why: Ne. Vieta pelės darbui netrukdo.
       - text: Ar internetas veikia.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Įkišu imtuvą į kitą USB lizdą.
         right: true
-        why: Teisingai. Gal tas lizdas ar ryšys sutriko.
+        why: Gal tas lizdas ar ryšys sutriko.
       - text: Iš naujo įdiegiu visas kompiuterio programas.
         why: Ne. Programos pelės neišjungia.
       - text: Išmetu pelę ir perku kitą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Padedu po pele kilimėlį ar popieriaus lapą.
         right: true
-        why: Teisingai. Stiklas ir blizgūs paviršiai pelei trukdo.
+        why: Stiklas ir blizgūs paviršiai pelei trukdo.
       - text: Stumdau pelę ant stiklo greičiau.
         why: Ne. Nuo to žymeklis nejudės sklandžiau.
       - text: Paleidžiu kompiuterį iš naujo ir bandau vėl.

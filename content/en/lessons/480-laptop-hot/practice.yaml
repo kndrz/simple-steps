@@ -4,7 +4,7 @@ check:
     answers:
       - text: On a table.
         right: true
-        why: Right. On a hard surface, air reaches the holes freely.
+        why: On a hard surface, air reaches the holes freely.
       - text: On a pillow.
         why: No. A pillow covers the holes, and the computer heats up.
       - text: On a blanket in bed.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I put it on a hard surface.
         right: true
-        why: Right. That way it cools down more easily.
+        why: That way it cools down more easily.
       - text: I cover it with a blanket.
         why: No. A blanket keeps the heat in.
       - text: Nothing; that's how it should be.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: A repair shop cleans out the dust.
         right: true
-        why: Right. Dust builds up inside over the years.
+        why: Dust builds up inside over the years.
       - text: A new mat under the mouse.
         why: No. A mouse mat won't cool the computer.
       - text: Making the screen brighter.

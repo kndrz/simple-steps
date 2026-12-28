@@ -4,7 +4,7 @@ check:
     answers:
       - text: Įkišu ją tiesiai į kompiuterio lizdą.
         right: true
-        why: Teisingai. Klaviatūros lizdas atmintinei gali būti per silpnas.
+        why: Klaviatūros lizdas atmintinei gali būti per silpnas.
       - text: Atmintinę išmetu ir perku naują.
         why: Ne. Pirmiausia pabandykite kitą lizdą.
       - text: Laukiu valandą, gal atsiras.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Mygtuką „Atšaukti“.
         right: true
-        why: Teisingai. Formatuojant būtų ištrintos ir nuotraukos.
+        why: Formatuojant būtų ištrintos ir nuotraukos.
       - text: Mygtuką „Formatuoti“.
         why: Ne. Formatuojant ištrinami visi atmintinės failai.
       - text: Bet kurį – rezultatas tas pats.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Atmintinė sveika.
         right: true
-        why: Teisingai. Failus galite nusikopijuoti tame kompiuteryje.
+        why: Failus galite nusikopijuoti tame kompiuteryje.
       - text: Atmintinė sugedusi.
         why: Ne. Sugedusios atmintinės neatidarytų ir kitas kompiuteris.
       - text: Antrasis kompiuteris sugedęs.

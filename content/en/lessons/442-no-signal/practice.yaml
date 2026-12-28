@@ -4,7 +4,7 @@ check:
     answers:
       - text: An emergency number.
         right: true
-        why: Right. Other calls and texts don't work for now.
+        why: Other calls and texts don't work for now.
       - text: Any number in your contacts.
         why: No. While it says “SOS”, only emergency numbers work.
       - text: None; the phone is broken.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I turn airplane mode on and off.
         right: true
-        why: Right. The phone looks for the network afresh.
+        why: The phone looks for the network afresh.
       - text: I take the phone to a repair shop.
         why: Too soon. Airplane mode usually helps.
       - text: I delete a few apps.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: I call the operator from another phone.
         right: true
-        why: Right. They'll check the network and your number.
+        why: They'll check the network and your number.
       - text: I wait a week; maybe it will fix itself.
         why: No need to wait. The operator will check at once.
       - text: I buy a new phone.

@@ -17,7 +17,7 @@ status: published
 order: 719
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "bc254fce087c", practice: "479634da2ee8"}
+translatedFrom: {lang: lt, source: "bc254fce087c", practice: "987e052dee24"}
 title: The SMS code didn't come? Wait and check the number
 summary: A website or a bank sent a code by text message, but it isn't there? Wait a couple of minutes, check the number and the signal. Then ask for a new code, once.
 minutes: 2

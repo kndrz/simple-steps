@@ -4,7 +4,7 @@ check:
     answers:
       - text: Palaukiu, kol kompiuteris pasileis iš naujo pats.
         right: true
-        why: Teisingai. Dažniausiai po to viskas veikia.
+        why: Dažniausiai po to viskas veikia.
       - text: Ištraukiu laidą ir kompiuterio daugiau nejungiu.
         why: Ne. Kompiuteris tvarkosi pats – leiskite jam baigti.
       - text: Spaudau visus klavišus iš eilės.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: Sukčių langas, kurį reikia uždaryti.
         right: true
-        why: Teisingai. Tikras „Windows“ klaidos ekranas telefono numerio nerodo.
+        why: Tikras „Windows“ klaidos ekranas telefono numerio nerodo.
       - text: Tikras „Windows“ klaidos ekranas.
         why: Ne. „Windows“ klaidos ekranas telefono numerio nerodo.
       - text: Interneto tiekėjo pranešimas apie gedimą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Ištraukiu kamerą ir atnaujinu „Windows“.
         right: true
-        why: Teisingai. Naujas įrenginys dažnai ir būna kaltas.
+        why: Naujas įrenginys dažnai ir būna kaltas.
       - text: Nieko – taip ir turi būti.
         why: Ne. Ekranas kartojasi, vadinasi, kažkas ne taip.
       - text: Prijungiu dar vieną kamerą.

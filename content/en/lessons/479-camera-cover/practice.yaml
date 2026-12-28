@@ -4,7 +4,7 @@ check:
     answers:
       - text: Whether a cover hides the camera.
         right: true
-        why: Right. It's the most common cause.
+        why: It's the most common cause.
       - text: Whether the battery is charged.
         why: No. The battery doesn't change the camera picture.
       - text: Whether the sound is clear.
@@ -13,7 +13,7 @@ check:
     answers:
       - text: I press it.
         right: true
-        why: Right. That key turns the camera on and off.
+        why: That key turns the camera on and off.
       - text: I take the computer to a repair shop.
         why: Too soon. Press the key first.
       - text: I buy a separate camera.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: A protective film is still on the camera.
         right: true
-        why: Right. Peel it off, and the picture will be sharp.
+        why: Peel it off, and the picture will be sharp.
       - text: The camera is broken and needs replacing.
         why: Don't rush. First check for a film on it.
       - text: The internet is too slow.
