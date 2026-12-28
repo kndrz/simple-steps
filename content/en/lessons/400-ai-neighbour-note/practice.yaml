@@ -21,7 +21,7 @@ check:
   - question: When is the best time to put up the note?
     answers:
       - text: When the work is already finished.
-        why: By then the note has nothing to warn about. Put it up in advance.
+        why: Once the work is over, nobody needs the note. Put it up in advance.
       - text: A few days before the work starts.
         right: true
         why: The neighbours will have time to get ready.

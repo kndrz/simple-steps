@@ -38,7 +38,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: a weekend by the sea'
     kind: read
-    text: AI doesn't know which medicines you take every day, so it listed only general ones. Add your own yourself.
+    text: AI doesn't know which medicines you take every day, so it listed only general ones. Add your own.
     example:
       app: An example we made up
       turns:

@@ -21,7 +21,7 @@ check:
   - question: Kada geriausia pakabinti raštelį?
     answers:
       - text: Kai darbai jau baigti.
-        why: Tada raštelis nebeturi ko įspėti. Kabinkite jį iš anksto.
+        why: Darbams pasibaigus raštelio nebereikia. Kabinkite jį iš anksto.
       - text: Kelias dienas prieš darbus.
         right: true
         why: Kaimynai spės pasiruošti.
