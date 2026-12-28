@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 327 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A friend sent an address you want to keep. You pressed the forward arrow. What do you choose in this list?
+    image:
+      src: media/shared/selfnote/forward.svg
+      alt: 'A contact list on a phone, with you and your photo at the top. At the bottom right, a green button with an arrow.'
+    answers:
+      - text: Myself – the top row.
+        right: true
+        why: The address goes into your chat with yourself and won't get lost.
+      - text: The friend who sent it.
+        why: They don't need it – they sent it to you.
+      - text: Any contact.
+        why: Then someone else gets the address, not you.
+  - question: Who sees the messages you write to yourself?
+    answers:
+      - text: Only you.
+        right: true
+        why: A chat with yourself isn't sent to anyone.
+      - text: All your contacts.
+        why: No – they don't see it.
+      - text: Your family group.
+        why: No – it's a separate chat, not a group.
+  - question: What shouldn't you write even to yourself?
+    answers:
+      - text: Passwords and bank codes.
+        right: true
+        why: If you lose your phone, others could get them. Keep them somewhere else.
+      - text: A shopping list.
+        why: That's just what it's for – it's always on your phone.
+      - text: The address you're going to.
+        why: That's fine – you'll find it quickly.
