@@ -1,5 +1,5 @@
 # „Išbandykite“ ir „Pasitikrinkite“ 23 pamokai (docs/LESSONS.md, „Try it“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ išgalvotas.
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ išgalvotas: tai draugė, tad ji kreipiasi „tu“; pirmas žingsnis pasako, kad pokalbis bandomasis.
 # accept: kas laikoma teisingai parašytu. start: ką laukelis jau rodo – su klaida, kurią reikia ištaisyti.
 # „Pasitikrinkite“: klausimai duoda naują pavyzdį ir prašo jį įvertinti (docs/LESSONS.md, „See, Do, Your own, Test“);
 # verčiant palikite atsakymų tvarką ir right:.
@@ -11,7 +11,7 @@ try:
     placeholder: Žinutė
     messages:
       - id: question
-        text: Labas! Ar atvažiuosite šeštadienį?
+        text: Labas, čia Ana! Ar atvažiuosi pas mus šeštadienį?
   tasks:
     - do: tap
       target: box

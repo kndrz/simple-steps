@@ -47,7 +47,7 @@ explain:
 steps:
   - title: Pasipraktikuokite žinučių programėlėje
     kind: do
-    text: Atsakykite Anai, ištaisykite klaidą ir nusiųskite. Programėlė čia tik pavyzdys – žinutė niekam nenueis.
+    text: Tai bandomasis pokalbis su drauge Ana – ji kviečia jus šeštadienį. Atsakykite, ištaisykite klaidą ir nusiųskite. Žinutė niekam nenueis.
   - title: Klaida ir pataisymas
     kind: read
     text: Klaidą taisote ten, kur ji yra. Pataisomas vienas žodis, visa kita lieka.
@@ -86,7 +86,7 @@ steps:
     away: none
     field: Jūsų atsakymas
     text: |
-      Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
+      Draugė Ana klausia: „Ar atvažiuosi pas mus šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
       src: media/shared/basics/type-box.svg
       alt: Žinučių programėlė telefone. Laukelis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsidariusi klaviatūra.
@@ -97,7 +97,7 @@ steps:
     away: none
     field: Jūsų atsakymas
     text: |
-      Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
+      Draugė Ana klausia: „Ar atvažiuosi pas mus šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
       src: media/shared/basics/computer-type.svg
       alt: Kompiuterio langas. Apibrėžtos trys parašytos eilutės su mirksinčiu brūkšneliu.

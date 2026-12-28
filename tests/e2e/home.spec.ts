@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { builtPages, config, draftLesson, guide, guideCover, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
 
-const homeHtml = () => readFileSync('dist/index.html', 'utf8');
-/** The lesson "Start here" opens at step 1, a practice to try at once (src/lib/start.ts), if any. */
-const firstTry = () => homeHtml().match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-start\b/)?.[1];
-/** The words of "Start here" for a newcomer: "Start here: try it" when it opens a practice. */
-const startWords = () => (firstTry() ? t('home.startTry') : t('home.start'));
+const welcomeHtml = () => readFileSync('dist/welcome/index.html', 'utf8');
+/** The lesson "Before you start" opens at step 1, a practice to try at once (src/lib/start.ts), if any. */
+const firstTry = () => welcomeHtml().match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-welcome-go\b/)?.[1];
+/** The words of "Start here" for a newcomer. */
+const startWords = () => t('home.start');
 const question = existsSync('dist/start/index.html');
 
 test('home: one big "Start here" key, seen without scrolling', async ({ page }) => {
@@ -46,14 +46,21 @@ test('home: says what stays private, and every lesson is one press away', async 
 test.describe('"Start here" without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('opens a practice at once: a plain link to step 1 of a lesson that opens with its Try it, the hint names it', async ({ page }) => {
+  test('opens "Before you start", whose one key is a plain link to step 1 of a lesson that opens with its Try it (decision 013)', async ({
+    page,
+  }) => {
     const id = firstTry();
-    test.skip(!id, 'no lesson opens with its practice here: "Start here" opens the question or the first lesson');
+    test.skip(!id, 'no lesson opens with its practice here: "Before you start" opens the question or the first lesson');
     if (config.start?.first) expect(id).toBe(config.start.first);
     await page.goto(``);
     const title = (await page.locator(`[data-home-lesson][href="${config.basePath}lessons/${id}/"]`).textContent())?.trim() ?? '';
-    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.tryHint', { title }));
-    await page.getByRole('link', { name: t('home.startTry'), exact: true }).click();
+    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.welcomeHint'));
+    await page.getByRole('link', { name: t('home.start'), exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}welcome/$`));
+    await expect(page.locator('h1')).toHaveText(t('welcome.title'));
+    await expect(page.locator('.button-giant')).toHaveCount(1);
+    await expect(page.locator('[data-welcome-hint]')).toHaveText(t('home.tryHint', { title }));
+    await page.getByRole('link', { name: t('home.startTry') }).click();
     await expect(page).toHaveURL(new RegExp(`${root}lessons/${id}/1/$`));
     await expect(page.locator('main [data-try]')).toHaveCount(1);
   });

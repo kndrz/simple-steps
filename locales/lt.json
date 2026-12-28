@@ -39,8 +39,8 @@
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Arba iš karto: {title}",
-    "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
-    "startTry": "Pradėti čia: išbandyti",
+    "startTry": "Pradėti pirmąją užduotį",
+    "welcomeHint": "Pirmiausia pusė minutės apie svetainę, tada pirmoji užduotis.",
     "tryHint": "Pirmoji užduotis: {title}.",
     "allLessons": "Visos pamokos",
     "noAccount": "Be paskyros ir be slaptažodžio.",
@@ -65,6 +65,24 @@
     },
     "lesson": "Pamoka: {title}",
     "where": "Nežinote? Atsakykite į kelis klausimus"
+  },
+  "welcome": {
+    "title": "Kas čia ir kaip mokysitės",
+    "lead": "Pusė minutės skaitymo. Tada – pirmoji užduotis.",
+    "whatTitle": "Kas tai",
+    "what": "Nemokamos pamokos, kaip naudotis telefonu, kompiuteriu ir dirbtiniu intelektu (DI). Paprastais žodžiais, be reklamų ir be paskyros.",
+    "whyTitle": "Kodėl",
+    "why": "Žinutės, bankas, gydytojas, dokumentai – vis daugiau kasdienių reikalų tvarkoma ekrane. Tam nereikia jokio ypatingo talento, tik kelių įgūdžių. Čia jų išmoksite patys ir savo tempu.",
+    "learnTitle": "Ko išmoksite",
+    "learn": "Nuo pirmųjų žingsnių – parašyti žinutę, nufotografuoti, paskambinti – iki el. pašto, sukčių atpažinimo ir DI. Pamokų dabar:\u00a0{n}.",
+    "howTitle": "Kaip tai veikia",
+    "how": {
+      "one": "Viena pamoka – vienas darbas. Pirmiausia trumpai, tada po vieną žingsnį.",
+      "tryIt": "Bandomuosiuose ekranuose spauskite drąsiai: tai tik pavyzdys, niekas niekur nenusiunčiama.",
+      "saved": "Svetainė prisimena, kur sustojote. Tai lieka šiame įrenginyje.",
+      "stuck": "Nežinote, ką daryti? Kiekvieno žingsnio viršuje yra mygtukas „{stuck}“."
+    },
+    "choose": "Arba pasirinkite, nuo ko pradėti"
   },
   "lessons": {
     "title": "Pamokos",

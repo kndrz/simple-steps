@@ -17,6 +17,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 010 | 2026-12-20 | What to take from Duolingo, and what to leave | **The teaching loop, not the retention game**: Check yourself on every lesson, with answers in a mixed order and a reason on each; a missed practice task comes back once; one task "on your own" at a lesson's end; a first right answer within a minute of "Start here"; a Practise page with a quick look back after 1, 7 and 30 days. No streak, weekly count, points, lives, reminders or mascot. [Below](#010-the-teaching-loop-not-the-retention-game). | Maintainer, from two independent studies compared side by side (the review council was not available; reversible) | Low: each part is a page, a key in `practice.yaml` or one local field; the look back can be switched off without losing progress |
 | 011 | 2026-12-24 | Ask "Which device do you have?" on every lesson, or once | **Once**: the first lesson that needs it asks, the answer is kept on the device (one phone and one computer per learner) and later lessons open that device's steps; every lesson keeps "Not your device? Choose another". [Below](#011-ask-the-device-once). | Maintainer | Low: one local key; without it every lesson asks again |
 | 012 | 2026-12-26 | Does a finished lesson stay finished when we rewrite it | **Yes, with the label "Updated"**: a lesson once finished counts as learned whatever we change in it later, and no page leads back to it; the lists, its first page and My progress say that it changed, until its new steps were opened. [Below](#012-a-finished-lesson-stays-finished). | Maintainer | Low: one condition in `src/lib/progress/state.ts` |
+| 013 | 2026-12-28 | What a newcomer sees before the first task | **Half a minute on what the site is first**: "Start here" opens "Before you start" (what the site is, why, what you learn, how a lesson works), whose one key opens the first practice; the first right answer still comes after two presses. The first practice says it is a pretend chat with a friend. [Below](#013-say-what-the-site-is-before-the-first-task). | Maintainer | Low: point the home key back at the first practice |
 
 ## 004: levels, topics and devices
 
@@ -357,3 +358,21 @@ home has one sign per lesson, and paper cannot follow later changes.
 
 **Undo.** Low. `state.ts` › `skippedTask` is the one place that passes over the new steps. Without it
 such a lesson asks for its new tasks again; what devices noted stays unused.
+
+## 013: say what the site is before the first task
+
+Decided on 2026-12-28 by the maintainer.
+
+**The problem.** "Start here" opened lesson 23 at its practice at once (decision 010). A newcomer's
+first screen was a stranger, Ana, asking "Are you coming on Saturday?", with no word on what the site
+is, why it exists or how it works. Succeeding first only helps when the learner knows what they are
+doing and why.
+
+**The decision.** "Start here" opens a short page, "Before you start" (`/welcome/`): what the site is,
+why, what you will learn and how a lesson works, in half a minute of reading. Its one key opens the
+same first practice, so decision 010's measure holds: "Right." after at most two presses on the
+site's own keys, under a minute (`tests/e2e/first-win.spec.ts`). The practice's step 1 now says that
+it is a pretend chat with a friend, Ana, who invites the learner over, and that nothing is sent.
+
+**Undo.** Low: point home's key back at `start.first` step 1 (`src/pages/[...lang]/index.astro`);
+the page can stay or go.

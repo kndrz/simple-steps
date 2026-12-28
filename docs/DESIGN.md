@@ -680,17 +680,18 @@ line on a laptop): "First time here? See how this website works" (`info`, when "
 another lesson than the first) and "Do several people learn on this device? Choose who is
 learning" (`users`). No pictures: the lessons are the content.
 
-**"Start here: try it"** ([decision 010](decisions/DECISIONS.md)). For a newcomer the giant key
+**"Start here"** ([decision 010](decisions/DECISIONS.md), [013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)).
+For a newcomer the giant key opens **"Before you start"** (`/welcome/`, below), and its one amber key
 opens step 1 of a lesson that opens with its practice (`practiceFirst:`; `start.first` in
 `site.config.yaml`, else the first such lesson of the walking order, `src/lib/start.ts`): the Try
-it is right under the step's title, so the first thing a visitor does is press the box of a drawn
-messages app and see "Right.", not read a question or a lesson's first page. Duolingo's onboarding
-does the same: succeed first, ask afterwards. Under the key one line names it, "Your first task:
-Type in a box." It is a plain link (no JavaScript needed). Measured on every build
-(`tests/e2e/first-win.spec.ts`): from home, "Right." after at most two presses on the site's own
-keys plus the task, the task's words and what it asks to press on the first screen with nothing
-scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every language; with the text
-twice as big the page may scroll, but the task is never under Back / Next. A site without such a
+it is right under the step's title, so the first thing a visitor does after half a minute of reading
+is press the box of a drawn messages app and see "Right.". Under the home key one line says so,
+"First half a minute about the site, then your first task." Both are plain links (no JavaScript
+needed). Measured on every build (`tests/e2e/first-win.spec.ts`): from home, "Right." after at most
+two presses on the site's own keys plus the task, the task's words and what it asks to press on the
+first screen with nothing scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every
+language; with the text twice as big the page may scroll, but the task is never under Back / Next.
+A site without such a
 lesson keeps the key "Start here", to the start question or the first lesson of the level path.
 Under the key's line, one lesson may wait as a short link with its track's icon, "Or go straight to:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
@@ -784,6 +785,15 @@ current page with the "you are here" marker. On a phone the footer right under t
 same links, so the list is not shown twice (`tests/e2e/look.spec.ts`). The two columns switch by
 main's room in rem (45.6rem, a container query), not the screen's width: with the text twice as big
 a laptop shows the text alone, as a phone does (a lesson's first page the same way).
+
+**Before you start** (`/welcome/`, what "Start here" opens; [decision 013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)):
+"What this is and how you'll learn", half a minute of reading in one column: what it is (free
+lessons on phones, computers and AI, no ads, no account), why (everyday things happen on a screen;
+it takes a few skills, not talent), what you'll learn (with the number of lessons) and how it works
+in four lines (one lesson, one task, the short version first; practice screens send nothing; the
+site remembers where you stopped, on this device; "Stuck?" on every step). Then one amber key,
+"Start the first task", with "Your first task: <title>" under it, and a plain link "Or choose where
+to start" to the start question. All words in `locales/<lang>.json > welcome`.
 
 **Start question** (`/start/`, linked from home): "What do you want to do?" with at most four
 tasks in the learner's words, each a big plain key with the lesson it opens under it ("Spot a scam"
