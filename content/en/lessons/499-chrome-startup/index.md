@@ -13,7 +13,7 @@
 # Pictures: wordless drawings (media/shared/chromestart/).
 id: 499-chrome-startup
 status: published
-translatedFrom: {lang: lt, source: "fe67b7b0ad29", practice: "8e88dcbb2fa8"}
+translatedFrom: {lang: lt, source: "fe67b7b0ad29", practice: "9dd8e088d54d"}
 order: 768
 group: internet
 reviewed: 2026-12-28
