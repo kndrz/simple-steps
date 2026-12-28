@@ -662,7 +662,7 @@ describe('lessons:check: levels, tracks and skills', () => {
     const quiet = cli('--quiet');
     expect(quiet.code).toBe(1);
     expect(quiet.out).toContain('error    en  content/en/skills.yaml: names "typing"');
-    expect(quiet.out).not.toContain('warning');
+    expect(quiet.out).not.toMatch(/^warning /m); // the level column: a lesson's name may hold the word (396-public-warning)
     expect(cli().out).toContain('warning  en  content/en/skills.yaml: no name for the skill "ask-ai"');
   });
 
