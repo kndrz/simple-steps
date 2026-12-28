@@ -83,7 +83,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Iššoko langas, kuris siūlo atmintinę formatuoti? Spustelėkite **Atšaukti** (1). Formatuojant ištrinami visi atmintinės failai.
+    text: Iššoko langas, kuriame siūloma atmintinę formatuoti? Spustelėkite **Atšaukti** (1). Formatuojant ištrinami visi atmintinės failai.
     image:
       src: media/shared/usbshow/format.svg
       alt: 'Mažas langas su dviem mygtukais apačioje. 1 – apibrėžtas dešinysis, pilkas mygtukas.'

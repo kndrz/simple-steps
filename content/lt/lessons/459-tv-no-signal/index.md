@@ -33,7 +33,7 @@ skills: {tv-source: Pulteliu pasirinkti televizoriaus šaltinį}
 short:
   - Patikrinkite, ar priedėlis įjungtas – ar dega jo lemputė.
   - Pultelyje paspauskite šaltinio mygtuką, dažnai su užrašu SOURCE arba INPUT.
-  - Pasirinkite lizdą, į kurį įjungtas priedėlis, pavyzdžiui, HDMI 1.
+  - Pasirinkite lizdą, prie kurio prijungtas priedėlis, pavyzdžiui, HDMI 1.
   - Vis tiek nėra vaizdo? Ištraukite HDMI laidą, palaukite 10 sekundžių ir įkiškite atgal.
 steps:
   - title: Kas tai?
@@ -61,11 +61,11 @@ steps:
     image:
       src: media/shared/tvsource/box.svg
       alt: 'Priedėlis – plokščia dėžutė po televizoriumi. 1 – priekyje apibrėžta žalia lemputė.'
-    tip: Priedėlis – dėžutė, per kurią televizorius gauna kanalus. Jis dažnai turi savo pultelį.
+    tip: Priedėlis – dėžutė, per kurią televizorius gauna kanalus. Priedėlis dažnai turi savo pultelį.
   - title: Pasirinkite šaltinį
     kind: do
     away: none
-    text: Pultelyje paspauskite šaltinio mygtuką (1) – dažnai su užrašu SOURCE arba INPUT. Sąraše pasirinkite lizdą, į kurį įjungtas priedėlis (2), pavyzdžiui, HDMI 1.
+    text: Pultelyje paspauskite šaltinio mygtuką (1) – dažnai su užrašu SOURCE arba INPUT. Sąraše pasirinkite lizdą, prie kurio prijungtas priedėlis (2), pavyzdžiui, HDMI 1.
     image:
       src: media/shared/hdmi/hdmi-source.svg
       alt: 'Televizoriaus pultelis ir televizorius. 1 – pultelio viršuje apibrėžtas mygtukas su rodykle į stačiakampį. 2 – televizoriaus ekrane, sąraše, apibrėžta antra eilutė su lizdo ženklu.'

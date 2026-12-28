@@ -40,7 +40,7 @@ steps:
   - title: Kas vyksta?
     kind: read
     text: |
-      Ekrane sukasi taškai (1), po jais bėga procentai. Tekstas prašo kompiuterio neišjungti. „Windows“ diegia naujinimus – tai gali užtrukti.
+      Ekrane sukasi taškai (1), po jais bėga procentai. Tekste prašoma kompiuterio neišjungti. „Windows“ diegia naujinimus – tai gali užtrukti.
     image:
       src: media/shared/updatewait/screen.svg
       alt: 'Kompiuterio ekranas mėlynu fonu. 1 – apibrėžtas taškų ratas. Po juo – procentai ir dvi teksto eilutės.'
@@ -51,10 +51,10 @@ steps:
       Procentai stovi vietoje jau dešimt minučių. Ką darote?
     compare:
       - text: Išjungiu kompiuterį mygtuku – užtrunka per ilgai
-        why: Ne. Ekranas prašo neišjungti – leiskite naujinimams įsidiegti.
+        why: Ne. Ekrane prašoma neišjungti – leiskite naujinimams įsidiegti.
         good: false
-      - text: Palieku jį ramybėje ir grįžtu vėliau
-        why: Tinka. Naujinimai kartais diegiasi ilgai.
+      - text: Palieku kompiuterį ramybėje ir grįžtu vėliau
+        why: Tinka. Naujinimai kartais diegiami ilgai.
         good: true
   - title: Prijunkite kroviklį
     kind: do
@@ -67,7 +67,7 @@ steps:
   - title: Palaukite
     kind: do
     away: none
-    text: Nespauskite mygtukų. Užsiimkite kuo nors kitu ir grįžkite po pusvalandžio. Procentai padidėjo (1)? Naujinimai diegiasi – laukite toliau.
+    text: Nespauskite mygtukų. Užsiimkite kuo nors kitu ir grįžkite po pusvalandžio. Procentai padidėjo (1)? Naujinimai diegiami – laukite toliau.
     image:
       src: media/shared/updatewait/wait.svg
       alt: 'Du naujinimų ekranai. Kairėje – 30 %, tarp jų rodyklė ir laikrodis. 1 – dešinėje apibrėžta 70 %.'
@@ -83,4 +83,4 @@ steps:
 ---
 Kaip naujinimus įdiegti tada, kai jums patogu, rodo pamoka [„Atnaujinkite kompiuterį“](lesson:144-update-computer).
 
-Naujinimai nesidiegia, nes diske trūksta vietos? Padės pamoka [„Atlaisvinkite vietos kompiuteryje“](lesson:211-computer-space).
+Naujinimų nepavyksta įdiegti, nes diske trūksta vietos? Padės pamoka [„Atlaisvinkite vietos kompiuteryje“](lesson:211-computer-space).

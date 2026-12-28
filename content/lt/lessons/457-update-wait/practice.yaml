@@ -6,16 +6,16 @@ check:
         right: true
         why: Teisingai. Naujinimai įsidiegs ir be jūsų.
       - text: Išjungiu jį mygtuku.
-        why: Ne. Ekranas prašo neišjungti – leiskite naujinimams įsidiegti.
+        why: Ne. Ekrane prašoma neišjungti – leiskite naujinimams įsidiegti.
       - text: Ištraukiu kroviklį, kad nekaistų.
         why: Ne. Kroviklis reikalingas, kad akumuliatorius neišsektų.
   - question: Prieš valandą ekrane buvo 40 %, dabar – 65 %. Ką tai reiškia?
     answers:
-      - text: Naujinimai diegiasi – laukiu toliau.
+      - text: Naujinimai diegiami – laukiu toliau.
         right: true
         why: Teisingai. Procentai didėja, vadinasi, viskas vyksta.
       - text: Kompiuteris užstrigo – išjungiu jį.
-        why: Ne. Procentai juda – naujinimai diegiasi.
+        why: Ne. Procentai juda – naujinimai diegiami.
       - text: Kažkas sugedo – kviečiu meistrą.
         why: Ne. Viskas gerai – procentai didėja.
   - question: Procentai stovi vietoje jau tris valandas. Ką darote?
@@ -24,6 +24,6 @@ check:
         right: true
         why: Teisingai. Po tiek laiko taip ir reikia.
       - text: Ištraukiu visus laidus ir nešu kompiuterį į parduotuvę.
-        why: Ne. Pirmiausia išjunkite ir vėl įjunkite – dažnai to užtenka.
+        why: Ne. Pirmiausia išjunkite ir vėl įjunkite kompiuterį – dažnai to užtenka.
       - text: Laukiu dar savaitę.
         why: Ne. Tiek laukti nereikia – išjunkite ir vėl įjunkite kompiuterį.

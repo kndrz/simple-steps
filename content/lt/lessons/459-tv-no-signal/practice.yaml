@@ -9,15 +9,15 @@ check:
         why: Ne. Pirmiausia įjunkite priedėlį – jis išjungtas.
       - text: Skambinu tiekėjui.
         why: Ne. Priedėlis išjungtas – įjunkite jį patys.
-  - question: Priedėlis įjungtas į lizdą HDMI 2. Kurį šaltinį pasirenkate?
+  - question: Priedėlis prijungtas prie lizdo HDMI 2. Kurį šaltinį pasirenkate?
     answers:
       - text: HDMI 2.
         right: true
         why: Teisingai. Šaltinis turi sutapti su lizdu.
       - text: HDMI 1.
-        why: Ne. Priedėlis įjungtas į HDMI 2.
+        why: Ne. Priedėlis prijungtas prie lizdo HDMI 2.
       - text: Bet kurį – vaizdas bus.
-        why: Ne. Vaizdas bus tik iš to lizdo, į kurį įjungtas priedėlis.
+        why: Ne. Vaizdas bus tik iš to lizdo, prie kurio prijungtas priedėlis.
   - question: Pultelyje nėra mygtuko su užrašu SOURCE ar INPUT. Ką darote?
     answers:
       - text: Ieškau šaltinių per mygtuką su nameliu.

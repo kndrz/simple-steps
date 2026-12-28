@@ -33,7 +33,7 @@ short:
   - Užrašas „Nėra SIM kortelės“ reiškia, kad telefonas nemato kortelės. „Wi-Fi“ veikia.
   - Paleiskite telefoną iš naujo.
   - Nepadėjo? Išimkite kortelę ir įdėkite ją atgal, o laikiklį įstumkite iki galo.
-  - Vis tiek nėra? Kreipkitės į operatorių – nauja kortelė bus su tuo pačiu numeriu.
+  - Vis tiek nėra ryšio? Kreipkitės į operatorių – nauja kortelė bus su tuo pačiu numeriu.
 steps:
   - title: Ką tai reiškia?
     kind: read
@@ -80,7 +80,7 @@ steps:
       src: media/shared/erase/cards-iphone.svg
       alt: 'Telefono šonas ir ištrauktas kortelės laikiklis. 1 – apibrėžta maža skylutė, į ją įkištas smeigtukas. 2 – laikiklyje apibrėžta balta SIM kortelė.'
     tip: Sąvaržėlės nespauskite per jėgą. Kortelės nėra? Gal numeris yra eSIM, telefono viduje, – tada skambinkite operatoriui.
-  - title: Vis tiek nėra?
+  - title: Nepadėjo?
     kind: do
     away: none
     text: Paskambinkite operatoriui iš kito telefono arba nueikite į jo saloną. Operatorius patikrins, ar numeris veikia. Jei kortelė sugedusi, gausite naują (1) – numeris liks tas pats.
