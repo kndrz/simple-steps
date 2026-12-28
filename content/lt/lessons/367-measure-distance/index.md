@@ -71,7 +71,7 @@ steps:
     open: {url: https://www.google.com/maps, name: Google Žemėlapiai}
     text: |
       „Google Žemėlapiai“ atsidarys naujame skirtuke.
-    there: Ten dešiniuoju pelės mygtuku spustelėkite pradžią (1), tada **Išmatuoti atstumą** (2).
+    there: Ten dešiniuoju pelės mygtuku spustelėkite pradžią (1). Pasirinkite **Išmatuoti atstumą** (2).
     image:
       src: media/shared/measure/computer-start.svg
       alt: 'Naršyklės langas su žemėlapiu. 1 – apibrėžtas taškas ant žemėlapio. 2 – šalia atsidariusiame meniu apibrėžta apatinė eilutė.'
@@ -86,4 +86,4 @@ steps:
       alt: 'Naršyklės langas su žemėlapiu. Linija jungia tris taškus, 1 – apibrėžtas paskutinis. 2 – apačioje, kortelėje, apibrėžtas atstumas.'
     tip: Taškas ne ten? Spustelėkite jį – jis dings. Baigę kortelėje apačioje spustelėkite **Uždaryti**.
 ---
-Matuojama tiesiomis linijomis. Kiek užtruks kelias keliais ar takais, parodys pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
+Matuojama tiesiomis linijomis. Kiek užtruks kelionė keliais ar takais, parodys pamoka [„Raskite kelią telefonu“](lesson:39-find-way).

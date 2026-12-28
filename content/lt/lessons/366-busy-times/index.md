@@ -58,7 +58,7 @@ steps:
     image:
       src: media/shared/busytimes/chart.svg
       alt: 'Telefonas su vietos kortele. 1 – po mygtukais apibrėžti mėlyni stulpeliai pagal valandas; vienas jų iš dalies raudonas.'
-    tip: Stulpelių nėra? Mažai lankomoms vietoms „Google“ jų nerodo. Tada paskambinkite ir paklauskite.
+    tip: Stulpelių nėra? Mažai lankomų vietų kortelėse „Google“ jų nerodo. Tada paskambinkite ir paklauskite.
   - title: Pasirinkite ramią valandą
     kind: do
     away: true

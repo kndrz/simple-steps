@@ -5,7 +5,7 @@ check:
       - text: Pažymiu namą ir pridedu tašką ant garažo.
         right: true
         why: Teisingai. Apačioje pamatysite atstumą metrais.
-      - text: Paspaudžiu maršruto mygtuką automobiliu.
+      - text: Paspaudžiu maršruto mygtuką ir renkuosi automobilį.
         why: Ne. Maršrutas eina keliais, o kabelis – tiesiai.
       - text: Padidinu žemėlapį ir spėju iš akies.
         why: Taip lengva suklysti. Geriau išmatuoti.

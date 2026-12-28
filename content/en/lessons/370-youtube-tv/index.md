@@ -21,7 +21,7 @@ unverified: "Nobody has seen the YouTube app's keys (Cast, This device, This pho
 order: 639
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "5630fb58a0e0", practice: "d78030d2ad2e"}
+translatedFrom: {lang: lt, source: "bc7586a26dee", practice: "334fef839b7a"}
 title: Found a video on your phone? Play it on the TV
 summary: Send a concert, a recipe or a match from the YouTube app to the TV. Your phone becomes the remote.
 minutes: 3

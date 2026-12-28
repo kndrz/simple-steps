@@ -62,7 +62,7 @@ steps:
       src: media/shared/castvideo/button.svg
       alt: 'Telefonas su atidarytu vaizdo įrašu – kalnais ir ežeru. 1 – vaizdo įrašo viršuje, šalia krumpliaračio, apibrėžtas ekrano ir bangelių ženklas.'
       marked: [perdavimo ženklą]
-    tip: Ženklo nesimato? Vieną kartą paspauskite vaizdo įrašą – mygtukai pasirodys.
+    tip: Ženklo nematyti? Vieną kartą paspauskite vaizdo įrašą – mygtukai pasirodys.
   - title: Pasirinkite savo televizorių
     kind: do
     away: true

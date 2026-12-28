@@ -23,7 +23,7 @@ check:
       - text: Einu bet kada, nes ten tikrai tuščia.
         why: Ne. Stulpelių nėra, kai „Google“ trūksta duomenų.
       - text: Ištrinu programėlę ir įdiegiu iš naujo.
-        why: Nepadės. Stulpelių tiesiog nerodo mažai lankomoms vietoms.
+        why: Nepadės. Stulpelių tiesiog nerodoma mažai lankomų vietų kortelėse.
       - text: Paskambinu ir paklausiu.
         right: true
         why: Teisingai. Telefonu sužinosite greičiausiai.

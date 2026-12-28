@@ -43,7 +43,7 @@ steps:
     tip: Lietuvos numeriai prasideda +370. Kitas kodas, pavyzdžiui, +216 ar +213, reiškia užsienį.
   - title: Ką darote?
     kind: read
-    text: Perskambinus skambutis gali nueiti į brangią mokamą liniją užsienyje. Sukčiai stengsis jus kuo ilgiau išlaikyti, o sąskaita ateis mėnesio gale.
+    text: Perskambinus skambutis gali nueiti į brangią mokamą liniją užsienyje. Sukčiai stengsis jus kuo ilgiau išlaikyti prie telefono, o sąskaita ateis mėnesio gale.
     compare:
       - text: Perskambinti – gal kas nors svarbaus
         why: To sukčiai ir laukia. Kiekviena pokalbio minutė gali brangiai kainuoti.
@@ -75,4 +75,4 @@ steps:
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
 ---
-Laukiate skambučio iš giminių ar darbdavio užsienyje? Išsaugokite jų numerį – tada vietoj numerio matysite vardą. Daugiau apie blokavimą – pamokoje [„Užblokuokite įkyrų numerį“](lesson:43-block-number).
+Laukiate skambučio iš giminių ar darbdavio užsienyje? Išsaugokite jų numerį – tada vietoj numerio matysite vardą. Daugiau apie blokavimą rasite pamokoje [„Užblokuokite įkyrų numerį“](lesson:43-block-number).

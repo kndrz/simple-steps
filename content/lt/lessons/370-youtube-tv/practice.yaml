@@ -14,7 +14,7 @@ check:
       - text: Taip, žinutė pasirodys televizoriuje.
         why: Ne. Taip būna, kai rodote visą telefono ekraną.
       - text: Taip, jei telefonas neužrakintas.
-        why: Ne. Perduodant telefono ekrano televizorius nerodo.
+        why: Ne. Perduodant vaizdo įrašą, televizorius telefono ekrano nerodo.
       - text: Ne, televizorius rodo tik vaizdo įrašą.
         right: true
         why: Teisingai. Perduodamas tik vaizdo įrašas, ne telefono ekranas.

@@ -12,7 +12,7 @@ check:
   - question: Skambina sesuo iš Airijos. Jos numeris išsaugotas. Ką matote?
     answers:
       - text: Tik užsienio numerį be vardo.
-        why: Ne. Išsaugotam numeriui telefonas rodo vardą.
+        why: Ne. Kai numeris išsaugotas, telefonas rodo vardą.
       - text: Sesers vardą.
         right: true
         why: Teisingai. Todėl išsaugokite numerius tų, kurie skambina iš užsienio.
