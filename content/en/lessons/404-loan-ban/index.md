@@ -42,7 +42,6 @@ short:
 country:
   short 2: where to ask whether the country has such a register, and what signing up costs
   step 1 tip: who keeps the register, and which loans it covers
-  step 3 open: the official page of the register (here, a search engine to find it)
   step 3 tip: the other ways to sign up
   step 4 tip: how long you stay on the register
   step 5 tip: what leaving the register costs, and whether it shows in your credit history
