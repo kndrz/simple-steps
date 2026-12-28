@@ -17,7 +17,7 @@
 id: 296-share-screen
 status: published
 unverified: "nobody has tried screen sharing in WhatsApp on a real phone; the steps come from articles, the button words were not seen"
-translatedFrom: {lang: lt, source: "125db867c822", practice: "87a250ee644f"}
+translatedFrom: {lang: lt, source: "125db867c822", practice: "3e0b8fc78af6"}
 order: 565
 group: talk
 reviewed: 2026-12-27
