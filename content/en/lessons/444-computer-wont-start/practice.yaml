@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 444 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: A laptop spent a few weeks in a drawer and now won't turn on. What is most likely to blame?
+    answers:
+      - text: An empty battery.
+        right: true
+        why: Right. Plug in the charger and wait 15 minutes.
+      - text: A broken screen.
+        why: Unlikely. Plug in the charger first.
+      - text: Lost files.
+        why: No. Files don't get lost that way.
+  - question: You plugged in the charger and its light is on, but the computer still won't turn on. What do you do next?
+    answers:
+      - text: I hold the power button for about 10 seconds.
+        right: true
+        why: Right. Then press it once as usual.
+      - text: I unplug the charger and wait a week.
+        why: No. Without the charger, the battery won't charge.
+      - text: I press every key one after another.
+        why: It won't help. Only the power button matters.
+  - question: The charger's light is off, although the cable is plugged in. What do you do?
+    answers:
+      - text: I plug the charger into another socket.
+        right: true
+        why: Right. That socket may not work.
+      - text: I buy a new computer.
+        why: Too soon. Try another socket first.
+      - text: I wait for the light to come on by itself.
+        why: No. If the socket doesn't work, it won't.
