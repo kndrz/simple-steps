@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 415 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: Your cat is missing. What is better left out of the notice?
+    answers:
+      - text: The white spot on her tummy.
+        right: true
+        why: Right. It shows you the real finder.
+      - text: When and where she went missing.
+        why: No. Without that, the notice won't help.
+      - text: What colour she is.
+        why: No. The colour is worth writing; it helps people spot her.
+  - question: 'A “finder” calls: they''ll bring the dog back if you first send money for food. They send no photo. What do you do?'
+    answers:
+      - text: I don't pay, and I ask for a new photo.
+        right: true
+        why: Right. A real finder will send a photo.
+      - text: I send it; the dog matters more than money.
+        why: No. A scammer takes the money and never brings the dog.
+      - text: I send half the amount, just in case.
+        why: No. Half is enough for a scammer too.
+  - question: 'A “finder” writes: “I''ll text you a code. Tell me it to prove the dog is yours.” What do you do?'
+    answers:
+      - text: I don't tell the code, and I end the chat.
+        right: true
+        why: Right. Scammers take over accounts with codes.
+      - text: I tell the code; it's just numbers.
+        why: No. The code can get your account taken over.
+      - text: I tell the code if they seem nice.
+        why: No. Scammers are often very nice.
