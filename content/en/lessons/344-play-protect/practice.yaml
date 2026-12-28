@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 344 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: While browsing, an ad pops up; “3 viruses found on your phone! Install a cleaner app”. What do you do?
+    answers:
+      - text: I install it; better safe than sorry.
+        why: No. An ad like that is usually a trick, and the app itself can do harm.
+      - text: I close the ad and check Play Protect.
+        right: true
+        why: Right. The protection is already on the phone.
+      - text: I restart the phone and install the app.
+        why: Restarting is fine, but don't install an app from an ad.
+  - question: Play Protect has sent a notification about a harmful app. What do you do?
+    answers:
+      - text: I press the notification, then “Uninstall”.
+        right: true
+        why: Right. That way the harmful app leaves the phone.
+      - text: I ignore it; I need that app.
+        why: A harmful app can steal data. Better to remove it.
+      - text: I turn off Play Protect so it stops bothering me.
+        why: No. Then the phone would have no protection.
+  - question: Where do you find the Play Protect switch?
+    answers:
+      - text: In the Google Play app, under the profile icon.
+        right: true
+        why: Right. The switch there should be on.
+      - text: In the phone's settings, under “Display”.
+        why: No. Play Protect is in the Google Play app.
+      - text: In the WhatsApp app's settings.
+        why: No. Play Protect is in the Google Play app.
