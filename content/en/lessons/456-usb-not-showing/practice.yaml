@@ -1,0 +1,29 @@
+# Check questions for lesson 456 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You plugged the stick into a port on the keyboard, but the computer doesn't show it. What do you do?
+    answers:
+      - text: I plug it straight into a port on the computer.
+        right: true
+        why: Right. A keyboard's port may be too weak for the stick.
+      - text: I throw the stick away and buy a new one.
+        why: No. Try another port first.
+      - text: I wait an hour; maybe it'll turn up.
+        why: No. Waiting won't help; plug it in somewhere else.
+  - question: Windows offers to format a stick with your family photos on it. Which button do you click?
+    answers:
+      - text: The “Cancel” button.
+        right: true
+        why: Right. Formatting would erase the photos too.
+      - text: The “Format” button.
+        why: No. Formatting erases all the files on the stick.
+      - text: Either; it makes no difference.
+        why: No. Formatting erases all the files. Click “Cancel”.
+  - question: Your computer doesn't show the stick, but another computer opens it. What does that mean?
+    answers:
+      - text: The stick is fine.
+        right: true
+        why: Right. You can copy the files on that computer.
+      - text: The stick is broken.
+        why: No. A broken stick wouldn't open on another computer either.
+      - text: The other computer is broken.
+        why: No. It shows the stick, so it works.
