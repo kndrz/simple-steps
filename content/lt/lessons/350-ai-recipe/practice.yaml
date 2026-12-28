@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 350 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Receptas šešiems žmonėms, o svečių bus dvylika. Iš kiek padauginti kiekius?
+    answers:
+      - text: Iš 6.
+        why: Ne. Tada maisto užtektų 36 žmonėms.
+      - text: Iš 2.
+        right: true
+        why: Teisingai. 12 ÷ 6 = 2, todėl kiekvieną kiekį padvigubinkite.
+      - text: Iš 12.
+        why: Ne. Tada maisto užtektų 72 žmonėms.
+  - question: Recepte 2 kiaušiniai keturiems, o jūsų bus dešimt. DI rašo, kad reikės 7 kiaušinių. Ką darote?
+    answers:
+      - text: Tikiu – DI skaičiuoja greitai.
+        why: Greitai, bet ne visada teisingai. Patikrinkite skaičiuotuvu.
+      - text: Perku dar daugiau, dėl viso pikto.
+        why: Nereikia spėlioti. Skaičiuotuvas parodys tikslų skaičių.
+      - text: 'Patikrinu skaičiuotuvu: 2 × 2,5 = 5.'
+        right: true
+        why: Teisingai. Reikės 5 kiaušinių, ne 7. Pasitikėkite skaičiuotuvu.
+  - question: Kodėl verta prašyti DI parodyti, iš kiek jis daugino?
+    answers:
+      - text: Taip klaidą pastebėsite patys.
+        right: true
+        why: Teisingai. Matydami daugiklį, bet kurį kiekį patikrinsite per minutę.
+      - text: Taip DI atsakys greičiau.
+        why: Ne. Greitis nuo to nepriklauso.
+      - text: Taip atsakymas bus trumpesnis.
+        why: Ne. Atsakymas bus ilgesnis, bet aiškesnis.
