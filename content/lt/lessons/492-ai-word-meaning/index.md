@@ -84,6 +84,7 @@ steps:
     tip: Norite pavyzdžio? Parašykite „Paaiškink su pavyzdžiu“.
   - title: Dabar – jūsų sakinys
     kind: do
+    sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -96,6 +97,7 @@ steps:
     tip: Sakinys kitoje programėlėje? Ten jį nukopijuokite, grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
   - title: Dabar – jūsų sakinys
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

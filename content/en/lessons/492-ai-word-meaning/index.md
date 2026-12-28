@@ -12,7 +12,7 @@ unverified: "nobody has sent these requests to ChatGPT: nobody has seen on a rea
 order: 761
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "09c0dd9d60d7", practice: "c4e35524fc3a"}
+translatedFrom: {lang: lt, source: "3edbd3403109", practice: "c4e35524fc3a"}
 title: A word or an abbreviation you don't understand? Ask AI what it means
 summary: Found a word or an abbreviation you don't know in a letter or a bill? Ask AI and paste the whole sentence; from it, AI can tell which meaning fits and explain it simply.
 minutes: 4
@@ -86,6 +86,7 @@ steps:
     tip: Want an example? Write “Explain it with an example”.
   - title: Now your own sentence
     kind: do
+    sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -98,6 +99,7 @@ steps:
     tip: Is the sentence in another app? Copy it there, come back to ChatGPT and paste it under the request.
   - title: Now your own sentence
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
