@@ -17,7 +17,7 @@ check:
         why: Teisingai. Gautuosiuose jų nebematysite.
       - text: Atgal siuntėjui.
         why: Ne. Laiškai keliaus į jūsų aplanką „Šlamštas“.
-      - text: Į šiukšlinę, iš kurios dings po savaitės.
+      - text: Į šiukšliadėžę, iš kurios dings po savaitės.
         why: Ne. Jie keliaus į aplanką „Šlamštas“.
   - question: Užblokavote ne tą žmogų. Ką darote?
     answers:

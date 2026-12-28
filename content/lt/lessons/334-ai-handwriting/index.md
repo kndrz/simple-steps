@@ -56,7 +56,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Nufotografuokite lapą iš arti, prie šviesos. Asmens dokumentų nesiųskite.
     prompt: Perrašyk šį ranka rašytą tekstą tvarkingai. Nieko nekeisk ir nepridėk. Jei žodžio neįskaitai, pažymėk jį klaustuku.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite nuotrauką, įklijuokite prašymą ir išsiųskite.
+    there: Ten paspauskite **+** (1), **Nuotraukos** (2), pasirinkite nuotrauką, įklijuokite prašymą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -67,7 +67,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Nufotografuokite lapą iš arti, prie šviesos. Asmens dokumentų nesiųskite.
     prompt: Perrašyk šį ranka rašytą tekstą tvarkingai. Nieko nekeisk ir nepridėk. Jei žodžio neįskaitai, pažymėk jį klaustuku.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite nuotrauką, įklijuokite prašymą ir išsiųskite.
+    there: Ten paspauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite nuotrauką, įklijuokite prašymą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
