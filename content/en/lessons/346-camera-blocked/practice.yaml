@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 346 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: In a call, the others say they can't see you. There's a crossed-out camera in the address bar. Why?
+    answers:
+      - text: The camera is broken and needs replacing.
+        why: No. A crossed-out camera means the browser blocks the camera for this site.
+      - text: The browser blocks the camera for this site.
+        right: true
+        why: Right. Allow the camera in the site's settings and reload the page.
+      - text: The internet connection is too weak.
+        why: No. A weak connection slows the picture, but doesn't cross out the camera.
+  - question: Where do you give a site its camera permission back?
+    answers:
+      - text: In the computer's sound settings.
+        why: No. The sound settings have no camera permissions.
+      - text: In the call, next to your name.
+        why: No. The browser gives the permission, not the call.
+      - text: By clicking the sign left of the address.
+        right: true
+        why: Right. There you'll find the site's settings, and in them the camera permission.
+  - question: You chose “Allow” for the camera, but they still can't see you. What do you do first?
+    answers:
+      - text: Reload the call's page.
+        right: true
+        why: Right. The new permission works once the page reloads.
+      - text: Buy a new camera.
+        why: Too soon. Reload the page first.
+      - text: Turn the internet off and on.
+        why: It won't help. The site gets the permission when the page reloads.

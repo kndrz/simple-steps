@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 349 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Užsakote prekę, o naršyklė po vardo laukeliu siūlo jūsų adresą. Ką darote?
+    answers:
+      - text: Rašau viską iš naujo.
+        why: Nereikia. Spustelėjus adresą, laukeliai užsipildys patys.
+      - text: Spustelėju jį ir patikrinu laukelius.
+        right: true
+        why: Teisingai. Adresą jūs patys išsaugojote, o patikrinti visada verta.
+      - text: Uždarau puslapį – gal tai apgaulė.
+        why: Ne. Tai jūsų išsaugotas adresas, jį siūlo pati naršyklė.
+  - question: Persikraustėte. Kaip pakeisti išsaugotą adresą?
+    answers:
+      - text: Nustatymuose prie jo spustelėti tris taškus ir „Redaguoti“.
+        right: true
+        why: Teisingai. Pakeiskite adresą ir išsaugokite.
+      - text: Niekaip – teks įsidiegti kitą naršyklę.
+        why: Ne. Išsaugotą adresą bet kada galima pakeisti ar ištrinti.
+      - text: Paprašyti parduotuvės pakeisti.
+        why: Ne. Adresą saugo jūsų naršyklė, ne parduotuvė.
+  - question: Naudojatės bibliotekos kompiuteriu. Ar išsaugoti savo adresą naršyklėje?
+    answers:
+      - text: Taip – kitą kartą užsakysiu greičiau.
+        why: Kitas prie to kompiuterio atsisėdęs žmogus matytų jūsų adresą ir telefoną.
+      - text: Taip, jei šalia niekas nežiūri.
+        why: Adresas liktų kompiuteryje ir po to, kai išeisite.
+      - text: Ne – svetimame kompiuteryje adreso nesaugau.
+        right: true
+        why: Teisingai. Svetimame kompiuteryje naršykite inkognito lange.

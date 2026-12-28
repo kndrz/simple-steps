@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 349 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're ordering something, and the browser offers your address under the name box. What do you do?
+    answers:
+      - text: Type it all again myself.
+        why: No need. Click the address, and the boxes fill in by themselves.
+      - text: Click it and check the boxes.
+        right: true
+        why: Right. You saved the address yourself, and checking is always worth it.
+      - text: Close the page; it may be a scam.
+        why: No. It's the address you saved, offered by the browser itself.
+  - question: You've moved house. How do you change the saved address?
+    answers:
+      - text: In settings, the three dots next to it, then “Edit”.
+        right: true
+        why: Right. Change the address and save it.
+      - text: You can't; you'd need to install another browser.
+        why: No. You can change or delete a saved address at any time.
+      - text: Ask the shop to change it.
+        why: No. Your browser keeps the address, not the shop.
+  - question: You're on a library computer. Do you save your address in the browser?
+    answers:
+      - text: Yes; next time I'll order faster.
+        why: The next person on that computer would see your address and phone number.
+      - text: Yes, if nobody is watching.
+        why: The address would stay on the computer after you leave.
+      - text: No; I don't save it on others' computers.
+        right: true
+        why: Right. On someone else's computer, browse in a private window.
