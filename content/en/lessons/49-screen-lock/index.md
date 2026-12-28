@@ -18,7 +18,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "1fe7cb284c96", practice: "429e0962d0ce"}
+translatedFrom: {lang: lt, source: "d07437a58d60", practice: "429e0962d0ce"}
 title: Lock your phone with a PIN
 summary: Lost your phone? If it is locked with a code, nobody can open your phone, your messages or your banking app.
 minutes: 3
@@ -63,12 +63,12 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: First write the code down on a slip of paper. If you forget it, the phone has to be erased, with all your photos. Press **PIN** (1). Type 6 digits (2) and press the button at the bottom right (3). Type them again and press it again.
+    text: Think of six digits you will remember and others won't easily guess. Press **PIN** (1). Type them (2) and press the button at the bottom right (3). Type them again and press it again.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Two phones. 1: in the list of lock types, the line with the numbers 123, circled. 2: on the next screen, six dots above the number keys, circled. 3: the blue button at the bottom right, circled.'
       marked: [PIN]
-    tip: Asked what to show on the lock screen? Choose to hide what messages say. Otherwise whoever finds the phone can read your text-message codes. Keep the slip with the code at home, not with the phone.
+    tip: Asked what to show on the lock screen? Choose to hide what messages say. Otherwise whoever finds the phone can read your text-message codes. Wrote the code down? Keep the slip at home, not with the phone.
   - title: Turn on the passcode
     kind: do
     only: [iphone]
@@ -86,11 +86,11 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: First write the code down. If you forget it, the phone has to be erased, with all your photos. Type 6 digits (1), and type them again when the phone asks. Asked for your Apple Account password? Type it in; that's normal.
+    text: Think of six digits you will remember and others won't easily guess. Type them (1), and type them again when the phone asks. Asked for your Apple Account password? Type it in; that's normal.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'An iPhone screen with the number keypad at the bottom. 1: six circles, two already filled, circled.'
-    tip: Keep the slip with the code at home, not with the phone. Don't know your Apple Account password? Press “Cancel”; your code is already set.
+    tip: Wrote the code down? Keep the slip at home, not with the phone. Don't know your Apple Account password? Press “Cancel”; your code is already set.
 ---
 A locked phone asks for the code every time you turn it on or wake it up. Don't tell anyone the code.
 

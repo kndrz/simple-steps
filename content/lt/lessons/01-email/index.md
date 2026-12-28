@@ -60,7 +60,9 @@ steps:
     kind: read
     sensitive: true
     text: |
-      Turite „Android“ telefoną ar kada nors naudojotės „Gmail“? Adresą tikriausiai jau turite. Programėlėje „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten rasite savo adresą. Radote? Naujo nereikia.
+      Turite „Android“ telefoną ar kada nors naudojotės „Gmail“? Adresą tikriausiai jau turite. Programėlėje „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten rasite savo adresą.
+
+      Radote? Naujo nereikia – [išmokite atsakyti į laišką](lesson:116-reply-forward-email).
     image:
       src: media/shared/email/gmail-account.svg
       alt: 'Telefonas su „Gmail“: viršuje paieškos juosta, po ja laiškų sąrašas. Apibrėžtas apskritimas su žmogaus ženklu viršuje, dešinėje; šalia jis padidintas.'

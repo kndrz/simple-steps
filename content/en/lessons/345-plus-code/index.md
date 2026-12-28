@@ -6,7 +6,7 @@
 # Facts (read 2026-12-27): WhatsApp Help "How to add an international phone number"
 # (https://whatsapp.com/faq/en/iphone/21016748): start with a plus sign, then the country code and the full number;
 # "remove any leading 0s or special calling codes". The UK number 07700 900123 is from Ofcom's range for drama, as in
-# lesson 260; +000 600 00000 is the made-up number of lessons 218, 252 and 253. The plus: on Android keyboards, hold 0;
+# lesson 260; it is the example throughout (no made-up country code, review 2026-12-28). The plus: on Android keyboards, hold 0;
 # on an iPhone, the key with +*#.
 # How to change the contact: as in lesson 218, with its drawings and words (media/shared/editcontact/).
 # Next door: 218 (change a number), 42 (save a number), 121 (your own number), 139 (a bill abroad).
@@ -15,7 +15,7 @@ status: published
 order: 614
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c428039d4a81", practice: "ee5b7b642ef9"}
+translatedFrom: {lang: lt, source: "85b242bef020", practice: "ee5b7b642ef9"}
 title: Save numbers with + and the country code, so they work everywhere
 summary: A number saved without the country code may not work when you're abroad. With + and the country code, it works everywhere.
 minutes: 3
@@ -27,19 +27,19 @@ skills: {plus-code: Save a number with the country code}
 platforms: [android, iphone]
 short:
   - In Contacts, open someone whose number doesn't start with +.
-  - Press the pencil or **Edit** and delete the number.
-  - Type it again with + and the country code instead of the first 0. For example, 0600 00000 becomes +000 600 00000.
+  - Press the pencil or **Edit**, then the number right after its first 0.
+  - Delete only that 0 and type + and the country code in its place. For example, the UK number 07700 900123 becomes +44 7700 900123.
   - Family abroad? Their numbers need + and their country code too, without the first 0.
 steps:
   - title: Why + and the code
     kind: read
     text: A number saved without the country code may not work when you're abroad. With + and the country code, it works anywhere.
     compare:
-      - text: 0600 00000
+      - text: 07700 900123
         why: May not work when you call from abroad.
         good: false
-      - text: +000 600 00000
-        why: Good. This works at home and abroad.
+      - text: +44 7700 900123
+        why: Good. With the UK's code, +44, it works at home and abroad.
         good: true
   - title: Open the contact
     kind: do
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Press the number (1) and delete it with the arrow with a cross (2). Type it again with + and the country code instead of the first 0. Then press **Save** (3).
+    text: Press the number (1) right after its first 0. Delete just that 0 with the arrow with a cross (2) and type + and the country code instead. Then press **Save** (3).
     image:
       src: media/shared/editcontact/number-android.svg
       alt: 'Two Android phones, a contact being changed. 1: the box with the number is outlined. 2: the arrow with a cross on the keyboard. 3: with the new number typed, the blue key at the top right.'
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press the number (1) and delete it with the arrow with a cross (2). Type it again with + and the country code instead of the first 0. Then press the tick at the top right (3).
+    text: Press the number (1) right after its first 0. Delete just that 0 with the arrow with a cross (2) and type + and the country code instead. Then press the tick at the top right (3).
     image:
       src: media/shared/editcontact/number-iphone.svg
       alt: 'Two iPhones, a contact being changed. 1: the number is outlined. 2: the arrow with a cross on the keyboard. 3: with the new number typed, the blue tick at the top right.'

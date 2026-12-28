@@ -4,7 +4,7 @@ status: published
 order: 363
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "b8a218c128d2", practice: "c4661de1995d"}
+translatedFrom: {lang: lt, source: "1acf8529c37e", practice: "c4661de1995d"}
 title: Find your own phone number
 summary: A form asks for your phone number and you can't remember it? It's in the phone's settings. You'll find it in half a minute.
 minutes: 2
@@ -55,13 +55,13 @@ steps:
       marked: [Apps, Phone]
       unmarked: {Settings: earlier}
     tip: No **Apps**? On an older iPhone, **Phone** is in the list of settings itself.
-  - title: Write it down
+  - title: Type it into the form
     kind: do
-    away: none
-    text: Write the number in a notebook, or on a slip of paper in your wallet (1). Next time you won't have to look.
+    away: true
+    text: Go back to the form and type the number into the phone box (1). Before you send it, compare it with the one in Settings.
     image:
-      src: media/shared/mynumber/number-notebook.svg
-      alt: 'A notebook and a pen. 1: the line with a phone sign and the number, outlined.'
-    tip: Want to learn it by heart? Say it out loud, two or three digits at a time. It's easier that way.
+      src: media/shared/mynumber/number-form.svg
+      alt: 'A form with two boxes and a blue button at the bottom. 1: the second box, with a phone sign and a typed number, outlined.'
+    tip: Want to learn your number by heart? Say it out loud, two or three digits at a time. It's easier that way.
 ---
 No number there, just an empty line? Some SIM cards don't store it. Call someone close to you: your number shows on their phone. It's often on the SIM card's packaging too. Your number isn't a secret: you can give it to the doctor or a shop. Never tell anyone a code you got by text message.

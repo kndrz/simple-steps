@@ -31,7 +31,7 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "a608ccc37da5", practice: "c33410afc754"}
+translatedFrom: {lang: lt, source: "8f0c6022395b", practice: "c33410afc754"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -81,9 +81,9 @@ steps:
     there: There, press **Log in** (1), **Continue with Google** (2) and choose your account.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: The ChatGPT page. 1 marks the dark button at the top right. 2 marks the first of three ways to log in, in the window that opens. 3 marks the dark button under the email field.
+      alt: The ChatGPT page. 1 marks the dark button at the top right. 2 marks the first of three ways to log in, in the window that opens.
       marked: [Log in, Continue with Google]
-    tip: No Google account? In the window, type your email, press **Continue** (3) and type the code from the email. An offer to pay for a plan? You do not need it.
+    tip: No Google account? In the window, type your email, press **Continue** and type the code from the email. An offer to pay for a plan? You do not need it.
   - title: Ask by voice
     kind: do
     text: |

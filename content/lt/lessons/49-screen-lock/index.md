@@ -63,12 +63,12 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Pirma kodą užsirašykite ant lapelio – pamiršus jį, telefoną tektų išvalyti su visomis nuotraukomis. Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir paspauskite mygtuką apačioje dešinėje (3). Pakartokite ir vėl paspauskite jį.
+    text: Sugalvokite šešis skaitmenis, kuriuos prisiminsite ir kurių kiti lengvai neatspės. Paspauskite **PIN kodas** (1). Įrašykite juos (2) ir paspauskite mygtuką apačioje dešinėje (3). Pakartokite ir vėl paspauskite jį.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų. 3 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
       marked: [PIN kodas]
-    tip: Telefonas paklaus, ką rodyti užrakintame ekrane? Pasirinkite, kad pranešimų turinys būtų slepiamas, – kitaip telefoną radęs žmogus perskaitys ir SMS kodus. Lapelį su kodu laikykite namuose, ne prie telefono.
+    tip: Telefonas paklaus, ką rodyti užrakintame ekrane? Pasirinkite, kad pranešimų turinys būtų slepiamas, – kitaip telefoną radęs žmogus perskaitys ir SMS kodus. Užsirašėte kodą? Lapelį laikykite namuose, ne prie telefono.
   - title: Įjunkite prieigos kodą
     kind: do
     only: [iphone]
@@ -86,11 +86,11 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Pirma kodą užsirašykite ant lapelio – pamiršus jį, telefoną tektų išvalyti su visomis nuotraukomis. Įrašykite 6 skaitmenis (1) ir pakartokite, kai telefonas paprašys. Paprašys „Apple“ paskyros slaptažodžio? Įrašykite jį – taip ir turi būti.
+    text: Sugalvokite šešis skaitmenis, kuriuos prisiminsite ir kurių kiti lengvai neatspės. Įrašykite juos (1) ir pakartokite, kai telefonas paprašys. Paprašys „Apple“ paskyros slaptažodžio? Įrašykite jį – taip ir turi būti.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: '„iPhone“ ekranas su skaičių klaviatūra apačioje. 1 – apibrėžti šeši apskritimai, du jau užpildyti.'
-    tip: Lapelį su kodu laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Spauskite „Atšaukti“ – kodą jau įrašėte.
+    tip: Užsirašėte kodą? Lapelį laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Spauskite „Atšaukti“ – kodą jau įrašėte.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
 

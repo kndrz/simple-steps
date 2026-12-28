@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "362fa5005920", practice: "d113ef270ecc"}
+translatedFrom: {lang: lt, source: "92fb413da90b", practice: "d113ef270ecc"}
 countryChecked: [step 7 warning, step 7 tip]
 order: 12
 group: safe
@@ -63,7 +63,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      First try it with the sample message. AI tells you if it is a scam, and why.
+      First try it with the sample message. AI helps you spot what looks off in it.
     there: There, hold your finger on the box, press **Paste**, then press the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -78,7 +78,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      First try it with the sample message. AI tells you if it is a scam, and why.
+      First try it with the sample message. AI helps you spot what looks off in it.
     there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press the arrow.
     prompt: |
       I got this message. Is it a scam?

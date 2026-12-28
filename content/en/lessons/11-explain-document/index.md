@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "e0487a87467f", practice: "0a427b8caf3e"}
+translatedFrom: {lang: lt, source: "0726e86236f4", practice: "0a427b8caf3e"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -107,7 +107,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take photos of the parts about price, length and ending, without names or ID numbers.
+      Take a photo of just the part you want to understand, such as the price or how to end it. Leave names and ID numbers out of the photo.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photos** (2). Paste the question and press the arrow.
     image:
@@ -121,7 +121,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take photos of the parts about price, length and ending, without names or ID numbers.
+      Take a photo of just the part you want to understand, such as the price or how to end it. Leave names and ID numbers out of the photo.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
     there: There, press **+** (1), then **Photo Library** (2). Paste the question and press the arrow.
     image:

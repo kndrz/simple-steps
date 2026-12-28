@@ -69,7 +69,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pirmiausia paklauskite apie pavyzdinę žinutę. DI pasakys, ar tai sukčiai, ir paaiškins kodėl.
+      Pirmiausia paklauskite apie pavyzdinę žinutę. DI padės pastebėti, kas joje įtartina.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada paspauskite rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
@@ -84,7 +84,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pirmiausia paklauskite apie pavyzdinę žinutę. DI pasakys, ar tai sukčiai, ir paaiškins kodėl.
+      Pirmiausia paklauskite apie pavyzdinę žinutę. DI padės pastebėti, kas joje įtartina.
     there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Tada paspauskite rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?

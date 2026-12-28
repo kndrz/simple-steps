@@ -25,7 +25,7 @@ skills: {whatsapp-ticks: Suprasti „WhatsApp“ varneles}
 platforms: [android, iphone]
 short:
   - Viena pilka varnelė – žinutė išsiųsta, bet dar nepasiekė gavėjo telefono.
-  - Dvi pilkos varnelės – žinutė jau gavėjo telefone, bet dar neperskaityta.
+  - Dvi pilkos varnelės – žinutė jau gavėjo telefone. Ar ją perskaitė, dar nežinia.
   - Dvi mėlynos varnelės – žinutė perskaityta.
   - Grupėje varnelės pamėlynuoja, kai žinutę perskaito visi.
 explain:

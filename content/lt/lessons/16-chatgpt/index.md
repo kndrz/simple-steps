@@ -80,9 +80,9 @@ steps:
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų. 3 – tamsus mygtukas po el. pašto laukeliu.
+      alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** (3) ir įrašykite kodą iš laiško. Siūlomas mokamas planas? Jo nereikia.
+    tip: „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** ir įrašykite kodą iš laiško. Siūlomas mokamas planas? Jo nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |

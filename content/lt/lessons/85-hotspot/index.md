@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-on-android.svg
       alt: 'Telefonas, rodyklė ir padidintas kitas puslapis. 1 – po paieška apibrėžta eilutė su grandinės ženklu. 2 – apibrėžtas dar išjungtas pilkas jungiklis. 3 – po juo apibrėžti tinklo pavadinimas ir slaptažodis.'
-    tip: Daugelyje telefonų eilutė vadinasi „„Wi-Fi“ viešosios interneto prieigos taškas“. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitvietė“.
+    tip: Daugelyje telefonų eilutė vadinasi **„Wi-Fi“ viešosios interneto prieigos taškas**. „Samsung“ telefone kelias – „Ryšiai“ › „Mobilioji saitvietė ir siejimas“ › „Mobilioji saitvietė“.
   - title: Įjunkite saitvietę
     kind: do
     only: [iphone]
