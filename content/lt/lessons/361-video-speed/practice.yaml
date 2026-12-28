@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 361 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vaizdo įraše meistras per greitai keičia čiaupo tarpinę. Ką darote?
+    answers:
+      - text: Sulėtinu įrašą iki 0,75.
+        right: true
+        why: Teisingai. Judesius pamatysite ramiai, o kalbą vis tiek suprasite.
+      - text: Ieškau kito, ilgesnio vaizdo įrašo.
+        why: Nebūtina. Tą patį įrašą užtenka sulėtinti.
+      - text: Pagarsinu telefoną.
+        why: Ne. Garsas nepadės, jei judesiai per greiti.
+  - question: Kuri sparta lėtesnė už įprastą?
+    answers:
+      - text: '1,25'
+        why: Ne. Didesnis nei 1 skaičius – greičiau.
+      - text: '0,75'
+        right: true
+        why: Teisingai. Mažesnis nei 1 skaičius – lėčiau.
+      - text: '2,0'
+        why: Ne. Tai dvigubai greičiau.
+  - question: Kompiuteryje laikote nuspaustą Shift ir spaudžiate <, bet sparta nesikeičia. Ką darote?
+    answers:
+      - text: Paleidžiu kompiuterį iš naujo.
+        why: Ne. Užtenka pirma spustelėti vaizdą.
+      - text: Įsidiegiu kitą naršyklę.
+        why: Ne. Bet kurioje naršyklėje pirma reikia spustelėti vaizdą.
+      - text: Pirma spustelėju vaizdą.
+        right: true
+        why: Teisingai. Klavišai veikia, kai vaizdas spustelėtas.
