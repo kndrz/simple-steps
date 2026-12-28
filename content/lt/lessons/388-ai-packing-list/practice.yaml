@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 388 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: DI sudarė sąrašą savaitei kalnuose, bet jame nėra jūsų kasdienių vaistų. Ką darote?
+    answers:
+      - text: Įrašau vaistus į sąrašą.
+        right: true
+        why: Teisingai. DI nežino, ką vartojate, todėl tai pridedate patys.
+      - text: Važiuoju be jų – DI geriau žino.
+        why: Ne. DI sąrašas – tik pagalba, ne gydytojo nurodymas.
+      - text: Prašau DI atspėti, kokius vaistus vartoju.
+        why: Ne. DI to negali žinoti.
+  - question: Ką verta parašyti DI, kad sąrašas tiktų jūsų kelionei?
+    answers:
+      - text: Tik žodį „kelionė“ ir nieko daugiau.
+        why: Per mažai. DI sudarys bendrą sąrašą, kuris gali netikti.
+      - text: Savo banko kortelės numerį.
+        why: Ne. Tokių duomenų DI rašyti nereikia.
+      - text: Kur, kada ir kiek dienų keliausite.
+        right: true
+        why: Teisingai. Nuo to priklauso drabužiai ir daiktai.
+  - question: Skrendate tik su rankiniu bagažu. Kur patikrinsite, kokio dydžio krepšys tinka?
+    answers:
+      - text: Paklausiu DI ir tikiu atsakymu.
+        why: Ne. DI gali žinoti pasenusias taisykles.
+      - text: Oro linijų svetainėje.
+        right: true
+        why: Teisingai. Taisykles nustato oro linijos, o DI gali suklysti.
+      - text: Paklausiu kaimyno, kuris neseniai skrido.
+        why: Ne. Kiekviena bendrovė turi savo taisykles.

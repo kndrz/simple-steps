@@ -1,0 +1,30 @@
+# Check questions for lesson 389 (docs/LESSONS.md): each question is a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You've bought a new vacuum cleaner. What's worth doing with the receipt right away?
+    answers:
+      - text: Throw it away; the vacuum is new.
+        why: No. If the vacuum breaks, you may need the receipt.
+      - text: Photograph the whole receipt.
+        right: true
+        why: Right. The photo won't fade, even if the receipt does.
+      - text: Photograph only the amount.
+        why: Not enough. You also need the date and the shop's name.
+  - question: Why is it worth keeping photos of receipts in one album?
+    answers:
+      - text: You'll find them in seconds when you need them.
+        right: true
+        why: Right. You won't have to search among hundreds of other photos.
+      - text: Photos get sharper in an album.
+        why: No. An album doesn't change photos; it only gathers them.
+      - text: All your friends can see the album.
+        why: No. Only you can see your album, unless you share it.
+  - question: The washing machine has broken, and the paper receipt has already faded. What do you do?
+    answers:
+      - text: I write the receipt out again from memory.
+        why: No. The seller won't accept a receipt like that.
+      - text: I show the photo of the receipt on my phone.
+        right: true
+        why: Right. The date and the amount show in it.
+      - text: I throw the machine away; nothing helps without a receipt.
+        why: No. A photo of the receipt or a bank statement helps.

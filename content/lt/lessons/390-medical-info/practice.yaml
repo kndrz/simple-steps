@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 390 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Kam pravers telefone įrašyta alergija penicilinui?
+    answers:
+      - text: Vaistinėje vaistus duos be recepto.
+        why: Ne. Ši informacija skirta nelaimės atvejui.
+      - text: Medikai ją pamatys net užrakintame telefone.
+        right: true
+        why: Teisingai. Jie žinos, kokių vaistų jums negalima.
+      - text: Telefonas pats primins išgerti vaistus.
+        why: Ne. Tam reikia priminimo, o ne pagalbos informacijos.
+  - question: Ką galima įrašyti pagalbos informacijoje?
+    answers:
+      - text: Telefono atrakinimo kodą.
+        why: Ne. Jį pamatytų kiekvienas, paėmęs telefoną.
+      - text: Banko kortelės PIN kodą.
+        why: Ne. Šią informaciją gali matyti bet kas.
+      - text: Kokius vaistus vartojate kasdien.
+        right: true
+        why: Teisingai. Tai padės medikams.
+  - question: Gydytojas paskyrė naujų vaistų. Ką darote su pagalbos informacija telefone?
+    answers:
+      - text: Atnaujinu ją telefone.
+        right: true
+        why: Teisingai. Pasenusi informacija gali suklaidinti medikus.
+      - text: Nieko – užteks senos.
+        why: Ne. Medikai turi žinoti, ką vartojate dabar.
+      - text: Ištrinu ją visą.
+        why: Ne. Užtenka įrašyti naujus vaistus.
