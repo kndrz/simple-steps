@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 382 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You left the phone in the car in the sun, and it got very hot. What do you do?
+    answers:
+      - text: I put it in the fridge so it cools faster.
+        why: No. Sudden changes in temperature harm the phone.
+      - text: I take off the case and put it in the shade.
+        right: true
+        why: Right. In a few minutes the phone will cool down.
+      - text: I plug in the charger; maybe it ran out.
+        why: No. Charging heats the phone even more.
+  - question: The phone is charging and hot, and you're watching a film on it. What do you do?
+    answers:
+      - text: I keep watching; the phone will sort itself out.
+        why: No. While it charges and plays the film, it only gets hotter.
+      - text: I cover the phone with a cushion.
+        why: No. A covered phone cools more slowly.
+      - text: I unplug the cable and stop the film.
+        right: true
+        why: Right. You can watch once the phone has cooled down.
+  - question: The phone shows a temperature warning and won't let you use it. What do you do?
+    answers:
+      - text: I wait in the shade until it cools.
+        right: true
+        why: Right. It's a safety feature; once cool, the phone works again.
+      - text: I take it to a repair shop at once.
+        why: No. Usually the phone only needs to cool down.
+      - text: I press the buttons until it obeys.
+        why: No. While the phone is hot, the warning won't go away.

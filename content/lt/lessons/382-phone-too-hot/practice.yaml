@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 382 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Palikote telefoną automobilyje saulėje, ir jis labai įkaito. Ką darote?
+    answers:
+      - text: Įdedu jį į šaldytuvą, kad greičiau atvėstų.
+        why: Ne. Staigūs temperatūros pokyčiai telefonui kenkia.
+      - text: Nuimu dėklą ir padedu telefoną pavėsyje.
+        right: true
+        why: Teisingai. Po kelių minučių telefonas atvės.
+      - text: Prijungiu kroviklį – gal išsikrovė.
+        why: Ne. Krovimas telefoną dar labiau šildo.
+  - question: Kraunamas telefonas įkaito, o jūs žiūrite filmą. Ką darote?
+    answers:
+      - text: Žiūriu toliau, telefonas susitvarkys pats.
+        why: Ne. Kol kraunasi ir rodo filmą, jis tik kaista.
+      - text: Uždengiu telefoną pagalve.
+        why: Ne. Uždengtas telefonas vėsta lėčiau.
+      - text: Atjungiu laidą ir sustabdau filmą.
+        right: true
+        why: Teisingai. Žiūrėti galėsite, kai telefonas atvės.
+  - question: Telefonas rodo įspėjimą apie temperatūrą ir neleidžia juo naudotis. Ką darote?
+    answers:
+      - text: Palaukiu pavėsyje, kol atvės.
+        right: true
+        why: Teisingai. Tai apsauga – atvėsęs telefonas vėl veiks.
+      - text: Iškart nešu jį į taisyklą.
+        why: Ne. Dažniausiai telefonui tereikia atvėsti.
+      - text: Spaudau mygtukus, kol jis paklus.
+        why: Ne. Kol telefonas karštas, įspėjimas neišnyks.
