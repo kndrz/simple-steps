@@ -8,7 +8,7 @@ check:
       - text: Spaudžiu „Spausdinti“ dar penkis kartus.
         why: Ne. Visi penki lapai lauks eilėje ir vėliau gali išlįsti iš karto.
       - text: Iškart perku naują spausdintuvą.
-        why: Ne. Dažniausiai pakanka jį paleisti iš naujo.
+        why: Ne. Dažniausiai pakanka spausdintuvą paleisti iš naujo.
   - question: Ištraukėte spausdintuvo laidą iš lizdo. Kiek palaukiate, kol jį įkišate?
     answers:
       - text: Apie 30 sekundžių.
@@ -17,7 +17,7 @@ check:
       - text: Visą parą, kad gerai atvėstų.
         why: Ne. Pakanka pusės minutės.
       - text: Nė kiek – įkišu iškart.
-        why: Ne. Palaukite apie 30 sekundžių, kad jis tikrai išsijungtų.
+        why: Ne. Palaukite apie 30 sekundžių, kad spausdintuvas tikrai išsijungtų.
   - question: Spausdinimo eilėje laukia trys seni dokumentai, o spausdintuvas tyli. Ką darote?
     answers:
       - text: Atšaukiu visus ir spausdinu dar kartą.

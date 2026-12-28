@@ -80,4 +80,4 @@ Kaip atnaujinti „Windows“, rodo pamoka [„Atnaujinkite kompiuterį“](less
 
 „Word“ užsidarė nespėjus išsaugoti? Padės pamoka [„„Word“ užsidarė, o dokumento neišsaugojote? Atidarykite „Word“ vėl“](lesson:449-word-recover).
 
-Mėlynas langas naršyklėje rodo telefono numerį ir liepia skambinti? Tai apgavystė – tikras „Windows“ klaidos ekranas telefono numerio nerodo. Kaip tokį langą uždaryti, rodo pamoka [„Puslapyje rašoma, kad kompiuteryje virusas? Uždarykite jį“](lesson:141-fake-virus-page).
+Mėlyname naršyklės lange rodomas telefono numeris ir liepiama skambinti? Tai apgavystė – tikras „Windows“ klaidos ekranas telefono numerio nerodo. Kaip tokį langą uždaryti, rodo pamoka [„Puslapyje rašoma, kad kompiuteryje virusas? Uždarykite jį“](lesson:141-fake-virus-page).

@@ -24,6 +24,6 @@ check:
         right: true
         why: Teisingai. Tikri darbuotojai kodo neklausia.
       - text: Pasakau – juk skambina bankas.
-        why: Ne. Su kodu sukčiai pateks į jūsų paskyrą.
+        why: Ne. Turėdami kodą, sukčiai pateks į jūsų paskyrą.
       - text: Pasakau tik pirmus skaitmenis.
         why: Ne. Nesakykite nė vieno skaitmens.

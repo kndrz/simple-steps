@@ -20,7 +20,7 @@ unverified: "Nobody has seen the printer settings or the print queue window on a
 order: 715
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "7ab68090d198", practice: "316ebb58f26e"}
+translatedFrom: {lang: lt, source: "9f649f567247", practice: "6c791d2ac704"}
 title: The printer won't print? Restart it and clear the queue
 summary: You clicked “Print”, and the printer stays silent? Check it, restart it, and cancel the stuck jobs on the computer.
 minutes: 3

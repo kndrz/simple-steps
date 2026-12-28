@@ -18,7 +18,7 @@ order: 717
 group: internet
 reviewed: 2026-12-28
 title: Laukiamo laiško nėra? Pažiūrėkite „Gmail“ skiltyje „Reklamos“
-summary: „Gmail“ parduotuvių ir socialinių tinklų laiškus sudeda į atskiras skiltis – „Reklamos“ ir „Socialiniai tinklai“. Bilieto ar sąskaitos nėra tarp pagrindinių laiškų? Gal jie ten.
+summary: Parduotuvių ir socialinių tinklų laiškus „Gmail“ sudeda į atskiras skiltis – „Reklamos“ ir „Socialiniai tinklai“. Bilieto ar sąskaitos nėra tarp pagrindinių laiškų? Gal jie ten.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,12 +29,12 @@ short:
   - „Gmail“ dalį laiškų pats sudeda į skiltis „Reklamos“ ir „Socialiniai tinklai“.
   - Kompiuteryje šios skiltys – skirtukai virš laiškų sąrašo.
   - Telefone paspauskite meniu viršuje kairėje, tada **Reklamos**.
-  - Radote svarbų laišką? Perkelkite jį į **Pagrindiniai**.
+  - Radote svarbų laišką? Perkelkite jį į skiltį **Pagrindiniai**.
 steps:
   - title: Kur dingsta laiškai?
     kind: read
     text: |
-      „Gmail“ laiškus rūšiuoja pats. Parduotuvių laiškai keliauja į skiltį „Reklamos“, socialinių tinklų – į „Socialiniai tinklai“. Atidarę paštą, matote tik „Pagrindinius“ (1).
+      Laiškus „Gmail“ rūšiuoja pats. Parduotuvių laiškai keliauja į skiltį „Reklamos“, socialinių tinklų – į skiltį „Socialiniai tinklai“. Atidarę paštą, matote tik „Pagrindinius“ (1).
     image:
       src: media/shared/gmailtabs/tabs.svg
       alt: 'Pašto langas kompiuteryje. Virš laiškų sąrašo trys skirtukai. 1 – apibrėžtas pirmasis, pažymėtas skirtukas.'
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite „Gmail“ naršyklėje. Virš laiškų sąrašo spustelėkite skirtuką **Reklamos** (1).
+    text: Naršyklėje atidarykite „Gmail“. Virš laiškų sąrašo spustelėkite skirtuką **Reklamos** (1).
     image:
       src: media/shared/gmailtabs/tabs-computer.svg
       alt: 'Pašto langas. 1 – virš laiškų sąrašo apibrėžtas skirtukas su etiketės ženklu.'

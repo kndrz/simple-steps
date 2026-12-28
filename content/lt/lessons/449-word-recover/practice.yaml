@@ -18,7 +18,7 @@ check:
         why: Ne. Senesnėje trūks to, ką parašėte vėliau.
       - text: Nė vienos – jos netikros.
         why: Ne. Tai tikros „Word“ išsaugotos kopijos.
-  - question: Kaip išvengti, kad „Word“ užsidarius dingtų visas tekstas?
+  - question: Ką daryti, kad „Word“ užsidarius nedingtų visas tekstas?
     answers:
       - text: Išsaugoti dokumentą vos pradėjus rašyti.
         right: true

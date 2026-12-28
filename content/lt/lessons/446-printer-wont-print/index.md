@@ -74,7 +74,7 @@ steps:
   - title: Atidarykite spausdinimo eilę
     kind: do
     away: true
-    text: Spustelėkite savo spausdintuvą (1), tada **Atidaryti spausdinimo eilę** (2).
+    text: Pasirinkite savo spausdintuvą (1), tada **Atidaryti spausdinimo eilę** (2).
     image:
       src: media/shared/printfix/queue-open.svg
       alt: 'Nustatymų langas. 1 – dešinėje apibrėžta eilutė su spausdintuvo ženklu. 2 – atsidariusiame puslapyje apibrėžta pirmoji eilutė.'
@@ -89,7 +89,7 @@ steps:
       marked: [Atšaukti visus]
     tip: Eilė tuščia ar spausdintuvas vis tiek tyli? Paleiskite kompiuterį iš naujo ir atsispausdinkite dokumentą dar kartą.
 ---
-Spausdintuvas be laido, per „Wi-Fi“? Jis ir kompiuteris turi būti prisijungę prie to paties „Wi-Fi“. Niekas nepadėjo? Neškite spausdintuvą į taisyklą ir pasakykite, ką jau bandėte.
+Spausdintuvas prijungtas be laido, per „Wi-Fi“? Jis ir kompiuteris turi būti prisijungę prie to paties „Wi-Fi“. Niekas nepadėjo? Neškite spausdintuvą į taisyklą ir pasakykite, ką jau bandėte.
 
 Kaip atsispausdinti dokumentą, rodo pamoka [„Atsispausdinkite dokumentą“](lesson:57-print).
 

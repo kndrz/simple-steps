@@ -18,7 +18,7 @@ order: 719
 group: safe
 reviewed: 2026-12-28
 title: Neatėjo SMS kodas? Palaukite ir patikrinkite numerį
-summary: Svetainė ar bankas siuntė kodą SMS žinute, bet jos nėra? Palaukite porą minučių, patikrinkite numerį ir ryšį. Tada paprašykite naujo kodo – vieną kartą.
+summary: Svetainė ar bankas siuntė kodą SMS žinute, bet žinutės nėra? Palaukite porą minučių, patikrinkite numerį ir ryšį. Tada paprašykite naujo kodo – vieną kartą.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -35,7 +35,7 @@ steps:
   - title: Ką darote?
     kind: read
     text: |
-      Svetainė parašė, kad kodas išsiųstas SMS žinute. Praėjo pusė minutės, o žinutės nėra. Ką darote?
+      Svetainėje rašoma: kodas išsiųstas SMS žinute. Praėjo pusė minutės, o žinutės nėra. Ką darote?
     compare:
       - text: Spaudžiu „Siųsti dar kartą“ vėl ir vėl
         why: Ne. Dažnai tinka tik naujausias kodas, o kodų pasidarys daug.
@@ -49,7 +49,7 @@ steps:
     text: Svetainėje dažnai parašyti paskutiniai numerio skaitmenys (1). Ar tai jūsų dabartinis numeris?
     image:
       src: media/shared/smscode/number.svg
-      alt: 'Kodo puslapis telefone. 1 – apibrėžta eilutė su paslėptu numeriu: taškai ir du paskutiniai skaitmenys. Žemiau – šeši tušti langeliai kodui.'
+      alt: 'Kodo puslapis telefone. 1 – apibrėžta eilutė su paslėptu numeriu: taškai ir du paskutiniai skaitmenys. Žemiau – šeši tušti laukeliai kodui.'
     tip: Numeris senas? Į jį kodas ir keliauja. Paskambinkite įstaigai ir paprašykite numerį pakeisti.
   - title: Patikrinkite ryšį
     kind: do
@@ -62,15 +62,15 @@ steps:
   - title: Paprašykite naujo kodo
     kind: do
     away: true
-    text: Praėjo porą minučių? Paspauskite nuorodą, kuri siunčia kodą iš naujo (1), – vieną kartą. Įrašykite naujausią kodą.
+    text: Praėjo pora minučių? Paspauskite nuorodą, kuri siunčia kodą iš naujo (1), – vieną kartą. Įrašykite naujausią kodą.
     image:
       src: media/shared/smscode/resend.svg
-      alt: 'Kodo puslapis telefone. 1 – po kodo langeliais apibrėžta mėlyna nuoroda.'
+      alt: 'Kodo puslapis telefone. 1 – po kodo laukeliais apibrėžta mėlyna nuoroda.'
     tip: Svetainė siūlo kodą pasakyti skambučiu? Rinkitės skambutį – kodą išgirsite telefonu.
   - title: Vis tiek neatėjo?
     kind: read
     text: |
-      Pažiūrėkite žinučių programėlėje – gal žinutė pateko tarp šlamšto ar nežinomų siuntėjų. Nėra ir ten? Paskambinkite įstaigai numeriu iš jos svetainės.
+      Pažiūrėkite žinučių programėlėje – gal žinutė pateko tarp šlamšto ar nežinomų siuntėjų. Nėra ir ten? Paskambinkite įstaigai jos svetainėje nurodytu numeriu.
     tip: Kodo niekam nesakykite – net jei skambina „banko darbuotojas“ ar „policininkas“. Tikri darbuotojai kodo neklausia.
 ---
 Kodas turėjo ateiti el. paštu? Gal jis pateko į šlamštą – padės pamoka [„Laiškas neatėjo? Pažiūrėkite šlamšte“](lesson:147-email-spam).
