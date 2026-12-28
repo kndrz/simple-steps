@@ -59,7 +59,7 @@ jobs:
   rest:
     name: Everything but the browser tests
     runs-on: ubuntu-latest
-    timeout-minutes: 60 # a cap for a hung run; with about 700 lessons it takes 33 to 40 (gate:rest with the fork test, then sync-e2e)
+    timeout-minutes: 60 # a cap for a hung run; with about 800 lessons it takes about 40 (gate:rest with the fork test)
     # Only to stop this run's browser jobs once this one failed (the last step): nothing else is written.
     permissions:
       contents: read
@@ -111,6 +111,30 @@ jobs:
           RUN: ${{ github.run_id }}
           REPO: ${{ github.repository }}
 
+  # Backend browser tests in a job of their own: with about 800 lessons their own build takes over 20 minutes,
+  # and after gate:rest in one job they ran past its cap (2026-12-28).
+  sync:
+    name: Backend browser tests (sync-e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60 # a cap for a hung run
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the dev image (Containerfile)
+        run: scripts/in-container.sh node --version
+      - name: Cache PocketBase + mailpit for the backend tests
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/bin
+          key: sync-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('server/binaries.json') }}
+      - name: npm run sync-e2e (in the dev image)
+        run: scripts/in-container.sh npm run sync-e2e
+        env:
+          CI: 'true'
+
   browser:
     name: Browser tests, ${{ matrix.part }} of ${{ matrix.of }}
     needs: scope
@@ -149,17 +173,18 @@ jobs:
 
   gate:
     name: Gate (typecheck, tests, build, a11y, fork test, backend)
-    needs: [scope, rest, browser]
+    needs: [scope, rest, sync, browser]
     # always(): a skipped job would count as a pass for the branch rule.
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every job above is green
-        run: test "$SCOPE" = success && test "$REST" = success && test "$BROWSER" = success
+        run: test "$SCOPE" = success && test "$REST" = success && test "$SYNC" = success && test "$BROWSER" = success
         env:
           SCOPE: ${{ needs.scope.result }}
           REST: ${{ needs.rest.result }}
+          SYNC: ${{ needs.sync.result }}
           BROWSER: ${{ needs.browser.result }}
 
   deploy:

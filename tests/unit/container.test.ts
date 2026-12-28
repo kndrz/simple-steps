@@ -59,7 +59,12 @@ describe('dev/CI image', () => {
   it('CI runs the gate and the deploy build in the image, not on the bare runner', () => {
     const ci = parse(read('.github/workflows/ci.yml'));
     const build = steps('.github/workflows/deploy.yml', 'build');
-    for (const job of [steps('.github/workflows/ci.yml', 'rest'), steps('.github/workflows/ci.yml', 'browser'), build]) {
+    for (const job of [
+      steps('.github/workflows/ci.yml', 'rest'),
+      steps('.github/workflows/ci.yml', 'sync'),
+      steps('.github/workflows/ci.yml', 'browser'),
+      build,
+    ]) {
       expect(job.some((s) => s.uses?.startsWith('actions/setup-node'))).toBe(false);
       for (const s of job.filter((s) => s.run?.match(/\b(npm|npx|node)\b/))) expect(s.run).toMatch(/^scripts\/in-container\.sh /);
     }
@@ -92,7 +97,7 @@ describe('dev/CI image', () => {
     // The checks of every page (tag @every-page) run once, in the desktop run.
     expect(read('tests/e2e/a11y.spec.ts')).toContain("{ tag: '@every-page' }");
     expect(read('tests/config/playwright.config.ts')).toContain('grepInvert: /@every-page/');
-    expect(gate.needs).toEqual(['scope', 'rest', 'browser']);
+    expect(gate.needs).toEqual(['scope', 'rest', 'sync', 'browser']);
     expect(gate.if).toBe('always()');
     expect(ci.jobs.deploy.needs).toBe('gate');
     expect(build.some((s) => s.run === 'scripts/in-container.sh npm run build')).toBe(true);
@@ -179,7 +184,7 @@ describe('dev/CI image', () => {
     expect(read('scripts/in-container.sh')).toMatch(/^\s*inputs=\(.*scripts\/python\/requirements\.txt.*\)$/m);
     expect(pkg.scripts.gate).toMatch(/npm run check:licenses && npm run check:workflows/);
     // CI runs the browser tests in jobs of their own (ci.yml): together they are the same gate.
-    expect(pkg.scripts['gate:rest']).toBe(pkg.scripts.gate.replace(' && npm run a11y', ''));
+    expect(pkg.scripts['gate:rest']).toBe(pkg.scripts.gate.replace(' && npm run a11y', '').replace(' && npm run sync-e2e', ''));
     expect(pkg.scripts['check:licenses']).toBe('node scripts/python-tool.mjs reuse lint');
     expect(pkg.scripts['check:workflows']).toMatch(/^node scripts\/python-tool\.mjs zizmor --offline /);
   });
