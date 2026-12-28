@@ -27,6 +27,15 @@
 #   regular chat history"): https://help.openai.com/en/articles/10056348. Not seen: the list itself, where
 #   step 4 picks the chat (the 2026-12-18 notes: in a phone's browser the side menu is closed and opens
 #   with the key with two lines at the top left); what Google's account chooser shows. Nobody signed in.
+# - 2026-12-28, walked as a newcomer who comes here after lessons 05 and 13 and knows no other AI app, maybe
+#   has no email yet: step 1 no longer names three apps this learner has not met; step 2 says who has a
+#   Google account already (Gmail, an Android phone), its tip names „Tęsti su „Apple““ (read live 2026-12-20,
+#   above) and what to do with no email at all; step 3 says what the square does (the words go into the box).
+#   Not re-read that day: chatgpt.com could not be opened from the machine this was written on, and
+#   help.openai.com neither. Still not seen by anyone: what a new account is asked after Google's account
+#   chooser (a name, a date of birth?), so the lesson does not name it. Free accounts: unlimited text chats
+#   since August 2026, training on by default, Settings > Data Controls > "Improve the model for everyone"
+#   (Engadget, 2026-08-12, https://engadget.com/2234173/chatgpt-free-features-2026, read 2026-12-28).
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). Step 4 shows a
 #   computer with the side menu's chat list and a phone's key with two lines (history.svg). A person
@@ -56,14 +65,14 @@ explain:
   image: media/shared/explain/counter-first.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Pirmasis, po apskritimu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „ChatGPT“ – vienas iš keturių langelių toje pačioje salėje, pats žinomiausias.
+    - DI programėlių yra ne viena – tarsi keturi langeliai vienoje salėje. „ChatGPT“ – žinomiausias.
     - Čia galima klausti ir nepasisakius, kas esate. Tada jūsų pokalbių aplanko nėra.
     - Su nemokama paskyra langelis tokį aplanką turi, kad vėliau galėtumėte tęsti.
 steps:
   - title: Kam reikia paskyros
     kind: read
     text: |
-      Mokėti nereikia. Tinka ir „Gemini“, „Claude“ ar „Copilot“: pradėkite nuo vieno.
+      Klausti galima ir be paskyros. Paskyra nemokama, o su ja jūsų pokalbiai išlieka.
     compare:
       - text: Be paskyros
         why: Rytoj šio pokalbio neberasite.
@@ -76,19 +85,19 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
-      Prie „ChatGPT“ prisijunkite ta pačia „Google“ paskyra kaip prie „Gmail“.
+      „ChatGPT“ tinka „Google“ paskyra: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** ir įrašykite kodą iš laiško. Siūlomas mokamas planas? Jo nereikia.
+    tip: Turite „iPhone“? Tinka ir **Tęsti su „Apple“**. „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** ir įrašykite kodą iš laiško. El. pašto dar neturite? Kol kas klauskite be paskyros. Siūlomas mokamas planas? Jo nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |
       Laukelyje spauskite mikrofoną (1) ir pasakykite klausimą. Pavyzdžiui: „Kaip iškepti obuolių pyragą be cukraus?“
 
-      Paspauskite kvadratėlį (2), pataisykite neteisingą žodį ir paspauskite siuntimo rodyklę.
+      Paspauskite kvadratėlį (2): žodžiai atsiras laukelyje. Neteisingą žodį pataisykite, tada spauskite siuntimo rodyklę.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, matyti banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
@@ -98,7 +107,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Rytoj šį pokalbį rasite sąraše. Pabandykite dabar. Telefone sąrašą atidaro dvi linijos viršuje kairėje (1).
+      Šis pokalbis liko sąraše. Telefone sąrašą atidaro dvi linijos viršuje kairėje (1).
     there: Ten atidarykite pokalbį apie pyragą (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
