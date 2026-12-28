@@ -1,6 +1,6 @@
 /** lesson: and page: links in content become real links with the base path and language. */
 import { describe, expect, it } from 'vitest';
-import { resolveContentLinks } from '../../src/lib/links';
+import { reachable, resolveContentLinks } from '../../src/lib/links';
 import { emailWords } from '../../src/lib/email-copy';
 import { createMarkdown } from '../../src/lib/markdown';
 
@@ -35,5 +35,19 @@ describe('content links', () => {
         emailWords((key) => key),
       ).parse(resolveContentLinks('[a](page:privacy)', 'es', href), { async: false }),
     ).not.toContain('target=');
+  });
+});
+
+describe('reachable', () => {
+  // A fork's lesson 07 still a draft in Spanish: only the English one is live, and /es/lessons/07-…/ shows it.
+  const live = [
+    { lang: 'en', slug: '07-family-message' },
+    { lang: 'es', slug: '355-ai-sympathy' },
+  ];
+  it('finds a lesson live in another language the site shows (the page falls back to it)', () => {
+    expect(reachable(live, '07-family-message')).toBe(true);
+  });
+  it('finds none that no language has', () => {
+    expect(reachable(live, '99-nowhere')).toBe(false);
   });
 });

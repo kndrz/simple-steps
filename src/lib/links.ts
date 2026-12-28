@@ -31,3 +31,13 @@ export function resolveContentLinks(markdown: string, lang: string, href: Href):
     return `](${target})`;
   });
 }
+
+/**
+ * Whether a lesson: or page: link leads to a page: the target is live in any language the site shows,
+ * because a page missing in the link's language is built from the next one in the fallback order
+ * (src/lib/content.ts › localized). A lesson still a draft in a fork's language (its 07 in the fork
+ * test) is shown in English there, so a published lesson may link to it.
+ */
+export function reachable(live: readonly { slug: string }[], slug: string): boolean {
+  return live.some((x) => x.slug === slug);
+}
