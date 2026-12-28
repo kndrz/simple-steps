@@ -15,7 +15,7 @@ unverified: "meniu žodžiai „Įrankiai“ ir „Rašymas balsu“ tikrame ekr
 order: 623
 group: work
 reviewed: 2026-12-28
-title: Lėtai rašote klaviatūra? Padiktuokite, o „Google“ dokumentai užrašys
+title: Rašote lėtai? Padiktuokite, o „Google“ dokumentai užrašys
 summary: Laišką ar prašymą lengviau pasakyti, nei surinkti dviem pirštais. „Google“ dokumentai kompiuteryje užrašo, ką sakote, ir lietuviškai.
 minutes: 4
 recipe: how-to
@@ -28,7 +28,7 @@ short:
   - Žemiau paspauskite **Atidaryti docs.new** – atsidarys tuščias dokumentas.
   - Viršuje spustelėkite **Įrankiai**, tada **Rašymas balsu**.
   - Spustelėkite mikrofoną ir kalbėkite. Baigę spustelėkite jį dar kartą.
-  - Taškus ir kablelius sudėkite klaviatūra.
+  - Taškus ir kablelius paskui sudėkite patys.
 open: https://docs.new
 steps:
   - title: Atidarykite tuščią dokumentą
@@ -57,6 +57,6 @@ steps:
       alt: 'Dokumentas, lape – kelios teksto eilutės. Kairėje – langelis, jame 1 – apibrėžtas raudonas mikrofonas.'
     tip: Naršyklė klausia, ar leisti naudoti mikrofoną? Leiskite. Tekstas rašomas ne ta kalba? Virš mikrofono pasirinkite lietuvių kalbą.
 ---
-Skyrybos ženklų lietuviškai balsu neužrašysite – taškus ir kablelius sudėkite klaviatūra, kai tekstas jau parašytas. Dokumentas išsisaugo savaime.
+Skyrybos ženklų lietuviškai balsu neužrašysite – taškus ir kablelius sudėkite patys, kai tekstas jau parašytas. Dokumentas išsisaugo savaime.
 
 Telefone rašyti balsu moko pamoka [„Rašykite balsu“](lesson:66-voice-typing), o išsaugoti dokumentą PDF formatu – pamoka [„Parašykite laišką kompiuteriu ir išsaugokite“](lesson:151-write-letter).

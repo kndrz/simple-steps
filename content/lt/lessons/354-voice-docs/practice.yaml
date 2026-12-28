@@ -14,7 +14,7 @@ check:
     answers:
       - text: Taip veikia rašymas balsu lietuviškai.
         right: true
-        why: Teisingai. Taškus ir kablelius sudėkite klaviatūra.
+        why: Teisingai. Taškus ir kablelius paskui sudėkite patys.
       - text: Kalbėjote per tyliai.
         why: Ne. Skyrybos ženklų lietuviškai balsu neužrašysite, kad ir kaip garsiai kalbėtumėte.
       - text: Sugedo kompiuterio mikrofonas.
