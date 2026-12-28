@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 437 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Draugas sako, kad skambino tris kartus, o jūsų telefonas tylėjo. Ekrano viršuje matote tai, kas paveikslėlyje. Kodėl telefonas tylėjo?
+    image:
+      src: media/shared/dnd/moon.svg
+      alt: 'Du užrakinti telefonai. Abiejų ekrano viršuje – mažas mėnulio ženklas, apačioje – pranešimas su raudonu ragelio ženklu.'
+    answers:
+      - text: Įjungtas netrukdymo režimas.
+        right: true
+        why: Mėnulis ekrano viršuje reiškia, kad telefonas neskambės, kol režimo neišjungsite.
+      - text: Draugas rinko neteisingą numerį.
+        why: Tada nebūtų pranešimo apie praleistą skambutį, o jis yra.
+      - text: Sugedo telefono garsiakalbis.
+        why: Garsiakalbis sveikas – telefoną nutildė įjungtas režimas.
+  - question: „Android“ telefone norite išjungti netrukdymo režimą. Kur greičiausiai jį rasite?
+    answers:
+      - text: Perbraukę žemyn nuo ekrano viršaus.
+        right: true
+        why: Sparčiuosiuose nustatymuose paspauskite mėlyną plytelę su mėnuliu.
+      - text: Kontaktų sąraše, prie savo vardo.
+        why: Kontaktuose saugomi numeriai, o ne telefono garso režimai.
+      - text: Fotoaparato programėlės nustatymuose.
+        why: Fotoaparatas su skambučių garsu nesusijęs.
+  - question: Išjungėte mėnulį, bet norite, kad naktį telefonas vėl tylėtų. Ką darote?
+    answers:
+      - text: Nustatau, kad tyla įsijungtų pati tam tikromis valandomis.
+        right: true
+        why: Taip telefonas tylės naktį, o dieną skambės, ir nereikės to prisiminti.
+      - text: Kiekvieną vakarą išimu SIM kortelę iš telefono.
+        why: Be kortelės neprisiskambins niekas – net tie, kurių skambučio laukiate.
+      - text: Kas vakarą išjungiu telefoną ir įjungiu tik ryte.
+        why: Išjungtas telefonas neveiks ir kaip žadintuvas.
