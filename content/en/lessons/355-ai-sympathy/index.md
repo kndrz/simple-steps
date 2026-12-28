@@ -17,7 +17,7 @@ unverified: "Nobody has sent these requests to ChatGPT: what kind of message it 
 order: 624
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "75d0974877d8", practice: "3483fde7441c"}
+translatedFrom: {lang: lt, source: "0c34bee99fbc", practice: "3483fde7441c"}
 title: Can't find words of sympathy? AI can help with a first draft
 summary: We often write nothing because we're afraid of getting it wrong. AI writes a short first draft, and you add a memory of your own.
 minutes: 4
@@ -115,4 +115,6 @@ steps:
 ---
 A short message is better than silence. With someone close, you can also call; it's enough to say you're very sorry and that you're there.
 
-AI doesn't know what the person was like, and sometimes it makes up details. Send only what's true. A greeting or a thank-you can be written with AI the same way.
+AI doesn't know what the person was like, and sometimes it makes up details. Send only what's true. The lesson [“How far you can trust AI”](lesson:13-what-is-ai) explains why AI makes things up.
+
+A greeting or a thank-you can be written with AI the same way.
