@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 354 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Rašymas balsu įjungtas, bet kalbate, o lape nieko neatsiranda. Ką darote?
+    answers:
+      - text: Kalbu garsiau ir greičiau.
+        why: Ne. Pirmiausia reikia įjungti mikrofoną.
+      - text: Spustelėju mikrofoną, kad taptų raudonas.
+        right: true
+        why: Teisingai. Tekstas rašomas tik tada, kai mikrofonas raudonas.
+      - text: Uždarau dokumentą ir atidarau naują.
+        why: Ne. Tekstas neatsiranda, nes mikrofonas dar neįjungtas.
+  - question: Padiktavote laišką, bet jame nėra nė vieno taško. Kodėl?
+    answers:
+      - text: Taip veikia rašymas balsu lietuviškai.
+        right: true
+        why: Teisingai. Taškus ir kablelius sudėkite klaviatūra.
+      - text: Kalbėjote per tyliai.
+        why: Ne. Skyrybos ženklų lietuviškai balsu neužrašysite, kad ir kaip garsiai kalbėtumėte.
+      - text: Sugedo kompiuterio mikrofonas.
+        why: Ne. Jei tekstas atsirado, mikrofonas veikia.
+  - question: Baigėte diktuoti. Kaip sustabdyti rašymą balsu?
+    answers:
+      - text: Uždaryti naršyklę.
+        why: Ne. Užtenka spustelėti mikrofoną.
+      - text: Paspausti Enter.
+        why: Ne. Enter tik pradeda naują eilutę.
+      - text: Dar kartą spustelėti mikrofoną.
+        right: true
+        why: Teisingai. Mikrofonas nebebus raudonas, ir rašymas balsu sustos.
