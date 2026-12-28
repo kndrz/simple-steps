@@ -19,7 +19,7 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":15},{"part":2,"of":15},{"part":3,"of":15},{"part":4,"of":15},{"part":5,"of":15},{"part":6,"of":15},{"part":7,"of":15},{"part":8,"of":15},{"part":9,"of":15},{"part":10,"of":15},{"part":11,"of":15},{"part":12,"of":15},{"part":13,"of":15},{"part":14,"of":15},{"part":15,"of":15}]'
+full='[{"part":1,"of":16},{"part":2,"of":16},{"part":3,"of":16},{"part":4,"of":16},{"part":5,"of":16},{"part":6,"of":16},{"part":7,"of":16},{"part":8,"of":16},{"part":9,"of":16},{"part":10,"of":16},{"part":11,"of":16},{"part":12,"of":16},{"part":13,"of":16},{"part":14,"of":16},{"part":15,"of":16},{"part":16,"of":16}]'
 one='[{"part":1,"of":8},{"part":2,"of":8},{"part":3,"of":8},{"part":4,"of":8},{"part":5,"of":8},{"part":6,"of":8},{"part":7,"of":8},{"part":8,"of":8}]'
 
 whole() {
