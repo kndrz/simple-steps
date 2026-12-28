@@ -7,26 +7,26 @@ check:
     answers:
       - text: Paslepiu klaviatūrą ir paspaudžiu mygtuką.
         right: true
-        why: Teisingai. Tai, ką parašėte, liks.
+        why: Tai, ką parašėte, liks.
       - text: Uždarau programėlę ir pradedu iš naujo.
-        why: Ne. Teks viską rašyti iš naujo – užtenka paslėpti klaviatūrą.
+        why: Teks viską rašyti iš naujo – užtenka paslėpti klaviatūrą.
       - text: Ištrinu adresą.
-        why: Ne. Mygtuką uždengė klaviatūra, ne adresas.
+        why: Mygtuką uždengė klaviatūra, ne adresas.
   - question: Paslėpėte klaviatūrą. Ar liko tai, ką parašėte?
     answers:
       - text: Ne, viskas ištrinta.
-        why: Ne. Pasislėpė tik klaviatūra – tekstas liko.
+        why: Pasislėpė tik klaviatūra – tekstas liko.
       - text: Taip, liko laukelyje.
         right: true
-        why: Teisingai. Paslėpus klaviatūrą, nieko neištrinama.
+        why: Paslėpus klaviatūrą, nieko neištrinama.
       - text: Ne, viskas išsiųsta.
-        why: Ne. Išsiunčiama tik tada, kai paspaudžiate mygtuką.
+        why: Išsiunčiama tik tada, kai paspaudžiate mygtuką.
   - question: Klaviatūrą paslėpėte, bet reikia pataisyti vieną raidę. Ką darote?
     answers:
       - text: Paleidžiu telefoną iš naujo.
-        why: Ne. Užtenka paspausti laukelį.
+        why: Užtenka paspausti laukelį.
       - text: Laukiu, kol klaviatūra atsiras pati.
-        why: Ne. Pati ji neatsiras – paspauskite laukelį.
+        why: Pati ji neatsiras – paspauskite laukelį.
       - text: Paspaudžiu laukelį.
         right: true
-        why: Teisingai. Klaviatūra vėl atsiras.
+        why: Klaviatūra vėl atsiras.

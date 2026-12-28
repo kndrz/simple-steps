@@ -7,26 +7,26 @@ check:
     answers:
       - text: The four corners at the bottom right.
         right: true
-        why: Right. Then turn the phone sideways.
+        why: Then turn the phone sideways.
       - text: The two bars in the middle.
-        why: No. They pause the video.
+        why: They pause the video.
       - text: The gear at the top.
-        why: No. That's the settings, such as subtitles and quality.
+        why: That's the settings, such as subtitles and quality.
   - question: There are no buttons on the picture. What do you do?
     answers:
       - text: I restart the phone.
-        why: No. Pressing the picture is enough.
+        why: Pressing the picture is enough.
       - text: I press the picture once.
         right: true
-        why: Right. The buttons show for a few seconds.
+        why: The buttons show for a few seconds.
       - text: I wait for them to appear by themselves.
-        why: No. They only show when you press the picture.
+        why: They only show when you press the picture.
   - question: You've finished watching full screen. How do you get back to the list?
     answers:
       - text: I close the YouTube app and open it again.
         why: No need. Leaving full screen mode is enough.
       - text: I press the volume button.
-        why: No. That only changes the sound.
+        why: That only changes the sound.
       - text: I swipe down on the picture.
         right: true
-        why: Right. Or press the picture and the sign at the bottom right.
+        why: Or press the picture and the sign at the bottom right.

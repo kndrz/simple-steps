@@ -7,26 +7,26 @@ check:
     answers:
       - text: I hide the keyboard and press the button.
         right: true
-        why: Right. What you typed stays.
+        why: What you typed stays.
       - text: I close the app and start again.
-        why: No. You'd have to type it all again; hiding the keyboard is enough.
+        why: You'd have to type it all again; hiding the keyboard is enough.
       - text: I delete the address.
-        why: No. The keyboard covers the button, not the address.
+        why: The keyboard covers the button, not the address.
   - question: You've hidden the keyboard. Is what you typed still there?
     answers:
       - text: No, it's all deleted.
-        why: No. Only the keyboard went away; the text stayed.
+        why: Only the keyboard went away; the text stayed.
       - text: Yes, it's still in the field.
         right: true
-        why: Right. Hiding the keyboard deletes nothing.
+        why: Hiding the keyboard deletes nothing.
       - text: No, it's all been sent.
-        why: No. Nothing is sent until you press the button.
+        why: Nothing is sent until you press the button.
   - question: You've hidden the keyboard, but you need to fix one letter. What do you do?
     answers:
       - text: I restart the phone.
-        why: No. Pressing the field is enough.
+        why: Pressing the field is enough.
       - text: I wait for the keyboard to come back by itself.
-        why: No. It won't come back by itself; press the field.
+        why: It won't come back by itself; press the field.
       - text: I press the field.
         right: true
-        why: Right. The keyboard comes back.
+        why: The keyboard comes back.

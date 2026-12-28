@@ -5,9 +5,9 @@ check:
     answers:
       - text: What I'll use the device for and how much I can spend.
         right: true
-        why: Right. Then AI suggests what suits you in particular.
+        why: Then AI suggests what suits you in particular.
       - text: My name and address.
-        why: No. The suggestions don't need them; leave them out.
+        why: The suggestions don't need them; leave them out.
       - text: Just “the best phone”, without any details.
         why: You'll get the dearest ones. Say what you'll use the phone for and how much you can spend.
   - question: AI suggested a phone, but the shop doesn't have it. What do you do?
@@ -16,15 +16,15 @@ check:
         why: Don't rush. On an unknown website it's easy to fall into scammers' hands.
       - text: I ask the seller for a similar one, or ask AI again.
         right: true
-        why: Right. AI may not know the newest models.
+        why: AI may not know the newest models.
       - text: I buy any other one.
-        why: No. First find out whether it suits your needs.
+        why: First find out whether it suits your needs.
   - question: AI has suggested three laptops. What do you do before you buy?
     answers:
       - text: I buy the first one on the list straight away.
         why: Don't rush. First check the price and look at the computer in a shop.
       - text: I buy the cheapest of the three online.
-        why: No. The cheapest doesn't always suit you; look at how they differ.
+        why: The cheapest doesn't always suit you; look at how they differ.
       - text: I check the price and look at the computer in a shop.
         right: true
-        why: Right. You choose; AI only helps.
+        why: You choose; AI only helps.

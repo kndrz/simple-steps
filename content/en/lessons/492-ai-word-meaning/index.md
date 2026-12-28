@@ -12,7 +12,7 @@ unverified: "nobody has sent these requests to ChatGPT: nobody has seen on a rea
 order: 761
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "09c0dd9d60d7", practice: "b4998a641312"}
+translatedFrom: {lang: lt, source: "09c0dd9d60d7", practice: "c4e35524fc3a"}
 title: A word or an abbreviation you don't understand? Ask AI what it means
 summary: Found a word or an abbreviation you don't know in a letter or a bill? Ask AI and paste the whole sentence; from it, AI can tell which meaning fits and explain it simply.
 minutes: 4

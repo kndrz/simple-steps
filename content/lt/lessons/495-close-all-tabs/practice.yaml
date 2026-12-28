@@ -3,27 +3,27 @@ check:
   - question: Uždarėte visus skirtukus. Kas nutiko svetainėms?
     answers:
       - text: Jos ištrintos visam laikui.
-        why: Ne. Svetainę galite atidaryti iš naujo bet kada.
+        why: Svetainę galite atidaryti iš naujo bet kada.
       - text: Užsidarė, bet jas galima vėl atidaryti.
         right: true
-        why: Teisingai. Uždaryti tik skirtukai – svetainės niekur nedingo.
+        why: Uždaryti tik skirtukai – svetainės niekur nedingo.
       - text: Jos vis dar atidarytos, tik paslėptos.
-        why: Ne. Skirtukų sąraše jų nebėra.
+        why: Skirtukų sąraše jų nebėra.
   - question: Uždarysite visus skirtukus. Kas nutiks šiai pamokai?
     answers:
       - text: Ji liks atidaryta.
-        why: Ne. Užsidaro visi skirtukai, ir šis taip pat.
+        why: Užsidaro visi skirtukai, ir šis taip pat.
       - text: Ji bus ištrinta.
-        why: Ne. Pamoka niekur nedings – grįšite per puslapį „Mano pažanga“.
+        why: Pamoka niekur nedings – grįšite per puslapį „Mano pažanga“.
       - text: Ji irgi užsidarys.
         right: true
-        why: Teisingai. Grįžti galėsite per puslapį „Mano pažanga“.
+        why: Grįžti galėsite per puslapį „Mano pažanga“.
   - question: Skirtukus uždarėte, o reikia vakar matyto recepto. Kur jo ieškote?
     answers:
       - text: Naršyklės istorijoje.
         right: true
-        why: Teisingai. Ten – neseniai lankytos svetainės.
+        why: Ten – neseniai lankytos svetainės.
       - text: Niekur – jis dingo.
-        why: Ne. Svetainė neištrinta – ją rasite istorijoje.
+        why: Svetainė neištrinta – ją rasite istorijoje.
       - text: Telefono nuotraukose.
-        why: Ne. Svetainės ten nesaugomos – ieškokite istorijoje.
+        why: Svetainės ten nesaugomos – ieškokite istorijoje.
