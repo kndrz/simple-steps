@@ -27,7 +27,7 @@
 # Translating: write the names in bold as your language's phones and chatgpt.com show them.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "19211c1e7c0c", practice: "1a996049390a"}
+translatedFrom: {lang: lt, source: "e684a2bd5ddd", practice: "1a996049390a"}
 order: 28
 group: ai
 reviewed: 2026-12-24
@@ -35,7 +35,7 @@ title: Stuck on a screen? Show it to AI
 summary: Not sure what to press on a website or in an app? Take a screenshot and ask AI. It tells you which button to press.
 minutes: 5
 recipe: how-to
-level: confident
+level: start
 ai-stage: ask
 teaches: [ask-ai-screen]
 uses: [screenshot, ask-ai]

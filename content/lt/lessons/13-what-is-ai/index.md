@@ -37,7 +37,7 @@ title: Kiek galima tikėti DI
 summary: DI atsako užtikrintai, net kai klysta. Kada jam galima tikėti, o ką geriau pasitikrinti.
 minutes: 5
 recipe: understand
-level: confident
+level: start
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]

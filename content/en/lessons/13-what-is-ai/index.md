@@ -38,14 +38,14 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "84ce46eeb008", practice: "de32adf9adba"}
+translatedFrom: {lang: lt, source: "34a3e551f88e", practice: "de32adf9adba"}
 order: 13
 group: ai
 title: How far you can trust AI
 summary: AI sounds sure even when it is wrong. When you can trust it, and what to check.
 minutes: 5
 recipe: understand
-level: confident
+level: start
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]

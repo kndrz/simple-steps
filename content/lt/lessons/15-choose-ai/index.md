@@ -56,6 +56,10 @@
 #   Activity > Keep Activity. So step 6 says "data, privacy or history".
 # Country (also country: below): short line 2, step 2 and step 4 say that ChatGPT works
 #   without an account: true in Lithuania; the English template says "in many countries".
+# - 2026-12-28: step 8 compares with Gemini, not Copilot. gemini.google.com answers signed out (read live
+#   2026-12-24, lesson 17); copilot.com shows most signed-out visitors a sign-in wall since summer 2026
+#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13, 16 and 28, so a newcomer
+#   meets it right after the first question to AI.
 id: 15-choose-ai
 status: published
 order: 15
@@ -64,7 +68,7 @@ title: Kurį DI pasirinkti
 summary: „ChatGPT“, „Gemini“, „Claude“ ar „Copilot“? Trumpas ir sąžiningas patarimas. Pradėkite nuo vieno, nemokamai, ir keiskite, kada norite.
 minutes: 10
 recipe: understand
-level: confident
+level: start
 ai-stage: understand
 teaches: [choose-ai-app]
 reviewed: 2026-12-20
@@ -160,18 +164,16 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-  - title: To paties paklauskite „Copilot“ ir palyginkite
+  - title: To paties paklauskite „Gemini“ ir palyginkite
     kind: do
-    open: {url: https://copilot.com, name: Copilot}
+    open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Rinkitės tą, kurios atsakymą supratote iš karto.
-
-      Matote tik „Sign into Copilot“? Nieko nespauskite: likite prie „ChatGPT“.
+      Paspauskite **Atidaryti gemini.google.com** ir užduokite tą patį klausimą. Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
       marked: [tą patį klausimą]
-    tip: '„Copilot“ rodo tik „Sign into Copilot“? Paskyros vien dėl šio palyginimo kurti nereikia: likite prie „ChatGPT“.'
+    tip: 'Prašo prisijungti? Paskyros vien dėl šio palyginimo kurti nereikia: likite prie „ChatGPT“.'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 

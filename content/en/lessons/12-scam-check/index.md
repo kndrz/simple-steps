@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "b68d6ab1d198", practice: "3c70f81b9832"}
+translatedFrom: {lang: lt, source: "26890ab84f1f", practice: "3c70f81b9832"}
 countryChecked: [step 7 warning, step 7 tip]
 order: 12
 group: safe
@@ -10,7 +10,7 @@ title: 'Is it a scam? Ask AI'
 summary: A strange message, email or call? AI tells you in a minute what looks suspicious.
 minutes: 5
 recipe: stay-safe
-level: confident
+level: start
 ai-stage: check
 teaches: [ai-second-opinion]
 uses: [copy-paste, ask-ai, spot-scam, screenshot]

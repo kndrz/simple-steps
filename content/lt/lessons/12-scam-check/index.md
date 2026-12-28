@@ -8,7 +8,7 @@ title: 'Ar tai sukčiai? Paklauskite DI'
 summary: Keista žinutė, laiškas ar skambutis? DI per minutę pasako, kas įtartina.
 minutes: 5
 recipe: stay-safe
-level: confident
+level: start
 ai-stage: check
 teaches: [ai-second-opinion]
 uses: [copy-paste, ask-ai, spot-scam, screenshot]

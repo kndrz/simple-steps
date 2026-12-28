@@ -58,9 +58,13 @@
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
+# - 2026-12-28: step 8 compares with Gemini, not Copilot. gemini.google.com answers signed out (read live
+#   2026-12-24, lesson 17); copilot.com shows most signed-out visitors a sign-in wall since summer 2026
+#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13, 16 and 28, so a newcomer
+#   meets it right after the first question to AI.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "4904d4916180", practice: "2211954c9a58"}
+translatedFrom: {lang: lt, source: "cfab0463405b", practice: "2211954c9a58"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -68,7 +72,7 @@ title: Which AI to choose
 summary: ChatGPT, Gemini, Claude or Copilot? A short, fair guide. Start with one, free, and change whenever you like.
 minutes: 10
 recipe: understand
-level: confident
+level: start
 ai-stage: understand
 teaches: [choose-ai-app]
 reviewed: 2026-12-20
@@ -166,18 +170,16 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-  - title: Ask Copilot the same, and compare
+  - title: Ask Gemini the same, and compare
     kind: do
-    open: {url: https://copilot.com, name: Copilot}
+    open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Press **Open copilot.com** and ask exactly the same question. Choose the app whose answer you understood at once.
-
-      Only “Sign into Copilot”? Press nothing there: stay with ChatGPT.
+      Press **Open gemini.google.com** and ask exactly the same question. Choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
       marked: [same question]
-    tip: 'Copilot shows only “Sign into Copilot”? You need no new account just to compare: stay with ChatGPT.'
+    tip: 'Asked to sign in? You need no new account just to compare: stay with ChatGPT.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 

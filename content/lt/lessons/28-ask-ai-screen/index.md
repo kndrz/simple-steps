@@ -33,7 +33,7 @@ title: Įstrigote ekrane? Parodykite jį DI
 summary: Nežinote, ką spausti svetainėje ar programėlėje? Padarykite ekrano kopiją ir paklauskite DI. Jis pasakys, kurį mygtuką spausti.
 minutes: 5
 recipe: how-to
-level: confident
+level: start
 ai-stage: ask
 teaches: [ask-ai-screen]
 uses: [screenshot, ask-ai]
