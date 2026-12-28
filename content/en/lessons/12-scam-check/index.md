@@ -87,8 +87,8 @@ steps:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
   - title: Now, a message of yours
-    sensitive: true
     kind: do
+    sensitive: true
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
@@ -101,8 +101,8 @@ steps:
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
-    sensitive: true
     kind: do
+    sensitive: true
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: Take a screenshot of a strange message, with no codes or passwords. No such message? Skip this step.
@@ -115,8 +115,8 @@ steps:
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
-    sensitive: true
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

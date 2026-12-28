@@ -57,8 +57,8 @@ explain:
     - Nauji namai ar naujas telefonas – dėžutė lieka ta pati ir jūsų.
 steps:
   - title: Gal adresą jau turite?
-    sensitive: true
     kind: read
+    sensitive: true
     text: |
       Turite „Android“ telefoną ar kada nors naudojotės „Gmail“? Adresą tikriausiai jau turite. Programėlėje „Gmail“ viršuje, dešinėje, paspauskite apskritimą: ten rasite savo adresą. Radote? Naujo nereikia.
     image:

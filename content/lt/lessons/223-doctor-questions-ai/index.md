@@ -129,8 +129,8 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. 1 – apibrėžtas raštelis, 2 – po juo apibrėžtos trys eilutės su klaustukais.'
     tip: 'Raštelyje atsirado tai, ko užrašuose nebuvo? Tame pačiame pokalbyje parašykite „Remkis tik mano užrašais“. Per ilgas? Parašykite „Trumpiau“.'
   - title: 'Dabar – jūsų užrašai'
-    sensitive: true
     kind: do
+    sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -144,8 +144,8 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtos trys jūsų parašytos eilutės.'
     tip: 'Pavyzdžiui: „Dvi savaites prastai miegu, vaistų nevartoju.“ Vizito neplanuojate? Praleiskite šį žingsnį.'
   - title: 'Dabar – jūsų užrašai'
-    sensitive: true
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

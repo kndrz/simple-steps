@@ -107,8 +107,8 @@ steps:
       marked: [Siųsti]
     tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresas eilutėje „Kam“ įrašytas be klaidų.
   - title: Dabar – tikras dokumentas
-    sensitive: true
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: |
@@ -121,8 +121,8 @@ steps:
       marked: [Siųsti]
     tip: Adresą gavote žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
   - title: Dabar – tikras dokumentas
-    sensitive: true
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: |
       Ką reikia nusiųsti: sąskaitą, prašymą, nuotrauką? Darykite tą patį, tik eilutėje „Kam“ įrašykite gavėjo adresą. Eilutėje „Tema“ parašykite, ką siunčiate, pavyzdžiui, „Sąskaita“.

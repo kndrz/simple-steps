@@ -108,8 +108,8 @@ steps:
       marked: [Send]
     tip: No email? Wait one more minute and check that the address in the “To” line has no typo.
   - title: Now a real document
-    sensitive: true
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: |
@@ -122,8 +122,8 @@ steps:
       marked: [Send]
     tip: 'Got the address in a message? Copy it and paste it: not one letter wrong.'
   - title: Now a real document
-    sensitive: true
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: |
       Send your bill, form or photo the same way, with their address in the “To” line. In the “Subject” line, say what it is, for example “Bill”.

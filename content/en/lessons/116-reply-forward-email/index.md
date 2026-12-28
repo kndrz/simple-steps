@@ -100,8 +100,8 @@ steps:
       unmarked: {Send: later}
     tip: No email yet? Wait another minute, and check that you typed the address without a mistake.
   - title: Now a real email
-    sensitive: true
     kind: do
+    sensitive: true
     only: [android, iphone]
     away: true
     text: Which email needs an answer? Open it, press **Reply** (1), type your answer and press **Send** (2).
@@ -111,8 +111,8 @@ steps:
       marked: [Reply, Send]
     tip: An email to several people? Press “Reply all” only when everyone should see your answer.
   - title: Now a real email
-    sensitive: true
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     text: Which email needs an answer? Open it, click **Reply** (1), type your answer and click **Send**.
     image:

@@ -44,8 +44,8 @@ short:
 open: {url: https://web.whatsapp.com, name: WhatsApp}
 steps:
   - title: Open WhatsApp on the computer
-    sensitive: true
     kind: do
+    sensitive: true
     open: {url: https://web.whatsapp.com, name: WhatsApp}
     text: On the computer, press **Open web.whatsapp.com**. In a new tab, WhatsApp shows a code (1).
     image:
@@ -71,8 +71,8 @@ steps:
       alt: 'Two phones. On the left, Settings: 1 – a line with a computer sign is circled. On the right, a screen with a computer sign; 2 – a green key is circled.'
       marked: [Linked Devices, Link a Device]
   - title: Scan the code
-    sensitive: true
     kind: do
+    sensitive: true
     away: true
     text: If the phone asks, unlock it. Point the camera at the code on the computer screen (1) – soon your chats appear there.
     image:
