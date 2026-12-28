@@ -81,7 +81,7 @@ steps:
       marked: [Albums, New Album]
       unmarked: {Collections: earlier}
     tip: Only you can see the album. You don't need to share it.
-  - title: Name it and add the receipt
+  - title: Name the album and add the receipt
     kind: do
     only: [iphone]
     away: true
