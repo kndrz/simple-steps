@@ -39,7 +39,7 @@ short:
   - Salės plane paspauskite laisvą vietą, tada pirkimo mygtuką.
   - Patikrinkite filmą, datą, laiką ir kainą. Jei viskas tinka, sumokėkite.
   - Bilietas ateina el. paštu. Kine parodykite jį telefone.
-  - Įstrigote? Nusiųskite DI ekrano kopiją ir paklauskite, ką spausti. Mokėjimo puslapio kopijos nesiųskite.
+  - Įstrigote? Ekrano kopiją nusiųskite DI ir paklauskite, ką spausti. Mokėjimo puslapio kopijos nesiųskite.
 open: {url: https://forumcinemas.lt/lt/, name: Forum Cinemas}
 explain:
   diagram: flow
@@ -54,13 +54,13 @@ explain:
     - Pasirenkate filmą, laiką ir vietą, tada sumokate.
     - Tik bilietą gaunate el. paštu ir kine parodote telefone.
 steps:
-  - title: Pažiūrėkite, kaip vyksta pirkimas
+  - title: Pažiūrėkite, kaip perkamas bilietas
     kind: read
     text: Bilietas perkamas penkiais žingsniais. Pasirenkate filmą (1), laiką (2) ir vietą (3), įrašote el. pašto adresą (4) ir sumokate (5). Po to bilietas ateina el. paštu.
     image:
       src: media/shared/tickets/order.svg
       alt: 'Penkios kortelės su ženklais: 1 – filmo juosta, 2 – laikrodis, 3 – kėdė, 4 – vokas, 5 – banko kortelė.'
-  - title: Išbandykite bilieto pirkimą
+  - title: Pabandykite nusipirkti bilietą
     kind: do
     text: |
       Išgalvotame kine pasirinkite seansą ir vietą, patikrinkite užsakymą ir sumokėkite. Čia nieko nemokate. Pavyzdys rodomas telefone, kompiuteryje eiga ta pati.

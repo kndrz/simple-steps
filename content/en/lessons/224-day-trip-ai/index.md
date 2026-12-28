@@ -38,7 +38,7 @@
 id: 224-day-trip-ai
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen: what the plan looks like and whether AI gives exact names. The map screens follow Google's and Apple's help pages: not seen are the hours line (on a computer, its place too), where the travel time stands and the name on the map's browser tab"
-translatedFrom: {lang: lt, source: "eafe60c39d49", practice: "587011f0d30c"}
+translatedFrom: {lang: lt, source: "c6d59707feec", practice: "abd616f7f2d3"}
 order: 493
 group: talk
 reviewed: 2026-12-26

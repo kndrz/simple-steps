@@ -175,7 +175,7 @@ steps:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
       marked: [tą patį klausimą]
-    tip: 'Prašo prisijungti? Paskyros vien dėl šio palyginimo kurti nereikia: likite prie „ChatGPT“.'
+    tip: 'Prašoma prisijungti? Paskyros vien dėl šio palyginimo kurti nereikia: likite prie „ChatGPT“.'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 

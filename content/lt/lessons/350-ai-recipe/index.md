@@ -95,7 +95,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu – kaip, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
   - title: Dabar – jūsų receptas
     kind: do
     only: [windows, mac, chromebook]
@@ -107,7 +107,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu – kaip, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
 ---
 Gaminant didesnį kiekį, kepimo ar virimo laikas gali pailgėti – žiūrėkite, ar jau iškepė. Prieskonius dėkite pamažu ir ragaukite.
 

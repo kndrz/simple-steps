@@ -24,6 +24,6 @@ check:
         right: true
         why: Spauskite tiek kartų, kiek reikia.
       - text: Uždaryti dokumentą neišsaugojus.
-        why: Taip prarasite ir kitus pakeitimus.
+        why: Šitaip prarasite ir kitus pakeitimus.
       - text: Paspausti Insert dar kartą.
         why: Insert tik įjungia arba išjungia rašymą ant viršaus.

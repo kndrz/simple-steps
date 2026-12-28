@@ -36,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: savaitgalis prie jūros'
     kind: read
-    text: DI nežino, kokius vaistus vartojate kasdien, todėl įrašė tik bendrus. Savuosius pridėkite patys.
+    text: DI nežino, kokius vaistus vartojate kasdien, todėl įrašė tik įprastus. Savuosius pridėkite patys.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

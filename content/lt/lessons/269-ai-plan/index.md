@@ -71,7 +71,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI planą pataisys.
+      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI pataisys planą.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -80,7 +80,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI planą pataisys.
+      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI pataisys planą.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

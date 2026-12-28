@@ -6,7 +6,7 @@ check:
         right: true
         why: DI nežino, ką vartojate, todėl tai pridedate patys.
       - text: Važiuoju be jų – nusipirksiu vietoje.
-        why: Vietoje savo vaistų galite negauti. Įrašykite juos į sąrašą.
+        why: Ten savo vaistų galite negauti. Įrašykite juos į sąrašą.
       - text: Prašau DI atspėti, kokius vaistus vartoju.
         why: DI to negali žinoti.
   - question: Ką verta parašyti DI, kad sąrašas tiktų jūsų kelionei?

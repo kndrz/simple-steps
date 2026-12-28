@@ -18,7 +18,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 657
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "5de88cd425c6", practice: "201ffc855674"}
+translatedFrom: {lang: lt, source: "c0a2f1fd6927", practice: "927bba7095f3"}
 title: Getting ready for a trip? AI makes a list of what to take
 summary: Tell AI where, when and for how many days you're going. It makes a list by groups. Look it over and add what AI couldn't know.
 minutes: 4

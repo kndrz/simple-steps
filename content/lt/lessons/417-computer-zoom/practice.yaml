@@ -12,7 +12,7 @@ check:
       - text: Sugedo ekranas.
         why: Ekranas sveikas – jis tik rodo padidintą vaizdą.
       - text: Pasikeitė ekrano raiška.
-        why: Pakeitus raišką vaizdas nejuda paskui pelės žymeklį – tai didinimas.
+        why: Pakeitus raišką, vaizdas nejuda paskui pelės žymeklį – tai didinimas.
   - question: „Windows“ kompiuteryje įsijungė ekrano didinimas. Kaip jį išjungti?
     answers:
       - text: „Windows“ klavišas ir Esc.

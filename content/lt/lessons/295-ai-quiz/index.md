@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Tekstas kitoje programėlėje? Pirma įklijuokite prašymą, bet dar nesiųskite. Tada ten nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
+    tip: Tekstas kitoje programėlėje? Pirma įklijuokite prašymą, bet dar nesiųskite. Tada toje programėlėje nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
   - title: Dabar – jūsų tekstas
     kind: do
     only: [windows, mac, chromebook]
@@ -108,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą, bet Enter dar nespauskite. Tada ten nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
+    tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą, bet Enter dar nespauskite. Tada laiške ar kitame lange nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
 ---
 Prašymas „tik iš šio teksto“ ir sakinys iš teksto padeda DI nieko neišsigalvoti. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
 

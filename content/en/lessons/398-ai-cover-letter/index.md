@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 667
 group: work
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "958bb7b1405e", practice: "9173e094c70b"}
+translatedFrom: {lang: lt, source: "958bb7b1405e", practice: "281696c2b883"}
 title: The job ad asks for a cover letter? AI writes a first draft
 summary: Tell AI which job you're applying for and what you can do. It writes a short letter. Read it and delete anything that isn't true.
 minutes: 4
