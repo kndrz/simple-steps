@@ -68,9 +68,13 @@ a:hover {
 }
 /* An outside link in a lesson's or a page's text opens in a new tab (src/lib/markdown.ts): a small
    arrow out of a box after its words says so, like on the "Open gmail.com" key. */
-/* Its last word and the arrow keep one line: the arrow never wraps alone (the 320 × 568 walk). */
+/* Its last word and the arrow keep one line: the arrow never wraps alone (the 320 × 568 walk). One
+   box, not nowrap, so a last word wider than the line still breaks inside it (text 2.5 times as big
+   on a 320px phone: "icloud.com" on lesson 209's print page). The box draws the link's underline. */
 a .link-end {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  text-decoration: inherit;
 }
 /* A piece of the address still wider than the line breaks where it must (text twice as big on a 360px
    phone: "reportaproblem." in lesson 374). */
