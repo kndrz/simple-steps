@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "62f2fb9a4c7f", practice: "e803fbaf5988"}
+translatedFrom: {lang: lt, source: "bd34f6dd48e9", practice: "e803fbaf5988"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -34,6 +34,7 @@ uses: [take-photo, ask-ai]
 #   (https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes).
 # - 2026-12-24, trimmed (See, Do, Your own, Test): 5 steps, now 2. Step 2 is lesson 12's photo Do block (the photo
 #   is taken first, lesson 24). "Add the maker" does not fit in there: (140 letters): it is in the text.
+# - 2026-12-28, walked as a newcomer: line 3 is shorter. The maker's E20 page was read again that day.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 # Translating: translate ChatGPT's answer in step 1 as it is, or ask once in your language, signed out.
 short:
@@ -72,27 +73,27 @@ steps:
             3. Check that the drain hose is not kinked.
 
             If E20 stays, you need a technician.
-  - title: Ask about your machine
+  - title: Ask about your machine or part
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a close photo of the error code or the label. Never repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2), choose the photo, paste the question, add the brand, then press the arrow.
+    there: There, press **+** (1), **Photos** (2) and the photo. Paste the question, add the brand, press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Ask about your machine
+  - title: Ask about your machine or part
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a close photo of the error code or the label. Never repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photo Library** (2), choose the photo, paste the question, add the brand, then press the arrow.
+    there: There, press **+** (1), **Photo Library** (2) and the photo. Paste the question, add the brand, press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

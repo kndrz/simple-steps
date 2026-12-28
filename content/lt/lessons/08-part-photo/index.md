@@ -35,6 +35,9 @@ uses: [take-photo, ask-ai]
 #   (https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e20-e21-or-c2-emits-2-beeps-or-2-flashes).
 # - 2026-12-24, trimmed (See, Do, Your own, Test): 5 steps → 2. Step 2 is lesson 12's photo Do block (the photo
 #   is taken first, lesson 24). "Add the maker" does not fit in there: (140 letters): it is in the text.
+# - 2026-12-28, walked as a newcomer: "add the maker" stood in the text, before there was a question to add it to;
+#   it is in line 3 now, after "paste the question" (as in the English), and the text fits above Copy. The maker's
+#   E20 page was read again that day: unable to drain in time; clean the filter, check the hose for kinks.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 short:
   - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lipduką su modeliu ir numeriais.
@@ -72,27 +75,27 @@ steps:
             3. Patikrinkite, ar neužlenkta išleidimo žarna.
 
             Jeigu E20 išlieka, reikalingas meistras.
-  - title: Paklauskite apie daiktą
+  - title: Paklauskite apie savo prietaisą ar detalę
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
+      Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Dujų ir elektros patys netaisykite.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir nuotrauką. Įklijuokite klausimą, prirašykite gamintoją ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
-  - title: Paklauskite apie daiktą
+  - title: Paklauskite apie savo prietaisą ar detalę
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Prirašykite ir gamintoją. Dujų ir elektros netaisykite patys.
+      Iš arti nufotografuokite klaidos kodą ar lipduką su numeriais. Dujų ir elektros patys netaisykite.
     prompt: Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir nuotrauką. Įklijuokite klausimą, prirašykite gamintoją ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
