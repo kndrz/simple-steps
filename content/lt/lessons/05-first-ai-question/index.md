@@ -29,7 +29,6 @@ practiceFirst: true
 level: start
 ai-stage: ask
 teaches: [ask-ai]
-uses: [type-text]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais.
