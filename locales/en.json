@@ -39,8 +39,8 @@
     "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
     "start": "Start here",
     "featured": "Or go straight to: {title}",
-    "startHint": "First, choose what you want to do.",
-    "startTry": "Start here: try it",
+    "startTry": "Start the first task",
+    "welcomeHint": "First half a minute about the site, then your first task.",
     "tryHint": "Your first task: {title}.",
     "allLessons": "See all lessons",
     "noAccount": "No account and no password.",
@@ -65,6 +65,24 @@
     },
     "lesson": "Lesson: {title}",
     "where": "Not sure? Answer a few questions"
+  },
+  "welcome": {
+    "title": "What this is and how you'll learn",
+    "lead": "Half a minute of reading. Then your first task.",
+    "whatTitle": "What it is",
+    "what": "Free lessons on using a phone, a computer and artificial intelligence (AI). In plain words, with no ads and no account.",
+    "whyTitle": "Why",
+    "why": "Messages, banking, the doctor, forms: more and more everyday things happen on a screen. That takes no special talent, just a few skills. You can learn them here, on your own and at your own pace.",
+    "learnTitle": "What you'll learn",
+    "learn": "From the first steps (typing a message, taking a photo, making a call) to email, spotting scams and AI. Lessons so far:\u00a0{n}.",
+    "howTitle": "How it works",
+    "how": {
+      "one": "One lesson, one task. The short version first, then one step at a time.",
+      "tryIt": "On practice screens, press anything: they are only samples, and nothing is sent.",
+      "saved": "The site remembers where you stopped. That stays on this device.",
+      "stuck": "Not sure what to do? Every step has a “{stuck}” key at the top."
+    },
+    "choose": "Or choose where to start"
   },
   "lessons": {
     "title": "Lessons",

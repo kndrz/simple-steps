@@ -1,0 +1,81 @@
+---
+/**
+ * "Before you start" (docs/DESIGN.md, "Welcome"; decision 013): what "Start here" on home opens for a
+ * newcomer. Half a minute of reading on one screen: what the site is, why it exists, what one learns
+ * here and how a lesson works (one task, the short version first, practice screens send nothing,
+ * progress kept on the device, "Stuck?" on every step). Then one amber key to the first task: step 1
+ * of the lesson site.config.yaml › start.first names (src/lib/start.ts), so the first right answer
+ * still comes after two presses (tests/e2e/first-win.spec.ts). Without such a lesson the key opens
+ * the start question, else the first lesson. All words from locales/<lang>.json › welcome.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Base from '../../layouts/Base.astro';
+import { loadConfig } from '../../lib/config';
+import { fill, lessonsFor, startLessonsFor } from '../../lib/content';
+import { makeT } from '../../lib/i18n';
+import { localePaths } from '../../lib/paths';
+import { firstTry, hasStartQuestion } from '../../lib/start';
+import { langOf, localeHref } from '../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const config = loadConfig();
+const t = makeT(lang);
+const lessons = await lessonsFor(lang);
+const first = lessons[0];
+const question = hasStartQuestion(config.start);
+const tryFirst = firstTry(config.start, await startLessonsFor(lang), lang)?.localized;
+const lessonsHref = localeHref(lang, 'lessons');
+const goHref = tryFirst
+  ? localeHref(lang, 'lessons', tryFirst.slug, 1)
+  : question
+    ? localeHref(lang, 'start')
+    : first
+      ? localeHref(lang, 'lessons', first.slug)
+      : lessonsHref;
+// "Your first task: <title>", the title marked when it is in another language (not translated yet).
+const [tryBefore, tryAfter] = t('home.tryHint', { title: '\u0000' }).split('\u0000');
+const how = ['one', 'tryIt', 'saved', 'stuck'].map((k) => t(`welcome.how.${k}`, { stuck: t('help.open') }));
+---
+<Base lang={lang} title={t('welcome.title')} description={t('welcome.lead')}>
+  <div class="welcome measure" data-welcome>
+    <h1>{t('welcome.title')}</h1>
+    <p class="lead">{t('welcome.lead')}</p>
+
+    <h2>{t('welcome.whatTitle')}</h2>
+    <p>{t('welcome.what')}</p>
+
+    <h2>{t('welcome.whyTitle')}</h2>
+    <p>{t('welcome.why')}</p>
+
+    <h2>{t('welcome.learnTitle')}</h2>
+    <p>{t('welcome.learn', { n: lessons.filter((l) => !l.data.draft).length })}</p>
+
+    <h2>{t('welcome.howTitle')}</h2>
+    <ul class="welcome-how">
+      {how.map((line) => <li>{line}</li>)}
+    </ul>
+
+    <p class="home-start">
+      <a class="button button-giant" href={goHref} data-welcome-go>
+        {tryFirst ? t('home.startTry') : t('home.start')}
+        <ArrowRight class="icon icon-dir" />
+      </a>
+    </p>
+    {
+      tryFirst && (
+        <p class="hint" data-welcome-hint>
+          {tryBefore}<span lang={tryFirst.fallback ? tryFirst.lang : undefined}>{fill(tryFirst.data.title, tryFirst.lang, tryFirst.source)}</span>{tryAfter}
+        </p>
+      )
+    }
+    {
+      question && tryFirst && (
+        <p>
+          <a href={localeHref(lang, 'start')} data-welcome-choose>{t('welcome.choose')}</a>
+        </p>
+      )
+    }
+  </div>
+</Base>

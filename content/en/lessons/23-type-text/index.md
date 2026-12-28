@@ -45,7 +45,7 @@ explain:
 steps:
   - title: Practise in a messages app
     kind: do
-    text: Answer Ana, fix a mistake and send. The app here is only a sample – the message goes to nobody.
+    text: This is a practice chat with your friend Ana, who is inviting you over on Saturday. Answer her, fix a mistake and send. The message goes to nobody.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
@@ -84,7 +84,7 @@ steps:
     away: none
     field: Your reply
     text: |
-      Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
+      Your friend Ana asks: “Are you coming over on Saturday?” Write her a reply in the box below.
     image:
       src: media/shared/basics/type-box.svg
       alt: A messages app on a phone. The box with a blinking line is circled. The keyboard is open under it.
@@ -95,7 +95,7 @@ steps:
     away: none
     field: Your reply
     text: |
-      Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
+      Your friend Ana asks: “Are you coming over on Saturday?” Write her a reply in the box below.
     image:
       src: media/shared/basics/computer-type.svg
       alt: A window on a computer. Three typed lines with a blinking line are circled.
