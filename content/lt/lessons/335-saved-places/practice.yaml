@@ -12,7 +12,7 @@ check:
         why: Galima, bet nuotrauka kelio neparodys. Išsaugota vieta patogesnė.
   - question: Kur rasti išsaugotas vietas?
     answers:
-      - text: Telefono nuotraukose, tarp ekrano nuotraukų.
+      - text: Telefono nuotraukose, tarp ekrano kopijų.
         why: Ne. Jos lieka žemėlapių programėlėje.
       - text: Žemėlapių programėlėje, apačioje paspaudus „Jūs“.
         right: true
@@ -24,7 +24,7 @@ check:
       - text: Nepaspaudžiau „Atlikta“.
         right: true
         why: Teisingai. „Android“ telefone pasirinkus sąrašą, dar reikia paspausti „Atlikta“.
-      - text: Neperkroviau telefono.
-        why: Perkrauti nereikia. Užtenka paspausti „Atlikta“.
+      - text: Nepaleidau telefono iš naujo.
+        why: Paleisti iš naujo nereikia. Užtenka paspausti „Atlikta“.
       - text: Neįjungiau „Wi-Fi“.
         why: Tai nesusiję. Išsaugant reikia paspausti „Atlikta“.

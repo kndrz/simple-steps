@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 331 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Sukūrėte prieigos raktą. Kas nutiks kitą kartą jungiantis prie „Google“ paskyros?
+  - question: Sukūrėte prieigos raktą. Kas nutiks kitą kartą prisijungiant prie „Google“ paskyros?
     answers:
       - text: Telefonas paprašys piršto atspaudo, veido ar PIN kodo.
         right: true
@@ -10,7 +10,7 @@ check:
         why: Ne. Užteks atrakinti telefoną.
       - text: Ateis laiškas su nuoroda prisijungti.
         why: Ne. Prisijungsite telefono užraktu.
-  - question: Atėjo laiškas su nuoroda. Puslapis su „Google“ ženklu prašo slaptažodžio, nors visada prisijungiate piršto atspaudu. Ką darote?
+  - question: Atėjo laiškas su nuoroda. Puslapyje su „Google“ ženklu prašoma slaptažodžio, nors visada prisijungiate piršto atspaudu. Ką darote?
     answers:
       - text: Įrašau slaptažodį – juk „Google“ ženklas.
         why: Netikri puslapiai kopijuoja ženklus. Taip slaptažodį ir išvilioja.

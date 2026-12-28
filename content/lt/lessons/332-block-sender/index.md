@@ -22,7 +22,7 @@ teaches: [block-sender]
 skills: {block-sender: Užblokuoti el. laiškų siuntėją}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite laišką nuo to žmogaus.
+  - Atidarykite to žmogaus laišką.
   - Šalia atsakymo rodyklės paspauskite tris taškus.
   - Pasirinkite **Blokuoti** su siuntėjo vardu.
   - Būsimi jo laiškai keliaus į aplanką „Šlamštas“.
@@ -41,7 +41,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Programėlėje „Gmail“ atidarykite laišką nuo to žmogaus. Šalia atsakymo rodyklės paspauskite tris taškus (1), tada **Blokuoti** (2).
+    text: Programėlėje „Gmail“ atidarykite to žmogaus laišką. Šalia atsakymo rodyklės paspauskite tris taškus (1), tada **Blokuoti** (2).
     image:
       src: media/shared/blocksender/phone.svg
       alt: 'Du telefonai. Kairėje – atidarytas laiškas, 1 – apibrėžti trys taškai šalia atsakymo rodyklės. Dešinėje – meniu, 2 – apibrėžta eilutė su perbraukto apskritimo ženklu.'
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com/, label: mail.google.com, name: Gmail}
-    text: Atsidarys „Gmail“. Atidarykite laišką nuo to žmogaus.
+    text: Atsidarys „Gmail“. Atidarykite to žmogaus laišką.
     there: Šalia atsakymo rodyklės spustelėkite tris taškus (1), tada **Blokuoti** (2).
     image:
       src: media/shared/blocksender/computer.svg

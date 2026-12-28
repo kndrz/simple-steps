@@ -22,7 +22,7 @@ level: advanced
 ai-stage: ask
 teaches: [ai-transcribe]
 uses: [take-photo, ai-photo]
-skills: {ai-transcribe: Perrašyti ranka rašytą tekstą su DI}
+skills: {ai-transcribe: Perrašyti ranka rašytą tekstą padedant DI}
 platforms: [android, iphone]
 short:
   - Nufotografuokite lapą iš arti, prie šviesos, kad tilptų visas tekstas.

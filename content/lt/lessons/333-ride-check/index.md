@@ -49,7 +49,7 @@ steps:
   - title: Palyginkite ir paklauskite
     kind: do
     away: true
-    text: Palyginkite numerį ant automobilio (1) su numeriu programėlėje (2). Paklauskite „Kokiu vardu užsakyta?“ – vairuotojas turi pasakyti jūsų vardą.
+    text: 'Palyginkite numerį ant automobilio (1) su numeriu programėlėje (2). Paklauskite: „Kokiu vardu užsakyta?“ – vairuotojas turi pasakyti jūsų vardą.'
     image:
       src: media/shared/ridecheck/plate.svg
       alt: 'Kairėje – automobilio galas, 1 – apibrėžtas numeris. Dešinėje – telefonas, 2 – apibrėžtas toks pat numeris.'

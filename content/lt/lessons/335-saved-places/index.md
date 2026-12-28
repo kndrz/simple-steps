@@ -36,7 +36,7 @@ steps:
         why: Galima, bet lapelis pasimes, o kelio vis tiek reikės ieškoti.
         good: false
       - text: Išsaugoti vietą žemėlapyje
-        why: Tinka. Vieta liks sąraše, o kelias – vienu paspaudimu.
+        why: Tinka. Vieta liks sąraše, o kelią rasite vienu paspaudimu.
         good: true
   - title: Suraskite vietą
     kind: do
@@ -72,6 +72,6 @@ steps:
       alt: 'Telefonas su žemėlapio programėle. 1 – apačioje apibrėžtas skirtukas su žymelės ženklu. 2 – apibrėžta antra sąrašų eilutė.'
       marked: [Jūs]
 ---
-Išsaugotos vietos rodomos ir žemėlapyje, mažais ženklais. Paspauskite vietą sąraše – ir iškart galėsite rasti kelią.
+Išsaugotos vietos rodomos ir žemėlapyje, mažais ženklais. Paspauskite vietos pavadinimą sąraše – ir iškart galėsite rasti kelią.
 
 Kaip nueiti ar nuvažiuoti į išsaugotą vietą, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).

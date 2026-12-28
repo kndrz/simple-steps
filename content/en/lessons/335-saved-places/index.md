@@ -12,7 +12,7 @@ status: published
 order: 604
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "ddfa24823129", practice: "24d126346b9a"}
+translatedFrom: {lang: lt, source: "81a8a912d49f", practice: "7882f9e9c92e"}
 title: A place you want to visit? Save it in the map
 summary: A friend mentioned a café, and a week later the name is gone? Save the place in Google Maps, and it stays in a list.
 minutes: 3
