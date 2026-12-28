@@ -7,8 +7,8 @@ check:
         why: Teisingai. „Word“ kas kelias minutes kopiją išsaugo pats.
       - text: Rašau visą laišką iš naujo, nuo pirmos eilutės.
         why: Dar ne. Pirmiausia paieškokite kopijos – gal ji išliko.
-      - text: Ieškau laiško kompiuterio šiukšlinėje.
-        why: Ne. Neišsaugotas dokumentas į šiukšlinę nepatenka.
+      - text: Ieškau laiško kompiuterio šiukšliadėžėje.
+        why: Ne. Neišsaugotas dokumentas į šiukšliadėžę nepatenka.
   - question: „Word“ kairėje rodo dvi išsaugotas kopijas – 10:15 ir 10:40. Kurią atidarote?
     answers:
       - text: Tą, kurios laikas 10:40.
