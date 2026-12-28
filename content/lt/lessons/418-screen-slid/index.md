@@ -67,6 +67,7 @@ steps:
       src: media/shared/reach/settings-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
       marked: [Lietimas, Pasiekiamumas]
+    tip: Nerandate eilutės „Lietimas“? Slinkite sąrašu žemyn – ji gali vadintis „Palietimas“.
   - title: Kad neįsijungtų vėl
     kind: do
     away: true

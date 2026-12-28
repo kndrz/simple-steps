@@ -16,7 +16,7 @@
 id: 418-screen-slid
 status: published
 unverified: "the Google help doesn't say how to bring the picture back on Android; the Samsung names weren't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "dfaf0b1c4b13", practice: "22a8b81a1fef"}
+translatedFrom: {lang: lt, source: "69cde058c2c8", practice: "22a8b81a1fef"}
 order: 687
 group: device
 reviewed: 2026-12-28
@@ -67,6 +67,7 @@ steps:
       src: media/shared/reach/settings-iphone.svg
       alt: 'Two phones. 1: in the list, a line with a hand sign is ringed. 2: on the next screen, a line with a switch that is on is ringed.'
       marked: [Touch, Reachability]
+    tip: Can't find “Touch”? Scroll down the list.
   - title: So that it doesn't come back
     kind: do
     away: true
