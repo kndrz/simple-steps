@@ -1,0 +1,33 @@
+# Check yourself for lesson 499 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Every morning, when you start Chrome, a lottery site opens. Where do you change that?
+    answers:
+      - text: In Settings, under “On startup”.
+        right: true
+        why: Right. That's where you choose what Chrome opens at start.
+      - text: On that lottery site.
+        why: No. A site can't change your browser's settings; a program did.
+      - text: In the computer's sound settings.
+        why: No. It's a browser setting.
+  - question: Which choice do you pick so that only a new tab opens at start?
+    image:
+      src: media/shared/chromestart/specific-page.svg
+      alt: 'Browser settings on a computer with three round choices. The third one is selected.'
+    answers:
+      - text: “Open a specific page or set of pages”.
+        why: That's exactly how the strange page opens. Pick the first one.
+      - text: “Open the new tab page”.
+        right: true
+        why: Right. Only a new tab opens at start.
+      - text: None. I'll close the page every time.
+        why: The page will be back every morning. Better pick the first one.
+  - question: You changed the setting, but under it, it says an extension controls it. What do you do?
+    answers:
+      - text: Nothing; maybe it will pass.
+        why: It won't. While the extension is there, the page comes back.
+      - text: I remove that extension.
+        right: true
+        why: Right. Then the changed setting stays.
+      - text: I restart the computer.
+        why: That won't help. The extension stays and changes the setting again.
