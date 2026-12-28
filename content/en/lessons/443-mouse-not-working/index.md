@@ -19,7 +19,7 @@ status: published
 order: 712
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1e00e855473e", practice: "08f1f9f92de0"}
+translatedFrom: {lang: lt, source: "efb3ab563d09", practice: "b5fe66de075e"}
 title: A wireless mouse stopped working? Check the switch, the batteries and the receiver
 summary: The pointer on the screen won't move, however you move the mouse? Usually the batteries are flat, the switch under the mouse is off or the receiver is loose. Check all three; you often don't need a new mouse.
 minutes: 3

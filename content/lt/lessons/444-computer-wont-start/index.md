@@ -19,7 +19,7 @@ order: 713
 group: device
 reviewed: 2026-12-28
 title: Kompiuteris neįsijungia? Patikrinkite kroviklį ir palaikykite mygtuką
-summary: Paspaudus mygtuką, ekranas lieka juodas? Dažniausiai išsikrovė akumuliatorius arba kompiuteris užstrigo. Prijunkite kroviklį, palaukite ir palaikykite įjungimo mygtuką apie 10 sekundžių.
+summary: Paspaudus mygtuką, ekranas lieka juodas? Dažniausiai išsikrovė akumuliatorius arba kompiuteris užstrigo. Prijunkite kroviklį, palaukite ir palaikykite nuspaudę įjungimo mygtuką apie 10 sekundžių.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,8 +29,8 @@ platforms: [windows, mac, chromebook]
 short:
   - Patikrinkite, ar kroviklis tvirtai įkištas į kompiuterį ir į veikiantį lizdą.
   - Kompiuteris ilgai gulėjo nenaudojamas? Palaukite 15 minučių, kol akumuliatorius prisikraus.
-  - Palaikykite įjungimo mygtuką apie 10 sekundžių, atleiskite ir paspauskite dar kartą.
-  - Ištraukite USB atmintines ir kitus laidus, tada bandykite vėl.
+  - Palaikykite nuspaudę įjungimo mygtuką apie 10 sekundžių, atleiskite ir paspauskite dar kartą.
+  - Ištraukite kitus laidus ir USB atmintines, tada bandykite vėl.
   - Nepadėjo? Neškite kompiuterį į taisyklą ir pasakykite, ką jau bandėte.
 steps:
   - title: Ką darote?
@@ -55,22 +55,22 @@ steps:
   - title: Palaikykite mygtuką
     kind: do
     away: none
-    text: Palaikykite įjungimo mygtuką (1) apie 10 sekundžių ir atleiskite. Tada paspauskite jį vieną kartą įprastai.
+    text: Palaikykite nuspaudę įjungimo mygtuką (1) apie 10 sekundžių. Atleiskite jį, tada paspauskite vieną kartą įprastai.
     image:
       src: media/shared/nopower/hold.svg
       alt: 'Nešiojamojo kompiuterio klaviatūra. 1 – apibrėžtas mygtukas viršuje dešinėje, ant jo pirštas; šalia laikrodis.'
-    tip: „Mac“ nešiojamajame kompiuteryje palaikykite „Touch ID“ mygtuką klaviatūros viršuje dešinėje.
+    tip: „Mac“ nešiojamajame kompiuteryje palaikykite nuspaudę „Touch ID“ mygtuką klaviatūros viršuje dešinėje.
   - title: Atjunkite priedus
     kind: do
     away: none
-    text: Ištraukite USB atmintines, spausdintuvo ir kitus laidus (1) – palikite tik kroviklį. Tada vėl palaikykite įjungimo mygtuką.
+    text: Ištraukite USB atmintines, spausdintuvo ir kitus laidus (1) – palikite tik kroviklį. Tada vėl palaikykite nuspaudę įjungimo mygtuką.
     image:
       src: media/shared/nopower/unplug.svg
       alt: 'Nešiojamasis kompiuteris. 1 – apibrėžti iš šono ištraukiami USB atmintinė ir laidas, rodyklės nuo kompiuterio.'
   - title: Vis tiek tamsu?
     kind: read
     text: |
-      Girdite ventiliatorių, bet ekranas juodas? Pabandykite padidinti ekrano ryškumą klaviatūra. Jei nepadėjo nė vienas žingsnis, neškite kompiuterį į taisyklą ir pasakykite, ką jau bandėte.
+      Girdite ventiliatorių, bet ekranas juodas? Pabandykite padidinti ekrano ryškumą klaviatūros klavišu. Jei nepadėjo nė vienas žingsnis, neškite kompiuterį į taisyklą ir pasakykite, ką jau bandėte.
 ---
 Kompiuteris įsijungia, bet užstringa? Kaip jį tvarkingai paleisti iš naujo, rodo pamoka [„Tvarkingai paleiskite kompiuterį iš naujo“](lesson:125-restart-computer).
 

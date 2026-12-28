@@ -30,7 +30,7 @@ uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pranešimas iš siuntėjo „Mail Delivery Subsystem“ reiškia, kad jūsų laiškas gavėjo nepasiekė.
-  - Pranešime patikrinkite adresą, kuriuo siuntėte – ar nėra praleistos raidės, taško ar tarpo.
+  - Pranešime patikrinkite adresą, kuriuo siuntėte – ar nėra praleistos raidės, nereikalingo taško ar tarpo.
   - Parašykite laišką dar kartą ir eilutėje „Kam“ įrašykite pataisytą adresą.
   - Adresas teisingas? Paskambinkite žmogui ir paklauskite, ar jo adresas nepasikeitė.
 steps:

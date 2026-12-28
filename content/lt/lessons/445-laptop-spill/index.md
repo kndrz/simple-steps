@@ -18,7 +18,7 @@ status: published
 order: 714
 group: device
 reviewed: 2026-12-28
-title: Užliejote nešiojamąjį kompiuterį? Iškart atjunkite kroviklį ir išjunkite
+title: Užliejote nešiojamąjį kompiuterį? Iškart atjunkite kroviklį ir išjunkite kompiuterį
 summary: Kava ar vanduo ant klaviatūros? Svarbiausia pirmoji minutė – atjunkite kroviklį, išjunkite kompiuterį ir nušluostykite. Neįjunkite, kol visiškai neišdžius.
 minutes: 2
 recipe: how-to
@@ -27,7 +27,7 @@ teaches: [laptop-spill]
 skills: {laptop-spill: Išgelbėti aplietą kompiuterį}
 platforms: [windows, mac, chromebook]
 short:
-  - Iškart ištraukite kroviklį ir palaikykite įjungimo mygtuką, kol kompiuteris išsijungs.
+  - Iškart ištraukite kroviklį ir palaikykite nuspaudę įjungimo mygtuką, kol kompiuteris išsijungs.
   - Ištraukite visus kitus laidus ir USB atmintines.
   - Sausa šluoste nušluostykite skystį ir palikite kompiuterį atidarytą džiūti.
   - Neįjunkite jo, kol visiškai neišdžius.
@@ -41,13 +41,13 @@ steps:
       - text: Baigiu darbą – kompiuteris juk veikia
         why: Ne. Įjungtame kompiuteryje skystis gali sugadinti detales.
         good: false
-      - text: Iškart atjungiu kroviklį ir išjungiu
+      - text: Iškart atjungiu kroviklį ir išjungiu kompiuterį
         why: Tinka. Kuo greičiau, tuo mažiau žalos.
         good: true
   - title: Atjunkite ir išjunkite
     kind: do
     away: none
-    text: Ištraukite kroviklį (1). Palaikykite įjungimo mygtuką (2), kol ekranas užges. Neišsaugotas darbas gali dingti – kompiuteris svarbiau.
+    text: Ištraukite kroviklį (1). Palaikykite nuspaudę įjungimo mygtuką (2), kol ekranas užges. Neišsaugotas darbas gali dingti – kompiuteris svarbesnis.
     image:
       src: media/shared/spill/off.svg
       alt: 'Nešiojamasis kompiuteris, ant klaviatūros lašai, šalia apvirtęs puodelis. 1 – apibrėžtas iš šono ištraukiamas kroviklio laidas. 2 – apibrėžtas mygtukas viršuje dešinėje, ant jo pirštas.'

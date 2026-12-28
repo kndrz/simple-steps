@@ -4,7 +4,7 @@ check:
     answers:
       - text: Laiškas gavėjo nepasiekė.
         right: true
-        why: Teisingai. Patikrinkite adresą ir išsiųskite dar kartą.
+        why: Teisingai. Patikrinkite adresą ir išsiųskite laišką dar kartą.
       - text: Gavėjas laišką jau perskaitė.
         why: Ne. Toks pranešimas ateina, kai laiškas nepristatytas.
       - text: Laiškas bus pristatytas rytoj.
@@ -25,5 +25,5 @@ check:
         why: Teisingai. Gal jis adresą pakeitė.
       - text: Siunčiu tą patį laišką kas valandą.
         why: Ne. Laiškas grįš kiekvieną kartą.
-      - text: Laukiu – gal jis vis tiek ateis.
+      - text: Laukiu – gal jis vis tiek nueis.
         why: Ne. Grįžęs laiškas pats nebenueis.

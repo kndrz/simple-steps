@@ -18,7 +18,7 @@ status: published
 order: 713
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "8e2adb9315bb", practice: "721860c9f1e9"}
+translatedFrom: {lang: lt, source: "8dfa5dc6bac2", practice: "55a026ae448b"}
 title: The computer won't turn on? Check the charger and hold the button
 summary: You press the button, and the screen stays black? Usually the battery is empty or the computer is stuck. Plug in the charger, wait, and hold the power button for about 10 seconds.
 minutes: 3

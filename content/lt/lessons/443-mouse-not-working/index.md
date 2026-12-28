@@ -57,7 +57,7 @@ steps:
   - title: Pakeiskite baterijas
     kind: do
     away: none
-    text: Atidarykite pelės dangtelį ir įdėkite naujas baterijas (1) – pliusu į tą pusę, kur nupieštas pliusas. Pelė kraunama? Prijunkite jos laidą ir palaukite kelias minutes.
+    text: Atidarykite pelės dangtelį ir įdėkite naujas baterijas (1) – pliusu į tą pusę, kur nupieštas pliusas. Pelė įkraunama? Prijunkite jos laidą ir palaukite kelias minutes.
     image:
       src: media/shared/mouse/battery.svg
       alt: 'Pelė nuimtu dangteliu. 1 – apibrėžta įdedama baterija, ant jos galo pliuso ženklas.'
@@ -73,7 +73,7 @@ steps:
     kind: read
     text: |
       Pelė be imtuvo, su „Bluetooth“? Susiekite ją su kompiuteriu iš naujo, kaip ausines. Nepadėjo? Išbandykite pelę su kitu kompiuteriu – gal ji sugedo.
-    tip: Žymeklis trūkčioja? Nuvalykite pelės apačią ir padėkite ją ant kilimėlio ar popieriaus lapo.
+    tip: Žymeklis trūkčioja? Nuvalykite pelės apačią ir padėkite pelę ant kilimėlio ar popieriaus lapo.
 ---
 Kaip naudotis pele ir jutikliniu pultu, rodo pamoka [„Naudokitės pele ir jutikliniu pultu“](lesson:169-mouse-touchpad). „Bluetooth“ pelė susiejama taip pat kaip ausinės – kaip, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).
 

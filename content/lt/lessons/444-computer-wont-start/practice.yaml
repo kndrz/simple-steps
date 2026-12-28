@@ -11,7 +11,7 @@ check:
         why: Ne. Failai dėl to nedingsta.
   - question: Prijungėte kroviklį, lemputė dega, bet kompiuteris vis tiek neįsijungia. Ką darote toliau?
     answers:
-      - text: Palaikau įjungimo mygtuką apie 10 sekundžių.
+      - text: Palaikau nuspaustą įjungimo mygtuką apie 10 sekundžių.
         right: true
         why: Teisingai. Tada paspauskite jį vieną kartą įprastai.
       - text: Ištraukiu kroviklį ir laukiu savaitę.

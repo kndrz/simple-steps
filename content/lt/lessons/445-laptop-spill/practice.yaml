@@ -13,7 +13,7 @@ check:
     answers:
       - text: Kai visiškai išdžius.
         right: true
-        why: Teisingai. Geriau palaukti ilgiau nei per trumpai.
+        why: Teisingai. Geriau palaukti per ilgai nei per trumpai.
       - text: Po penkių minučių.
         why: Per anksti. Viduje gali likti skysčio.
       - text: Tuoj pat – reikia patikrinti, ar veikia.
