@@ -15,7 +15,7 @@
 #   explanation drawing explain/mirror.svg; the only lettering is the number 123.
 id: 505-mirror-video
 status: published
-translatedFrom: {lang: lt, source: "c41a49c7f0d7", practice: "31d4e9de9f27"}
+translatedFrom: {lang: lt, source: "ba0d72df8312", practice: "31d4e9de9f27"}
 unverified: "the help of Google Meet, WhatsApp, Viber and Messenger says nothing on the mirrored picture: only Microsoft Teams' and Webex's help was checked"
 order: 774
 group: talk

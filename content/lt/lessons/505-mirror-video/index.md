@@ -69,7 +69,7 @@ steps:
     away: none
     only: [windows, mac, chromebook]
     text: |
-      Laikykite lapą taip, kaip jį skaitote, arti kameros, kol jis užpildys mažą jūsų vaizdą (1). Tada paklauskite: „Ar įskaitote?“
+      Laikykite lapą taip, kaip jį skaitote, ir taip arti kameros, kad jis užpildytų mažą jūsų vaizdą (1). Tada paklauskite: „Ar įskaitote?“
     image:
       src: media/shared/mirror/hold-computer.svg
       alt: 'Nešiojamasis kompiuteris, ekrane – vaizdo skambutis. 1 – apibrėžtas mažas jūsų vaizdas. Dešinėje padidinta: lapas arti kameros užpildo beveik visą vaizdą, skaičiai 123 atrodo atvirkščiai.'
@@ -79,7 +79,7 @@ steps:
     away: none
     only: [android, iphone]
     text: |
-      Laikykite lapą taip, kaip jį skaitote, arti kameros, kol jis užpildys mažą jūsų vaizdą (1). Tada paklauskite: „Ar įskaitote?“
+      Laikykite lapą taip, kaip jį skaitote, ir taip arti kameros, kad jis užpildytų mažą jūsų vaizdą (1). Tada paklauskite: „Ar įskaitote?“
     image:
       src: media/shared/mirror/hold-phone.svg
       alt: 'Telefonas per vaizdo skambutį, visame ekrane – kitas žmogus. 1 – apibrėžtas mažas jūsų vaizdas viršuje dešinėje. Dešinėje padidinta: jūs laikote lapą, skaičiai 123 atrodo atvirkščiai.'

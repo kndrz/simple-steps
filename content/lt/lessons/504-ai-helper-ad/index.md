@@ -17,7 +17,7 @@ order: 773
 group: work
 reviewed: 2026-12-28
 title: Reikia pagalbininko? DI parašys darbo skelbimą
-summary: Ieškote žmogaus sezonui ar vienam darbui? Parašykite, ką reikės daryti, kada, kur ir už kiek, o DI sudės tai į trumpą skelbimą. Prašykite įgūdžių, ne amžiaus.
+summary: Ieškote žmogaus sezonui ar vienam darbui? Parašykite, ką reikės daryti, kada, kur ir už kiek, o DI sudės tai į trumpą skelbimą. Nurodykite, kokių įgūdžių reikia, o ne amžių.
 minutes: 5
 recipe: how-to
 level: confident
@@ -29,7 +29,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Parašyk trumpą darbo skelbimą, nieko nepridėk.“ Po prašymu – darbas, laikas, vieta, reikalingi įgūdžiai ir užmokestis.'
-  - Prašykite įgūdžių, ne amžiaus ar lyties – to skelbime rašyti negalima.
+  - Nurodykite, kokių įgūdžių reikia, o ne amžių ar lytį – jų skelbime nurodyti negalima.
   - Telefono numerį įrašykite patys, kai skelbimą nukopijuosite.
 open: https://chatgpt.com
 steps:

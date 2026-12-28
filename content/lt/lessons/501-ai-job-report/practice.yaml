@@ -19,7 +19,7 @@ check:
       - text: Kliento vardo ir adreso.
         right: true
         why: Juos įrašysite patys, kai ataskaita bus parašyta.
-  - question: DI parašė ilgą ataskaitą, pilną meistrų žodžių. Ką darote?
+  - question: DI parašė ilgą ataskaitą, pilną techninių žodžių. Ką darote?
     answers:
       - text: Parašau DI „Trumpiau ir paprasčiau“.
         right: true

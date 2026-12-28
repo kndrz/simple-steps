@@ -78,7 +78,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite sužinoti daugiau? Parašykite „Kodėl GPM kas mėnesį vis kitoks?“.
+    tip: Norite sužinoti daugiau? Parašykite „Kodėl GPM kas mėnesį vis kitoks?“
   - title: Patikrinkite ir pataisykite
     kind: do
     only: [windows, mac, chromebook]
@@ -87,7 +87,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite sužinoti daugiau? Parašykite „Kodėl GPM kas mėnesį vis kitoks?“.
+    tip: Norite sužinoti daugiau? Parašykite „Kodėl GPM kas mėnesį vis kitoks?“
   - title: Dabar – jūsų algalapis
     kind: do
     sensitive: true

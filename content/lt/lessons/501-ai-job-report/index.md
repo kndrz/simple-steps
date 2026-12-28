@@ -39,7 +39,7 @@ steps:
         why: Klientas nežinos, kas daryta ir ką stebėti.
         good: false
       - text: '„Pakeistas C16 automatinis jungiklis, sumontuoti du nauji lizdai su įžeminimu, išmatuota izoliacijos varža.“'
-        why: Per daug meistrų žodžių, o ką stebėti – neparašyta.
+        why: Per daug techninių žodžių, o ką stebėti – neparašyta.
         good: false
   - title: Išbandykite mūsų pavyzdį
     kind: do
@@ -113,4 +113,4 @@ steps:
 ---
 Kainos pasiūlymą prieš darbą DI taip pat parašys iš užrašų – tai rodo pamoka [„Kainos pasiūlymas iš jūsų užrašų“](lesson:09-quote-invoice).
 
-Klientas vis dar nesumokėjo? Priminimą DI taip pat parašys – tai rodo pamoka [„Klientas nesumokėjo? DI parašys mandagų priminimą“](lesson:270-payment-reminder).
+Klientas vis dar nesumokėjo? Mandagų priminimą parašyti padės pamoka [„Klientas nesumokėjo? DI parašys mandagų priminimą“](lesson:270-payment-reminder).

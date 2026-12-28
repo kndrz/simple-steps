@@ -25,6 +25,6 @@ check:
         why: Atsakymas turi tikti klausimui.
       - text: Neatsakau.
         why: Klientas lauks ir gali nueiti kitur.
-      - text: Atsakau ir atsakymą pridedu į užrašą.
+      - text: Atsakau ir atsakymą įrašau į užrašą.
         right: true
         why: Kitą kartą atsakymas jau bus paruoštas.
