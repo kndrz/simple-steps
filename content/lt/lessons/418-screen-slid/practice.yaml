@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 418 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Telefono vaizdas staiga atrodo kaip dešinėje. Kas nutiko?
+    image:
+      src: media/shared/reach/slid.svg
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje – įprastas pagrindinis ekranas. Dešinėje – tas pats ekranas nusileidęs: viršutinė pusė tuščia, programėlės apačioje.'
+    answers:
+      - text: Įsijungė vienos rankos režimas.
+        right: true
+        why: Jis nuleidžia vaizdą, kad nykščiu pasiektumėte viršų.
+      - text: Sugedo ekrano viršus.
+        why: Ekranas sveikas – vaizdas tik laikinai nusileido.
+      - text: Telefonas kraunasi.
+        why: Krovimas vaizdo nenuleidžia – tai vienos rankos režimas.
+  - question: Vaizdas nusileido iki ekrano vidurio. Kaip greičiausiai jį grąžinti?
+    answers:
+      - text: Paspausti tuščią ekrano viršų.
+        right: true
+        why: Vaizdas iš karto grįš į vietą.
+      - text: Išjungti ir vėl įjungti telefoną.
+        why: Taip irgi grįš, bet tai užtruks – užtenka paspausti viršų.
+      - text: Nešti telefoną į taisyklą.
+        why: Taisyti nėra ko – tai telefono funkcija.
+  - question: „iPhone“ vaizdas vis nusileidžia, kai netyčia braukiate per ekrano apačią. Kurį jungiklį išjungiate?
+    answers:
+      - text: „Pasiekiamumas“.
+        right: true
+        why: Jis yra skiltyje „Prieinamumas“ › „Lietimas“.
+      - text: „Mastelio keitimas“.
+        why: Šis jungiklis didina ekraną, vaizdo jis nenuleidžia.
+      - text: „VoiceOver“.
+        why: Tai ekrano skaitytuvas, su nusileidusiu vaizdu jis nesusijęs.
