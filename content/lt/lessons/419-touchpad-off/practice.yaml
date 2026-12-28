@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 419 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Braukiate pirštu per jutiklinį pultą, o rodyklė nejuda. Klaviatūra veikia. Kas greičiausiai nutiko?
+    image:
+      src: media/shared/touchpadoff/frozen.svg
+      alt: 'Nešiojamasis kompiuteris su atidarytu langu ir pelės rodykle. Po juo – jutiklinis pultas su pirštu ant jo, bet rodyklė nejuda.'
+    answers:
+      - text: Pultas išjungtas.
+        right: true
+        why: Jį įjungsite klavišu arba parametruose.
+      - text: Kompiuteris užstrigo.
+        why: Užstrigęs kompiuteris nereaguotų ir į klaviatūrą.
+      - text: Sugedo pultas.
+        why: Pirmiausia patikrinkite, ar jis neišjungtas – dažniausiai taip ir būna.
+  - question: Paspaudėte klavišą su jutiklinio pulto ženklu, bet niekas nepasikeitė. Ką darote toliau?
+    answers:
+      - text: Laikau Fn ir spaudžiu jį dar kartą.
+        right: true
+        why: Kai kuriuose kompiuteriuose viršutinės eilės klavišai veikia tik kartu su Fn.
+      - text: Perkraunu kompiuterį dešimt kartų.
+        why: Perkrovimas pulto neįjungs, jei jis išjungtas.
+      - text: Spaudžiu tą klavišą be perstojo.
+        why: Kiekvienas paspaudimas pultą įjungia arba išjungia, todėl taip tik sumaišysite.
+  - question: Pultas veikia, bet vos prijungus pelę išsijungia. Kur tai pakeisite?
+    answers:
+      - text: „Windows“ parametruose.
+        right: true
+        why: Skiltyje „Jutiklinė dalis“, po jungikliu, yra langelis, kuris palieka pultą įjungtą ir su pele.
+      - text: Naršyklės nustatymuose.
+        why: Naršyklė pulto nevaldo – tai „Windows“ parametrai.
+      - text: Niekur – taip turi būti.
+        why: Galima pakeisti – „Jutiklinė dalis“ skiltyje.
