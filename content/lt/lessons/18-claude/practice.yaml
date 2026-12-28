@@ -10,7 +10,7 @@ check:
       - text: Spaudžiu ir žiūriu, kas bus.
         why: Galite ką nors netyčia įjungti ar užsisakyti. Pirma paklauskite DI.
       - text: Uždarau, reikia mokėti angliškai.
-        why: Nereikia. DI išvers kiekvieną mygtuką.
+        why: 'Anglų kalbos mokėti nereikia: DI išvers kiekvieną mygtuką.'
   - question: „Claude“ prašo telefono numerio kodui. Kieno numerį rašote?
     answers:
       - text: Savo.
