@@ -9,7 +9,7 @@ check:
         why: Ne. Pirmiausia pabandykite kitą lizdą.
       - text: Laukiu valandą, gal atsiras.
         why: Ne. Laukti neverta – įkiškite ją kitur.
-  - question: „Windows“ siūlo formatuoti atmintinę, kurioje – šeimos nuotraukos. Kurį mygtuką spustelite?
+  - question: „Windows“ siūlo formatuoti atmintinę, kurioje – šeimos nuotraukos. Kurį mygtuką spustelėsite?
     answers:
       - text: Mygtuką „Atšaukti“.
         right: true
