@@ -255,7 +255,10 @@ config, the folders, the lesson stamps and every tool use):
   still work: `src/pages/[legacy]/[...rest].astro` builds a forwarding page for every page of the
   default language (meta refresh + `rel=canonical` + `noindex`, and a tiny script that keeps
   `?query` and `#hash`, so old printed progress cards still restore). Hosts with a `_redirects`
-  file can add a real 301 too ([DEPLOY.md](DEPLOY.md#old-addresses)).
+  file can add a real 301 too ([DEPLOY.md](DEPLOY.md#old-addresses)). The same route forwards the
+  addresses of a lesson folded into another (`replaces:` on the lesson that took its place,
+  `foldedLessons()` in `src/lib/paths.ts`): every page of that lesson gets a twin under the old id,
+  in each language, that leads to its first page.
 
 ## Pages
 
