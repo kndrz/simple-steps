@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 381 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kolega, su kuriuo jau esate draugai, atsiuntė naują kvietimą draugauti. Ką darote?
+    answers:
+      - text: Patvirtinu – juk jį pažįstu.
+        why: Ne. Pirma įsitikinkite, kad kvietimą tikrai atsiuntė jis.
+      - text: Paklausiu jo telefonu ar senajame pokalbyje.
+        right: true
+        why: Teisingai. Tikrasis kolega atsakys, ar kūrė naują paskyrą.
+      - text: Patvirtinu ir paklausiu naujame pokalbyje.
+        why: Ne. Naujame pokalbyje atsakys tas, kas tą paskyrą sukūrė.
+  - question: „Draugė“ iš naujos paskyros prašo atsiųsti kodą, kurį ką tik gavote SMS žinute. Ką darote?
+    answers:
+      - text: Nusiunčiu – tai tik kodas.
+        why: Ne. Turėdami tokį kodą, sukčiai gali užvaldyti jūsų paskyrą ar sumokėti jūsų pinigais.
+      - text: Paprašau paaiškinti, kam jo reikia.
+        why: Ne. Sukčiai visada turi paaiškinimą. Kodo niekam nesiųskite.
+      - text: Nieko nesiunčiu ir pašalinu ją iš draugų.
+        right: true
+        why: Teisingai. Paskui praneškite apie paskyrą ir įspėkite tikrąją draugę.
+  - question: Draugas sako, kad naujos paskyros nekūrė. Ką dar galite padaryti?
+    answers:
+      - text: Pranešti apie netikrą paskyrą.
+        right: true
+        why: Teisingai. Įspėkite ir bendrus draugus – kvietimų gali gauti ir jie.
+      - text: Parašyti netikrai paskyrai, kad viską žinote.
+        why: Ne. Su sukčiais nesikalbėkite – geriau praneškite apie paskyrą.
+      - text: Nieko – paskyra išnyks pati.
+        why: Ne. Ji toliau kvies jūsų draugus. Praneškite apie ją.
