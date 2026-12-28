@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 423 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: On a hotel's website, a room costs 120 pounds a night. How do you quickly find the price in your money?
+    answers:
+      - text: I type 120 pounds into Google search.
+        right: true
+        why: Right. The amount will be at the top of the results.
+      - text: I think a pound is worth the same.
+        why: No. Currencies differ in value, and a guess can cost you dearly.
+      - text: I book; the price will show on my statement.
+        why: No. Better to know the price before you book.
+  - question: Google showed 73, but your bank statement shows 75. Why?
+    answers:
+      - text: The bank used its own rate and a fee.
+        right: true
+        why: Right. So it's worth adding a few per cent to Google's amount.
+      - text: Google got it wrong.
+        why: No. Google shows the day's rate; the bank counts in its own way.
+      - text: The seller raised the price.
+        why: Most likely not. The bank's rate and fee usually make the difference.
+  - question: 'In a café abroad, the card machine asks which currency to pay in: the local one or yours. Which is usually cheaper?'
+    answers:
+      - text: The local currency.
+        right: true
+        why: Right. Converting at the card machine usually costs more.
+      - text: My own currency; it's clearer.
+        why: Clearer, but usually dearer; the machine uses its own rate.
+      - text: It makes no difference.
+        why: No. The machine's rate is often worse than the bank's.

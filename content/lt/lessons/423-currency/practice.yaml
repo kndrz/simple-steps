@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 423 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Viešbučio svetainėje kambarys kainuoja 120 GBP už naktį. Kaip greitai sužinoti kainą savo valiuta?
+    answers:
+      - text: „Google“ paieškoje įrašau 120 GBP.
+        right: true
+        why: Teisingai. Suma bus rezultatų viršuje.
+      - text: Manau, kad svaras vertas tiek pat.
+        why: Ne. Valiutų vertė skiriasi, ir spėjimas gali brangiai kainuoti.
+      - text: Užsisakau – kaina paaiškės išraše.
+        why: Ne. Kainą geriau žinoti prieš užsisakant.
+  - question: „Google“ parodė 73 €, o banko išraše – 75 €. Kodėl?
+    answers:
+      - text: Bankas taikė savo kursą ir mokestį.
+        right: true
+        why: Teisingai. Todėl prie „Google“ sumos verta pridėti kelis procentus.
+      - text: „Google“ suklydo.
+        why: Ne. „Google“ rodo dienos kursą, o bankas skaičiuoja savaip.
+      - text: Pardavėjas pakėlė kainą.
+        why: Greičiausiai ne. Skirtumą dažniausiai lemia banko kursas ir mokestis.
+  - question: 'Kavinėje užsienyje terminalas klausia, kokia valiuta mokėti: vietine ar jūsų. Kuria mokėti dažniausiai pigiau?'
+    answers:
+      - text: Vietine valiuta.
+        right: true
+        why: Teisingai. Perskaičiavimas terminale dažniausiai brangesnis.
+      - text: Savo valiuta – taip aiškiau.
+        why: Aiškiau, bet dažniausiai brangiau – terminalas taiko savo kursą.
+      - text: Nesvarbu – kaina ta pati.
+        why: Ne. Terminalo kursas dažnai prastesnis nei banko.

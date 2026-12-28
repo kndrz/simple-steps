@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 425 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Paspaudus nuorodą laiške, atsidaro „Edge“, o jūsų žymės – „Chrome“ naršyklėje. Ką darote?
+    answers:
+      - text: Padarau „Chrome“ numatytąja naršykle.
+        right: true
+        why: Teisingai. Tai padaroma vieną kartą.
+      - text: Ištrinu visas žymes ir kuriu iš naujo.
+        why: Ne. Žymės niekuo dėtos – reikia pakeisti numatytąją naršyklę.
+      - text: Iš naujo įdiegiu „Windows“.
+        why: Ne. Užtenka vieno nustatymo.
+  - question: Pakeitėte numatytąją naršyklę. Kur dabar jūsų „Chrome“ žymės?
+    answers:
+      - text: Ten pat, kur buvo.
+        right: true
+        why: Teisingai. Pasikeitė tik tai, kuri naršyklė atidaro nuorodas.
+      - text: Dingo – teks kurti iš naujo.
+        why: Ne. Žymės lieka „Chrome“ naršyklėje.
+      - text: Persikėlė į kitą naršyklę.
+        why: Ne. Žymės lieka ten, kur jas išsaugojote.
+  - question: Numatytąja padarėte „Chrome“. Ar reikia ištrinti kitą naršyklę?
+    answers:
+      - text: Ne, ji gali likti.
+        right: true
+        why: Teisingai. Nuorodos vis tiek atsidarys „Chrome“ naršyklėje.
+      - text: Taip, kitaip nuorodos neveiks.
+        why: Ne. Nuorodos veiks ir neištrynus.
+      - text: Taip, dvi naršyklės negali būti kartu.
+        why: Gali. Kompiuteryje gali būti kelios naršyklės.
