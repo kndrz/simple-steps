@@ -63,7 +63,7 @@ steps:
     image:
       src: media/shared/tvsource/box.svg
       alt: 'A set-top box, a flat box under the TV. 1: a green light on its front, outlined.'
-    tip: The set-top box is the box the TV gets its channels through. It often has its own remote.
+    tip: The set-top box is the box the TV gets its channels through. The box often has its own remote.
   - title: Choose the source
     kind: do
     away: none

@@ -53,7 +53,7 @@ steps:
       - text: I turn the computer off with the button; it's taking too long
         why: No. The screen asks you not to turn it off; let the updates install.
         good: false
-      - text: I leave it alone and come back later
+      - text: I leave the computer alone and come back later
         why: Right. Updates sometimes take a long time.
         good: true
   - title: Plug in the charger

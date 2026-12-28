@@ -34,7 +34,7 @@ short:
   - “No SIM” means the phone can't see the card. Wi-Fi still works.
   - Restart the phone.
   - No luck? Take the card out and put it back, and push the tray in all the way.
-  - Still nothing? Contact your mobile operator; a new card keeps the same number.
+  - Still no signal? Contact your mobile operator; a new card keeps the same number.
 steps:
   - title: What does it mean?
     kind: read
@@ -81,7 +81,7 @@ steps:
       src: media/shared/erase/cards-iphone.svg
       alt: 'The side of a phone and the card tray, pulled out. 1: a small hole with a pin in it, outlined. 2: a white SIM card in the tray, outlined.'
     tip: Don't force the paper clip. No card? The number may be an eSIM, inside the phone; then call your mobile operator.
-  - title: Still nothing?
+  - title: No luck?
     kind: do
     away: none
     text: Call your mobile operator from another phone, or go to one of its shops. They'll check that your number works. If the card is broken, you'll get a new one (1); your number stays the same.

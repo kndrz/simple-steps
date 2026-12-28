@@ -24,6 +24,6 @@ check:
         right: true
         why: Right. After that long, that's what to do.
       - text: I pull out all the cables and take the computer back to the shop.
-        why: No. First turn it off and on again; that's often enough.
+        why: No. First turn the computer off and on again; that's often enough.
       - text: I wait another week.
         why: No. No need to wait that long; turn the computer off and on again.
