@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 483 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: During a call, you want to cough without the other person hearing. What do you press?
+    answers:
+      - text: The button with the crossed-out microphone.
+        right: true
+        why: They won't hear you until you press it again.
+      - text: The red button.
+        why: It ends the call.
+      - text: The volume button on the side.
+        why: It only makes the other person louder or quieter.
+  - question: You muted the microphone. Can you hear the other person?
+    answers:
+      - text: Yes, as before.
+        right: true
+        why: Only your voice is muted.
+      - text: No, the call is paused.
+        why: The call goes on; only your microphone is muted.
+      - text: No, the call has ended.
+        why: The call goes on; only the red button ends it.
+  - question: The other person says they can't hear you, though you're talking. What do you check?
+    answers:
+      - text: Whether the microphone is still muted.
+        right: true
+        why: Has the button with the crossed-out microphone changed colour? Press it again.
+      - text: Whether the speaker is on.
+        why: The speaker changes how loud you hear them, not how they hear you.
+      - text: Whether the screen is bright enough.
+        why: The screen doesn't matter for the call.
