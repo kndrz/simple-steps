@@ -64,7 +64,7 @@ steps:
     text: Atidarykite dangtį, pro kurį matyti lapas. Suimkite lapą abiem rankomis (1) ir traukite lėtai, kad nesuplyštų.
     image:
       src: media/shared/paperjam/pull.svg
-      alt: 'Dvi rankos traukia lapą iš spausdintuvo atidarytu dangčiu, šalia rodyklė. 1 – apibrėžtos abi rankos ant lapo.'
+      alt: 'Dvi rankos traukia lapą iš atidaryto spausdintuvo, šalia rodyklė. 1 – apibrėžtos abi rankos ant lapo.'
     tip: Spausdintuvo nevartykite ir nestatykite ant šono. Lapas neišlenda? Netraukite jėga – kreipkitės į taisyklą.
   - title: Išimkite skiautes
     kind: do
@@ -73,6 +73,6 @@ steps:
     image:
       src: media/shared/paperjam/bits.svg
       alt: 'Telefonas šviečia į atidarytą spausdintuvą, viduje – mažas popieriaus gabalėlis. 1 – apibrėžtas telefonas su įjungtu žibintuvėliu. 2 – apibrėžtas popieriaus gabalėlis.'
-    tip: Kad lapai vėl neįstrigtų, sudėkite juos lygiai ir ne per daug, o šoninius kreiptuvus prislinkite prie lapų krašto.
+    tip: Kad lapai vėl neįstrigtų, sudėkite juos lygiai ir ne per daug, o šoninius kreiptuvus pristumkite prie lapų krašto.
 ---
 Kaip atsispausdinti dokumentą iš kompiuterio, rodo pamoka [„Atsispausdinkite dokumentą“](lesson:57-print).

@@ -6,7 +6,7 @@ check:
         right: true
         why: Teisingai. Tai apsaugotas rodinys, ne gedimas.
       - text: Dokumentas sugedęs.
-        why: Ne. Dokumentas sveikas – jį tik atidarė saugiai.
+        why: Ne. Dokumentas sveikas – jis tik atidarytas saugiai.
       - text: Siuntėjas uždraudė jį skaityti.
         why: Ne. Skaityti galite, tik rašyti kol kas negalite.
   - question: Kolega atsiuntė ataskaitą, kurios laukėte. Ji atsidarė su geltona juosta. Ką darote?

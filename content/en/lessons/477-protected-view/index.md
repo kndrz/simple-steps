@@ -19,7 +19,7 @@ unverified: "nobody has seen Word's bar in Lithuanian; its words come from Micro
 order: 746
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "60438d66b378", practice: "3008848126b9"}
+translatedFrom: {lang: lt, source: "1c4ecdd5f9a3", practice: "1ddb06823c0d"}
 title: Can't type in a document from an email? Enable editing if you know the sender
 summary: Word opened a document from an email read-only, with a yellow bar on top? That protects the computer from viruses. Know the sender and expected the file? Click Enable Editing. Only read a stranger's file.
 minutes: 2

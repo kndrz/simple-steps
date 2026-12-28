@@ -24,6 +24,6 @@ check:
         right: true
         why: Teisingai. Nuimkite ją, ir vaizdas bus ryškus.
       - text: Kamera sugedusi ir ją reikia keisti.
-        why: Ne taip greitai. Pirmiausia patikrinkite, ar ant jos nėra plėvelės.
+        why: Neskubėkite. Pirmiausia patikrinkite, ar ant jos nėra plėvelės.
       - text: Per lėtas internetas.
         why: Ne visada. Naujo kompiuterio kamerą dažnai dengia plėvelė.

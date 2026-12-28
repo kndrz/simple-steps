@@ -24,7 +24,7 @@ order: 746
 group: internet
 reviewed: 2026-12-28
 title: Dokumente iš laiško negalite rašyti? Pažįstamo siuntėjo failui įgalinkite redagavimą
-summary: Dokumentą iš laiško „Word“ atidaro tik skaityti, o viršuje – geltona juosta? Taip programa saugo kompiuterį nuo virusų. Siuntėją pažįstate ir failo laukėte – spustelėkite „Įgalinti redagavimą“. Nepažįstamo siuntėjo failą tik perskaitykite.
+summary: Programa „Word“ dokumentą iš laiško atidaro tik skaityti, o viršuje – geltona juosta? Taip programa saugo kompiuterį nuo virusų. Siuntėją pažįstate ir failo laukėte – spustelėkite „Įgalinti redagavimą“. Nepažįstamo siuntėjo failą tik perskaitykite.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -33,7 +33,7 @@ skills: {protected-view: 'Redaguoti „Word“ dokumentą, gautą laišku'}
 uses: [open-attachment]
 platforms: [windows]
 short:
-  - Failus iš laiškų ir interneto „Word“ atidaro tik skaityti – taip saugo nuo virusų.
+  - Programa „Word“ failus iš laiškų ir interneto atidaro tik skaityti – taip saugo nuo virusų.
   - Siuntėją pažįstate ir dokumento laukėte? Geltonoje juostoje spustelėkite **Įgalinti redagavimą**.
   - Laiškas netikėtas? Dokumentą tik perskaitykite, o abejodami paskambinkite siuntėjui.
   - Juosta raudona? Failą uždarykite ir paprašykite atsiųsti dar kartą.
@@ -41,7 +41,7 @@ steps:
   - title: Kas tai?
     kind: read
     text: |
-      Dokumentą iš laiško ar interneto „Word“ atidaro apsaugotame rodinyje: viršuje – geltona juosta (1), o rašyti negalite. Taip programa saugo kompiuterį nuo virusų, kurie gali slėptis faile.
+      Programa „Word“ dokumentą iš laiško ar interneto atidaro apsaugotame rodinyje. Viršuje – geltona juosta (1), o rašyti negalite. Taip programa saugo kompiuterį nuo virusų, kurie gali slėptis faile.
     image:
       src: media/shared/protview/bar.svg
       alt: '„Word“ langas. Po mygtukų eilute – geltona juosta su skydo ženklu, teksto eilutėmis ir baltu mygtuku dešinėje. 1 – apibrėžta geltona juosta.'
@@ -51,7 +51,7 @@ steps:
       Nepažįstama įmonė atsiuntė laišką „Sąskaita apmokėti“ su prisegtu dokumentu. Jis atsidarė su geltona juosta. Ką darote?
     compare:
       - text: Spustelėju „Įgalinti redagavimą“, kad pamatyčiau viską
-        why: Ne. Viską matote ir dabar, o įgalinus faile pasislėpęs virusas gali pasileisti.
+        why: Ne. Viską matote ir dabar, o įgalinus redagavimą, faile pasislėpęs virusas gali pasileisti.
         good: false
       - text: Tik perskaitau, o jei abejoju, skambinu į įmonę
         why: Tinka. Skaityti saugu, o įmonės numerį susiraskite patys, ne laiške.
@@ -68,7 +68,7 @@ steps:
   - title: Juosta raudona?
     kind: do
     away: true
-    text: Raudona juosta reiškia, kad „Word“ faile rado problemą. Nespauskite „Vis tiek redaguoti“ – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
+    text: Raudona juosta reiškia, kad „Word“ rado faile problemą. Nespauskite „Vis tiek redaguoti“ – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
     image:
       src: media/shared/protview/red.svg
       alt: '„Word“ langas su raudona juosta, kurioje – apskritimas su kryželiu ir teksto eilutės. 1 – lango viršuje dešinėje apibrėžtas uždarymo kryželis.'

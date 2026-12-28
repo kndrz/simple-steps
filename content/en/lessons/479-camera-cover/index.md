@@ -17,7 +17,7 @@ status: published
 order: 748
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "e31913dd3583", practice: "ce3e4aceccb5"}
+translatedFrom: {lang: lt, source: "236abcd31a53", practice: "6f59f305fae0"}
 title: The laptop camera shows only black? Uncover it
 summary: In a video call, people see only a black box? The camera is usually fine; a little cover hides it, or a key turns it off. Slide the cover, or press the key with a crossed-out camera.
 minutes: 2

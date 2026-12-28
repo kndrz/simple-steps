@@ -48,7 +48,7 @@ steps:
       Pašnekovė sako, kad mato tik juodą langelį. Ką darote?
     compare:
       - text: Nusprendžiu, kad kamera sugedo, ir kalbu be vaizdo
-        why: Ne taip greitai. Dažniausiai kamera tik uždengta ar išjungta klavišu.
+        why: Per anksti. Dažniausiai kamera tik uždengta ar išjungta klavišu.
         good: false
       - text: Pažiūriu, ar kamera neuždengta
         why: Tinka. Tai paprasčiausia ir dažniausia priežastis.

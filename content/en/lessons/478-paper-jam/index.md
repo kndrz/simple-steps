@@ -16,7 +16,7 @@ status: published
 order: 747
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "b71f65c46f1e", practice: "2070bc7b8ba6"}
+translatedFrom: {lang: lt, source: "a6ed890f3abc", practice: "2070bc7b8ba6"}
 title: Paper stuck in the printer? Turn it off and pull the sheet out slowly
 summary: The printer stopped and a sheet is stuck inside? Turn the printer off, open the cover and pull the sheet slowly with both hands, so it doesn't tear. Then check that no scraps are left inside.
 minutes: 3

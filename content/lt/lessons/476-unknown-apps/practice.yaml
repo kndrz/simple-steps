@@ -14,10 +14,10 @@ check:
       - text: Nuorodos nespaudžiu.
         right: true
         why: Teisingai. Bankas programėlių per nuorodas nesiunčia – jo programėlė yra „Play“ parduotuvėje.
-      - text: Spaudžiu nuorodą ir įsidiegiu.
+      - text: Spaudžiu nuorodą ir įsidiegiu programėlę.
         why: Ne. Taip sukčiai patenka į telefoną.
       - text: Persiunčiu nuorodą šeimai.
-        why: Ne. Taip į spąstus pakliūtų ir jie.
+        why: Ne. Taip į spąstus pakliūtų ir šeima.
   - question: Iš kur saugu diegti programėles?
     answers:
       - text: Iš „Play“ parduotuvės.

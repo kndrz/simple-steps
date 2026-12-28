@@ -37,9 +37,9 @@ platforms: [android]
 short:
   - Programėlės nuoroda žinutėje – dažna sukčių gudrybė.
   - Telefone parašyta, kad neleidžiama diegti nežinomų programų? Spauskite **Atšaukti**.
-  - Nespauskite „Nustatymai“ ir nieko ten neįjunkite, kad ir ką sakytų skambinantis.
+  - Nespauskite „Nustatymai“ ir nieko ten neįjunkite, kad ir ką sakytų skambinantysis.
   - Reikalingos programėlės ieškokite „Play“ parduotuvėje.
-  - Jau įdiegėte ir įvedėte kodą? Išjunkite telefoną ir iš kito telefono paskambinkite bankui.
+  - Jau įdiegėte ir įrašėte kodą? Išjunkite telefoną ir iš kito telefono paskambinkite bankui.
 steps:
   - title: Kas tai?
     kind: read
@@ -57,7 +57,7 @@ steps:
         why: Ne. Būtent to sukčiams ir reikia – programėlė gali perimti jūsų kodus ir pinigus.
         good: false
       - text: Spaudžiu „Atšaukti“ ir žinutę ištrinu
-        why: Tinka. Tikras kurjeris programėlės iš nuorodos nesiunčia.
+        why: Tinka. Tikras kurjeris programėlės per nuorodą nesiunčia.
         good: true
   - title: Spauskite „Atšaukti“
     kind: do
@@ -67,11 +67,11 @@ steps:
       src: media/shared/unknownapp/cancel.svg
       alt: 'Tas pats langas. 1 – apibrėžtas kairysis iš dviejų mygtukų apačioje.'
       marked: [Atšaukti]
-    tip: „Samsung“ telefone pranešime gali būti minima apsauga „Auto Blocker“. Elkitės taip pat – nieko neleiskite.
+    tip: „Samsung“ telefono pranešime gali būti minima apsauga „Auto Blocker“. Elkitės taip pat – nieko neleiskite.
   - title: Ieškokite „Play“ parduotuvėje
     kind: do
     away: true
-    text: Programėlė jums tikrai reikalinga? Atidarykite „Play“ parduotuvę (1) ir paieškos laukelyje (2) parašykite jos pavadinimą. Tikros bankų ir kurjerių programėlės yra ten.
+    text: Programėlė jums tikrai reikalinga? Atidarykite „Play“ parduotuvę (1) ir paieškos laukelyje (2) parašykite programėlės pavadinimą. Tikros bankų ir kurjerių programėlės yra ten.
     image:
       src: media/shared/apps/store-android.svg
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsidariusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
@@ -79,7 +79,7 @@ steps:
     kind: do
     away: none
     sensitive: true
-    text: Jau įdiegėte programėlę iš nuorodos ir įvedėte kodą? Išjunkite telefoną. Iš kito telefono paskambinkite bankui numeriu, parašytu kitoje kortelės pusėje (1).
+    text: Jau įdiegėte programėlę iš nuorodos ir įrašėte kodą? Išjunkite telefoną. Iš kito telefono paskambinkite bankui numeriu, parašytu kitoje kortelės pusėje (1).
     image:
       src: media/shared/unknownapp/card.svg
       alt: 'Mokėjimo kortelės kita pusė ir šalia telefonas su skambučio ekranu. 1 – apibrėžta kortelės teksto eilutė su telefono numeriu.'

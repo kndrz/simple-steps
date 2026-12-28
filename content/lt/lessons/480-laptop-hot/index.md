@@ -30,7 +30,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris vėsinasi oru, kurį įtraukia pro mažas angas apačioje ar šone.
   - Padėkite jį ant stalo ar kito kieto paviršiaus, ne ant lovos ar pagalvės.
-  - Angų nieko neuždenkite.
+  - Angų niekuo neuždenkite.
   - Uždarykite programas ir langus, kurių nenaudojate.
   - Ūžia net ant stalo? Taisykloje išvalys dulkes.
 steps:
@@ -55,7 +55,7 @@ steps:
   - title: Padėkite ant kieto paviršiaus
     kind: do
     away: none
-    text: Padėkite kompiuterį ant stalo ar kito kieto paviršiaus (1) – lovoje tiks padėklas ar didelė knyga. Angų šone ar gale (2) nieko neuždenkite.
+    text: Padėkite kompiuterį ant stalo ar kito kieto paviršiaus (1) – lovoje tiks padėklas ar didelė knyga. Angų šone ar gale (2) niekuo neuždenkite.
     image:
       src: media/shared/laptophot/table.svg
       alt: 'Nešiojamasis kompiuteris ant stalo, iš jo šono išeina oro srovė. 1 – apibrėžtas stalo paviršius po kompiuteriu. 2 – apibrėžtos angos kompiuterio šone.'
@@ -63,10 +63,10 @@ steps:
   - title: Uždarykite, ko nenaudojate
     kind: do
     away: true
-    text: Daug atidarytų programų ir naršyklės kortelių kompiuterį įkaitina. Uždarykite tas, kurių nenaudojate, – spustelėkite kryželį (1).
+    text: Daug atidarytų programų ir naršyklės skirtukų kompiuterį įkaitina. Uždarykite tuos, kurių nenaudojate, – spustelėkite kryželį (1).
     image:
       src: media/shared/laptophot/tabs.svg
-      alt: 'Naršyklės langas su daug kortelių viršuje. 1 – apibrėžtas vienos kortelės kryželis.'
+      alt: 'Naršyklės langas su daugybe skirtukų viršuje. 1 – apibrėžtas vieno skirtuko kryželis.'
   - title: Ūžia net ant stalo?
     kind: do
     away: none
