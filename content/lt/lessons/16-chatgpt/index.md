@@ -30,7 +30,9 @@
 # - 2026-12-28, walked as a newcomer who comes here after lessons 05 and 13 and knows no other AI app, maybe
 #   has no email yet: step 1 no longer names three apps this learner has not met; step 2 says who has a
 #   Google account already (Gmail, an Android phone), its tip names „Tęsti su „Apple““ (read live 2026-12-20,
-#   above) and what to do with no email at all; step 3 says what the square does (the words go into the box).
+#   above) and what to do with no email at all; step 3 says what the square does (the words go into the box),
+#   and its tip what happened when AI starts to talk aloud (the key next to the microphone, „Pradėti pokalbį
+#   balsu“, read live 2026-12-24 above, was pressed).
 #   Not re-read that day: chatgpt.com could not be opened from the machine this was written on, and
 #   help.openai.com neither. Still not seen by anyone: what a new account is asked after Google's account
 #   chooser (a name, a date of birth?), so the lesson does not name it. Free accounts: unlimited text chats
@@ -102,7 +104,7 @@ steps:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatiniame, kol kalbate, matyti banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
       marked: [mikrofoną, kvadratėlį]
-    tip: Pirmą kartą leiskite naudotis mikrofonu. Mėlyna rodyklė šalia kvadratėlio išsiunčia žodžius iškart, nepatikrintus. Kryželis įrašą išmeta. Mikrofono nėra? Klausimą parašykite.
+    tip: Pirmą kartą leiskite naudotis mikrofonu. Mėlyna rodyklė šalia kvadratėlio išsiunčia žodžius iškart, nepatikrintus. Kryželis įrašą išmeta. DI ėmė kalbėti balsu? Paspaudėte gretimą mygtuką, ne mikrofoną – užbaikite tą pokalbį ir spauskite mikrofoną. Mikrofono nėra? Klausimą parašykite.
   - title: Tęskite seną pokalbį
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
