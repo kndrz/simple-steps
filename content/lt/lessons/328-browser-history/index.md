@@ -93,7 +93,7 @@ steps:
     image:
       src: media/shared/findhistory/keys-windows.svg
       alt: 'Klaviatūra. 1 – apibrėžti du klavišai: Ctrl apačioje kairėje ir klavišas su raide H.'
-    tip: Neatsidarė? Viršuje dešinėje paspauskite tris taškus, tada **Istorija** ir dar kartą **Istorija**.
+    tip: Neatsidarė? Viršuje dešinėje spustelėkite tris taškus, tada **Istorija** ir dar kartą **Istorija**.
   - title: Atidarykite istoriją
     kind: do
     only: [mac]
@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/findhistory/keys-mac.svg
       alt: '„Mac“ klaviatūra. 1 – apibrėžti du klavišai: Cmd apačioje su keturlapiu ženklu ir klavišas su raide Y.'
-    tip: Neatsidarė? Ekrano viršuje, meniu juostoje, paspauskite **Istorija** ir pasirinkite visą istoriją.
+    tip: Neatsidarė? Ekrano viršuje, meniu juostoje, spustelėkite **Istorija** ir pasirinkite visą istoriją.
   - title: Ieškokite žodžiu
     kind: do
     only: [windows, mac, chromebook]

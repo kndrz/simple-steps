@@ -29,5 +29,5 @@ check:
         why: DI jų nereikia. Užtepkite juos nuotraukos redagavimo pieštuku, kaip 279 pamokoje.
       - text: Siunčiu kaip yra.
         why: Tada DI gaus ir jūsų adresą, ir numerį.
-      - text: Visai nesiunčiu – DI vis tiek nepadės.
+      - text: Visai nesiunčiu – vis tiek niekas neperskaitys.
         why: Padės, tik asmeninius duomenis pirma uždenkite.

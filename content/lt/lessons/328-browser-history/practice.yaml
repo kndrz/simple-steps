@@ -11,7 +11,7 @@ check:
         why: Istorija ieško puslapių pavadinimuose ir adresuose. Gal ten buvo kitas žodis.
       - text: Nusprendžiu, kad puslapis dingo.
         why: Per anksti. Pabandykite kitą žodį arba slinkite iki tos dienos.
-      - text: Perkraunu telefoną.
+      - text: Paleidžiu telefoną iš naujo.
         why: Nepadės – istorija liks ta pati.
   - question: Puslapį žiūrėjote inkognito lange. Ar rasite jį istorijoje?
     answers:
