@@ -90,4 +90,4 @@ steps:
 ---
 Įtariate, kad paskola jūsų vardu jau paimta? Nedelsdami praneškite kreditoriui ir policijai.
 
-Kaip patvirtinti telefonu, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
+Kaip prisijungti telefonu su „Smart-ID“, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
