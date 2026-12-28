@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 466 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefonas rašo „Bandykite dar kartą po 30 sekundžių“. Kodėl?
+    answers:
+      - text: Kodas kelis kartus įvestas neteisingai.
+        right: true
+        why: Teisingai. Taip telefonas saugo jūsų duomenis.
+      - text: Telefonas sugedo.
+        why: Ne. Tai apsauga, ne gedimas.
+      - text: Sąskaitoje baigėsi pinigai.
+        why: Ne. Laukti liepiama dėl neteisingo kodo.
+  - question: Laikas baigėsi. Ką darote dabar?
+    answers:
+      - text: Lėtai įvedu kodą ir žiūriu į kiekvieną mygtuką.
+        right: true
+        why: Teisingai. Nesiskubinkite – kiekviena klaida laukimą pailgina.
+      - text: Greitai bandau kelis kitus kodus.
+        why: Ne. Kiekviena klaida laukimą pailgins.
+      - text: Nešu telefoną į taisyklą.
+        why: Ne. Telefonas sveikas – užtenka įvesti teisingą kodą.
+  - question: Kas bus, jei spėliosite kodą toliau?
+    answers:
+      - text: Laukti teks vis ilgiau.
+        right: true
+        why: Teisingai. Todėl kodą įveskite lėtai.
+      - text: Telefonas pats pakeis kodą.
+        why: Ne. Kodas liks tas pats.
+      - text: Telefonas pats atsirakins.
+        why: Ne. Jis atsirakins tik įvedus teisingą kodą.
