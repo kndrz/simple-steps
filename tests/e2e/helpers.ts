@@ -174,12 +174,12 @@ export function guideStepsToDo(): string[] {
 
 /**
  * The step's practice done, as a learner who did it (a shortcut: tests/e2e/practice*.spec.ts play
- * them): "Continue" ticks a step with a practice or a box to type in only then (src/scripts/did-it.ts).
+ * them): "Continue" ticks a step with a practice, or with a box once it was pressed, only then (src/scripts/did-it.ts).
  */
 export async function practise(page: Page) {
   await page.evaluate(() => {
     for (const p of document.querySelectorAll<HTMLElement>('[data-try]')) p.dataset.tryFinished = '';
-    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.value = `${box.value} ok`;
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.focus();
   });
 }
 

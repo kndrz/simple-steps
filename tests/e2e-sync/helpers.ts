@@ -96,7 +96,7 @@ export async function tick(page: Page, path: string) {
   // Its practice done first (a shortcut): "Continue" ticks a step with one only then (src/scripts/did-it.ts).
   await page.evaluate(() => {
     for (const p of document.querySelectorAll<HTMLElement>('[data-try]')) p.dataset.tryFinished = '';
-    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.value = `${box.value} ok`;
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.focus();
   });
   await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
 }
