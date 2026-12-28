@@ -16,7 +16,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 669
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "a385a958aaa5", practice: "7f4be48c2b9e"}
+translatedFrom: {lang: lt, source: "a385a958aaa5", practice: "43f235b87648"}
 title: Renovation coming? AI writes a note for the neighbours
 summary: Tell AI what work is planned and when. It writes a polite note to put up in the stairwell. Add your phone number yourself.
 minutes: 3

@@ -9,7 +9,7 @@ Atnaujinta: {{legal.lastUpdated}}
 - Visomis pamokomis galite naudotis **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio. Jei vardą įrašysite, jis liks jūsų įrenginyje.
 - Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
 {{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, atliktas užduotis (pažymėtas paspaudus „Toliau“) ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
-{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto adreso, o jūsų pažanga mums nesiunčiama.
+{{else}}- Šiuo metu svetainėje neprašoma jūsų el. pašto adreso, o pažanga mums nesiunčiama.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
 ## Kas tvarko jūsų duomenis
@@ -46,7 +46,7 @@ Vardo nurodyti neprivalote. Jei jį įrašysite, jis liks šio įrenginio naršy
 - kiekvieno šiame įrenginyje besimokančiojo vardą ar paveikslėlį, kurį pasirinkote (pvz., „Mama“);
 - kuriuos pamokų žingsnius kiekvienas jų jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką;
 - {{#if features.lookBack}}kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}jei ši svetainė anksčiau siūlė trumpą prisiminimą, – kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}};
-- kokį telefoną ir kokį kompiuterį kiekvienas jų naudoja: tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko. Taip kitos pamokos to nebeklausia;
+- kokį telefoną ir kokį kompiuterį kiekvienas jų naudoja: tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko. Todėl kitose pamokose to nebeklausiama;
 - kad kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ uždarėte mygtuku „Supratau“.
 
 Kol puslapis atidarytas, svetainė dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos. Tai laikoma naršyklės sesijos saugykloje (angl. *sessionStorage*) ir dingsta uždarius skirtuką.

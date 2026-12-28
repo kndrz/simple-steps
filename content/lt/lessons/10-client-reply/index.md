@@ -103,7 +103,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. DI atsakė ne tai? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
@@ -117,7 +117,7 @@ steps:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Pelės žymeklis – teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. DI atsakė ne tai? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

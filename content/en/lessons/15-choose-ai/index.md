@@ -65,7 +65,7 @@
 #   right after the email lessons it needs.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "ef7fab2f04c2", practice: "2211954c9a58"}
+translatedFrom: {lang: lt, source: "e4a01dee301f", practice: "044630f50880"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai

@@ -102,7 +102,7 @@ steps:
     sensitive: true
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios nėra? Žingsnį praleiskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, spauskite rodyklę.
     image:
@@ -116,7 +116,7 @@ steps:
     sensitive: true
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios nėra? Žingsnį praleiskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Įklijuokite klausimą, spauskite rodyklę.
     image:
@@ -130,7 +130,7 @@ steps:
     sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Padarykite keisto laiško ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
+    text: Padarykite keisto laiško ekrano kopiją, be kodų ir slaptažodžių. Tokio nėra? Žingsnį praleiskite.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Parašykite **Ar tai sukčiai?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg

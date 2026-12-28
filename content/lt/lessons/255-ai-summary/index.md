@@ -77,7 +77,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Palyginkite punktus su skelbimu. Turi būti birželio 10 d. nuo 9 iki 15 val., birželio 20 d. 18 val., 120 eurų ir birželio 18 d. Ko nors trūksta? Laukelyje (1) parašykite, pavyzdžiui, „Trūksta birželio 18 d.“, ir spauskite rodyklę (2).
+      Palyginkite punktus su skelbimu. Turi būti birželio 10 d. nuo 9 iki 15 val., birželio 20 d. 18 val., 120 eurų ir birželio 18 d. Ko nors trūksta? Laukelyje (1) parašykite, pavyzdžiui: „Trūksta birželio 18 d.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -86,7 +86,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Palyginkite punktus su skelbimu. Turi būti birželio 10 d. nuo 9 iki 15 val., birželio 20 d. 18 val., 120 eurų ir birželio 18 d. Ko nors trūksta? Laukelyje (1) parašykite, pavyzdžiui, „Trūksta birželio 18 d.“, ir spauskite rodyklę (2).
+      Palyginkite punktus su skelbimu. Turi būti birželio 10 d. nuo 9 iki 15 val., birželio 20 d. 18 val., 120 eurų ir birželio 18 d. Ko nors trūksta? Laukelyje (1) parašykite, pavyzdžiui: „Trūksta birželio 18 d.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
-    tip: Tekstas laiške ar kitoje programėlėje? Pirma įklijuokite prašymą. Tada ten palaikykite pirštą ant teksto, patempkite žymeklius iki jo pradžios ir galo ir spauskite **Kopijuoti**. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
+    tip: Tekstas laiške ar kitoje programėlėje? Pirma įklijuokite prašymą. Tada laiške ar toje programėlėje palaikykite pirštą ant teksto, patempkite žymeklius iki jo pradžios ir galo ir spauskite **Kopijuoti**. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
   - title: Dabar – jūsų tekstas
     kind: do
     only: [windows, mac, chromebook]
@@ -114,7 +114,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
-    tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą. Tada ten pažymėkite tekstą pele ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
+    tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą. Tada laiške ar kitame lange pažymėkite tekstą pele ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite C. Grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
 ---
 Trumpinti verta ilgus laiškus, pranešimus ir straipsnius. Sutartį, kurią pasirašysite, perskaitykite visą – kaip DI padeda ją suprasti, rodo [pamoka apie sutartis](lesson:11-explain-document).
 

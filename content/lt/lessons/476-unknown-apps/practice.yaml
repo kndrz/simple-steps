@@ -15,9 +15,9 @@ check:
         right: true
         why: Bankas programėlių per nuorodas nesiunčia – jo programėlė yra „Play“ parduotuvėje.
       - text: Spaudžiu nuorodą ir įsidiegiu programėlę.
-        why: Taip sukčiai patenka į telefoną.
+        why: Šitaip sukčiai patenka į telefoną.
       - text: Persiunčiu nuorodą šeimai.
-        why: Taip į spąstus pakliūtų ir šeima.
+        why: Šitaip į spąstus pakliūtų ir šeima.
   - question: Iš kur saugu diegti programėles?
     answers:
       - text: Iš „Play“ parduotuvės.

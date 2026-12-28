@@ -17,7 +17,7 @@
 id: 319-ai-sources
 status: published
 unverified: "nobody sent this prompt to ChatGPT: which links the AI gives and what the sources button says were not seen on a real screen"
-translatedFrom: {lang: lt, source: "0d6042c083f3", practice: "9b401e0ff741"}
+translatedFrom: {lang: lt, source: "4cdcf311aa41", practice: "9b401e0ff741"}
 order: 588
 group: ai
 reviewed: 2026-12-27

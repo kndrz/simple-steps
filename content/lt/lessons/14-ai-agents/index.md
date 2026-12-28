@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, o pavadinimai dažnai keičiasi. Atpažinsite jį iš to, kad jis ne tik atsako, bet ir pats ką nors daro. Nemokamame plane agento dažnai nėra arba jis ribotas, o kai kurie veikia tik keliose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, o pavadinimai dažnai keičiasi. Atpažinsite jį iš to, kad jis ne tik atsako, bet ir pats ką nors daro. Nemokamame plane agento dažnai nėra arba jis ribotas, o kai kurie agentai veikia tik keliose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |

@@ -26,4 +26,4 @@ check:
       - text: Ištrinu visas programėles.
         why: Pirmiausia nuimkite dėklą – jis gali spausti mygtuką.
       - text: Atkuriu gamyklinius nustatymus.
-        why: Taip ištrinsite viską. Pirmiausia nuimkite dėklą.
+        why: Šitaip ištrinsite viską. Pirmiausia nuimkite dėklą.

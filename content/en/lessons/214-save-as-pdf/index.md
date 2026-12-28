@@ -28,7 +28,7 @@
 # ticket-plain, a ticket open with an empty place for the code, without marks (for a question).
 id: 214-save-as-pdf
 status: published
-translatedFrom: {lang: lt, source: "2c084181737c", practice: "033ff5276b95"}
+translatedFrom: {lang: lt, source: "2c084181737c", practice: "694b607e201e"}
 unverified: "The names of the buttons and the steps come from Google, Samsung and Apple help pages; nobody checked on a real phone how the share window is laid out, where the PDF button is, the words “Downloads” and “Save” in Android's folder window, or how this lesson's page looks once saved"
 order: 484
 group: internet

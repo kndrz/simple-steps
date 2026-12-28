@@ -87,12 +87,12 @@ steps:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
-    tip: 'Po **Continue with Google** pasirinkite savo „Google“ paskyrą. **Verify code** reiškia „patvirtinti kodą“. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Neturite „Google“ paskyros? Įrašykite el. pašto adresą ir spauskite **Continue with email**.'
+    tip: 'Paspaudę **Continue with Google**, pasirinkite savo „Google“ paskyrą. **Verify code** reiškia „patvirtinti kodą“. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Neturite „Google“ paskyros? Įrašykite el. pašto adresą ir spauskite **Continue with email**.'
   - title: Paklauskite „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Paprašykite išversti tą patį sakinį.
+      Paprašykite išversti tą patį tekstą.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:
