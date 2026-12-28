@@ -64,11 +64,11 @@ steps:
       src: media/shared/protview/enable.svg
       alt: 'Tas pats „Word“ langas. 1 – geltonos juostos dešinėje apibrėžtas baltas mygtukas.'
       marked: [Įgalinti redagavimą]
-    tip: Paskui juostoje siūloma įgalinti makrokomandas ar turinį? Nespauskite – laiškui ar sąskaitai to nereikia.
+    tip: Paskui juostoje siūloma įgalinti makrokomandas ar turinį? Nespustelėkite – laiškui ar sąskaitai to nereikia.
   - title: Juosta raudona?
     kind: do
     away: true
-    text: Raudona juosta reiškia, kad „Word“ rado faile problemą. Nespauskite „Vis tiek redaguoti“ – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
+    text: Raudona juosta reiškia, kad „Word“ rado faile problemą. Nespustelėkite „Vis tiek redaguoti“ – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
     image:
       src: media/shared/protview/red.svg
       alt: '„Word“ langas su raudona juosta, kurioje – apskritimas su kryželiu ir teksto eilutės. 1 – lango viršuje dešinėje apibrėžtas uždarymo kryželis.'

@@ -25,8 +25,8 @@ unverified: "„Samsung“ ir kitų gamintojų telefonuose pranešimo žodžiai 
 order: 745
 group: safe
 reviewed: 2026-12-28
-title: Telefonas neleidžia įdiegti programėlės iš nuorodos? Spauskite „Atšaukti“
-summary: Gavote nuorodą ir prašymą įsidiegti programėlę, o telefone parašyta, kad neleidžiama diegti nežinomų programų? Telefonas jus saugo. Spauskite „Atšaukti“ – tikros bankų ir kurjerių programėlės yra „Play“ parduotuvėje.
+title: Telefonas neleidžia įdiegti programėlės iš nuorodos? Paspauskite „Atšaukti“
+summary: Gavote nuorodą ir prašymą įsidiegti programėlę, o telefone parašyta, kad neleidžiama diegti nežinomų programų? Telefonas jus saugo. Paspauskite „Atšaukti“ – tikros bankų ir kurjerių programėlės yra „Play“ parduotuvėje.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -36,7 +36,7 @@ uses: [install-app]
 platforms: [android]
 short:
   - Programėlės nuoroda žinutėje – dažna sukčių gudrybė.
-  - Telefone parašyta, kad neleidžiama diegti nežinomų programų? Spauskite **Atšaukti**.
+  - Telefone parašyta, kad neleidžiama diegti nežinomų programų? Paspauskite **Atšaukti**.
   - Nespauskite „Nustatymai“ ir nieko ten neįjunkite, kad ir ką sakytų skambinantysis.
   - Reikalingos programėlės ieškokite „Play“ parduotuvėje.
   - Jau įdiegėte ir įrašėte kodą? Išjunkite telefoną ir iš kito telefono paskambinkite bankui.
@@ -59,7 +59,7 @@ steps:
       - text: Spaudžiu „Atšaukti“ ir žinutę ištrinu
         why: Tinka. Tikras kurjeris programėlės per nuorodą nesiunčia.
         good: true
-  - title: Spauskite „Atšaukti“
+  - title: Paspauskite „Atšaukti“
     kind: do
     away: true
     text: Paspauskite **Atšaukti** (1). „Nustatymai“ nespauskite ir nieko ten neįjunkite.

@@ -8,7 +8,7 @@ check:
       - text: „Nustatymai“.
         why: Ne. Ten leistumėte diegti programėles iš nuorodų.
       - text: Nieko – laukiu, kol įsidiegs.
-        why: Ne. Kol neleisite, programėlė neįsidiegs. Spauskite „Atšaukti“.
+        why: Ne. Kol neleisite, programėlė neįsidiegs. Paspauskite „Atšaukti“.
   - question: '„Banko“ vardu atėjo SMS žinutė: „Atsisiųskite naują saugos programėlę“ ir nuoroda. Ką darote?'
     answers:
       - text: Nuorodos nespaudžiu.
