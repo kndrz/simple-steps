@@ -71,8 +71,8 @@ steps:
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
-    tip: Paskui praneškite policijai, o skelbimą – svetainei, kurioje jį radote.
+    tip: Paskui praneškite policijai, o apie skelbimą – svetainei, kurioje jį radote.
 ---
-Brūkšninio kodo pakeisti neįmanoma, todėl tą patį bilietą sukčius gali parduoti daug kartų. Prie įėjimo kodą nuskaito, ir įleidžia tik tą, kuris atėjo pirmas.
+Brūkšninio kodo pakeisti neįmanoma, todėl tą patį bilietą sukčius gali parduoti daug kartų. Prie įėjimo kodą nuskaito ir įleidžia tik tą, kuris atėjo pirmas.
 
 Kaip patikrinti, ar internetinė parduotuvė tikra, rodo pamoka [„Ar ši internetinė parduotuvė tikra?“](lesson:38-check-shop). Patys ką nors parduodate? Pažiūrėkite pamoką [„Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė“](lesson:162-selling-scam).

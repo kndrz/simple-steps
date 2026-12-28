@@ -14,7 +14,7 @@ check:
     answers:
       - text: Tikiu – DI skaičiuoja greitai.
         why: Greitai, bet ne visada teisingai. Patikrinkite skaičiuotuvu.
-      - text: Perku dar daugiau, dėl viso pikto.
+      - text: Perku dar daugiau, dėl visa ko.
         why: Nereikia spėlioti. Skaičiuotuvas parodys tikslų skaičių.
       - text: 'Patikrinu skaičiuotuvu: 2 × 2,5 = 5.'
         right: true

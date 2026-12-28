@@ -31,12 +31,12 @@ platforms: [windows, mac, chromebook]
 short:
   - „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada **Nustatymai**.
   - Kairėje spustelėkite **Automatinis pildymas ir slaptažodžiai**, tada **Kontaktinė informacija**.
-  - Spustelėkite **Pridėti**, įrašykite vardą, adresą ir telefoną, tada **Išsaugoti**.
+  - Spustelėkite **Pridėti**, įrašykite vardą, adresą ir telefoną, tada spustelėkite **Išsaugoti**.
   - Formoje spustelėkite pirmą laukelį ir pasirinkite savo adresą.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Užsakant prekę ar registruojantis pas gydytoją, prašo to paties – vardo, adreso, telefono.
+    text: Užsakant prekę ar registruojantis pas gydytoją, prašoma to paties – vardo, adreso, telefono.
     compare:
       - text: Kaskart viską rašyti iš naujo
         why: Ilgai, o viena klaida – ir siunta keliauja ne ten.
@@ -80,6 +80,6 @@ steps:
       alt: 'Parduotuvės puslapis su forma. 1 – apibrėžtas pirmasis laukelis. 2 – po juo atsidariusiame sąraše apibrėžta eilutė su adresu.'
     tip: Prieš siųsdami patikrinkite, ar viskas teisinga, ypač buto numeris.
 ---
-Prisijungę prie „Chrome“ su „Google“ paskyra, adresą matysite ir kituose savo kompiuteriuose. Svetimame kompiuteryje adreso nesaugokite – ten naršykite inkognito lange, kaip rodo pamoka [„Svetimame kompiuteryje naršykite inkognito lange“](lesson:89-private-window).
+„Chrome“ naršyklėje prisijungę prie „Google“ paskyros, adresą matysite ir kituose savo kompiuteriuose. Svetimame kompiuteryje adreso nesaugokite – ten naršykite inkognito lange, kaip rodo pamoka [„Svetimame kompiuteryje naršykite inkognito lange“](lesson:89-private-window).
 
 Persikraustėte? Puslapyje „Kontaktinė informacija“ prie adreso spustelėkite tris taškus ir pasirinkite „Redaguoti“.

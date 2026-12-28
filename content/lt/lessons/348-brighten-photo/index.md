@@ -28,7 +28,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite nuotrauką ir paspauskite redagavimo ženklą – slankiklius.
   - '„Android“ telefone paspauskite **Patobulinti**, „iPhone“ – burtų lazdelės ženklą.'
-  - 'Išsaugokite: „Android“ telefone – **Išsaugoti**, „iPhone“ – varnele.'
+  - 'Išsaugokite: „Android“ telefone paspauskite **Išsaugoti**, „iPhone“ – varnelę.'
 steps:
   - title: Prieš ir po
     kind: read

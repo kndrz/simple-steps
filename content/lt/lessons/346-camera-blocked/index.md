@@ -49,7 +49,7 @@ steps:
       src: media/shared/camblock/open.svg
       alt: 'Naršyklės langas. 1 – adreso eilutės kairėje apibrėžtas ženklas su dviem slankikliais. 2 – po juo atsidariusio langelio apačioje apibrėžta eilutė.'
       marked: [Svetainės nustatymai]
-    tip: Pokalbis atidarytas programoje, ne naršyklėje? Tada leidimą duoda kompiuteris – žr. tekstą pamokos pabaigoje.
+    tip: Pokalbis atidarytas programoje, ne naršyklėje? Tada leidimą duoda kompiuteris – skaitykite tekstą pamokos pabaigoje.
   - title: Leiskite kamerą ir mikrofoną
     kind: do
     away: true

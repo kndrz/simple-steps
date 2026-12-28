@@ -8,7 +8,7 @@ check:
       - text: Neperku ir ieškau bilieto oficialiai.
         right: true
         why: Teisingai. Renginio ar platintojo svetainėje bilietas tikras.
-      - text: Sumoku pusę dabar, pusę – gavęs bilietą.
+      - text: Sumoku pusę dabar, pusę – kai gausiu bilietą.
         why: Ir ta pusė atitektų sukčiui. Iš nepažįstamųjų bilietų nepirkite.
   - question: Kas dažniausiai išduoda bilietų sukčių?
     answers:

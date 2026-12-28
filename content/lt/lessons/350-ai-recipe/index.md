@@ -15,7 +15,7 @@ unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematy
 order: 619
 group: ai
 reviewed: 2026-12-28
-title: Gaminsite daugiau žmonių? DI perskaičiuos receptą, o jūs patikrinsite
+title: Gaminsite didesniam būriui? DI perskaičiuos receptą, o jūs patikrinsite
 summary: Receptas keturiems, o svečių bus dešimt? DI per kelias sekundes perskaičiuos visus kiekius. Vieną kiekį patikrinsite skaičiuotuvu.
 minutes: 4
 recipe: how-to
@@ -54,7 +54,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašo prisijungti? Užteks nemokamos paskyros.
+    tip: Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašoma prisijungti? Užteks nemokamos paskyros.
   - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [windows, mac, chromebook]
@@ -67,7 +67,7 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
-    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašo prisijungti? Užteks nemokamos paskyros.
+    tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašoma prisijungti? Užteks nemokamos paskyros.
   - title: Patikrinkite skaičiuotuvu
     kind: do
     away: true
