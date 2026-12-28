@@ -1,7 +1,7 @@
 # Simple Steps backend: PocketBase (pinned) + our migrations and hooks.
 # Build context: server/. Run `npm run build:server` first (writes server/generated/).
 # Base image pinned by digest (Dependabot's docker ecosystem proposes updates).
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 ARG PB_VERSION=0.40.6
 ARG PB_SHA256_AMD64=0e1f609158ed945f809f8a02ae012aa0427129c66ebb63c1aee76f2c0309373f
