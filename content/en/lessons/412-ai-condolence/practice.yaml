@@ -15,7 +15,7 @@ check:
         right: true
         why: It means more than any phrase.
       - text: A long poem from the internet.
-        why: No need. A few sincere sentences are enough.
+        why: A few sincere sentences are enough.
       - text: Questions about his illness.
         why: A message of condolence doesn't ask about that.
   - question: The message is written. What do you check before sending it?

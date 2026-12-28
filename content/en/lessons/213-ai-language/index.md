@@ -14,6 +14,11 @@
 #   Voice in the message box", "If prompted, allow your browser to access your microphone"
 #   (https://help.openai.com/en/articles/8400625-voice-mode-faq). The page doesn't say whether voice needs an account. Signed
 #   out, the key was seen on the page at a phone's width on 2026-12-24 (see lesson 16), but not pressed.
+#   Checked again 2026-12-28: the free plan has "Limited voice chats" (https://chatgpt.com/pricing/); the voice sign:
+#   "tap the voice icon in the bottom right" (https://chatgpt.com/features/voice/); voice runs inside the same chat, on
+#   phones and in a browser: "tapping or clicking on the 'waveform' icon next to ChatGPT's text field"
+#   (https://www.engadget.com/ai/now-you-can-use-chatgpt-voice-without-leaving-your-chat-195000538.html, 2025-11-25).
+#   No page we opened says whether voice works signed out: the lesson keeps "you may need a free account".
 # - AI makes mistakes: "Sometimes, it might sound confident—even when it's wrong"
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth); its answers are no sole source and no
 #   substitute for a professional (https://openai.com/policies/eu-terms-of-use/).
@@ -30,7 +35,7 @@
 id: 213-ai-language
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI keeps to one sentence and explains mistakes in English. Voice was not tried: whether it works without an account, whether it carries on the written chat, and what its screen looks like"
-translatedFrom: {lang: lt, source: "407a143af51d", practice: "da3f5c29d12d"}
+translatedFrom: {lang: lt, source: "4e196aa4273b", practice: "da3f5c29d12d"}
 order: 483
 group: talk
 reviewed: 2026-12-26
@@ -49,7 +54,7 @@ short:
   - 'Write: “You are a waiter, I am a customer. Write one short sentence at a time in Spanish and wait for my answer. Explain my mistakes in English.”'
   - Give a short answer. Don't know a word? Write it in English.
   - Don't give your real name or other details. Make them up.
-  - AI can be wrong. Check words about medicines and contracts elsewhere.
+  - AI can be wrong. Check words about medicines and contracts in a dictionary, or ask a person.
 open: https://chatgpt.com
 steps:
   - title: 'See it: a coffee in Spanish'
@@ -96,7 +101,7 @@ steps:
     text: |
       In the box, write a short answer (1), for example “Un café, por favor”. Press the arrow (2).
 
-      Don't know a word? Write it in English. AI can be wrong: check words about medicines and contracts elsewhere.
+      Don't know a word? Write it in English. AI can be wrong: check words about medicines and contracts in a dictionary.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -107,7 +112,7 @@ steps:
     text: |
       In the box, write a short answer (1), for example “Un café, por favor”. Press the arrow (2).
 
-      Don't know a word? Write it in English. AI can be wrong: check words about medicines and contracts elsewhere.
+      Don't know a word? Write it in English. AI can be wrong: check words about medicines and contracts in a dictionary.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -140,7 +145,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      In the same chat, press the sound waves at the right of the box and speak Spanish. Allow the microphone.
+      In the same chat, press the sound waves at the right of the box. Allow the microphone, then speak Spanish.
 
       Free voice chats are limited, and you may need a free account. When you finish, close ChatGPT.
     image:
@@ -151,7 +156,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      In the same chat, press the sound waves at the right of the box and speak Spanish. Allow the microphone.
+      In the same chat, press the sound waves at the right of the box. Allow the microphone, then speak Spanish.
 
       Free voice chats are limited, and you may need a free account. When you finish, close ChatGPT.
     image:
@@ -161,4 +166,4 @@ steps:
 ---
 Speaking is easier when you have already tried the conversation. With AI you can make mistakes and start again.
 
-AI sometimes corrects or explains something wrongly. For everyday talk it is good enough. Check important words elsewhere.
+AI sometimes corrects or explains something wrongly. For everyday talk it is good enough. Check important words in a dictionary, or ask a person.

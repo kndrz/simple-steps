@@ -111,7 +111,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Tekstas jau parašytas? Nukopijuokite jį ir įklijuokite po prašymu, tada ištrinkite vardus ir numerius. Neturite teksto? Parašykite du sakinius apie daiktą, kurį parduotumėte.
+    tip: Tekstas jau parašytas kitur? Pirma įklijuokite prašymą. Tada nukopijuokite savo tekstą, įklijuokite po prašymu ir ištrinkite vardus bei numerius. Neturite teksto? Parašykite du sakinius apie daiktą, kurį parduotumėte.
   - title: Dabar – jūsų tekstas
     kind: do
     only: [windows, mac, chromebook]
@@ -123,7 +123,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Tekstas jau parašytas? Nukopijuokite jį ir įklijuokite po prašymu, tada ištrinkite vardus ir numerius. Neturite teksto? Parašykite du sakinius apie daiktą, kurį parduotumėte.
+    tip: Tekstas jau parašytas kitur? Pirma įklijuokite prašymą. Tada nukopijuokite savo tekstą, įklijuokite po prašymu ir ištrinkite vardus bei numerius. Neturite teksto? Parašykite du sakinius apie daiktą, kurį parduotumėte.
   - title: Patikrinkite ir naudokite
     kind: do
     only: [android, iphone]

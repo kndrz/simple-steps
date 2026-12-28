@@ -24,7 +24,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 684
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "514ec3db53d8", practice: "8597f28f3232"}
+translatedFrom: {lang: lt, source: "929491dc8055", practice: "8597f28f3232"}
 title: Your dog or cat is missing? AI writes the notice fast
 summary: Tell AI where and when your pet went missing and what it looks like. It puts together a clear notice. Keep one mark to yourself; it shows you the real finder.
 minutes: 3
@@ -85,25 +85,25 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write who went missing, where and when, and what they look like.
+      Leave out one mark, such as a spot or a small scar. It shows you the real finder.
     there: There, paste the request, write who went missing and where under it, and press the arrow.
     prompt: 'Write a short notice about a missing pet. Who went missing, where and when, and what they look like:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Leave out one mark, such as a spot or a small scar. No need for your home address either; a phone number is enough.
+    tip: No need for your home address; a phone number is enough. Under the answer, press the two sheets and paste the notice where you'll post it.
   - title: Now your own notice
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write who went missing, where and when, and what they look like.
+      Leave out one mark, such as a spot or a small scar. It shows you the real finder.
     there: There, paste the request, write who went missing and where under it, and press Enter.
     prompt: 'Write a short notice about a missing pet. Who went missing, where and when, and what they look like:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Leave out one mark, such as a spot or a small scar. No need for your home address either; a phone number is enough.
+    tip: No need for your home address; a phone number is enough. Under the answer, press the two sheets and paste the notice where you'll post it.
   - title: A “finder” got in touch?
     kind: read
     text: Ask for a new photo, and ask about the mark you left out. Which “finder” is real?

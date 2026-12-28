@@ -133,7 +133,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Don't give ChatGPT your name, ID number, birth date or address. Describe your health in general.
+      Tell ChatGPT how you feel and what you take. Leave out your name, ID number, birth date and address.
     there: 'There, paste the request, write your notes after it, then press the arrow.'
     prompt: |
       Help me prepare for a doctor's visit. From my notes, write a short, clear note for the doctor and the 3 most important questions. Use only my notes. Do not guess the illness or give advice about medicines.
@@ -148,7 +148,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Don't give ChatGPT your name, ID number, birth date or address. Describe your health in general.
+      Tell ChatGPT how you feel and what you take. Leave out your name, ID number, birth date and address.
     there: 'There, paste the request, write your notes after it, then press Enter.'
     prompt: |
       Help me prepare for a doctor's visit. From my notes, write a short, clear note for the doctor and the 3 most important questions. Use only my notes. Do not guess the illness or give advice about medicines.

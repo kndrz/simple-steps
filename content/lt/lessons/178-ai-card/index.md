@@ -9,6 +9,9 @@
 #   Riba: „Tools such as image creation have separate limits“, „ChatGPT shows that you've reached your image creation
 #   limit and when you can try again“ (https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq); nemokamame
 #   plane – „Limited image creation“ (https://chatgpt.com/pricing/). Skaičiaus „OpenAI“ neskelbia, todėl nesakome.
+#   Patikrinta dar kartą 2026-12-28: https://chatgpt.com/pricing/ nemokamam planui tebesako „Limited image creation“,
+#   skaičiaus nėra. Ar paveikslėlį sukuria neprisijungus, nė vienas atidarytas puslapis nesako: pamoka lieka prie „gali
+#   paprašyti prisijungti“.
 # - „Gemini“: „you must be signed in to Gemini Apps“ (https://support.google.com/gemini/answer/14286560): be paskyros
 #   niekaip. Nemokamai – „Standard limits“, skaičiaus nėra (https://support.google.com/gemini/answer/16275805).
 # - „Copilot“: paveikslėlius kurti leidžia prisijungus su asmenine paskyra; nemokamos versijos ribos puslapis nemini
@@ -130,7 +133,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite pokalbį su žmogumi, kurį sveikinate. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
+    text: Žinučių programėlėje atidarykite pokalbį su žmogumi, kurį sveikinate. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Du telefonai su tuo pačiu pokalbiu. 1 – laukelio gale apibrėžtas paveikslėlio ženklas. 2 – po pridėtu gėlių paveikslėliu apibrėžtas parašytas tekstas. 3 – siuntimo rodyklė.'

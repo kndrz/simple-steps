@@ -9,6 +9,9 @@
 #   The limit: "Tools such as image creation have separate limits", "ChatGPT shows that you've reached your image
 #   creation limit and when you can try again" (https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq); the
 #   free plan has "Limited image creation" (https://chatgpt.com/pricing/). OpenAI gives no number, so neither do we.
+#   Checked again 2026-12-28: https://chatgpt.com/pricing/ still says "Limited image creation" for the free plan, with
+#   no number. No page we opened says whether a picture is made while signed out: the lesson keeps "may ask you to
+#   sign in".
 # - Gemini: "you must be signed in to Gemini Apps" (https://support.google.com/gemini/answer/14286560): never without an
 #   account. Free use has "Standard limits", no number (https://support.google.com/gemini/answer/16275805).
 # - Copilot: signing in with a personal account is what opens image creation; the page names no limit for the free
@@ -31,7 +34,7 @@
 id: 178-ai-card
 status: published
 unverified: "nobody signed in or asked for a picture: the steps come from OpenAI's, Google's and Apple's help pages; not seen on a real screen: whether ChatGPT asks for an account, whether the text stays in the box after signing in, where the save line sits in the menu, and its words in Safari on a phone"
-translatedFrom: {lang: lt, source: "0c77d90bbd95", practice: "b7cb7686f4e4"}
+translatedFrom: {lang: lt, source: "f38ee006faaf", practice: "b7cb7686f4e4"}
 order: 418
 group: talk
 reviewed: 2026-12-26
@@ -132,7 +135,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Open your chat with that person. Press the picture sign (1) and choose the new picture. Write your own greeting (2) and send (3).
+    text: In your messaging app, open your chat with that person. Press the picture sign (1) and choose the new picture. Write your own greeting (2) and send (3).
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Two phones with the same chat. 1: the picture sign at the end of the box, ringed. 2: the text written under the added picture of flowers, ringed. 3: the send arrow.'

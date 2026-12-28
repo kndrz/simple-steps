@@ -24,7 +24,7 @@
 id: 203-ai-fix-text
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen: whether AI finds all 5 mistakes, whether the text comes first and the list of changes under it, and whether the two sheets copy both"
-translatedFrom: {lang: lt, source: "7f9526fce881", practice: "dfdcd71dd42a"}
+translatedFrom: {lang: lt, source: "0d3dca654ab9", practice: "f70c85d8572e"}
 order: 473
 group: talk
 reviewed: 2026-12-26
@@ -112,7 +112,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Already written it? Copy it, paste it after the request, then delete the names and numbers. No text? Write two sentences about something you could sell.
+    tip: Already written it somewhere else? Paste the request first. Then copy your text, paste it after the request and delete the names and numbers. No text? Write two sentences about something you could sell.
   - title: Now, your own text
     kind: do
     only: [windows, mac, chromebook]
@@ -124,7 +124,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Already written it? Copy it, paste it after the request, then delete the names and numbers. No text? Write two sentences about something you could sell.
+    tip: Already written it somewhere else? Paste the request first. Then copy your text, paste it after the request and delete the names and numbers. No text? Write two sentences about something you could sell.
   - title: Check it and use it
     kind: do
     only: [android, iphone]

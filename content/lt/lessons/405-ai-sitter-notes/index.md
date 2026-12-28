@@ -80,7 +80,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Atmintinę nusiųskite kaimynui žinute.
+    tip: DI prisimena pokalbį, todėl visos atmintinės kartoti nereikia.
   - title: Paprašykite papildyti
     kind: do
     only: [windows, mac, chromebook]
@@ -89,31 +89,31 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Atmintinę nukopijuokite į dokumentą ir atsispausdinkite ją.
+    tip: DI prisimena pokalbį, todėl visos atmintinės kartoti nereikia.
   - title: Dabar – jūsų atmintinė
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, ką ir kada reikia daryti, kol jūsų nebus.
+      Durų kodo DI nerašykite – kaimynui jį pasakysite patys.
     there: Ten įklijuokite prašymą, po juo parašykite, ką reikia daryti, ir paspauskite rodyklę.
     prompt: 'Parašyk aiškią atmintinę žmogui, kuris prižiūrės mano namus, kol manęs nebus. Ką ir kada reikia daryti:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Patikrinkite laikus ir kiekius. Durų kodo DI nerašykite – pasakykite jį patys.
+    tip: Patikrinkite laikus ir kiekius. Po atsakymu paspauskite du lapelius ir įklijuokite atmintinę žinutėje kaimynui.
   - title: Dabar – jūsų atmintinė
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, ką ir kada reikia daryti, kol jūsų nebus.
+      Durų kodo DI nerašykite – kaimynui jį pasakysite patys.
     there: Ten įklijuokite prašymą, po juo parašykite, ką reikia daryti, ir paspauskite Enter.
     prompt: 'Parašyk aiškią atmintinę žmogui, kuris prižiūrės mano namus, kol manęs nebus. Ką ir kada reikia daryti:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Patikrinkite laikus ir kiekius. Durų kodo DI nerašykite – pasakykite jį patys.
+    tip: Patikrinkite laikus ir kiekius. Po atsakymu spustelėkite du lapelius, įklijuokite atmintinę į dokumentą ir atsispausdinkite.
 ---
 Atmintinę palikite matomoje vietoje, pavyzdžiui, ant šaldytuvo, o jos kopiją nusiųskite žinute.
 

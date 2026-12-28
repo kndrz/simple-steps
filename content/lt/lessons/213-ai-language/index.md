@@ -14,6 +14,11 @@
 #   Start Voice in the message box“, „If prompted, allow your browser to access your microphone“
 #   (https://help.openai.com/en/articles/8400625-voice-mode-faq). Ar balsui reikia paskyros, puslapis nesako. Neprisijungus
 #   mygtukas „Pradėti pokalbį balsu“ telefono pločio puslapyje matytas 2026-12-24 (žr. 16 pamoką), bet nespaustas.
+#   Patikrinta dar kartą 2026-12-28: nemokamame plane – „Limited voice chats“ (https://chatgpt.com/pricing/); balso
+#   ženklas – „tap the voice icon in the bottom right“ (https://chatgpt.com/features/voice/); pokalbis balsu vyksta tame
+#   pačiame pokalbyje, telefone ir naršyklėje: „tapping or clicking on the 'waveform' icon next to ChatGPT's text field“
+#   (https://www.engadget.com/ai/now-you-can-use-chatgpt-voice-without-leaving-your-chat-195000538.html, 2025-11-25).
+#   Ar balsas veikia neprisijungus, nė vienas atidarytas puslapis nesako: pamoka lieka prie „gali reikėti paskyros“.
 # - DI klysta: „Sometimes, it might sound confident—even when it's wrong“
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth); juo negalima remtis kaip vieninteliu šaltiniu
 #   ar vietoj specialisto (https://openai.com/policies/eu-terms-of-use/).
@@ -44,7 +49,7 @@ short:
   - 'Parašykite: „Tu – padavėjas, aš – klientas. Rašyk angliškai po vieną trumpą sakinį ir lauk atsakymo. Klaidas paaiškink lietuviškai.“'
   - Atsakykite trumpai. Nežinote žodžio? Parašykite jį lietuviškai.
   - Tikro vardo ir kitų savo duomenų nerašykite – sugalvokite netikrus.
-  - DI gali suklysti. Žodžius apie vaistus ir sutartis patikrinkite kitur.
+  - DI gali suklysti. Žodžius apie vaistus ir sutartis patikrinkite žodyne arba paklauskite žmogaus.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kava angliškai'
@@ -91,7 +96,7 @@ steps:
     text: |
       Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
 
-      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite kitur.
+      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite žodyne.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -102,7 +107,7 @@ steps:
     text: |
       Laukelyje parašykite trumpą atsakymą (1), pavyzdžiui, „Coffee with milk, please“. Spauskite rodyklę (2).
 
-      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite kitur.
+      Nežinote žodžio? Parašykite jį lietuviškai. DI gali suklysti: žodžius apie vaistus ir sutartis patikrinkite žodyne.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -135,7 +140,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
+      Tame pačiame pokalbyje paspauskite bangeles laukelio dešinėje. Leiskite naudoti mikrofoną, tada kalbėkite angliškai.
 
       Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
@@ -146,7 +151,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tame pačiame pokalbyje spauskite bangeles laukelio dešinėje ir kalbėkite angliškai. Leiskite naudoti mikrofoną.
+      Tame pačiame pokalbyje paspauskite bangeles laukelio dešinėje. Leiskite naudoti mikrofoną, tada kalbėkite angliškai.
 
       Nemokamai kalbėti galima ribotą laiką, gali reikėti nemokamos paskyros. Baigę uždarykite „ChatGPT“.
     image:
@@ -156,4 +161,4 @@ steps:
 ---
 Kalbėti drąsiau, kai pokalbį jau esate išbandę. Su DI galite klysti ir pradėti iš naujo.
 
-DI kartais pataiso ne taip arba neteisingai paaiškina. Kasdieniam pokalbiui to užtenka, o svarbius žodžius patikrinkite kitur.
+DI kartais pataiso ne taip arba neteisingai paaiškina. Kasdieniam pokalbiui to užtenka, o svarbius žodžius patikrinkite žodyne arba paklauskite žmogaus.

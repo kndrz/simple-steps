@@ -144,7 +144,7 @@ steps:
     text: |
       Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
-      DI tik sudėlioja juos greta. Kurį rinktis, sprendžiate jūs.
+      DI tik sudėlioja pasiūlymus greta. Kurį rinktis, sprendžiate jūs.
     image:
       src: media/shared/chatgpt/offers-missing-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje atsakymo sąrašas padidintas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'
@@ -155,7 +155,7 @@ steps:
     text: |
       Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
-      DI tik sudėlioja juos greta. Kurį rinktis, sprendžiate jūs.
+      DI tik sudėlioja pasiūlymus greta. Kurį rinktis, sprendžiate jūs.
     image:
       src: media/shared/chatgpt/offers-missing-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Atsakymas – sąrašas: 1 – apibrėžti abiejų pasiūlymų skaičiai, 2 – apibrėžta pilka vieta, kur antrojo pasiūlymo skaičiaus nėra.'
