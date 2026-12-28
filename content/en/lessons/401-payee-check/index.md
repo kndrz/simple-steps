@@ -22,7 +22,7 @@ order: 670
 group: safe
 reviewed: 2026-12-28
 countryChecked: [step 1 tip]
-translatedFrom: {lang: lt, source: "a7be7c09660f", practice: "50e4b22547c2"}
+translatedFrom: {lang: lt, source: "7d9d60dcbff8", practice: "50e4b22547c2"}
 title: The bank says the payee's name doesn't match? Stop the transfer
 summary: Before a transfer, the bank checks the name against the account number. If they don't match, don't send until you're sure who you're paying.
 minutes: 3
@@ -49,7 +49,7 @@ steps:
     tip: Your bank's website says since when it checks the payee, and for which transfers.
   - title: What does the answer mean?
     kind: read
-    text: 'Match (1): you can go on. Close match (2): the bank shows the real name; compare. No match (3): stop. Couldn''t check (4): make sure some other way who you''re paying.'
+    text: 'Match (1): you can go on. Close match (2): the bank shows the real name; compare. No match (3): stop. Can''t check (4): make sure some other way who you''re paying.'
     image:
       src: media/shared/payee/results.svg
       alt: 'Four answer rows, one under another. 1: green, with a tick. 2: yellow, with a wave sign, and a person sign by its second line. 3: pink, with a red cross. 4: grey, with a question mark.'

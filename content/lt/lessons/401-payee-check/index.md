@@ -45,7 +45,7 @@ steps:
     tip: Lietuvoje, kaip ir visoje euro zonoje, bankai gavėją tikrina nuo 2025 m. spalio 9 d., kai pervedate eurus.
   - title: Ką reiškia atsakymas?
     kind: read
-    text: Sutampa (1) – galite tęsti. Beveik sutampa (2) – bankas parodo tikrą vardą, palyginkite. Nesutampa (3) – sustokite. Patikrinti nepavyko (4) – įsitikinkite kitu būdu, kam mokate.
+    text: Sutampa (1) – galite tęsti. Beveik sutampa (2) – bankas parodo tikrą vardą, palyginkite. Nesutampa (3) – sustokite. Patikrinti nepavyksta (4) – įsitikinkite kitu būdu, kam mokate.
     image:
       src: media/shared/payee/results.svg
       alt: 'Keturios atsakymų eilutės viena po kita. 1 – žalia, su varnele. 2 – geltona, su bangelių ženklu, o prie antros jos eilutės – žmogaus ženklas. 3 – rausva, su raudonu kryžiuku. 4 – pilka, su klaustuku.'
