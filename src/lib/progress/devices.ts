@@ -222,7 +222,13 @@ export function viewFor(
   }
   const seen = new Set(seenSteps);
   const next = list.find((n) => !seen.has(n));
-  const resume = list.filter((n) => seen.has(n)).at(-1) ?? list[0] ?? 1;
+  const shared = typeof steps === 'number' ? [] : sharedStart(steps);
+  let resume = list.filter((n) => seen.has(n)).at(-1) ?? list[0] ?? 1;
+  // The device not known and the last step every device plays done (its task ticked): "Continue" leads
+  // on to the step that asks for the device, not back to the finished task (lesson 5, the first task
+  // "Start here" opens: review of PR 506).
+  const lastShared = shared.at(-1);
+  if (!known && resume === lastShared && progress?.doneSteps?.includes(resume) && list.includes(resume + 1)) resume += 1;
   return {
     device,
     known,
@@ -232,18 +238,23 @@ export function viewFor(
     resume,
     position: Math.max(1, list.indexOf(resume) + 1),
     allSeen: list.length > 0 && next === undefined,
-    shared: typeof steps === 'number' ? [] : sharedStart(steps),
+    shared,
   };
 }
 
 /**
  * Where "Continue" leads: the step to continue on, on the device's own address; or, when the
  * device is not known, the lesson's first page, which asks for it (a step every device plays
- * before the question, sharedStart: that step, without a device). `lessonHref` is the address of
+ * before the question, sharedStart: that step, without a device; the last of them done: the step after
+ * them, which asks). `lessonHref` is the address of
  * the lesson's first page, ending in "/".
  */
 export function viewHref(lessonHref: string, view: View): string {
-  if (!view.known) return view.shared.includes(view.resume) ? `${lessonHref}${view.resume}/` : lessonHref;
+  if (!view.known) {
+    // A step every device plays, or the one right after them, which asks for the device (viewFor).
+    const asks = (view.shared.at(-1) ?? -1) + 1;
+    return view.shared.includes(view.resume) || view.resume === asks ? `${lessonHref}${view.resume}/` : lessonHref;
+  }
   return view.device ? `${lessonHref}${view.device}/${view.resume}/` : `${lessonHref}${view.resume}/`;
 }
 
