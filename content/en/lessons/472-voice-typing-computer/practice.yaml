@@ -1,0 +1,33 @@
+# Check yourself for lesson 472 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You want to dictate an email to a Windows computer. Which keys do you press?
+    answers:
+      - text: The Windows key and H.
+        right: true
+        why: A bar with a microphone appears, and you can speak.
+      - text: Ctrl and P.
+        why: That prints. It doesn't take dictation.
+      - text: Alt and F4.
+        why: That closes the program.
+  - question: You pressed the keys, but nothing happened. What do you check first?
+    answers:
+      - text: Whether you clicked where the text should appear.
+        right: true
+        why: The computer types where the short line is blinking.
+      - text: Whether the computer is plugged into the mains.
+        why: You can dictate without the cable. First click the text box.
+      - text: Whether the speakers are turned up loud enough.
+        why: The speakers aren't needed here. The computer listens through the microphone.
+  - question: You've finished dictating. What do you click so the computer stops listening?
+    image:
+      src: media/shared/pcvoice/stop.svg
+      alt: 'An email with three written lines. 1 – the blue microphone in the bar is circled.'
+    answers:
+      - text: The microphone marked 1.
+        right: true
+        why: The computer stops listening, and the text you dictated stays.
+      - text: The blue button at the bottom of the email.
+        why: That would send the email, and you should read it first.
+      - text: I'll turn the whole computer off.
+        why: No need. Clicking the microphone is enough.
