@@ -50,7 +50,7 @@ title: '„ChatGPT“ paskyra ir klausimas balsu'
 summary: Prie „ChatGPT“ nemokamai prisijunkite naudodami „Google“ paskyrą, paklauskite balsu ir vėliau grįžkite prie pokalbio.
 minutes: 5
 recipe: app-tour
-level: start
+level: everyday
 ai-stage: ask
 teaches: [ai-account, ai-voice]
 uses: [email-address]

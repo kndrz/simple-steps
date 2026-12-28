@@ -13,7 +13,7 @@ levels:
     ladder: Complete beginner
   - id: everyday
     title: Everyday basics
-    summary: 'Email, passwords, Wi-Fi, logging in to your bank: what most days ask for.'
+    summary: 'Email, passwords, an AI account, Wi-Fi, logging in to your bank: what most days ask for.'
     canAlready: You can already open a website and type a few words.
     ladder: Your phone or computer is familiar
     questions:

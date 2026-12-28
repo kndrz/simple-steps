@@ -58,8 +58,9 @@
 #   without an account: true in Lithuania; the English template says "in many countries".
 # - 2026-12-28: step 8 compares with Gemini, not Copilot. gemini.google.com answers signed out (read live
 #   2026-12-24, lesson 17); copilot.com shows most signed-out visitors a sign-in wall since summer 2026
-#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13, 16 and 28, so a newcomer
-#   meets it right after the first question to AI.
+#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13 and 28, so a newcomer
+#   meets it right after the first question to AI; lesson 16 (the ChatGPT account) opens the second level,
+#   right after the email lessons it needs.
 id: 15-choose-ai
 status: published
 order: 15
@@ -71,6 +72,7 @@ recipe: understand
 level: start
 ai-stage: understand
 teaches: [choose-ai-app]
+uses: [ask-ai]
 reviewed: 2026-12-20
 short:
   - Pradedančiajam keturios didžiosios DI programėlės daro beveik tą patį. Pasirinkite vieną ir pradėkite. Pakeisti galėsite bet kada.

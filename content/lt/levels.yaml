@@ -13,7 +13,7 @@ levels:
     ladder: Pradedate nuo nulio
   - id: everyday
     title: Kasdieniai reikalai
-    summary: El. paštas, slaptažodžiai, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
+    summary: El. paštas, slaptažodžiai, DI paskyra, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
     ladder: Telefonas ar kompiuteris – jau pažįstami
     questions:

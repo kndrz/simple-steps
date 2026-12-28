@@ -60,11 +60,12 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 # - 2026-12-28: step 8 compares with Gemini, not Copilot. gemini.google.com answers signed out (read live
 #   2026-12-24, lesson 17); copilot.com shows most signed-out visitors a sign-in wall since summer 2026
-#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13, 16 and 28, so a newcomer
-#   meets it right after the first question to AI.
+#   (Windows Report, 2026-08-18). The lesson moved to the first level with 12, 13 and 28, so a newcomer
+#   meets it right after the first question to AI; lesson 16 (the ChatGPT account) opens the second level,
+#   right after the email lessons it needs.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "cfab0463405b", practice: "2211954c9a58"}
+translatedFrom: {lang: lt, source: "ef7fab2f04c2", practice: "2211954c9a58"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -75,6 +76,7 @@ recipe: understand
 level: start
 ai-stage: understand
 teaches: [choose-ai-app]
+uses: [ask-ai]
 reviewed: 2026-12-20
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
