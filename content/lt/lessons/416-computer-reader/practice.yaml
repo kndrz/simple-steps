@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 416 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kompiuteris ėmė garsiai skaityti kiekvieną mygtuką, o aplink laukelį atsirado rėmelis. Kas nutiko?
+    image:
+      src: media/shared/readaloud/talking.svg
+      alt: 'Nešiojamasis kompiuteris su atidarytu langu: vienas laukelis apvestas mėlynu rėmeliu. Šalia ekrano – garsiakalbio ženklas su garso bangomis.'
+    answers:
+      - text: Įsijungė ekrano skaitytuvas.
+        right: true
+        why: Jį išjungia tie patys klavišai, kurie įjungė.
+      - text: Kompiuteris užkrėstas virusu.
+        why: Virusas čia niekuo dėtas – tai kompiuterio pagalbinė funkcija.
+      - text: Sugedo garso plokštė.
+        why: Plokštė sveika – kompiuteris tiesiog skaito tai, kas ekrane.
+  - question: „Windows“ kompiuteris kalba be paliovos. Kuriuos klavišus spaudžiate?
+    answers:
+      - text: Ctrl, „Windows“ klavišą ir Enter.
+        right: true
+        why: Tas pats derinys skaitytuvą ir įjungia, ir išjungia.
+      - text: Ctrl, Alt ir Delete.
+        why: Šis derinys atidaro kitą meniu, skaitytuvo jis neišjungia.
+      - text: Kelis kartus paspausti Esc.
+        why: Esc tik uždaro meniu ar langą – skaitytuvas kalbės toliau.
+  - question: Kompiuteris nekalba. Ar verta dėl visa ko paspausti skaitytuvo klavišus?
+    answers:
+      - text: Ne – taip jį įjungsite.
+        right: true
+        why: Tie patys klavišai skaitytuvą ir įjungia. Spauskite juos tik tada, kai kompiuteris kalba.
+      - text: Taip – jis neįsijungs vėl.
+        why: Ne – kitą kartą paspaudus tuos pačius klavišus jis vėl įsijungs.
+      - text: Taip – taip patikrinsite garsą.
+        why: Garso taip nepatikrinsite – tik įjungsite skaitytuvą.
