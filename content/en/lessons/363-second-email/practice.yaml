@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 363 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Work mail comes to an Outlook address, personal mail to Gmail. What do you do?
+    answers:
+      - text: Add the Outlook address to the Gmail app.
+        right: true
+        why: Right. Both addresses will be in one app.
+      - text: Make a third address.
+        why: No. A third address only adds to the muddle.
+      - text: Forward work mail to yourself by hand.
+        why: No need. Adding the address to the app is enough.
+  - question: You've added a second address. How do you see its mail?
+    answers:
+      - text: Install a second copy of the Gmail app.
+        why: No. One app shows both addresses.
+      - text: Press the picture and choose the second address.
+        right: true
+        why: Right. That switches the address at any time.
+      - text: Delete the first address from the phone.
+        why: No. Both addresses can be there together; just switch.
+  - question: The second address isn't Gmail but another mail service. What do you do when adding it?
+    answers:
+      - text: Nothing; other services can't be added.
+        why: No. They can; choose your service in the list, or Other.
+      - text: Make a new Gmail address.
+        why: No need. The old address stays; just add it.
+      - text: Choose my service in the list, or Other.
+        right: true
+        why: Right. The Gmail app shows mail from other services too.

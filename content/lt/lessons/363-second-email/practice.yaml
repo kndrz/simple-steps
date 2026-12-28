@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 363 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Darbo laiškai ateina į „Outlook“ adresą, o asmeniniai – į „Gmail“. Ką darote?
+    answers:
+      - text: Pridedu „Outlook“ adresą į „Gmail“ programėlę.
+        right: true
+        why: Teisingai. Abu adresai bus vienoje programėlėje.
+      - text: Susikuriu trečią adresą.
+        why: Ne. Trečias adresas tik padidins painiavą.
+      - text: Darbo laiškus persiunčiu sau ranka.
+        why: Nebūtina. Užtenka pridėti adresą į programėlę.
+  - question: Pridėjote antrą adresą. Kaip pamatyti jo laiškus?
+    answers:
+      - text: Įsidiegiu dar vieną „Gmail“ programėlę.
+        why: Ne. Viena programėlė rodo abu adresus.
+      - text: Paspaudžiu nuotrauką ir pasirenku antrą adresą.
+        right: true
+        why: Teisingai. Taip perjungsite adresą bet kada.
+      - text: Ištrinu pirmą adresą.
+        why: Ne. Abu adresai gali būti kartu – tik perjunkite.
+  - question: Antras adresas – ne „Gmail“, o kito pašto. Ką darote pridėdami?
+    answers:
+      - text: Nieko – kitų paštų pridėti negalima.
+        why: Ne. Galima – rinkitės savo paštą sąraše arba „Kita“.
+      - text: Susikuriu naują „Gmail“ adresą.
+        why: Nebūtina. Senas adresas lieka – tik pridėkite jį.
+      - text: Renkuosi savo paštą sąraše arba „Kita“.
+        right: true
+        why: Teisingai. „Gmail“ programėlė rodo ir kitų paštų laiškus.
