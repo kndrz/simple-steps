@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 478 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Spausdintuve įstrigo lapas. Ką darote pirmiausia?
+    answers:
+      - text: Išjungiu spausdintuvą.
+        right: true
+        why: Teisingai. Į išjungtą spausdintuvą kišti rankas saugu.
+      - text: Traukiu lapą, kol spausdintuvas dar veikia.
+        why: Ne. Pirmiausia išjunkite spausdintuvą.
+      - text: Spausdinu dar kartą, kad lapas išlįstų.
+        why: Ne. Įstrigęs lapas tik dar labiau susiglamžys.
+  - question: Traukiant lapas suplyšo. Ką darote toliau?
+    answers:
+      - text: Išimu visas skiautes.
+        right: true
+        why: Teisingai. Kitaip lapai vėl įstrigs.
+      - text: Uždarau dangtį ir spausdinu toliau.
+        why: Ne. Skiautės viduje vėl sustabdys spausdintuvą.
+      - text: Pakratau spausdintuvą, kad skiautės iškristų.
+        why: Ne. Spausdintuvo nevartykite ir nekratykite – gali ištekėti rašalas.
+  - question: Kaip įdėti popierių, kad lapai neįstrigtų?
+    answers:
+      - text: Lygiai ir ne per daug.
+        right: true
+        why: Teisingai. Lygūs lapai be vargo patenka į spausdintuvą.
+      - text: Kuo daugiau, tuo geriau.
+        why: Ne. Perpildytame dėkle lapai stringa.
+      - text: Bet kaip – spausdintuvas susitvarkys.
+        why: Ne. Kreivai įdėti lapai dažnai įstringa.

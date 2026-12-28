@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 480 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: Where is the best place for a laptop while you work?
+    answers:
+      - text: On a table.
+        right: true
+        why: Right. On a hard surface, air reaches the holes freely.
+      - text: On a pillow.
+        why: No. A pillow covers the holes, and the computer heats up.
+      - text: On a blanket in bed.
+        why: No. A blanket covers the holes, and the computer heats up.
+  - question: The computer on your lap roars and gets hot. What do you do?
+    answers:
+      - text: I put it on a hard surface.
+        right: true
+        why: Right. That way it cools down more easily.
+      - text: I cover it with a blanket.
+        why: No. A blanket keeps the heat in.
+      - text: Nothing; that's how it should be.
+        why: No. A hot computer slows down and can break.
+  - question: The computer is a few years old and roars even on a table. What can help?
+    answers:
+      - text: A repair shop cleans out the dust.
+        right: true
+        why: Right. Dust builds up inside over the years.
+      - text: A new mat under the mouse.
+        why: No. A mouse mat won't cool the computer.
+      - text: Making the screen brighter.
+        why: No. The screen's brightness won't cool the computer.
