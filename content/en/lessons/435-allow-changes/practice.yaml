@@ -17,7 +17,7 @@ check:
       - text: I click “Yes”, so it stops bothering me.
         why: No. You might let in a harmful program.
       - text: I leave the window and go on watching.
-        why: You can't; the computer waits until you answer. Click “No”.
+        why: You can't; until you answer, you can't click anything else. Click “No”.
   - question: 'A “Microsoft” employee calls: they tell you to download a program and click “Yes” in the window. What do you do?'
     answers:
       - text: I hang up.

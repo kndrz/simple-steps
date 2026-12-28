@@ -18,8 +18,8 @@ order: 702
 group: internet
 reviewed: 2026-12-28
 translatedFrom: {lang: lt, source: "4a67c56b960e", practice: "5cd2fb6867b9"}
-title: A website asks you to confirm your email? Press the button in its email
-summary: After you sign up, the website sends an email with a button or a code. Open your email and press the button; that's how the website knows the address is really yours.
+title: A website asks you to confirm your email address? Press the button in its email
+summary: Once you sign up on a website, you'll get an email with a button or a code. Open your email and press the button; that confirms the address is really yours.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -28,19 +28,19 @@ skills: {confirm-email: Confirm your email address}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Signed up, and the website asks you to confirm your email? It has already sent you an email.
+  - Signed up, and the website asks you to confirm your email address? It has already sent you an email.
   - Don't close the website. Open your email and find the newest email from that website.
   - Press the button in the email, or type the code on the website.
   - No email? Wait a minute and look in the “Spam” folder.
   - Didn't ask for a confirmation email? Don't press anything; delete it.
 steps:
-  - title: What is the website waiting for?
+  - title: What are you asked to do?
     kind: read
     text: |
-      You signed up on a shop's or clinic's website, and it says: “Confirm your email address.” What do you do?
+      You signed up on a shop's or clinic's website, and you see: “Confirm your email address.” What do you do?
     compare:
       - text: I wait for the website to refresh
-        why: It won't. The website is waiting for you to press the button in its email.
+        why: It won't. First press the button in the website's email.
         good: false
       - text: I open my email
         why: Right. The website has already sent an email there.
@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/confirmemail/button.svg
       alt: 'Two phones. 1: in the middle of an open email, a big coloured button, outlined. 2: on the other phone, on a website, a green tick, outlined.'
-    tip: Not a button but a number code in the email? Type it on the website you left open.
+    tip: Not a button but a code of digits in the email? Type it on the website you left open.
   - title: The button doesn't last long
     kind: read
     text: |

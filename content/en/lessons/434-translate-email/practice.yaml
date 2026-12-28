@@ -17,12 +17,12 @@ check:
       - text: I trust the translation; it's always exact.
         why: No. Translation sometimes gets things wrong.
       - text: I pay at once, so I'm not late.
-        why: No. First make sure how much you really have to pay.
+        why: No. First check how much you really have to pay.
   - question: A translated email from a stranger promises a prize if you pay a fee. What do you do?
     answers:
       - text: I pay nothing; it's a scam.
         right: true
-        why: Right. A real prize doesn't ask for a fee.
+        why: Right. You don't pay for a real prize.
       - text: I pay; the email is translated, after all.
         why: No. Translation doesn't make an email real.
       - text: I reply and ask for more information.

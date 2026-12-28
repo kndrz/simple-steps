@@ -34,7 +34,7 @@ platforms: [android, iphone]
 short:
   - On Android, open the **Settings** app, type “date” in the search and choose the date and time settings.
   - Turn on the “Automatic date and time” switch.
-  - On an iPhone, open the **Settings** app, press **General**, then **Date & Time**. Turn on “Set Automatically”.
+  - On an iPhone, open the **Settings** app, press **General**, then **Date & Time**. Turn on the “Set Automatically” switch.
   - Still wrong? Connect to the internet and restart the phone.
 steps:
   - title: Why the time matters
@@ -42,7 +42,7 @@ steps:
     text: |
       The phone's clock is fast or slow. Then alarms ring at the wrong time, reminders come late, and some websites and banking apps may not open. What do you do?
     compare:
-      - text: I set the time myself
+      - text: I set the right time
         why: It works, but you'll have to fix it again when the clocks change.
         good: false
       - text: I turn on automatic time

@@ -65,7 +65,7 @@ steps:
       src: media/shared/allowchanges/answer.svg
       alt: 'The window, enlarged. 1: at the top, a line with the program''s sign and name, outlined. At the bottom, 2: the left button, outlined; 3: the right button, outlined.'
       marked: [Yes, No]
-    tip: The top of the window is yellow? That means Windows doesn't know who made the program. Click “Yes” only if you know for sure where you got it.
+    tip: The top of the window is yellow? That means the program's maker is unknown. Click “Yes” only if you know for sure where you got it.
   - title: When someone else tells you to
     kind: read
     text: |
