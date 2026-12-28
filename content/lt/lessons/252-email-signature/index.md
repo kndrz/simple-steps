@@ -35,7 +35,7 @@ steps:
     kind: read
     text: Parašas atsiras po kiekvienu laišku, kurį parašysite telefonu. Užtenka vienos ar dviejų eilučių.
     compare:
-      - text: Jonas Petraitis, santechnikas, tel. 8 600 00000
+      - text: Jonas Petraitis, santechnikas, tel. +370 600 00000
         why: Tinka. Žmogus iškart žinos, kas rašo ir kaip paskambinti.
         good: true
       - text: Jonas Petraitis, asmens kodas ir banko sąskaita
