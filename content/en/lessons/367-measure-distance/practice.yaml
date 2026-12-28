@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 367 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You want to know how much cable you need from the house to the garage. What do you do on the map?
+    answers:
+      - text: Mark the house and add a point on the garage.
+        right: true
+        why: Right. The distance in metres is shown at the bottom.
+      - text: Press the directions key for a car.
+        why: No. A route follows the roads; the cable goes straight.
+      - text: Zoom in on the map and guess by eye.
+        why: That's easy to get wrong. Measure it instead.
+  - question: On a phone, you added a point in the wrong place. What do you do?
+    answers:
+      - text: Close the app and start again.
+        why: You could, but there's no need. Remove the last point.
+      - text: Press Undo.
+        right: true
+        why: Right. The last point disappears; the others stay.
+      - text: Nothing; a point can't be removed.
+        why: It can. That's what Undo is for.
+  - question: Where do you see the whole distance you measured?
+    answers:
+      - text: In the search box at the top.
+        why: No. The distance is shown at the bottom.
+      - text: In a separate message on the phone.
+        why: No. It's on the same screen, at the bottom.
+      - text: At the bottom of the screen.
+        right: true
+        why: Right. When you add a point, the distance there changes at once.
