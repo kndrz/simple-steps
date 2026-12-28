@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 433 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: 'You signed up in an online shop, and you see: “We''ve sent you an email.” What do you do?'
+    answers:
+      - text: I open my email and press the button in the email.
+        right: true
+        why: Right. That confirms the address is yours.
+      - text: I sign up again.
+        why: No need. The email is already waiting in your inbox.
+      - text: I close the website and wait for a call.
+        why: No. First you need to confirm the address.
+  - question: The email still hasn't come after ten minutes. Where do you look for it?
+    answers:
+      - text: In the “Spam” folder.
+        right: true
+        why: Right. Emails from new senders sometimes land there.
+      - text: In the phone's gallery.
+        why: No. Emails are only in your email.
+      - text: In the website's settings.
+        why: No. Look for the email in your email, Spam included.
+  - question: You got an email saying “Confirm your account” from a website you never signed up to. What do you do?
+    answers:
+      - text: I press nothing and delete the email.
+        right: true
+        why: Right. Someone may have mistyped their address.
+      - text: I press the button; maybe it's a gift.
+        why: No. Don't press what you didn't ask for.
+      - text: I reply and ask what it is.
+        why: No need. Deleting the email is enough.
