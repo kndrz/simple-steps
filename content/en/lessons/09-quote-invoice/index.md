@@ -109,7 +109,7 @@ steps:
     text: |
       In the same chat, in the box (1), write your notes: the job, its size, when and for how much. Add: “Write a short, clear price quote for a client.” Press the arrow (2).
 
-      Compare the numbers with your notes. Under the answer, press the two sheets and paste it into a letter to the client.
+      Compare the numbers with your notes. Under the answer, press the two sheets and paste the text into a letter to the client.
     image:
       src: media/shared/chatgpt/shorter-devices.svg
       alt: 'ChatGPT on a phone and a computer, chatgpt.com at the top. On both, under the answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'

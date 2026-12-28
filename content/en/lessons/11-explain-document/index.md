@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "703d6f7c2ecf", practice: "0a427b8caf3e"}
+translatedFrom: {lang: lt, source: "cf3d52b0c997", practice: "0a427b8caf3e"}
 countryChecked: [step 3 tip]
 order: 11
 group: work
@@ -32,6 +32,9 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 7 entries (a step per device), now 3 steps for every device.
 #   Step 2 is lesson 12's paste Do block, step 3 lesson 12's photo Do block (the photo is taken first, lesson 24).
 #   A computer reader with a paper contract does step 3 with a phone; "Stuck?" helps.
+# - 2026-12-28, after a walk as a newcomer: line 3 of step 3 left out choosing the photos; it is now lesson 40's line
+#   (paste the question, +, Photos, the photos, the arrow). Step 2's tip is the learner's own device's (it explained
+#   both devices on each). The computer's line 3 is under 90 characters; where the file is, is in its tip.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 # Translating: translate the clauses and ChatGPT's answer in step 1 as they are, and the clauses in step 2's prompt
 #   the same way. The tip of step 3 is a country fact (country: below): free legal advice.
@@ -85,7 +88,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
+    tip: No menu? Press the box once, then hold your finger on it again.
   - title: Try it yourself
     kind: do
     only: [windows, mac, chromebook]
@@ -100,7 +103,7 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.'
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then hold down Ctrl (on a Mac, Cmd) and press V.'
+    tip: Nothing appeared? First press **1. Copy**, then click the box again, hold down Ctrl (on a Mac, Cmd) and press V.
   - title: Show your own contract
     kind: do
     sensitive: true
@@ -109,7 +112,7 @@ steps:
     text: |
       Take a photo of just the part you want to understand, without names or ID numbers.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press **+** (1), then **Photos** (2). Paste the question and press the arrow.
+    there: There, paste the question, press **+** (1), **Photos** (2), the photos, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -123,7 +126,7 @@ steps:
     text: |
       Take a photo of just the part you want to understand, without names or ID numbers.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press **+** (1), then **Photo Library** (2). Paste the question and press the arrow.
+    there: There, paste the question, press **+** (1), **Photo Library** (2), the photos, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -137,10 +140,10 @@ steps:
     text: |
       Add the contract file. Does it have your ID number in it? Paste only the clauses instead.
     prompt: What should I look out for before I sign? Give the numbers of the clauses.
-    there: There, press the plus and choose the file (usually in the **Downloads** folder). Paste the question and press Enter.
+    there: There, press the plus, choose the file, paste the question and press Enter.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: 'ChatGPT in a browser window, chatgpt.com at the top. The text box is circled: an added file in it, the plus at the bottom left.'
-    tip: A paper contract? Do this step on your phone. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+    tip: A paper contract? Do this step on your phone. The file is usually in the **Downloads** folder. ChatGPT says you have reached a limit? Try again tomorrow, or log in. For a loan or a home contract, ask a lawyer too. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.
