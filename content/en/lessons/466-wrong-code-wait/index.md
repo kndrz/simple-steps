@@ -77,7 +77,7 @@ steps:
     text: So you never have to guess the code, write it on a note (1). Keep the note at home, not with the phone.
     image:
       src: media/shared/lockout/note.svg
-      alt: 'An open drawer with a notebook in it. 1: a note with four digits as dots, outlined.'
+      alt: 'An open drawer with a notebook in it. 1: a note with four dots in place of the digits, outlined.'
 ---
 Can't remember the code at all? Stop guessing; the phone will have to be erased and set up again. Your photos come back if a copy is kept online. The lesson [“Keep your photos if the phone breaks”](lesson:36-photo-backup) shows how to keep one.
 

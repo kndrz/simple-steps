@@ -37,7 +37,7 @@ short:
   - Many phones charge to 80% and stop. It's not a fault; it makes the battery last longer.
   - For every day, 80% is usually enough.
   - On an iPhone, touch and hold the charging notification and press **Charge Now**.
-  - On a Samsung, **Settings** › **Battery** › **Battery protection** › **Basic**.
+  - On a Samsung, open the **Settings** app and press **Battery** › **Battery protection** › **Basic**.
 steps:
   - title: What is it?
     kind: read
@@ -74,7 +74,7 @@ steps:
       src: media/shared/charge80/now-iphone.svg
       alt: 'An iPhone Lock Screen, the notification opened. 1: the button under it, outlined.'
       marked: [Charge Now]
-    tip: No notification? In the Settings app, open Battery, then Charging, and drag the slider to 100%.
+    tip: No notification? In the Settings app, press Battery, then Charging, and drag the slider to 100%.
   - title: Open battery protection
     kind: do
     only: [android]

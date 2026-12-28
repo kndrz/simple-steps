@@ -28,19 +28,19 @@ minutes: 3
 recipe: how-to
 level: everyday
 teaches: [play-pending]
-skills: {play-pending: Get a stuck Google Play download going}
+skills: {play-pending: Start a stuck app download from Google Play}
 uses: [install-app, restart-phone]
 platforms: [android]
 short:
   - Google Play downloads one app at a time. Yours waits until the other downloads finish.
   - At the top of the store, press your picture or letter, then **Manage apps & device**. It shows whether other apps are updating.
   - Wait until they're updated; then your download starts too.
-  - Still waiting? Restart the phone and check that it has free space.
+  - The app is still waiting? Restart the phone and check that it has free space.
 steps:
   - title: What is it?
     kind: read
     text: |
-      You wanted to install an app, but a ring just spins around its icon (1), and the download doesn't start. Google Play downloads one app at a time, so yours waits in line.
+      You wanted to install an app, but a ring just spins around its icon (1). The download doesn't start. Google Play downloads one app at a time, so yours waits in line.
     image:
       src: media/shared/playwait/spinner.svg
       alt: 'An app page in Google Play. 1: the app icon, outlined, with a spinning ring around it.'
@@ -78,7 +78,7 @@ steps:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Two phones. 1: the buttons on the right side are ringed. 2: on the darkened screen, two round buttons; the lower one, with a round arrow, is ringed.'
       marked: [Restart]
-    tip: Still waiting after the restart? The phone may be short of space; the lesson “Free up space on your phone” helps.
+    tip: The app is still waiting after the restart? The phone may be short of space; the lesson “Free up space on your phone” helps.
 ---
 The lesson [“Install an app”](lesson:34-install-app) shows how to install an app.
 
