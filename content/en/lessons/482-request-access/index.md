@@ -49,7 +49,7 @@ steps:
   - title: Check the account
     kind: do
     away: true
-    text: The page says which account you're signed in with (1). Got the link at another email address? Sign in with that account; maybe you already have access.
+    text: The page says which account you're signed in to (1). Got the link at another email address? Sign in to that account; maybe you already have access.
     image:
       src: media/shared/reqaccess/account.svg
       alt: 'The same page. 1: the line with a round photo, outlined.'
