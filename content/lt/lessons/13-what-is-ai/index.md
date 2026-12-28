@@ -24,6 +24,10 @@
 # - 2026-12-24, after the pre-merge walk: step 1 no longer says "tai" before the answer is seen; step 2's way on when
 #   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
 #   line (what you write goes to the company and is kept there: the sources above).
+# - 2026-12-28, walked as a newcomer who comes here straight after lesson 05 (copy, paste and the arrow are
+#   done there once): step 2's text now says what to do (ask, then check) before the question to copy; step 3
+#   and short line 4 name the card number too and say who keeps what you write (the app's maker). chatgpt.com
+#   itself could not be opened from the machine this was written on, so nothing was read live that day.
 # Pictures: step 2 is lesson 12's paste Do block, split by device: ChatGPT's paste menu on a phone
 #   (public/media/shared/chatgpt/phone-paste.svg), Ctrl and V on a computer (paste-computer.svg).
 id: 13-what-is-ai
@@ -44,7 +48,7 @@ short:
   - DI atsako užtikrintai, net kai klysta.
   - 'Sveikinimas, vakarienės idėja ar skelbimo juodraštis: klaida nieko nekainuoja.'
   - 'Vaistai, pinigai, datos, telefono numeriai: pasitikrinkite kitur.'
-  - Slaptažodžių, PIN ir asmens kodo DI nerašykite.
+  - Slaptažodžių, PIN kodų, asmens kodo ir kortelės numerio DI nerašykite.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: Žmogus ir pagalbininkas prie stalo. Šalia pagalbininko – krūva knygų. Iš trijų jo eilučių dvi pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas užsirašinėja.
@@ -67,7 +71,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
+      Apie savo miestelį žinote daugiau nei DI. Paklauskite ir patikrinkite, ar jis neklysta.
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite miestelį ir spauskite rodyklę.
     image:
@@ -80,7 +84,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
+      Apie savo miestelį žinote daugiau nei DI. Paklauskite ir patikrinkite, ar jis neklysta.
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, prirašykite miestelį ir spauskite rodyklę.
     image:
@@ -90,7 +94,7 @@ steps:
     tip: '„Mac“ kompiuteryje laikykite nuspaudę Cmd ir paspauskite V. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
-    text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja į įmonę ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
+    text: 'Ne kiekviena klaida kainuoja vienodai. Ir dar: viską, ką parašote DI, gauna ir saugo jį sukūrusi įmonė. Todėl slaptažodžių, PIN kodų, asmens kodo ir kortelės numerio nerašykite.'
     compare:
       - text: Sveikinimas, vakarienės idėja, skelbimo juodraštis
         why: Klaida nieko nekainuoja.
