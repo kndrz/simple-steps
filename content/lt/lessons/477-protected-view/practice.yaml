@@ -26,4 +26,4 @@ check:
       - text: Spustelėju „Vis tiek redaguoti“.
         why: Toks failas gali pakenkti kompiuteriui.
       - text: Persiunčiu failą draugui patikrinti.
-        why: Taip pavojingas failas pasieks ir jį.
+        why: Šitaip pavojingas failas pasieks ir jį.

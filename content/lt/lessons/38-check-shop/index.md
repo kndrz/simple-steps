@@ -132,7 +132,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Parašykite parduotuvės pavadinimą ir „atsiliepimai“ (1). Skaitykite, ką rašo kitos svetainės (2).
+      Parašykite parduotuvės pavadinimą ir „atsiliepimai“ (1). Skaitykite, ką rašo kitose svetainėse (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'

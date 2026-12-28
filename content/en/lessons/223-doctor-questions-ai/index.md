@@ -30,7 +30,7 @@
 id: 223-doctor-questions-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes the note and three questions, uses only the notes, guesses no illness and gives no advice about medicines"
-translatedFrom: {lang: lt, source: "d0e7d9a24633", practice: "ec474f5cf358"}
+translatedFrom: {lang: lt, source: "d0e7d9a24633", practice: "6eec4baf049d"}
 order: 492
 group: talk
 reviewed: 2026-12-26

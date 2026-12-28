@@ -27,7 +27,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, source: "6b7e79b29f70", practice: "3f1991142fda"}
+translatedFrom: {lang: lt, source: "38426a03999d", practice: "3f1991142fda"}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'

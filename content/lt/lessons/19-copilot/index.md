@@ -100,7 +100,7 @@ steps:
       alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
       marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Mokėti nereikia: tinka „Google“ arba „Microsoft“ paskyra, o programėlės nereikia. Po **Tęsti naudojant Google** pasirinkite savo paskyrą. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir spauskite **Tolyn**. Neturite jokios paskyros? Spauskite **Susikurkite!** ir darykite, ką nurodo „Microsoft“, – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik tada nieko neišsaugoma.'
+    tip: 'Mokėti nereikia: tinka „Google“ arba „Microsoft“ paskyra, o programėlės nereikia. Paspaudę **Tęsti naudojant Google**, pasirinkite savo paskyrą. „Google“ paskyros neturite? Įrašykite el. pašto adresą ir spauskite **Tolyn**. Neturite jokios paskyros? Spauskite **Susikurkite!** ir darykite, ką nurodo „Microsoft“, – tai nemokama. Pokalbis atsidarė iš karto? Klausti galite ir neprisijungę, tik tada nieko neišsaugoma.'
   - title: Paklauskite „Copilot“
     kind: do
     open: {url: https://copilot.com, name: Copilot}

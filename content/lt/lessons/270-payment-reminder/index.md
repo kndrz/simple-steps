@@ -90,7 +90,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą, spauskite rodyklę.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Spauskite rodyklę.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
@@ -102,7 +102,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą, spauskite Enter.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Spauskite Enter.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg

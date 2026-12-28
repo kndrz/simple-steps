@@ -79,7 +79,7 @@ steps:
     image:
       src: media/shared/aisources/links-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Atsakymo eilučių gale – mažos nuorodos su spalvotu tašku. Dešinėje padidinta: 1 – nuoroda su raudonu tašku, 2 – po atsakymu mygtukas su trimis apskritimais.'
-    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų sakinių gale.'
+    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų, kurios yra sakinių gale.'
   - title: Atidarykite šaltinį
     kind: do
     only: [windows, mac, chromebook]
@@ -87,7 +87,7 @@ steps:
     image:
       src: media/shared/aisources/links-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Atsakymo eilučių gale – mažos nuorodos su spalvotu tašku. 1 – nuoroda su raudonu tašku, 2 – po atsakymu mygtukas su trimis apskritimais.'
-    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų sakinių gale.'
+    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų, kurios yra sakinių gale.'
   - title: Raskite tą patį sakinį
     kind: do
     text: Atsidariusiame puslapyje raskite sakinį ar skaičių, kurį minėjo DI (1). Nerandate arba parašyta kitaip? Tuo sakiniu nepasikliaukite ir atidarykite kitą nuorodą.

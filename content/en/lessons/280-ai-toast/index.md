@@ -14,7 +14,7 @@
 id: 280-ai-toast
 status: published
 unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real screen how long the toast is or what tone the AI writes in"
-translatedFrom: {lang: lt, source: "4ab38a4628ad", practice: "53318284c8ff"}
+translatedFrom: {lang: lt, source: "f8026160161e", practice: "93d1f8b349bc"}
 order: 549
 group: life
 reviewed: 2026-12-27

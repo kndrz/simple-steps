@@ -86,7 +86,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
-      „ChatGPT“ tinka „Google“ paskyra: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
+      „Google“ paskyra tinka ir „ChatGPT“: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg

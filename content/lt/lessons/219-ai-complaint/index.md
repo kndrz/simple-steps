@@ -132,7 +132,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Įmonės el. pašto adresas dažnai būna sąskaitoje ar svetainės kontaktuose. Svetainėje yra forma? Įklijuokite tekstą į ją. Rašėte tik pabandyti? Laiško nesiųskite.
+    tip: Įmonės el. pašto adresas dažnai būna sąskaitoje ar svetainės kontaktuose. Svetainėje yra forma? Įklijuokite tekstą į ją. Tik bandėte? Laiško nesiųskite.
 ---
 Skundas be faktų dažnai lieka be atsakymo. DI iš jūsų faktų per minutę parašo trumpą, mandagų laišką.
 

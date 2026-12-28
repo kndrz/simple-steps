@@ -18,7 +18,7 @@ order: 549
 group: life
 reviewed: 2026-12-27
 title: Keli šilti žodžiai šventei? Tostą padės parašyti DI
-summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o žodžiai nesugalvojami? Parašykite DI kelis faktus ir vieną prisiminimą, tada juodraštį pataisykite savais žodžiais.
+summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o žodžiai nesugalvojami? Kelis faktus ir vieną prisiminimą parašykite DI, tada juodraštį pataisykite savais žodžiais.
 minutes: 4
 recipe: how-to
 level: confident

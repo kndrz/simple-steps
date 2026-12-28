@@ -13,7 +13,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [short 1, step 3 open]
-translatedFrom: {lang: lt, source: "ae46750c8063", practice: "edc015f2a9ff"}
+translatedFrom: {lang: lt, source: "a509d45cc6f6", practice: "0f6bbf2b785a"}
 order: 26
 group: life
 reviewed: 2026-12-23

@@ -14,7 +14,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 538
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "f2cce7e03573", practice: "b2d0f321d29f"}
+translatedFrom: {lang: lt, source: "42ddeb23f0a1", practice: "b2d0f321d29f"}
 title: A big job ahead? AI will plan it week by week
 summary: Moving house, a renovation or a party? AI lays out the jobs week by week, and you add what only you know.
 minutes: 5

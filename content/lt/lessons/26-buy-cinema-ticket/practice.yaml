@@ -75,7 +75,7 @@ check:
     answers:
       - text: Filmą, datą, laiką ir kainą.
         right: true
-        why: Kol nesumokėjote, klaidą ištaisyti lengva – grįžkite atgal ir pasirinkite iš naujo.
+        why: Kol nesumokėjote, klaidą ištaisyti lengva – grįžkite ir pasirinkite iš naujo.
       - text: Nieko, svetainė viską sudėjo pati.
         why: Svetainė įrašo tai, ką paspaudėte. Netyčia paspaustas rytojaus seansas liks rytojaus.
       - text: Tik kainą.

@@ -75,7 +75,7 @@ steps:
   - title: Įrašykite jį formoje
     kind: do
     away: true
-    text: Grįžkite į formą ir įrašykite numerį eilutėje telefonui (1). Prieš siųsdami palyginkite jį su nustatymuose matytu.
+    text: Grįžkite į formą ir įrašykite numerį į telefonui skirtą laukelį (1). Prieš siųsdami palyginkite jį su nustatymuose matytu.
     image:
       src: media/shared/mynumber/number-form.svg
       alt: 'Forma su dviem laukeliais ir mėlynu mygtuku apačioje. 1 – apibrėžtas antrasis laukelis su telefono ženklu ir įrašytu numeriu.'
