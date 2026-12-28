@@ -14,7 +14,7 @@ check:
       - text: Kairėje, aplanke „Atsisiuntimai“.
         right: true
         why: Teisingai. Atsisiųsti failai dažniausiai būna ten.
-      - text: Kompiuterio šiukšlinėje.
+      - text: Kompiuterio šiukšliadėžėje.
         why: Ne. Ten būna tik ištrinti failai.
       - text: Naršyklės nustatymuose.
         why: Ne. Nustatymuose failų nėra.

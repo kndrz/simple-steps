@@ -56,7 +56,7 @@ steps:
     image:
       src: media/shared/upload/phone.svg
       alt: 'Du telefonai. Kairėje – forma su mygtuku. Dešinėje – nuotraukų tinklelis, 1 – apibrėžta nuotrauka su lapu ir varnele.'
-    tip: Telefonas siūlo ir fotoaparatą? Galite nufotografuoti iš karto.
+    tip: Telefonas siūlo ir kamerą? Galite nufotografuoti iš karto.
   - title: Patikrinkite ir išsiųskite
     kind: do
     text: Šalia mygtuko atsirado failo pavadinimas ar mažas paveikslėlis (1)? Failas pridėtas. Užpildykite kitus laukelius ir paspauskite siuntimo mygtuką (2).
