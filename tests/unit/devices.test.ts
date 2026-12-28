@@ -27,7 +27,7 @@ import {
   viewHref,
 } from '../../src/lib/progress/devices';
 import { LocalProgressStore } from '../../src/lib/progress/local';
-import { lessonView } from '../../src/lib/progress/state';
+import { lessonView, useSaidDevice } from '../../src/lib/progress/state';
 import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
 import { lessonSchema, PLATFORMS } from '../../src/lib/schema';
@@ -114,6 +114,19 @@ describe('which device', () => {
     expect(deviceFor([1, 2, 3], variants, undefined, [], () => undefined)).toEqual({ device: 'android', known: false });
     // The address still wins over the hint.
     expect(deviceFor([1, 2, 3], variants, 'android', [], () => 'iphone')).toEqual({ device: 'android', known: true });
+  });
+
+  it('the said device counts on every screen, also where no hint is passed (PR 501 review: My progress, the card)', () => {
+    const facts = { steps: { windows: [1, 2, 4], chromebook: [1, 2] }, ticks: [1, 2, 4] };
+    const p = { seenSteps: [1, 2], doneSteps: [1, 2], updatedAt: '' };
+    expect(lessonView(p, facts).view.device).toBe('windows');
+    useSaidDevice(() => () => 'chromebook');
+    try {
+      expect(lessonView(p, facts).view.device).toBe('chromebook');
+      expect(lessonView(p, facts).status).toMatchObject({ ticked: 2, toDo: 2 });
+    } finally {
+      useSaidDevice(() => undefined);
+    }
   });
 
   it('steps that fit more than one device do not tell it, even when those devices have the same steps', () => {

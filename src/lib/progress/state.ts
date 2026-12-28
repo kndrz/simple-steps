@@ -73,8 +73,19 @@ export interface LessonView {
   view: View;
 }
 
+/**
+ * The device the learner said they have, for every screen at once: set in the browser by
+ * src/lib/progress/index.ts, used by a view given no `guess`, so the lists, My progress, the card,
+ * the end page and the look back count the same device's steps (PR 501 review: Chromebook steps
+ * 1 and 2 sit inside Windows' 1, 2 and 4, lessons 104 and 184).
+ */
+let said: (() => DeviceHint | undefined) | undefined;
+export function useSaidDevice(hint: () => DeviceHint | undefined) {
+  said = hint;
+}
+
 export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string, guess?: DeviceHint): LessonView {
-  const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks, guess);
+  const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks, guess ?? said?.());
   const status = lessonStatus(progress, view, lesson.ticks, lesson.check);
   if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };
