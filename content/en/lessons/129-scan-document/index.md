@@ -4,7 +4,7 @@ status: published
 order: 369
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "efb28ebe0f3c", practice: "067c2ce960e4"}
+translatedFrom: {lang: lt, source: "efb28ebe0f3c", practice: "fc691955a147"}
 unverified: "The iPhone words are checked against Apple's guide (2026-12-26); no one has seen the Google Drive words (Done, Save, the plus for the next page) on a real screen"
 title: Scan a document with your phone
 summary: An office wants a document as a PDF? Your phone scans it, straight and without shadows, in a minute.
