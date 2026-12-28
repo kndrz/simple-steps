@@ -78,7 +78,7 @@ const lists = [
           {group !== 'new' && <ul class="progress-list" />}
           {group === 'new' && (
           <details class="progress-more">
-            <summary>{t('progress.showNew')}</summary>
+            <summary data-text={t('progress.showNew', { n: '{n}' })}>{t('progress.showNew', { n: lessons.length })}</summary>
             <ul class="progress-list progress-list-short">
               {
                 lessons.map((l) => (
@@ -251,6 +251,9 @@ const lists = [
       const section = $(`[data-group="${group}"]`, page);
       $('ul', section).append(...list.map((r) => r.el));
       section.hidden = list.length === 0;
+      // "Show the list (n)": how many are left not started.
+      const more = section.querySelector<HTMLElement>('summary[data-text]');
+      if (more) more.textContent = fmt(more.dataset.text ?? '', { n: list.length });
     }
     offerContinue(rows, progress.lessons);
     // Nothing begun yet: nothing to print; "I have a card" stays (a new device). Nothing finished yet:

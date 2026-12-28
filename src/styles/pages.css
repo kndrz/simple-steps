@@ -1456,20 +1456,24 @@ main[data-state="end"] .done-badge {
 .is-detour :is([data-done-left], .done-result .stones, .done-result .can-now) {
   display: none;
 }
-/* Home: a level's other lessons, one press away (live review 2026-12-28, finding 7). A row of its
-   own under the lessons, with a sign that it opens, so it does not read as one more lesson. */
+/* Home: a level's other lessons, one press away; My progress: the lessons not started (live review
+   2026-12-28, finding 7). A row of its own, with a sign that it opens (not read aloud), so it does
+   not read as one more lesson. */
 .home-more-lessons {
   border-top: 0.0625rem solid var(--line);
 }
-.home-more-lessons summary {
+.progress-more {
+  margin-bottom: var(--s-4);
+}
+:is(.home-more-lessons, .progress-more) summary {
   gap: 0.4em;
   padding-block: 0.5rem;
 }
-.home-more-lessons summary::before {
-  content: '+';
+:is(.home-more-lessons, .progress-more) summary::before {
+  content: '+' / '';
   font-weight: 700;
   text-decoration: none;
 }
-.home-more-lessons[open] summary::before {
-  content: '−';
+:is(.home-more-lessons, .progress-more)[open] summary::before {
+  content: '−' / '';
 }
