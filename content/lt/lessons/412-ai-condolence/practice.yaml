@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 412 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: 'DI parašė: „Jis buvo nuostabus tėvas.“ Jūs to nežinote. Ką darote?'
+    answers:
+      - text: Ištrinu šį sakinį.
+        right: true
+        why: Teisingai. Rašykite tik tai, ką žinote.
+      - text: Palieku – skamba gražiai.
+        why: Ne. Svetimi žodžiai gali nuskambėti netikrai.
+      - text: Siunčiu viską, kaip parašyta.
+        why: Ne. Pirmiausia ištrinkite, ko nežinote.
+  - question: Ką verta pridėti savo žodžiais?
+    answers:
+      - text: Savo prisiminimą apie žmogų.
+        right: true
+        why: Teisingai. Tai reiškia daugiau nei bet kokia frazė.
+      - text: Ilgą eilėraštį iš interneto.
+        why: Nereikia. Užtenka kelių nuoširdžių sakinių.
+      - text: Klausimus apie velionio ligą.
+        why: Ne. Užuojautoje apie tai neklausiama.
+  - question: Užuojauta parašyta. Ką patikrinti prieš siunčiant?
+    answers:
+      - text: Ar teisingi vardai ir ar viskas tiesa.
+        right: true
+        why: Teisingai. Klaida varde liūdną dieną skaudina.
+      - text: Ar žinutė užtektinai ilga.
+        why: Ne. Trumpa užuojauta – nieko blogo.
+      - text: Ar DI pridėjo jaustukų.
+        why: Tai mažiau svarbu nei vardai ir tiesa.

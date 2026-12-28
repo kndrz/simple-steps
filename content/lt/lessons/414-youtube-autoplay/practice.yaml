@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 414 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefone automatinį paleidimą išjungėte. Ar jis išsijungė ir kompiuteryje?
+    answers:
+      - text: Ne, kompiuteryje reikia išjungti atskirai.
+        right: true
+        why: Teisingai. Kiekviename įrenginyje jungiklis atskiras.
+      - text: Taip, išsijungė visur iš karto.
+        why: Ne. Kompiuteryje jungiklis gali likti įjungtas.
+      - text: Kompiuteryje tokio jungiklio nėra.
+        why: Yra – vaizdo apačioje, dešinėje.
+  - question: Vakare žiūrite vaizdo įrašą ir užmiegate. Kas nutiks, jei automatinis paleidimas įjungtas?
+    answers:
+      - text: Telefonas gros vieną įrašą po kito.
+        right: true
+        why: Teisingai. Eikvos duomenis ir akumuliatorių.
+      - text: Telefonas pats išsijungs po įrašo.
+        why: Ne. Prasidės kitas vaizdo įrašas.
+      - text: Įrašas pradės groti iš pradžių.
+        why: Ne. Bus paleistas kitas vaizdo įrašas.
+  - question: Jungiklio telefone nematyti. Ką darote?
+    answers:
+      - text: Vieną kartą paspaudžiu vaizdą.
+        right: true
+        why: Teisingai. Vėl atsiras mygtukai, o kartu ir jungiklis.
+      - text: Ištrinu programėlę „YouTube“.
+        why: Nereikia. Užtenka paspausti vaizdą.
+      - text: Paleidžiu telefoną iš naujo.
+        why: Nereikia. Mygtukai tiesiog paslėpti – paspauskite vaizdą.

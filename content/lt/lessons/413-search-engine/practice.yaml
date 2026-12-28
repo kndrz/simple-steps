@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 413 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Ieškote orų prognozės, o atsidaro nepažįstama svetainė su reklamomis. Ką darote?
+    answers:
+      - text: Grąžinu „Google“ paiešką nustatymuose.
+        right: true
+        why: Teisingai. Užtruks minutę.
+      - text: Spaudžiu pirmą reklamą – gal ten orai.
+        why: Ne. Reklamos tokioje paieškoje gali vesti į sukčių svetaines.
+      - text: Paleidžiu kompiuterį iš naujo ir ieškau toliau.
+        why: Nepadės. Pakeista paieška liks ir po paleidimo iš naujo.
+  - question: „Google“ grąžinote, o po dienos paieška vėl pasikeitė. Kas greičiausiai kaltas?
+    answers:
+      - text: Nepažįstamas plėtinys naršyklėje.
+        right: true
+        why: Teisingai. Pašalinkite jį, ir paieška nebesikeis.
+      - text: Per lėtas internetas namuose.
+        why: Ne. Lėtas internetas paieškos nepakeičia.
+      - text: Per mažai vietos kompiuteryje.
+        why: Ne. Vieta paieškos nekeičia.
+  - question: Draugo namų kompiuteryje paieška pakeista, o nustatymuose parašyta „Jūsų naršyklę tvarko jūsų organizacija“. Ką patariate?
+    answers:
+      - text: Paprašyti meistro patikrinti kompiuterį.
+        right: true
+        why: Teisingai. Taip nustatymus gali užrakinti kenkėjiška programa.
+      - text: Nieko nedaryti – taip ir turi būti.
+        why: Ne. Namų kompiuterio jokia organizacija netvarko – tai įtartina.
+      - text: Įsidiegti kitą naršyklę ir apie tai pamiršti.
+        why: Ne. Kenkėjiška programa liks kompiuteryje.

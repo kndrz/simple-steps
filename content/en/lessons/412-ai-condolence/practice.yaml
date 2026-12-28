@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 412 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: 'The AI wrote: “He was a wonderful father.” You don''t know that. What do you do?'
+    answers:
+      - text: I delete that sentence.
+        right: true
+        why: Right. Write only what you know.
+      - text: I leave it; it sounds nice.
+        why: No. Someone else's words can ring false.
+      - text: I send it all as it is.
+        why: No. First delete what you don't know.
+  - question: What is worth adding in your own words?
+    answers:
+      - text: My own memory of the person.
+        right: true
+        why: Right. It means more than any phrase.
+      - text: A long poem from the internet.
+        why: No need. A few sincere sentences are enough.
+      - text: Questions about his illness.
+        why: No. A message of condolence doesn't ask about that.
+  - question: The message is written. What do you check before sending it?
+    answers:
+      - text: That the names are right and it's all true.
+        right: true
+        why: Right. A wrong name hurts on a sad day.
+      - text: That the message is long enough.
+        why: No. A short message is fine.
+      - text: Whether the AI added emojis.
+        why: That matters less than the names and the truth.
