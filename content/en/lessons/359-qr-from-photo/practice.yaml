@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 359 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A friend sent you a photo of a concert ticket with a QR code. How do you open the code on the same phone?
+    image:
+      src: media/shared/qrshot/chat.svg
+      alt: 'A phone shows a chat. A photo came in: a ticket with a blue band at the top and a big QR code.'
+    answers:
+      - text: I let the phone read it from the photo.
+        right: true
+        why: On an Android phone, Lens helps; on an iPhone, hold your finger on the code.
+      - text: I point the camera at my own screen.
+        why: A phone's camera can't see its own screen.
+      - text: I type the code into the search box.
+        why: You can't type a QR code – it's a pattern of dots, not letters.
+  - question: You opened a code from a photo. The link goes to a strange address with swapped letters. What do you do?
+    answers:
+      - text: I don't open it and ask who sent it.
+        right: true
+        why: Swapped letters are a sign of a scam. Check first.
+      - text: I open it – a friend sent it.
+        why: Your friend may have been fooled too. Ask first.
+      - text: I open it but don't type anything.
+        why: Better not to open it at all. Ask who sent it first.
+  - question: A photo shows a poster with a QR code and a written address next to it. Which do you open?
+    answers:
+      - text: Either, if the addresses match.
+        right: true
+        why: The code and the written address should lead to the same page.
+      - text: Only the code – it's always right.
+        why: A code can be stuck over or changed. Compare it with the written address.
+      - text: Neither – posters can't be trusted.
+        why: They can, if the code's address matches the written one.

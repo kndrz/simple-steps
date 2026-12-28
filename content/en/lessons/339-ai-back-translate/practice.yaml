@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 339 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: 'Your text: “I''ll come on Friday at 10.” Translated back: “I''ll come on Saturday at 10.” What do you do?'
+    answers:
+      - text: I ask AI to fix the day.
+        right: true
+        why: The day changed – this translation would mislead. Ask for a fix and check again.
+      - text: I send it – it's a small difference.
+        why: One day is a big difference. The person will expect you on the wrong day.
+      - text: I send it in English.
+        why: The other person won't understand English. Better fix the translation.
+  - question: Why ask for the translation back in a new chat?
+    image:
+      src: media/shared/backtr/roundtrip.svg
+      alt: 'Three cards with lines of text. Arrows lead from the first to the second, blue one, and from it to the third, where one line is red.'
+    answers:
+      - text: There AI can't see your text.
+        right: true
+        why: Then AI translates what's written, not what it remembers from your message.
+      - text: The old chat is gone.
+        why: No – it's still there. But in it, AI sees your message too.
+      - text: AI is faster in a new chat.
+        why: Same speed. What matters is that AI can't see your message.
+  - question: Translated back, “I'll be there” became “I'll arrive”. What do you do?
+    answers:
+      - text: I send the translation.
+        right: true
+        why: The words differ, but the meaning is the same – it's a good translation.
+      - text: I translate until the words match.
+        why: No need – languages differ, so the words rarely match exactly.
+      - text: I write it without AI.
+        why: No need – the translation is good, the meaning held.

@@ -3,11 +3,11 @@
 # Which lessons a Gate run walks page by page (.github/workflows/ci.yml, the scope job).
 #
 # A pull request that changes nothing but lessons' own files walks only those lessons' pages in the per-page
-# browser checks (tests/e2e/helpers.ts › inScope), in six browser jobs instead of eleven (ten lessons at most; more walk every lesson). Lessons' own files: their folders
+# browser checks (tests/e2e/helpers.ts › inScope), in seven browser jobs instead of thirteen (ten lessons at most; more walk every lesson). Lessons' own files: their folders
 # (content/<lang>/lessons/<id>/), the pictures they name (public/media/, public/third-party/, with their .license),
 # and the notes beside them (changes/, docs/, CHANGELOG.md, README.md). Any other file (capture/ too: its marks and
 # numbers feed every lesson's screenshots), or a run that is not a pull request (main, by hand), walks every lesson
-# in eleven jobs.
+# in thirteen jobs.
 #
 # A lesson also shows on other lessons' pages: the ones that name it (a detour, a link) are walked with it. Its
 # title, level, order or skills reach still more pages (the lists, "learn this first", the next lesson): the lists
@@ -19,8 +19,8 @@
 set -euo pipefail
 
 out="${GITHUB_OUTPUT:-/dev/stdout}"
-full='[{"part":1,"of":12},{"part":2,"of":12},{"part":3,"of":12},{"part":4,"of":12},{"part":5,"of":12},{"part":6,"of":12},{"part":7,"of":12},{"part":8,"of":12},{"part":9,"of":12},{"part":10,"of":12},{"part":11,"of":12},{"part":12,"of":12}]'
-one='[{"part":1,"of":6},{"part":2,"of":6},{"part":3,"of":6},{"part":4,"of":6},{"part":5,"of":6},{"part":6,"of":6}]'
+full='[{"part":1,"of":13},{"part":2,"of":13},{"part":3,"of":13},{"part":4,"of":13},{"part":5,"of":13},{"part":6,"of":13},{"part":7,"of":13},{"part":8,"of":13},{"part":9,"of":13},{"part":10,"of":13},{"part":11,"of":13},{"part":12,"of":13},{"part":13,"of":13}]'
+one='[{"part":1,"of":7},{"part":2,"of":7},{"part":3,"of":7},{"part":4,"of":7},{"part":5,"of":7},{"part":6,"of":7},{"part":7,"of":7}]'
 
 whole() {
   echo "Every lesson: $1" >&2
