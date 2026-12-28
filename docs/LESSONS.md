@@ -1069,7 +1069,8 @@ fix (`I am comign`).
   parcel waits and asks for your card. What do you do?"), not the recall of a word. Two to four
   answers: one right, the others mistakes a beginner really makes; no trick questions. They open
   as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right." or "Not
-  this one." and its `why:`. No score, nothing stored.
+  this one." and its `why:`. No score, nothing stored. So a `why:` starts with its reason, never
+  with "Right." or "No." again ("Right. Right. …" on the page; `meta.rightWords` and `meta.wrongWords`).
 - **They come back a day, a week and a month later** (the quick look back, decision 010): write
   each question so it makes sense to someone who has not seen the lesson for a month, with the
   situation in the question itself, never "the button from step 3" or "as above".
@@ -1263,7 +1264,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or none with a picture |
+| a Check yourself answer without `why:`, or one whose `why:` starts with the verdict the page already shows ("Right. …", "No. …"); an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or none with a picture |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |

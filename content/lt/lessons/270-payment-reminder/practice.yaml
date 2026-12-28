@@ -9,7 +9,7 @@ check:
         right: true
         why: Numerį, sumą ir datą visada patikrinkite patys.
       - text: Viską rašau iš naujo ranka.
-        why: Nereikia – užtenka pataisyti numerį.
+        why: Perrašyti visko nereikia – užtenka pataisyti numerį.
   - question: Ką verta duoti DI, kai prašote priminimo?
     answers:
       - text: Kliento vardą, adresą ir asmens kodą.

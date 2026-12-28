@@ -9,6 +9,13 @@
 # druskos) dešimčiai – daugiklis 2,5: 625 g, 5 kiaušiniai, 1,25 l, 2,5 šaukšto. Skaičiuota ranka.
 # Prašymo „ChatGPT“ niekas nesiuntė – žr. unverified.
 # Šalia: 239 (iš šaldytuvo), 261 (plytelės, patikrinti), 274 (savaitės valgiaraštis), 159 (skaičiuotuvas).
+# Faktai patikrinti 2026-12-28: „ChatGPT“ be paskyros – „OpenAI“ pagalba, „The ChatGPT home page“ (straipsnis
+#   9125172): veikia Europoje, bet „some users may be asked to log in or sign up before sending a message“, todėl
+#   „Paskyros dažniausiai nereikia“ ir patarimas „Prašoma prisijungti?“ lieka.
+# 2026-12-28, pradedančiojo perėjimas: skaičiuotuvo žingsnis pasako jį atidaryti, o patarimas – kaip jį rasti
+#   (159 pamokos žodžiais): mokinys tos pamokos gali būti dar nedaręs.
+#   Savo recepto žingsnis: trumpą receptą paprasčiausia perrašyti; kas kopijuoja iš svetainės, pirma įklijuoja
+#   prašymą (kitaip mygtukas „Kopijuoti“ pakeistų nukopijuotą receptą).
 id: 350-ai-recipe
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, ar DI parodys daugiklį ir kiekius gramais"
@@ -27,7 +34,7 @@ skills: {ai-recipe: Perskaičiuoti receptą padedant DI ir patikrinti}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Įklijuokite receptą ir paprašykite: „Perskaičiuok šį receptą 10 žmonių. Parodyk, iš kiek dauginai.“'
+  - 'Parašykite arba įklijuokite receptą ir paprašykite: „Perskaičiuok šį receptą 10 žmonių. Parodyk, iš kiek dauginai.“'
   - Vieną kiekį patikrinkite skaičiuotuvu.
 open: https://chatgpt.com
 steps:
@@ -72,35 +79,35 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: 'Skaičiuotuve paspauskite 250 × 2,5 = (1). Turi būti 625 (2) – tiek gramų miltų reikės dešimčiai. Ar DI parašė tą patį?'
+    text: 'Atidarykite skaičiuotuvą ir paspauskite 250 × 2,5 = (1). Turi būti 625 (2) – tiek gramų miltų reikės dešimčiai. Ar DI parašė tą patį?'
     image:
       src: media/shared/materials/calc.svg
       alt: 'Telefono skaičiuotuvas. Viršuje – pilka surinkto skaičiavimo eilutė. 2 – po ja apibrėžtas atsakymas. 1 – apačioje dešinėje apibrėžtas lygybės klavišas.'
-    tip: 'DI parašė kitą skaičių? Tame pačiame pokalbyje parašykite: „Patikrink – mano skaičiuotuvas rodo 625.“ Pasitikėkite skaičiuotuvu.'
+    tip: 'Skaičiuotuvo nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. DI parašė kitą skaičių? Tame pačiame pokalbyje parašykite: „Patikrink – mano skaičiuotuvas rodo 625.“ Pasitikėkite skaičiuotuvu.'
   - title: Dabar – jūsų receptas
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Susiraskite savo receptą. Iš svetainės jį galite nukopijuoti, o iš popieriaus – perrašyti.
+      Susiraskite savo receptą. Trumpą receptą paprasčiausia perrašyti.
     there: Ten įklijuokite prašymą, po juo – receptą ir žmonių skaičių, tada spauskite rodyklę.
     prompt: 'Perskaičiuok šį receptą kitam žmonių skaičiui. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas ir žmonių skaičius:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Recepte kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu – kaip, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
   - title: Dabar – jūsų receptas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Susiraskite savo receptą. Iš svetainės jį galite nukopijuoti, o iš popieriaus – perrašyti.
+      Susiraskite savo receptą. Trumpą receptą paprasčiausia perrašyti.
     there: Ten įklijuokite prašymą, po juo – receptą ir žmonių skaičių, tada paspauskite Enter.
     prompt: 'Perskaičiuok šį receptą kitam žmonių skaičiui. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas ir žmonių skaičius:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Recepte kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu – kaip, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
 ---
 Gaminant didesnį kiekį, kepimo ar virimo laikas gali pailgėti – žiūrėkite, ar jau iškepė. Prieskonius dėkite pamažu ir ragaukite.
 

@@ -6,16 +6,16 @@ check:
         right: true
         why: Flat batteries are the most common cause.
       - text: Whether the computer is out of space.
-        why: No. Space has nothing to do with the mouse.
+        why: Space has nothing to do with the mouse.
       - text: Whether the internet works.
-        why: No. A mouse doesn't need the internet.
+        why: A mouse doesn't need the internet.
   - question: The batteries are new and the switch is on, but the mouse still doesn't work. What do you do next?
     answers:
       - text: I plug the receiver into another USB port.
         right: true
         why: Maybe that port or the connection failed.
       - text: I reinstall all the programs on the computer.
-        why: No. Programs don't switch the mouse off.
+        why: Programs don't switch the mouse off.
       - text: I throw the mouse away and buy another.
         why: Too early. Try another port first.
   - question: The mouse works, but the pointer jumps when you move it on a glass table. What do you do?
@@ -24,6 +24,6 @@ check:
         right: true
         why: Glass and shiny surfaces confuse a mouse.
       - text: I move the mouse faster across the glass.
-        why: No. That won't make the pointer move more smoothly.
+        why: That won't make the pointer move more smoothly.
       - text: I restart the computer and try again.
         why: That won't help. The surface under the mouse is to blame.

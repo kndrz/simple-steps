@@ -3,8 +3,8 @@
 check:
   - question: DI sako, kad atsakėte neteisingai, bet jums atrodo, kad teisingai. Ką darote?
     answers:
-      - text: Tikiu DI – jis neklysta.
-        why: DI kartais klysta. Tą sakinį patikrinkite pačiame tekste.
+      - text: Tikiu DI – jis juk skaitė tekstą.
+        why: DI kartais klysta, nors tekstą ir gavo. Tą sakinį patikrinkite pačiame tekste.
       - text: Patikrinu tą sakinį savo tekste.
         right: true
         why: Jūsų tekstas svarbesnis už DI atsakymą.

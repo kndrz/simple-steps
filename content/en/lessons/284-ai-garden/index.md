@@ -3,13 +3,21 @@
 # Translated from the Lithuanian lesson; built like lessons 269 and 274, with the same ChatGPT drawings.
 # The example is made up and holds only common knowledge; AI doesn't know this year's weather or the seed
 # variety, so the lesson says to check the forecast (lesson 86) and the seed packet.
+# Country-neutral: the example names no place; its months follow from the frost date the example itself gives
+#   ("frosts until late May"), and step 4 asks the learner for their region. A fork changes both to its climate.
+# Facts checked 2026-12-28 (for the source country): frosts in May, the national weather service,
+#   https://www.meteo.lt/app/uploads/2026/05/Salna_geg.11-d-1.pdf ; tomatoes sown indoors 8 to 10 weeks before the
+#   last frost and planted out after it:
+#   https://www.tv3.lt/naujiena/gyvenimas/pasake-kada-galima-seti-pomidorus-isidemekite-n1212228
+# 2026-12-28, after walking the lesson in order: step 3 asks one short question; step 4 also asks for the region
+#   (the request ends "and where"); a tip says how to copy the calendar.
 id: 284-ai-garden
 status: published
 unverified: "Nobody has sent ChatGPT this request: the calendar it makes hasn't been seen on a real screen"
 order: 553
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "75350cb34d40", practice: "465bee00eeca"}
+translatedFrom: {lang: lt, source: "8e97224af52a", practice: "bbbae2c455ae"}
 title: When to sow and plant? AI makes a garden calendar
 summary: Not sure when to sow tomatoes and when to plant them outside? AI makes a month-by-month calendar for your garden.
 minutes: 5
@@ -29,7 +37,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: three vegetables'
     kind: read
-    text: We made up this chat; the AI may answer differently. For each month, what to do indoors and what outside.
+    text: For each month, the calendar says what to do indoors and what outside.
     example:
       app: Our made-up example
       turns:
@@ -68,7 +76,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      In the box (1), ask, for example, when to plant garlic and how to keep it over winter. Press the arrow (2), and the AI will answer and add it to the calendar.
+      In the box (1), ask, for example, when to plant garlic. Press the arrow (2), and the AI will answer.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1, a short answer typed in the box; 2, a round button with an arrow.'
@@ -77,7 +85,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      In the box (1), ask, for example, when to plant garlic and how to keep it over winter. Press the arrow (2), and the AI will answer and add it to the calendar.
+      In the box (1), ask, for example, when to plant garlic. Press the arrow (2), and the AI will answer.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short answer typed in the box; 2: a round button with an arrow.'
@@ -87,19 +95,19 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, write what you'll grow and whether you have a greenhouse.
+      Under the request, write what you'll grow, whether you have a greenhouse and your region.
     there: There, paste the request, write about your garden under it and press the arrow.
     prompt: 'Make a sowing and planting calendar by month for my garden: what to sow indoors, what outside and when to transplant. Keep it short, as a list, with no introduction. What I''ll grow and where:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, outlined.'
-    tip: Copy the calendar into your phone's notes; in spring you won't have to look for it.
+    tip: Under the answer, press the two sheets and paste the calendar into your phone's notes. In spring you won't have to look for it.
   - title: Now, your garden
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, write what you'll grow and whether you have a greenhouse.
+      Under the request, write what you'll grow, whether you have a greenhouse and your region.
     there: There, paste the request, write about your garden under it and press Enter.
     prompt: 'Make a sowing and planting calendar by month for my garden: what to sow indoors, what outside and when to transplant. Keep it short, as a list, with no introduction. What I''ll grow and where:'
     image:

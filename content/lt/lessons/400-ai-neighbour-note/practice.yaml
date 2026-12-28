@@ -8,7 +8,7 @@ check:
       - text: Palieku – kaimynai supras.
         why: Kaimynai be reikalo lauks triukšmo vakare.
       - text: Ištrinu visą raštelį.
-        why: Nereikia. Užtenka pataisyti vieną eilutę.
+        why: Kitos eilutės geros. Užtenka pataisyti vieną.
   - question: Ką geriau įrašyti patiems, o ne DI?
     answers:
       - text: Kokie bus darbai.
@@ -21,9 +21,9 @@ check:
   - question: Kada geriausia pakabinti raštelį?
     answers:
       - text: Kai darbai jau baigti.
-        why: Per vėlu. Raštelis turi įspėti iš anksto.
+        why: Darbams pasibaigus raštelio nebereikia. Kabinkite jį iš anksto.
       - text: Kelias dienas prieš darbus.
         right: true
         why: Kaimynai spės pasiruošti.
       - text: Pirmą darbų dieną, prieš pat gręžiant.
-        why: Per vėlu. Kaimynai nespės pasiruošti.
+        why: Kaimynai nespės pasiruošti. Kabinkite keliomis dienomis anksčiau.

@@ -6,9 +6,9 @@ check:
         right: true
         why: Kuo greičiau, tuo mažiau žalos.
       - text: Baigiu rašyti laišką ir tik tada valau.
-        why: Ne. Kol kompiuteris įjungtas, skystis gali sugadinti detales.
+        why: Kol kompiuteris įjungtas, skystis gali sugadinti detales.
       - text: Nušluostau ir dirbu toliau.
-        why: Ne. Skystis gali būti patekęs į vidų.
+        why: Skystis gali būti patekęs į vidų.
   - question: Kompiuterį išjungėte ir nušluostėte. Kada jį vėl įjungti?
     answers:
       - text: Kai visiškai išdžius.
@@ -17,13 +17,13 @@ check:
       - text: Po penkių minučių.
         why: Per anksti. Viduje gali likti skysčio.
       - text: Tuoj pat – reikia patikrinti, ar veikia.
-        why: Ne. Įjungę dar drėgną kompiuterį, galite jį sugadinti.
+        why: Įjungę dar drėgną kompiuterį, galite jį sugadinti.
   - question: Ant klaviatūros išsiliejo saldi arbata. Kompiuteris jau išjungtas ir nušluostytas. Ką darote toliau?
     answers:
       - text: Nešu jį į taisyklą.
         right: true
         why: Lipnų skystį iš vidaus išvalys meistras.
       - text: Palieku džiūti ir pamirštu.
-        why: Ne. Saldus skystis išdžiūvęs lieka ant detalių.
+        why: Saldus skystis išdžiūvęs lieka ant detalių.
       - text: Plaunu klaviatūrą po tekančiu vandeniu.
-        why: Ne. Vanduo padarys dar daugiau žalos.
+        why: Vanduo padarys dar daugiau žalos.

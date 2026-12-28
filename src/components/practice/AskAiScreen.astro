@@ -1,11 +1,12 @@
 ---
 /**
- * Look-alike screen "ask-ai": a made-up cinema's site on a phone, and an AI chat beside it
- * (src/lib/practice.ts › askAiPage), for the loop of lesson 26: take a screenshot, send it to AI
- * with a question, read the answer, press what it named. No company's logo or name; the chat says
- * that its answers were written in advance. Every word comes from practice.yaml.
+ * Look-alike screen "ask-ai": a made-up cinema's site on a phone (src/lib/practice.ts › askAiPage):
+ * a time, a seat, the order and its Pay key. Where a page has a question, an AI chat beside it, for
+ * the loop: take a screenshot, send it to AI with a question, read the answer, press what it named.
+ * No company's logo or name; the chat says that its answers were written in advance. Every word
+ * comes from practice.yaml.
  *
- * Everything to press is a big key (at least 48px): the times, the seats, the bar at the top that
+ * Everything to press is a big key (at least 48px): the times, the seats, the order's key, the bar at the top that
  * takes the screenshot (over the page, so the page stays in sight under it), the way back to the site. The screenshot in the chat is a small drawing of
  * the very page (AskAiShot.astro), so the learner recognises what was sent.
  */
@@ -37,7 +38,7 @@ const pieces = addressPieces(w(words.address));
       <>
         <div class="try-state" data-try-state={page.id} hidden={i > 0}>
           {page.ask && (
-            <button type="button" class="try-part try-shot-key" data-part="shot"><Camera class="icon" />{w(words.shot)}</button>
+            <button type="button" class="try-part try-shot-key" data-part="shot"><Camera class="icon" />{w(words.shot ?? '')}</button>
           )}
           <p class="try-site-address"><Lock class="icon" /><span>{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span></p>
           <div class="try-site">
@@ -83,13 +84,16 @@ const pieces = addressPieces(w(words.address));
                 ))}
               </div>
             )}
+            {page.button && (
+              <button type="button" class="try-part try-page-key" data-part={page.button.id}>{w(page.button.text)}</button>
+            )}
           </div>
         </div>
 
         {page.ask && (
           <div class="try-state try-chat" data-try-state={`${page.id}-ask`} hidden>
-            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat)}</span></p>
-            <p class="try-ai-note">{w(words.note)}</p>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat ?? '')}</span></p>
+            <p class="try-ai-note">{w(words.note ?? '')}</p>
             <div class="try-ai-box">
               <AskAiShot page={page} />
               <p>{w(page.ask)}</p>
@@ -102,13 +106,13 @@ const pieces = addressPieces(w(words.address));
 
         {page.answer && (
           <div class="try-state try-chat" data-try-state={`${page.id}-answer`} hidden>
-            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat)}</span></p>
-            <p class="try-ai-note">{w(words.note)}</p>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat ?? '')}</span></p>
+            <p class="try-ai-note">{w(words.note ?? '')}</p>
             <div class="try-bubble-row is-mine try-ai-sent">
               <div class="try-bubble"><AskAiShot page={page} /><p>{w(page.ask ?? '')}</p></div>
             </div>
             <p class="try-ai-answer">{w(page.answer)}</p>
-            <button type="button" class="try-part try-shot-key" data-part="site"><ArrowLeft class="icon icon-dir" />{w(words.back)}</button>
+            <button type="button" class="try-part try-shot-key" data-part="site"><ArrowLeft class="icon icon-dir" />{w(words.back ?? '')}</button>
           </div>
         )}
       </>

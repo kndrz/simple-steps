@@ -13,9 +13,9 @@ check:
         right: true
         why: The words are right, only the capitals are missing. AI understands it as it is.
       - text: Yes, without capitals AI will not answer.
-        why: It will answer. Only a wrong word is worth fixing.
+        why: AI answers without capitals too. Only a wrong word is worth fixing.
       - text: I say it again, louder.
-        why: No need. The words are right, and AI understands them.
+        why: 'Saying it again changes nothing: the words are right, and AI understands them.'
   - question: You said “without sugar”, and the box shows “with sugar”. What do you do?
     answers:
       - text: I fix it, and only then send.

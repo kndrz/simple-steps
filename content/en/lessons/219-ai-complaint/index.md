@@ -25,13 +25,16 @@
 # - No prompt of this lesson was sent to ChatGPT (builders send no forms). Step 1's answer is made up, so it stands under
 #   "AI app", never under a product's name; its letter only repeats the facts. A walker asks step 2's prompt once on
 #   chatgpt.com, signed out, and notes what ChatGPT adds.
+# - 2026-12-28, after a walk as a newcomer: step 4's tip lets the learner practise on an old case, so step 5's tip says
+#   not to send a letter written only to try; the computer's tip names the key as the page shows it, **1. Copy**.
+#   The FTC page read again, its four quoted lines unchanged. The lesson still quotes no deadline and no authority.
 # Pictures: lesson 12's, 10's and 07's drawings of ChatGPT in a phone's and a computer's browser
 #   (public/media/shared/chatgpt/), shared by every language; no new drawing.
 # Translating: the kettle, the date, the order number, the washing machine and the bill are made up; write the date as
 #   your language does. Write Paste and Copy in bold as your phone and this website show them.
 id: 219-ai-complaint
 status: published
-translatedFrom: {lang: lt, source: "c65146466f7c", practice: "97d75034b445"}
+translatedFrom: {lang: lt, source: "21aeb5fa05f2", practice: "97d75034b445"}
 order: 489
 group: life
 reviewed: 2026-12-26
@@ -105,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
-    tip: Nothing was pasted? First press **Copy** on this page. Asked to sign in? A free account will do.
+    tip: Nothing was pasted? First press **1. Copy** on this page. Asked to sign in? A free account will do.
   - title: Now, a complaint of yours
     kind: do
     sensitive: false
@@ -126,7 +129,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: The company's email address is often on the bill or on the contact page of its website. Is there a form on the website? Paste the text into it.
+    tip: The company's email address is often on the bill or on the contact page of its website. Is there a form on the website? Paste the text into it. Only practising? Don't send the letter.
 ---
 A complaint without facts often gets no answer. From your facts, AI writes a short, polite letter in a minute.
 

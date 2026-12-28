@@ -6,16 +6,16 @@ check:
       - text: I add my medicines to the list.
         right: true
         why: AI doesn't know what you take, so you add it yourself.
-      - text: I go without them; AI knows best.
-        why: AI's list is only a help, not a doctor's advice.
+      - text: I go without them; I'll buy them there.
+        why: You may not get your medicines there. Add them to the list.
       - text: I ask AI to guess which medicines I take.
         why: AI can't know that.
   - question: What's worth telling AI so that the list suits your trip?
     answers:
       - text: Only the word “trip” and nothing more.
-        why: Too little. AI makes a general list that may not suit you.
-      - text: My bank card number.
-        why: AI doesn't need details like that.
+        why: From one word, AI makes a general list that may not suit you.
+      - text: The full names of everyone travelling.
+        why: The list doesn't need names. Just say how many of you are going.
       - text: Where, when and how long I'm going.
         right: true
         why: The clothes and things depend on that.

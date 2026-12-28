@@ -6,24 +6,24 @@ check:
         right: true
         why: Pilnas akumuliatorius greičiau sensta.
       - text: Sugedo kroviklis.
-        why: Ne. Kroviklis veikia – telefonas sustoja tyčia.
+        why: Kroviklis veikia – telefonas sustoja tyčia.
       - text: Namuose dingo elektra.
-        why: Ne. Tada telefonas visai nesikrautų.
+        why: Tada telefonas visai nesikrautų.
   - question: Rytoj ilga kelionė. Ką darote su telefonu?
     answers:
       - text: Įkraunu jį iki galo.
         right: true
         why: Prieš ilgą dieną pravartu turėti 100 %.
       - text: Perku naują akumuliatorių.
-        why: Ne. Akumuliatorius sveikas – užtenka įkrauti iki galo.
+        why: Akumuliatorius sveikas – užtenka įkrauti iki galo.
       - text: Kraunu tik iki 50 %.
-        why: Ne. Prieš ilgą dieną geriau įkrauti iki galo.
+        why: Prieš ilgą dieną geriau įkrauti iki galo.
   - question: Kur „iPhone“ telefone paspaudžiate „Įkrauti dabar“?
     answers:
       - text: Pranešime apie įkrovimą.
         right: true
         why: Palaikykite pirštą ant pranešimo – atsiras mygtukas.
       - text: Kameros programėlėje.
-        why: Ne. Kamera su įkrovimu nesusijusi.
+        why: Kamera su įkrovimu nesusijusi.
       - text: Laikrodžio programėlėje.
-        why: Ne. Mygtukas – pranešime apie įkrovimą.
+        why: Mygtukas – pranešime apie įkrovimą.

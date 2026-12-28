@@ -19,6 +19,8 @@
 # - „Google“ žemėlapiai, kelias: mygtukas „Nuorodos“; „Android“ pradžia – „Jūsų vieta“, viršuje ją galima pakeisti;
 #   kompiuteryje įvedamas pradinis taškas ir kelionės tikslas, prie maršruto rodoma apskaičiuota trukmė
 #   (https://support.google.com/maps/answer/144339?hl=lt, „Android“ ir kompiuterio skirtukai).
+#   Kompiuterio skirtukas perskaitytas dar kartą 2026-12-28: „Nuorodos“, „Įveskite pradinį tašką ir kelionės tikslą“,
+#   „viršuje spustelėkite Jūsų vieta“. 4 žingsnyje „Android“ programėlė vadinama „Žemėlapiai“, kaip 39 pamokoje.
 # - „iPhone“, „Žemėlapiai“: vietos kortelėje – adresas, telefonas, svetainė, toliau „slinkite žemyn“
 #   (https://support.apple.com/lt-lt/guide/iphone/iph8c9c2528b/ios; darbo laiko puslapis nemini); maršruto nurodymų
 #   mygtukas (https://support.apple.com/lt-lt/guide/iphone/ipha84a94043/ios); kelionės laikas gali kisti dėl eismo (ten
@@ -57,7 +59,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: diena Birštone'
     kind: read
-    text: 'Šį pokalbį sugalvojome mes. DI duoda idėjų, bet du dalykus patikrinkite žemėlapyje: ar vieta tą dieną dirba ir kiek truks kelias.'
+    text: 'DI duoda idėjų, bet du dalykus patikrinkite žemėlapyje: ar vieta tą dieną dirba ir kiek truks kelias.'
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -72,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite, pvz., „Iš Kauno į Birštoną, šeštadienį“.'
+    text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite: „Iš Kauno į Birštoną, šeštadienį“.'
     there: 'Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, o prirašę paspauskite rodyklę.'
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
@@ -83,8 +85,8 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite, pvz., „Iš Kauno į Birštoną, šeštadienį“.'
-    there: 'Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Prirašę paspauskite Enter.'
+    text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite: „Iš Kauno į Birštoną, šeštadienį“.'
+    there: 'Spustelėkite laukelį. Laikydami Ctrl („Mac“ – Cmd), paspauskite V. Prirašę – Enter.'
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg
@@ -111,7 +113,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę „Google Žemėlapiai“. Viršuje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
+      Atidarykite programėlę „Žemėlapiai“. Viršuje parašykite vietą iš plano ir miestą (1). Paspauskite darbo laiko eilutę (2) ir raskite savo dieną.
 
       Vietos nėra ar ji nedirba? Paprašykite DI kitos. Laiką patikrinkite ir vietos svetainėje.
     image:

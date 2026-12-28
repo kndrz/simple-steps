@@ -12,9 +12,9 @@ check:
         right: true
         why: Žodžiai teisingi, trūksta tik lietuviškų raidžių. DI supras ir taip.
       - text: Taip, be lietuviškų raidžių DI neatsakys.
-        why: Atsakys. Taisyti verta tik neteisingą žodį.
+        why: DI atsako ir be lietuviškų raidžių. Taisyti verta tik neteisingą žodį.
       - text: Pakartoju garsiau.
-        why: Nereikia. Žodžiai teisingi, DI juos supras.
+        why: 'Kartoti nereikia: žodžiai teisingi, DI juos supras.'
   - question: Sakėte „be cukraus“, o laukelyje – „su cukrumi“. Ką darote?
     answers:
       - text: Pataisau ir tik tada siunčiu.

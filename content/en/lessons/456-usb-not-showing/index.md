@@ -24,7 +24,7 @@ unverified: "nobody has seen the Windows format window or the Mac's \"External d
 order: 725
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4f27a3cd58cc", practice: "1e7494d7b1dd"}
+translatedFrom: {lang: lt, source: "4f27a3cd58cc", practice: "63b26174e2d4"}
 title: The computer doesn't show the USB stick? Plug it into another port
 summary: You plugged in a USB stick, but the computer doesn't show it? Another port often helps. And if Windows offers to format the stick, say no; formatting erases all its files.
 minutes: 3

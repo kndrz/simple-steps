@@ -16,7 +16,7 @@ check:
         right: true
         why: From that, the AI will put together your arguments.
       - text: My company's name and my manager's name.
-        why: No need; the AI only needs to know what you do and what you've achieved.
+        why: Leave them out; the AI only needs to know what you do and what you've achieved.
       - text: My ID number, so the AI knows who I am.
         why: Never give the AI your ID number. Telling it about your work is enough.
   - question: In the rehearsal, the AI, as your manager, said “not now”. What do you do?

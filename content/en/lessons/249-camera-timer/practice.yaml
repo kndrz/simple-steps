@@ -16,12 +16,12 @@ check:
       alt: 'Two phones with the camera open. 1: on the left, the big round button, ringed; three people on a sofa on the screen. On the right, four people on the sofa, with a big number 3 above them.'
     answers:
       - text: The phone's battery is running out.
-        why: 'No, that''s the timer: the seconds left until the photo.'
+        why: 'That''s the timer: the seconds left until the photo.'
       - text: The phone is about to take the photo.
         right: true
         why: The numbers show the seconds left. Get in the picture in time.
       - text: The phone is stuck and counting its errors.
-        why: 'No, that''s the timer: the seconds left until the photo.'
+        why: 'That''s the timer: the seconds left until the photo.'
   - question: The phone keeps falling off the books. What do you do?
     answers:
       - text: Prop it against a mug or another book.

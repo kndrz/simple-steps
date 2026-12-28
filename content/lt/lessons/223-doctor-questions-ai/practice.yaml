@@ -26,7 +26,7 @@ check:
     answers:
       - text: Atsirenku tris ir pradedu nuo svarbiausio.
         right: true
-        why: Taip spėsite paklausti apie tai, kas jums rūpi labiausiai, net jei laiko pritrūks.
+        why: Spėsite paklausti apie tai, kas jums rūpi labiausiai, net jei laiko pritrūks.
       - text: Skaitau visus devynis iš eilės, kaip surašė DI.
         why: Laiko gali pritrūkti, o jums svarbiausias klausimas gali būti paskutinis.
       - text: Paprašau, kad į visus devynis atsakytų DI.

@@ -30,4 +30,4 @@ check:
         why: Nereikia. Jos jau naujausios.
       - text: Visos programėlės jau naujausios.
         right: true
-        why: Taip. Kai atsiras naujinių, mygtukas vėl pasirodys.
+        why: Kai atsiras naujinių, mygtukas vėl pasirodys.

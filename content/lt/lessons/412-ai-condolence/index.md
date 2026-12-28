@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: užuojauta kolegei'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kad tėtį mylėjo visi, jūs nežinote. Tai DI pridėjo pats – tokius sakinius ištrinkite.
+    text: Kad tėtį mylėjo visi, jūs nežinote. Tai DI pridėjo pats – tokius sakinius ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Pridėkite savo prisiminimą apie žmogų ir patikrinkite vardą.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite užuojautą žinutėje tam žmogui. Pridėkite savo prisiminimą ir patikrinkite vardą.
   - title: Dabar – jūsų užuojauta
     kind: do
     only: [windows, mac, chromebook]
@@ -109,7 +109,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Pridėkite savo prisiminimą apie žmogų ir patikrinkite vardą.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite užuojautą žinutėje tam žmogui. Pridėkite savo prisiminimą ir patikrinkite vardą.
 ---
 Užuojautai nereikia gražių žodžių – užtenka kelių nuoširdžių sakinių. Jūsų prisiminimas apie žmogų reiškia daugiau nei bet kokia frazė.
 

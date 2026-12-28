@@ -13,7 +13,7 @@ check:
   - question: Laišką su klaida išsiuntėte prieš valandą. Ar „Anuliuoti“ dar padės?
     answers:
       - text: Taip, jei rasiu jį aplanke „Išsiųsti“.
-        why: Ne, „Anuliuoti“ veikia vos kelias sekundes.
+        why: „Anuliuoti“ veikia vos kelias sekundes.
       - text: Ne, parašysiu trumpą pataisymą.
         right: true
         why: Laikas praėjo. Antras laiškas su pataisymu – geriausia išeitis.

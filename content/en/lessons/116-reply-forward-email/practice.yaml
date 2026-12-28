@@ -8,7 +8,7 @@ check:
     answers:
       - text: I press “Reply”.
         right: true
-        why: Yes. Only the teacher gets your answer.
+        why: Only the teacher gets your answer.
       - text: I press “Reply all”.
         why: All the parents would get your answer, and only the teacher needs it.
       - text: I write a new email to all the parents.
@@ -21,13 +21,13 @@ check:
         why: You might make a mistake, and you can't copy out the ticket's code. Forward the whole email.
       - text: I press “Forward”.
         right: true
-        why: Yes. Type your friend's address, and they get the same email.
+        why: Type your friend's address, and they get the same email.
   - question: "Your sister emailed the whole family: “Who's coming on Sunday? We all need to know how many we'll be.” How do you answer?"
     answers:
       - text: I press “Reply” to my sister.
         why: Then only your sister knows, and she asked for everyone to know.
       - text: I press “Reply all”.
         right: true
-        why: Yes. Everyone the email went to sees your answer.
+        why: Everyone the email went to sees your answer.
       - text: I forward the email to Mum.
         why: Mum gets the email, and your sister gets no answer.

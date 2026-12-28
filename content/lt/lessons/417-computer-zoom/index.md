@@ -38,7 +38,7 @@ steps:
     text: Staiga matyti tik maža ekrano dalis – raidės milžiniškos, o vaizdas juda paskui pelės žymeklį. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
     image:
       src: media/shared/pczoom/zoomed.svg
-      alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės rodyklė didelė.'
+      alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės žymeklis didelis.'
   - title: Išjunkite klavišais
     kind: do
     away: true

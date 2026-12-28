@@ -4,7 +4,7 @@ status: published
 order: 353
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "fd0d79cc1c68", practice: "88f740e336aa"}
+translatedFrom: {lang: lt, source: "fd0d79cc1c68", practice: "57b96d25e2ad"}
 unverified: "The record and stop buttons are described from the help pages; no one has seen them on a real screen"
 title: Record your voice on your phone
 summary: A doctor's advice, a recipe or a meeting? Record it on your phone and listen when you need it.

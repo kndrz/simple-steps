@@ -11,6 +11,9 @@
 #   that juices are clear, not pink“ (PSO Europa,
 #   https://www.who.int/europe/news-room/fact-sheets/item/public-health-advice-on-food-safety-during-summer).
 # - Ko nevalgote: DI to nežino, kol nepasakote; pavyzdys – „Be riešutų“ (pageidavimas, ne sveikatos duomenys).
+# - 2026-12-28, perėjus pamoką naujoko akimis: PSO puslapis perskaitytas dar kartą (2026-12-27 kopija), abu sakiniai
+#   tie patys. 4 žingsnio tekstas pirma pasako, ką paruošti (apžiūrėti šaldytuvą), tada – ko nevalgote; kad DI to
+#   nežino, moko 2 klausimas.
 # Pokalbis 1 žingsnyje – mūsų sugalvotas, ne DI atsakymas; žingsnis tai pasako. „ChatGPT“ nieko neklausėme.
 # Sąrašas: 4 kiaušiniai, 3 bulvės, svogūnas, sūris, grietinė – iš jų išeina omletas, bulvių apkepas ir bulviniai blynai.
 # Paveikslėliai – iš 225, 213 ir 203 pamokų (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg,
@@ -41,7 +44,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kas išeina iš kelių produktų'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Patiko kuris nors patiekalas? Paprašykite jo recepto.
+    text: Patiko kuris nors patiekalas? Paprašykite jo recepto.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -102,7 +105,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite ir tai, ko nevalgote, pvz., „Be riešutų“. DI to nežino, kol nepasakysite.
+      Apžiūrėkite šaldytuvą ir spintelę. Ko nevalgote, irgi parašykite, pvz., „Be riešutų“.
     there: Ten įklijuokite prašymą, po juo parašykite, ką turite, ir paspauskite rodyklę.
     prompt: 'Pasiūlyk 3 paprastus patiekalus tik iš to, ką turiu. Nieko nepirksiu, bet druskos, aliejaus ir prieskonių turiu. Prie kiekvieno parašyk, kiek užtruks. Turiu:'
     image:
@@ -114,7 +117,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite ir tai, ko nevalgote, pvz., „Be riešutų“. DI to nežino, kol nepasakysite.
+      Apžiūrėkite šaldytuvą ir spintelę. Ko nevalgote, irgi parašykite, pvz., „Be riešutų“.
     there: Ten įklijuokite prašymą, po juo parašykite, ką turite, ir paspauskite Enter.
     prompt: 'Pasiūlyk 3 paprastus patiekalus tik iš to, ką turiu. Nieko nepirksiu, bet druskos, aliejaus ir prieskonių turiu. Prie kiekvieno parašyk, kiek užtruks. Turiu:'
     image:

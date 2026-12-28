@@ -6,9 +6,9 @@ check:
         right: true
         why: Kiti skambučiai ir SMS kol kas neveikia.
       - text: Bet kuriuo numeriu iš kontaktų.
-        why: Ne. Kol matote „SOS“, veikia tik pagalbos numeriai.
+        why: Kol matote „SOS“, veikia tik pagalbos numeriai.
       - text: Jokiu – telefonas sugedo.
-        why: Ne. Telefonas veikia, tik neprisijungė prie tinklo.
+        why: Telefonas veikia, tik neprisijungė prie tinklo.
   - question: Dingo mobilusis ryšys. Ką darote pirmiausia?
     answers:
       - text: Įjungiu ir išjungiu lėktuvo režimą.
@@ -17,7 +17,7 @@ check:
       - text: Nešu telefoną į taisyklą.
         why: Per anksti. Dažniausiai padeda lėktuvo režimas.
       - text: Ištrinu kelias programėles.
-        why: Ne. Programėlės ryšio neišjungia.
+        why: Programėlės ryšio neišjungia.
   - question: Lėktuvo režimas ir paleidimas iš naujo nepadėjo – ryšio vis dar nėra. Ką darote?
     answers:
       - text: Skambinu operatoriui iš kito telefono.

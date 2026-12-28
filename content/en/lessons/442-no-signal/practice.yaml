@@ -6,9 +6,9 @@ check:
         right: true
         why: Other calls and texts don't work for now.
       - text: Any number in your contacts.
-        why: No. While it says “SOS”, only emergency numbers work.
+        why: While it says “SOS”, only emergency numbers work.
       - text: None; the phone is broken.
-        why: No. The phone works; it just isn't on the network.
+        why: The phone works; it just isn't on the network.
   - question: The mobile signal is gone. What do you do first?
     answers:
       - text: I turn airplane mode on and off.
@@ -17,7 +17,7 @@ check:
       - text: I take the phone to a repair shop.
         why: Too soon. Airplane mode usually helps.
       - text: I delete a few apps.
-        why: No. Apps don't turn the signal off.
+        why: Apps don't turn the signal off.
   - question: Airplane mode and a restart didn't help; there's still no signal. What do you do?
     answers:
       - text: I call the operator from another phone.

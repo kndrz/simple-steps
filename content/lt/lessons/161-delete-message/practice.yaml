@@ -13,7 +13,7 @@ check:
   - question: Žinutė išsiųsta prieš savaitę, ir matote tik „Ištrinti man“. Kodėl?
     answers:
       - text: Telefonas sugedo.
-        why: Ne, tiesiog praėjo per daug laiko.
+        why: Tiesiog praėjo per daug laiko.
       - text: Praėjo per daug laiko.
         right: true
         why: Po maždaug dviejų dienų žinutės visiems nebeištrinsite. Parašykite gavėjams, kad ji skirta ne jiems.

@@ -15,7 +15,7 @@
 id: 488-app-tracking
 status: published
 unverified: "the question is drawn from Apple's descriptions, not from a screenshot"
-translatedFrom: {lang: lt, source: "5c3da860490a", practice: "7b3f2c759c8f"}
+translatedFrom: {lang: lt, source: "5c3da860490a", practice: "88d48aeb88c7"}
 order: 757
 group: safe
 reviewed: 2026-12-28

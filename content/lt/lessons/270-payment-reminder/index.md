@@ -3,6 +3,8 @@
 # Kodėl ši pamoka: meistrai ir mažos įmonės laukia pinigų ir nežino, kaip paprašyti nesupykdžius kliento; geras priminimas
 # turi sąskaitos numerį, sumą ir terminą, be grasinimų. Pamokos 10 (atsakymas klientui) ir 246 (skelbimas) – greta,
 # 255 (santrauka) – modelis. Pavyzdys sugalvotas: sąskaita Nr. 15 už vonios remontą (be vardų, adresų ir banko sąskaitų).
+# 2026-12-28, perėjus pamoką kaip naujokui: 3 eilutė sako, ką parašyti (numerį, sumą, terminą), kad „sąskaitos
+#   duomenys“ nebūtų suprasti kaip banko sąskaita; patarimas sako, kuo priminimą nukopijuoti (du lapeliai po atsakymu).
 id: 270-payment-reminder
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį priminimą DI parašys"
@@ -31,7 +33,7 @@ steps:
     text: Klientas jau dvi savaites nemoka už darbą. Kurį priminimą gavęs jis supras ir sumokės?
     compare:
       - text: '„Sąskaita Nr. 15, 450 eurų, apmokėti reikėjo iki kovo 10 d. Gal galėtumėte sumokėti šią savaitę?“'
-        why: Tinka. Aišku, už ką, kiek ir iki kada, o tonas mandagus.
+        why: Aišku, už ką, kiek ir iki kada, o tonas mandagus.
         good: true
       - text: '„Kada pagaliau sumokėsite?!“'
         why: Piktas tonas klientą atstums, o greičiau mokėti neprivers.
@@ -87,24 +89,24 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kliento vardo ir savo banko sąskaitos numerio DI neduokite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, po juo parašykite sąskaitos duomenis ir paspauskite rodyklę.
+      Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą, spauskite rodyklę.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Palaikykite pirštą ant priminimo, nukopijuokite jį ir įklijuokite į žinutę ar laišką klientui.
+    tip: Po atsakymu spauskite du lapelius ir įklijuokite priminimą į žinutę ar laišką klientui. Ten įrašykite ir kliento vardą.
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kliento vardo ir savo banko sąskaitos numerio DI neduokite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, po juo parašykite sąskaitos duomenis ir paspauskite Enter.
+      Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą, spauskite Enter.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Priminimą nukopijuokite ir įklijuokite į laišką klientui.
+    tip: Po atsakymu spauskite du lapelius ir įklijuokite priminimą į laišką klientui. Ten įrašykite ir kliento vardą.
 ---
 Vis tiek nemoka? Paskambinkite – pokalbis kartais padeda greičiau nei laiškai. Kaip atsakyti į piktą ar neaiškią kliento žinutę, rodo [pamoka apie atsakymus klientams](lesson:10-client-reply).

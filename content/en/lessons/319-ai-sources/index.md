@@ -9,10 +9,15 @@
 #   the links may differ.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/); an answer with source links and an
 #   opened page (media/shared/aisources/).
+# Checked again 2026-12-28, OpenAI's help page "Searching the web with ChatGPT" (article 9237897): "People who are
+#   not signed in can also use web search" (so "You usually don't need an account" holds here too); "Select a
+#   citation to open its source"; every source is under "View sources" in the response's menu (•••), and "If the
+#   response has a Sources button, you can select it instead", so the button under the answer may be missing (the
+#   tip of step 4); if AI answered without searching, "ask it to search the web in a follow-up message" (same tip).
 id: 319-ai-sources
 status: published
 unverified: "nobody sent this prompt to ChatGPT: which links the AI gives and what the sources button says were not seen on a real screen"
-translatedFrom: {lang: lt, source: "4e7352beff88", practice: "6c1af18c5748"}
+translatedFrom: {lang: lt, source: "0d6042c083f3", practice: "9b401e0ff741"}
 order: 588
 group: ai
 reviewed: 2026-12-27
@@ -75,7 +80,7 @@ steps:
     image:
       src: media/shared/aisources/links-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Small links with a coloured dot end the answer''s lines. Zoomed in on the right: 1, a link with a red dot; 2, under the answer, a button with three circles.'
-    tip: 'No links? Write: “Add links to sources.”'
+    tip: 'No links? Write: “Search the web and add links to sources.” No button under the answer? The links at the ends of sentences are enough.'
   - title: Open a source
     kind: do
     only: [windows, mac, chromebook]
@@ -83,10 +88,10 @@ steps:
     image:
       src: media/shared/aisources/links-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Small links with a coloured dot end the answer''s lines. 1 marks a link with a red dot, 2 a button with three circles under the answer.'
-    tip: 'No links? Write: “Add links to sources.”'
+    tip: 'No links? Write: “Search the web and add links to sources.” No button under the answer? The links at the ends of sentences are enough.'
   - title: Find the same sentence
     kind: do
-    text: On the page that opens, find the sentence or number the AI gave (1). Can't find it, or it says something else? Don't trust that answer, and look for another source.
+    text: On the page that opens, find the sentence or number the AI gave (1). Can't find it, or it says something else? Don't rely on that sentence, and open another link.
     image:
       src: media/shared/aisources/page.svg
       alt: 'A web page: a red sign and a title at the top, grey lines of text below. 1 marks one line, highlighted in yellow.'
@@ -116,4 +121,4 @@ steps:
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey prompt lines at the top, and the text you wrote below them is marked.'
     tip: Asking for sources pays off most with health, money or official papers.
 ---
-A link alone doesn't make something true: look at whose page it is. A page from doctors, a bank or a government office is usually more reliable than a random blog. The lesson [“How far you can trust AI”](lesson:13-what-is-ai) explains why AI gets things wrong. [Lesson 289](lesson:289-ai-answer-form) shows how to say up front what kind of answer you want.
+A link alone doesn't make something true: look at whose page it is. A page from doctors, a bank or a government office is usually more reliable than a random blog. The lesson [“How far you can trust AI”](lesson:13-what-is-ai) explains why AI gets things wrong. The lesson [“Tell AI what kind of answer you want”](lesson:289-ai-answer-form) shows how to say that up front.

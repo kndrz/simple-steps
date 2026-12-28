@@ -19,7 +19,7 @@ check:
         right: true
         why: Todėl uždarykite patį skirtuką – jo kryžiuku.
       - text: Telefone tikrai yra virusas.
-        why: Ne. Tai tik puslapis, kurį naršyklė prisimena.
+        why: Tai tik puslapis, kurį naršyklė prisimena.
       - text: Telefoną reikia nešti taisyti.
         why: Nereikia. Užtenka uždaryti skirtuką.
   - question: Puslapio siūlymu įdiegėte „valymo“ programėlę, ir ji prašo kortelės duomenų. Ką darote?

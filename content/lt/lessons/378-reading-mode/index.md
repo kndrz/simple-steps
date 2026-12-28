@@ -62,7 +62,7 @@ steps:
     text: Atidarykite puslapį „Chrome“ naršyklėje. Dešiniuoju pelės mygtuku spustelėkite tekstą (1) ir pasirinkite **Atidaryti skaitymo režimu** (2).
     image:
       src: media/shared/reader/menu-computer.svg
-      alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžta pelės rodyklė ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
+      alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžtas pelės žymeklis ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
       marked: [Atidaryti skaitymo režimu]
     tip: Skaitymo režimo viršuje galite padidinti raides ir pakeisti fono spalvą. „Mac“ naršyklėje „Safari“ – adreso laukelyje spustelėkite puslapio meniu mygtuką ir pasirinkite „Show Reader“.
   - title: „Android“ telefone – „Chrome“

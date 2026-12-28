@@ -15,7 +15,7 @@ check:
         right: true
         why: Tai reiškia daugiau nei bet kokia frazė.
       - text: Ilgą eilėraštį iš interneto.
-        why: Nereikia. Užtenka kelių nuoširdžių sakinių.
+        why: Užtenka kelių nuoširdžių sakinių.
       - text: Klausimus apie velionio ligą.
         why: Užuojautoje apie tai neklausiama.
   - question: Užuojauta parašyta. Ką patikrinti prieš siunčiant?

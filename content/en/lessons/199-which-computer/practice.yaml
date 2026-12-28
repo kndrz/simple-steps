@@ -5,16 +5,16 @@ check:
     answers:
       - text: In settings, or on the sticker underneath.
         right: true
-        why: Yes. The exact model name is written there.
+        why: The exact model name is written there.
       - text: In the browser history.
-        why: No, the history only shows the pages you visited.
+        why: The history only shows the pages you visited.
       - text: I ask an AI which computer I have.
         why: An AI can't see your computer. Look in settings.
   - question: A help page asks which version of the system you have. Where do you find it?
     answers:
       - text: In the computer's settings, under About.
         right: true
-        why: Yes. Both the system and its version are written there.
+        why: Both the system and its version are written there.
       - text: On the computer's box.
         why: That's the version on the day you bought it. The system may have updated since.
       - text: On the browser's start page.
@@ -25,6 +25,6 @@ check:
         why: Nobody needs a password to learn the model and system.
       - text: I don't. I look in settings.
         right: true
-        why: Yes. You'll find the model and system yourself, and you never give your password to anyone.
+        why: You'll find the model and system yourself, and you never give your password to anyone.
       - text: I send it in a message.
         why: Never send your password to anyone.

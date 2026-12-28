@@ -9,16 +9,16 @@ check:
         right: true
         why: AI can make mistakes. The letter shows the exact date.
       - text: I'll go on both days.
-        why: No need. Just check the date in the letter.
-  - question: The letter has your ID number in it. What do you do before you paste it?
+        why: Checking the date in the letter is enough. It is exact there.
+  - question: You pasted the letter, and it has your ID number in it. What do you do before you send it?
     answers:
       - text: I delete the ID number.
         right: true
         why: The summary doesn't need it, and it's best not to send personal details anywhere.
       - text: Nothing; the AI will forget it.
-        why: You don't know where the text will be kept. Delete the ID number.
+        why: What you send stays in the chat. Delete the ID number before you send.
       - text: I ask the AI not to read it.
-        why: That won't help; the text is sent anyway. Delete it.
+        why: The whole text is sent anyway. Delete the number.
   - question: When is an AI summary especially useful?
     answers:
       - text: When the text is two sentences long.

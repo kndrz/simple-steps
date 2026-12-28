@@ -6,24 +6,24 @@ check:
         right: true
         why: Jį išjungia klavišas Insert.
       - text: Didžiosios raidės.
-        why: Ne. Didžiąsias raides įjungia Caps Lock, bet jos nieko neištrina.
+        why: Didžiąsias raides įjungia Caps Lock, bet jos nieko neištrina.
       - text: Kita kalba.
-        why: Ne. Kalba keičia raides, bet jų neištrina.
+        why: Kalba keičia raides, bet jų neištrina.
   - question: Kurį klavišą paspaudžiate?
     answers:
       - text: Insert.
         right: true
         why: Jis dažnai pažymėtas Ins.
       - text: Enter.
-        why: Ne. Enter pradeda naują eilutę.
+        why: Enter pradeda naują eilutę.
       - text: Tarpo klavišą.
-        why: Ne. Tarpo klavišas tik įterpia tarpą.
+        why: Tarpo klavišas tik įterpia tarpą.
   - question: Kelios raidės jau dingo. Kaip jas grąžinti?
     answers:
       - text: Laikant nuspaustą Ctrl, paspausti Z.
         right: true
         why: Spauskite tiek kartų, kiek reikia.
       - text: Uždaryti dokumentą neišsaugojus.
-        why: Ne. Taip prarasite ir kitus pakeitimus.
+        why: Taip prarasite ir kitus pakeitimus.
       - text: Paspausti Insert dar kartą.
-        why: Ne. Insert tik įjungia arba išjungia rašymą ant viršaus.
+        why: Insert tik įjungia arba išjungia rašymą ant viršaus.

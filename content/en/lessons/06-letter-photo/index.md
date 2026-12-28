@@ -19,11 +19,14 @@
 # - 2026-12-24, rewritten (See, Do, Your own, Test). A do step cannot carry an example, so the late fees turn of
 #   step 3 is shown in step 1 (as lesson 05 does). Step 2 is lesson 12's photo Do block: the photo is taken
 #   first (lesson 24), then + and Photos.
+# - 2026-12-28, after a walk as a newcomer: step 2 and the short version name what stays out of the photo (the ID
+#   number, the bank account number, the signature). Line 3 of step 2 is lesson 40's (paste the question, +, Photos,
+#   the photo, the arrow): under 90 characters. The Lithuanian answers of step 1 now address the learner formally.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "27bdc21cf340", practice: "5ef0a531baa2"}
+translatedFrom: {lang: lt, source: "484de26bf2e6", practice: "5ef0a531baa2"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -37,7 +40,7 @@ teaches: [ai-photo, ai-explain]
 platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
-  - Take a photo of the unclear part, without your name, address or ID number.
+  - Take a photo of just the unclear part, without your ID number, bank account number or signature.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
   - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Ask about a word you do not know in the same chat.
@@ -74,27 +77,27 @@ steps:
             **Late fees are extra money you have to pay if you pay a debt late.**
 
             For example, if you were 10 days late, the late fees would come to about **0.04**.
-  - title: Show AI your sheet
+  - title: Show ChatGPT your sheet
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph just the unclear part, no name or ID number. No ChatGPT account needed.
+      Photograph just the unclear part: no ID number, bank account or signature. No account needed.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photos** (2), choose the photo of the sheet, paste the question, then press the arrow.
+    there: There, paste the question, press **+** (1), **Photos** (2), the photo, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Show AI your sheet
+  - title: Show ChatGPT your sheet
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph just the unclear part, no name or ID number. No ChatGPT account needed.
+      Photograph just the unclear part: no ID number, bank account or signature. No account needed.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photo Library** (2), choose the photo of the sheet, paste the question, then press the arrow.
+    there: There, paste the question, press **+** (1), **Photo Library** (2), the photo, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'

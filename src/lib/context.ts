@@ -138,8 +138,13 @@ export function siteContext(lang: string, config: SiteConfig) {
         ...config.legal.dataProtectionAuthority,
         name: config.legal.dataProtectionAuthority.nameIn[lang] ?? config.legal.dataProtectionAuthority.name,
       },
-      /** logRetention as this language's sentence ('' on a test site that has none yet). */
-      hostingProvider: { ...hostingProvider, logRetention: logRetentionIn(config, lang) },
+      /** logRetention as this language's sentence ('' on a test site that has none yet); country as this language writes it (countryIn). */
+      hostingProvider: {
+        ...hostingProvider,
+        country: hostingProvider.countryIn[lang] ?? hostingProvider.country,
+        logRetention: logRetentionIn(config, lang),
+      },
+      emailProvider: { ...emailProvider, country: emailProvider.countryIn[lang] ?? emailProvider.country },
       /** Does any data leave the EEA in this deployment (hosting, or the email sender when saving is on)? */
       outsideEEA: hostingProvider.outsideEEA || (sync && emailProvider.outsideEEA),
     },

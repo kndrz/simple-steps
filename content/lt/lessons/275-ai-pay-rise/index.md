@@ -5,6 +5,9 @@
 # Faktai: eiga ir piešiniai – kaip 244 pamokoje (darbo pokalbio repeticija) ir 269 pamokoje (media/shared/chatgpt/*.svg,
 # žodis „Įklijuoti“ sutikrintas ten). Patarimai (kalbėti apie savo darbą ir rezultatus, ne apie kitų atlyginimus;
 # negrasinti išeiti) – bendra darbo patarimų praktika; pavyzdžius sugalvojome patys.
+# 2026-12-28: „kiek moka, pasitikrinkite darbo skelbimuose“ – ES atlygio skaidrumo taisyklės (direktyva 2023/970) nuo
+# 2026 m. birželio reikalauja atlygio rėžį nurodyti skelbime arba iki pirmo pokalbio
+# (https://eures.europa.eu/salary-ranges-are-changing-recruitment-your-company-ready-2026-10-02_lt, skaityta 2026-12-28).
 id: 275-ai-pay-rise
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, ką DI atsakys"
@@ -95,7 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Argumentus nusikopijuokite į telefono užrašus ir prieš pokalbį perskaitykite.
+    tip: Po atsakymu spauskite du lapelius, įklijuokite argumentus į telefono užrašus ir prieš pokalbį perskaitykite.
   - title: Dabar – jūsų darbas
     kind: do
     only: [windows, mac, chromebook]

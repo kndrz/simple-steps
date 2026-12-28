@@ -6,24 +6,24 @@ check:
         right: true
         why: A keyboard's port may be too weak for the stick.
       - text: I throw the stick away and buy a new one.
-        why: No. Try another port first.
+        why: Try another port first.
       - text: I wait an hour; maybe it'll turn up.
-        why: No. Waiting won't help; plug it in somewhere else.
+        why: Waiting won't help; plug it in somewhere else.
   - question: Windows offers to format a stick with your family photos on it. Which button do you click?
     answers:
       - text: The “Cancel” button.
         right: true
         why: Formatting would erase the photos too.
       - text: The “Format” button.
-        why: No. Formatting erases all the files on the stick.
+        why: Formatting erases all the files on the stick.
       - text: Either; it makes no difference.
-        why: No. Formatting erases all the files. Click “Cancel”.
+        why: Formatting erases all the files. Click “Cancel”.
   - question: Your computer doesn't show the stick, but another computer opens it. What does that mean?
     answers:
       - text: The stick is fine.
         right: true
         why: You can copy the files on that computer.
       - text: The stick is broken.
-        why: No. A broken stick wouldn't open on another computer either.
+        why: A broken stick wouldn't open on another computer either.
       - text: The other computer is broken.
-        why: No. It shows the stick, so it works.
+        why: It shows the stick, so it works.

@@ -22,7 +22,7 @@ check:
   - question: Kompiuteryje dešiniuoju pelės mygtuku spustelėjote puslapio tekstą. Ką pasirenkate?
     image:
       src: media/shared/reader/menu-computer.svg
-      alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžta pelės rodyklė ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
+      alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžtas pelės žymeklis ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
     answers:
       - text: Atidaryti skaitymo režimu.
         right: true

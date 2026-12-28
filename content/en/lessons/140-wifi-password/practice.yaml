@@ -5,7 +5,7 @@ check:
     answers:
       - text: At the sticker on the router.
         right: true
-        why: Yes. It's usually there, next to “Password” or “Key”.
+        why: It's usually there, next to “Password” or “Key”.
       - text: In the messages on my phone.
         why: It's usually not there. Look at the router's sticker.
       - text: On the internet bill.
@@ -16,7 +16,7 @@ check:
         why: That erases all the router's settings.
       - text: I look on my phone.
         right: true
-        why: Yes. A connected phone shows it.
+        why: A connected phone shows it.
       - text: I buy a new router.
         why: No need. A connected phone shows the password.
   - question: The sticker says “Hg0kLm2”. What do you type?
@@ -25,6 +25,6 @@ check:
         why: It won't work. Capital and small letters differ.
       - text: Hg0kLm2, exactly as on the sticker.
         right: true
-        why: Yes. Every letter and digit as written.
+        why: Every letter and digit as written.
       - text: HgOkLm2, with the letter O.
         why: The sticker has a zero, not the letter. Type it exactly.

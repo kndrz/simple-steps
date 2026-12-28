@@ -10,7 +10,7 @@ check:
       - text: Sumoku, kitaip neatsakys.
         why: Atsakys ir nemokamai. Pasiūlymą tiesiog uždarykite.
       - text: Uždarau „Copilot“.
-        why: Nereikia. Uždarykite tik pasiūlymą ir klauskite.
+        why: '„Copilot“ uždaryti nereikia: uždarykite tik pasiūlymą ir klauskite.'
   - question: Darbo kompiuteryje „Copilot“ prijungtas prie įmonės paskyros. Ar čia klausti apie savo sveikatą?
     answers:
       - text: Ne, darbo paskyra priklauso darbdaviui.

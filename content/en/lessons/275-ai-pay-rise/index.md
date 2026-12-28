@@ -11,7 +11,7 @@ unverified: "Nobody has sent ChatGPT this request: what the AI answers hasn't be
 order: 544
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "a2256ebeede6", practice: "e33bcf5b93db"}
+translatedFrom: {lang: lt, source: "f0723d599d1d", practice: "e33bcf5b93db"}
 title: Want to ask for a pay rise? Prepare with AI
 summary: AI will help you list what you've achieved and get ready to answer if your manager says “not now”.
 minutes: 5
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, outlined.'
-    tip: Copy the arguments into your phone's notes and read them before the talk.
+    tip: Under the answer, press the two sheets, paste the arguments into your phone's notes and read them before the talk.
   - title: Now, your job
     kind: do
     only: [windows, mac, chromebook]

@@ -11,7 +11,7 @@ check:
       - text: I press it and see what happens.
         why: You might switch on or order something by accident. Ask AI first.
       - text: I close Claude. It is too hard.
-        why: No need. AI explains every button.
+        why: 'It is not too hard: AI explains every button.'
   - question: Claude asks for a phone number for a code. Whose number do you type?
     answers:
       - text: My own.

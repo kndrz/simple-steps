@@ -8,12 +8,12 @@
 levels:
   - id: start
     title: Pirmieji žingsniai
-    summary: Patys pirmieji dalykai – ši svetainė, jūsų įrenginys ir kaip atpažinti sukčius.
+    summary: Pirmieji klausimai DI ir kiek juo tikėti, ši svetainė, jūsų įrenginys ir kaip atpažinti sukčius.
     canAlready: Jau mokate įjungti savo įrenginį. To užtenka.
     ladder: Pradedate nuo nulio
   - id: everyday
     title: Kasdieniai reikalai
-    summary: El. paštas, slaptažodžiai, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
+    summary: El. paštas, slaptažodžiai, DI paskyra, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
     ladder: Telefonas ar kompiuteris – jau pažįstami
     questions:
@@ -21,7 +21,7 @@ levels:
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
   - id: confident
     title: Drąsesni žingsniai
-    summary: Pirmieji klausimai DI ir kiek juo pasitikėti, kaip pašalinti nepažįstamą naršyklės plėtinį ir kaip pirkti internetu.
+    summary: DI kasdieniams darbams ir kiti DI pagalbininkai, nepažįstamas naršyklės plėtinys ir pirkimas internetu.
     canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti prie svetainės.
     ladder: Naršote laisvai, DI – dar naujiena
     questions:

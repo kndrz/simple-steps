@@ -11,7 +11,7 @@ check:
         right: true
         why: For a beginner they do the same job. If you change, you lose only your old chats.
       - text: I read about all four for a week first.
-        why: No need. They are more alike than different. Pick one, or ask two of them the same question.
+        why: They are more alike than different. Pick one, or ask two of them the same question.
       - text: I pay for the plan of the best one.
         why: The free version is enough to learn and for everyday questions.
       - text: I wait until one of them is clearly the best.
@@ -32,7 +32,7 @@ check:
     answers:
       - text: You sign in with the account you have, no new sign-up.
         right: true
-        why: That is the only reason. With an account you already have, you do not need to sign up.
+        why: With an account you already have, you do not need to sign up. For a beginner it has no other advantage.
       - text: It is the only free one.
         why: All four are free to start with.
       - text: Its answers are always the best and most exact.

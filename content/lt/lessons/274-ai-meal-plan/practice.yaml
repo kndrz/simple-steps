@@ -6,10 +6,10 @@ check:
       - text: 'Parašau: „Bulvių turime – išbrauk jas iš sąrašo.“'
         right: true
         why: DI nežino, kas yra jūsų namuose. Pasakykite jam.
-      - text: Nuperku dar vieną maišą – DI geriau žino.
-        why: DI nemato jūsų sandėliuko. Išbraukite tai, ką turite.
+      - text: Nuperku dar vieną maišą – pravers.
+        why: DI nemato jūsų sandėliuko. Parašykite, ką turite, ir sąrašas sutrumpės.
       - text: Pradedu viską iš naujo kitame pokalbyje.
-        why: Nereikia – užtenka parašyti, ką išbraukti.
+        why: Meniu geras, tad naujo pokalbio nereikia. Užtenka parašyti, ką išbraukti.
   - question: Jūsų dukra alergiška riešutams. Ką darote su DI meniu?
     answers:
       - text: Nieko – DI pats žino, kas kam tinka.
@@ -18,13 +18,13 @@ check:
         right: true
         why: DI gali suklysti, todėl etiketę parduotuvėje perskaitykite patys.
       - text: Atsisakau meniu – su alergija DI nepadės.
-        why: Padės, jei pasakysite apie alergiją. Sudėtį vis tiek tikrinkite.
+        why: DI padės, jei pasakysite apie alergiją. Sudėtį vis tiek tikrinkite.
   - question: Sąrašas ilgas ir išmėtytas. Kaip parduotuvėje sutaupyti laiko?
     answers:
       - text: Paprašau DI suskirstyti sąrašą pagal parduotuvės skyrius.
         right: true
         why: Tada daržoves, pieną ir mėsą susirinksite iš eilės.
       - text: Perrašau sąrašą ranka abėcėlės tvarka.
-        why: Nereikia – paprašykite DI suskirstyti pagal skyrius.
+        why: Abėcėlė parduotuvėje nepadės – prekės išdėliotos skyriais. Paprašykite DI suskirstyti.
       - text: Imu tai, ką pamatau, o sąrašą skaitau namie.
         why: Taip lengva ką nors pamiršti. Paprašykite DI suskirstyti pagal skyrius.

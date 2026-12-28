@@ -21,13 +21,13 @@ check:
       - text: Yes, just as before.
         why: Once you hide your time, you can't see theirs.
       - text: Only in group chats.
-        why: No, you won't see it anywhere.
+        why: You won't see it anywhere.
   - question: Does “My contacts” hide your photo from your friends too?
     answers:
       - text: No – if their numbers are saved, they see it.
         right: true
         why: “My contacts” means the people whose numbers are saved in your phone.
       - text: Yes – nobody will see it.
-        why: No, that would be “Nobody”. Your contacts still see it.
+        why: That would be “Nobody”. Your contacts still see it.
       - text: Only people with an iPhone see it.
         why: The phone doesn't matter. All your contacts see it.

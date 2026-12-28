@@ -28,9 +28,9 @@ teaches: [chrome-profile]
 skills: {chrome-profile: Sukurti atskirą „Chrome“ profilį kitam žmogui}
 platforms: [windows, mac]
 short:
-  - „Chrome“ viršuje dešinėje spustelėkite savo profilio paveikslėlį, tada „Pridėti „Chrome“ profilį“.
+  - „Chrome“ naršyklės viršuje dešinėje spustelėkite savo profilio paveikslėlį, tada **Pridėti „Chrome“ profilį**.
   - Kitas žmogus prisijungia savo „Google“ paskyra arba tęsia be jos.
-  - Įrašykite vardą, pasirinkite spalvą ir spustelėkite „Atlikta“.
+  - Įrašykite vardą, pasirinkite spalvą ir spustelėkite **Atlikta**.
   - Atsidaro atskiras langas – jame tik to žmogaus laiškai, slaptažodžiai ir istorija.
 steps:
   - title: Pridėkite profilį

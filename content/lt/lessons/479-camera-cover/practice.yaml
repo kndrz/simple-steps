@@ -6,9 +6,9 @@ check:
         right: true
         why: Tai dažniausia priežastis.
       - text: Ar įkrautas akumuliatorius.
-        why: Ne. Akumuliatorius kameros vaizdo nepakeičia.
+        why: Akumuliatorius kameros vaizdo nepakeičia.
       - text: Ar gerai girdėti garsas.
-        why: Ne. Garsas su kamera nesusijęs.
+        why: Garsas su kamera nesusijęs.
   - question: Dangtelio nėra, o klaviatūroje yra klavišas su perbraukta kamera. Ką darote?
     answers:
       - text: Paspaudžiu jį.

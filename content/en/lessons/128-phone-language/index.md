@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/language/); every name is a bar.
 id: 128-phone-language
 status: published
-translatedFrom: {lang: lt, source: "faaeded0d652", practice: "83aa526ecfb9"}
+translatedFrom: {lang: lt, source: "faaeded0d652", practice: "4f7df0c4f873"}
 order: 368
 group: device
 reviewed: 2026-12-26
