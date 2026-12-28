@@ -1,0 +1,30 @@
+# Check yourself for lesson 505 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:.
+check:
+  - question: In your small picture, the writing on your T-shirt looks backwards. How do the others see it?
+    answers:
+      - text: Backwards too.
+        why: No. The others don't see you through a mirror.
+      - text: The right way round.
+        right: true
+        why: Right. It's backwards only in your own small picture.
+      - text: They don't see it at all.
+        why: No. They see it, and the right way round.
+  - question: You're showing a friend a bill in a video call. How do you hold the sheet?
+    answers:
+      - text: Upside down, so it looks right to my friend.
+        why: No. Then your friend sees the letters upside down.
+      - text: As far from the camera as I can.
+        why: No. From far away, the letters are too small.
+      - text: The way I read it, close to the camera.
+        right: true
+        why: Right. Your friend sees the letters the right way round.
+  - question: A friend needs to read a two-page letter. What do you do?
+    answers:
+      - text: I take photos of the pages and send them.
+        right: true
+        why: Right. Your friend can zoom in on a photo and read it at their own pace.
+      - text: I hold the pages up to the camera until they've read them.
+        why: You could, but it's slow and awkward. A photo is easier to read.
+      - text: I read it aloud very fast.
+        why: No. Your friend may miss something.
