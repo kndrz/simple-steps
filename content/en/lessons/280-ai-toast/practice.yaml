@@ -20,8 +20,8 @@ check:
         why: From them, AI writes a text that fits only that person.
       - text: Just the name of the occasion.
         why: From one word, you get a toast that fits anyone.
-      - text: The person's ID number and address.
-        why: AI doesn't need details like that – don't write them anywhere.
+      - text: Lots of fine words about them.
+        why: Fine words fit anyone. Facts and a memory say who the person is.
   - question: AI put a story into the toast that never happened. What do you do?
     answers:
       - text: I delete it – I'll say only what really happened.
