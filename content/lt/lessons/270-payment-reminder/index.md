@@ -90,23 +90,23 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Spauskite rodyklę.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Paspauskite rodyklę.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Po atsakymu spauskite du lapelius ir įklijuokite priminimą į žinutę ar laišką klientui. Ten įrašykite ir kliento vardą.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite priminimą į žinutę ar laišką klientui. Ten įrašykite ir kliento vardą.
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Spauskite Enter.
+    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Paspauskite Enter.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Po atsakymu spauskite du lapelius ir įklijuokite priminimą į laišką klientui. Ten įrašykite ir kliento vardą.
+    tip: Po atsakymu spustelėkite du lapelius ir įklijuokite priminimą į laišką klientui. Ten įrašykite ir kliento vardą.
 ---
 Vis tiek nemoka? Paskambinkite – pokalbis kartais padeda greičiau nei laiškai. Kaip atsakyti į piktą ar neaiškią kliento žinutę, rodo [pamoka apie atsakymus klientams](lesson:10-client-reply).

@@ -6,9 +6,9 @@ check:
         right: true
         why: Ant kieto paviršiaus oras laisvai patenka į angas.
       - text: Ant pagalvės.
-        why: Pagalvė uždengia angas, ir kompiuteris įkaista.
+        why: Pagalvė uždengia angas, todėl kompiuteris įkaista.
       - text: Ant antklodės lovoje.
-        why: Antklodė uždengia angas, ir kompiuteris įkaista.
+        why: Antklodė uždengia angas, todėl kompiuteris įkaista.
   - question: Kompiuteris ant kelių garsiai ūžia ir kaista. Ką darote?
     answers:
       - text: Padedu jį ant kieto paviršiaus.

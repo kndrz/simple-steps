@@ -68,7 +68,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Spauskite eilutę, kurioje minimos nuotraukos.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos.
   - title: Perrašykite savo lapą
     kind: do
     only: [iphone]
@@ -80,7 +80,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Spauskite eilutę, kurioje minimos nuotraukos.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos.
 ---
 DI ranka rašytą tekstą dažniausiai perskaito, bet gali supainioti skaičius ar retesnius žodžius. Kiekius, datas ir vardus palyginkite su lapu.
 

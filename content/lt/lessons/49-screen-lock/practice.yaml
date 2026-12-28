@@ -20,7 +20,7 @@ check:
         why: Pametus telefoną, kodas būtų kartu su juo.
       - text: Namuose, saugioje vietoje.
         right: true
-        why: Pamiršę rasite, o radęs telefoną žmogus jo nematys.
+        why: Pamiršę kodą, jį rasite, o telefoną radęs žmogus jo nematys.
       - text: Žinutėje sau tame pačiame telefone.
         why: Užrakintame telefone jos neperskaitysite, kai kodą pamiršite.
   - question: Draugas prašo jūsų telefono kodo, „kad galėtų pažiūrėti nuotraukas“. Ką darote?

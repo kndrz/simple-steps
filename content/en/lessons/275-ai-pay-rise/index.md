@@ -11,7 +11,7 @@ unverified: "Nobody has sent ChatGPT this request: what the AI answers hasn't be
 order: 544
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "f0723d599d1d", practice: "e33bcf5b93db"}
+translatedFrom: {lang: lt, source: "149904273cf0", practice: "e33bcf5b93db"}
 title: Want to ask for a pay rise? Prepare with AI
 summary: AI will help you list what you've achieved and get ready to answer if your manager says “not now”.
 minutes: 5

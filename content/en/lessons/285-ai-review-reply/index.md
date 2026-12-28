@@ -9,7 +9,7 @@ unverified: "Nobody has sent ChatGPT this request: the reply it writes hasn't be
 order: 554
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "dcf9ef03bcef", practice: "afdb977ebf64"}
+translatedFrom: {lang: lt, source: "9fa16ec29bdb", practice: "afdb977ebf64"}
 title: A bad review online? AI helps you answer calmly
 summary: A customer posted an angry review? AI helps you write a short, calm reply that future customers will read too.
 minutes: 5

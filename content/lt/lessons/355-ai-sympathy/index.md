@@ -99,7 +99,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę pokalbyje su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę į pokalbį su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [windows, mac, chromebook]
@@ -111,7 +111,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę pokalbyje su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę į pokalbį su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
 ---
 Trumpa žinutė geriau už tylą. Artimam žmogui galite ir paskambinti – užteks pasakyti, kad jums labai gaila ir kad esate šalia.
 

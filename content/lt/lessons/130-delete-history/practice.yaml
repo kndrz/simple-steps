@@ -28,6 +28,6 @@ check:
         why: Nebūtina. Dalis reklamų parenkama pagal svetainių duomenis jūsų įrenginyje.
       - text: Ištrinu pastarosios savaitės istoriją ir svetainių duomenis.
         right: true
-        why: Dings ir duomenys, pagal kuriuos dalis reklamų parenkama.
+        why: Dings ir duomenys, pagal kuriuos parenkama dalis reklamų.
       - text: Išjungiu kompiuterį ir vėl įjungiu, kad viskas dingtų.
         why: Kompiuterį išjungus ir vėl įjungus, istorija ir duomenys lieka.

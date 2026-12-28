@@ -127,7 +127,7 @@ steps:
     text: |
       Nufotografuokite tik tą sutarties dalį, kurią norite suprasti, be vardų ir asmens kodo.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotraukas, rodyklę.
+    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotraukas ir rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
@@ -141,7 +141,7 @@ steps:
     text: |
       Pridėkite sutarties failą. Jame yra asmens kodas? Vietoj failo įklijuokite tik pačius punktus.
     prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
-    there: Ten spauskite pliusą, pasirinkite failą, įklijuokite klausimą ir spauskite Enter.
+    there: Ten spustelėkite pliusą, pasirinkite failą, įklijuokite klausimą ir spauskite Enter.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'

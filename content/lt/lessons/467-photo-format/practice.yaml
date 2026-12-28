@@ -24,6 +24,6 @@ check:
         right: true
         why: JPEG atidaro bet kuris kompiuteris.
       - text: HEIC.
-        why: HEIC lieka tik pasirinkus kitą formatą.
+        why: HEIC būtų tik pasirinkus kitą parinktį.
       - text: PDF.
         why: PDF – dokumentų formatas.

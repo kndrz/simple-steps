@@ -86,7 +86,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'Prašymo gale prirašykite, iš kur, į kur ir kada vyksite: „Iš Kauno į Birštoną, šeštadienį“.'
-    there: 'Spauskite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, o prirašę – Enter.'
+    there: 'Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, o prirašę – Enter.'
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg

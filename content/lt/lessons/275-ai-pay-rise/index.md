@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Po atsakymu spauskite du lapelius, įklijuokite argumentus į telefono užrašus ir prieš pokalbį perskaitykite.
+    tip: Po atsakymu paspauskite du lapelius, įklijuokite argumentus į telefono užrašus ir prieš pokalbį perskaitykite.
   - title: Dabar – jūsų darbas
     kind: do
     only: [windows, mac, chromebook]
