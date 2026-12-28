@@ -32,12 +32,36 @@
 #   https://privacy.claude.com/en/articles/12109829; Copilot Settings > Privacy > training on
 #   conversation activity, https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls;
 #   Gemini Settings & help > Activity > Keep Activity, https://support.google.com/gemini/answer/13278892.
+# - Read again 2026-12-28 on the makers' pages (the live sites could not be opened from the machine this was
+#   written on; help.openai.com neither):
+#   Gemini: "You can use some features in the Gemini web app" without signing in; saving the history and the
+#   rest need a Google Account; the Android app needs one (support.google.com/gemini/answer/13278668 and
+#   /13275745). So step 4 no longer says Gemini needs an account.
+#   Gemini's age: the same page now says "13 (or the applicable age in your country)" for a personal account
+#   and 18 for a work account; its rule of 18 for the EEA is gone. The age for a Google Account in Lithuania
+#   is 14 (support.google.com/accounts/answer/1350409). Claude: "only available to people over 18"
+#   (support.claude.com/en/articles/15171100, dated 2026-11-20). Step 4 tip follows.
+#   Claude: "We require phone verification for all new users", a six-digit code by text message
+#   (support.claude.com/en/articles/8287232, dated 2026-11-24); the free limit "will reset every five hours"
+#   (/8602283).
+#   Copilot: Microsoft's own page still says the free Copilot needs no sign-in (support.microsoft.com, topic
+#   cfff4791-694a-4d90-9c9c-1eb3fb28e842, updated 2026-11-10), but since August 2026 signed-out visitors are
+#   reported to get "Sign in to chat" with Microsoft, Apple and Google (Windows Report, 2026-08-18,
+#   https://windowsreport.com/?p=1505402), as this lesson's own visits saw. Step 4 says "may ask you to sign
+#   in first"; which accounts work is lesson 19's.
+#   Step 6's switches: ChatGPT Settings > Data Controls > "Improve the model for everyone" (Engadget,
+#   2026-08-12, https://engadget.com/2234173/chatgpt-free-features-2026); Claude Settings > Privacy > "Help
+#   improve" switch (privacy.claude.com/en/articles/12109829, dated 2026-08-03); Copilot profile > Privacy >
+#   "Training on conversation activity", and Memory > "Personalization and memory" (Microsoft's privacy
+#   controls page, updated 2026-10-30); Gemini is now Settings > "Gemini History", the
+#   box "Chat content including text & uploads" (support.google.com/gemini/answer/13278892), no longer
+#   Activity > Keep Activity. So step 6 says "data, privacy or history".
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "3c49bd36f5a9", practice: "95a579182c02"}
+translatedFrom: {lang: lt, source: "afc82118775f", practice: "2211954c9a58"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -86,7 +110,7 @@ steps:
 
       It is the best known, so others can often help. In many countries you can also try it without an account: open the website, type a question, read the answer.
 
-      The next lesson, about ChatGPT, shows every step. We will offer it at the end.
+      The lesson about ChatGPT shows every step. It is in the list of lessons.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Four phone screens with AI apps, two in a row: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, at the top left, is circled.'
@@ -108,8 +132,8 @@ steps:
       In each app, a free account keeps your chats.
 
       - ChatGPT: in many countries it answers without an account, saving nothing.
-      - Gemini: it needs a Google account.
-      - Copilot: it may ask for a Microsoft account first.
+      - Gemini: on its website, the same.
+      - Copilot: it may ask you to sign in first.
       - Claude: it needs an account. Signing up sends a code to your mobile phone.
     image:
       src: media/shared/ai-basics/trade-off.svg
@@ -124,14 +148,14 @@ steps:
     image:
       src: media/shared/ai-basics/free-enough.svg
       alt: An AI app covered by an offer with a star and coins. The wide pay button has a red cross next to it. The small cross that closes the offer is circled.
-    tip: The free version has a limit. After many questions the app asks you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
+    tip: The free version has a limit. After many questions the app may ask you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
     warning: A free version never needs your bank card. A page that asks for your card is selling something, or it is a fake.
   - title: Two things for when you use it
     kind: read
     text: |
-      Once you start using an app, turn off the switches in its settings that let it learn from your chats and remember them. They are usually in the part about data, privacy or activity. Nothing to do now.
+      Once you start using an app, turn off the switches in its settings that let it learn from your chats and remember them. They are usually in the part about data, privacy or history. Nothing to do now.
 
-      Never type your passwords or card PINs into an AI app.
+      Do not type passwords, PINs or card numbers into an AI app.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch still on, and circled.
@@ -147,14 +171,14 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      Press **Open copilot.com** and ask exactly the same question.
+      Press **Open copilot.com** and ask exactly the same question. Choose the app whose answer you understood at once.
 
-      Only “Sign into Copilot”? Do not press anything there. Both answered? Choose the app whose answer you understood at once.
+      Only “Sign into Copilot”? Press nothing there: stay with ChatGPT.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
       marked: [same question]
-    tip: 'Copilot shows only “Sign into Copilot”? Do not press anything there: choose ChatGPT. You do not need an account.'
+    tip: 'Copilot shows only “Sign into Copilot”? You need no new account just to compare: stay with ChatGPT.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
