@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 482 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You open a link to a document, and the screen says you need access. What does it mean?
+    answers:
+      - text: The owner hasn't shared it with me yet.
+        right: true
+        why: Right. Request access.
+      - text: The link is broken for good.
+        why: No. The link works; it only needs permission.
+      - text: A virus got into the computer.
+        why: No. It's a normal message, not a virus.
+  - question: Who gets your access request?
+    answers:
+      - text: The document's owner.
+        right: true
+        why: Right. They get an email and can let you in.
+      - text: Google's staff.
+        why: No. The request goes only to the document's owner.
+      - text: Everyone who has the link.
+        why: No. Only the owner sees the request.
+  - question: You have two Google accounts, and the screen says you need access. What do you check first?
+    answers:
+      - text: Which account I'm using.
+        right: true
+        why: Right. Maybe the document was shared with your other account.
+      - text: Whether Wi-Fi is on.
+        why: No. The internet works; the page opened.
+      - text: Whether the screen works.
+        why: No. The screen works; you just need access.
