@@ -5,7 +5,7 @@
  * Without JavaScript the box stays hidden and the whole list is there, as before.
  */
 import { formatMessage } from '../lib/strings';
-import { haystack, matching } from '../lib/search';
+import { haystack, matching, sameWords } from '../lib/search';
 
 const box = document.querySelector<HTMLElement>('[data-lesson-search]');
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -19,10 +19,11 @@ if (box && list) {
   const texts = cards.map((c) => haystack(c.dataset.search ?? c.textContent ?? ''));
   const sections = [...list.querySelectorAll<HTMLElement>('.lesson-group')];
   const lang = document.documentElement.lang;
+  const same = sameWords(box.dataset.same ?? '');
 
   const run = () => {
     const query = input.value.trim();
-    const shown = new Set(matching(texts, query));
+    const shown = new Set(matching(texts, query, same));
     cards.forEach((c, i) => {
       c.hidden = !shown.has(i);
     });

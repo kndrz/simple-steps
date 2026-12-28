@@ -119,6 +119,7 @@
     "searchHint": "Type what you want to do, for example “block a number”.",
     "searchFound": "Lessons found: {n}",
     "searchNone": "No lesson found. Try another word, or pick a topic.",
+    "searchSame": "ai artificial intelligence",
     "levelJump": "Levels",
     "level": "Level: {level}",
     "devices": "For: {devices}",
