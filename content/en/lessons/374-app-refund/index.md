@@ -20,7 +20,7 @@ unverified: "Nobody has seen the choices in the Google Play form in Lithuanian"
 order: 643
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "259aa8c0c4dc", practice: "b9492a4138e4"}
+translatedFrom: {lang: lt, source: "925c3a42e410", practice: "b9492a4138e4"}
 title: Bought an app by mistake? Ask for your money back
 summary: A child pressed Buy, or you made a mistake yourself? Fill in the store's short form; you'll get an answer within a few days.
 minutes: 3

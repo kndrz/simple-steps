@@ -38,7 +38,7 @@ steps:
         why: Lengva suklysti. 50 colių ekranas įstrižai – daugiau nei metras.
         good: false
       - text: Paklausti „Google“ paieškos
-        why: Gerai. Ji iškart parodys tikslų skaičių.
+        why: Tinka. Ji iškart parodys tikslų skaičių.
         good: true
   - title: Atidarykite keitiklį
     kind: do

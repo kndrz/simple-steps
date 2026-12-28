@@ -38,7 +38,7 @@ steps:
         why: Rizikinga. Galite ištrinti ir tai, ko reikia, pavyzdžiui, banko programėlę.
         good: false
       - text: Sudedu panašias programėles į aplankus
-        why: Gerai. Niekas nedingsta, o ekrane – tvarka.
+        why: Tinka. Niekas nedingsta, o ekrane – tvarka.
         good: true
   - title: Sukurkite aplanką
     kind: do

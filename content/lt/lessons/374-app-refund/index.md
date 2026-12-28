@@ -45,7 +45,7 @@ steps:
         why: Nereikia – tai ne vagystė. Užteks parduotuvės formos.
         good: false
       - text: Iškart užpildau parduotuvės formą
-        why: Gerai. Kuo greičiau paprašysite, tuo didesnė tikimybė, kad pinigus grąžins.
+        why: Tinka. Kuo greičiau paprašysite, tuo didesnė tikimybė, kad pinigus grąžins.
         good: true
   - title: Raskite pirkinį
     kind: do
