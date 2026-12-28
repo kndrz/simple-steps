@@ -1,0 +1,33 @@
+# Check yourself for lesson 486 (docs/LESSONS.md): every question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You're reading a recipe on your phone, and suddenly the screen turns red, saying the phone has four viruses. What do you do?
+    image:
+      src: media/shared/phonevirus/seen.svg
+      alt: 'Two phones, each browser showing a red page with a virus sign, a 0:59 clock and a big green button at the bottom.'
+    answers:
+      - text: I close that tab.
+        right: true
+        why: It's a scam. Close the tab, and the page goes with it.
+      - text: I press the green button so it cleans up.
+        why: That's the trap. It installs what the scammers want.
+      - text: I wait for the time to run out.
+        why: Nothing will happen, but the page keeps scaring you. Close it.
+  - question: You closed the browser, but when you open it again the red page is back. Why?
+    answers:
+      - text: The browser opens the last tabs again.
+        right: true
+        why: So close the tab itself, with its cross.
+      - text: The phone really has a virus.
+        why: No. It's just a page the browser remembers.
+      - text: The phone needs a repair shop.
+        why: No need. Closing the tab is enough.
+  - question: The page talked you into installing a “cleaning” app, and now it asks for your card. What do you do?
+    answers:
+      - text: I delete the app and don't type my card.
+        right: true
+        why: Your phone doesn't need an app like that.
+      - text: I type my card in, just this once.
+        why: A costly subscription starts. Delete the app.
+      - text: I keep the app but don't pay.
+        why: It can show ads or collect data. Delete it.
