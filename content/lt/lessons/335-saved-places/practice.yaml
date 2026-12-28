@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 335 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kolega rekomendavo autoservisą. Norite jį rasti po mėnesio. Ką darote dabar?
+    answers:
+      - text: Išsaugau jį žemėlapyje.
+        right: true
+        why: Teisingai. Po mėnesio rasite jį sąraše ir žemėlapyje.
+      - text: Tikiuosi, kad prisiminsiu pavadinimą.
+        why: Per mėnesį pavadinimas dažnai pasimiršta. Išsaugokite vietą.
+      - text: Nufotografuoju žemėlapį.
+        why: Galima, bet nuotrauka kelio neparodys. Išsaugota vieta patogesnė.
+  - question: Kur rasti išsaugotas vietas?
+    answers:
+      - text: Telefono nuotraukose, tarp ekrano kopijų.
+        why: Ne. Jos lieka žemėlapių programėlėje.
+      - text: Žemėlapių programėlėje, apačioje paspaudus „Jūs“.
+        right: true
+        why: Teisingai. Ten – jūsų sąrašai.
+      - text: Telefono nustatymuose, skiltyje „Vieta“.
+        why: Ne. Ieškokite žemėlapių programėlėje, skiltyje „Jūs“.
+  - question: Išsaugojote vietą „Android“ telefone, bet ji neatsirado sąraše. Ką galėjote praleisti?
+    answers:
+      - text: Nepaspaudžiau „Atlikta“.
+        right: true
+        why: Teisingai. „Android“ telefone pasirinkus sąrašą, dar reikia paspausti „Atlikta“.
+      - text: Nepaleidau telefono iš naujo.
+        why: Paleisti iš naujo nereikia. Užtenka paspausti „Atlikta“.
+      - text: Neįjungiau „Wi-Fi“.
+        why: Tai nesusiję. Išsaugant reikia paspausti „Atlikta“.

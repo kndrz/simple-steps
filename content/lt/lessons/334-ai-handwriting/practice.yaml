@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 334 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: DI perrašė receptą, bet parašė „1 kg cukraus“, o lape, regis, „1 stikl.“. Ką darote?
+    answers:
+      - text: Tikiu DI – jis skaito geriau.
+        why: DI gali supainioti ranka rašytus skaičius ir trumpinius. Palyginkite su lapu.
+      - text: Palyginu su lapu ir pataisau.
+        right: true
+        why: Teisingai. Kiekius ir skaičius visada patikrinkite patys.
+      - text: Ištrinu visą tekstą ir perrašau ranka.
+        why: Nebūtina. Užtenka pataisyti vieną vietą.
+  - question: Norite perrašyti ranka užpildytą prašymą su asmens kodu. Ar siųsti nuotrauką DI?
+    answers:
+      - text: Taip, DI viską perrašys.
+        why: Asmens kodo ir kitų asmens duomenų DI geriau nesiųsti.
+      - text: Taip, bet tik nemokamam DI.
+        why: Nemokamas ar mokamas – asmens duomenų geriau nesiųsti.
+      - text: Ne. Tokių popierių DI nesiunčiu.
+        right: true
+        why: Teisingai. Asmens duomenys turi likti pas jus.
+  - question: Nuotrauka neryški, ir net jūs neįskaitote kelių žodžių. Ką darote?
+    answers:
+      - text: Siunčiu – DI atspės.
+        why: DI gali spėti ir parašyti ne tą žodį. Nufotografuokite dar kartą.
+      - text: Fotografuoju iš arčiau, prie šviesos.
+        right: true
+        why: Teisingai. Ryški nuotrauka – tikslesnis tekstas.
+      - text: Padidinu nuotrauką ir siunčiu.
+        why: Padidinta neryški nuotrauka netaps ryškesnė.

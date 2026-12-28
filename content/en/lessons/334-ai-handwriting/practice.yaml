@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 334 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: AI typed up the recipe as “1 kg of sugar”, but the page seems to say “1 cup”. What do you do?
+    answers:
+      - text: I trust AI; it reads better.
+        why: AI can mix up handwritten numbers and short forms. Compare with the page.
+      - text: I compare it with the page and correct it.
+        right: true
+        why: Right. Always check amounts and numbers yourself.
+      - text: I delete the whole text and type it myself.
+        why: No need. Correcting one place is enough.
+  - question: You want to type up a handwritten form with your ID number on it. Do you send the photo to AI?
+    answers:
+      - text: Yes, AI will type it all up.
+        why: It's better not to send your ID number or other personal details to AI.
+      - text: Yes, but only to a free AI.
+        why: Free or paid, it's better not to send personal details.
+      - text: No. I don't send papers like that to AI.
+        right: true
+        why: Right. Personal details should stay with you.
+  - question: The photo is blurry, and even you can't read a few words. What do you do?
+    answers:
+      - text: I send it; AI will guess.
+        why: AI may guess the wrong word. Take the photo again.
+      - text: I take it again, closer and in good light.
+        right: true
+        why: Right. A sharp photo gives more accurate text.
+      - text: I zoom in on the photo and send it.
+        why: A blurry photo doesn't get sharper when zoomed in.
