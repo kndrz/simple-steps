@@ -38,7 +38,7 @@ steps:
         why: Tiekėjas paklaus, koks greitis, o jūs to nežinosite.
         good: false
       - text: Pirma patikrinti greitį
-        why: Gerai. Per pusę minutės turėsite skaičių, kurį galėsite palyginti su sutartimi.
+        why: Tinka. Per pusę minutės turėsite skaičių, kurį galėsite palyginti su sutartimi.
         good: true
   - title: Paleiskite testą
     kind: do

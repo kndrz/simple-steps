@@ -41,7 +41,7 @@ steps:
         why: Galite pataikyti į pietų pertrauką ir stovėti pusvalandį.
         good: false
       - text: Pažiūrėti žemėlapyje, kada ten mažiausiai žmonių
-        why: Gerai. Eisite tada, kai eilė trumpiausia.
+        why: Tinka. Eisite tada, kai eilė trumpiausia.
         good: true
   - title: Raskite vietą
     kind: do

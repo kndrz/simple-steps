@@ -17,7 +17,7 @@ countryChecked: [short 3, step 1 tip]
 order: 638
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "52377268d9de", practice: "d962f111412f"}
+translatedFrom: {lang: lt, source: "b88b242ac286", practice: "d962f111412f"}
 title: A missed call from a strange foreign number? Don't call back
 summary: The phone rang once, and the number is from abroad? It's a common scammers' trick. Calling back can bring a big bill, so just block the number.
 minutes: 3

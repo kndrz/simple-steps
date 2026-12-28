@@ -43,7 +43,7 @@ steps:
         why: Lengva suklysti, ir tvoros nupirksite per mažai.
         good: false
       - text: Išmatuoti žemėlapyje
-        why: Gerai. Žemėlapis parodys atstumą kilometrais ar metrais.
+        why: Tinka. Žemėlapis parodys atstumą kilometrais ar metrais.
         good: true
   - title: Pažymėkite pradžią
     kind: do

@@ -49,7 +49,7 @@ steps:
         why: To sukčiai ir laukia. Kiekviena pokalbio minutė gali brangiai kainuoti.
         good: false
       - text: Neperskambinti ir užblokuoti numerį
-        why: Gerai. Kam tikrai reikia, tas paskambins dar kartą ar parašys.
+        why: Tinka. Kam tikrai reikia, tas paskambins dar kartą ar parašys.
         good: true
   - title: Užblokuokite numerį
     kind: do
