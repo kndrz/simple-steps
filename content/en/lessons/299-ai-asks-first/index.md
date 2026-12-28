@@ -9,7 +9,7 @@
 id: 299-ai-asks-first
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen how AI asks"
-translatedFrom: {lang: lt, source: "530a51dabab0", practice: "4886478224b1"}
+translatedFrom: {lang: lt, source: "57053863f5c6", practice: "4886478224b1"}
 order: 568
 group: ai
 reviewed: 2026-12-27
