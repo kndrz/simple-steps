@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 408 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Telefono ekranas staiga atrodo kaip dešiniajame paveikslėlyje. Kas nutiko?
+    image:
+      src: media/shared/screenzoom/zoomed.svg
+      alt: 'Du telefonai. Kairėje – pagrindinis ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matosi kelios didelės programėlės, nukirptos kraštuose.'
+    answers:
+      - text: Įsijungė didinimas.
+        right: true
+        why: Tas pats judesys jį išjungia, o nustatymuose – visam laikui.
+      - text: Sugedo ekranas.
+        why: Ekranas sveikas – tik įjungtas nustatymas.
+      - text: Baigiasi baterija.
+        why: Senkant baterijai, ekranas nepriartėja.
+  - question: „iPhone“ ekranas priartėjo, ir nieko nepavyksta paspausti. Ką darote?
+    answers:
+      - text: Dukart paspaudžiu ekraną trimis pirštais.
+        right: true
+        why: Tas pats judesys grąžina įprastą dydį.
+      - text: Laikau šoninį mygtuką, kol telefonas išsijungs.
+        why: Išjungti nereikia – užtenka judesio trimis pirštais.
+      - text: Paspaudžiu ekraną vienu pirštu dešimt kartų.
+        why: Vienas pirštas didinimo neišjungia.
+  - question: Didinimas vis įsijungia iš naujo, kai greitai paspaudžiate ekraną. Ką darote?
+    answers:
+      - text: Išjungiu jį nustatymuose.
+        right: true
+        why: Tada jis nebeįsijungs netyčia.
+      - text: Spaudžiu ekraną lėčiau.
+        why: Kurį laiką padės, bet nustatymas liks įjungtas.
+      - text: Atkuriu gamyklinius nustatymus.
+        why: Taip ištrintumėte viską telefone, o užtenka vieno jungiklio.
