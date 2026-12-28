@@ -62,7 +62,7 @@ describe('gate-scope.sh', () => {
     const many = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [`content/en/lessons/${String(i + 10)}-new/index.md`, 'new\n']));
     const out = scope(many);
     expect(out.lessons).toBe('');
-    expect(JSON.parse(out.matrix ?? '').length).toBe(11);
+    expect(JSON.parse(out.matrix ?? '').length).toBe(12);
   });
 
   it('notes only walk no lesson', () => {
@@ -78,7 +78,7 @@ describe('gate-scope.sh', () => {
       scope({ 'changes/x.md': 'x' }, 'push'),
     ]) {
       expect(out.lessons).toBe('');
-      expect(JSON.parse(out.matrix ?? '').length).toBe(11);
+      expect(JSON.parse(out.matrix ?? '').length).toBe(12);
     }
   });
 });
