@@ -16,7 +16,7 @@ translatedFrom: {lang: lt, source: "9fda2e4809e9", practice: "351a772d889a"}
 order: 675
 group: device
 reviewed: 2026-12-28
-title: A news panel pops up when you point at the weather? Turn it off
+title: A news panel pops up when the pointer is over the weather? Turn it off
 summary: Windows 11 shows the weather on the taskbar. Move the pointer over it, and a big panel of news and ads pops up. It isn't a virus, and you can turn it off.
 minutes: 2
 recipe: how-to

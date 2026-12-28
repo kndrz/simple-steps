@@ -22,8 +22,8 @@ status: published
 order: 769
 group: internet
 reviewed: 2026-12-28
-title: Šalia „Chrome“ trijų taškų – atnaujinimo mygtukas? Spustelėkite drąsiai
-summary: „Chrome“ naujinius atsisiunčia pati, bet įdiegia tik paleista iš naujo. Mygtukas šalia trijų taškų tai ir padaro, o skirtukai atsidaro vėl.
+title: „Chrome“ viršuje dešinėje atsirado atnaujinimo mygtukas? Spustelėkite drąsiai
+summary: „Chrome“ naujinius atsisiunčia pati, bet įdiegia tik paleista iš naujo. Mygtukas viršuje dešinėje tai ir padaro, o skirtukai atsidaro vėl.
 minutes: 3
 recipe: how-to
 level: everyday
