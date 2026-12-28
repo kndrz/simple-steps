@@ -25,7 +25,7 @@ try:
         hello: That is the AI saying hello. The send key is at the bottom, to the right of the box.
         box: The question is already in the box. Now send it – the key with the arrow on the right.
       feedback:
-        right: "That's it: you asked, AI answered."
+        right: That's it.
         again: The send key is round, with an arrow, to the right of the box.
         hint: Press the round key with the arrow to the right of the box.
   done:

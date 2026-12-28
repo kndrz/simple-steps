@@ -1514,7 +1514,7 @@ main[data-state="end"] .done-badge {
   line-height: 1.4;
 }
 .welcome-free {
-  margin: var(--s-4) 0 0;
+  margin: var(--s-2) 0 0;
   font-weight: 600;
 }
 .welcome .home-start {

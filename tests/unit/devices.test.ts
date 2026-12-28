@@ -327,6 +327,14 @@ describe('a lesson for every device: it asks on its first step that differs', ()
     // A lesson for some devices: still its first page.
     expect(viewHref(lessonHref, viewFor(seen(1, 2, 3), variants))).toBe(lessonHref);
   });
+
+  it('"Continue" after the last shared step was done: the step that asks for the device, not the task again', () => {
+    const v = viewFor({ seenSteps: [1, 2, 3, 4, 5, 6, 7], doneSteps: [7] }, everyVariants);
+    expect(v).toMatchObject({ known: false, resume: 8, position: 8 });
+    expect(viewHref('/lessons/00-how-to-use/', v)).toBe('/lessons/00-how-to-use/8/');
+    // Only seen, not done: back to it.
+    expect(viewHref('/lessons/00-how-to-use/', viewFor(seen(1, 2, 3, 4, 5, 6, 7), everyVariants))).toBe('/lessons/00-how-to-use/7/');
+  });
 });
 
 describe('the lesson file', () => {

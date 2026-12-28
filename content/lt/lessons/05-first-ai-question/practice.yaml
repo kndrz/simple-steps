@@ -25,7 +25,7 @@ try:
         hello: Tai DI pasisveikinimas. Siuntimo mygtukas – apačioje, laukelio dešinėje.
         box: Klausimas jau laukelyje. Dabar jį išsiųskite – mygtukas su rodykle dešinėje.
       feedback:
-        right: 'Štai ir viskas: paklausėte, DI atsakė.'
+        right: Štai ir viskas.
         again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
         hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
   done:

@@ -42,6 +42,22 @@
   border-radius: var(--r-2);
   background: var(--sunken);
 }
+.try-noscript-chat {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.try-noscript-chat p {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--card);
+  white-space: pre-line;
+}
+.try-noscript-chat .is-mine {
+  justify-self: end;
+  font-weight: 600;
+}
 
 /* ---- The frame ---- */
 .try-screen {

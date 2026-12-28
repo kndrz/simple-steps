@@ -47,7 +47,6 @@ const how = ['one', 'saved', 'stuck'].map((k) => t(`welcome.how.${k}`, { stuck: 
         <p class="welcome-a">{t('welcome.lead')}</p>
       </div>
       <div class="welcome-next">
-        <p class="welcome-free">{t('welcome.free')}</p>
         <p class="home-start">
           <a class="button button-giant" href={goHref} data-welcome-go>
             {tryFirst ? t('welcome.go') : t('home.start')}
@@ -61,6 +60,7 @@ const how = ['one', 'saved', 'stuck'].map((k) => t(`welcome.how.${k}`, { stuck: 
             </p>
           )
         }
+        <p class="welcome-free">{t('welcome.free')}</p>
         {
           question && tryFirst && (
             <ul class="link-list welcome-other">

@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Locator, test, type Page } from '@playwright/test';
 import { isAddress } from '../../src/lib/practice-match';
 import { inScope, langOf, scrollsSideways, t as tDefault, tIn } from './helpers';
 import {
@@ -40,6 +40,17 @@ const { tries, checks } = practicePages();
 test.beforeEach(() => {
   test.skip(!tries.length, 'no lesson of this site has a "Try it" screen (practice.yaml)');
 });
+
+/**
+ * What has the focus when a practice ends: the step's "Open …" key (way-back.spec.ts); else an answer written in
+ * advance, in view (a chat's `reply:`, AI's in lesson 5: the task was for it); else "Practise again".
+ */
+async function endFocus(page: Page, restart: Locator): Promise<Locator> {
+  const open = page.locator('[data-try-open] [data-open]');
+  if (await open.count()) return open;
+  const reply = page.locator('[data-try-state]:not([hidden]) .try-reply');
+  return (await reply.count()) ? reply : restart;
+}
 
 async function axe(page: Page) {
   const result = await new AxeBuilder({ page })
@@ -91,9 +102,8 @@ for (const path of tries.filter(inScope)) {
       const restart = page.getByRole('button', { name: t('practice.restart') });
       await expect(restart).toBeVisible();
       // The focus goes to what comes next: the step's "Open …" key, now under "Practice finished"
-      // (tests/e2e/way-back.spec.ts), else "Practise again".
-      const open = page.locator('[data-try-open] [data-open]');
-      await expect((await open.count()) ? open : restart).toBeFocused();
+      // (tests/e2e/way-back.spec.ts), else an answer written in advance (AI's, lesson 5), else "Practise again".
+      await expect(await endFocus(page, restart)).toBeFocused();
       await expect(page.getByRole('button', { name: t('practice.hint') })).toBeHidden();
 
       await restart.click();
@@ -284,8 +294,7 @@ for (const path of tries.filter(inScope)) {
         await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
       }
       // Then on to what comes next: the step's "Open …" key when it has one, else "Practise again".
-      const open = page.locator('[data-try-open] [data-open]');
-      await expect((await open.count()) ? open : page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
+      await expect(await endFocus(page, page.getByRole('button', { name: t('practice.restart') }))).toBeFocused();
     });
 
     test('a finger at 360px: each wrong answer says its words, each right one moves on, to the end', async ({ page }, info) => {
@@ -531,8 +540,7 @@ for (const path of withVariant) {
       expect(await axe(page), 'a task coming back').toEqual([]);
       await byKeyboard(page, now!.task, `v${i}`);
       await expect(feedback(page)).toContainText(await says(page, 'done'));
-      const open = page.locator('[data-try-open] [data-open]');
-      await expect((await open.count()) ? open : page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
+      await expect(await endFocus(page, page.getByRole('button', { name: t('practice.restart') }))).toBeFocused();
     });
 
     test('a finger at 360px: a wrong answer, then right: it comes back after the last task; wrong again, never a third time', async ({
