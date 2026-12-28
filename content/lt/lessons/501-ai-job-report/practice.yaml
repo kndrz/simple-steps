@@ -4,27 +4,27 @@ check:
   - question: Ataskaitoje DI parašė, kad pakeitėte ir laidą, nors jo nekeitėte. Ką darote?
     answers:
       - text: Siunčiu – klientas nepastebės.
-        why: Ne. Ataskaita siunčiama jūsų vardu – klientas manys, kad laidas naujas.
+        why: Ataskaita siunčiama jūsų vardu – klientas manys, kad laidas naujas.
       - text: Ištrinu tą eilutę ir tik tada siunčiu.
         right: true
-        why: Teisingai. Ataskaitoje turi būti tik tai, ką iš tikrųjų padarėte.
+        why: Ataskaitoje turi būti tik tai, ką iš tikrųjų padarėte.
       - text: Viską rašau iš naujo ranka.
         why: Nereikia – užtenka ištrinti vieną eilutę.
   - question: Ko geriau nesakyti DI?
     answers:
       - text: Kokias dalis pakeitėte.
-        why: Ne. Tai svarbiausia ataskaitos dalis – be jos DI nežinos, ką rašyti.
+        why: Tai svarbiausia ataskaitos dalis – be jos DI nežinos, ką rašyti.
       - text: Ką klientui reikia stebėti.
-        why: Ne. Klientui tai labai pravers – būtinai parašykite.
+        why: Klientui tai labai pravers – būtinai parašykite.
       - text: Kliento vardo ir adreso.
         right: true
-        why: Teisingai. Juos įrašysite patys, kai ataskaita bus parašyta.
+        why: Juos įrašysite patys, kai ataskaita bus parašyta.
   - question: DI parašė ilgą ataskaitą, pilną meistrų žodžių. Ką darote?
     answers:
       - text: Parašau DI „Trumpiau ir paprasčiau“.
         right: true
-        why: Teisingai. DI perrašys tą pačią ataskaitą trumpiau.
+        why: DI perrašys tą pačią ataskaitą trumpiau.
       - text: Siunčiu kaip yra – klientas susigaudys.
-        why: Ne. Klientas gali nesuprasti, kas svarbu.
+        why: Klientas gali nesuprasti, kas svarbu.
       - text: Ataskaitos nesiunčiu.
         why: Nereikia atsisakyti – užtenka paprašyti trumpesnės.

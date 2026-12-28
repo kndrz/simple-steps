@@ -5,26 +5,26 @@ check:
     answers:
       - text: Pataisau ir tik tada išsaugau.
         right: true
-        why: Teisingai. Kitaip klientas atvažiuos šeštadienį, o durys bus uždarytos.
+        why: Kitaip klientas atvažiuos šeštadienį, o durys bus uždarytos.
       - text: Išsaugau – vėliau pataisysiu.
-        why: Ne. Galite pamiršti, o klientas atvažiuos prie uždarytų durų.
+        why: Galite pamiršti, o klientas atvažiuos prie uždarytų durų.
       - text: Ištrinu visus atsakymus.
         why: Nereikia – užtenka pataisyti vieną eilutę.
   - question: Kur laikyti paruoštus atsakymus, kad greitai rastumėte?
     answers:
       - text: Tik atmintyje.
-        why: Ne. Tada vėl rašysite kiekvieną kartą iš naujo.
+        why: Tada vėl rašysite kiekvieną kartą iš naujo.
       - text: Užraše telefone.
         right: true
-        why: Teisingai. Atidarote užrašą, nukopijuojate atsakymą ir įklijuojate.
+        why: Atidarote užrašą, nukopijuojate atsakymą ir įklijuojate.
       - text: „ChatGPT“ pokalbyje.
-        why: Ne. Pokalbį sąraše sunku rasti, o užrašą atidarysite iš karto.
+        why: Pokalbį sąraše sunku rasti, o užrašą atidarysite iš karto.
   - question: Klientas klausia to, ko užraše nėra. Ką darote?
     answers:
       - text: Nukopijuoju bet kurį atsakymą iš užrašo.
-        why: Ne. Atsakymas turi tikti klausimui.
+        why: Atsakymas turi tikti klausimui.
       - text: Neatsakau.
-        why: Ne. Klientas lauks ir gali nueiti kitur.
+        why: Klientas lauks ir gali nueiti kitur.
       - text: Atsakau ir atsakymą pridedu į užrašą.
         right: true
-        why: Teisingai. Kitą kartą atsakymas jau bus paruoštas.
+        why: Kitą kartą atsakymas jau bus paruoštas.

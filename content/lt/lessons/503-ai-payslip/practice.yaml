@@ -4,27 +4,27 @@ check:
   - question: Norite, kad DI paaiškintų jūsų algalapį. Ką jam parašote?
     answers:
       - text: Savo vardą ir asmens kodą.
-        why: Ne. Paaiškinimui jų nereikia – DI jų neduokite.
+        why: Paaiškinimui jų nereikia – DI jų neduokite.
       - text: Eilučių pavadinimus.
         right: true
-        why: Teisingai. Užtenka pavadinimų, pavyzdžiui, GPM ar VSD.
+        why: Užtenka pavadinimų, pavyzdžiui, GPM ar VSD.
       - text: Banko sąskaitos numerį.
-        why: Ne. Paaiškinimui jo nereikia.
+        why: Paaiškinimui jo nereikia.
   - question: DI sako, kad GPM per didelis. Ką darote?
     answers:
       - text: Iš karto skundžiuosi darbdaviui.
         why: Neskubėkite. Pirmiausia pasitikslinkite buhalterijoje – DI gali klysti.
       - text: Darbe klausiu buhalterijos.
         right: true
-        why: Teisingai. DI gali klysti, o buhalterija mato visus skaičius.
+        why: DI gali klysti, o buhalterija mato visus skaičius.
       - text: Nieko nedarau.
-        why: Ne. Paklauskite – gal tai tikrai klaida, o gal suklydo DI.
+        why: Paklauskite – gal tai tikrai klaida, o gal suklydo DI.
   - question: Darbdavys algalapio neduoda. Ką darote?
     answers:
       - text: Paprašau – darbdavys privalo jį duoti.
         right: true
-        why: Teisingai. Bent kartą per mėnesį darbdavys turi pranešti, kiek priskaičiavo, išmokėjo ir išskaičiavo.
+        why: Bent kartą per mėnesį darbdavys turi pranešti, kiek priskaičiavo, išmokėjo ir išskaičiavo.
       - text: Nieko – algalapis nebūtinas.
-        why: Ne. Darbdavys privalo jį duoti bent kartą per mėnesį.
+        why: Darbdavys privalo jį duoti bent kartą per mėnesį.
       - text: Prašau DI atspėti sumas.
-        why: Ne. DI jūsų sumų nežino.
+        why: DI jūsų sumų nežino.

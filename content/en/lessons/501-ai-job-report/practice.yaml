@@ -4,27 +4,27 @@ check:
   - question: AI's report says you replaced the wire too, but you didn't. What do you do?
     answers:
       - text: I send it; the client won't notice.
-        why: No. The report goes out in your name; the client will think the wire is new.
+        why: The report goes out in your name; the client will think the wire is new.
       - text: I delete that line before sending it.
         right: true
-        why: Right. The report should hold only what you really did.
+        why: The report should hold only what you really did.
       - text: I write it all again by hand.
         why: No need; deleting one line is enough.
   - question: What's better kept from AI?
     answers:
       - text: Which parts you replaced.
-        why: No. That's the heart of the report; without it AI doesn't know what to write.
+        why: That's the heart of the report; without it AI doesn't know what to write.
       - text: What the client should watch.
-        why: No. It will help the client a lot; do write it.
+        why: It will help the client a lot; do write it.
       - text: The client's name and address.
         right: true
-        why: Right. You'll add them yourself once the report is written.
+        why: You'll add them yourself once the report is written.
   - question: AI's report is long and full of trade talk. What do you do?
     answers:
       - text: I write “Shorter and simpler” to AI.
         right: true
-        why: Right. AI rewrites the same report more briefly.
+        why: AI rewrites the same report more briefly.
       - text: I send it as it is; the client will work it out.
-        why: No. The client may not see what matters.
+        why: The client may not see what matters.
       - text: I don't send a report at all.
         why: No need to give up; just ask for a shorter one.

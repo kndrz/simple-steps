@@ -8,7 +8,7 @@
 # The example is made up: only the names of the lines, no sums, names or numbers.
 id: 503-ai-payslip
 status: published
-translatedFrom: {lang: lt, source: "aabdcd30abe7", practice: "94905941ad29"}
+translatedFrom: {lang: lt, source: "aabdcd30abe7", practice: "348012dc2e22"}
 unverified: "nobody has sent this request to ChatGPT: how AI explains the lines has not been seen on a real screen"
 order: 772
 group: work

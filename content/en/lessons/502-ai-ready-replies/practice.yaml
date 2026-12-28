@@ -5,26 +5,26 @@ check:
     answers:
       - text: I correct it before saving it.
         right: true
-        why: Right. Otherwise a client comes on Saturday to a closed door.
+        why: Otherwise a client comes on Saturday to a closed door.
       - text: I save it and correct it later.
-        why: No. You may forget, and a client comes to a closed door.
+        why: You may forget, and a client comes to a closed door.
       - text: I delete all the answers.
         why: No need; correcting one line is enough.
   - question: Where do you keep the ready answers so you find them fast?
     answers:
       - text: Only in my head.
-        why: No. Then you type them again every time.
+        why: Then you type them again every time.
       - text: In a note on the phone.
         right: true
-        why: Right. Open the note, copy the answer and paste it.
+        why: Open the note, copy the answer and paste it.
       - text: In the ChatGPT chat.
-        why: No. The chat is hard to find in the list; a note opens at once.
+        why: The chat is hard to find in the list; a note opens at once.
   - question: A client asks something that isn't in your note. What do you do?
     answers:
       - text: I copy any answer from the note.
-        why: No. The answer has to fit the question.
+        why: The answer has to fit the question.
       - text: I don't answer.
-        why: No. The client waits and may go somewhere else.
+        why: The client waits and may go somewhere else.
       - text: I answer and add the answer to the note.
         right: true
-        why: Right. Next time the answer is ready.
+        why: Next time the answer is ready.

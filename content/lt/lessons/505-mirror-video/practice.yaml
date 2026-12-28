@@ -4,27 +4,27 @@ check:
   - question: Savo mažame vaizde matote, kad užrašas ant jūsų marškinėlių atvirkščias. Kaip jį mato kiti?
     answers:
       - text: Taip pat atvirkščiai.
-        why: Ne. Kiti jus mato ne per veidrodį.
+        why: Kiti jus mato ne per veidrodį.
       - text: Teisingai.
         right: true
-        why: Teisingai. Atvirkščias jis tik jūsų mažame vaizde.
+        why: Atvirkščias jis tik jūsų mažame vaizde.
       - text: Visai jo nemato.
-        why: Ne. Užrašą jie mato, ir teisingai.
+        why: Užrašą jie mato, ir teisingai.
   - question: Per vaizdo skambutį rodote draugui sąskaitą. Kaip laikote lapą?
     answers:
       - text: Aukštyn kojomis, kad draugui atrodytų teisingai.
-        why: Ne. Tada draugas raides matys aukštyn kojomis.
+        why: Tada draugas raides matys aukštyn kojomis.
       - text: Kuo toliau nuo kameros.
-        why: Ne. Iš toli raidės bus per mažos.
+        why: Iš toli raidės bus per mažos.
       - text: Taip, kaip jį skaitau, arti kameros.
         right: true
-        why: Teisingai. Draugas raides matys teisingai.
+        why: Draugas raides matys teisingai.
   - question: Reikia, kad draugas perskaitytų dviejų puslapių laišką. Ką darote?
     answers:
       - text: Nufotografuoju lapus ir nusiunčiu žinute.
         right: true
-        why: Teisingai. Nuotrauką draugas galės padidinti ir skaityti neskubėdamas.
+        why: Nuotrauką draugas galės padidinti ir skaityti neskubėdamas.
       - text: Laikau lapus prie kameros, kol perskaitys.
         why: Galima, bet ilgai ir nepatogu. Nuotrauką skaityti lengviau.
       - text: Skaitau garsiai labai greitai.
-        why: Ne. Draugas gali ką nors praleisti.
+        why: Draugas gali ką nors praleisti.
