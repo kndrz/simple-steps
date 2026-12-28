@@ -11,7 +11,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 515
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "309fcedfcc9f", practice: "a3acfa4e77d3"}
+translatedFrom: {lang: lt, source: "1cb51bf473d3", practice: "6db0049cf363"}
 title: AI writes an ad for your services
 summary: Offering a service but not sure how to word the ad? Tell the AI what you do, where, when and for how much, and it puts together a short text.
 minutes: 5
@@ -108,6 +108,6 @@ steps:
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and below them the line you wrote, ringed.'
     tip: 'For example: “I sew and mend clothes in town. Shortening trousers: 8.” You''ll add your phone number yourself once you''ve copied the ad.'
 ---
-Copy the ad and paste it where you'll post it: a local group or a classifieds site. Add your phone number under it. You can also print it for a noticeboard.
+Under the answer, press the two sheets: that copies the ad. Paste it where you'll post it: a local group or a classifieds site. Add your phone number under it. You can also print it for a noticeboard.
 
 Write only what's true: if the ad promises more than you do, customers will be let down. [Copy and paste](lesson:25-copy-paste) shows how to copy text.

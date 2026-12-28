@@ -5,6 +5,8 @@
 # Svarbiausia: DI gali pridėti to, ko nedarote (1 žingsnio pavyzdyje – pavaros). Todėl prašyme – „Nepridėk nieko, ko
 #   neparašiau“, o 3 žingsnis moko perskaityti ir pataisyti. Telefono numerio DI nereikia: jį įrašote patys.
 # Paveikslėliai – esami „ChatGPT“ piešiniai (media/shared/chatgpt/), kaip 244 ir 245 pamokose.
+# 2026-12-28, perėjus pamoką kaip naujokui: pabaigos tekstas pasako, kuo skelbimą nukopijuoti (du lapeliai po
+#   atsakymu, kaip 7, 9 ir 10 pamokose).
 id: 246-ai-ad
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, ar DI laikosi 60 žodžių ir nieko neprideda"
@@ -107,6 +109,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: 'Pavyzdžiui: „Siuvu ir taisau drabužius Alytuje. Kelnių sutrumpinimas – 8 eurai.“ Telefono numerį pridėsite patys, kai skelbimą nusikopijuosite.'
 ---
-Skelbimą nusikopijuokite ir įklijuokite ten, kur jį skelbsite, – vietos grupėje ar skelbimų svetainėje. Po juo įrašykite savo telefono numerį. Skelbimą galite ir atsispausdinti skelbimų lentai.
+Po atsakymu paspauskite du lapelius – taip skelbimą nukopijuosite. Įklijuokite jį ten, kur skelbsite: vietos grupėje ar skelbimų svetainėje. Po juo įrašykite savo telefono numerį. Skelbimą galite ir atsispausdinti skelbimų lentai.
 
 Rašykite tik tai, kas tiesa: jei skelbimas pažada daugiau, nei darote, klientas nusivils. Kaip nusikopijuoti tekstą, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste).
