@@ -41,6 +41,7 @@ steps:
             - A – akumuliatorius laiko dvi dienas, ekranas didelis; tamsoje fotografuoja prasčiau.
             - B – geriausia kamera iš trijų; akumuliatoriaus užtenka maždaug dienai.
             - C – mažas ir lengvas; ekranas mažesnis.
+
             Parduotuvėje patikrinkite kainą ir tai, ar telefonas patogus rankoje.
   - title: Išbandykite mūsų pavyzdį
     kind: do
@@ -50,7 +51,7 @@ steps:
       „ChatGPT“ pasiūlys tris nešiojamuosius kompiuterius pagal mūsų sugalvotus poreikius.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu didelis ekranas ir tylus darbas. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
+      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -64,7 +65,7 @@ steps:
       „ChatGPT“ pasiūlys tris nešiojamuosius kompiuterius pagal mūsų sugalvotus poreikius.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
-      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu didelis ekranas ir tylus darbas. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
+      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'

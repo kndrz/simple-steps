@@ -14,7 +14,7 @@ check:
     answers:
       - text: Užsisakau jį iš nežinomos svetainės.
         why: Neskubėkite. Nežinomoje svetainėje lengva pakliūti į sukčių rankas.
-      - text: Prašau pardavėjo panašaus arba vėl klausiu DI.
+      - text: Paprašau pardavėjo pasiūlyti panašų arba vėl klausiu DI.
         right: true
         why: DI gali nežinoti naujausių modelių.
       - text: Perku bet kurį kitą.

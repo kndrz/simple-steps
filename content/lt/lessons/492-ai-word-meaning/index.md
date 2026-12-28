@@ -23,14 +23,14 @@ skills: {ai-word-meaning: Sužinoti žodžio ar santrumpos reikšmę padedant DI
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Paaiškink paprastai šį sakinį ir visas jo santrumpas:“ Po prašymu įklijuokite visą sakinį.'
+  - 'Parašykite: „Paaiškink paprastai šį sakinį ir visas jo santrumpas:“, o po prašymu įklijuokite visą sakinį.'
   - Iš sakinio DI supras, kuri reikšmė tinka būtent čia.
   - Vardus, asmens kodus ir sąskaitų numerius prieš tai ištrinkite.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: santrumpa sakinyje'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Gavęs visą sakinį, DI paaiškino ne tik santrumpą, bet ir ką ji reiškia jums.
+    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Gavęs visą sakinį, DI paaiškino ne tik santrumpą, bet ir ką visas sakinys reiškia jums.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -111,4 +111,4 @@ steps:
 ---
 Neaiškus visas ilgas laiškas? DI jį sutrumpins iki kelių punktų – tai rodo pamoka [„Ilgas tekstas? DI pasakys, kas svarbiausia“](lesson:255-ai-summary).
 
-Laiškas apie sveikatą, pinigus ar sutartį? DI paaiškinimą pasitikrinkite ir pas tą, kas laišką atsiuntė.
+Laiškas apie sveikatą, pinigus ar sutartį? DI paaiškinimą pasitikslinkite ir pas laiško siuntėją.
