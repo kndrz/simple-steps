@@ -846,7 +846,10 @@ function setUp(root: HTMLElement) {
     };
     history.replaceState({ ...(history.state ?? {}), [memory]: saved }, '');
   }
-  const back = (history.state as Record<string, unknown> | null)?.[memory] as
+  // Only coming Back or Forward to the page brings its end again: a reload, or the same link opened again
+  // (the browser keeps the entry and its state then), starts afresh, as docs/LESSONS.md says.
+  const cameBack = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward';
+  const back = (cameBack ? (history.state as Record<string, unknown> | null)?.[memory] : undefined) as
     | { state: string; picked?: string; typed: [string, string][]; switches: [number, string | undefined][] }
     | undefined;
   if (back) {

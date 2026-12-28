@@ -23,6 +23,7 @@ test('a practice finished, then Next and Back: its end again; a new visit starts
   // A new visit (a link, not Back): the first task.
   await page.goto('');
   await page.goto(path!);
+  expect(await taskNow(page), 'the first task again').toBeTruthy();
   await expect(tryBlock(page)).not.toHaveAttribute('data-try-finished', '');
 });
 
@@ -43,4 +44,19 @@ test('a practice finished after a task came back: Back shows the same end the le
   await page.goBack();
   await expect(tryBlock(page)).toHaveAttribute('data-try-finished', '');
   expect(await screen.innerText()).toBe(seen);
+});
+
+test('a practice finished, then a reload or the same link again: it starts afresh', async ({ page }) => {
+  const path = practicePages().tries.find((p) => /lessons\/[^/]+\/1\/$/.test(p));
+  test.skip(!path, 'no lesson opens with its practice');
+  await page.goto(path!);
+  for (let now = await taskNow(page); now; now = await taskNow(page)) await doRight(page, now.task);
+  await expect(tryBlock(page)).toHaveAttribute('data-try-finished', '');
+  await page.reload();
+  expect(await taskNow(page), 'the first task again').toBeTruthy();
+  await expect(tryBlock(page)).not.toHaveAttribute('data-try-finished', '');
+  for (let now = await taskNow(page); now; now = await taskNow(page)) await doRight(page, now.task);
+  await page.goto(path!);
+  expect(await taskNow(page), 'the first task again').toBeTruthy();
+  await expect(tryBlock(page)).not.toHaveAttribute('data-try-finished', '');
 });
