@@ -43,7 +43,7 @@ steps:
       src: media/shared/callkeys/keypad.svg
       alt: 'Du telefonai. Kairėje – pokalbio ekranas, 1 – apibrėžtas mygtukas su taškų tinkleliu. Dešinėje – atsiradusi klaviatūra su skaitmenimis.'
     tip: „Android“ telefone po ženklu dažnai parašyta „Klaviatūra“. Ekranas užgęsta prie ausies tyčia – kad skruostas nieko nepaspaustų.
-  - title: Spauskite skaitmenį
+  - title: Paspauskite skaitmenį
     kind: do
     away: true
     text: 'Paspauskite įraše prašomą skaitmenį, pavyzdžiui, 1 (1). Grotelės – tai # (2), o žvaigždutė – *.'
