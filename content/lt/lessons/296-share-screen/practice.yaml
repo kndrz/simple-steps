@@ -8,7 +8,7 @@ check:
     answers:
       - text: Taip – jis mato viską, kas ekrane.
         right: true
-        why: Pranešimai irgi matosi. Todėl ekraną rodykite tik tam, kuo pasitikite.
+        why: Pranešimai irgi matyti. Todėl ekraną rodykite tik tam, kuo pasitikite.
       - text: Ne – pranešimai paslėpti.
         why: Nepaslėpti. Žmogus mato visą ekraną, pranešimus taip pat.
       - text: Tik jei pranešimą atidarau.
@@ -28,6 +28,6 @@ check:
         right: true
         why: Abiem atvejais draugas nebematys jūsų ekrano.
       - text: Išjungiu mikrofoną.
-        why: Mikrofonas rodymo nesustabdo – ekranas vis dar matosi.
+        why: Mikrofonas rodymo nesustabdo – ekranas vis dar matomas.
       - text: Uždarau programėlę, kurią rodžiau.
         why: Draugas matys ir tai, ką atidarysite toliau.
