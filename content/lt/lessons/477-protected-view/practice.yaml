@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 477 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Dokumentas iš laiško atsidarė su geltona juosta ir neleidžia rašyti. Kodėl?
+    answers:
+      - text: „Word“ saugo nuo failų iš interneto.
+        right: true
+        why: Teisingai. Tai apsaugotas rodinys, ne gedimas.
+      - text: Dokumentas sugedęs.
+        why: Ne. Dokumentas sveikas – jį tik atidarė saugiai.
+      - text: Siuntėjas uždraudė jį skaityti.
+        why: Ne. Skaityti galite, tik rašyti kol kas negalite.
+  - question: Kolega atsiuntė ataskaitą, kurios laukėte. Ji atsidarė su geltona juosta. Ką darote?
+    answers:
+      - text: Spustelėju „Įgalinti redagavimą“.
+        right: true
+        why: Teisingai. Siuntėją pažįstate ir failo laukėte.
+      - text: Atsispausdinu ir taisau ranka.
+        why: Nereikia. Įgalinę redagavimą, taisysite kompiuteryje.
+      - text: Prašau kolegos atsiųsti iš naujo.
+        why: Nereikia. Failas tvarkingas – tik įgalinkite redagavimą.
+  - question: Juosta virš dokumento raudona, joje siūloma „Vis tiek redaguoti“. Ką darote?
+    answers:
+      - text: Uždarau failą ir prašau atsiųsti dar kartą.
+        right: true
+        why: Teisingai. Raudona juosta reiškia, kad faile rasta problema.
+      - text: Spaudžiu „Vis tiek redaguoti“.
+        why: Ne. Toks failas gali pakenkti kompiuteriui.
+      - text: Persiunčiu failą draugui patikrinti.
+        why: Ne. Taip pavojingas failas pasieks ir jį.
