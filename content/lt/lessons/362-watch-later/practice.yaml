@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 362 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Kaimynas atsiuntė vaizdo įrašą apie pomidorų skiepijimą, bet dabar dirbate. Kaip jo nepamesti?
+    answers:
+      - text: Bandau atsiminti pavadinimą.
+        why: Galima, bet iki vakaro pavadinimą lengva pamiršti.
+      - text: Išsaugau sąraše „Žiūrėti vėliau“.
+        right: true
+        why: Teisingai. Vakare jį rasite skirtuke „Jūs“.
+      - text: Paprašau atsiųsti dar kartą vakare.
+        why: Nebūtina. Išsaugotas įrašas liks sąraše.
+  - question: Kaip vakare rasti išsaugotus vaizdo įrašus?
+    answers:
+      - text: Atidarau telefono nuotraukas.
+        why: Ne. Įrašai lieka „YouTube“ programėlėje, ne nuotraukose.
+      - text: Paieškoje parašau „vėliau“.
+        why: Ne. Paieška ras svetimų įrašų, o jūsų sąrašas – skirtuke „Jūs“.
+      - text: Paspaudžiu „Jūs“, tada „Žiūrėti vėliau“.
+        right: true
+        why: Teisingai. Ten rasite visus išsaugotus vaizdo įrašus.
+  - question: Paspaudėte tris taškus prie vaizdo įrašo, bet eilutės su „Žiūrėti vėliau“ nėra. Kodėl?
+    answers:
+      - text: Tai vaikams skirtas vaizdo įrašas.
+        right: true
+        why: Teisingai. Vaikams skirtų vaizdo įrašų išsaugoti negalima.
+      - text: Telefonas per senas.
+        why: Ne. Telefonas čia niekuo dėtas – vaikams skirtų įrašų išsaugoti negalima.
+      - text: Įrašas per ilgas.
+        why: Ne. Ilgis nesvarbus – vaikams skirtų įrašų išsaugoti negalima.
