@@ -10,7 +10,7 @@ check:
         right: true
         why: Now only your contacts see your photo, your time and your about line.
       - text: Everything, as before.
-        why: No – the setting hid your photo and your time.
+        why: The setting hid your photo, your time and your about line from strangers.
       - text: Your messages and photos.
         why: They can't see your messages anyway. Now the photo is hidden too.
   - question: You hid when you were last online. Will you see when others were online?

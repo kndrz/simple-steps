@@ -17,7 +17,7 @@ check:
         right: true
         why: DI kartais suklysta. Naujoje kopijoje jis mato, kas ekrane yra iš tikrųjų.
       - text: Spaudžiu kitus mygtukus iš eilės, kol kuris nors tiks.
-        why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra.
+        why: Spaudydami iš eilės galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra.
       - text: Ieškau toliau. Jei DI taip parašė, mygtukas tikrai yra.
         why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir parodykite ekraną.
   - question: Ekrane – jūsų kortelės numeris ir užrašas „Mokėjimas nepavyko“. Ką darote?

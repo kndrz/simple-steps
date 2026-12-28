@@ -19,7 +19,7 @@ check:
         why: DI gali pridėti to, ko nedarote.
       - text: Perskaitau ir patikrinu kiekvieną faktą.
         right: true
-        why: Taip pamatysite, jei DI ką nors pridėjo ar supainiojo.
+        why: Patikrinę pamatysite, ar DI ko nors nepridėjo ar nesupainiojo.
       - text: Ištrinu viską ir rašau iš naujo.
         why: Trinti visko nebūtina – užtenka pataisyti tai, kas netikslu.
   - question: Ko nerašote DI?
