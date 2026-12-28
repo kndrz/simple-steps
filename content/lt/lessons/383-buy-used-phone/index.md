@@ -23,7 +23,7 @@ order: 652
 group: safe
 reviewed: 2026-12-28
 title: Perkate naudotą telefoną? Prieš mokėdami patikrinkite, ar jis išvalytas
-summary: Telefonas, susietas su ankstesnio savininko paskyra, gali visai neveikti. Susitikite, įjunkite jį ir patikrinkite vietoje.
+summary: Telefonas, susietas su ankstesnio savininko paskyra, gali visai neveikti. Susitikite su pardavėju, įjunkite telefoną ir patikrinkite vietoje.
 minutes: 4
 recipe: stay-safe
 level: everyday
@@ -33,7 +33,7 @@ skills: {buy-used-phone: Patikrinti naudotą telefoną prieš perkant}
 platforms: [android, iphone]
 short:
   - Telefoną įjunkite ir patikrinkite prieš mokėdami.
-  - Išvalytas telefonas rodo pasisveikinimo ekraną su kalbų sąrašu. Matote užrakinimo ekraną? Paprašykite pardavėjo telefoną išvalyti jūsų akivaizdoje.
+  - Išvalytas telefonas rodo pasisveikinimo ekraną su kalbų sąrašu. Matote užrakinimo ekraną? Paprašykite pardavėjo išvalyti telefoną jūsų akivaizdoje.
   - Telefonas prašo ankstesnio savininko paskyros slaptažodžio? Neperkite, kol pardavėjas jo neįrašys.
   - Įdėkite savo SIM kortelę ir paskambinkite. Išbandykite kamerą ir krovimą.
 steps:
@@ -56,7 +56,7 @@ steps:
   - title: Įjunkite telefoną
     kind: do
     away: none
-    text: Palaikykite nuspaudę šoninį mygtuką (1). Išvalytas telefonas rodo pasisveikinimo ekraną su kalbų sąrašu (2). Matote užrakinimo ekraną? Paprašykite pardavėjo telefoną išvalyti jūsų akivaizdoje.
+    text: Palaikykite nuspaudę šoninį mygtuką (1). Išvalytas telefonas rodo pasisveikinimo ekraną su kalbų sąrašu (2). Matote užrakinimo ekraną? Paprašykite pardavėjo išvalyti telefoną jūsų akivaizdoje.
     image:
       src: media/shared/usedphone/on.svg
       alt: 'Du telefonai. 1 – kairėje apibrėžtas šoninis mygtukas. 2 – dešinėje apibrėžtas pasisveikinimo ekranas su ranka ir kalbų sąrašu.'
@@ -87,9 +87,9 @@ steps:
     text: Įdėkite savo SIM kortelę (1) ir kam nors paskambinkite (2). Išbandykite kamerą ir prijunkite kroviklį.
     image:
       src: media/shared/usedphone/test.svg
-      alt: 'Du telefonai. 1 – kairėje apibrėžta ištraukta SIM kortelės dėklutė su kortele. 2 – dešinėje apibrėžtas skambučio ekranas su raudonu mygtuku.'
+      alt: 'Du telefonai. 1 – kairėje apibrėžtas ištrauktas SIM kortelės dėklas su kortele. 2 – dešinėje apibrėžtas skambučio ekranas su raudonu mygtuku.'
     tip: Viskas veikia? Tik tada mokėkite.
 ---
-Pardavėjas siūlo atsiųsti telefoną paštu, jei sumokėsite iš anksto? Rinkitės susitikimą – telefoną patikrinsite vietoje.
+Pardavėjas siūlo atsiųsti telefoną paštu, jei sumokėsite iš anksto? Geriau susitikite – telefoną patikrinsite vietoje.
 
 Parduodate savo seną telefoną? Pirma jį išvalykite – kaip, rodo pamoka [„Išvalykite telefoną prieš parduodami ar atiduodami“](lesson:200-erase-phone).

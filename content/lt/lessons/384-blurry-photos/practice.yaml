@@ -14,7 +14,7 @@ check:
     answers:
       - text: Pasuku telefoną šonu.
         why: Ne. Pirma parodykite kamerai, kas turi būti ryšku.
-      - text: Ekrane paspaudžiu ant raidžių.
+      - text: Ekrane paspaudžiu raides.
         right: true
         why: Teisingai. Kamera išryškins tą vietą, kurią paspaudėte.
       - text: Prieinu dar arčiau sąskaitos.

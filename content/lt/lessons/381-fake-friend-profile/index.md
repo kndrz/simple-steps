@@ -32,9 +32,9 @@ short:
   - Paskyra netikra? Praneškite apie ją ir įspėkite draugą.
   - Jau patvirtinote, o „draugas“ prašo pinigų ar kodo? Nieko nesiųskite.
 steps:
-  - title: Kvietimas nuo pažįstamos
+  - title: Pažįstamos kvietimas
     kind: read
-    text: Gaunate kvietimą draugauti nuo Rūtos, nors ji jau seniai yra jūsų draugų sąraše. Nuotrauka ta pati, bet paskyra nauja, joje vos kelios nuotraukos ir draugai.
+    text: Gaunate Rūtos kvietimą draugauti, nors ji jau seniai yra jūsų draugų sąraše. Nuotrauka ta pati, bet paskyra nauja, joje vos kelios nuotraukos ir keli draugai.
     image:
       src: media/shared/fakeprofile/request.svg
       alt: 'Du profiliai su ta pačia nuotrauka. Kairėje – senas, su daug nuotraukų ir draugų. Dešinėje – naujas, beveik tuščias, su kvietimo draugauti mygtuku.'
@@ -54,7 +54,7 @@ steps:
     text: Atidarykite senąjį pokalbį su draugu (1) ir paklauskite, ar jis kūrė naują paskyrą (2). Dar geriau – paskambinkite.
     image:
       src: media/shared/fakeprofile/ask.svg
-      alt: 'Du telefonai. 1 – kairėje pokalbių sąraše apibrėžtas pokalbis su draugo nuotrauka. 2 – dešinėje atidarytame pokalbyje apibrėžtas naujas klausimas.'
+      alt: 'Du telefonai. 1 – kairėje, pokalbių sąraše, apibrėžtas pokalbis su draugo nuotrauka. 2 – dešinėje, atidarytame pokalbyje, apibrėžtas naujas klausimas.'
     tip: Draugas neatsako? Kvietimo kol kas netvirtinkite. Tikrasis draugas dėl to neįsižeis.
   - title: Praneškite apie netikrą paskyrą
     kind: do
@@ -62,7 +62,7 @@ steps:
     text: Atidarykite netikrą profilį ir paspauskite tris taškus (1). Pasirinkite pranešti apie profilį ir nurodykite, kad jis apsimeta jūsų draugu (2).
     image:
       src: media/shared/fakeprofile/report.svg
-      alt: 'Du telefonai. 1 – kairėje profilyje apibrėžtas mygtukas su trimis taškais. 2 – dešinėje atsidariusiame sąraše apibrėžta eilutė su vėliavėle.'
+      alt: 'Du telefonai. 1 – kairėje, profilyje, apibrėžtas mygtukas su trimis taškais. 2 – dešinėje, atsidariusiame sąraše, apibrėžta eilutė su vėliavėle.'
       marked: [tris taškus]
     tip: Pasakykite ir draugui – jis įspės kitus savo draugus.
   - title: Jau patvirtinote?

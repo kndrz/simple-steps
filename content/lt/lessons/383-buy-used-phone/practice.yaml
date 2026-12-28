@@ -22,7 +22,7 @@ check:
   - question: Telefonas rodo užrakinimo ekraną ir prašo kodo. Ko prašote pardavėjo?
     answers:
       - text: Pasakyti man kodą.
-        why: Ne. Su kodu telefonas vis tiek liks susietas su jo paskyra.
+        why: Ne. Net ir žinant kodą, telefonas liks susietas su jo paskyra.
       - text: Išvalyti telefoną mano akivaizdoje.
         right: true
         why: Teisingai. Tada pamatysite pasisveikinimo ekraną ir galėsite tikrinti toliau.

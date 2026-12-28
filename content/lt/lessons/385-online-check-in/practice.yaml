@@ -5,9 +5,9 @@ check:
     answers:
       - text: Užsiregistruoti internetu.
         right: true
-        why: Teisingai. Registruokitės, kai tik ji prasidės.
+        why: Teisingai. Registruokitės, kai tik registracija prasidės.
       - text: Atvykti į oro uostą anksčiau.
-        why: Ne. Ankstesnis atvykimas mokesčio nepanaikins.
+        why: Ne. Anksčiau atvykę mokesčio neišvengsite.
       - text: Nusipirkti vietą lėktuve.
         why: Ne. Vietos pirkti nebūtina – užtenka užsiregistruoti internetu.
   - question: Registruojantis siūloma pirkti vietą prie lango, bagažą ir draudimą. Ar to reikia?

@@ -38,18 +38,18 @@ short:
 steps:
   - title: Kodėl nuotrauka neryški
     kind: read
-    text: Nuotrauka išeina neryški dėl pirštų atspaudų ant objektyvo, drebančios rankos ar per mažos šviesos. Visa tai lengva pataisyti.
+    text: Nuotrauka išeina neryški dėl pirštų atspaudų ant objektyvo, drebančios rankos ar šviesos trūkumo. Visa tai lengva pataisyti.
     image:
       src: media/shared/blurry/why.svg
       alt: 'Dvi tos pačios sąskaitos nuotraukos telefone. Kairėje – neryški, pažymėta raudonu kryželiu. Dešinėje – ryški, su žalia varnele.'
   - title: Nuvalykite objektyvą
     kind: do
     away: none
-    text: Apverskite telefoną. Švelniai nuvalykite kameros objektyvą (1) minkšta, švaria šluoste, pavyzdžiui, akinių.
+    text: Apverskite telefoną. Švelniai nuvalykite kameros objektyvą (1) minkšta, švaria šluoste, pavyzdžiui, akinių šluostele.
     image:
       src: media/shared/blurry/wipe.svg
       alt: 'Telefono nugarėlė su kameromis. 1 – apibrėžtas objektyvas su riebia dėme, šalia jo – šluostė.'
-    tip: Dėklas užstoja objektyvą? Nuimkite jį.
+    tip: Dėklas užstoja objektyvą? Nuimkite dėklą.
   - title: Paspauskite, kas turi būti ryšku
     kind: do
     away: true
@@ -61,7 +61,7 @@ steps:
   - title: Laikykite tvirtai
     kind: do
     away: true
-    text: Laikykite telefoną abiem rankomis. Švelniai paspauskite fotografavimo mygtuką (1) ir dar akimirką nejudinkite.
+    text: Laikykite telefoną abiem rankomis. Švelniai paspauskite fotografavimo mygtuką (1) ir dar akimirką nejudėkite.
     image:
       src: media/shared/blurry/hold.svg
       alt: 'Telefonas su kamera, laikomas abiem rankomis. 1 – apibrėžtas apvalus fotografavimo mygtukas apačioje.'

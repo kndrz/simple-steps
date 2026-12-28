@@ -54,7 +54,7 @@ steps:
     image:
       src: media/shared/checkin/form.svg
       alt: 'Svetainės forma su dviem laukeliais. 1 – apibrėžtas viršutinis laukelis užsakymo numeriui. 2 – apibrėžtas apatinis laukelis pavardei.'
-    tip: Prašoma prisijungti prie paskyros? Prisijunkite el. pašto adresu, kuriuo pirkote bilietą.
+    tip: Prašoma prisijungti prie paskyros? Prisijunkite el. pašto adresu, kurį nurodėte pirkdami bilietą.
   - title: Įrašykite dokumentų duomenis
     kind: do
     away: true
@@ -67,7 +67,7 @@ steps:
   - title: Išsaugokite įlaipinimo kortelę
     kind: do
     away: true
-    text: 'Užsiregistravę atsisiųskite įlaipinimo kortelę (1): į programėlę, telefono piniginę ar kaip PDF failą. Oro uoste parodykite jos kodą (2).'
+    text: 'Užsiregistravę atsisiųskite įlaipinimo kortelę (1): į programėlę, telefono piniginę ar PDF failu. Oro uoste parodykite jos kodą (2).'
     image:
       src: media/shared/checkin/pass.svg
       alt: 'Telefonas su įlaipinimo kortele. 1 – apibrėžtas atsisiuntimo mygtukas. 2 – apibrėžtas kvadratinis kodas.'

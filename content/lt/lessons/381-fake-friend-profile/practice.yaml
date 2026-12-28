@@ -13,7 +13,7 @@ check:
   - question: „Draugė“ iš naujos paskyros prašo atsiųsti kodą, kurį ką tik gavote SMS žinute. Ką darote?
     answers:
       - text: Nusiunčiu – tai tik kodas.
-        why: Ne. Su tokiu kodu sukčiai gali užvaldyti jūsų paskyrą ar sumokėti jūsų pinigais.
+        why: Ne. Turėdami tokį kodą, sukčiai gali užvaldyti jūsų paskyrą ar sumokėti jūsų pinigais.
       - text: Paprašau paaiškinti, kam jo reikia.
         why: Ne. Sukčiai visada turi paaiškinimą. Kodo niekam nesiųskite.
       - text: Nieko nesiunčiu ir pašalinu ją iš draugų.
