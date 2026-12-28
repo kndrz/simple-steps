@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 372 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Parduotuvėje parašyta, kad televizorius 65 colių. Kaip greitai sužinoti, kiek tai centimetrų?
+    answers:
+      - text: Paieškoje parašau „65 inches in cm“.
+        right: true
+        why: Teisingai. „Google“ iškart parodys centimetrus.
+      - text: Matuoju ekraną liniuote parduotuvėje.
+        why: Galima, bet ilgiau. Paieška parodys iškart.
+      - text: Padauginu 65 iš 10.
+        why: Ne. Colis – 2,54 centimetro, ne 10.
+  - question: Kiek centimetrų yra vienas colis?
+    answers:
+      - text: 10 centimetrų.
+        why: Ne. Tai decimetras.
+      - text: 2,54 centimetro.
+        right: true
+        why: Teisingai. Todėl 100 colių – 254 centimetrai.
+      - text: 1 centimetras.
+        why: Ne. Colis daugiau nei dvigubai ilgesnis.
+  - question: Keitiklyje kairėje įrašėte 100 colių. Kur pamatysite centimetrus?
+    answers:
+      - text: Paieškos laukelyje viršuje.
+        why: Ne. Atsakymas – pačiame keitiklyje.
+      - text: Naujame skirtuke.
+        why: Ne. Viskas toje pačioje kortelėje.
+      - text: Dešiniajame laukelyje.
+        right: true
+        why: Teisingai. Jis pasikeičia iškart.

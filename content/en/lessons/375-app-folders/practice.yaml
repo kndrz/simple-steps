@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 375 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: Your bank apps are scattered over several screens. How do you gather them in one place?
+    answers:
+      - text: I delete them and install them again.
+        why: No need. A folder is enough.
+      - text: I ask the bank to send me a new app.
+        why: No. You already have the apps; all that's missing is a folder.
+      - text: I drag one onto another, and a folder appears.
+        right: true
+        why: Right. Then drag the others into it.
+  - question: The apps on an iPhone have started to jiggle, with minus signs next to them. What does that mean?
+    answers:
+      - text: You can move them around now.
+        right: true
+        why: Right. When you're done, press “Done”.
+      - text: The phone is broken.
+        why: No. That's how the phone shows that you can move the apps.
+      - text: The apps are about to be deleted.
+        why: No. Nothing is deleted unless you press a minus sign.
+  - question: The wrong app ended up in a folder. What do you do?
+    answers:
+      - text: I delete the whole folder.
+        why: No need. Just take that one app out.
+      - text: I drag it out of the folder.
+        right: true
+        why: Right. It goes back to the Home screen.
+      - text: I delete that app from the phone.
+        why: No need. You can simply drag it out.
