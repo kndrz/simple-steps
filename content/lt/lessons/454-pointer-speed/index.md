@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite nustatymus („System Settings“). Kairėje spustelėkite pelės nustatymus (**Mouse**) (1) arba jutiklinio pulto („Trackpad“). Patempkite greičio slankiklį (**Tracking speed**) (2) – kairėn lėčiau, dešinėn greičiau.
+    text: Atidarykite nustatymus („System Settings“). Kairėje spustelėkite pelės (**Mouse**) (1) arba jutiklinio pulto („Trackpad“) nustatymus. Patempkite greičio slankiklį (**Tracking speed**) (2) – kairėn lėčiau, dešinėn greičiau.
     image:
       src: media/shared/pointerspeed/mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta sąrašo eilutė. 2 – dešinėje apibrėžta eilutė su slankikliu.'

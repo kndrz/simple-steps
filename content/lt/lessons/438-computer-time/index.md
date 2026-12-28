@@ -55,7 +55,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Atidarykite „Parametrai“ ir kairėje spustelėkite **Laikas ir kalba** (1), tada „Data ir laikas“. Įjunkite **Nustatyti laiką automatiškai** (2).
+    text: Atidarykite nustatymus „Parametrai“ ir kairėje spustelėkite **Laikas ir kalba** (1), tada „Data ir laikas“. Įjunkite **Nustatyti laiką automatiškai** (2).
     image:
       src: media/shared/clocktime/windows.svg
       alt: 'Parametrų langas. 1 – kairiajame sąraše apibrėžta eilutė su laikrodžio ženklu. 2 – dešinėje, po didele laiko eilute, apibrėžta eilutė su išjungtu jungikliu.'
@@ -65,7 +65,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite „System Settings“ ir kairėje spustelėkite **General** (1), tada „Date & Time“. Įjunkite **Set time and date automatically** (2).
+    text: Atidarykite nustatymus („System Settings“) ir kairėje spustelėkite **General** (1), tada „Date & Time“. Įjunkite **Set time and date automatically** (2).
     image:
       src: media/shared/clocktime/mac.svg
       alt: 'Nustatymų langas. 1 – kairiajame sąraše apibrėžta pažymėta mėlyna eilutė. 2 – dešinėje apibrėžta viršutinė eilutė su išjungtu jungikliu.'

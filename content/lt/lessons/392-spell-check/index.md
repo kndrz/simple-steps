@@ -44,7 +44,7 @@ steps:
     text: Dešiniuoju pelės mygtuku spustelėkite pabrauktą žodį (1). Meniu viršuje pasirinkite teisingą žodį (2) – jis pakeis klaidingą.
     image:
       src: media/shared/spell/menu-computer.svg
-      alt: 'Kompiuterio ekrane rašomas laiškas. 1 – apibrėžtas pabrauktas žodis su pelės rodykle. 2 – atsidariusio meniu viršuje apibrėžta pirmoji eilutė.'
+      alt: 'Kompiuterio ekrane rašomas laiškas. 1 – apibrėžtas pabrauktas žodis su pelės žymekliu. 2 – atsidariusio meniu viršuje apibrėžta pirmoji eilutė.'
     tip: Teisingo žodžio meniu nėra? Ištrinkite žodį ir parašykite jį iš naujo.
   - title: Vardas – ne klaida
     kind: do
@@ -52,7 +52,7 @@ steps:
     text: Naršyklė pabraukia ir vardus, pavardes ar retus žodžius. Spustelėkite tokį žodį dešiniuoju pelės mygtuku ir pasirinkite **Pridėti prie žodyno** (1).
     image:
       src: media/shared/spell/dictionary-computer.svg
-      alt: 'Kompiuterio ekrane rašomas laiškas. Ant pabraukto žodžio – pelės rodyklė. 1 – atsidariusiame meniu apibrėžta eilutė su knygos ženklu.'
+      alt: 'Kompiuterio ekrane rašomas laiškas. Ant pabraukto žodžio – pelės žymeklis. 1 – atsidariusiame meniu apibrėžta eilutė su knygos ženklu.'
       marked: [Pridėti prie žodyno]
     tip: Žodžio pridėti nebūtina – pabraukimas niekam netrukdo.
   - title: Linijų visai nėra

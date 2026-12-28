@@ -30,9 +30,9 @@ skills: {computer-reader-off: Išjungti netyčia įsijungusį kompiuterio ekrano
 platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris nesugedo – netyčia įsijungė ekrano skaitytuvas. Jį išjungia tie patys klavišai, kurie įjungė.
-  - „Windows“ – laikykite Ctrl ir „Windows“ klavišą, tada paspauskite Enter.
-  - „Mac“ – laikykite Command (⌘) ir paspauskite F5.
-  - „Chromebook“ – laikykite Ctrl ir Alt, tada paspauskite Z.
+  - „Windows“ – laikydami nuspaustus Ctrl ir „Windows“ klavišus, paspauskite Enter.
+  - „Mac“ – laikydami nuspaustą Command (⌘), paspauskite F5.
+  - „Chromebook“ – laikydami nuspaustus Ctrl ir Alt, paspauskite Z.
   - Kai kompiuteris nekalba, šių klavišų nespauskite – taip skaitytuvas ir įsijungia.
 steps:
   - title: Kaip tai atrodo
@@ -58,7 +58,7 @@ steps:
     image:
       src: media/shared/readaloud/mac-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje šalia tarpo apibrėžtas klavišas su ženklu ⌘. 2 – viršutinėje eilėje apibrėžtas klavišas F5.'
-    tip: Klaviatūroje yra „Touch ID“ mygtukas? Laikykite Command ir tris kartus greitai paspauskite „Touch ID“. Arba atidarykite „System Settings“ › „Accessibility“ › „VoiceOver“ ir išjunkite jungiklį.
+    tip: Klaviatūroje yra „Touch ID“ mygtukas? Laikydami nuspaustą Command, tris kartus greitai paspauskite „Touch ID“. Arba atidarykite nustatymus („System Settings“) › „Accessibility“ › „VoiceOver“ ir išjunkite jungiklį.
   - title: Išjunkite klavišais
     kind: do
     away: true

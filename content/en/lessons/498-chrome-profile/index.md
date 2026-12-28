@@ -15,12 +15,12 @@
 # Pictures: wordless drawings (media/shared/chromeprofile/).
 id: 498-chrome-profile
 status: published
-translatedFrom: {lang: lt, source: "d124cbd2bacd", practice: "8e595fbd8f7f"}
+translatedFrom: {lang: lt, source: "6f3dbe4c7dcd", practice: "0c706c18bfa3"}
 order: 767
 group: internet
 reviewed: 2026-12-28
 title: Two people use one computer? Give each their own Chrome profile
-summary: One Chrome for the whole family means shared e-mail, passwords and history. A profile for each person keeps it all apart, and nobody reads someone else's mail.
+summary: One Chrome browser for the whole family means shared email, passwords and history. A profile for each person keeps it all apart, and nobody reads someone else's mail.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -31,7 +31,7 @@ short:
   - In Chrome, at the top right, click your profile picture, then “Add Chrome profile”.
   - The other person signs in with their Google Account, or carries on without one.
   - Type a name, choose a colour and click “Done”.
-  - A separate window opens, with only that person's e-mail, passwords and history.
+  - A separate window opens, with only that person's email, passwords and history.
 steps:
   - title: Add a profile
     kind: do

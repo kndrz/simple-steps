@@ -55,12 +55,12 @@ steps:
     image:
       src: media/shared/pccolours/windows-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, kairėje nuo tarpo, apibrėžtas Alt. 2 – kairiajame krašte eile aukščiau apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje dešinėje apibrėžtas PrtSc.'
-    tip: Klavišai nepadėjo? Atidarykite „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Kontrastingos temos“. Sąraše „Kontrasto temos“ pasirinkite „Nėra“ ir spustelėkite „Taikyti“.
+    tip: Klavišai nepadėjo? Atidarykite nustatymus „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Kontrastingos temos“. Sąraše „Kontrasto temos“ pasirinkite „Nėra“ ir spustelėkite „Taikyti“.
   - title: Pilkas ekranas ar negatyvas
     kind: do
     away: true
     only: [windows]
-    text: Tai spalvų filtras. Atidarykite „Parametrai“ ir kairėje spustelėkite **Pritaikymas neįgaliesiems** (1), tada „Spalvų filtrai“. Išjunkite jungiklį **Spalvų filtrai** (2).
+    text: Tai spalvų filtras. Atidarykite nustatymus „Parametrai“ ir kairėje spustelėkite **Pritaikymas neįgaliesiems** (1), tada „Spalvų filtrai“. Išjunkite jungiklį **Spalvų filtrai** (2).
     image:
       src: media/shared/pccolours/windows-filters.svg
       alt: 'Parametrų langas. 1 – kairiajame sąraše apibrėžta eilutė su žmogaus ženklu. 2 – dešinėje viršuje apibrėžta eilutė su įjungtu jungikliu, po ja – pasirinkimų sąrašas su apskritimais.'
@@ -70,7 +70,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite „System Settings“ ir kairėje spustelėkite **Accessibility** (1), tada „Display“. Išjunkite jungiklius **Invert colors** ir **Color filters** (2).
+    text: Atidarykite nustatymus („System Settings“) ir kairėje spustelėkite **Accessibility** (1), tada „Display“. Išjunkite jungiklius **Invert colors** ir **Color filters** (2).
     image:
       src: media/shared/pccolours/mac.svg
       alt: 'Nustatymų langas. 1 – kairiajame sąraše apibrėžta pažymėta mėlyna eilutė. 2 – dešinėje apibrėžtos dvi eilutės su įjungtais jungikliais.'

@@ -27,7 +27,7 @@ check:
       - text: Sukurti jam profilį ir palikti.
         why: Nebūtina. Profilis lieka, o kaimynui jo reikia tik kartą.
       - text: Leisti prisijungti mano profilyje.
-        why: Jo slaptažodis gali likti išsaugotas jūsų „Chrome“.
+        why: Jo slaptažodis gali likti išsaugotas jūsų „Chrome“ naršyklėje.
       - text: Atidaryti inkognito langą.
         right: true
         why: Uždarius langą, jo prisijungimas dings.

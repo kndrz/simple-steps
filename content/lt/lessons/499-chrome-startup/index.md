@@ -31,7 +31,7 @@ short:
   - Pažymėkite „Atidaryti naujo skirtuko puslapį“.
   - Keistas puslapis vis tiek grįžta? Patikrinkite naršyklės plėtinius.
 steps:
-  - title: Kas atsidaro?
+  - title: Kaskart atsidaro keista svetainė
     kind: read
     text: Paleidžiate „Chrome“, ir kaskart atsidaro nepažįstama svetainė su reklamomis. Ką darote?
     compare:

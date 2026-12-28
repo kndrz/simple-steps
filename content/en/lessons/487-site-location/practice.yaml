@@ -6,7 +6,7 @@ check:
       src: media/shared/sitelocation/ask.svg
       alt: 'A computer with a shop page and a box under the address bar: a line with a place sign and three buttons.'
     answers:
-      - text: I press “Allow this time”.
+      - text: I click “Allow this time”.
         right: true
         why: The site finds a locker near you, and next time it asks again.
       - text: I close the site; it's a scam.
@@ -15,7 +15,7 @@ check:
         why: Then the site won't know where you are and can't find a locker nearby.
   - question: A recipe site wants to know where you are. What do you do?
     answers:
-      - text: I press “Never allow”.
+      - text: I click “Never allow”.
         right: true
         why: Recipes don't need your place.
       - text: I allow it, or the recipes won't open.

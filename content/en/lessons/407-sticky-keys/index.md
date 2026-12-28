@@ -18,7 +18,7 @@ order: 676
 group: device
 reviewed: 2026-12-28
 title: Pressed Shift and a window popped up, or the keyboard stopped typing? Switch off sticky keys
-summary: Five presses of Shift in a row, or Shift held down for long, switch on a keyboard feature, and the keyboard seems broken. You'll switch it off in a minute.
+summary: Five presses of Shift in a row, or Shift held down for long, switch on a keyboard feature, and the keyboard seems broken. You'll switch the feature off in a minute.
 minutes: 3
 recipe: how-to
 level: everyday

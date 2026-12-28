@@ -19,7 +19,7 @@ check:
         right: true
         why: Nuoroda veda į sukčių svetainę, o kalendorių pašalinus šlamštas dings.
       - text: Paspaudžiu – gal tikrai laimėjau.
-        why: Tai apgaulė. Ten prašys sumokėti už „siuntimą“ ar įrašyti kortelės duomenis.
+        why: Tai apgaulė. Ten bus prašoma sumokėti už „siuntimą“ ar įrašyti kortelės duomenis.
       - text: Persiunčiu draugams.
         why: Tada ir jie gali užkibti ant sukčių kabliuko.
   - question: Kur „iPhone“ telefone rasite keisto kalendoriaus mygtuką „Atsisakyti prenumeratos“?

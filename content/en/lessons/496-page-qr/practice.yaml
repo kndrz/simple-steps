@@ -13,14 +13,14 @@ check:
         why: Paper works, but you won't have the recipe on the phone.
       - text: Nothing. I'll type the address on the phone.
         why: You can, but it's long and easy to get wrong. The code is quicker.
-  - question: You scanned the code of your e-mail page, and the phone asks you to sign in. Why?
+  - question: You scanned the code of your email page, and the phone asks you to sign in. Why?
     answers:
       - text: The code carries only the address, not the sign-in.
         right: true
         why: Right. Sign in on the phone yourself.
       - text: The code is broken; I need a new one.
         why: The code works. It only carries the address.
-      - text: This e-mail doesn't work on phones.
+      - text: This email doesn't work on phones.
         why: It does. Just sign in on the phone.
   - question: The phone's camera shows the code, but no link appears. What do you do?
     answers:

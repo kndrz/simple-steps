@@ -13,7 +13,7 @@
 # Pictures: wordless drawings (media/shared/chromestart/).
 id: 499-chrome-startup
 status: published
-translatedFrom: {lang: lt, source: "bc2b0e6710df", practice: "5f25c7b4bc59"}
+translatedFrom: {lang: lt, source: "fe67b7b0ad29", practice: "9dd8e088d54d"}
 order: 768
 group: internet
 reviewed: 2026-12-28
@@ -31,7 +31,7 @@ short:
   - Choose “Open the new tab page”.
   - The strange page still comes back? Check the browser's extensions.
 steps:
-  - title: What opens?
+  - title: A strange site every time
     kind: read
     text: You start Chrome, and every time an unknown site full of ads opens. What do you do?
     compare:

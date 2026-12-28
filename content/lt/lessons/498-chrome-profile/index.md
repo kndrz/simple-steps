@@ -20,7 +20,7 @@ order: 767
 group: internet
 reviewed: 2026-12-28
 title: Kompiuteriu naudojasi du žmonės? Kiekvienam – savas „Chrome“ profilis
-summary: Viena „Chrome“ visai šeimai – bendras paštas, slaptažodžiai ir istorija. Savas profilis kiekvienam viską atskiria, ir niekas nebeskaito svetimų laiškų.
+summary: Viena „Chrome“ naršyklė visai šeimai – bendras paštas, slaptažodžiai ir istorija. Savas profilis kiekvienam viską atskiria, ir niekas nebeskaito svetimų laiškų.
 minutes: 3
 recipe: how-to
 level: everyday

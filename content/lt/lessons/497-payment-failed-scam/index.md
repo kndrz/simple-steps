@@ -19,7 +19,7 @@ order: 766
 group: safe
 reviewed: 2026-12-28
 title: Žinutė, kad mokėjimas nepavyko? Tikrinkite pačioje programėlėje
-summary: Sukčiai rašo filmų, muzikos ar ryšio bendrovių vardu – mokėjimas nepavyko, atnaujinkite kortelę, kitaip paslauga bus sustabdyta. Nuoroda veda į netikrą puslapį.
+summary: Sukčiai rašo filmų, muzikos ar ryšio bendrovių vardu, kad mokėjimas nepavyko ir reikia atnaujinti kortelę, kitaip paslauga bus sustabdyta. Nuoroda veda į netikrą puslapį.
 minutes: 3
 sensitive: true
 recipe: stay-safe

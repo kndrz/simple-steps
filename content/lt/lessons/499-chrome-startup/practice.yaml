@@ -16,12 +16,12 @@ check:
       alt: 'Kompiuteryje – naršyklės nustatymai su trimis apskritais pasirinkimais. Pažymėtas trečiasis.'
     answers:
       - text: „Atidarykite konkretų puslapį ar puslapių rinkinį“.
-        why: Būtent taip ir atsidaro keistas puslapis. Rinkitės pirmąjį.
+        why: Būtent taip ir atsidaro keistas puslapis. Rinkitės „Atidaryti naujo skirtuko puslapį“.
       - text: „Atidaryti naujo skirtuko puslapį“.
         right: true
         why: Paleidus atsidarys tik naujas skirtukas.
       - text: Jokio – puslapį kaskart uždarysiu.
-        why: Puslapis grįš kas rytą. Geriau pažymėkite pirmąjį.
+        why: Puslapis grįš kas rytą. Geriau pažymėkite „Atidaryti naujo skirtuko puslapį“.
   - question: Pakeitėte nustatymą, bet po juo parašyta, kad jį valdo plėtinys. Ką darote?
     answers:
       - text: Nieko – gal praeis.

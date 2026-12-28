@@ -19,7 +19,7 @@ order: 677
 group: device
 reviewed: 2026-12-28
 title: Screen zoomed in and only part of it shows? Get the usual size back
-summary: Magnification switched on by accident blows up the whole screen, and nothing can be pressed as usual. The same gesture switches it off, and in Settings you can switch it off for good.
+summary: Magnification switched on by accident blows up the whole screen, and nothing can be pressed as usual. The gesture that switched it on switches it off, and in Settings you can switch it off for good.
 minutes: 3
 recipe: how-to
 level: everyday

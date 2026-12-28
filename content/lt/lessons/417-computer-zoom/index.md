@@ -20,7 +20,7 @@ order: 686
 group: device
 reviewed: 2026-12-28
 title: Kompiuterio ekranas padidėjo ir juda paskui pelę? Išjunkite didinimą
-summary: Raidės staiga milžiniškos, matosi tik ekrano dalis, o vaizdas juda paskui pelę? Kompiuteris nesugedo – įsijungė didinimas. Išjungsite jį dviem ar trimis klavišais.
+summary: Raidės staiga milžiniškos, matyti tik ekrano dalis, o vaizdas juda paskui pelės žymeklį? Kompiuteris nesugedo – įsijungė didinimas. Išjungsite jį dviem ar trimis klavišais.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -35,7 +35,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Staiga matyti tik maža ekrano dalis – raidės milžiniškos, o vaizdas juda paskui pelę. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
+    text: Staiga matyti tik maža ekrano dalis – raidės milžiniškos, o vaizdas juda paskui pelės žymeklį. Įsijungė didinimas – pagalba tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jį įjungia netyčia paspaustas klavišų derinys.
     image:
       src: media/shared/pczoom/zoomed.svg
       alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės rodyklė didelė.'

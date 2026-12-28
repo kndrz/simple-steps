@@ -29,7 +29,7 @@ platforms: [windows, chromebook]
 short:
   - Kompiuteris nesugedo – pasikeitė vaizdo padėtis, dažniausiai netyčia paspaudus klavišų derinį.
   - „Windows“ – „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Prie „Ekrano padėtis“ pasirinkite „Gulsčias“ ir sutikite palikti pakeitimus.
-  - „Chromebook“ – laikykite Ctrl ir Shift ir spauskite atnaujinimo klavišą, kol vaizdas atsistos tiesiai.
+  - „Chromebook“ – laikydami nuspaustus Ctrl ir Shift, spauskite atnaujinimo klavišą, kol vaizdas atsistos tiesiai.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -46,7 +46,7 @@ steps:
       src: media/shared/rotated/windows.svg
       alt: 'Nešiojamasis kompiuteris su ekrano parametrais. 1 – trečioje eilutėje apibrėžtas laukelis su rodykle žemyn. 2 – po juo atsidariusiame sąraše apibrėžta pirmoji eilutė.'
       marked: [Ekrano padėtis]
-    tip: Pele valdyti sunku? Parametrus atidarysite, jei laikydami nuspaustą „Windows“ klavišą paspausite I.
+    tip: 'Pele valdyti sunku? Parametrus atidarysite ir klavišais: laikydami nuspaustą „Windows“ klavišą, paspauskite I.'
   - title: Atsukite klavišais
     kind: do
     away: true

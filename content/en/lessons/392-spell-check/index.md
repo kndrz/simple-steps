@@ -13,7 +13,7 @@
 id: 392-spell-check
 status: published
 unverified: "on Windows and a Mac the menu line “Add to dictionary” may have another name"
-translatedFrom: {lang: lt, source: "da0a492dd0ec", practice: "8eac24b9ed80"}
+translatedFrom: {lang: lt, source: "e790230086d7", practice: "8eac24b9ed80"}
 order: 661
 group: device
 reviewed: 2026-12-28

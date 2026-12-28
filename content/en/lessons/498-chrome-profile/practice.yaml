@@ -1,13 +1,13 @@
 # Check yourself for lesson 498 (docs/LESSONS.md): every question gives a new example.
 # Translating: translate the words, keep the order of the answers and right:.
 check:
-  - question: You and your son share one computer, and Chrome keeps opening his e-mail. What do you do?
+  - question: You and your son share one computer, and Chrome keeps opening his email. What do you do?
     answers:
       - text: We each sign in again whenever we sit down.
         why: It takes long, and it's easy to forget to sign out. With a profile, there's no need.
       - text: I make him a separate Chrome profile.
         right: true
-        why: Right. His e-mail and passwords stay in his window.
+        why: Right. His email and passwords stay in his window.
       - text: I buy a second computer.
         why: No need. A separate profile is enough.
   - question: What do you click to add a profile?
@@ -22,7 +22,7 @@ check:
         why: That's for addresses. Profiles are under the picture.
       - text: The plus sign next to the tabs.
         why: That opens a new tab, not a profile.
-  - question: A neighbour needs to check their e-mail once on your computer. What do you suggest?
+  - question: A neighbour needs to check their email once on your computer. What do you suggest?
     answers:
       - text: Make them a profile and keep it.
         why: No need. The profile stays, and they need it only once.

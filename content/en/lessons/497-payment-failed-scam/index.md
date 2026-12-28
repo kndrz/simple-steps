@@ -15,12 +15,12 @@
 # Next door: 90 (subscriptions), 376 (the sender's address), 195 (a parcel text), 12 (is it a scam).
 id: 497-payment-failed-scam
 status: published
-translatedFrom: {lang: lt, source: "3847b0c83e6c", practice: "9a5569f709b7"}
+translatedFrom: {lang: lt, source: "745c7f7628c1", practice: "9a5569f709b7"}
 order: 766
 group: safe
 reviewed: 2026-12-28
 title: A message says your payment failed? Check in the app itself
-summary: Scammers write in the name of film, music and phone companies – your payment failed, update your card, or the service stops. The link leads to a fake page.
+summary: Scammers write in the name of film, music and phone companies that your payment failed and you must update your card, or the service stops. The link leads to a fake page.
 minutes: 3
 sensitive: true
 recipe: stay-safe
@@ -30,7 +30,7 @@ skills: {payment-failed-scam: Spot a fake message about a failed payment}
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - A message or e-mail says your subscription payment failed and the service will stop? Don't press the link.
+  - A message or email says your subscription payment failed and the service will stop? Don't press the link.
   - Open that service's app or website yourself and check your account.
   - All fine there? Delete the message.
   - Already entered your card details? Call your bank right away.
@@ -71,6 +71,6 @@ steps:
       alt: The back of a bank card with the bank's phone number ringed. An arrow points to a phone that dials that number.
     warning: Your bank sent a confirmation code, but you aren't buying anything? Don't enter it anywhere; scammers are trying to pay with your card.
 ---
-The same tricks come by e-mail too: the logo, the colours and the signature look real. The [sender's address lesson](lesson:376-check-sender) shows how to check who really sent it.
+The same tricks come by email too: the logo, the colours and the signature look real. The [sender's address lesson](lesson:376-check-sender) shows how to check who really sent it.
 
 Paying for a subscription you no longer need? The [subscriptions lesson](lesson:90-cancel-subscription) shows how to cancel it.

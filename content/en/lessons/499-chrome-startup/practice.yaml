@@ -16,12 +16,12 @@ check:
       alt: 'Browser settings on a computer with three round choices. The third one is selected.'
     answers:
       - text: “Open a specific page or set of pages”.
-        why: That's exactly how the strange page opens. Pick the first one.
+        why: That's exactly how the strange page opens. Pick “Open the new tab page”.
       - text: “Open the new tab page”.
         right: true
         why: Right. Only a new tab opens at start.
       - text: None. I'll close the page every time.
-        why: The page will be back every morning. Better pick the first one.
+        why: The page will be back every morning. Better pick “Open the new tab page”.
   - question: You changed the setting, but under it, it says an extension controls it. What do you do?
     answers:
       - text: Nothing; maybe it will pass.
