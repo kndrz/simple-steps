@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 337 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Laišką suplanavote rytojaus rytui, bet radote klaidą. Ką darote?
+    answers:
+      - text: Atšaukiu siuntimą ir pataisau.
+        right: true
+        why: Laiškas taps juodraščiu. Pataisykite jį ir suplanuokite iš naujo.
+      - text: Parašau antrą laišką su pataisymu.
+        why: Nereikia – pirmasis dar neišsiųstas, jį galite pataisyti.
+      - text: Nieko – laiško jau nepakeisiu.
+        why: 'Galima: aplanke „Suplanuota“ atšaukite siuntimą.'
+  - question: Kam skirta eilutė su kalendoriaus ženklu?
+    image:
+      src: media/shared/schedsend/times.svg
+      alt: 'Telefone virš laiško – langas su keturiomis eilutėmis: trys siūlomi laikai ir eilutė su kalendoriaus ženklu.'
+    answers:
+      - text: Pasirinkti savo dieną ir valandą.
+        right: true
+        why: Praverčia, kai netinka nė vienas siūlomas laikas.
+      - text: Pamatyti artimiausias šventes.
+        why: Ne – čia pasirenkate, kada laiškas išeis.
+      - text: Išsiųsti laišką iškart.
+        why: Ne – čia pasirenkate kitą laiką.
+  - question: Klientui rašote vėlai vakare. Kada jam geriausia gauti laišką?
+    answers:
+      - text: Ryte, darbo pradžioje.
+        right: true
+        why: Laiškas bus sąrašo viršuje, kai klientas pradės dirbti.
+      - text: Iškart, dar šiąnakt.
+        why: Iki ryto jį užgoš kiti laiškai.
+      - text: Po savaitės, kai bus laiko.
+        why: Per ilgai – klientas lauks atsakymo.
