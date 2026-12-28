@@ -1,0 +1,33 @@
+# "Check yourself" for lesson 328 (docs/LESSONS.md): each question brings a new example.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: You searched the history for “pancakes” but found nothing, though you're sure you saw the page. What do you do?
+    image:
+      src: media/shared/findhistory/none.svg
+      alt: 'The browser history on a phone. A word typed at the top, and under it nothing, only a large grey magnifying glass.'
+    answers:
+      - text: Try a different word, like “recipe”.
+        right: true
+        why: The history searches page titles and addresses. Maybe they used another word.
+      - text: Decide the page is gone for good.
+        why: Too soon. Try another word, or scroll to that day.
+      - text: Restart the phone and search again.
+        why: It won't help – the history stays the same.
+  - question: You looked at the page in a private window. Will you find it in the history?
+    answers:
+      - text: No – a private window keeps no history.
+        right: true
+        why: That's why it suits a computer that isn't yours.
+      - text: Yes – everything is in the history.
+        why: No – pages opened in a private window aren't kept.
+      - text: Yes, but only the next day.
+        why: No – they won't be there later either.
+  - question: You share the computer with your family. Can they see what you looked at?
+    answers:
+      - text: Yes – if they open the history.
+        right: true
+        why: Don't want them to? Delete the history, or browse in a private window.
+      - text: No – only the one who browsed sees the history.
+        why: No – everyone using the same browser sees it.
+      - text: No – it's deleted when the computer is turned off.
+        why: No – it stays until you delete it.
