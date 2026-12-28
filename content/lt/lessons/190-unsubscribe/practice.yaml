@@ -16,7 +16,7 @@ check:
         why: Sukčiai taip sužino, kad adresas tikras.
       - text: Nieko jame nespaudžiu.
         right: true
-        why: Nepažįstamų siuntėjų laiškų nuorodos gali būti sukčių.
+        why: Nepažįstamo siuntėjo laiške nuorodos gali būti sukčių.
       - text: Atsakau ir paprašau daugiau nerašyti.
         why: Atsakymas irgi parodo, kad adresas tikras.
   - question: Vakar atsisakėte naujienlaiškio, o šiandien jis vėl atėjo. Ką darote?

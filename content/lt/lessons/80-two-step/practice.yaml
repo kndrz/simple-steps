@@ -4,7 +4,7 @@ check:
   - question: Vakare telefonas klausia, ar prisijungiate kitame mieste. Jūs neprisijungiate. Ką darote?
     answers:
       - text: Spaudžiu „Taip“, kad neerzintų.
-        why: Taip įleistumėte svetimą. Paspauskite „Ne“ ir pasikeiskite slaptažodį.
+        why: Šitaip įleistumėte svetimą. Paspauskite „Ne“ ir pasikeiskite slaptažodį.
       - text: Spaudžiu „Ne“ ir keičiu slaptažodį.
         right: true
         why: Kažkas žino jūsų slaptažodį, bet be telefono neprisijungė.
@@ -26,5 +26,5 @@ check:
         why: Vienas kodas atstos telefoną.
       - text: Naujas slaptažodis be telefono.
         why: Antram veiksmui reikia telefono arba atsarginio kodo.
-      - text: Paprašyti kodo žinute.
+      - text: Žinute atsiųstas kodas.
         why: Žinutė ateitų į pamestą telefoną. Padės atsarginiai kodai.

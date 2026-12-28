@@ -7,23 +7,23 @@ check:
         right: true
         why: Parduotuvė nustos siųsti naujienlaiškius. Užsakymų laiškai vis tiek ateis.
       - text: Kas savaitę juos ištrinu.
-        why: Taip galima, bet atsisakyti greičiau – laiškai nustos eiti.
+        why: Galima ir taip, bet atsisakyti greičiau – laiškai nustos eiti.
       - text: Uždarau pašto dėžutę ir kuriu naują.
         why: Prarasite visus kitus laiškus. Užtenka atsisakyti prenumeratos.
-  - question: Laiškas iš nepažįstamo siuntėjo apie „laimėjimą“, apačioje – „Atsisakyti“. Ką darote?
+  - question: Gavote nepažįstamo siuntėjo laišką apie „laimėjimą“, apačioje – nuoroda „Atsisakyti“. Ką darote?
     answers:
       - text: Spaudžiu „Atsisakyti“, kad daugiau nesiųstų.
-        why: Taip sukčiai sužino, kad adresas tikras. Pažymėkite laišką kaip šlamštą.
+        why: Šitaip sukčiai sužino, kad adresas tikras. Pažymėkite laišką kaip šlamštą.
       - text: Atsakau ir paprašau nebesiųsti.
-        why: Atsakymas irgi parodo, kad adresas tikras. Pažymėkite kaip šlamštą.
-      - text: Nieko nespaudžiu ir pažymiu kaip šlamštą.
+        why: Atsakymas irgi parodo, kad adresas tikras. Laišką pažymėkite kaip šlamštą.
+      - text: Nieko nespaudžiu, o laišką pažymiu kaip šlamštą.
         right: true
         why: Paštas tokius laiškus nukreips į šlamštą ir ateityje.
   - question: Atsisakėte prenumeratos, bet kitą dieną atėjo dar vienas laiškas. Ką darote?
     answers:
       - text: Palaukiu kelias dienas.
         right: true
-        why: Parduotuvės sąrašą atnaujina ne iškart. Laiškai vis tiek eina? Pažymėkite juos kaip šlamštą.
+        why: Parduotuvės savo sąrašus atnaujina ne iškart. Laiškai vis tiek eina? Pažymėkite juos kaip šlamštą.
       - text: Spaudžiu „Atsisakyti“ dešimt kartų.
         why: Pakartoti nereikia. Palaukite kelias dienas.
       - text: Parašau parduotuvei piktą laišką.

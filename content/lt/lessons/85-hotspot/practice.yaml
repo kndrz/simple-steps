@@ -22,7 +22,7 @@ check:
   - question: Baigėte dirbti kompiuteriu. Ką darote su saitviete?
     answers:
       - text: Palieku įjungtą – gal prireiks.
-        why: Kompiuteris gali toliau naudoti plano duomenis. Išjunkite.
+        why: Kompiuteris gali toliau naudoti plano duomenis. Saitvietę išjunkite.
       - text: Išjungiu jungiklį telefone.
         right: true
         why: Taip kompiuteris nebenaudos telefono interneto.

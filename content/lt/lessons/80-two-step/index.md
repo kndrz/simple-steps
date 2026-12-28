@@ -62,7 +62,7 @@ steps:
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje apie prisijungimą prie „Google“ paspauskite **Patvirtinimas dviem veiksmais** (1). Paspauskite **Įjungti** (2) ir darykite, ką nurodo ekranas. Įjungę ten pat paspauskite **Atsarginiai kodai** ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
+    text: Skiltyje apie prisijungimą prie „Google“ paspauskite **Patvirtinimas dviem veiksmais** (1). Paspauskite **Įjungti** (2) ir vykdykite nurodymus ekrane. Įjungę ten pat paspauskite **Atsarginiai kodai** ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'

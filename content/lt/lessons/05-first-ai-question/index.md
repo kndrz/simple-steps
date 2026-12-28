@@ -22,7 +22,7 @@ order: 5
 group: ai
 reviewed: 2026-12-23
 title: Pirmasis klausimas dirbtiniam intelektui
-summary: Užduokite pirmąjį klausimą „ChatGPT“ paprastais žodžiais. Paskyros nereikia.
+summary: Paprastais žodžiais užduokite pirmąjį klausimą „ChatGPT“. Paskyros nereikia.
 minutes: 5
 recipe: how-to
 practiceFirst: true

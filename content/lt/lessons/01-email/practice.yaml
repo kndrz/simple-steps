@@ -27,10 +27,10 @@ check:
         why: Kodo niekam nesakykite. Laiškui atsiųsti užtenka adreso.
   - question: Nusipirkote naują telefoną. Kaip jame matysite senus laiškus?
     answers:
-      - text: Įrašau tą patį adresą ir slaptažodį.
+      - text: Įrašysiu tą patį adresą ir slaptažodį.
         right: true
         why: Laiškai laikomi internete, ne telefone. Prisijungę matysite visus.
-      - text: Susikuriu naują adresą.
+      - text: Susikursiu naują adresą.
         why: Naujoje dėžutėje senų laiškų nebus. Prisijunkite senuoju adresu.
       - text: Niekaip, jie liko sename telefone.
         why: Laiškai laikomi internete. Juos matysite bet kuriame telefone, prisijungę tuo pačiu adresu.

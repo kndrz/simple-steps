@@ -21,7 +21,7 @@ try:
         question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
       feedback:
         right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
-        again: Laukelis – ilgas laukas po žinutėmis, jame parašyta „Žinutė“.
+        again: Laukelis – ilga eilutė po žinutėmis, joje parašyta „Žinutė“.
         hint: Paspauskite laukelį su pilku žodžiu „Žinutė“.
     - do: type
       target: box
@@ -71,7 +71,7 @@ check:
       - text: Spusteliu už žodžio ir trinu.
         right: true
         why: Backspace („Mac“ – delete) ištrina raidę prieš brūkšnelį. Tada parašote žodį iš naujo.
-      - text: Paspaudžiu Enter ir siunčiu taip.
+      - text: Paspaudžiu Enter ir siunčiu, kaip yra.
         why: Taip žinutė išeis su klaida. Spustelėkite už žodžio ir pataisykite.
   - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     only: [android, iphone]
