@@ -4,6 +4,10 @@
 # Kodėl ši pamoka: pusiau įsikėlęs puslapis ar senos naujienos dažnai pasitaiso vienu mygtuku, o daug kas uždaro
 #   naršyklę ar perkrauna kompiuterį. Kartu – kada geriau palaukti (mokėjimas).
 # Faktai (skaityta 2026-12-28):
+# - „Chromium“ lietuvių vertimų failas (components/strings/components_strings_lt.xtb, šaka main; rasta pagal angliškų
+#   pranešimų ID): sugedusio puslapio užrašas „Oi!“, „Rodant šį tinklalapį įvyko nenumatyta klaida.“, mygtukas „Įkelti
+#   iš naujo“. „Chrome“ pagalba 6098869: „Aw, Snap!“ reiškia įkėlimo bėdą; padeda įkelti iš naujo ir uždaryti
+#   nenaudojamus skirtukus.
 # - „Chrome“ pagalba 6098869 (lietuviškai), kompiuteris: „viršuje kairėje pasirinkite „Iš naujo įkelti šį puslapį““;
 #   „Android“: „palieskite „Daugiau“ › „Atnaujinti““.
 # - „Chrome“ sparčiųjų klavišų pagalba 157179 (lietuviškai), „Windows“: F5 arba „Ctrl“ + r („Įkelti dabartinį puslapį
@@ -74,3 +78,5 @@ steps:
     tip: Greičiau – puslapio viršuje patraukite pirštu žemyn ir paleiskite.
 ---
 Puslapis vis tiek neįsikelia? Patikrinkite, ar gerai įrašytas adresas. Neatsidaro joks puslapis? Tikriausiai kaltas internetas – [raskite, kur bėda](lesson:210-internet-down).
+
+„Chrome“ vietoj puslapio rodo užrašą „Oi!“? Spustelėkite po juo esantį mygtuką „Įkelti iš naujo“ – jis daro tą patį. Kartojasi? Uždarykite nereikalingus skirtukus.

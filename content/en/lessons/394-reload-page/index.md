@@ -4,6 +4,9 @@
 # Why: a half-loaded page or old news is often fixed with one button, yet many people close the browser or restart
 #   the computer. Also: when it's better to wait (a payment).
 # Facts (read 2026-12-28):
+# - Chromium's strings (components/strings, main branch; the Lithuanian words found by the message ids): the crashed
+#   page's "Aw, Snap!", "Something went wrong while displaying this webpage." and the "Reload" button. Chrome Help
+#   6098869: "Aw, Snap!" means a loading problem; reloading and closing unused tabs help.
 # - Chrome help 6098869, computer: "At the top left, select Reload this page"; Android: "tap More > Refresh".
 # - Chrome keyboard shortcuts help 157179, Windows: F5 or Ctrl + r ("Reload the current page"). The Mac shortcut was
 #   not checked, so it isn't given.
@@ -14,7 +17,7 @@
 id: 394-reload-page
 status: published
 unverified: "the Android menu and the iPhone bar are drawn from the help pages; the keys may sit elsewhere"
-translatedFrom: {lang: lt, source: "48039136c510", practice: "313ea1b5d730"}
+translatedFrom: {lang: lt, source: "2812c1f0079d", practice: "313ea1b5d730"}
 order: 663
 group: internet
 reviewed: 2026-12-28
@@ -74,3 +77,5 @@ steps:
     tip: Quicker – at the top of the page, pull down with your finger and let go.
 ---
 The page still won't load? Check the address is typed correctly. No page opens at all? The internet is probably the problem – [find where it's broken](lesson:210-internet-down).
+
+Chrome shows “Aw, Snap!” instead of the page? Click the “Reload” button under it; it does the same. Keeps happening? Close the tabs you don't need.
