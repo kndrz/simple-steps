@@ -2209,8 +2209,12 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
       if (screen.words.paste) names.set('paste', screen.words.paste);
     }
     if (screen.screen === 'ask-ai') {
-      for (const p of screen.words.pages) for (const x of p.films.flatMap((f) => f.times)) names.set(x.id, x.text);
-      names.set('shot', screen.words.shot).set('site', screen.words.back);
+      for (const p of screen.words.pages) {
+        for (const x of p.films.flatMap((f) => f.times)) names.set(x.id, x.text);
+        if (p.button) names.set(p.button.id, p.button.text);
+      }
+      if (screen.words.shot) names.set('shot', screen.words.shot);
+      if (screen.words.back) names.set('site', screen.words.back);
     }
     return names;
   };
@@ -2471,6 +2475,7 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
         }
         out.push([`${p.id} › hall`, p.hall?.front]);
         for (const row of p.hall?.rows ?? []) out.push([`${p.id} › row`, row.name]);
+        out.push([`${p.id} › button`, p.button?.text]);
         out.push([`${p.id} › ask`, p.ask], [`${p.id} › answer`, p.answer]);
       }
       break;
@@ -2547,7 +2552,7 @@ function screenShape(t: NonNullable<Practice['try']>): string[] {
       return t.words.pages.map((p) => {
         const films = p.films.map((f) => `${f.icon}: ${f.times.map((x) => x.id).join(' ')}`);
         const rows = p.hall?.rows.map((row) => row.seats.map((s) => s.id ?? 'taken').join(' ')) ?? [];
-        return `${p.id}(${[...films, ...rows].join('; ')})${p.ask ? ':ask' : ''}`;
+        return `${p.id}(${[...films, ...rows].join('; ')})${p.button ? `:${p.button.id}` : ''}${p.ask ? ':ask' : ''}`;
       });
     case 'tabs':
       return [`form:${t.words.form}`, ...t.words.tabs.map((x) => x.id)];

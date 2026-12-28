@@ -1107,6 +1107,17 @@
 .try-ai-answer + .try-shot-key {
   margin: var(--s-3) 0 0;
 }
+/* The order's Pay key: under its lines, as wide as the page, yellow as every key of the site. */
+.try-part.try-page-key {
+  justify-content: center;
+  width: 100%;
+  min-height: 3.2rem;
+  margin: var(--s-3) 0 0;
+  border-radius: var(--r-full);
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 750;
+}
 .try-part.try-ai-send {
   margin-inline-start: auto;
   padding-inline: 1.4rem;
