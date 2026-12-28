@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 428 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Telefono apačia pasikeitė, kaip paveikslėlyje. Kas nutiko?
+    image:
+      src: media/shared/navbuttons/gone.svg
+      alt: 'Du telefonai, tarp jų rodyklė. Kairiojo apačioje – trys mygtukai: trikampis, ratas ir kvadratas. Dešiniojo apačioje – tik brūkšnelis.'
+    answers:
+      - text: Telefonas perjungtas į valdymą gestais.
+        right: true
+        why: Mygtukus galima grąžinti nustatymuose, o kol kas – valdyti gestais.
+      - text: Sugedo apatinė ekrano dalis.
+        why: Ekranas sveikas – pasikeitė tik valdymo būdas.
+      - text: Baigėsi telefono atmintis.
+        why: Atmintis su mygtukais nesusijusi – tai nustatymas.
+  - question: Mygtukų nėra, o jums reikia grįžti į ankstesnį langą. Ką darote?
+    answers:
+      - text: Braukiu nuo ekrano krašto link vidurio.
+        right: true
+        why: Šis gestas atstoja mygtuką „Atgal“.
+      - text: Palaikau įjungimo mygtuką.
+        why: Taip atsiras išjungimo meniu, o ne ankstesnis langas.
+      - text: Spaudžiu garsumo mygtuką.
+        why: Jis keičia tik garsą – atgal grįšite brūkštelėję nuo krašto.
+  - question: Gestai nepatinka. Kaip grąžinti tris mygtukus?
+    answers:
+      - text: Nustatymuose pasirinkti „Naršymas trim mygtukais“.
+        right: true
+        why: Lengviausia rasti per nustatymų paiešką – parašykite „Naršymo režimas“.
+      - text: Atkurti gamyklinius telefono nustatymus.
+        why: Taip ištrintumėte viską telefone – užtenka vieno pasirinkimo.
+      - text: Įdiegti programą, kuri grąžina mygtukus.
+        why: Nieko diegti nereikia – mygtukai grąžinami nustatymuose.
