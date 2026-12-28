@@ -36,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: algalapio eilutės'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Užteko eilučių pavadinimų – nei vardo, nei sumų DI nereikėjo.
+    text: Užteko eilučių pavadinimų – nei vardo, nei sumų DI nereikėjo.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
