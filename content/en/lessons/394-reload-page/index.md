@@ -17,7 +17,7 @@
 id: 394-reload-page
 status: published
 unverified: "the Android menu and the iPhone bar are drawn from the help pages; the keys may sit elsewhere"
-translatedFrom: {lang: lt, source: "2812c1f0079d", practice: "313ea1b5d730"}
+translatedFrom: {lang: lt, source: "cef538d45224", practice: "3315c59f9fb0"}
 order: 663
 group: internet
 reviewed: 2026-12-28

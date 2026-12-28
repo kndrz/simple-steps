@@ -17,7 +17,7 @@
 # Pictures: wordless drawings (media/shared/phonevirus/).
 id: 486-phone-virus-page
 status: published
-translatedFrom: {lang: lt, source: "5ebb3eb82a78", practice: "eaf4133afb2c"}
+translatedFrom: {lang: lt, source: "5ebb3eb82a78", practice: "8717833e0cdd"}
 order: 755
 group: safe
 reviewed: 2026-12-28

@@ -15,7 +15,7 @@
 id: 462-unknown-program
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "738584e3cd77", practice: "6583ea2d80dc"}
+translatedFrom: {lang: lt, source: "8cb22e05f6b5", practice: "ecf6439bc3a0"}
 order: 731
 group: safe
 reviewed: 2026-12-28

@@ -13,7 +13,7 @@ check:
         why: Tai ir yra spąstai – įdiegs, ką nori sukčiai.
       - text: Laukiu, kol baigsis laikas.
         why: Nieko neįvyks, bet puslapis gąsdins toliau. Uždarykite jį.
-  - question: Uždarėte naršyklę, o vėl ją atidarius raudonas puslapis vėl čia. Kodėl?
+  - question: Uždarėte naršyklę, o ją atidarę vėl matote tą patį raudoną puslapį. Kodėl?
     answers:
       - text: Naršyklė vėl atidaro paskutinius skirtukus.
         right: true
@@ -27,7 +27,7 @@ check:
       - text: Ištrinu programėlę ir kortelės neįvedu.
         right: true
         why: Telefonui tokios programėlės nereikia.
-      - text: Įvedu kortelę – tik vieną kartą.
+      - text: Įvedu kortelės duomenis – tik vieną kartą.
         why: Prasidės brangi prenumerata. Ištrinkite programėlę.
       - text: Palieku programėlę, bet nemoku.
         why: Ji gali rodyti reklamas ar rinkti duomenis. Ištrinkite ją.

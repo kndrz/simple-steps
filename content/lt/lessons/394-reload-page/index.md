@@ -31,7 +31,7 @@ teaches: [reload-page]
 skills: {reload-page: Įkelti puslapį iš naujo}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Apskrita rodyklė įkelia puslapį iš naujo – jis atsisiunčia dar kartą.
+  - Apskrita rodyklė įkelia puslapį iš naujo.
   - Kompiuteryje „Chrome“ – ji viršuje kairėje, šalia adreso.
   - „Android“ telefone „Chrome“ – trys taškai, tada apskrita rodyklė viršuje.
   - „iPhone“ „Safari“ – apskrita rodyklė apatinėje juostoje. Telefone galima ir patraukti puslapį žemyn.

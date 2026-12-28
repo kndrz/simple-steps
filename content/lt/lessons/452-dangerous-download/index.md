@@ -28,8 +28,8 @@ skills: {download-warning: Suprasti naršyklės įspėjimą apie pavojingą fail
 platforms: [windows, mac, chromebook]
 short:
   - „Chrome“ užblokavo failą ir parašė, kad jis pavojingas? Failas neatsisiųstas – kompiuteris saugus.
-  - Nieko daryti nereikia. Įspėjimas po valandos dings pats, o „Ištrinti iš istorijos“ jį pašalins iš karto.
-  - Nespauskite „Vis tiek atsisiųsti“, net jei laiške ar puslapyje taip liepia.
+  - Nieko daryti nereikia. Įspėjimas po valandos dings pats, o spustelėję „Ištrinti iš istorijos“ jį pašalinsite iš karto.
+  - Nespustelėkite „Vis tiek atsisiųsti“, net jei laiške ar puslapyje to prašoma.
   - Laukėte šio failo? Atsisiųskite jį iš įmonės ar įstaigos svetainės, kurios adresą įvesite patys.
 steps:
   - title: Kaip tai atrodo

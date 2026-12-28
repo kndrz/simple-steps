@@ -6,7 +6,7 @@ check:
       - text: Grįžtu atgal ir uždarau skirtuką.
         right: true
         why: Taip apsaugosite slaptažodžius ir kortelės duomenis.
-      - text: Spaudžiu „Išsami informacija“ ir einu toliau.
+      - text: Spustelėju „Išsami informacija“ ir einu toliau.
         why: Pati „Google“ to nerekomenduoja. Svetainė gali pavogti jūsų duomenis.
       - text: Greitai įvedu duomenis, kol puslapis neužsidarė.
         why: Būtent to ir laukia sukčiai.
@@ -15,7 +15,7 @@ check:
       - text: Grįžtu atgal ir parašau draugei, kad nuoroda pavojinga.
         right: true
         why: Jos paskyrą galėjo perimti sukčiai. Tegul ji žino.
-      - text: Spaudžiu „Išsami informacija“, nes draugei pasitikiu.
+      - text: Spustelėju „Išsami informacija“, nes drauge pasitikiu.
         why: Žinutę galėjo parašyti ne ji. Įspėjimu pasitikėkite.
       - text: Persiunčiu nuorodą kitiems – gal jiems atsidarys.
         why: Taip pavojų išplatinsite. Grįžkite atgal.

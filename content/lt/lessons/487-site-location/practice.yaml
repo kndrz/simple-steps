@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 487 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Ieškote artimiausio paštomato, o svetainė klausia, ar gali žinoti, kur esate. Ką spaudžiate?
+  - question: Ieškote artimiausio paštomato, o svetainė klausia, ar gali žinoti, kur esate. Ką spustelėjate?
     image:
       src: media/shared/sitelocation/ask.svg
       alt: 'Kompiuteris su parduotuvės puslapiu ir langeliu po adreso eilute: eilutė su vietos ženklu ir trys mygtukai.'
@@ -15,7 +15,7 @@ check:
         why: Tada svetainė nežinos, kur esate, ir paštomato šalia neras.
   - question: Receptų svetainė nori žinoti, kur esate. Ką darote?
     answers:
-      - text: Spaudžiu „Niekada neleisti“.
+      - text: Spustelėju „Niekada neleisti“.
         right: true
         why: Receptams jūsų vieta nereikalinga.
       - text: Leidžiu, kitaip receptai neatsidarys.

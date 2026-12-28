@@ -44,7 +44,7 @@ steps:
       src: media/shared/newspanel/menu.svg
       alt: 'Darbalaukis. 1 – apibrėžta tuščia užduočių juostos vieta su pelės rodykle. 2 – virš jos apibrėžta vienintelė meniu eilutė su krumpliaračiu.'
       marked: [Užduočių juostos parametrai]
-    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
+    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko spustelėkite pultą dviem pirštais vienu metu.
   - title: Išjunkite valdiklius
     kind: do
     away: true

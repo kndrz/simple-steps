@@ -7,7 +7,7 @@ check:
         right: true
         why: Po akimirkos pasirodys skaičius procentais.
       - text: Paleisti kompiuterį iš naujo.
-        why: Tai nieko neparodys, tik sugaiš laiko.
+        why: Tai nieko neparodys, tik sugaišite laiko.
       - text: Atidaryti naršyklę ir ieškoti.
         why: Internetas nežino, kiek liko jūsų akumuliatoriaus.
   - question: „Mac“ kompiuteryje norite, kad skaičius visada būtų ekrano viršuje. Ką įjungsite?
@@ -29,5 +29,5 @@ check:
         why: Tai maždaug trys ketvirtadaliai pilno akumuliatoriaus.
       - text: Liko 76 minutės darbo.
         why: Skaičius rodo procentus, ne minutes.
-      - text: Išnaudota 76 procentai.
+      - text: Išnaudoti 76 procentai.
         why: Skaičius rodo, kiek liko, o ne kiek išnaudota.

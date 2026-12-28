@@ -15,7 +15,7 @@
 id: 454-pointer-speed
 status: published
 unverified: "the Mac and Chromebook screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "6cf3ca65e4de", practice: "eeade05bd54f"}
+translatedFrom: {lang: lt, source: "24ce9dc217ec", practice: "eeade05bd54f"}
 order: 723
 group: device
 reviewed: 2026-12-28

@@ -15,7 +15,7 @@
 id: 455-message-not-sent
 status: published
 unverified: "the button names are described, not copied; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "f8202ba1c998", practice: "7e530c210371"}
+translatedFrom: {lang: lt, source: "f8202ba1c998", practice: "92a75d5046b4"}
 order: 724
 group: talk
 reviewed: 2026-12-28

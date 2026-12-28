@@ -12,7 +12,7 @@
 id: 393-select-photos
 status: published
 unverified: "the keys at the bottom are drawn from the help pages and may sit elsewhere"
-translatedFrom: {lang: lt, source: "1cde3a7f159a", practice: "d7dcbe0b25fa"}
+translatedFrom: {lang: lt, source: "1cde3a7f159a", practice: "bf896c176592"}
 order: 662
 group: device
 reviewed: 2026-12-28

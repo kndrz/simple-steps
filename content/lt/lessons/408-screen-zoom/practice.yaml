@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 408 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Telefono ekranas staiga atrodo kaip dešiniajame paveikslėlyje. Kas nutiko?
+  - question: Telefono ekranas staiga atrodo kaip dešiniajame telefone. Kas nutiko?
     image:
       src: media/shared/screenzoom/zoomed.svg
       alt: 'Du telefonai. Kairėje – pagrindinis ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matosi kelios didelės programėlės, nukirptos kraštuose.'

@@ -35,7 +35,7 @@ steps:
     kind: read
     text: Parduotuvės svetainėje spustelėjote „Mokėti“, bet niekas neatsidarė.
     compare:
-      - text: Spausti mygtuką vėl ir vėl
+      - text: Spustelėti mygtuką vėl ir vėl
         why: Nepadės. „Chrome“ kaskart užblokuos naują langą, kurį svetainė nori atidaryti.
         good: false
       - text: Pažiūrėti į adreso juostą

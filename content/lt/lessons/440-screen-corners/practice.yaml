@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 440 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Spustelėjote ekrano apačioje dešinėje, ir liko tik tuščias darbalaukis, kaip kairėje paveikslėlio pusėje. Ar langai dingo?
+  - question: Spustelėjote ekrano apačioje dešinėje ir liko tik tuščias darbalaukis, kaip kairėje paveikslėlio pusėje. Ar langai dingo?
     image:
       src: media/shared/corners/seen.svg
       alt: 'Du nešiojamieji kompiuteriai. Kairėje – tuščias darbalaukis, pelės žymeklis pačiame juostos dešiniajame gale. Dešinėje – geltonas užrašų lapelis apatiniame dešiniajame kampe, ten pat ir žymeklis.'

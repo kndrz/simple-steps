@@ -68,4 +68,4 @@ steps:
       src: media/shared/readaloud/chromebook-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje kairėje apibrėžtas klavišas Ctrl. 2 – šalia jo apibrėžtas klavišas Alt. 3 – eile aukščiau apibrėžtas klavišas Z.'
 ---
-Viską skaito balsu telefonas? Tai kitas nustatymas – [kaip išjungti telefono ekrano skaitytuvą](lesson:235-screen-reader-off).
+Viską balsu skaito telefonas? [Išjunkite telefono ekrano skaitytuvą](lesson:235-screen-reader-off).

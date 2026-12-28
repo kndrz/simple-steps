@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 393 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Norite nusiųsti draugei dvylika nuotraukų iš gimtadienio. Kaip greičiausia?
+  - question: Norite nusiųsti draugei dvylika nuotraukų iš gimtadienio. Kaip tai padaryti greičiausiai?
     answers:
       - text: Pažymiu visas ir siunčiu kartu.
         right: true

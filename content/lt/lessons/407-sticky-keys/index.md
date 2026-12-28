@@ -31,7 +31,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Penkis kartus iš eilės paspaudus Shift, iššoka langas. Arba klaviatūra nebespausdina raidžių, kol klavišo ilgai nepalaikote. Tai pagalba tiems, kam sunku vienu metu nuspausti kelis klavišus arba kurių rankos dreba. Jei jums jų nereikia, išjunkite.
+    text: Penkis kartus iš eilės paspaudus Shift, iššoka langas. Arba klaviatūra nebespausdina raidžių, kol klavišo ilgai nepalaikote. Tai pagalba tiems, kam sunku vienu metu nuspausti kelis klavišus arba kurių rankos dreba. Jei jums jos nereikia, išjunkite.
     image:
       src: media/shared/stickykeys/shift-window.svg
       alt: 'Nešiojamasis kompiuteris, ekrano viduryje – langas su dviem mygtukais. Šalia kompiuterio – klavišas Shift su rodykle į viršų ir penki brūkšneliai.'

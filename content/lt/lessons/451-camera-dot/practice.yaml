@@ -29,5 +29,5 @@ check:
         why: Tada ji nebegalės įjungti kameros. Kaip tai padaryti, rodo pamoka apie programėlių leidimus.
       - text: Nieko nedarau – gal praeis.
         why: Programėlė ir toliau galėtų naudoti kamerą. Geriau jai uždrausti.
-      - text: Perkraunu telefoną ir pamirštu.
-        why: Po perkrovimo programėlė vėl galės įjungti kamerą.
+      - text: Paleidžiu telefoną iš naujo ir pamirštu.
+        why: Paleidus telefoną iš naujo, programėlė vėl galės įjungti kamerą.

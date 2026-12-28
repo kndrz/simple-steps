@@ -77,6 +77,6 @@ steps:
     image:
       src: media/shared/colours/filters-iphone.svg
       alt: '„iPhone“ ekranas. Viršuje apibrėžta eilutė su įjungtu jungikliu, žemiau – keturios eilutės.'
-    tip: Spalvos pasikeitė, kai tris kartus paspaudėte šoninį mygtuką? Paspauskite jį tris kartus dar kartą.
+    tip: Spalvos pasikeitė, kai tris kartus paspaudėte šoninį mygtuką? Vėl paspauskite jį tris kartus.
 ---
 Spalvos grįžo, bet ekranas per tamsus? Gal įjungtas [tamsus ekranas](lesson:205-dark-mode) arba reikia jį [pašviesinti](lesson:236-screen-brightness).

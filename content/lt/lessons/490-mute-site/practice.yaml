@@ -10,7 +10,7 @@ check:
         right: true
         why: Toks ženklas rodo, kur groja garsas.
       - text: Uždarau skirtukus po vieną, kol nutils.
-        why: Ilgai, ir uždarysite reikalingus. Ieškokite ženklo.
+        why: Tai ilgai užtruks, be to, uždarysite ir reikalingus. Ieškokite ženklo.
       - text: Kompiuterio garsiakalbiuose.
         why: Garsas sklinda iš skirtuko. Ieškokite ženklo ant jo.
   - question: Naujienų svetainė vis groja reklamas su garsu. Ką darote?

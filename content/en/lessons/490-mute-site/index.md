@@ -11,7 +11,7 @@
 # Pictures: wordless drawings (media/shared/mutesite/).
 id: 490-mute-site
 status: published
-translatedFrom: {lang: lt, source: "3f709a65d4ba", practice: "8398efad8a66"}
+translatedFrom: {lang: lt, source: "d0f88e582bfe", practice: "ac62eff556a5"}
 order: 759
 group: internet
 reviewed: 2026-12-28

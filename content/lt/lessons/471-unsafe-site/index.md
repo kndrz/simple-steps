@@ -28,14 +28,14 @@ platforms: [windows, mac, chromebook]
 short:
   - Raudonas puslapis „Pavojinga svetainė“ – ši svetainė gali pavogti slaptažodžius ar kortelės duomenis.
   - Spustelėkite didelį mygtuką dešinėje – naršyklė grįš atgal. Tada uždarykite skirtuką.
-  - „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespauskite.
+  - „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite.
 steps:
   - title: Kodėl naršyklė sustabdo
     kind: read
     text: „Chrome“ tikrina svetaines. Jei svetainė vagia slaptažodžius ar platina kenkėjiškas programas, vietoj jos parodo įspėjimą.
     compare:
       - text: Ieškoti, kaip vis tiek patekti į svetainę
-        why: Sukčiai būtent to ir nori. Žinutė skubina, kad nespėtumėte pagalvoti.
+        why: Sukčiai būtent to ir nori. Jų žinutės skubina, kad nespėtumėte pagalvoti.
         good: false
       - text: Grįžti atgal ir uždaryti skirtuką
         why: Tinka. Jei reikalas tikras, jį sutvarkysite kitu keliu.
@@ -53,7 +53,7 @@ steps:
     image:
       src: media/shared/unsafesite/back.svg
       alt: 'Tas pats raudonas puslapis. 1 – apačioje dešinėje apibrėžtas baltas mygtukas.'
-    warning: „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespauskite – pati „Google“ to nerekomenduoja.
+    warning: „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite – pati „Google“ to nerekomenduoja.
     tip: Įspėjimas rodomas svetainėje, kuria pasitikite, pavyzdžiui, banko? Neikite toliau. Įveskite jos adresą patys arba paskambinkite tai įstaigai.
 ---
 Naršyklė užblokavo atsisiunčiamą failą? [Taip ir palikite](lesson:452-dangerous-download). Nežinote, ar žinutė tikra? [Štai kaip atpažinti sukčius](lesson:04-scams).

@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/unsafeapp/windows-close.svg
       alt: 'Tas pats mėlynas langas. 1 – apačioje dešinėje apibrėžtas mygtukas baltu kraštu.'
-    tip: Failas liko aplanke „Atsisiuntimai“. Jį galite ištrinti. Pabraukto užrašo nespauskite – jis veda prie mygtuko, kuris programą vis tiek paleidžia.
+    tip: Failas liko aplanke „Atsisiuntimai“. Jį galite ištrinti. Pabraukto užrašo nespustelėkite – jis veda prie mygtuko, kuris programą vis tiek paleidžia.
   - title: Išmeskite programą
     kind: do
     away: true

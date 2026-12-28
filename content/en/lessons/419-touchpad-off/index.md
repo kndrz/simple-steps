@@ -12,7 +12,7 @@
 id: 419-touchpad-off
 status: published
 unverified: "the touchpad key differs from maker to maker; the name of the Windows switch wasn't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "230b0338130f", practice: "8b8aa9a7027d"}
+translatedFrom: {lang: lt, source: "b1baf1f149e1", practice: "e115768a9478"}
 order: 688
 group: device
 reviewed: 2026-12-28

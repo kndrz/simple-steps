@@ -14,7 +14,7 @@
 id: 452-dangerous-download
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "849aee914bbd", practice: "dfb83742f434"}
+translatedFrom: {lang: lt, source: "fc0e456f416e", practice: "dfb83742f434"}
 order: 721
 group: safe
 reviewed: 2026-12-28

@@ -26,7 +26,7 @@ check:
     answers:
       - text: „Kalendoriai“ › informacijos mygtukas.
         right: true
-        why: Jis prie kiekvieno kalendoriaus, o atsisakyti prenumeratos galima jo apačioje.
+        why: Jis yra prie kiekvieno kalendoriaus. „Atsisakyti prenumeratos“ rasite atsidariusio lango apačioje.
       - text: Nustatymuose, prie ekrano šviesumo.
         why: Ten keičiamas ekranas, ne kalendoriai.
       - text: Paspaudus įvykio nuorodą.

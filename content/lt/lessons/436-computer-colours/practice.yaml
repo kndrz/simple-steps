@@ -10,7 +10,7 @@ check:
         right: true
         why: Ji nudažo ekraną juodai, o raides ryškiomis spalvomis. Ją galima išjungti.
       - text: Sugedo vaizdo plokštė.
-        why: Ekranas sveikas – tai tik nustatymas.
+        why: Kompiuteris sveikas – tai tik nustatymas.
       - text: Kompiuteris užsikrėtė virusu.
         why: Virusas taip ekrano nenudažo – įsijungė spalvų nustatymas.
   - question: Rašant laišką, „Windows“ ekranas pajuodo, o raidės tapo geltonos. Kokius klavišus spaudžiate?

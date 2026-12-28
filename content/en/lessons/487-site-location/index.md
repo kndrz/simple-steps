@@ -13,7 +13,7 @@
 id: 487-site-location
 status: published
 unverified: "the question and the site panel are drawn from Chromium's strings, not from a screenshot"
-translatedFrom: {lang: lt, source: "91740a5e14a6", practice: "b75242563703"}
+translatedFrom: {lang: lt, source: "91740a5e14a6", practice: "f3a3f6a87fe2"}
 order: 756
 group: safe
 reviewed: 2026-12-28

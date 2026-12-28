@@ -22,7 +22,7 @@ check:
         why: Penktadalio įkrovos ilgai dienai dažniausiai neužtenka.
       - text: Laukiu, kol telefonas išsijungs pats.
         why: Išsijungęs kelyje telefonas neleis nei paskambinti, nei rasti kelio.
-  - question: „iPhone“ norite matyti procentus. Kur ieškote jungiklio?
+  - question: „iPhone“ telefone norite matyti procentus. Kur ieškote jungiklio?
     answers:
       - text: „Nustatymai“ › „Akumuliatorius“.
         right: true

@@ -78,6 +78,6 @@ steps:
       src: media/shared/corners/mac-corners.svg
       alt: 'Langas su mažu ekrano paveikslėliu viduryje ir keturiais meniu aplink jį. 1 – apibrėžtas apatinis dešinysis meniu su brūkšniu. 2 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
       marked: [Done]
-    tip: Naujame „Mac“ apatinis dešinysis kampas iš karto atidaro užrašų lapelį. Kampą norite palikti? Jo meniu pasirinkite kitą veiksmą.
+    tip: Naujame „Mac“ kompiuteryje apatinis dešinysis kampas iš karto atidaro užrašų lapelį. Kampą norite palikti? Jo meniu pasirinkite kitą veiksmą.
 ---
 Dingo apatinė juosta su programomis? [Taip ją grąžinsite](lesson:426-taskbar-gone).

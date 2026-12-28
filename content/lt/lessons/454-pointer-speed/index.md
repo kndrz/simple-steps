@@ -72,7 +72,7 @@ steps:
       src: media/shared/pointerspeed/chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta sąrašo eilutė. 2 – dešinėje apibrėžta eilutė su slankikliu.'
       marked: [Įrenginys, Pelės greitis]
-    tip: Jutiklinio pulto greitį rasite „Jutiklinė dalis“ puslapyje – tai slankiklis „Jutiklinės dalies greitis“.
+    tip: Jutiklinio pulto greitį rasite puslapyje „Jutiklinė dalis“ – tai slankiklis „Jutiklinės dalies greitis“.
   - title: Išbandykite
     kind: do
     away: true

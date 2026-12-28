@@ -2,14 +2,14 @@
 # Kompiuterio pamoka: savo nuotrauka (šeimos, kelionės) kompiuterio ekrano fone. 204 pamokos (telefonas) dvynė.
 #   Ne mokinio tekstas.
 # Kodėl ši pamoka: dažnas noras pirmą kartą prisėdus prie kompiuterio; kartu išmokstama rasti failą ir spustelėti
-#   dešiniuoju pelės klavišu. Kaimynės: 204 (telefonas), 53 (atsisiųstas failas).
+#   dešiniuoju pelės mygtuku. Kaimynės: 204 (telefonas), 53 (atsisiųstas failas).
 # Faktai (skaityta 2026-12-28):
-# - „Windows“ („Microsoft“ pagalba lt-LT „Darbalaukio fono keitimas sistemoje „Windows““): dešiniuoju pelės klavišu
+# - „Windows“ („Microsoft“ pagalba lt-LT „Darbalaukio fono keitimas sistemoje „Windows““): dešiniuoju pelės mygtuku
 #   spustelėjus paveikslėlio failą – „Nustatyti kaip darbalaukio foną“; arba „Personalizavimas“ › „Fonas“ ›
 #   „Paveikslėlis“ › „Naršyti“. Failų lango atidarymas – kaip 53 pamokoje.
 # - „Mac“ („macOS“ vadovas mchlp3013): „Finder“ lange spustelėjus vaizdą laikant „Control“ – „Set Desktop Picture“;
 #   arba „System Settings“ › „Wallpaper“ › „Add Photo“. „macOS“ lietuviškai neišversta.
-# - „Chromebook“ („Chromebook“ pagalba 1251809, lietuviškai): dešiniuoju pelės klavišu spustelėti darbalaukį ›
+# - „Chromebook“ („Chromebook“ pagalba 1251809, lietuviškai): dešiniuoju pelės mygtuku spustelėti darbalaukį ›
 #   „Nustatyti ekrano foną ir stilių“ › „Ekrano fonas“ › „Mano vaizdai“ (arba „Google nuotraukos“) › pasirinkti vaizdą.
 # Paveikslėliai – piešiniai be žodžių (media/shared/deskphoto/).
 id: 464-desktop-photo
@@ -29,9 +29,9 @@ skills: {desktop-photo: Įsidėti savo nuotrauką į kompiuterio ekrano foną}
 platforms: [windows, mac, chromebook]
 short:
   - Nuotrauka turi būti kompiuteryje, pavyzdžiui, atsisiųsta iš laiško į aplanką „Atsisiuntimai“.
-  - „Windows“ – dešiniuoju pelės klavišu spustelėkite nuotrauką ir pasirinkite **Nustatyti kaip darbalaukio foną**.
+  - „Windows“ – dešiniuoju pelės mygtuku spustelėkite nuotrauką ir pasirinkite **Nustatyti kaip darbalaukio foną**.
   - „Mac“ – laikydami nuspaustą „Control“ spustelėkite nuotrauką ir pasirinkite ekrano foną (**Set Desktop Picture**).
-  - „Chromebook“ – dešiniuoju pelės klavišu spustelėkite ekraną › „Nustatyti ekrano foną ir stilių“ › „Ekrano fonas“ › „Mano vaizdai“.
+  - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite ekraną › „Nustatyti ekrano foną ir stilių“ › „Ekrano fonas“ › „Mano vaizdai“.
 steps:
   - title: Raskite nuotrauką
     kind: do
@@ -47,7 +47,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Dešiniuoju pelės klavišu spustelėkite nuotrauką. Meniu spustelėkite **Nustatyti kaip darbalaukio foną** (1).
+    text: Dešiniuoju pelės mygtuku spustelėkite nuotrauką. Meniu spustelėkite **Nustatyti kaip darbalaukio foną** (1).
     image:
       src: media/shared/deskphoto/windows-set.svg
       alt: 'Tas pats failų langas. Ant antros nuotraukos – pelės žymeklis, šalia atidarytas meniu. 1 – apibrėžta ketvirta meniu eilutė.'
@@ -75,7 +75,7 @@ steps:
     kind: do
     away: true
     only: [chromebook]
-    text: Dešiniuoju pelės klavišu spustelėkite tuščią ekrano vietą. Meniu spustelėkite **Nustatyti ekrano foną ir stilių** (1).
+    text: Dešiniuoju pelės mygtuku spustelėkite tuščią ekrano vietą. Meniu spustelėkite **Nustatyti ekrano foną ir stilių** (1).
     image:
       src: media/shared/deskphoto/chromebook-menu.svg
       alt: 'Nešiojamojo kompiuterio ekranas be langų. Prie pelės žymeklio atidarytas meniu iš trijų eilučių. 1 – apibrėžta trečia.'

@@ -18,15 +18,15 @@ check:
       - text: Darbalaukio meniu, skiltyje „Rodyti“.
         right: true
         why: Spustelėkite tuščią darbalaukio vietą dešiniuoju pelės mygtuku.
-      - text: Šiukšlinėje, tarp ištrintų failų.
-        why: Piktogramos neištrintos, todėl šiukšlinėje jų nėra.
+      - text: Šiukšliadėžėje, tarp ištrintų failų.
+        why: Piktogramos neištrintos, todėl šiukšliadėžėje jų nėra.
       - text: Naršyklės nustatymuose.
         why: Naršyklė darbalaukio nevaldo.
   - question: Darbalaukyje visos piktogramos yra, trūksta tik vieno failo. Kur pirmiausia ieškote?
     answers:
-      - text: Šiukšlinėje.
+      - text: Šiukšliadėžėje.
         right: true
-        why: Gal failas ištrintas – iš šiukšlinės jį grąžinsite.
+        why: Gal failas ištrintas – iš šiukšliadėžės jį grąžinsite.
       - text: Darbalaukio meniu.
         why: Meniu slepia visas piktogramas iš karto, ne vieną.
       - text: Užduočių juostoje.

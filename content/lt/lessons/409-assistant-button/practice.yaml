@@ -30,4 +30,4 @@ check:
       - text: Užklijuoju telefono mikrofoną.
         why: Tada jūsų negirdės ir skambinant.
       - text: Išjungiu šoninio mygtuko jungiklį.
-        why: Jis valdo tik mygtuką – vardu „Siri“ vis tiek atsilieps.
+        why: Jis valdo tik mygtuką – į vardą „Siri“ vis tiek atsilieps.

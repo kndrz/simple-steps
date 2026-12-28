@@ -26,7 +26,7 @@ check:
     answers:
       - text: Pasikeitė puslapio dydis.
         right: true
-        why: Tai naršyklės nustatymas – įprastą dydį grąžins Ctrl ir nulis („Mac“ – Cmd ir nulis).
+        why: Tai naršyklės nustatymas – įprastą dydį grąžins Ctrl ir nulis („Mac“ – Command ir nulis).
       - text: Įsijungė ekrano didinimas.
         why: Didinimas padidintų visą ekraną, ne vieną svetainę.
       - text: Svetainė sugedo.

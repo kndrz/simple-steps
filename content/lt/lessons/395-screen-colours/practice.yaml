@@ -8,8 +8,8 @@ check:
         why: Telefonas nesugedo – įsijungė nustatymas, kurį galima išjungti.
       - text: Nešu telefoną į taisyklą.
         why: Nereikia – spalvas grąžinsite patys, nustatymuose.
-      - text: Perkraunu telefoną kelis kartus.
-        why: Nustatymas liks įjungtas ir po perkrovimo.
+      - text: Kelis kartus paleidžiu telefoną iš naujo.
+        why: Nustatymas liks įjungtas ir paleidus telefoną iš naujo.
   - question: Ekranas atrodo taip, kaip dešiniajame telefone. Kurio nustatymo ieškote?
     image:
       src: media/shared/colours/grey-negative.svg
@@ -24,7 +24,7 @@ check:
         why: Garsas su ekrano spalvomis nesusijęs.
   - question: „iPhone“ ekranas tapo pilkas, kai tris kartus paspaudėte šoninį mygtuką. Ką darote?
     answers:
-      - text: Paspaudžiu jį tris kartus dar kartą.
+      - text: Vėl paspaudžiu jį tris kartus.
         right: true
         why: Tas pats paspaudimas nustatymą išjungia.
       - text: Laukiu, kol praeis.

@@ -46,7 +46,7 @@ steps:
       src: media/shared/batterypct/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – kitame ekrane, po dideliu žaliu akumuliatoriumi, apibrėžta eilutė su išjungtu jungikliu.'
       marked: [Akumuliatorius, Akumuliatoriaus energijos lygis procentais]
-    tip: „Samsung“ telefone tokio jungiklio ieškokite skiltyje „Akumuliatorius“ arba „Įrenginio priežiūra“. Naujausiuose „Samsung“ procentai rodomi iš karto.
+    tip: „Samsung“ telefone tokio jungiklio ieškokite skiltyje „Akumuliatorius“ arba „Įrenginio priežiūra“. Naujausiuose „Samsung“ telefonuose procentai rodomi iš karto.
   - title: Įjunkite procentus
     kind: do
     away: true

@@ -5,8 +5,8 @@ check:
     answers:
       - text: Įkeliu puslapį iš naujo.
         right: true
-        why: Puslapis atsisiųs dar kartą – su šiandienos prognoze.
-      - text: Perkraunu kompiuterį.
+        why: Puslapis įsikels dar kartą – su šiandienos prognoze.
+      - text: Paleidžiu kompiuterį iš naujo.
         why: Galima, bet užtenka įkelti puslapį iš naujo.
       - text: Ieškau kitos svetainės.
         why: Nereikia – ši svetainė veikia, tik puslapis senas.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Puslapis įsikels iš naujo.
         right: true
-        why: Jis atsisiųs dar kartą, dažnai jau visas.
+        why: Jis įsikels dar kartą, dažnai jau visas.
       - text: Atsidarys ankstesnis puslapis.
         why: Ne – tam skirta rodyklė į kairę.
       - text: Puslapis užsidarys.

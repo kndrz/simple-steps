@@ -20,8 +20,8 @@ check:
         why: Sparčiuosiuose nustatymuose paspauskite mėlyną plytelę su mėnuliu.
       - text: Kontaktų sąraše, prie savo vardo.
         why: Kontaktuose saugomi numeriai, o ne telefono garso režimai.
-      - text: Fotoaparato programėlės nustatymuose.
-        why: Fotoaparatas su skambučių garsu nesusijęs.
+      - text: Kameros programėlės nustatymuose.
+        why: Kamera su skambučių garsu nesusijusi.
   - question: Išjungėte mėnulį, bet norite, kad naktį telefonas vėl tylėtų. Ką darote?
     answers:
       - text: Nustatau, kad tyla įsijungtų pati tam tikromis valandomis.

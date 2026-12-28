@@ -18,8 +18,8 @@ check:
       - text: Laikau Fn ir spaudžiu jį dar kartą.
         right: true
         why: Kai kuriuose kompiuteriuose viršutinės eilės klavišai veikia tik kartu su Fn.
-      - text: Perkraunu kompiuterį dešimt kartų.
-        why: Perkrovimas pulto neįjungs, jei jis išjungtas.
+      - text: Dešimt kartų paleidžiu kompiuterį iš naujo.
+        why: Paleidus kompiuterį iš naujo, išjungtas pultas neįsijungs.
       - text: Spaudžiu tą klavišą be perstojo.
         why: Kiekvienas paspaudimas pultą įjungia arba išjungia, todėl taip tik sumaišysite.
   - question: Pultas veikia, bet vos prijungus pelę išsijungia. Kur tai pakeisite?
@@ -30,4 +30,4 @@ check:
       - text: Naršyklės nustatymuose.
         why: Naršyklė pulto nevaldo – tai „Windows“ parametrai.
       - text: Niekur – taip turi būti.
-        why: Galima pakeisti – „Jutiklinė dalis“ skiltyje.
+        why: Galima pakeisti – skiltyje „Jutiklinė dalis“.

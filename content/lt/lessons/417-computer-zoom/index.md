@@ -56,7 +56,7 @@ steps:
     image:
       src: media/shared/pczoom/mac-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su ženklu ⌥. 2 – šalia jo apibrėžtas klavišas su ženklu ⌘. 3 – skaičių eilėje apibrėžtas klavišas 8.'
-    tip: Niekas nepasikeitė? Laikykite Control ir slinkite dviem pirštais jutikliniu pultu ar pelės ratuku – ta kryptimi, kuria vaizdas mažėja.
+    tip: Niekas nepasikeitė? Laikykite Control ir slinkite dviem pirštais per jutiklinį pultą arba sukite pelės ratuką – ta kryptimi, kuria vaizdas mažėja.
   - title: Išjunkite klavišais
     kind: do
     away: true
@@ -67,4 +67,4 @@ steps:
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas Ctrl. 2 – kairiajame krašte apibrėžtas klavišas su didinamuoju stiklu. 3 – apibrėžtas klavišas M.'
     tip: Padidinta tik viršutinė ekrano dalis? Tada spauskite Ctrl, paieškos klavišą ir D.
 ---
-Padidėjo tik svetainė, o užduočių juosta tokia pati? Tai puslapio dydis – [kaip jį grąžinti](lesson:94-zoom-page). Priartėjo telefono ekranas? [Tai kitas nustatymas](lesson:408-screen-zoom).
+Padidėjo tik svetainė, o užduočių juosta tokia pati? Tai puslapio dydis – [kaip jį grąžinti](lesson:94-zoom-page). Priartėjo telefono ekranas? [Grąžinkite įprastą dydį](lesson:408-screen-zoom).

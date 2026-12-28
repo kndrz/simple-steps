@@ -36,7 +36,7 @@ short:
 steps:
   - title: Nuotrauka žino, kur ją darėte
     kind: read
-    text: Vietos nuotraukoje nematyti – ji įrašyta pačiame faile. Jums tai patogu, nes nuotraukas rasite žemėlapyje. Bet ją gali pamatyti ir gavėjas, o namuose daryta nuotrauka parodo jūsų adresą.
+    text: Vietos nuotraukoje nematyti – ji įrašyta pačiame faile. Jums tai patogu, nes nuotraukas rasite žemėlapyje. Bet vietą gali pamatyti ir gavėjas, o namuose daryta nuotrauka parodo jūsų adresą.
     image:
       src: media/shared/photoloc/photo-map.svg
       alt: 'Du telefonai. Kairėje – atidaryta nuotrauka su kėde ir langu. Rodyklė veda į dešinįjį: po ta pačia nuotrauka – žemėlapis su raudona žyma.'

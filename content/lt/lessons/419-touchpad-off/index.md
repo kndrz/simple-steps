@@ -51,6 +51,6 @@ steps:
       src: media/shared/touchpadoff/settings.svg
       alt: 'Nešiojamasis kompiuteris su parametrais. 1 – kairiajame sąraše apibrėžta eilutė su kompiuterio ženklu. 2 – dešinėje apibrėžta viršutinė eilutė su rankos ženklu ir išjungtu jungikliu.'
       marked: [Bluetooth ir įrenginiai]
-    tip: Turite USB pelę? Prijunkite ją – ji veiks iš karto. Neturite? Tarp eilučių judėkite Tab ir rodyklių klavišais, atidarykite Enter, o jungiklį perjunkite tarpo klavišu.
+    tip: Turite USB pelę? Prijunkite ją – ji veiks iš karto. Neturite? Tarp eilučių judėkite Tab ir rodyklių klavišais, atidarykite klavišu Enter, o jungiklį perjunkite tarpo klavišu.
 ---
-Pultas išsijungia tik prijungus pelę? Toje pačioje „Jutiklinė dalis“ skiltyje, po jungikliu, pažymėkite langelį, kuris palieka pultą įjungtą ir su pele. Pelę ir jutiklinį pultą valdyti dar nedrąsu? [Pradėkite nuo pagrindų](lesson:169-mouse-touchpad).
+Pultas išsijungia tik prijungus pelę? Toje pačioje skiltyje „Jutiklinė dalis“, po jungikliu, pažymėkite langelį, kuris palieka pultą įjungtą ir su pele. Pelę ir jutiklinį pultą valdyti dar nedrąsu? [Pradėkite nuo pagrindų](lesson:169-mouse-touchpad).

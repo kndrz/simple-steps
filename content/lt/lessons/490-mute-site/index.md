@@ -43,7 +43,7 @@ steps:
       src: media/shared/mutesite/menu.svg
       alt: 'Kompiuteryje – naršyklė su skirtuko meniu. 1 – apibrėžtas skirtukas su garsiakalbio ženklu. 2 – meniu viduryje apibrėžta eilutė.'
       marked: [Nutildyti svetainės garsą]
-    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
+    tip: Dirbate su jutikliniu pultu? Vietoj dešiniojo mygtuko spustelėkite pultą dviem pirštais vienu metu.
   - title: Įjunkite garsą atgal
     kind: do
     away: browser

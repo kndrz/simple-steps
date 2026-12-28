@@ -13,7 +13,7 @@
 id: 407-sticky-keys
 status: published
 unverified: "the window's buttons and the switch names follow Microsoft Support and weren't checked on a real screen"
-translatedFrom: {lang: lt, source: "4aaddea75611", practice: "d0677593b22e"}
+translatedFrom: {lang: lt, source: "d2a33a5fee34", practice: "d0677593b22e"}
 order: 676
 group: device
 reviewed: 2026-12-28

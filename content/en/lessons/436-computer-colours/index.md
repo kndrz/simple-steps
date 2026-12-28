@@ -18,7 +18,7 @@
 id: 436-computer-colours
 status: published
 unverified: "the Mac and Chromebook settings screens are drawn from the help pages; the order of their lines may differ on a real screen"
-translatedFrom: {lang: lt, source: "0dac49e2c6cb", practice: "fabf785aeb02"}
+translatedFrom: {lang: lt, source: "0dac49e2c6cb", practice: "f3864645670e"}
 order: 705
 group: device
 reviewed: 2026-12-28

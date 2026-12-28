@@ -16,7 +16,7 @@
 id: 391-photo-location
 status: published
 unverified: "where the camera settings are differs from phone to phone; the iPhone lines “Camera” and “Never” are drawn from the guide"
-translatedFrom: {lang: lt, source: "60eafe2ff856", practice: "33a598f6d243"}
+translatedFrom: {lang: lt, source: "c36dcddbe655", practice: "33a598f6d243"}
 order: 660
 group: safe
 reviewed: 2026-12-28

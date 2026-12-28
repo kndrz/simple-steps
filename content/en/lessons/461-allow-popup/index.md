@@ -12,7 +12,7 @@
 id: 461-allow-popup
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "4ad9e5018d83", practice: "8479589d34b6"}
+translatedFrom: {lang: lt, source: "412f835ced83", practice: "8479589d34b6"}
 order: 730
 group: internet
 reviewed: 2026-12-28
