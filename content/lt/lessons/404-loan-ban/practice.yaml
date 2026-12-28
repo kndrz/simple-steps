@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 404 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Esate sąraše. Sukčiai, turintys jūsų duomenis, bando paimti greitąjį kreditą. Kas nutiks?
+    answers:
+      - text: Paskolą jie gaus, bet ją grąžins bankas.
+        why: Ne. Kreditorius paskolos išvis neduos.
+      - text: Kreditorius patikrins sąrašą ir paskolos neduos.
+        right: true
+        why: Teisingai. Tam sąrašas ir skirtas.
+      - text: Jums paskambins ir paklaus leidimo.
+        why: Ne. Kreditorius tiesiog paskolos neduos.
+  - question: Esate sąraše, o dabar norite pirkti skalbimo mašiną išsimokėtinai. Ką darote?
+    answers:
+      - text: Perku – sąrašas tam netrukdo.
+        why: Trukdo. Pirkimas išsimokėtinai – taip pat paskola.
+      - text: Prašau draugo pasirašyti už mane.
+        why: Nereikia. Užtenka išsibraukti iš sąrašo.
+      - text: Išsibraukiu iš sąrašo tuo pačiu būdu.
+        right: true
+        why: Teisingai. Kol esate sąraše, paskolos negausite.
+  - question: Kada verta įsirašyti į sąrašą?
+    answers:
+      - text: Kai paskolų imti neketinate.
+        right: true
+        why: Teisingai. Prireikus paskolos, išsibrauksite.
+      - text: Tik kai paskola jūsų vardu jau paimta.
+        why: Geriau anksčiau – sąrašas apsaugo iš anksto.
+      - text: Kai norite gauti paskolą greičiau.
+        why: Ne. Kol esate sąraše, paskolos negausite.

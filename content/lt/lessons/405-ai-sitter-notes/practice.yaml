@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 405 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: DI atmintinėje parašė „šerti tris kartus per dieną“, o jūsų katė ėda du kartus. Ką darote?
+    answers:
+      - text: Palieku – katė nesupyks.
+        why: Ne. Katė gaus per daug ėdalo.
+      - text: Pataisau atmintinę.
+        right: true
+        why: Teisingai. Atmintinėje turi būti parašyta, kiek kartų katė ėda iš tikrųjų.
+      - text: Ištrinu visą atmintinę.
+        why: Nereikia. Užtenka pataisyti vieną eilutę.
+  - question: Ko geriau DI nerašyti?
+    answers:
+      - text: Kada šerti katę.
+        why: Tai rašyti galite – tam atmintinė ir skirta.
+      - text: Kada laistyti gėles.
+        why: Tai rašyti galite – kitaip gėlės nudžius.
+      - text: Durų kodo.
+        right: true
+        why: Teisingai. Kodą pasakykite kaimynui patys.
+  - question: Kur geriausia palikti atmintinę?
+    answers:
+      - text: Ant šaldytuvo, o kopiją nusiunčiu žinute.
+        right: true
+        why: Teisingai. Atmintinė visada bus šalia.
+      - text: Palieku DI pokalbyje – ten viskas yra.
+        why: Ne. Kaimynas to pokalbio nematys.
+      - text: Niekur – viską kaimynui pasakau žodžiu.
+        why: Smulkmenos greitai pasimirš. Geriau užrašyti.
