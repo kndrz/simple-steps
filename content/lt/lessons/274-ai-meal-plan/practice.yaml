@@ -27,4 +27,4 @@ check:
       - text: Perrašau sąrašą ranka abėcėlės tvarka.
         why: Abėcėlė parduotuvėje nepadės – prekės išdėliotos skyriais. Paprašykite DI suskirstyti.
       - text: Imu tai, ką pamatau, o sąrašą skaitau namie.
-        why: Taip lengva ką nors pamiršti. Paprašykite DI suskirstyti pagal skyrius.
+        why: Be sąrašo lengva ką nors pamiršti. Paprašykite DI suskirstyti jį pagal skyrius.

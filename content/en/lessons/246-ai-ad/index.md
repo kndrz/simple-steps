@@ -11,7 +11,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 515
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "288556757f03", practice: "6db0049cf363"}
+translatedFrom: {lang: lt, source: "288556757f03", practice: "08f4aff9f3d6"}
 title: AI writes an ad for your services
 summary: Offering a service but not sure how to word the ad? Tell the AI what you do, where, when and for how much, and it puts together a short text.
 minutes: 5

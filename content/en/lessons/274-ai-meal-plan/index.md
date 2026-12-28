@@ -14,7 +14,7 @@ unverified: "Nobody has sent ChatGPT this request: how the AI groups the list ha
 order: 543
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "43ce4134ff67", practice: "9f3bd07b2f10"}
+translatedFrom: {lang: lt, source: "43ce4134ff67", practice: "73b753b3058a"}
 title: What's for dinner this week? AI will plan the meals and a shopping list
 summary: Tired of deciding what to cook every day? AI will plan the week's dinners and make one shopping list.
 minutes: 5

@@ -14,7 +14,7 @@
 id: 297-group-poll
 status: published
 unverified: "the WhatsApp word Poll not seen on a real phone; the steps come from the WhatsApp blog and articles"
-translatedFrom: {lang: lt, source: "31f92429b2d6", practice: "1b75fd11a827"}
+translatedFrom: {lang: lt, source: "31f92429b2d6", practice: "b5174c0f5a0b"}
 order: 566
 group: talk
 reviewed: 2026-12-27

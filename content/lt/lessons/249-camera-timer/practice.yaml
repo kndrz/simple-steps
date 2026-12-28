@@ -9,7 +9,7 @@ check:
         right: true
         why: Telefonas palauks 10 sekundžių, ir spėsite atsistoti prie kitų.
       - text: Laikau telefoną už nugaros ir spaudžiu.
-        why: Taip nematysite, kas pateks į kadrą.
+        why: Už nugaros nematysite, kas pateks į kadrą.
   - question: Paspaudėte apvalų mygtuką, o ekrane bėga skaičiai. Kas vyksta?
     image:
       src: media/shared/timer/timer-shutter.svg
