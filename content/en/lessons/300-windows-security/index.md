@@ -17,7 +17,7 @@
 id: 300-windows-security
 status: published
 unverified: "the Windows words Windows Security, Virus & threat protection and Quick scan, and the Chromebook key Check for updates, come from Microsoft's and Google's help, not seen on a real screen"
-translatedFrom: {lang: lt, source: "300553a65d76", practice: "6377c140796f"}
+translatedFrom: {lang: lt, source: "300553a65d76", practice: "77330b7bbc52"}
 order: 569
 group: device
 reviewed: 2026-12-27

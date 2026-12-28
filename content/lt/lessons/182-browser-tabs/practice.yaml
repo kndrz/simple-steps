@@ -12,7 +12,7 @@ check:
         why: Nereikia. Naujas skirtukas atsidaro per sekundę.
   - question: Viršuje – trys skirtukai, o jums reikia pirmojo. Ką darote?
     answers:
-      - text: Spustelėju pirmąjį skirtuką.
+      - text: Spusteliu pirmąjį skirtuką.
         right: true
         why: Spustelėtas skirtukas iškart parodo savo puslapį.
       - text: Uždarau kitus du.

@@ -16,7 +16,7 @@
 id: 290-make-zip
 status: published
 unverified: "the Windows menu lines Show more options, Send to and Compressed (zipped) folder come from Microsoft's help, not seen on a real screen"
-translatedFrom: {lang: lt, source: "e1b3e73c3751", practice: "dbc868e587ef"}
+translatedFrom: {lang: lt, source: "e1b3e73c3751", practice: "4e762060584f"}
 order: 559
 group: device
 reviewed: 2026-12-27

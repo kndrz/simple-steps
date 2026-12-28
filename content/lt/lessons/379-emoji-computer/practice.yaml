@@ -24,7 +24,7 @@ check:
       src: media/shared/emojipc/panel-windows.svg
       alt: 'Kompiuterio ekrane rašomas laiškas. Šalia teksto – langas su paieškos laukeliu ir šypsenėlių bei širdelių eilėmis.'
     answers:
-      - text: Spustelėju ją.
+      - text: Spusteliu ją.
         right: true
         why: Šypsenėlė atsiras ten, kur mirksi brūkšnelis.
       - text: Nukopijuoju ir įklijuoju.

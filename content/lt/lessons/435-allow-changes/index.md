@@ -49,10 +49,10 @@ steps:
     text: |
       Nieko nediegiate, o ekranas staiga patamsėja ir „Windows“ klausia leidimo nežinomai programai. Ką darote?
     compare:
-      - text: Spustelėju „Taip“, kad langas dingtų
+      - text: Spusteliu „Taip“, kad langas dingtų
         why: Ne. Šitaip galite įsileisti kenkėjišką programą.
         good: false
-      - text: Spustelėju „Ne“
+      - text: Spusteliu „Ne“
         why: Tinka. Neleiskite to, ko nepaleidote patys.
         good: true
   - title: Perskaitykite ir atsakykite

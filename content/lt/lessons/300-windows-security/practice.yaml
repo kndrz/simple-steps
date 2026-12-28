@@ -6,7 +6,7 @@ check:
       src: media/shared/winsec/tiles.svg
       alt: '„Windows“ saugos langas su šešiomis plytelėmis. Penkios – su žalia varnele, viena – su raudonu kryžiuku ir mėlynu mygtuku.'
     answers:
-      - text: Spustelėju mygtuką po ja.
+      - text: Spusteliu mygtuką po ja.
         right: true
         why: Raudonas kryžiukas – kažkas išjungta. Mygtukas tai įjungs.
       - text: Nieko – kitos plytelės žalios.

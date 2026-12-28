@@ -25,6 +25,6 @@ check:
         why: Ne. Užtenka pirma spustelėti vaizdą.
       - text: Įsidiegiu kitą naršyklę.
         why: Ne. Bet kurioje naršyklėje pirma reikia spustelėti vaizdą.
-      - text: Pirma spustelėju vaizdą.
+      - text: Pirma spusteliu vaizdą.
         right: true
         why: Teisingai. Klavišai veikia, kai vaizdas spustelėtas.

@@ -3,7 +3,7 @@
 check:
   - question: Paieškoje pirma eilutė su žyme „Remiama“ siūlo atsisiųsti jums reikalingą programą. Ką darote?
     answers:
-      - text: Spustelėju ją – juk ji pirma.
+      - text: Spusteliu ją – juk ji pirma.
         why: Tai reklama. Ji gali vesti į netikrą svetainę.
       - text: Programos ieškau kompiuterio parduotuvėje.
         right: true

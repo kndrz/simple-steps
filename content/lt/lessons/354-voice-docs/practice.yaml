@@ -5,7 +5,7 @@ check:
     answers:
       - text: Kalbu garsiau ir greičiau.
         why: Ne. Pirmiausia reikia įjungti mikrofoną.
-      - text: Spustelėju mikrofoną, kad taptų raudonas.
+      - text: Spusteliu mikrofoną, kad taptų raudonas.
         right: true
         why: Teisingai. Tekstas rašomas tik tada, kai mikrofonas raudonas.
       - text: Uždarau dokumentą ir atidarau naują.

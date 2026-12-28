@@ -67,7 +67,7 @@ check:
     answers:
       - text: Viską ištrinu ir rašau iš naujo.
         why: Nereikia. Užtenka pataisyti vieną žodį.
-      - text: Spustelėju už žodžio ir trinu.
+      - text: Spusteliu už žodžio ir trinu.
         right: true
         why: Backspace („Mac“ – delete) ištrina raidę prieš brūkšnelį. Tada parašote žodį iš naujo.
       - text: Paspaudžiu Enter ir siunčiu taip.

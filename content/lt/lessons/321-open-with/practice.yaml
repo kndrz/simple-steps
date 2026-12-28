@@ -26,5 +26,5 @@ check:
       - text: Įsidiegiu ją iš gamintojo svetainės ar programų parduotuvės.
         right: true
         why: Teisingai. Paskui ją galėsite pasirinkti sąraše.
-      - text: Spustelėju bet kurią programą iš sąrašo.
+      - text: Spusteliu bet kurią programą iš sąrašo.
         why: Failas gali atsidaryti keistai arba visai neatsidaryti.

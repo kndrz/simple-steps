@@ -15,7 +15,7 @@ check:
     answers:
       - text: Ieškau jos tarp nuotraukų ir pridedu iš ten.
         why: Ieškoti nereikia – kompiuteris ją jau įsiminė. Spustelėkite laukelį ir įklijuokite.
-      - text: Spustelėju laukelį ir įklijuoju (Ctrl ir V, „Mac“ – Cmd ir V).
+      - text: Spusteliu laukelį ir įklijuoju (Ctrl ir V, „Mac“ – Cmd ir V).
         right: true
         why: Kompiuteris kopiją įsimena, kol nukopijuosite ką nors kita. Įklijuota ji atsiras laukelyje.
       - text: Aprašau ją žodžiais, nes į pokalbį dedamas tik tekstas.
