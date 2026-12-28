@@ -29,7 +29,7 @@ steps:
   - title: Ko reikės
     kind: read
     text: |
-      Skrydžio numeris – dvi raidės ir keli skaitmenys, pavyzdžiui, AB 1234. Jis yra bilieto patvirtinime (1), todėl paklauskite jo to, kas skrenda.
+      Skrydžio numeris – dvi raidės ir keli skaitmenys, pavyzdžiui, AB 1234. Jis yra bilieto patvirtinime (1), todėl paklauskite to, kas skrenda.
     image:
       src: media/shared/flight/ticket.svg
       alt: 'Bilieto patvirtinimas. 1 – apibrėžta eilutė su lėktuvo ženklu. Po ja – data ir laikas.'

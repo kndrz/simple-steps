@@ -10,7 +10,7 @@ check:
         why: Ne. Vieta lėktuve skrydžio laiko neparodys.
       - text: Kokios spalvos lėktuvas.
         why: Ne. Oro uosto sąraše skrydžiai surašyti pagal numerius.
-  - question: Paieškoje pirmas rezultatas – reklama, žadanti skrydžių būseną. Ką atidarote?
+  - question: Paieškoje pirmas rezultatas – reklama, žadanti parodyti skrydžių būseną. Ką atidarote?
     answers:
       - text: Reklamą – ji pirmoji.
         why: Ne. Reklamos dažnai veda į bilietų pardavėjų svetaines.

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 351 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Įrašas sako: „Norėdami kalbėti su konsultantu, spauskite 0.“ Ką darote?'
+  - question: 'Įraše sakoma: „Norėdami kalbėti su konsultantu, spauskite 0.“ Ką darote?'
     answers:
       - text: Paspaudžiu raudoną mygtuką.
         why: Ne. Raudonas mygtukas skambutį baigia.
@@ -19,7 +19,7 @@ check:
       - text: Atitraukiu telefoną nuo ausies.
         right: true
         why: Teisingai. Ekranas vėl įsijungs, ir galėsite paspausti ženklą su taškais.
-  - question: 'Įrašas sako: „Surinkite kliento numerį ir paspauskite groteles.“ Kuris klavišas – grotelės?'
+  - question: 'Įraše sakoma: „Surinkite kliento numerį ir paspauskite groteles.“ Kuris klavišas – grotelės?'
     answers:
       - text: '#'
         right: true

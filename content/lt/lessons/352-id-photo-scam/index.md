@@ -16,7 +16,7 @@ order: 621
 group: safe
 reviewed: 2026-12-28
 title: Nepažįstamasis prašo asmens dokumento nuotraukos? Nesiųskite
-summary: „Darbdavys“, pirkėjas ar pranešimas apie laimėjimą prašo tapatybės kortelės nuotraukos ir asmenukės su ja? Su jomis sukčiai gali paimti paskolą jūsų vardu.
+summary: „Darbdavys“, pirkėjas ar laimėjimą žadantis žmogus prašo tapatybės kortelės nuotraukos ir asmenukės su ja? Su jomis sukčiai gali paimti paskolą jūsų vardu.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -70,6 +70,6 @@ country:
   short 4: how to block consumer loans in your name in this country (Lithuania's STOP vartojimo kreditams list)
   step 4 tip: the same list and where to sign up for it (Lithuania's e-government gateway)
 ---
-Dokumento nuotraukos prašo ir netikri pirkėjai („įrodykite, kad esate tikras žmogus“), ir pranešimai apie laimėjimą. Tikras bankas tapatybę tikrina tik savo programėlėje ar svetainėje, kurią atsidarote patys.
+Dokumento nuotraukos prašo ir netikri pirkėjai („įrodykite, kad esate tikras žmogus“), ir tie, kurie praneša apie laimėjimą. Tikras bankas tapatybę tikrina tik savo programėlėje ar svetainėje, kurią atsidarote patys.
 
 Kitą darbo apgaulę – užmokestį už paspaudimus – rodo pamoka [„Moka už „patinka“ paspaudimus? Tai apgaulė“](lesson:260-task-scam).

@@ -15,38 +15,38 @@ status: published
 order: 620
 group: talk
 reviewed: 2026-12-28
-title: Įrašas prašo „spauskite 1“? Skambučio metu atidarykite klaviatūrą
-summary: Paskambinote į banką ar polikliniką, o atsiliepė įrašas su skaičiais? Klaviatūra skambučio metu paslėpta – štai kaip ją atidaryti.
+title: Įraše sakoma „spauskite 1“? Skambučio metu atidarykite klaviatūrą
+summary: Paskambinote į banką ar polikliniką, o atsiliepė įrašas su skaitmenimis? Klaviatūra skambučio metu paslėpta – štai kaip ją atidaryti.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [call-keypad]
-skills: {call-keypad: Skambučio metu paspausti skaičių klaviatūroje}
+skills: {call-keypad: Skambučio metu paspausti skaitmenį klaviatūroje}
 uses: [phone-call]
 platforms: [android, iphone]
 short:
   - Atitraukite telefoną nuo ausies – ekranas vėl įsijungs.
   - Paspauskite ženklą su taškais – atsiras klaviatūra.
-  - 'Paspauskite skaičių, kurio prašo įrašas. Grotelės – #, žvaigždutė – *.'
+  - 'Paspauskite įraše prašomą skaitmenį. Grotelės – #, žvaigždutė – *.'
 steps:
   - title: Kaip tai skamba
     kind: read
-    text: 'Paskambinus į banką ar polikliniką, dažnai atsiliepia ne žmogus, o įrašas. Jis sako: „Norėdami užsiregistruoti, spauskite 1.“ Skaičių reikia paspausti telefono ekrane, nebaigiant skambučio.'
+    text: 'Paskambinus į banką ar polikliniką, dažnai atsiliepia ne žmogus, o įrašas. Jame sakoma: „Norėdami užsiregistruoti, spauskite 1.“ Skaitmenį reikia paspausti telefono ekrane, nebaigiant skambučio.'
     image:
       src: media/shared/callkeys/menu.svg
-      alt: 'Telefonas su pokalbio ekranu. Iš jo kyla kalbos debesėlis su skaičiais 1, 2 ir 0.'
+      alt: 'Telefonas su pokalbio ekranu. Iš jo kyla kalbos debesėlis su skaitmenimis 1, 2 ir 0.'
   - title: Atidarykite klaviatūrą
     kind: do
     away: true
-    text: Atitraukite telefoną nuo ausies – užgesęs ekranas vėl įsijungs. Paspauskite ženklą su taškais (1). Atsiras skaičiai, kaip renkant numerį.
+    text: Atitraukite telefoną nuo ausies – užgesęs ekranas vėl įsijungs. Paspauskite ženklą su taškais (1). Atsiras skaitmenys, kaip renkant numerį.
     image:
       src: media/shared/callkeys/keypad.svg
-      alt: 'Du telefonai. Kairėje – pokalbio ekranas, 1 – apibrėžtas mygtukas su taškų tinkleliu. Dešinėje – atsiradusi klaviatūra su skaičiais.'
+      alt: 'Du telefonai. Kairėje – pokalbio ekranas, 1 – apibrėžtas mygtukas su taškų tinkleliu. Dešinėje – atsiradusi klaviatūra su skaitmenimis.'
     tip: „Android“ telefone po ženklu dažnai parašyta „Klaviatūra“. Ekranas užgęsta prie ausies tyčia – kad skruostas nieko nepaspaustų.
-  - title: Paspauskite skaičių
+  - title: Spauskite skaitmenį
     kind: do
     away: true
-    text: 'Paspauskite skaičių, kurio prašo įrašas, pavyzdžiui, 1 (1). Grotelės – tai # (2), o žvaigždutė – *.'
+    text: 'Paspauskite įraše prašomą skaitmenį, pavyzdžiui, 1 (1). Grotelės – tai # (2), o žvaigždutė – *.'
     image:
       src: media/shared/callkeys/press.svg
       alt: 'Telefonas su klaviatūra skambučio metu. 1 – apibrėžtas klavišas 1. 2 – apibrėžtas klavišas su grotelėmis.'
@@ -54,4 +54,4 @@ steps:
 ---
 Kad girdėtumėte įrašą ir laikydami telefoną priešais save, įjunkite garsiakalbį – kaip, rodo pamoka [„Prastai girdite pašnekovą? Pagarsinkite“](lesson:59-call-sound). Kai atsilieps žmogus, garsiakalbį galite išjungti.
 
-Įrašas prašo surinkti asmens kodą? Darykite tai tik tada, kai paskambinote patys – numeriu iš oficialios svetainės ar nuo kortelės.
+Įraše prašoma surinkti asmens kodą? Darykite tai tik tada, kai paskambinote patys – oficialioje svetainėje ar ant kortelės parašytu numeriu.

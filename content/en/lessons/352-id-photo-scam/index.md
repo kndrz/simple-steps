@@ -14,7 +14,7 @@ status: published
 order: 621
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "387c2010ae8b", practice: "54299f7407b8"}
+translatedFrom: {lang: lt, source: "fd5f37951b77", practice: "54299f7407b8"}
 countryChecked: [short 4, step 4 tip]
 title: A stranger asks for a photo of your ID? Don't send it
 summary: An “employer”, a buyer or a prize message asks for a photo of your ID card and a selfie with it? With them, scammers can take out a loan in your name.

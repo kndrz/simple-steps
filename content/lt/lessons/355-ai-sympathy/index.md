@@ -33,9 +33,9 @@ open: https://chatgpt.com
 steps:
   - title: Kuri žinutė paguos labiau?
     kind: read
-    text: Ilgos kalbos nereikia. Užtenka kelių paprastų sakinių ir vieno tikro prisiminimo. Štai dvi mūsų sugalvotos žinutės kolegei, kurios tėtis mirė.
+    text: Ilgos kalbos nereikia. Užtenka kelių paprastų sakinių ir vieno tikro prisiminimo. Štai dvi mūsų sugalvotos žinutės kolegei, kuriai mirė tėtis.
     compare:
-      - text: Labai gaila dėl tavo tėčio. Prisimenu, kaip jis atvežė mums savo medaus – skanesnio niekada nevalgiau. Šią savaitę tavo darbus perimsiu aš.
+      - text: Labai užjaučiu dėl tėčio. Prisimenu, kaip jis atvežė mums savo medaus – skanesnio niekada nevalgiau. Šią savaitę tavo darbus perimsiu aš.
         why: Paprasta, su tikru prisiminimu ir aiškiu pasiūlymu padėti.
         good: true
       - text: Laikas užgydys žaizdas. Žinau, ką jauti. Būk stipri.
@@ -48,7 +48,7 @@ steps:
     text: |
       „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, kas išeis.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
-    prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Pasiūlyk šią savaitę perimti jos darbus.'
+    prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Parašyk, kad šią savaitę perimsiu jos darbus.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -61,7 +61,7 @@ steps:
     text: |
       „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, kas išeis.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Pasiūlyk šią savaitę perimti jos darbus.'
+    prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Parašyk, kad šią savaitę perimsiu jos darbus.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'

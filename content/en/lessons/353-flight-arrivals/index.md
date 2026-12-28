@@ -12,7 +12,7 @@ status: published
 order: 622
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "5ffa88ea14f8", practice: "b282b5ae5cf4"}
+translatedFrom: {lang: lt, source: "78584bb4c38f", practice: "1817ea9fdb58"}
 title: Meeting someone at the airport? Check whether the flight is late
 summary: Flights are often late, and a long wait at the airport is no fun. On the airport's website, you'll see in a minute when the flight really lands.
 minutes: 3

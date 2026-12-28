@@ -14,7 +14,7 @@ check:
     answers:
       - text: „Jei reikės, galiu pavedžioti jūsų šunį.“
         why: Ne. Aiškus pasiūlymas padėti – vienas geriausių dalykų užuojautoje.
-      - text: „Labai gaila dėl jūsų mamos.“
+      - text: „Labai užjaučiu dėl mamos.“
         why: Ne. Paprasta ir nuoširdu – to ir užtenka.
       - text: „Laikas viską užgydys.“
         right: true

@@ -55,8 +55,8 @@ steps:
     image:
       src: media/shared/docs/voice-mic.svg
       alt: 'Dokumentas, lape – kelios teksto eilutės. Kairėje – langelis, jame 1 – apibrėžtas raudonas mikrofonas.'
-    tip: Naršyklė klausia, ar leisti naudoti mikrofoną? Leiskite. Rašo ne ta kalba? Virš mikrofono pasirinkite lietuvių kalbą.
+    tip: Naršyklė klausia, ar leisti naudoti mikrofoną? Leiskite. Tekstas rašomas ne ta kalba? Virš mikrofono pasirinkite lietuvių kalbą.
 ---
 Skyrybos ženklų lietuviškai balsu neužrašysite – taškus ir kablelius sudėkite klaviatūra, kai tekstas jau parašytas. Dokumentas išsisaugo savaime.
 
-Telefone rašyti balsu moko pamoka [„Rašykite balsu“](lesson:66-voice-typing), o išsaugoti dokumentą PDF – pamoka [„Parašykite laišką kompiuteriu ir išsaugokite“](lesson:151-write-letter).
+Telefone rašyti balsu moko pamoka [„Rašykite balsu“](lesson:66-voice-typing), o išsaugoti dokumentą PDF formatu – pamoka [„Parašykite laišką kompiuteriu ir išsaugokite“](lesson:151-write-letter).

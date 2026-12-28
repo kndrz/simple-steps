@@ -14,7 +14,7 @@ unverified: "Nobody has sent these requests to ChatGPT: what kind of message it 
 order: 624
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ebdb05c6b655", practice: "3f69a7ec4127"}
+translatedFrom: {lang: lt, source: "cb36d8ac08e2", practice: "0e6e8f8cfdc8"}
 title: Can't find words of sympathy? AI can help with a first draft
 summary: We often write nothing because we're afraid of getting it wrong. AI writes a short first draft, and you add a memory of your own.
 minutes: 4
@@ -49,7 +49,7 @@ steps:
     text: |
       ChatGPT will write a message for the colleague we made up. See what comes out.
     there: There, hold your finger on the box and press **Paste**. Then press the arrow.
-    prompt: 'Help me write a short message of sympathy to a colleague. Her dad has died. He kept bees and once brought honey for the whole team. Write plainly, in 3 or 4 sentences, without “time heals” or “I know how you feel”. Offer to take over her work this week.'
+    prompt: 'Help me write a short message of sympathy to a colleague. Her dad has died. He kept bees and once brought honey for the whole team. Write plainly, in 3 or 4 sentences, without “time heals” or “I know how you feel”. Say that I''ll take over her work this week.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
@@ -62,7 +62,7 @@ steps:
     text: |
       ChatGPT will write a message for the colleague we made up. See what comes out.
     there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.
-    prompt: 'Help me write a short message of sympathy to a colleague. Her dad has died. He kept bees and once brought honey for the whole team. Write plainly, in 3 or 4 sentences, without “time heals” or “I know how you feel”. Offer to take over her work this week.'
+    prompt: 'Help me write a short message of sympathy to a colleague. Her dad has died. He kept bees and once brought honey for the whole team. Write plainly, in 3 or 4 sentences, without “time heals” or “I know how you feel”. Say that I''ll take over her work this week.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. The text box has grown and holds a few lines of writing. The box is ringed.'
