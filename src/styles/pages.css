@@ -1473,3 +1473,87 @@ main[data-state="end"] .done-badge {
 .home-more-lessons[open] summary::before {
   content: '−';
 }
+
+/* "Before you start" (/welcome/, decision 013): the learner's question and its answer as two chat
+   bubbles, then the promises, the one amber key, the other ways in and how lessons work, folded.
+   Two columns once the page has the room (a container query in rem, like home's). */
+.welcome-room {
+  container: welcome / inline-size;
+}
+.welcome-chat {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 37.5rem;
+  margin-block: var(--s-4) var(--s-2);
+}
+.welcome-q {
+  justify-self: end;
+  max-width: 90%;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2) var(--r-2) 0.3rem var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.welcome-a {
+  justify-self: start;
+  max-width: 95%;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--r-2) var(--r-2) var(--r-2) 0.3rem;
+  background: var(--info-soft);
+  color: var(--info-ink);
+  line-height: 1.4;
+}
+.welcome-free {
+  margin: var(--s-4) 0 0;
+  font-weight: 600;
+}
+.welcome .home-start {
+  margin: var(--s-3) 0 var(--s-2);
+}
+.welcome-other {
+  margin-block: var(--s-4) var(--s-2);
+}
+.welcome-how {
+  margin-block: var(--s-2) var(--s-5);
+}
+.welcome-how > summary {
+  min-height: 3rem;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.welcome-how > ul {
+  margin: var(--s-2) 0 0;
+}
+@media (max-height: 600px) {
+  .welcome-q {
+    font-size: 1.5rem;
+  }
+  .welcome-chat {
+    gap: var(--s-2);
+    margin-block: var(--s-2) 0;
+  }
+  .welcome-free {
+    margin-top: var(--s-2);
+  }
+}
+@container welcome (min-width: 56rem) {
+  .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+  .welcome-q {
+    font-size: 2.4rem;
+  }
+  .welcome-a {
+    font-size: 1.25rem;
+  }
+}

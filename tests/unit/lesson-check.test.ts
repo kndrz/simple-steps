@@ -1586,7 +1586,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
 
   // The lessons the docs tell an author to copy: if one drifts off the pattern, this says so.
   it.each(
-    ['12-scam-check', '25-copy-paste', '05-first-ai-question'].flatMap((id) =>
+    ['12-scam-check', '25-copy-paste', '16-chatgpt'].flatMap((id) =>
       ['lt', 'en'].filter((lang) => existsSync(join('content', lang))).map((lang) => [`${lang}/${id}`, lang, id]),
     ), // a fork's copy may have dropped a language (the fork test has no Lithuanian)
   )('the model lesson %s follows it: no hint, even with meta.patternStrict', (_, lang, id) => {

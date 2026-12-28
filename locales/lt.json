@@ -39,8 +39,7 @@
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Arba iš karto: {title}",
-    "startTry": "Pradėti pirmąją užduotį",
-    "welcomeHint": "Pirmiausia pusė minutės apie svetainę, tada pirmoji užduotis.",
+    "welcomeHint": "Pirmiausia trumpai apie DI, tada – pirmasis klausimas.",
     "tryHint": "Pirmoji užduotis: {title}.",
     "allLessons": "Visos pamokos",
     "moreLessons": "Rodyti kitas šio lygio pamokas ({n})",
@@ -68,22 +67,17 @@
     "where": "Nežinote? Atsakykite į kelis klausimus"
   },
   "welcome": {
-    "title": "Kas čia ir kaip mokysitės",
-    "lead": "Pusė minutės skaitymo. Tada – pirmoji užduotis.",
-    "whatTitle": "Kas tai",
-    "what": "Nemokamos pamokos, kaip naudotis telefonu, kompiuteriu ir dirbtiniu intelektu (DI). Paprastais žodžiais, be reklamų ir be paskyros.",
-    "whyTitle": "Kodėl",
-    "why": "Žinutės, bankas, gydytojas, dokumentai – vis daugiau kasdienių reikalų tvarkoma ekrane. Tam nereikia jokio ypatingo talento, tik kelių įgūdžių. Čia jų išmoksite patys ir savo tempu.",
-    "learnTitle": "Ko išmoksite",
-    "learn": "Nuo pirmųjų žingsnių – parašyti žinutę, nufotografuoti, paskambinti – iki el. pašto, sukčių atpažinimo ir DI. Pamokų dabar:\u00a0{n}.",
-    "howTitle": "Kaip tai veikia",
+    "title": "Kas yra DI?",
+    "lead": "Dirbtinis intelektas (DI) – programa, su kuria kalbatės paprastais žodžiais. Klausiate – ji atsako. Kartais suklysta.",
+    "free": "Nemokamai. Be reklamų. Paskyros nereikia.",
+    "go": "Užduoti pirmąjį klausimą DI",
+    "choose": "Kitos pamokos: telefonas, kompiuteris, el. paštas, sukčiai",
+    "howTitle": "Kaip vyksta pamokos?",
     "how": {
-      "one": "Viena pamoka – vienas darbas. Pirmiausia trumpai, tada po vieną žingsnį.",
-      "tryIt": "Bandomuosiuose ekranuose spauskite drąsiai: tai tik pavyzdys, niekas niekur nenusiunčiama.",
-      "saved": "Svetainė prisimena, kur sustojote. Tai lieka šiame įrenginyje.",
-      "stuck": "Nežinote, ką daryti? Kiekvieno žingsnio viršuje yra mygtukas „{stuck}“."
-    },
-    "choose": "Arba pasirinkite, nuo ko pradėti"
+      "one": "Viena pamoka – vienas darbas, po vieną žingsnį.",
+      "saved": "Svetainė prisimena, kur sustojote (tik šiame įrenginyje).",
+      "stuck": "Nežinote, ką daryti? Žingsnio viršuje spauskite „{stuck}“."
+    }
   },
   "lessons": {
     "title": "Pamokos",

@@ -376,3 +376,12 @@ it is a pretend chat with a friend, Ana, who invites the learner over, and that 
 
 **Undo.** Low: point home's key back at `start.first` step 1 (`src/pages/[...lang]/index.astro`);
 the page can stay or go.
+
+**Later the same day: AI first.** The maintainer: people come to learn what AI is and how to use it;
+the rest are side topics, and typing a reply to Ana teaches the wrong first thing. The first task is
+now lesson 5's step 1, a drawn AI chat whose question is already written: the learner presses Send
+and reads the answer, written in advance and said so on the screen (`messages` screen with `draft:`,
+`reply:`, `note:`). Lesson 5 is a `start` level lesson now, and lesson 23 stays in the list and in
+the start question. "Before you start" became two chat bubbles ("What is AI?" and its answer), one
+line of promises and the key; the rest is folded or cut. Home features no lesson any more (it was
+lesson 5). Undo: `start.first` back to `23-type-text` in `site.config.yaml`.

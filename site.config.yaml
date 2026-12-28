@@ -95,7 +95,7 @@ start:
   # within a minute. It must be published and open with its practice (practiceFirst: true). Leave the
   # line out for the first such lesson of the walking order; with none at all, "Start here" opens
   # the question below, or the first lesson.
-  first: 23-type-text
+  first: 05-first-ai-question
   # The question "What do you want to do?" (/start/, linked from home): up to 4 tasks, each the key
   # of its words in every locales/<lang>.json (start.choices.<words>) and the lesson it opens. Under
   # them: "Not sure? Answer a few questions" and "See all lessons". Leave it out for no question.
@@ -106,8 +106,8 @@ start:
     - { words: ai, lesson: 05-first-ai-question }
 
 # One lesson offered on home above the title, a short link for visitors who came for it (its id;
-# the link shows the lesson's title). Leave it out for none.
-featured: 05-first-ai-question
+# the link shows the lesson's title). Leave it out for none. Upstream has none: the first question
+# to AI is where "Start here" leads already (decision 013).
 
 # Lessons marked unverified: (their button names are not yet read off the real screen) may be
 # published, each page with a short note saying so: false, true, or the url of the site this was

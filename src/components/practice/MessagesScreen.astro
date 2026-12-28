@@ -6,7 +6,10 @@
  * has its name from locales/<lang>.json, as the browser's keys do.
  *
  * States: chat, menu (the message held and its menu), paste (the bubble over the box held),
- * pasted (the copied message in the box), sent (the last message: what was typed or pasted).
+ * pasted (the copied message in the box), sent (the last message: what was typed or pasted, then
+ * the answer written in advance, `reply:`, when there is one: an AI chat). With `draft:` the box
+ * already holds the question and the one task presses send; `note:` says over the answer that it
+ * was written in advance.
  * The one shown of several items (`data-try-item`) is the part pressed last (src/scripts/try-it.ts).
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
@@ -47,8 +50,16 @@ const words = tryIt.words;
     <div class="try-compose">
       <button type="button" class="try-part try-field try-box" data-part="box">
         <span class="visually-hidden" lang={labelLang}>{t('practice.parts.box')}: </span>
-        <span class="try-placeholder" data-placeholder-of="box">{w(words.placeholder)}</span>
-        <span class="try-mirror" data-mirror="box"></span><span class="try-caret" aria-hidden="true"></span>
+        {
+          words.draft ? (
+            <span class="try-draft">{w(words.draft)}</span>
+          ) : (
+            <>
+              <span class="try-placeholder" data-placeholder-of="box">{w(words.placeholder)}</span>
+              <span class="try-mirror" data-mirror="box"></span><span class="try-caret" aria-hidden="true"></span>
+            </>
+          )
+        }
       </button>
       <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
         <SendHorizontal class="icon icon-dir" />
@@ -152,6 +163,7 @@ const words = tryIt.words;
       <span class="try-chat-face" aria-hidden="true"></span>
       <p class="try-chat-name">{w(words.title)}</p>
     </div>
+    {words.note && <p class="try-ai-note try-chat-note">{w(words.note)}</p>}
     <ul class="try-bubbles">
       {
         words.messages.map((m) => (
@@ -162,7 +174,7 @@ const words = tryIt.words;
       }
       <li class="try-bubble-row is-mine">
         {/* What was sent: the words typed (no part pressed to pick something), or a copied message. */}
-        <p class="try-item try-bubble is-new" data-try-item=""><span class="try-mirror" data-mirror="box"></span></p>
+        <p class="try-item try-bubble is-new" data-try-item="">{words.draft ? w(words.draft) : <span class="try-mirror" data-mirror="box"></span>}</p>
         {
           words.messages.map((m) => (
             <p class="try-item try-bubble is-new" data-try-item={m.id} hidden>
@@ -171,6 +183,13 @@ const words = tryIt.words;
           ))
         }
       </li>
+      {
+        words.reply && (
+          <li class="try-bubble-row">
+            <p class="try-bubble try-reply is-new">{w(words.reply)}</p>
+          </li>
+        )
+      }
     </ul>
     <div class="try-compose">
       <span class="try-field try-box"><span class="try-placeholder">{w(words.placeholder)}</span></span>

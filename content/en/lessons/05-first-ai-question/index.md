@@ -4,20 +4,20 @@
 #   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
 # - Asked live 2026-12-23 on chatgpt.com, signed out, in the source language (lt), on a phone-sized screen (360x640,
 #   Chromium set up as a phone, not a real phone): the step 1 question, then "Shorter.", then the step 4
-#   example. All three in one chat, no sign-in wall. Step 1 shows the first two answers, translated and
-#   shortened: the first went on with a second way (vinegar) and advice; emojis dropped.
+#   example. All three in one chat, no sign-in wall. The practice of step 1 (practice.yaml, reply:)
+#   shows the first answer, translated and shortened to its citric-acid way. 2026-12-28: step 1 is that
+#   practice (practiceFirst; "Start here" opens it, decision 013) in place of the worked example.
 # - Read off the same page that day (the lt page): a cookie window first (its keys in English, read
 #   2026-12-19: "Reject non-essential" / "Accept all"; the Open key names it); a microphone shows while
 #   signed out (step 4 tip; dictation itself not tried); the send key is round, with an arrow; "Log in"
 #   at the top right; under the box a line saying ChatGPT can make mistakes.
-# - 2026-12-23, rewritten (See, Do, Your own, Test). A do step cannot carry an example (rule kind wants a
-#   picture, rule example refuses both), so the "Shorter" turn of step 3 is shown in step 1.
+# - 2026-12-23, rewritten (See, Do, Your own, Test).
 # Every picture is a drawing of ChatGPT in a phone's browser, without its words (public/media/shared/chatgpt/).
-# Translating: translate ChatGPT's answers in step 1 as they are, or ask the question once in your
-#   language, signed out, and use that answer, shortened.
+# Translating: translate the practice's answer (practice.yaml, reply:) as it is, or ask the question once
+#   in your language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "dfe050e58759", practice: "e8230509942f"}
+translatedFrom: {lang: lt, source: "a5c603acaf0d", practice: "20dcc6cae4f2"}
 order: 5
 group: ai
 reviewed: 2026-12-23
@@ -25,7 +25,8 @@ title: Your first question to AI
 summary: Ask ChatGPT your first question in plain words. No account needed.
 minutes: 5
 recipe: how-to
-level: confident
+practiceFirst: true
+level: start
 ai-stage: ask
 teaches: [ask-ai]
 uses: [type-text]
@@ -46,34 +47,9 @@ explain:
     - It answers from memory. Sometimes it is wrong, but still sounds sure.
     - So check anything that matters somewhere else too.
 steps:
-  - title: 'See it: a question and an answer'
-    kind: read
-    text: Ask in plain words, as you would ask a person. Answer too long? Write “Shorter”.
-    example:
-      app: ChatGPT
-      turns:
-        - me: How do I remove limescale from a kettle?
-        - ai: |
-            You can easily remove limescale from a kettle with vinegar or citric acid. Here are two good ways:
-
-            **1. With citric acid**
-
-            - Pour about 0.5–1 l of water into the kettle.
-            - Add 1–2 tablespoons of citric acid.
-            - Boil the water.
-            - Leave it for 15–20 minutes.
-            - Pour the water out and rinse the kettle well.
-            - Boil clean water once more and pour it out.
-
-            **2. With vinegar** …
-        - me: Shorter.
-        - ai: |
-            Pour 1 litre of water into the kettle and add 1–2 spoons of citric acid.
-
-            1. Boil it.
-            2. Leave it for 15–20 min.
-            3. Pour it out and rinse.
-            4. Boil clean water and pour it out.
+  - title: Ask AI a question
+    kind: do
+    text: This is a practice chat with artificial intelligence (AI). The question is already written – send it and see how AI answers.
   - title: Ask the same thing
     kind: do
     only: [android, iphone]

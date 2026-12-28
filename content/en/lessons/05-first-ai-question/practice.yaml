@@ -1,6 +1,37 @@
 # "Check yourself" for lesson 5 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
 # example to judge. Translating: translate the words, keep the order of the answers and right:.
-# No "Try it" screen: the questions are asked in the real ChatGPT (steps 2 to 4).
+# "Try it" (step 1): a practice chat with AI, its answer written in advance (reply:). The real ChatGPT: steps 2 to 4.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Artificial intelligence
+    note: This is only an example. The answer was written in advance.
+    placeholder: Ask anything
+    draft: How do I get limescale out of a kettle?
+    messages:
+      - id: hello
+        text: Hello! What would you like to ask?
+    reply: |-
+      Fill the kettle with water and add a spoon of citric acid.
+      Boil it and wait 15 minutes.
+      Pour it out and rinse well.
+  tasks:
+    - do: tap
+      target: send
+      show: chat
+      ask: Press the round key with the arrow – **Send**.
+      wrong:
+        hello: That is the AI saying hello. The send key is at the bottom, to the right of the box.
+        box: The question is already in the box. Now send it – the key with the arrow on the right.
+      feedback:
+        right: "That's it: you asked, AI answered."
+        again: The send key is round, with an arrow, to the right of the box.
+        hint: Press the round key with the arrow to the right of the box.
+  done:
+    text: You asked AI and got an answer. Next, the same in the real ChatGPT, then a question of your own.
+    show: sent
+
 check:
   - question: Which question will AI understand best?
     answers:

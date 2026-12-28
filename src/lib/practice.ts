@@ -313,6 +313,18 @@ const messagesWords = z
     copy: text.optional(),
     /** The bubble over the box held down ("Paste"): states `paste`, `pasted`. */
     paste: text.optional(),
+    /**
+     * The answer that comes back once the learner sends (state `sent`): an AI chat's reply, written
+     * here in advance, as ask-ai's are; the step's text says so (nothing is sent, no AI runs).
+     */
+    reply: text.optional(),
+    /**
+     * Words already in the box, ready to send (an AI chat's first question): the learner only
+     * presses send, and the sent message is these words.
+     */
+    draft: text.optional(),
+    /** A line under the name, said on the screen: "Only an example. The answer was written in advance." */
+    note: text.optional(),
   })
   .strict(); // a word it no longer has (`photo:`, the camera) is an error, not dropped in silence
 

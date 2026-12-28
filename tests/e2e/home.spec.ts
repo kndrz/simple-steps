@@ -62,7 +62,7 @@ test.describe('"Start here" without JavaScript', () => {
     await expect(page.locator('h1')).toHaveText(t('welcome.title'));
     await expect(page.locator('.button-giant')).toHaveCount(1);
     await expect(page.locator('[data-welcome-hint]')).toHaveText(t('home.tryHint', { title }));
-    await page.getByRole('link', { name: t('home.startTry') }).click();
+    await page.getByRole('link', { name: t('welcome.go') }).click();
     await expect(page).toHaveURL(new RegExp(`${root}lessons/${id}/1/$`));
     await expect(page.locator('main [data-try]')).toHaveCount(1);
   });

@@ -685,8 +685,8 @@ For a newcomer the giant key opens **"Before you start"** (`/welcome/`, below), 
 opens step 1 of a lesson that opens with its practice (`practiceFirst:`; `start.first` in
 `site.config.yaml`, else the first such lesson of the walking order, `src/lib/start.ts`): the Try
 it is right under the step's title, so the first thing a visitor does after half a minute of reading
-is press the box of a drawn messages app and see "Right.". Under the home key one line says so,
-"First half a minute about the site, then your first task." Both are plain links (no JavaScript
+is press Send in a drawn AI chat (lesson 5, its question already written) and see the answer. Under
+the home key one line says so, "First a few words about AI, then your first question." Both are plain links (no JavaScript
 needed). Measured on every build (`tests/e2e/first-win.spec.ts`): from home, "Right." after at most
 two presses on the site's own keys plus the task, the task's words and what it asks to press on the
 first screen with nothing scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every
@@ -787,13 +787,15 @@ main's room in rem (45.6rem, a container query), not the screen's width: with th
 a laptop shows the text alone, as a phone does (a lesson's first page the same way).
 
 **Before you start** (`/welcome/`, what "Start here" opens; [decision 013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)):
-"What this is and how you'll learn", half a minute of reading in one column: what it is (free
-lessons on phones, computers and AI, no ads, no account), why (everyday things happen on a screen;
-it takes a few skills, not talent), what you'll learn (with the number of lessons) and how it works
-in four lines (one lesson, one task, the short version first; practice screens send nothing; the
-site remembers where you stopped, on this device; "Stuck?" on every step). Then one amber key,
-"Start the first task", with "Your first task: <title>" under it, and a plain link "Or choose where
-to start" to the start question. All words in `locales/<lang>.json > welcome`.
+AI first, one look. The learner's question "What is AI?" (the h1) as a chat bubble on the right and
+its answer on the left (lesson 5's own short words: a program you talk to in plain words; it
+answers; sometimes it is wrong), then one line "Free. No ads. No account needed.", one amber key
+"Ask AI your first question" with "Your first task: <title>" under it, a link "Other lessons:
+phone, computer, email, scams" to the start question, and "How do lessons work?" folded (one task,
+step by step; progress on this device; "Stuck?" at the top of a step). About 25 words before the
+key, which stands on the first screen of a 320 × 568 phone. From 56rem of room (a container query)
+the bubbles stand left and the rest right. Words in `locales/<lang>.json > welcome` (design spec of
+28 December 2026, agreed with the outside designer).
 
 **Start question** (`/start/`, linked from home): "What do you want to do?" with at most four
 tasks in the learner's words, each a big plain key with the lesson it opens under it ("Spot a scam"

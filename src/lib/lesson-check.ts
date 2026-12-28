@@ -2408,7 +2408,15 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
       }
       break;
     case 'messages':
-      out.push(['title', t.words.title], ['placeholder', t.words.placeholder], ['copy', t.words.copy], ['paste', t.words.paste]);
+      out.push(
+        ['title', t.words.title],
+        ['placeholder', t.words.placeholder],
+        ['copy', t.words.copy],
+        ['paste', t.words.paste],
+        ['reply', t.words.reply],
+        ['draft', t.words.draft],
+        ['note', t.words.note],
+      );
       for (const m of t.words.messages) out.push([`${m.id} › text`, m.text]);
       break;
     case 'ask-ai':

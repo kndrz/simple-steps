@@ -45,8 +45,8 @@ And one line is for facts that go stale:
 
 ## See, Do, Your own, Test
 
-Every new or rewritten lesson has this one shape. Lesson 12 is the model to copy (lessons 5 and 25
-too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-lesson)).
+Every new or rewritten lesson has this one shape. Lesson 12 is the model to copy (lessons 16 and 25
+too; lesson 5 left the shape on purpose: it is the first task "Start here" opens, a practice before anything to read, [decision 013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-lesson)).
 
 1. **See** it done once, with real words in the page, never a grey drawing:
    - `example:` a chat (`got:` what was received, `turns:` with `me:` and `ai:`, and `app:`), a
