@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 422 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Banko programėlė rodo tik baltą ekraną. Ką darote pirmiausia?
+    answers:
+      - text: Uždarau ją iki galo ir atidarau iš naujo.
+        right: true
+        why: Teisingai. Dažnai to ir užtenka.
+      - text: Iškart ištrinu ją iš telefono.
+        why: Ne. Tai paskutinis žingsnis – teks iš naujo prisijungti.
+      - text: Perku naują telefoną.
+        why: Ne. Bėda dažniausiai ne telefone, o programėlėje.
+  - question: Uždarėte ir vėl atidarėte, bet programėlė vis tiek užsidaro. Kas toliau?
+    answers:
+      - text: Atnaujinu ją parduotuvėje.
+        right: true
+        why: Teisingai. Naujoje versijoje klaida dažnai jau ištaisyta.
+      - text: Laukiu, kol pati pasitaisys.
+        why: Ne. Pasenusi programėlė pati nepasitaisys.
+      - text: Įsidiegiu panašią iš svetainės.
+        why: Ne. Programėles diekite tik iš telefono parduotuvės.
+  - question: Ruošiatės ištrinti ir vėl įdiegti programėlę. Ką verta padaryti pirma?
+    answers:
+      - text: Pasitikrinti, ar žinau slaptažodį.
+        right: true
+        why: Teisingai. Įdiegus iš naujo, teks prisijungti.
+      - text: Išjungti telefono internetą.
+        why: Ne. Be interneto programėlės iš naujo neįdiegsite.
+      - text: Ištrinti visas nuotraukas.
+        why: Ne. Nuotraukos su programėle nesusijusios.
