@@ -35,7 +35,7 @@ steps:
     text: „Pravažiuokite degalinę, paskui antras posūkis į kairę…“ Taip lengva susipainioti. Nuorodą užtenka paspausti, ir žemėlapis parodys tikslią vietą.
     compare:
       - text: Aiškinti kelią telefonu
-        why: Galima, bet lengva susipainioti, o greitai – ir pamiršti.
+        why: Galima, bet lengva susipainioti, o aiškinimas greitai pasimiršta.
         good: false
       - text: Nusiųsti vietą iš žemėlapio
         why: Tinka. Žmogus matys tikslią vietą ir ras kelią iki jos.
@@ -56,6 +56,6 @@ steps:
       alt: 'Du telefonai. Kairėje – vietos kortelė, 1 – apibrėžtas mygtukas su bendrinimo ženklu. Dešinėje – iškilęs langas su programėlėmis, 2 – apibrėžta viena jų.'
       marked: [Bendrinti]
 ---
-Gavėjas paspaus nuorodą – atsidarys žemėlapis su ta vieta, o iš jos jis ras ir kelią. Kaip rasti kelią, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
+Gavėjas paspaus nuorodą – atsidarys žemėlapis su ta vieta, o iš ten jis ras ir kelią. Kaip rasti kelią, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
 
-Norite, kad artimasis matytų, kur esate dabar, net judant? Tai rodo pamoka [„Parodykite artimajam, kur esate“](lesson:72-share-location).
+Norite, kad artimasis matytų, kur esate dabar, net kai judate? Kaip tai padaryti, rodo pamoka [„Parodykite artimajam, kur esate“](lesson:72-share-location).

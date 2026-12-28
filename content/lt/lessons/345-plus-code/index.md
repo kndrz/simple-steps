@@ -18,7 +18,7 @@ status: published
 order: 614
 group: talk
 reviewed: 2026-12-27
-title: Numeris su 8 neprisiskambina? Įrašykite jį su +370
+title: Numeriu su 8 neprisiskambinate? Įrašykite jį su +370
 summary: Numeriai su 8 pradžioje nebeveikia nuo 2025 metų. Su +370 numeris veiks visada – ir Lietuvoje, ir užsienyje.
 minutes: 3
 recipe: how-to
@@ -28,10 +28,10 @@ uses: [edit-contact]
 skills: {plus-code: Įrašyti numerį su šalies kodu}
 platforms: [android, iphone]
 short:
-  - Kontaktuose atidarykite žmogų, kurio numeris prasideda 8.
+  - Kontaktuose paspauskite vardą žmogaus, kurio numeris prasideda 8.
   - Paspauskite pieštuką arba **Redaguoti** ir ištrinkite numerį.
   - Įrašykite jį iš naujo, tik vietoj 8 – +370. Pavyzdžiui, 8 600 00000 virsta +370 600 00000.
-  - Artimųjų užsienyje numeriai – irgi su + ir šalies kodu, be pradinio 0.
+  - Užsienyje gyvenančių artimųjų numerius irgi įrašykite su + ir šalies kodu, be pradinio 0.
 steps:
   - title: Kodėl +370
     kind: read
@@ -82,6 +82,6 @@ steps:
       marked: [varnelę, rodykle su kryželiu]
     tip: Pliuso klaviatūroje nematote? Paspauskite klavišą su +*# ženklais. Vietoj varnelės matote žodį **Atlikta**? Paspauskite jį.
 ---
-Artimųjų užsienyje numerius įrašykite taip pat: +, šalies kodas ir numeris be pradinio 0. Pavyzdžiui, Anglijos numeris 07700 900123 virsta +44 7700 900123. Taip jis veiks ir „WhatsApp“ programėlėje.
+Užsienyje gyvenančių artimųjų numerius įrašykite lygiai taip: +, šalies kodas ir numeris be pradinio 0. Pavyzdžiui, Anglijos numeris 07700 900123 virsta +44 7700 900123. Taip jis veiks ir „WhatsApp“ programėlėje.
 
 Žmogus pakeitė numerį? Kaip įrašyti naują, rodo pamoka [„Pakeiskite išsaugotą numerį“](lesson:218-edit-contact).

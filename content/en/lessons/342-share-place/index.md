@@ -13,7 +13,7 @@ status: published
 order: 611
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "025a3ec65625", practice: "62037a431e4c"}
+translatedFrom: {lang: lt, source: "e96be38da741", practice: "c1ffaf32cf69"}
 title: Where shall we meet? Send the place from the map
 summary: A friend looking for the café, a guest for your summer house, a courier for your workshop? Send the place from Google Maps; one press on the link is enough.
 minutes: 2

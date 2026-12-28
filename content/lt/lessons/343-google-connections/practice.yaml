@@ -15,9 +15,9 @@ check:
         why: Ne. Duomenys svetainėje lieka, trinami pačioje svetainėje.
       - text: Jie liks svetainėje.
         right: true
-        why: Teisingai. Atjungus „Google“ tik nebeprijungs jūsų automatiškai.
+        why: Teisingai. Atjungus svetainę, „Google“ tik nebeprijungs jūsų automatiškai.
       - text: Jie persikels į jūsų „Google“ paskyrą.
-        why: Ne. Niekas nesikelia, duomenys lieka svetainėje.
+        why: Ne. Jie niekur nepersikels, duomenys lieka svetainėje.
   - question: Ką svetainė gauna, kai prie jos prisijungiate per „Google“?
     answers:
       - text: Jūsų „Google“ slaptažodį ir telefono numerį.
@@ -26,4 +26,4 @@ check:
         why: Ne. Laiškų ir kontaktų svetainė negauna.
       - text: Vardą, el. pašto adresą ir profilio nuotrauką.
         right: true
-        why: Teisingai. Todėl verta atjungti tas, kurių nebenaudojate.
+        why: Teisingai. Todėl verta atjungti svetaines, kurių nebenaudojate.

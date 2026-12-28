@@ -7,8 +7,8 @@ check:
       - text: Uždarau reklamą ir patikrinu „Play Protect“.
         right: true
         why: Teisingai. Apsauga jau yra telefone.
-      - text: Perkrauju telefoną ir diegiu programėlę.
-        why: Perkrauti galima, bet programėlės iš reklamos nediekite.
+      - text: Paleidžiu telefoną iš naujo ir diegiu programėlę.
+        why: Paleisti iš naujo galima, bet programėlės iš reklamos nediekite.
   - question: „Play Protect“ atsiuntė pranešimą apie pavojingą programėlę. Ką darote?
     answers:
       - text: Paspaudžiu pranešimą, tada „Pašalinti“.
@@ -18,9 +18,9 @@ check:
         why: Pavojinga programėlė gali pavogti duomenis. Geriau ją pašalinti.
       - text: Išjungiu „Play Protect“, kad netrukdytų.
         why: Ne. Tada telefonas liktų be apsaugos.
-  - question: Kur „Play Protect“ nustatymuose ieškoti jungiklio?
+  - question: Kur ieškoti „Play Protect“ jungiklio?
     answers:
-      - text: „Google Play“ programėlėje, po profilio piktograma.
+      - text: „Google Play“ programėlėje, paspaudus profilio piktogramą.
         right: true
         why: Teisingai. Ten jungiklis turi būti įjungtas.
       - text: Telefono nustatymuose, skiltyje „Ekranas“.

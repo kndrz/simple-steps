@@ -16,7 +16,7 @@ order: 610
 group: talk
 reviewed: 2026-12-27
 title: Ką reiškia varnelės prie „WhatsApp“ žinutės
-summary: Išsiuntėte žinutę ir laukiate atsakymo? Varnelės prie jos parodo, ar žinutė pasiekė telefoną ir ar ją jau perskaitė.
+summary: Išsiuntėte žinutę ir laukiate atsakymo? Varnelės prie jos parodo, ar žinutė pasiekė gavėjo telefoną ir ar jau perskaityta.
 minutes: 2
 recipe: understand
 level: everyday
@@ -65,6 +65,6 @@ steps:
         why: Tinka. Paprastas skambutis veikia ir be interneto.
         good: true
 ---
-Dvi pilkos varnelės ilgai nemėlynuoja? Gal žmogus dar neskaitė. O gal jis nustatymuose išjungė, kad kiti matytų, kada jis perskaitė. Tada mėlynų varnelių nebus. Grupėse jos vis tiek rodomos.
+Dvi pilkos varnelės ilgai nemėlynuoja? Gal žmogus dar neskaitė. O gal jis nustatymuose pasirinko, kad kiti nematytų, kada jis perskaitė. Tada mėlynų varnelių nebus. Grupėse jos vis tiek rodomos.
 
 Grupėje norite žinoti, kas jau perskaitė? Palaikykite pirštą ant savo žinutės ir paspauskite informacijos ženklą. Pamatysite, kas ir kada ją perskaitė.

@@ -16,7 +16,7 @@ check:
       - text: Žemėlapį su ta vieta.
         right: true
         why: Teisingai. Iš ten jis galės rasti ir kelią.
-      - text: Jūsų buvimo vietą dabar.
+      - text: Vietą, kurioje dabar esate.
         why: Ne. Nuoroda rodo tik nusiųstą vietą, ne jus.
   - question: Kurjeris klausia, kaip rasti jūsų dirbtuves. Ką paspausite vietos kortelėje?
     answers:
@@ -25,5 +25,5 @@ check:
         why: Teisingai. Tada pasirinksite programėlę ir nusiųsite nuorodą.
       - text: „Išsaugoti“.
         why: Taip vieta liktų jūsų sąraše, bet kurjeris jos negautų.
-      - text: Mėlyną kelio mygtuką.
+      - text: Mėlyną maršruto mygtuką.
         why: Jis rodo kelią jums. Kurjeriui reikia nuorodos.
