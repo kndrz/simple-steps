@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 365 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: A friend says they can't get through to you. You see a plane at the top of the screen. Why can't they?
+    answers:
+      - text: Airplane mode is on.
+        right: true
+        why: Right. Turn it off, and calls work again.
+      - text: There's no credit left.
+        why: No. The plane shows airplane mode, not your credit.
+      - text: The phone is broken.
+        why: No. The phone works; airplane mode only switched the signal off.
+  - question: Calls come in, but the phone doesn't ring. There's a crossed bell at the top of the screen. What does it mean?
+    answers:
+      - text: The battery has run out.
+        why: No. Another sign shows the battery.
+      - text: The phone is silenced.
+        right: true
+        why: Right. Turn the sound on, and you'll hear calls again.
+      - text: The mobile signal is gone.
+        why: No. The bars show the signal, and calls do come in.
+  - question: At the top of the screen you see signal bars and 5G, but no Wi-Fi sign. How does the internet work now?
+    answers:
+      - text: Over the home Wi-Fi.
+        why: No. There's no Wi-Fi sign.
+      - text: It doesn't work at all.
+        why: No. 5G shows that the internet comes over the mobile network.
+      - text: Over the mobile network.
+        right: true
+        why: Right. The internet comes over the mobile network, not the home one.

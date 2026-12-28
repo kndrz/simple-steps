@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 365 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Draugas sako, kad negali jums prisiskambinti. Ekrano viršuje matote lėktuvą. Kodėl jis negali?
+    answers:
+      - text: Įjungtas lėktuvo režimas.
+        right: true
+        why: Teisingai. Išjunkite jį, ir vėl galėsite skambinti.
+      - text: Sąskaitoje baigėsi pinigai.
+        why: Ne. Lėktuvas rodo lėktuvo režimą, o ne sąskaitą.
+      - text: Telefonas sugedo.
+        why: Ne. Telefonas veikia, tik lėktuvo režimas išjungė ryšį.
+  - question: Skambučiai ateina, bet telefonas neskamba. Ekrano viršuje – perbrauktas varpelis. Ką tai reiškia?
+    answers:
+      - text: Išsikrovė akumuliatorius.
+        why: Ne. Akumuliatorių rodo kitas ženklas.
+      - text: Telefonas nutildytas.
+        right: true
+        why: Teisingai. Įjunkite garsą, ir vėl girdėsite skambučius.
+      - text: Dingo mobilusis ryšys.
+        why: Ne. Ryšį rodo stulpeliai, o skambučiai juk ateina.
+  - question: Ekrano viršuje matote ryšio stulpelius ir 5G, bet „Wi-Fi“ ženklo nėra. Kaip veikia internetas?
+    answers:
+      - text: Per namų „Wi-Fi“.
+        why: Ne. „Wi-Fi“ ženklo juk nėra.
+      - text: Visai neveikia.
+        why: Ne. 5G rodo, kad internetas veikia per mobilųjį ryšį.
+      - text: Per mobilųjį ryšį.
+        right: true
+        why: Teisingai. Internetas ateina per mobilųjį ryšį, ne per namų tinklą.
