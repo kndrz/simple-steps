@@ -11,7 +11,7 @@ check:
         right: true
         why: Žinomas žmogus, stebuklas ir prašymas palikti numerį – netikros reklamos ženklai.
       - text: „Kavinė Kaune ieško virėjos.“
-        why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
+        why: 'Įprastas darbo skelbimas: pelno nežadama, numerio neprašoma.'
   - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
     answers:
       - text: DI gali padirbti ir veidą, ir balsą. Tikrink jos oficialioje paskyroje.

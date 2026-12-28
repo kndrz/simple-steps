@@ -7,7 +7,7 @@ check:
         why: Laiškas dings iš akių, ir reikės jį vėl susirasti.
       - text: Atidarau naują skirtuką.
         right: true
-        why: Adresą rasite naujame skirtuke, o laiškas lauks savajame.
+        why: Adresą rasite naujame skirtuke, o laiškas liks savajame.
       - text: Išsaugau laišką ir išjungiu kompiuterį.
         why: Nereikia. Naujas skirtukas atsidaro per sekundę.
   - question: Viršuje – trys skirtukai, o jums reikia pirmojo. Ką darote?

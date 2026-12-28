@@ -24,7 +24,7 @@
 # photos without marks (for a question).
 id: 201-find-photo
 status: published
-translatedFrom: {lang: lt, source: "24e6833a008c", practice: "b5eb7190cf91"}
+translatedFrom: {lang: lt, source: "eae3c3502fa2", practice: "515c2bd1cb74"}
 unverified: "The names and places of the buttons come from Google and Apple help pages; nobody checked on a real phone how search handles words and months in each language, where the search box and the back arrow are on an Android phone, which way older photos lie, or whether there is a slider"
 order: 471
 group: device

@@ -31,7 +31,7 @@ check:
     answers:
       - text: Prisijungsiu prie paskyros, kurią jau turiu.
         right: true
-        why: Tik dėl to. Su jau turima paskyra registruotis nereikia.
+        why: Tik dėl to. Jau turint paskyrą, registruotis nereikia.
       - text: Ji vienintelė nemokama.
         why: Visomis keturiomis pradėti naudotis galima nemokamai.
       - text: Jos atsakymai visada geriausi ir tiksliausi.

@@ -7,7 +7,7 @@ check:
         why: Gydytojui svarbu žinoti visus vaistus, todėl raštelyje jie reikalingi.
       - text: Vardą, pavardę ir gimimo datą.
         right: true
-        why: Rašteliui ir klausimams jų nereikia, o savo duomenų DI geriau nerašyti.
+        why: Rašteliui ir klausimams jų nereikia, o savo duomenų geriau DI nerašyti.
       - text: Kad petį skauda nuo pirmadienio.
         why: Kada prasidėjo, gydytojui svarbu. Be šios eilutės raštelis būtų mažiau naudingas.
   - question: 'Prašėte tik klausimų, bet DI dar parašė: „Galva svaigsta tikriausiai nuo jūsų tablečių, kelias dienas jų negerkite.“ Ką darote?'

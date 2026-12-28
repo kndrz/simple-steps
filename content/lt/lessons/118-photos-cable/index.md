@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/photocable/cable-connect.svg
       alt: 'Nešiojamasis kompiuteris, laidu sujungtas su telefonu. Telefono ekrane iššokęs langas parodytas dar kartą, padidintas. 1 – jame apibrėžta pirmoji parinktis.'
-    tip: „Android“ nieko neklausia? Braukite nuo ekrano viršaus žemyn ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunamas? Kai kurie laidai tik krauna – pabandykite kitą.
+    tip: „Android“ nieko neklausia? Braukite nuo ekrano viršaus žemyn ir paspauskite pranešimą apie USB. Telefonas vis tiek tik kraunasi? Kai kurie laidai tik krauna – pabandykite kitą.
   - title: Importuokite nuotraukas
     kind: do
     only: [windows]

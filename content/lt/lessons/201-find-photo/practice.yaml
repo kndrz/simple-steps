@@ -28,6 +28,6 @@ check:
         why: Galima, bet ilgai užtruksite. Tikslesnė užuomina paliks mažiau nuotraukų.
       - text: Ištrinu nereikalingas, kad liktų mažiau.
         why: Ištrintos nuotraukos dingtų iš telefono, o ne tik iš paieškos.
-      - text: Vietoj „paplūdimys“ įrašau „Nida“.
+      - text: Vietoj žodžio „paplūdimys“ įrašau „Nida“.
         right: true
         why: Taip. Tada liks Nidoje darytos nuotraukos, o kitų paplūdimių nebus.

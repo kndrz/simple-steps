@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 119 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Atidarėte gydytojo konsultacijos nuorodą. Puslapis siūlo atsisiųsti programą. Ką darote?
+  - question: Atidarėte gydytojo konsultacijos nuorodą. Puslapyje siūloma atsisiųsti programą. Ką darote?
     answers:
       - text: Ieškau, kur prisijungti naršyklėje.
         right: true

@@ -17,7 +17,7 @@
 # Pictures: drawings without words (media/shared/computer-screen-off/).
 id: 220-computer-screen-timeout
 status: published
-translatedFrom: {lang: lt, source: "4a19ae170f96", practice: "d71d94c884cd"}
+translatedFrom: {lang: lt, source: "51ae8210c997", practice: "a308cdaa7991"}
 order: 461
 group: device
 reviewed: 2026-12-27

@@ -27,4 +27,4 @@ check:
       - text: Nuotraukų galerijoje, prie vaizdo įrašų.
         why: Balso įrašai lieka įrašų programėlėje.
       - text: Žinučių programėlėje.
-        why: Ne, nebent jį kam nors nusiuntėte.
+        why: Įrašas ten bus tik tada, jei jį kam nors nusiuntėte.

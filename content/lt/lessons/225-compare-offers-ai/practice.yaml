@@ -18,7 +18,7 @@ check:
       - text: Tikiu. Kompiuteris skaičiuoti moka geriau.
         why: DI gali suklysti ir skaičiuodamas. Čia turi būti 160 €, ne 120 €.
       - text: Klausiu DI, ar jis tikras. Jei taip, gerai.
-        why: DI gali užtikrintai pakartoti klaidą. Patikimiau suskaičiuoti pačiam.
+        why: DI gali užtikrintai pakartoti klaidą. Patikimiau suskaičiuoti patiems.
       - text: 'Suskaičiuoju: 10 € ir 150 €, iš viso 160 €.'
         right: true
         why: Du mėnesiai po 5 € ir dešimt po 15 €. DI suma 40 € per maža.

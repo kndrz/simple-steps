@@ -16,7 +16,7 @@
 # frame, passwords.google.com at the top, enlarged on the right: a shield with a tick and a blue key; three lines (a
 # red triangle, two squares, low bars), numbered 1 to 3; a list of sites with a key on the right.
 id: 207-password-checkup
-translatedFrom: {lang: lt, source: "af25c1025c6d", practice: "d5bf6021679d"}
+translatedFrom: {lang: lt, source: "af25c1025c6d", practice: "5ca0efaf2a37"}
 status: published
 order: 477
 group: safe

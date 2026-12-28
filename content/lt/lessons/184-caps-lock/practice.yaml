@@ -12,7 +12,7 @@ check:
         why: Ne, slaptažodžiui tai nesvarbu. Patikrinkite Caps Lock.
   - question: Rašote laišką, o visos raidės – DIDŽIOSIOS. Ką darote?
     answers:
-      - text: Ištrinu ir rašau iš naujo, su Shift.
+      - text: Ištrinu ir rašau iš naujo, o Shift laikau nuspaustą.
         why: Nereikia. Vienas Caps Lock paspaudimas grąžins mažąsias.
       - text: Vieną kartą paspaudžiu Caps Lock.
         right: true

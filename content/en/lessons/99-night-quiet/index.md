@@ -16,7 +16,7 @@ status: published
 order: 334
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "f4a25a86d2bc", practice: "657647ec1534"}
+translatedFrom: {lang: lt, source: "f4a25a86d2bc", practice: "639df6fa39fe"}
 unverified: "Nobody has seen the Samsung and iPhone schedule keys in this language on a real phone"
 title: Let your phone go quiet at night by itself
 summary: Night-time messages wake you, but you don't want to miss a call from family? The phone goes quiet by itself, and their calls still ring.

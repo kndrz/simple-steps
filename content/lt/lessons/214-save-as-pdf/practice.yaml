@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 214 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Koncerto biliete parašyta „Prie įėjimo rodykite mūsų programėlėje“. PDF jau išsaugojote. Ką darote prieš koncertą?
+  - question: 'Koncerto biliete parašyta: „Prie įėjimo rodykite mūsų programėlėje“. PDF jau išsaugojote. Ką darote prieš koncertą?'
     answers:
       - text: Nieko, juk PDF atsidarys ir be interneto.
         why: Atsidarys, bet prie įėjimo jo gali nepriimti. Darykite taip, kaip parašyta biliete.

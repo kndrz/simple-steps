@@ -15,7 +15,7 @@
 # Pictures: drawings without words (media/shared/keyboard/caps-lock.svg, caps-lock-chromebook.svg, num-lock.svg).
 id: 184-caps-lock
 status: published
-translatedFrom: {lang: lt, source: "4c3a667738d9", practice: "bcfa2ecc59a2"}
+translatedFrom: {lang: lt, source: "4c3a667738d9", practice: "4ce09af0ad1b"}
 order: 453
 group: device
 reviewed: 2026-12-27

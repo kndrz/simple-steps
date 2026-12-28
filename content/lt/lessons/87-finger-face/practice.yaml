@@ -26,7 +26,7 @@ check:
     answers:
       - text: Nusišluostau pirštą arba įrašau kodą.
         right: true
-        why: Šlapio ar purvino piršto jutiklis neatpažįsta. Kodas tinka visada.
+        why: Jutiklis šlapio ar purvino piršto neatpažįsta. Kodas tinka visada.
       - text: Spaudžiu pirštu stipriau ir ilgiau.
         why: Stipriau spausti nepadės. Nusišluostykite pirštą arba įrašykite kodą.
       - text: Išjungiu piršto atspaudą visam laikui.

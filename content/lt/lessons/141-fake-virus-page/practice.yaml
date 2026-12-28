@@ -9,7 +9,7 @@ check:
       - text: Skambinu tuo numeriu – gal tikrai virusas.
         why: Atsilieps sukčiai. Tikri įspėjimai numerio nerodo.
       - text: Išjungiu garsą ir skaitau, kas rašoma toliau.
-        why: Puslapis bandys jus įtikinti. Tiesiog uždarykite naršyklę.
+        why: Puslapyje jus bandys įtikinti. Tiesiog uždarykite naršyklę.
   - question: Paskambinote, ir „technikas“ prašo įdiegti programą, kad jis galėtų pataisyti kompiuterį. Ką darote?
     answers:
       - text: Padedu ragelį ir nieko nediegiu.

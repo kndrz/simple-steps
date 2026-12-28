@@ -25,6 +25,6 @@ check:
         why: Neveiks. Didžiosios ir mažosios raidės skiriasi.
       - text: Hg0kLm2 – tiksliai kaip lipduke.
         right: true
-        why: Taip. Kiekviena raidė ir skaitmuo – kaip parašyta.
+        why: Taip. Kiekviena raidė ir kiekvienas skaitmuo – kaip parašyta.
       - text: HgOkLm2 – su raide O.
         why: Lipduke nulis, ne raidė. Rašykite tiksliai.

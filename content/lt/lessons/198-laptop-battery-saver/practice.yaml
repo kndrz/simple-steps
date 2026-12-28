@@ -10,7 +10,7 @@ check:
         why: Šviesus ekranas akumuliatorių eikvoja greičiau. Įjunkite taupymą.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Tai akumuliatoriaus neįkrauna. Geriau įjunkite taupymą.
-  - question: Svetainė siūlo programą, kuri „padvigubins akumuliatoriaus veikimo laiką“. Ką darote?
+  - question: Svetainėje siūloma programa, kuri „padvigubins akumuliatoriaus veikimo laiką“. Ką darote?
     answers:
       - text: Atsisiunčiu – juk nemokama.
         why: Tokios programos dažnai būna apgaulė. Taupymas jau yra kompiuterio nustatymuose.

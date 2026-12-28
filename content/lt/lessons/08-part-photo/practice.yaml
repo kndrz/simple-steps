@@ -31,4 +31,4 @@ check:
         right: true
         why: Dujų ir elektros patys netaisykite. Klaida čia gali būti pavojinga.
       - text: Klausiu DI, kaip tai padaryti saugiai.
-        why: Su dujomis klaida pavojinga net su išsamiu aprašymu. Kvieskite meistrą.
+        why: Su dujomis klaida pavojinga net turint išsamų aprašymą. Kvieskite meistrą.

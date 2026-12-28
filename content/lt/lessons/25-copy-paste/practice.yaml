@@ -11,7 +11,7 @@ check:
       - text: Numeris.
         right: true
         why: Įklijuojama tai, ką nukopijavote paskutinį kartą.
-  - question: Draugė atsiuntė „Wi-Fi“ slaptažodį iš 20 ženklų. Kaip jį įrašysite?
+  - question: Draugė atsiuntė 20 ženklų „Wi-Fi“ slaptažodį. Kaip jį įrašysite?
     answers:
       - text: Nukopijuosiu ir įklijuosiu.
         right: true
