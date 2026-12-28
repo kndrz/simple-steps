@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 469 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Kodėl programėlė „Google Play“ parduotuvėje laukia eilėje?
+    answers:
+      - text: Atsisiunčiamos kitos programėlės.
+        right: true
+        why: Teisingai. „Google Play“ atsisiunčia po vieną.
+      - text: Programėlė mokama.
+        why: Ne. Prie mokamos programėlės vietoj mygtuko „Įdiegti“ rodoma kaina.
+      - text: Telefonas per senas.
+        why: Ne. Tada programėlės išvis nepavyktų įdiegti.
+  - question: Kur matyti, kas dabar atnaujinama?
+    answers:
+      - text: Eilutėje „Tvarkyti programas ir įrenginį“.
+        right: true
+        why: Teisingai. Ją rasite paspaudę savo nuotrauką ar raidę viršuje dešinėje.
+      - text: Telefono nustatymų skiltyje „Ekranas“.
+        why: Ne. Atsisiuntimai matyti „Google Play“ parduotuvėje.
+      - text: Gautų SMS žinučių sąraše.
+        why: Ne. Atsisiuntimai matyti „Google Play“ parduotuvėje.
+  - question: Palaukėte, bet programėlė vis tiek laukia. Ką darote?
+    answers:
+      - text: Paleidžiu telefoną iš naujo.
+        right: true
+        why: Teisingai. Nepadėjo? Patikrinkite, ar telefone yra laisvos vietos.
+      - text: Atsisiunčiu programėlę iš kitos svetainės.
+        why: Ne. Programėlės iš kitų svetainių gali būti pavojingos.
+      - text: Perku naują telefoną.
+        why: Ne. Dažniausiai užtenka paleisti telefoną iš naujo.
