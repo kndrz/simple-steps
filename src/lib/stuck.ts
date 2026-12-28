@@ -28,6 +28,13 @@ export function backWay(step: Pick<AwayStep, 'open' | 'away'>, line: StepWayBack
 }
 
 /** The ready question's key in locales › help: what to press on a step to do; what it means on one to read. */
+/**
+ * A lesson's or step's title for the question to an AI app, which puts it in quotes of its own
+ * ("lesson „{lesson}“"): its own quotes go, so „„WhatsApp“ kompiuteryje“ reads „WhatsApp kompiuteryje“
+ * (live review 2026-12-28, finding 23). Apostrophes stay.
+ */
+export const unquoted = (title: string): string => title.replace(/[„“”«»"]/g, '');
+
 export function askKey(kind: string): 'help.askText' | 'help.askTextRead' {
   return kind === 'do' ? 'help.askText' : 'help.askTextRead';
 }

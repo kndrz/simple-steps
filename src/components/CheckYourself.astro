@@ -38,6 +38,7 @@ import { variantsOf } from '../lib/progress/devices';
 import { isStaySafe } from '../lib/progress/look-back';
 import { jsonForScript } from '../lib/safe-json';
 import { ticksOf } from '../lib/schema';
+import { unquoted } from '../lib/stuck';
 import { lessonsAt, localeHref } from '../lib/urls';
 
 interface Props {
@@ -185,7 +186,7 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
     from={lesson}
     position={walks[0]!.list.length + 1}
     title={t('check.title')}
-    ask={t('help.askText', { lesson: f(lesson.data.title), step: t('check.title') })}
+    ask={t('help.askText', { lesson: unquoted(f(lesson.data.title)), step: t('check.title') })}
     sensitive={lesson.data.sensitive ?? false}
     labelLang={labelLang}
   />

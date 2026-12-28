@@ -33,7 +33,7 @@ import WayBack from './WayBack.astro';
 import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { comeBackStep, wayBackLines } from '../lib/come-back';
-import { askKey, backWay, isSensitive } from '../lib/stuck';
+import { askKey, backWay, isSensitive, unquoted } from '../lib/stuck';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
@@ -428,10 +428,10 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     from={lesson}
     position={position}
     title={step.title}
-    ask={t(askKey(step.kind), { lesson: f(lesson.data.title), step: f(step.title) })}
+    ask={t(askKey(step.kind), { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) })}
     stepHelp={extra.length > 0}
     sensitive={isSensitive(lesson.data, step)}
-    phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: f(lesson.data.title), step: f(step.title) }) : undefined}
+    phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) }) : undefined}
     labelLang={labelLang}
   >
   {
