@@ -18,22 +18,22 @@ order: 751
 group: internet
 reviewed: 2026-12-28
 title: Gavote nuorodą į dokumentą, bet reikia prieigos? Paprašykite jos
-summary: Atidarote „Google“ dokumento nuorodą, o ekrane parašyta, kad reikia prieigos? Nuoroda veikia – tiesiog savininkas jums dokumento dar nebendrino. Paprašykite prieigos ir palaukite laiško.
+summary: Atidarote „Google“ dokumento nuorodą, o ekrane parašyta, kad reikia prieigos? Nuoroda veikia – tiesiog savininkas dokumento su jumis dar nebendrino. Paprašykite prieigos ir palaukite laiško.
 minutes: 2
 recipe: how-to
 level: everyday
 teaches: [request-access]
 skills: {request-access: Paprašyti prieigos prie dokumento}
 short:
-  - Parašyta, kad reikia prieigos? Dokumento savininkas jums jo dar nebendrino.
+  - Parašyta, kad reikia prieigos? Dokumento savininkas jo su jumis dar nebendrino.
   - Paspauskite **Prašyti prieigos** ir parašykite, kas esate.
   - Kai savininkas leis, gausite laišką su nuoroda.
-  - Turite kelias „Google“ paskyras? Prisijunkite ta, kurios adresu gavote nuorodą.
+  - Turite kelias „Google“ paskyras? Prisijunkite prie tos, kurios adresu gavote nuorodą.
 steps:
   - title: Kas tai?
     kind: read
     text: |
-      Atidarėte nuorodą į „Google“ dokumentą, o ekrane parašyta, kad reikia prieigos (1). Nuoroda veikia – tiesiog dokumento savininkas jums jo dar nebendrino.
+      Atidarėte nuorodą į „Google“ dokumentą, o ekrane parašyta, kad reikia prieigos (1). Nuoroda veikia – tiesiog dokumento savininkas jo su jumis dar nebendrino.
     image:
       src: media/shared/reqaccess/page.svg
       alt: 'Naršyklės langas. Viduryje – dokumentas su spyna, po juo antraštė, kelios teksto eilutės, teksto laukelis, mėlynas mygtukas ir eilutė su apvalia nuotrauka. 1 – apibrėžta antraštė.'
@@ -51,14 +51,14 @@ steps:
   - title: Patikrinkite paskyrą
     kind: do
     away: true
-    text: Puslapyje parašyta, kuria paskyra esate prisijungę (1). Nuorodą gavote kitu el. pašto adresu? Prisijunkite ta paskyra – gal prieiga jau yra.
+    text: Puslapyje parašyta, prie kurios paskyros esate prisijungę (1). Nuorodą gavote kitu el. pašto adresu? Prisijunkite prie tos paskyros – gal prieiga jau yra.
     image:
       src: media/shared/reqaccess/account.svg
       alt: 'Tas pats puslapis. 1 – apibrėžta eilutė su apvalia nuotrauka.'
   - title: Paprašykite prieigos
     kind: do
     away: true
-    text: Paspauskite **Prašyti prieigos** (1). Galite parašyti, kas esate ir kam reikia dokumento (2). Tada išsiųskite prašymą.
+    text: Paspauskite **Prašyti prieigos** (1). Galite parašyti, kas esate ir kam jums reikia dokumento (2). Tada išsiųskite prašymą.
     image:
       src: media/shared/reqaccess/ask.svg
       alt: 'Tas pats puslapis. 1 – apibrėžtas mėlynas mygtukas. 2 – apibrėžtas teksto laukelis virš jo.'

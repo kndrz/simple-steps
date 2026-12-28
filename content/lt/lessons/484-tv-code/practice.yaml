@@ -2,23 +2,23 @@
 check:
   - question: Televizoriaus ekrane rodomas kodas ir adresas, kurį reikia atidaryti telefone. Ką darote?
     answers:
-      - text: Telefone atidarau adresą ir įvedu kodą.
+      - text: Telefone atidarau adresą ir įrašau kodą.
         right: true
         why: Teisingai. Tada pasirinkite savo paskyrą.
-      - text: Kodą įvedu televizoriaus pulteliu.
-        why: Ne. Kodą reikia įvesti telefone ar kompiuteryje.
+      - text: Kodą įrašau televizoriaus pulteliu.
+        why: Ne. Kodą reikia įrašyti telefone ar kompiuteryje.
       - text: Kodą nusiunčiu draugui.
-        why: Ne. Kodo niekam nesiųskite – su juo prie jūsų paskyros prisijungtų kitas.
-  - question: Gavote žinutę su kodu ir prašymu įvesti jį „YouTube“ puslapyje. Ką darote?
+        why: Ne. Kodo niekam nesiųskite – televizorius prisijungtų prie draugo paskyros, ne prie jūsų.
+  - question: Gavote žinutę su kodu ir prašymu įrašyti jį „YouTube“ puslapyje. Ką darote?
     answers:
-      - text: Neįvedu.
+      - text: Neįrašau.
         right: true
-        why: Teisingai. Įveskite tik tą kodą, kurį rodo jūsų televizorius.
-      - text: Įvedu – juk tai „YouTube“ puslapis.
+        why: Teisingai. Įrašykite tik tą kodą, kurį rodo jūsų televizorius.
+      - text: Įrašau – juk tai „YouTube“ puslapis.
         why: Ne. Taip prie jūsų paskyros prisijungtų svetimas įrenginys.
-      - text: Įvedu ir pasirenku savo paskyrą.
+      - text: Įrašau ir pasirenku savo paskyrą.
         why: Ne. Taip atiduotumėte paskyrą svetimam įrenginiui.
-  - question: Kodą įvedėte, bet televizorius neprisijungia. Ką patikrinate?
+  - question: Kodą įrašėte, bet televizorius neprisijungia. Ką patikrinate?
     answers:
       - text: „Wi-Fi“ ryšį abiejuose įrenginiuose.
         right: true
@@ -26,4 +26,4 @@ check:
       - text: Televizoriaus garso nustatymus.
         why: Ne. Garsas prisijungimui nesvarbus.
       - text: Pultelio baterijas.
-        why: Ne. Pultelis čia nesvarbus – kodą įvedėte telefone.
+        why: Ne. Pultelis čia nesvarbus – kodą įrašėte telefone.

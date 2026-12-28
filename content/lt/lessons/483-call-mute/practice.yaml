@@ -4,7 +4,7 @@ check:
     answers:
       - text: Mygtuką su perbrauktu mikrofonu.
         right: true
-        why: Teisingai. Pašnekovas jūsų negirdės, kol vėl jo nepaspausite.
+        why: Teisingai. Pašnekovas jūsų negirdės, kol vėl nepaspausite mygtuko.
       - text: Raudoną mygtuką.
         why: Ne. Juo baigsite pokalbį.
       - text: Garso mygtuką telefono šone.

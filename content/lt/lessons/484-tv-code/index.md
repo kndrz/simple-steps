@@ -24,8 +24,8 @@ unverified: "niekas nematė lietuviškos „YouTube“ programėlės televizoria
 order: 753
 group: device
 reviewed: 2026-12-28
-title: Norite prisijungti prie „YouTube“ televizoriuje? Įveskite kodą telefone
-summary: Rašyti el. pašto adresą televizoriaus pulteliu ilgai. Televizoriuje pasirinkite prisijungimą telefonu – ekrane atsiras adresas ir kodas. Telefone atidarykite tą adresą, įveskite kodą ir pasirinkite savo paskyrą.
+title: Norite prisijungti prie „YouTube“ televizoriuje? Įrašykite kodą telefone
+summary: Rašyti el. pašto adresą televizoriaus pulteliu ilgai. Televizoriuje pasirinkite prisijungimą telefonu – ekrane atsiras adresas ir kodas. Telefone atidarykite tą adresą, įrašykite kodą ir pasirinkite savo paskyrą.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -33,15 +33,15 @@ teaches: [tv-sign-in]
 skills: {tv-sign-in: Prisijungti prie „YouTube“ televizoriuje telefonu}
 short:
   - Televizoriaus programėlėje „YouTube“ pasirinkite **Prisijunkite naudodami telefoną**.
-  - Paspauskite **Atidaryti youtube.com** ir įveskite kodą iš televizoriaus ekrano.
+  - Paspauskite **Atidaryti youtube.com** ir įrašykite kodą iš televizoriaus ekrano.
   - Pasirinkite savo „Google“ paskyrą – televizorius prisijungs pats.
-  - Įveskite tik savo televizoriaus kodą. Kodo, kurį kažkas atsiuntė, neveskite.
+  - Įrašykite tik savo televizoriaus kodą. Kodo, kurį kas nors atsiuntė, nerašykite.
 open: {url: https://youtube.com/activate, name: Google}
 steps:
   - title: Kaip tai veikia?
     kind: read
     text: |
-      Rašyti el. pašto adresą televizoriaus pulteliu ilgai ir nepatogu. Paprasčiau prisijungti telefonu: televizorius parodo kodą (1), o jūs jį įvedate telefone.
+      Rašyti el. pašto adresą televizoriaus pulteliu ilgai ir nepatogu. Paprasčiau prisijungti telefonu: televizorius parodo kodą (1), o jūs jį įrašote telefone.
     image:
       src: media/shared/tvcode/code.svg
       alt: 'Televizorius. Ekrane – adresas, eilutė iš kelių langelių ir kvadratinis QR kodas. 1 – apibrėžta langelių eilutė.'
@@ -54,7 +54,7 @@ steps:
         why: Galima, bet ilgai. Telefonu – greičiau.
         good: false
       - text: Prisijungiu telefonu
-        why: Tinka. Užtenka įvesti trumpą kodą.
+        why: Tinka. Užtenka įrašyti trumpą kodą.
         good: true
   - title: Pasirinkite prisijungimą telefonu
     kind: do
@@ -62,19 +62,19 @@ steps:
     text: Televizoriaus programėlėje „YouTube“ pulteliu pasirinkite **Prisijunkite naudodami telefoną** (1). Ekrane atsiras adresas ir kodas.
     image:
       src: media/shared/tvcode/menu.svg
-      alt: 'Televizorius, šalia – pultelis. Ekrane – du dideli mygtukai vienas po kito. 1 – apibrėžtas viršutinis.'
+      alt: 'Televizorius, šalia – pultelis. Ekrane – du dideli mygtukai vienas virš kito. 1 – apibrėžtas viršutinis.'
       marked: [Prisijunkite naudodami telefoną]
-  - title: Įveskite kodą
+  - title: Įrašykite kodą
     kind: do
     open: {url: https://youtube.com/activate, name: Google}
-    text: Paspauskite **Atidaryti youtube.com** – naujame skirtuke atsidarys „Google“ puslapis kodui įvesti.
-    there: Ten įveskite kodą iš televizoriaus ekrano (1) ir paspauskite **Tęsti** (2).
+    text: Paspauskite **Atidaryti youtube.com** – naujame skirtuke atsidarys „Google“ puslapis kodui įrašyti.
+    there: Ten įrašykite kodą iš televizoriaus ekrano (1) ir paspauskite **Tęsti** (2).
     image:
       src: media/shared/tvcode/phone.svg
       alt: 'Telefono naršyklėje – puslapis su kodo laukeliu ir mėlynu mygtuku. 1 – apibrėžtas kodo laukelis. 2 – apibrėžtas mėlynas mygtukas.'
       marked: [Tęsti]
     tip: Telefonu galite ir nuskaityti QR kodą iš televizoriaus ekrano – tada puslapis atsidarys pats.
-    warning: Įveskite tik kodą iš savo televizoriaus. Kodo, kurį kažkas atsiuntė, neveskite – taip prie jūsų paskyros prisijungtų svetimas įrenginys.
+    warning: Įrašykite tik kodą iš savo televizoriaus. Kodo, kurį kas nors atsiuntė, nerašykite – taip prie jūsų paskyros prisijungtų svetimas įrenginys.
   - title: Pasirinkite paskyrą
     kind: do
     text: Pasirinkite savo „Google“ paskyrą (1) ir patvirtinkite. Po kelių sekundžių televizorius prisijungs.

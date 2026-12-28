@@ -2,7 +2,7 @@
 check:
   - question: Atidarote dokumento nuorodą, o ekrane parašyta, kad reikia prieigos. Ką tai reiškia?
     answers:
-      - text: Savininkas man dokumento dar nebendrino.
+      - text: Savininkas dokumento su manimi dar nebendrino.
         right: true
         why: Teisingai. Paprašykite prieigos.
       - text: Nuoroda sugedo ir neveiks.
@@ -15,14 +15,14 @@ check:
         right: true
         why: Teisingai. Jis gauna laišką ir gali jums leisti.
       - text: „Google“ darbuotojai.
-        why: Ne. Prašymas keliauja tik dokumento savininkui.
+        why: Ne. Prašymas siunčiamas tik dokumento savininkui.
       - text: Visi, kurie turi nuorodą.
         why: Ne. Prašymą mato tik savininkas.
   - question: Turite dvi „Google“ paskyras, o ekrane parašyta, kad reikia prieigos. Ką patikrinate pirmiausia?
     answers:
       - text: Kurią paskyrą naudoju.
         right: true
-        why: Teisingai. Gal dokumentas bendrintas kitai jūsų paskyrai.
+        why: Teisingai. Gal dokumentas bendrintas su kita jūsų paskyra.
       - text: Ar įjungtas „Wi-Fi“ ryšys.
         why: Ne. Internetas veikia – juk puslapis atsidarė.
       - text: Ar veikia ekranas.

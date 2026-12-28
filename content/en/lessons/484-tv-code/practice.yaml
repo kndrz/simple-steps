@@ -8,7 +8,7 @@ check:
       - text: I type the code with the TV remote.
         why: No. The code goes in on a phone or a computer.
       - text: I send the code to a friend.
-        why: No. Never send the code; it would let someone else into your account.
+        why: No. Never send the code; the TV would sign in to your friend's account, not yours.
   - question: You get a message with a code, asking you to type it on a YouTube page. What do you do?
     answers:
       - text: I don't type it.

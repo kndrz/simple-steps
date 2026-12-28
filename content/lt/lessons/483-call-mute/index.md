@@ -58,7 +58,7 @@ steps:
     image:
       src: media/shared/callmute/mute.svg
       alt: 'Du telefono pokalbio ekranai, tarp jų rodyklė. 1 – kairėje apibrėžtas tamsus mygtukas su perbrauktu mikrofonu. 2 – dešinėje tas pats mygtukas, jau baltas, apibrėžtas.'
-    tip: Spauskite trumpai. Ilgiau palaikius „iPhone“ telefone skambutis sulaikomas.
+    tip: Spauskite trumpai. Ilgiau palaikius, „iPhone“ telefone skambutis sulaikomas.
   - title: Vėl įjunkite mikrofoną
     kind: do
     away: true
