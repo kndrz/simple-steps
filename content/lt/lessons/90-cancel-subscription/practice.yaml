@@ -28,6 +28,6 @@ check:
         right: true
         why: Apmokėtu laiku galite naudotis iki galo, tik kitais metais mokestis nebebus nurašytas.
       - text: Ji išsijungs tą pačią minutę.
-        why: Ne – sumokėtu laikotarpiu galėsite naudotis iki jo pabaigos.
+        why: Sumokėtu laikotarpiu galėsite naudotis iki jo pabaigos.
       - text: Visi pinigai grįš į sąskaitą patys.
         why: Atšaukus prenumeratą, pinigai savaime negrįžta, bet naujas mokestis nebus nurašytas.

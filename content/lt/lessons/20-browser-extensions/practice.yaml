@@ -16,8 +16,8 @@ check:
     answers:
       - text: Uždarau puslapį.
         right: true
-        why: Puslapis, kuris verčia ką nors įsidiegti, – įspėjamasis ženklas.
-      - text: Įsidiegiu. Be jo filmo neparodys.
+        why: Puslapis, kuriame reikalaujama ką nors įsidiegti, – įspėjamasis ženklas.
+      - text: Įsidiegiu. Filmo be jo neparodys.
         why: Taip dažnai ir atsiranda plėtiniai, rodantys reklamas. Uždarykite puslapį.
       - text: Įsidiegiu, o po filmo pašalinsiu.
         why: Kol plėtinys įdiegtas, jis mato jūsų puslapius. Geriau nediekite visai.

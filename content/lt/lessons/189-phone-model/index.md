@@ -119,7 +119,7 @@ steps:
     image:
       src: media/shared/phonemodel/search.svg
       alt: 'Telefonas su paieška, viršuje adresas google.com. 1 – apibrėžtas paieškos laukelis su dviem parašytais žodžiais. 2 – klaviatūros apačioje dešinėje apibrėžtas mėlynas mygtukas su didinamuoju stiklu.'
-    tip: Reikia kroviklio? Vietoj „dėklas“ parašykite „kroviklis“. Prekės aprašyme turi būti parašytas jūsų modelis.
+    tip: Reikia kroviklio? Vietoj žodžio „dėklas“ parašykite „kroviklis“. Prekės aprašyme turi būti parašytas jūsų modelis.
 ---
 Modelis – ne paslaptis: jį galite drąsiai sakyti pardavėjui ar meistrui. Sakykite visą pavadinimą, su „Pro“, „Plus“ ar „Ultra“, jei jie parašyti: kitam modeliui skirtas dėklas netiks.
 

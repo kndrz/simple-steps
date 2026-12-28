@@ -4,7 +4,7 @@ check:
   - question: Prieš penkias savaites „Chromebook“ kompiuteryje ištrynėte failą. Ar jis dar šiukšliadėžėje?
     answers:
       - text: Taip, jis ten lieka visada.
-        why: „Chromebook“ šiukšliadėžę ištuština pats, po 30 dienų.
+        why: Šiukšliadėžę „Chromebook“ ištuština pats, po 30 dienų.
       - text: Ne, jo ten jau nebėra.
         right: true
         why: Po 30 dienų „Chromebook“ ištrina failą visam laikui. Grąžinkite neatidėliodami.

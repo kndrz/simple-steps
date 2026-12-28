@@ -33,4 +33,4 @@ check:
       - text: Prisijungiu trumpam, juk telefonas tuščias.
         why: Nereikia. Telefonas vėl būtų susietas su jumis, ir valyti tektų iš naujo.
       - text: Pasakau jam savo slaptažodį.
-        why: Niekada. Su slaptažodžiu jis atidarytų jūsų laiškus ir nuotraukas.
+        why: Niekada. Turėdamas slaptažodį, jis atidarytų jūsų laiškus ir nuotraukas.

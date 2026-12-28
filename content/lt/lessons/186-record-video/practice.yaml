@@ -9,7 +9,7 @@ check:
       - text: Trumpą vaizdo įrašą, kaip užvedamas variklis.
         right: true
         why: Meistras išgirs barškesį ir pamatys, iš kur jis sklinda.
-      - text: Žinutę „Užvedant kažkas barška“.
+      - text: 'Žinutę: „Užvedant kažkas barška“.'
         why: Barškesiai būna įvairūs. Vaizdo įraše meistras išgirs pats.
   - question: Paspaudėte apvalų mygtuką ir išgirdote spragtelėjimą. Ekranas atrodo taip. Kas nutiko?
     image:

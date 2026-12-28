@@ -16,7 +16,7 @@ check:
         right: true
         why: Žinutes rasite grupėje, kai ją atidarysite.
       - text: Jos dingsta.
-        why: Niekas nedingsta. Žinutės laukia grupėje.
+        why: Niekas nedingsta. Žinutės lieka grupėje.
       - text: Grupė mato, kad ją nutildėte, ir supyksta.
         why: Kiti nemato, kad grupę nutildėte.
   - question: Prie grupės sąraše matote perbrauktą varpelį. Ką tai reiškia?

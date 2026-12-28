@@ -18,7 +18,7 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
-  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsidarykite [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**: kortelę atsispausdinkite arba nusiųskite sau jos nuorodą. Kitame telefone nuskenuokite kortelės kodą, kompiuteryje atidarykite nuorodą – pažanga persikels.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsidarykite [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**: kortelę atsispausdinkite arba nusiųskite sau jos nuorodą. Kitame telefone nuskenuokite kortelės kodą, kompiuteryje atidarykite nuorodą – pažanga bus perkelta.{{/if}}"
   - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Mūsų serveryje pažanga nesaugoma: ji – tik šiame įrenginyje ir jūsų kortelėje.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg

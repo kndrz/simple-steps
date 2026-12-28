@@ -5,7 +5,7 @@ check:
     answers:
       - text: Nustatymuose pailginu laiką, po kurio ekranas užgęsta.
         right: true
-        why: Ekranas lauks ilgiau, o pasitraukus vis tiek užges.
+        why: Ekranas švies ilgiau, o pasitraukus vis tiek užges.
       - text: Kas minutę spaudžiu bet kurį klavišą.
         why: Veikia, bet vargina. Geriau vieną kartą pakeisti nustatymą.
       - text: Kaskart paleidžiu kompiuterį iš naujo.

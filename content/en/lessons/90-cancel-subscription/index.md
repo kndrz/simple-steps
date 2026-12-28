@@ -21,7 +21,7 @@
 # of subscriptions, and a subscription's page with a red line at the bottom; for question 1, a bank statement where
 # the same app and the same amount come back every month.
 id: 90-cancel-subscription
-translatedFrom: {lang: lt, source: "d52857c29b3a", practice: "c6728d67d0d3"}
+translatedFrom: {lang: lt, source: "d52857c29b3a", practice: "5a69ead24132"}
 status: published
 order: 322
 group: life

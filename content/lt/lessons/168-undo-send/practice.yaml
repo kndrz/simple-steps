@@ -18,7 +18,7 @@ check:
         right: true
         why: Laikas praėjo. Antras laiškas su pataisymu – geriausia išeitis.
       - text: Taip, jei paskambinsiu „Google“.
-        why: „Google“ išsiųsto laiško nesugrąžina.
+        why: Išsiųsto laiško „Google“ nesugrąžina.
   - question: Dažnai susizgrimbate per vėlai. Ką galite padaryti kompiuteryje?
     answers:
       - text: Nustatyti „Anuliuoti siuntimą“ – 30.

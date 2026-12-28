@@ -20,7 +20,7 @@ check:
         right: true
         why: Svetainė suranda jūsų pažangą pagal el. pašto adresą. Baigtos pamokos atsiras ir ten.
       - text: Naują – juk telefonas naujas.
-        why: Su nauju adresu pradėsite nuo nulio. Įrašykite tą patį.
+        why: Įrašę naują adresą, pradėsite nuo nulio. Įrašykite tą patį.
       - text: Bet kurį. Svetainė mane pažįsta.
         why: Naujame telefone ji jūsų dar nepažįsta. Baigtas pamokas matysite tik įrašę tą patį adresą.
   - question: Paspaudėte **Atsiųsti man kodą**, bet laiško nėra. Ką darote?

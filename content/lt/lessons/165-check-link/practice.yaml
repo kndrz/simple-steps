@@ -23,7 +23,7 @@ check:
     answers:
       - text: Paspausti ir pažiūrėti, kas atsidarys.
         why: Tada jau būsite ten. Pirma perskaitykite adresą.
-      - text: Užvesti pelę ir pažiūrėti apačioje.
+      - text: Užvesti pelės žymeklį ir pažiūrėti apačioje.
         right: true
         why: Ten matysite adresą jo nepaspaudę.
       - text: Patikėti – mygtukas atrodo tvarkingai.
