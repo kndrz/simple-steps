@@ -6,10 +6,10 @@ Atnaujinta: {{legal.lastUpdated}}
 
 ## Trumpai
 
-- Visomis pamokomis galite naudotis **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
+- Visomis pamokomis galite naudotis **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio. Jei vardą įrašysite, jis liks jūsų įrenginyje.
 - Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
 {{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, atliktas užduotis (pažymėtas paspaudus „Toliau“) ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
-{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto adreso ir jokių kitų asmens duomenų.
+{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto adreso, o jūsų pažanga mums nesiunčiama.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
 ## Kas tvarko jūsų duomenis
@@ -37,7 +37,19 @@ Kaip ir bet kurioje svetainėje, puslapius jums siunčiantis serveris (jį valdo
 
 ### 2. Pažanga jūsų įrenginyje
 
-Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ mygtuku „Supratau“, ir kiekvienam besimokančiajam – kokį telefoną ir kokį kompiuterį jis naudoja (tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko), kad kitose pamokose to nebereikėtų klausti. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+Vardo nurodyti neprivalote. Jei jį įrašysite, jis liks šio įrenginio naršyklėje. Ten pat saugoma ir jūsų pažanga. Ją galite ištrinti puslapyje „Mano pažanga“, o vardą – puslapyje „Kas mokosi?“.
+
+Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+
+Štai ką tiksliai svetainė įsimena naršyklės vietinėje saugykloje (angl. *localStorage*):
+
+- kiekvieno šiame įrenginyje besimokančiojo vardą ar paveikslėlį, kurį pasirinkote (pvz., „Mama“);
+- kuriuos pamokų žingsnius kiekvienas jų jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką;
+- {{#if features.lookBack}}kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}jei ši svetainė anksčiau siūlė trumpą prisiminimą, – kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}};
+- kokį telefoną ir kokį kompiuterį kiekvienas jų naudoja: tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko. Taip kitos pamokos to nebeklausia;
+- kad kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ uždarėte mygtuku „Supratau“.
+
+Kol puslapis atidarytas, svetainė dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos. Tai laikoma naršyklės sesijos saugykloje (angl. *sessionStorage*) ir dingsta uždarius skirtuką.
 
 - **Kodėl:** kad galėtumėte mokytis toliau nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
 - **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose, ištrynus šios svetainės duomenis.
