@@ -5,7 +5,7 @@ check:
     answers:
       - text: Tell the tablet to forget the network, then join again.
         right: true
-        why: Right. Then the tablet asks for the new password.
+        why: Then the tablet asks for the new password.
       - text: Wait a few days for the tablet to connect by itself.
         why: It won't; it keeps trying the old password.
       - text: Switch the router off and on several times in a row.
@@ -13,18 +13,18 @@ check:
   - question: What will you type when you join the network again?
     answers:
       - text: The phone's PIN.
-        why: No. The PIN unlocks the phone, not the network.
+        why: The PIN unlocks the phone, not the network.
       - text: The new Wi-Fi password.
         right: true
-        why: Right. The old one no longer works.
+        why: The old one no longer works.
       - text: The old password once more.
-        why: No. It has been changed, so it won't work.
+        why: It has been changed, so it won't work.
   - question: You pressed Forget. What did the phone forget?
     answers:
       - text: All its photos and messages.
-        why: No. Photos, messages and apps stay.
+        why: Photos, messages and apps stay.
       - text: All the other saved networks.
-        why: No. Only that one network is forgotten.
+        why: Only that one network is forgotten.
       - text: Only that network's saved password.
         right: true
-        why: Right. Next time, you type it in again.
+        why: Next time, you type it in again.

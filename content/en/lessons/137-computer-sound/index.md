@@ -4,7 +4,7 @@ status: published
 order: 377
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "9dce94059629", practice: "36c8433caf52"}
+translatedFrom: {lang: lt, source: "9dce94059629", practice: "eab8c2c4d967"}
 title: Set the sound on a computer
 summary: A video is silent, or plays outside your headphones? It's all in one sign by the clock.
 minutes: 3

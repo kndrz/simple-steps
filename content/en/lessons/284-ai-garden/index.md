@@ -9,7 +9,7 @@ unverified: "Nobody has sent ChatGPT this request: the calendar it makes hasn't 
 order: 553
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "75350cb34d40", practice: "742e0185d158"}
+translatedFrom: {lang: lt, source: "75350cb34d40", practice: "465bee00eeca"}
 title: When to sow and plant? AI makes a garden calendar
 summary: Not sure when to sow tomatoes and when to plant them outside? AI makes a month-by-month calendar for your garden.
 minutes: 5

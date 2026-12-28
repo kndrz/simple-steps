@@ -11,18 +11,18 @@ check:
   - question: An email from a stranger offers to “win a prize”. At the bottom there's an “Unsubscribe” link. What do you do?
     answers:
       - text: I press “Unsubscribe” so they stop writing.
-        why: No. That tells scammers the address is real.
+        why: That tells scammers the address is real.
       - text: I press nothing in it.
         right: true
-        why: Right. Links in emails from strangers may be from scammers.
+        why: Links in emails from strangers may be from scammers.
       - text: I reply and ask them to stop writing.
-        why: No. A reply also shows the address is real.
+        why: A reply also shows the address is real.
   - question: Yesterday you unsubscribed from a newsletter, and today it came again. What do you do?
     answers:
       - text: I press “Unsubscribe” ten more times.
         why: No need. The sender needs a few days.
       - text: I wait a few days.
         right: true
-        why: Right. Emails may keep coming for a few days.
+        why: Emails may keep coming for a few days.
       - text: I call the post office.
         why: No need. Just wait a few days.

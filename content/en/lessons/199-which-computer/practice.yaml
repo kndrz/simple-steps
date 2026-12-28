@@ -18,13 +18,13 @@ check:
       - text: On the computer's box.
         why: That's the version on the day you bought it. The system may have updated since.
       - text: On the browser's start page.
-        why: No. The system version is in settings.
+        why: The system version is in settings.
   - question: On the phone, a technician asks for your computer's password to “check the system”. What do you do?
     answers:
       - text: I tell them. They're a technician, after all.
-        why: No. Nobody needs a password to learn the model and system.
+        why: Nobody needs a password to learn the model and system.
       - text: I don't. I look in settings.
         right: true
         why: Yes. You'll find the model and system yourself, and you never give your password to anyone.
       - text: I send it in a message.
-        why: No. Never send your password to anyone.
+        why: Never send your password to anyone.

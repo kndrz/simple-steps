@@ -7,9 +7,9 @@ check:
         right: true
         why: A page opens; tick the box and press the button.
       - text: The phone is broken.
-        why: No. The network is waiting for you to accept its rules.
+        why: The network is waiting for you to accept its rules.
       - text: The hospital bans the internet for every visitor.
-        why: No. The network is waiting for you to accept its rules.
+        why: The network is waiting for you to accept its rules.
   - question: A café's Wi-Fi page asks for your card number. What do you do?
     answers:
       - text: I type it in; the café is real, so why not.
@@ -27,4 +27,4 @@ check:
       - text: The one with the stronger signal.
         why: The signal says nothing. Ask the staff.
       - text: Either; they're the same, both are called café.
-        why: No. Ask the staff.
+        why: Ask the staff.

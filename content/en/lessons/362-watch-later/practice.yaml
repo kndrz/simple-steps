@@ -7,24 +7,24 @@ check:
         why: You could, but by evening the title is easy to forget.
       - text: Save it to Watch later.
         right: true
-        why: Right. In the evening you'll find it under You.
+        why: In the evening you'll find it under You.
       - text: Ask them to send it again tonight.
         why: No need. A saved video waits for you in the list.
   - question: How do you find your saved videos in the evening?
     answers:
       - text: Open the phone's photos.
-        why: No. The videos stay in the YouTube app, not in your photos.
+        why: The videos stay in the YouTube app, not in your photos.
       - text: Search for “later”.
-        why: No. Search finds other people's videos; your list is under You.
+        why: Search finds other people's videos; your list is under You.
       - text: Press You, then Watch later.
         right: true
-        why: Right. All your saved videos wait there.
+        why: All your saved videos wait there.
   - question: You pressed the three dots next to a video, but there's no Watch later row. Why?
     answers:
       - text: It's a video made for kids.
         right: true
-        why: Right. Videos made for kids can't be saved.
+        why: Videos made for kids can't be saved.
       - text: The phone is too old.
-        why: No. The phone has nothing to do with it; videos made for kids can't be saved.
+        why: The phone has nothing to do with it; videos made for kids can't be saved.
       - text: The video is too long.
-        why: No. Length doesn't matter; videos made for kids can't be saved.
+        why: Length doesn't matter; videos made for kids can't be saved.

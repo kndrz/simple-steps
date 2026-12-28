@@ -18,7 +18,7 @@ status: published
 order: 509
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "bb8b810bba9f", practice: "42dba5089f0a"}
+translatedFrom: {lang: lt, source: "bb8b810bba9f", practice: "01673598e523"}
 unverified: "The words come from the makers' help pages and the system's own strings; nobody has seen them on a real phone"
 title: Know who's calling without looking
 summary: At work or driving, you want to know at once whether it's family calling? Give them their own ringtone.

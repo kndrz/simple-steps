@@ -25,7 +25,7 @@ check:
   - question: Jums atvykus į kitą šalį, operatorius atsiuntė SMS – čia internetas kainuoja papildomai. Ką darote?
     answers:
       - text: Ištrinu žinutę – tai sukčiai.
-        why: Ne. Tokią žinutę operatorius siunčia atvykusiems. Joje nieko spausti nereikia – jei yra nuoroda, jos nespauskite.
+        why: Tokią žinutę operatorius siunčia atvykusiems. Joje nieko spausti nereikia – jei yra nuoroda, jos nespauskite.
       - text: Išjungiu tarptinklinį ryšį.
         right: true
         why: Taip. Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.

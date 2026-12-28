@@ -3,27 +3,27 @@ check:
   - question: Nusipirkote naują dulkių siurblį. Ką verta padaryti su čekiu iškart?
     answers:
       - text: Išmesti – juk siurblys naujas.
-        why: Ne. Sugedus siurbliui, čekio gali prireikti.
+        why: Sugedus siurbliui, čekio gali prireikti.
       - text: Nufotografuoti visą čekį.
         right: true
-        why: Teisingai. Nuotrauka neišbluks, net jei čekis išbluks.
+        why: Nuotrauka neišbluks, net jei čekis išbluks.
       - text: Nufotografuoti tik sumą.
         why: Neužtenka. Reikia ir datos, ir parduotuvės pavadinimo.
   - question: Kodėl verta čekių nuotraukas laikyti viename albume?
     answers:
       - text: Prireikus jas rasite per kelias sekundes.
         right: true
-        why: Teisingai. Nereikės ieškoti tarp šimtų kitų nuotraukų.
+        why: Nereikės ieškoti tarp šimtų kitų nuotraukų.
       - text: Albume nuotraukos tampa ryškesnės.
-        why: Ne. Albumas nuotraukų nekeičia, tik jas surenka.
+        why: Albumas nuotraukų nekeičia, tik jas surenka.
       - text: Albumą mato visi jūsų draugai.
-        why: Ne. Albumą matote tik jūs, nebent jį bendrinate.
+        why: Albumą matote tik jūs, nebent jį bendrinate.
   - question: Sugedo skalbimo mašina, o popierinis čekis jau išblukęs. Ką darote?
     answers:
       - text: Perrašau čekį ranka iš atminties.
-        why: Ne. Tokio čekio pardavėjas nepriims.
+        why: Tokio čekio pardavėjas nepriims.
       - text: Parodau čekio nuotrauką telefone.
         right: true
-        why: Teisingai. Joje matyti data ir suma.
+        why: Joje matyti data ir suma.
       - text: Išmetu mašiną – be čekio niekas nepadės.
-        why: Ne. Padės čekio nuotrauka ar banko išrašas.
+        why: Padės čekio nuotrauka ar banko išrašas.

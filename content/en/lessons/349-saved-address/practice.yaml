@@ -7,18 +7,18 @@ check:
         why: No need. Click the address, and the boxes fill in by themselves.
       - text: Click it and check the boxes.
         right: true
-        why: Right. You saved the address yourself, and checking is always worth it.
+        why: You saved the address yourself, and checking is always worth it.
       - text: Close the page; it may be a scam.
-        why: No. It's the address you saved, offered by the browser itself.
+        why: It's the address you saved, offered by the browser itself.
   - question: You've moved house. How do you change the saved address?
     answers:
       - text: In settings, the three dots next to it, then “Edit”.
         right: true
-        why: Right. Change the address and save it.
+        why: Change the address and save it.
       - text: You can't; you'd need to install another browser.
-        why: No. You can change or delete a saved address at any time.
+        why: You can change or delete a saved address at any time.
       - text: Ask the shop to change it.
-        why: No. Your browser keeps the address, not the shop.
+        why: Your browser keeps the address, not the shop.
   - question: You're on a library computer. Do you save your address in the browser?
     answers:
       - text: Yes; next time I'll order faster.
@@ -27,4 +27,4 @@ check:
         why: The address would stay on the computer after you leave.
       - text: No; I don't save it on others' computers.
         right: true
-        why: Right. On someone else's computer, browse in a private window.
+        why: On someone else's computer, browse in a private window.

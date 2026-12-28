@@ -6,24 +6,24 @@ check:
         why: Užtruks ilgiau – kol išjungsite, telefonas skambės.
       - text: Paspausti garsumo mygtuką šone.
         right: true
-        why: Teisingai. Telefonas iškart nutils.
+        why: Telefonas iškart nutils.
       - text: Atidaryti nustatymus ir sumažinti garsą.
         why: Užtruks per ilgai. Užtenka vieno mygtuko.
   - question: Nutildėte skambutį. Ar dar galite atsiliepti?
     answers:
       - text: Ne, skambutis jau atmestas.
-        why: Ne. Nutildytas skambutis neatmetamas.
+        why: Nutildytas skambutis neatmetamas.
       - text: Tik paleidus telefoną iš naujo.
-        why: Ne. Nieko paleisti iš naujo nereikia.
+        why: Nieko paleisti iš naujo nereikia.
       - text: Taip, kol skambutis nesibaigė.
         right: true
-        why: Teisingai. Nutildžius skambutis nenutrūksta.
+        why: Nutildžius skambutis nenutrūksta.
   - question: Ką girdi skambinantysis, kai nutildote skambutį?
     answers:
       - text: Įprastą signalą, lyg niekas neatsilieptų.
         right: true
-        why: Teisingai. Skambutis tęsiasi kaip įprastai.
+        why: Skambutis tęsiasi kaip įprastai.
       - text: Pranešimą, kad atmetėte skambutį.
-        why: Ne. Skambinantysis nežino, kad nutildėte.
+        why: Skambinantysis nežino, kad nutildėte.
       - text: Tylą – skambutis iškart nutrūksta.
-        why: Ne. Skambutis tęsiasi, kol atsiliepsite ar jis baigsis.
+        why: Skambutis tęsiasi, kol atsiliepsite ar jis baigsis.

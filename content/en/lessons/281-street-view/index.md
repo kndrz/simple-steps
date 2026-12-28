@@ -8,7 +8,7 @@ unverified: "The steps come from Google Maps help; nobody has seen the round-arr
 order: 550
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "0267599aeba5", practice: "bf7fbd9019e9"}
+translatedFrom: {lang: lt, source: "0267599aeba5", practice: "2bdb8f2f2d42"}
 countryChecked: [step 2 tip]
 title: Look at a place before you go
 summary: Going to a new doctor or a client's house? The map shows you the building, the entrance and the street before you set off.

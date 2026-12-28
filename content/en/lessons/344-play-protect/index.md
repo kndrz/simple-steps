@@ -15,7 +15,7 @@ status: published
 order: 613
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "ae7abe8ccf5b", practice: "61958921ba9d"}
+translatedFrom: {lang: lt, source: "ae7abe8ccf5b", practice: "8288f9c4573d"}
 title: Worried about viruses on an Android phone? Check Play Protect
 summary: Your phone already has protection, Google Play Protect. It checks apps and warns you about harmful ones. Check that it's on.
 minutes: 2

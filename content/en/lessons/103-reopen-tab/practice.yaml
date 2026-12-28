@@ -23,7 +23,7 @@ check:
   - question: Yesterday you closed a page with a recipe. Can you still find it?
     answers:
       - text: No, it's gone for good.
-        why: No. The pages you visited stay in the browser's history.
+        why: The pages you visited stay in the browser's history.
       - text: Only if I saved it.
         why: No need. The browser remembers the pages you visited by itself.
       - text: Yes, in the browser's history.

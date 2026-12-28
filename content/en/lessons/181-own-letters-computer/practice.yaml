@@ -9,7 +9,7 @@ check:
       - text: The key is broken.
         why: The key works; it just types the other keyboard's letter.
       - text: The computer has a virus.
-        why: No. It's only another keyboard, and two keys switch it.
+        why: It's only another keyboard, and two keys switch it.
   - question: Your language's keyboard is added, but the computer still types without its letters. What do you do?
     answers:
       - text: I add the same keyboard again.

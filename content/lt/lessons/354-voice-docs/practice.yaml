@@ -4,27 +4,27 @@ check:
   - question: Rašymas balsu įjungtas, bet kalbate, o lape nieko neatsiranda. Ką darote?
     answers:
       - text: Kalbu garsiau ir greičiau.
-        why: Ne. Pirmiausia reikia įjungti mikrofoną.
+        why: Pirmiausia reikia įjungti mikrofoną.
       - text: Spusteliu mikrofoną, kad taptų raudonas.
         right: true
-        why: Teisingai. Tekstas rašomas tik tada, kai mikrofonas raudonas.
+        why: Tekstas rašomas tik tada, kai mikrofonas raudonas.
       - text: Uždarau dokumentą ir atidarau naują.
-        why: Ne. Tekstas neatsiranda, nes mikrofonas dar neįjungtas.
+        why: Tekstas neatsiranda, nes mikrofonas dar neįjungtas.
   - question: Padiktavote laišką, bet jame nėra nė vieno taško. Kodėl?
     answers:
       - text: Taip veikia rašymas balsu lietuviškai.
         right: true
-        why: Teisingai. Taškus ir kablelius paskui sudėkite patys.
+        why: Taškus ir kablelius paskui sudėkite patys.
       - text: Kalbėjote per tyliai.
-        why: Ne. Skyrybos ženklų lietuviškai balsu neužrašysite, kad ir kaip garsiai kalbėtumėte.
+        why: Skyrybos ženklų lietuviškai balsu neužrašysite, kad ir kaip garsiai kalbėtumėte.
       - text: Sugedo kompiuterio mikrofonas.
-        why: Ne. Jei tekstas atsirado, mikrofonas veikia.
+        why: Jei tekstas atsirado, mikrofonas veikia.
   - question: Baigėte diktuoti. Kaip sustabdyti rašymą balsu?
     answers:
       - text: Uždaryti naršyklę.
-        why: Ne. Užtenka spustelėti mikrofoną.
+        why: Užtenka spustelėti mikrofoną.
       - text: Paspausti Enter.
-        why: Ne. Enter tik pradeda naują eilutę.
+        why: Enter tik pradeda naują eilutę.
       - text: Dar kartą spustelėti mikrofoną.
         right: true
-        why: Teisingai. Mikrofonas nebebus raudonas, ir rašymas balsu sustos.
+        why: Mikrofonas nebebus raudonas, ir rašymas balsu sustos.

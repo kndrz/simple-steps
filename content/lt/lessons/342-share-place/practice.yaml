@@ -4,7 +4,7 @@ check:
     answers:
       - text: Palaikau pirštą ant žemėlapio ir nusiunčiu smeigtuką.
         right: true
-        why: Teisingai. Smeigtukas parodo vietą ir be adreso.
+        why: Smeigtukas parodo vietą ir be adreso.
       - text: Nusiunčiu artimiausio kaimo pavadinimą.
         why: Kaime jie dar ieškos. Smeigtukas parodo tikslią vietą.
       - text: Paaiškinu kelią telefonu, kai jie jau važiuos.
@@ -12,17 +12,17 @@ check:
   - question: Draugas paspaudė jūsų atsiųstą nuorodą. Ką jis pamatys?
     answers:
       - text: Tik vietos pavadinimą be žemėlapio.
-        why: Ne. Atsidarys žemėlapis su ta vieta.
+        why: Atsidarys žemėlapis su ta vieta.
       - text: Žemėlapį su ta vieta.
         right: true
-        why: Teisingai. Iš ten jis galės rasti ir kelią.
+        why: Iš ten jis galės rasti ir kelią.
       - text: Vietą, kurioje dabar esate.
-        why: Ne. Nuoroda rodo tik nusiųstą vietą, ne jus.
+        why: Nuoroda rodo tik nusiųstą vietą, ne jus.
   - question: Kurjeris klausia, kaip rasti jūsų dirbtuves. Ką paspausite vietos kortelėje?
     answers:
       - text: „Bendrinti“.
         right: true
-        why: Teisingai. Tada pasirinksite programėlę ir nusiųsite nuorodą.
+        why: Tada pasirinksite programėlę ir nusiųsite nuorodą.
       - text: „Išsaugoti“.
         why: Taip vieta liktų jūsų sąraše, bet kurjeris jos negautų.
       - text: Mėlyną maršruto mygtuką.

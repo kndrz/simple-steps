@@ -18,7 +18,7 @@ check:
       - text: The website is safe.
         why: The star says nothing about safety. It only shows the website is bookmarked.
       - text: The website is blocked for you.
-        why: No. The star only saves the website.
+        why: The star only saves the website.
   - question: You bookmarked a website. Where do you find it next time?
     answers:
       - text: In the search, if I search again.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Open a new tab and the bookmark is on the bar under the address bar.
       - text: On the computer's desktop.
-        why: No. The bookmark stays in the browser, not on the desktop.
+        why: The bookmark stays in the browser, not on the desktop.

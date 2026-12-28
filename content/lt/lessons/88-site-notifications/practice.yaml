@@ -21,13 +21,13 @@ check:
         right: true
         why: Taip svetainė negaus leidimo ir neturės kaip zyzti.
       - text: Nesvarbu, abu mygtukai vienodi.
-        why: Ne. „Leisti“ duoda svetainei teisę siųsti pranešimus.
+        why: „Leisti“ duoda svetainei teisę siųsti pranešimus.
   - question: Uždraudėte svetainei siųsti pranešimus. Kas nutiks?
     answers:
       - text: Svetainė nebeatsidarys.
         why: Atsidarys kaip anksčiau, tik nebesiųs pranešimų.
       - text: Dings visi kiti pranešimai.
-        why: Ne. Kitų svetainių ir programėlių pranešimai ateis, kaip ateidavo.
+        why: Kitų svetainių ir programėlių pranešimai ateis, kaip ateidavo.
       - text: Nebeateis tik tos svetainės pranešimai.
         right: true
         why: Uždraudėte tik vienai svetainei, visa kita veikia kaip anksčiau.

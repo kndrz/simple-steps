@@ -30,4 +30,4 @@ check:
         right: true
         why: Šie jungikliai keičia tik klavišų garsą ir virpėjimą.
       - text: Skambučio nebus girdėti tik naktį.
-        why: Ne. Klaviatūros nustatymai skambučių neliečia.
+        why: Klaviatūros nustatymai skambučių neliečia.

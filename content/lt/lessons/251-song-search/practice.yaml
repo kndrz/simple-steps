@@ -25,6 +25,6 @@ check:
         right: true
         why: Ir „Google“, ir „Shazam“ dainas atpažįsta nemokamai.
       - text: Mokama už kiekvieną dainą.
-        why: Ne. Mokėti nereikia.
+        why: Mokėti nereikia.
       - text: Reikia mėnesio prenumeratos.
-        why: Ne. Prenumeratos nereikia.
+        why: Prenumeratos nereikia.

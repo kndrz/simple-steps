@@ -7,9 +7,9 @@ check:
         right: true
         why: Type a few letters, and the keyboard offers the whole address.
       - text: Your bank card number.
-        why: No. The keyboard would offer it anywhere – to other eyes too.
+        why: The keyboard would offer it anywhere – to other eyes too.
       - text: Your email password.
-        why: No. Don't keep a password in the keyboard.
+        why: Don't keep a password in the keyboard.
   - question: You made the shortcut “adr”. You type it in a chat, but the whole address doesn't show. What do you check?
     image:
       src: media/shared/textshort/idea.svg

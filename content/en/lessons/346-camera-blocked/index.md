@@ -20,7 +20,7 @@ unverified: "Nobody has seen the “Site settings” row in the box that opens f
 order: 615
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "93635472d324", practice: "080936b87632"}
+translatedFrom: {lang: lt, source: "93635472d324", practice: "8b65358331a9"}
 title: In a video call, nobody can see or hear you? Unblock the camera and microphone
 summary: The browser asked about the camera, and you blocked it by mistake? Then the site can't see or hear you. You can give the permission back in a minute.
 minutes: 2

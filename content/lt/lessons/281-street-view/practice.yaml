@@ -7,24 +7,24 @@ check:
         why: Juo paskambintumėte į tą vietą.
       - text: Nuotrauką su apskritos rodyklės ženklu.
         right: true
-        why: Teisingai. Ji atidaro gatvės vaizdą.
+        why: Ji atidaro gatvės vaizdą.
       - text: Mėlyną mygtuką su rodykle.
         why: Jis parodytų kelią iki tos vietos.
   - question: Gatvės nuotraukose matote parduotuvę, kurios jau seniai nebėra. Kodėl?
     answers:
       - text: Nuotraukos darytos prieš kelerius metus.
         right: true
-        why: Teisingai. Todėl iškabos ar tvoros vietoje gali būti kitokios.
+        why: Todėl iškabos ar tvoros vietoje gali būti kitokios.
       - text: Žemėlapis rodo kitą miestą.
-        why: Ne. Gatvė ta pati, tik nuotraukos senesnės.
+        why: Gatvė ta pati, tik nuotraukos senesnės.
       - text: Telefonas sugedo.
-        why: Ne. Nuotraukoms tiesiog gali būti keleri metai.
+        why: Nuotraukoms tiesiog gali būti keleri metai.
   - question: Kaip gatvės vaizde žengti į priekį?
     answers:
       - text: Papurtyti telefoną.
         why: Taip niekas nepasikeis. Paspauskite rodyklę ant gatvės.
       - text: Paspausti rodyklę ant gatvės.
         right: true
-        why: Teisingai. Kiekvienas paspaudimas – keli žingsniai į priekį.
+        why: Kiekvienas paspaudimas – keli žingsniai į priekį.
       - text: Paspausti atgal rodančią rodyklę viršuje.
         why: Taip išeisite iš gatvės vaizdo.

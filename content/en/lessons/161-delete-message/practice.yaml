@@ -18,7 +18,7 @@ check:
         right: true
         why: After about two days, you can’t delete it for everyone. Write that it wasn’t meant for them.
       - text: The person blocked you.
-        why: No. You can delete for everyone only for a while after sending.
+        why: You can delete for everyone only for a while after sending.
   - question: You deleted a message for everyone. Has your friend surely not seen it?
     answers:
       - text: Yes, it vanished before they read it.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Deleting removes the message, not what the person already saw.
       - text: Yes, because WhatsApp tells you so.
-        why: No. They may have read it in the notification without opening the chat.
+        why: They may have read it in the notification without opening the chat.

@@ -13,12 +13,12 @@ check:
   - question: You sent a link, and your friend writes “Need access”. What happened?
     answers:
       - text: Your friend's phone is broken.
-        why: No. The file is still closed to others.
+        why: The file is still closed to others.
       - text: You didn't pick “Anyone with the link”.
         right: true
         why: Change the access and the link opens.
       - text: Drive deleted the file after sending; upload it again.
-        why: No. The file is there; access is just restricted.
+        why: The file is there; access is just restricted.
   - question: You need to send a copy of your passport to an office. Is an “Anyone with the link” link right?
     answers:
       - text: No, I send it directly, as the office asks.

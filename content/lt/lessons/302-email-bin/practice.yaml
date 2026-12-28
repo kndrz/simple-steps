@@ -7,23 +7,23 @@ check:
         why: Grąžinsite. 30 dienų jis laukia šiukšliadėžėje.
       - text: Ieškau šiukšliadėžėje.
         right: true
-        why: Teisingai. Ištrinti laiškai ten laukia 30 dienų.
+        why: Ištrinti laiškai ten laukia 30 dienų.
       - text: Prašau parduotuvės atsiųsti jį iš naujo.
         why: Galima, bet ilgiau. Pirmiausia pažiūrėkite šiukšliadėžėje.
   - question: Laišką ištrynėte prieš du mėnesius. Ar jis dar šiukšliadėžėje?
     answers:
       - text: Taip, ten laiškai laikomi visada.
-        why: Ne. Po 30 dienų jie ištrinami visam laikui.
+        why: Po 30 dienų jie ištrinami visam laikui.
       - text: Taip, jei jo neatidariau.
-        why: Ne. Po 30 dienų ištrinami visi laiškai.
+        why: Po 30 dienų ištrinami visi laiškai.
       - text: Greičiausiai ne – po 30 dienų jie ištrinami.
         right: true
-        why: Teisingai. Tokio laiško teks paprašyti siuntėjo iš naujo.
+        why: Tokio laiško teks paprašyti siuntėjo iš naujo.
   - question: Šiukšliadėžėje radote reikiamą laišką. Ką su juo darote?
     answers:
       - text: Perkeliu jį į gautuosius.
         right: true
-        why: Teisingai. Ten jį ir rasite, kai prireiks.
+        why: Ten jį ir rasite, kai prireiks.
       - text: Palieku jį ten – vis tiek rasiu.
         why: Po 30 dienų jis išsitrins. Perkelkite jį į gautuosius.
       - text: Persiunčiu jį sau.

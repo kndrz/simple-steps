@@ -5,26 +5,26 @@ check:
     answers:
       - text: Telefonas pats užsirakins.
         right: true
-        why: Teisingai. Atrakinti jį galės tik tas, kas žino jūsų kodą.
+        why: Atrakinti jį galės tik tas, kas žino jūsų kodą.
       - text: Telefonas ims garsiai pypsėti.
-        why: Ne. Apsauga telefoną užrakina, o ne pypsi.
+        why: Apsauga telefoną užrakina, o ne pypsi.
       - text: Telefonas iškart viską ištrins.
-        why: Ne. Jis tik užsirakina, o duomenys lieka.
+        why: Jis tik užsirakina, o duomenys lieka.
   - question: Vagis nužiūrėjo jūsų kodą ir pavogė „iPhone“ telefoną. Ko jis negalės padaryti be jūsų veido, kai telefonas toli nuo namų?
     answers:
       - text: Paskambinti kitu numeriu.
         why: Skambinti jis galės. Apsauga saugo slaptažodžius ir paskyrą.
       - text: Atidaryti išsaugotus slaptažodžius.
         right: true
-        why: Teisingai. Be jūsų veido ar piršto jų niekas nepamatys.
+        why: Be jūsų veido ar piršto jų niekas nepamatys.
       - text: Pažiūrėti, kiek dabar valandų.
         why: Laikrodį matys bet kas. Apsauga saugo slaptažodžius.
   - question: '„Android“ telefone jungiklis „Užraktas nustačius vagystę“ pilkas ir neįsijungia. Ką tai reiškia?'
     answers:
       - text: Telefonas sugedęs.
-        why: Ne. Tiesiog šis telefonas tokios apsaugos neturi.
+        why: Tiesiog šis telefonas tokios apsaugos neturi.
       - text: Už apsaugą reikia sumokėti.
-        why: Ne. Apsauga nemokama, bet ne visi telefonai ją turi.
+        why: Apsauga nemokama, bet ne visi telefonai ją turi.
       - text: Šis telefonas tokios apsaugos neturi.
         right: true
-        why: Teisingai. Taip rašoma ir „Google“ pagalboje.
+        why: Taip rašoma ir „Google“ pagalboje.

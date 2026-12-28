@@ -23,7 +23,7 @@ check:
   - question: Telefone ištrinate seną, nebereikalingą adresatą. Kas nutinka paskyroje?
     answers:
       - text: Jis lieka paskyroje visam laikui.
-        why: Ne. Paskyra rodo tą patį, ką telefonas.
+        why: Paskyra rodo tą patį, ką telefonas.
       - text: Telefonas neleis jo ištrinti.
         why: Leis. Todėl trinkite tik tai, ko nebereikia.
       - text: Jis dingsta ir iš paskyros.

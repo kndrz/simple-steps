@@ -4,27 +4,27 @@ check:
   - question: Įjungėte naudotą telefoną, ir jame atsirado ekranas su kalbų sąrašu. Ką tai reiškia?
     answers:
       - text: Telefonas sugedęs.
-        why: Ne. Taip atrodo kiekvienas išvalytas telefonas.
+        why: Taip atrodo kiekvienas išvalytas telefonas.
       - text: Telefonas išvalytas – galiu tikrinti toliau.
         right: true
-        why: Teisingai. Pradėkite nustatymą ir pažiūrėkite, ar telefonas neprašo kito žmogaus paskyros.
+        why: Pradėkite nustatymą ir pažiūrėkite, ar telefonas neprašo kito žmogaus paskyros.
       - text: Telefone liko pardavėjo duomenys.
-        why: Ne. Išvalytame telefone duomenų nebelieka.
+        why: Išvalytame telefone duomenų nebelieka.
   - question: Telefonas prašo ankstesnio savininko paskyros slaptažodžio, o pardavėjas sako, kad jį pamiršo. Ką darote?
     answers:
       - text: Perku – slaptažodį jis atsiųs vėliau.
-        why: Ne. Jei slaptažodžio negausite, telefonu nesinaudosite.
+        why: Jei slaptažodžio negausite, telefonu nesinaudosite.
       - text: Neperku.
         right: true
-        why: Teisingai. Be ankstesnio savininko slaptažodžio telefonu naudotis neįmanoma.
+        why: Be ankstesnio savininko slaptažodžio telefonu naudotis neįmanoma.
       - text: Perku pigiau ir nešu į taisyklą.
-        why: Ne. Šį užraktą gali nuimti tik tas, kurio paskyra telefone.
+        why: Šį užraktą gali nuimti tik tas, kurio paskyra telefone.
   - question: Telefonas rodo užrakinimo ekraną ir prašo kodo. Ko prašote pardavėjo?
     answers:
       - text: Pasakyti man kodą.
-        why: Ne. Net ir žinant kodą, telefonas liks susietas su jo paskyra.
+        why: Net ir žinant kodą, telefonas liks susietas su jo paskyra.
       - text: Išvalyti telefoną mano akivaizdoje.
         right: true
-        why: Teisingai. Tada pamatysite pasisveikinimo ekraną ir galėsite tikrinti toliau.
+        why: Tada pamatysite pasisveikinimo ekraną ir galėsite tikrinti toliau.
       - text: Nieko – užtenka, kad telefonas įsijungia.
-        why: Ne. Neišvalytas telefonas lieka susietas su pardavėjo paskyra.
+        why: Neišvalytas telefonas lieka susietas su pardavėjo paskyra.

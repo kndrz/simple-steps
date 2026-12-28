@@ -7,18 +7,18 @@ check:
         why: It works, but you don't need to. The word “home” is enough.
       - text: The word “home”.
         right: true
-        why: Right. The map finds the saved address.
+        why: The map finds the saved address.
       - text: The word “back”.
         why: The map won't understand it. Type “home”.
   - question: Who can see the home address you saved?
     answers:
       - text: All your contacts.
-        why: No. Only you can see your home address.
+        why: Only you can see your home address.
       - text: Only you.
         right: true
-        why: Right. Google's help says so.
+        why: Google's help says so.
       - text: Anyone who searches for your name.
-        why: No. Nobody but you can see it.
+        why: Nobody but you can see it.
   - question: You've moved house. How do you change your home address?
     answers:
       - text: I delete the map app.
@@ -27,4 +27,4 @@ check:
         why: It won't. Change the address in your Google account.
       - text: In my account, I press “Home address”.
         right: true
-        why: Right. Type the new address and press “Save”.
+        why: Type the new address and press “Save”.

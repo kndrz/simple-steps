@@ -16,9 +16,9 @@ check:
   - question: Telefonas permirko per liūtį. Jau nušluostėte jį ir iškratėte vandenį. Kur jį dedate?
     answers:
       - text: Į dubenį su ryžiais.
-        why: Ne. Smulkios ryžių dalelės gali telefoną sugadinti.
+        why: Smulkios ryžių dalelės gali telefoną sugadinti.
       - text: Ant šilto radiatoriaus.
-        why: Ne. Karštis gali pakenkti telefonui.
+        why: Karštis gali pakenkti telefonui.
       - text: Ant stalo vėdinamame kambaryje.
         right: true
         why: Taip. Jam reikia sausos vietos, kur juda oras.

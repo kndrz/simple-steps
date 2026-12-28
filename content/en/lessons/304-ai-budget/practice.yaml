@@ -9,12 +9,12 @@ check:
         why: Never tell anyone your card number. The AI doesn't need it either.
       - text: Rough sums; what I earn and what I spend.
         right: true
-        why: Right. Round numbers are enough.
+        why: Round numbers are enough.
   - question: The AI says 300 will be left, but you think it's less. What do you do?
     answers:
       - text: Check it with a calculator.
         right: true
-        why: Right. AI sometimes gets sums wrong.
+        why: AI sometimes gets sums wrong.
       - text: Trust the AI; it never makes mistakes.
         why: AI sometimes gets sums wrong. Check them yourself.
       - text: Spend the 300 straight away.
@@ -25,6 +25,6 @@ check:
         why: The AI doesn't know why you need the internet. You decide.
       - text: Ask for another idea; I need the internet.
         right: true
-        why: Right. The AI only suggests; you decide.
+        why: The AI only suggests; you decide.
       - text: Never ask the AI anything again.
         why: No need. Write what you can't give up, and the AI will suggest something else.

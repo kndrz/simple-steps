@@ -25,7 +25,7 @@ check:
   - question: Atidarėte naujinius parduotuvėje, bet mygtuko „Atnaujinti viską“ nėra. Ką tai reiškia?
     answers:
       - text: Parduotuvė sugedo.
-        why: Ne. Ji tiesiog neturi ko atnaujinti.
+        why: Ji tiesiog neturi ko atnaujinti.
       - text: Programėles reikia ištrinti ir įdiegti iš naujo.
         why: Nereikia. Jos jau naujausios.
       - text: Visos programėlės jau naujausios.

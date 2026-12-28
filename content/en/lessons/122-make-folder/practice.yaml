@@ -25,6 +25,6 @@ check:
         right: true
         why: Moving takes the file out of its old place.
       - text: In both places.
-        why: No. Dragging within the computer moves it; it doesn't copy.
+        why: Dragging within the computer moves it; it doesn't copy.
       - text: It's deleted.
-        why: No. Open the folder and it's there.
+        why: Open the folder and it's there.

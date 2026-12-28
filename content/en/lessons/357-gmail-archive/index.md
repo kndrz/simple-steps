@@ -14,7 +14,7 @@
 id: 357-gmail-archive
 status: published
 unverified: "the iPhone Gmail app's steps are drawn from Google's Android help"
-translatedFrom: {lang: lt, source: "2396b12a08fb", practice: "c5c3774f2920"}
+translatedFrom: {lang: lt, source: "2396b12a08fb", practice: "37363098f77a"}
 order: 626
 group: talk
 reviewed: 2026-12-28

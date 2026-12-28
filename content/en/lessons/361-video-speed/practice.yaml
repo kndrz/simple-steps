@@ -5,26 +5,26 @@ check:
     answers:
       - text: Slow the video down to 0.75.
         right: true
-        why: Right. You'll see the moves calmly and can still follow the words.
+        why: You'll see the moves calmly and can still follow the words.
       - text: Look for another, longer video.
         why: No need. Slowing the same video down is enough.
       - text: Turn up the phone's volume.
-        why: No. Sound won't help if the moves are too fast.
+        why: Sound won't help if the moves are too fast.
   - question: Which speed is slower than normal?
     answers:
       - text: '1.25'
-        why: No. A number above 1 is faster.
+        why: A number above 1 is faster.
       - text: '0.75'
         right: true
-        why: Right. A number below 1 is slower.
+        why: A number below 1 is slower.
       - text: '2.0'
-        why: No. That's twice as fast.
+        why: That's twice as fast.
   - question: On a computer, you hold down Shift and press <, but the speed doesn't change. What do you do?
     answers:
       - text: Restart the computer.
-        why: No. Just click the video first.
+        why: Just click the video first.
       - text: Install another browser.
-        why: No. In any browser, you need to click the video first.
+        why: In any browser, you need to click the video first.
       - text: Click the video first.
         right: true
-        why: Right. The keys work once the video has been clicked.
+        why: The keys work once the video has been clicked.

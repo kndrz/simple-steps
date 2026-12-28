@@ -4,27 +4,27 @@ check:
   - question: Perkate daiktą iš skelbimo, o pardavėjas prašo paso nuotraukos, „kad būtų saugu“. Ką darote?
     answers:
       - text: Nusiunčiu – jis juk irgi rizikuoja.
-        why: Ne. Pardavėjui jūsų paso nereikia, o sukčiams jis padeda paimti paskolą.
+        why: Pardavėjui jūsų paso nereikia, o sukčiams jis padeda paimti paskolą.
       - text: Nusiunčiu tik vieną paso pusę.
-        why: Ne. Ir vienoje pusėje užtenka duomenų paskolai.
+        why: Ir vienoje pusėje užtenka duomenų paskolai.
       - text: Nesiunčiu ir ieškau kito pardavėjo.
         right: true
-        why: Teisingai. Dokumento nuotraukos niekam pokalbyje nesiųskite.
+        why: Dokumento nuotraukos niekam pokalbyje nesiųskite.
   - question: Kam sukčiams nuotrauka, kurioje laikote dokumentą rankoje?
     answers:
       - text: Kad paskolos įmonė manytų, jog paskolos prašote jūs.
         right: true
-        why: Teisingai. Tokia nuotrauka atrodo kaip tikras tapatybės patvirtinimas.
+        why: Tokia nuotrauka atrodo kaip tikras tapatybės patvirtinimas.
       - text: Kad patikrintų, ar dokumentas dar galioja.
-        why: Ne. Tai tik pasiteisinimas – galiojimą parodo pati kortelė.
+        why: Tai tik pasiteisinimas – galiojimą parodo pati kortelė.
       - text: Kad jūsų veidą įdėtų į darbo pažymėjimą.
-        why: Ne. Tikras darbdavys pažymėjimą pagamina vietoje.
+        why: Tikras darbdavys pažymėjimą pagamina vietoje.
   - question: Vakar nusiuntėte tapatybės kortelės nuotrauką „darbdaviui“, o šiandien jis nebeatsako. Ką darote?
     answers:
       - text: Laukiu – gal jis dar paskambins ir paaiškins.
-        why: Ne. Kuo greičiau veiksite, tuo mažiau sukčiai spės.
+        why: Kuo greičiau veiksite, tuo mažiau sukčiai spės.
       - text: Pranešu policijai ir užblokuoju paskolas.
         right: true
-        why: Teisingai. Ir pokalbio netrinkite – jo prireiks policijai.
+        why: Ir pokalbio netrinkite – jo prireiks policijai.
       - text: Ištrinu pokalbį, kad jis manęs nebematytų.
-        why: Ne. Pokalbį išsaugokite – jo prireiks policijai.
+        why: Pokalbį išsaugokite – jo prireiks policijai.

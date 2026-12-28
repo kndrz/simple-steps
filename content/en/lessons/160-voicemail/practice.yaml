@@ -4,12 +4,12 @@ check:
   - question: A sign with two little wheels appeared at the top of the screen. What does it mean?
     answers:
       - text: The phone has a virus.
-        why: No. It's the voice message sign.
+        why: It's the voice message sign.
       - text: Someone left a voice message.
         right: true
         why: Hold 1 and you'll hear it.
       - text: The phone's storage is running out; I need to delete things.
-        why: No. It's the voice message sign.
+        why: It's the voice message sign.
   - question: You pressed 1 briefly and only a 1 appeared. Why doesn't it call?
     answers:
       - text: Voicemail doesn't work.

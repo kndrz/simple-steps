@@ -15,7 +15,7 @@ unverified: "Nobody has sent this request to ChatGPT: it hasn't been seen on a r
 order: 619
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "c409cbdc18b0", practice: "cfffb5296600"}
+translatedFrom: {lang: lt, source: "c409cbdc18b0", practice: "afc77ea1e6c8"}
 title: Cooking for more people? AI recalculates the recipe, and you check it
 summary: A recipe for four, and ten guests are coming? AI recalculates every amount in seconds. You check one amount on the calculator.
 minutes: 4

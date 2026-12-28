@@ -5,26 +5,26 @@ check:
     answers:
       - text: Pridedu „Outlook“ adresą į „Gmail“ programėlę.
         right: true
-        why: Teisingai. Abu adresai bus vienoje programėlėje.
+        why: Abu adresai bus vienoje programėlėje.
       - text: Susikuriu trečią adresą.
-        why: Ne. Trečias adresas tik padidins painiavą.
+        why: Trečias adresas tik padidins painiavą.
       - text: Darbo laiškus po vieną persiunčiu sau.
         why: Nebūtina. Užtenka pridėti adresą į programėlę.
   - question: Pridėjote antrą adresą. Kaip pamatyti jo laiškus?
     answers:
       - text: Įsidiegiu dar vieną „Gmail“ programėlę.
-        why: Ne. Viena programėlė rodo abu adresus.
+        why: Viena programėlė rodo abu adresus.
       - text: Paspaudžiu nuotrauką ir pasirenku antrą adresą.
         right: true
-        why: Teisingai. Taip perjungsite adresą bet kada.
+        why: Taip perjungsite adresą bet kada.
       - text: Ištrinu pirmą adresą.
-        why: Ne. Abu adresai gali būti kartu – tik perjunkite.
+        why: Abu adresai gali būti kartu – tik perjunkite.
   - question: Antras adresas – ne „Gmail“, o kito pašto. Ką darote pridėdami?
     answers:
       - text: Nieko – kitų paštų pridėti negalima.
-        why: Ne. Galima – rinkitės savo paštą sąraše arba „Kita“.
+        why: Galima – rinkitės savo paštą sąraše arba „Kita“.
       - text: Susikuriu naują „Gmail“ adresą.
         why: Nebūtina. Senas adresas lieka – tik pridėkite jį.
       - text: Renkuosi savo paštą sąraše arba „Kita“.
         right: true
-        why: Teisingai. „Gmail“ programėlė rodo ir kitų paštų laiškus.
+        why: „Gmail“ programėlė rodo ir kitų paštų laiškus.

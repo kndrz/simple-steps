@@ -28,6 +28,6 @@ check:
         right: true
         why: Pilkas „Android“ ir raudonas „iPhone“ mygtukas reiškia, kad padėtis užrakinta.
       - text: Telefonas užrakintas.
-        why: Ne. Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
+        why: Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
       - text: Akumuliatorius senka.
-        why: Ne. Kiek liko akumuliatoriaus, rodo kitas ženklas.
+        why: Kiek liko akumuliatoriaus, rodo kitas ženklas.

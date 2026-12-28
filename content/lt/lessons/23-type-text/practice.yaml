@@ -35,7 +35,7 @@ try:
       target: box
       start: Atvažiuosui
       typos: false
-      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
+      ask: 'Dabar pataisykite mūsų įrašytą klaidą: **Atvažiuosui**. Ištrinkite paskutines dvi raides rodykle su kryželiu (kompiuteryje – Backspace, „Mac“ – delete) ir parašykite **iu**.'
       accept: [atvažiuosiu]
       feedback:
         right: Ištaisyta – ištrynėte ir parašėte iš naujo.

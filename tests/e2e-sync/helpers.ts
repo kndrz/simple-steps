@@ -93,6 +93,11 @@ export async function tasksOf(page: Page, lesson: string, count = 2): Promise<nu
 /** Tick a step as a learner does: its "Continue" key saves the tick and goes on (redesign 2026-12-23: no untick). */
 export async function tick(page: Page, path: string) {
   await page.goto(path);
+  // Its practice done first (a shortcut): "Continue" ticks a step with one only then (src/scripts/did-it.ts).
+  await page.evaluate(() => {
+    for (const p of document.querySelectorAll<HTMLElement>('[data-try]')) p.dataset.tryFinished = '';
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) box.focus();
+  });
   await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
 }
 

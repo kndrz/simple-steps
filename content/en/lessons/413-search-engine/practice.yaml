@@ -4,26 +4,26 @@ check:
     answers:
       - text: I set Google search back in the settings.
         right: true
-        why: Right. It takes a minute.
+        why: It takes a minute.
       - text: I press the first ad; maybe the weather's there.
-        why: No. The ads in a search like that can lead to scam sites.
+        why: The ads in a search like that can lead to scam sites.
       - text: I restart the computer and keep searching.
         why: It won't help. The changed search stays after a restart.
   - question: You set Google back, and a day later search has changed again. What's most likely to blame?
     answers:
       - text: An extension in the browser you don't know.
         right: true
-        why: Right. Remove it, and search will stop changing.
+        why: Remove it, and search will stop changing.
       - text: The internet at home is too slow.
-        why: No. Slow internet doesn't change the search.
+        why: Slow internet doesn't change the search.
       - text: There's too little space on the computer.
-        why: No. Space doesn't change the search.
+        why: Space doesn't change the search.
   - question: Search is changed on a friend's home computer, and the settings say “Your browser is managed by your organisation”. What do you suggest?
     answers:
       - text: Ask a technician to check the computer.
         right: true
-        why: Right. Malware can lock the settings like that.
+        why: Malware can lock the settings like that.
       - text: Do nothing; that's how it should be.
-        why: No. No organisation manages a home computer; that's suspicious.
+        why: No organisation manages a home computer; that's suspicious.
       - text: Install another browser and forget about it.
-        why: No. The malware stays on the computer.
+        why: The malware stays on the computer.

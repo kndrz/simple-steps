@@ -4,27 +4,27 @@ check:
   - question: How does an allergy to penicillin written in your phone help?
     answers:
       - text: The pharmacy will give medicines without a prescription.
-        why: No. This information is for an emergency.
+        why: This information is for an emergency.
       - text: Medics will see it even on a locked phone.
         right: true
-        why: Right. They'll know which medicines you mustn't get.
+        why: They'll know which medicines you mustn't get.
       - text: The phone will remind you to take your medicines.
-        why: No. That needs a reminder, not emergency info.
+        why: That needs a reminder, not emergency info.
   - question: What can you write in the emergency info?
     answers:
       - text: The code that unlocks your phone.
-        why: No. Anyone who picks up the phone would see it.
+        why: Anyone who picks up the phone would see it.
       - text: Your bank card's PIN.
-        why: No. Anyone can see this information.
+        why: Anyone can see this information.
       - text: Which medicines you take every day.
         right: true
-        why: Right. That helps medics.
+        why: That helps medics.
   - question: Your doctor has prescribed new medicines. What do you do with the emergency info on your phone?
     answers:
       - text: I update it on my phone.
         right: true
-        why: Right. Old information could mislead medics.
+        why: Old information could mislead medics.
       - text: Nothing; the old info will do.
-        why: No. Medics need to know what you take now.
+        why: Medics need to know what you take now.
       - text: I delete all of it.
-        why: No. Adding the new medicines is enough.
+        why: Adding the new medicines is enough.

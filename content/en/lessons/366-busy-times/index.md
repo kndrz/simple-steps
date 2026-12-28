@@ -18,7 +18,7 @@ unverified: "Nobody has seen the place card's words (the section, the day picker
 order: 635
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "bab5b1042c8c", practice: "b422f330bc07"}
+translatedFrom: {lang: lt, source: "bab5b1042c8c", practice: "f5916b29952e"}
 title: Don't want to queue? See when a place is quietest
 summary: A post office, a clinic or a shop; Google Maps shows at which hours it's busiest and how busy it is now. Go at a quieter time.
 minutes: 3

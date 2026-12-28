@@ -13,7 +13,7 @@ check:
   - question: A threatening email came from your own email address. Does that prove you were hacked?
     answers:
       - text: Yes, so I have to pay.
-        why: No. A sender's address is easy to fake; it proves nothing.
+        why: A sender's address is easy to fake; it proves nothing.
       - text: No; a sender's address is easy to fake.
         right: true
         why: Anyone can write any return address on an envelope, too. Mark the email as spam.

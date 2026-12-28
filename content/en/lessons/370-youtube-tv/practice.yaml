@@ -7,24 +7,24 @@ check:
         why: No need. The video goes over Wi-Fi, without a cable.
       - text: Whether the phone and the TV are on the same Wi-Fi.
         right: true
-        why: Right. Otherwise the phone won't find the TV.
+        why: Otherwise the phone won't find the TV.
       - text: Whether the phone is fully charged.
         why: Not needed. The phone only tells the TV what to play.
   - question: While a video plays on the TV, a message arrives on your phone. Will everyone see it?
     answers:
       - text: Yes, the message appears on the TV.
-        why: No. That happens when you show the whole phone screen.
+        why: That happens when you show the whole phone screen.
       - text: Yes, if the phone isn't locked.
-        why: No. When you send a video, the TV doesn't show the phone's screen.
+        why: When you send a video, the TV doesn't show the phone's screen.
       - text: No, the TV shows only the video.
         right: true
-        why: Right. Only the video goes to the TV, not the phone's screen.
+        why: Only the video goes to the TV, not the phone's screen.
   - question: Others want to watch their own show on the TV. How do you bring the video back to the phone?
     answers:
       - text: I press the Cast sign and pick the phone in the list.
         right: true
-        why: Right. The video comes back to the phone.
+        why: The video comes back to the phone.
       - text: I pull the TV's plug out of the socket.
         why: No need. The Cast sign on the phone is enough.
       - text: I delete the YouTube app.
-        why: No. You'll still need the app.
+        why: You'll still need the app.

@@ -23,7 +23,7 @@ check:
   - question: Vakar uždarėte puslapį su receptu. Ar dar jį rasite?
     answers:
       - text: Ne, jis dingo visam laikui.
-        why: Ne. Aplankyti puslapiai lieka naršyklės istorijoje.
+        why: Aplankyti puslapiai lieka naršyklės istorijoje.
       - text: Tik jei jį išsaugojau.
         why: Nebūtina. Aplankytus puslapius naršyklė prisimena pati.
       - text: Taip, naršyklės istorijoje.

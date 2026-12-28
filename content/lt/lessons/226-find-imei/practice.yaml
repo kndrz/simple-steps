@@ -28,6 +28,6 @@ check:
         right: true
         why: Pagal IMEI taisykla atpažįsta jūsų telefoną.
       - text: Ne, tai kaip PIN kodas.
-        why: Ne. PIN kodo nesakykite niekam, o IMEI galima.
+        why: PIN kodo nesakykite niekam, o IMEI galima.
       - text: Tik jei pirma sumokėsiu.
         why: Su mokėjimu jis nesusijęs.

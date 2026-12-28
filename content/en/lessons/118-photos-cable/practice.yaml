@@ -25,6 +25,6 @@ check:
         right: true
         why: Copying doesn't delete them.
       - text: Nothing, they moved to the computer.
-        why: No. It's a copy; they stay on the phone.
+        why: It's a copy; they stay on the phone.
       - text: Only the ones I didn't select.
-        why: No. They all stay.
+        why: They all stay.

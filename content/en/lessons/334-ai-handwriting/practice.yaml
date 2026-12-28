@@ -7,7 +7,7 @@ check:
         why: AI can mix up handwritten numbers and short forms. Compare with the page.
       - text: I compare it with the page and correct it.
         right: true
-        why: Right. Always check amounts and numbers yourself.
+        why: Always check amounts and numbers yourself.
       - text: I delete the whole text and type it myself.
         why: No need. Correcting one place is enough.
   - question: You want to type up a handwritten form with your ID number on it. Do you send the photo to AI?
@@ -18,13 +18,13 @@ check:
         why: Free or paid, it's better not to send personal details.
       - text: No. I don't send papers like that to AI.
         right: true
-        why: Right. Personal details should stay with you.
+        why: Personal details should stay with you.
   - question: The photo is blurry, and even you can't read a few words. What do you do?
     answers:
       - text: I send it; AI will guess.
         why: AI may guess the wrong word. Take the photo again.
       - text: I take it again, closer and in good light.
         right: true
-        why: Right. A sharp photo gives more accurate text.
+        why: A sharp photo gives more accurate text.
       - text: I zoom in on the photo and send it.
         why: A blurry photo doesn't get sharper when zoomed in.

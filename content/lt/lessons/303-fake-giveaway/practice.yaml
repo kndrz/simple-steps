@@ -7,7 +7,7 @@ check:
         why: Sukčiams reikia jūsų kortelės duomenų, o ne dviejų eurų.
       - text: Nemoku – už tikrą prizą mokėti nereikia.
         right: true
-        why: Teisingai. Mokestis už prizą – sukčių ženklas.
+        why: Mokestis už prizą – sukčių ženklas.
       - text: Moku, bet kita kortele.
         why: Bet kurios kortelės duomenis sukčiai panaudos.
   - question: Kaip patikrinti, ar parduotuvė tikrai dovanoja čekius?
@@ -18,12 +18,12 @@ check:
         why: Pasidalina ir apgauti žmonės. Tai nieko neįrodo.
       - text: Susirandu parduotuvės svetainę paieškoje.
         right: true
-        why: Teisingai. Tikras žaidimas bus paskelbtas ir ten.
+        why: Tikras žaidimas bus paskelbtas ir ten.
   - question: Anketoje jau įrašėte kortelės duomenis. Ką darote pirmiausia?
     answers:
       - text: Skambinu bankui ir prašau užblokuoti kortelę.
         right: true
-        why: Teisingai. Kuo greičiau paskambinsite, tuo mažiau sukčiai spės nurašyti.
+        why: Kuo greičiau paskambinsite, tuo mažiau sukčiai spės nurašyti.
       - text: Laukiu – gal nieko neatsitiks.
         why: Sukčiai gali nurašyti pinigus per kelias minutes. Skambinkite bankui.
       - text: Parašau puslapiui, kad ištrintų duomenis.

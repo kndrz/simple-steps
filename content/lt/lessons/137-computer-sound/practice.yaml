@@ -16,9 +16,9 @@ check:
         right: true
         why: Atidarykite garso langą ir patraukite slankiklį dešinėn – garsas įsijungs.
       - text: Garsiakalbiai sugedo ir juos reikia keisti.
-        why: Ne. Garsas tik nutildytas – patraukite slankiklį.
+        why: Garsas tik nutildytas – patraukite slankiklį.
       - text: Kompiuteris užkrėstas virusu.
-        why: Ne. Tai tik nutildytas garsas.
+        why: Tai tik nutildytas garsas.
   - question: Užsidėjote ausines, bet muzika vis tiek groja per garsiakalbius. Ką darote?
     answers:
       - text: Spusteliu rodyklę prie slankiklio ir pasirenku ausines.

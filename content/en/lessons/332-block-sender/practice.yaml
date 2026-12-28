@@ -7,24 +7,24 @@ check:
         why: That's for newsletters. A person's emails don't have that key.
       - text: Blocking the sender.
         right: true
-        why: Right. Their emails go to spam.
+        why: Their emails go to spam.
       - text: Deleting all their emails.
         why: You'll delete the old ones, but new ones will still come.
   - question: You've blocked a sender. Where do their emails go now?
     answers:
       - text: To spam.
         right: true
-        why: Right. You won't see them in your inbox any more.
+        why: You won't see them in your inbox any more.
       - text: Back to the sender.
-        why: No. They go to your Spam folder.
+        why: They go to your Spam folder.
       - text: To the bin, where they vanish after a week.
-        why: No. They go to the Spam folder.
+        why: They go to the Spam folder.
   - question: You've blocked the wrong person. What do you do?
     answers:
       - text: I make a new email address.
         why: No need. Blocking can be undone.
       - text: I unblock them in their email's menu.
         right: true
-        why: Right. Then their emails come to your inbox again.
+        why: Then their emails come to your inbox again.
       - text: Nothing; blocking can't be undone.
         why: It can. Choose “Unblock …” in the same menu.

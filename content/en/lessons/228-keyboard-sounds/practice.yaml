@@ -30,4 +30,4 @@ check:
         right: true
         why: These switches change only the sound and buzz of the keys.
       - text: You won't hear calls at night only.
-        why: No. Keyboard settings don't touch calls.
+        why: Keyboard settings don't touch calls.

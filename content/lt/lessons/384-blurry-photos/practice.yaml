@@ -5,26 +5,26 @@ check:
     answers:
       - text: Nuvalau objektyvą minkšta šluoste.
         right: true
-        why: Teisingai. Dažnai užtenka nuvalyti pirštų atspaudus.
+        why: Dažnai užtenka nuvalyti pirštų atspaudus.
       - text: Įdiegiu kitą kameros programėlę.
-        why: Ne. Pirma nuvalykite objektyvą – programėlė dėmės nenuvalys.
+        why: Pirma nuvalykite objektyvą – programėlė dėmės nenuvalys.
       - text: Fotografuoju su blykste.
-        why: Ne. Pro dėmę ir su blykste išeis neryšku.
+        why: Pro dėmę ir su blykste išeis neryšku.
   - question: Fotografuojate sąskaitą, bet ryškus tik stalo kraštas, o raidės – ne. Ką darote?
     answers:
       - text: Pasuku telefoną šonu.
-        why: Ne. Pirma parodykite kamerai, kas turi būti ryšku.
+        why: Pirma parodykite kamerai, kas turi būti ryšku.
       - text: Ekrane paspaudžiu raides.
         right: true
-        why: Teisingai. Kamera išryškins tą vietą, kurią paspaudėte.
+        why: Kamera išryškins tą vietą, kurią paspaudėte.
       - text: Prieinu dar arčiau sąskaitos.
-        why: Ne. Iš per arti raidės gali likti neryškios.
+        why: Iš per arti raidės gali likti neryškios.
   - question: Nuotrauka padaryta. Kaip greitai patikrinti, ar ji ryški?
     answers:
       - text: Atidarau ją ir padidinu dviem pirštais.
         right: true
-        why: Teisingai. Padidinus iškart matyti, ar raidės ryškios.
+        why: Padidinus iškart matyti, ar raidės ryškios.
       - text: Nusiunčiu draugui ir paklausiu.
-        why: Ne. Patikrinti galite ir patys – padidinkite nuotrauką.
+        why: Patikrinti galite ir patys – padidinkite nuotrauką.
       - text: Pažiūriu į mažą paveikslėlį kampe.
-        why: Ne. Mažame paveikslėlyje neryškumo nematyti.
+        why: Mažame paveikslėlyje neryškumo nematyti.

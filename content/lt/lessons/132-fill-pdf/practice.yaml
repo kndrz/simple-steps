@@ -16,7 +16,7 @@ check:
         right: true
         why: Ieškokite failo su pavarde. Jo nėra? Tada formą reikia išsaugoti.
       - text: Kompiuteris pats ištrynė, ką parašėte.
-        why: Ne. Įrašai lieka tik išsaugojus.
+        why: Įrašai lieka tik išsaugojus.
       - text: PDF failai visada būna tik skaitomi, jų pildyti negalima.
         why: Formas galima pildyti. Tik reikia išsaugoti.
   - question: Spustelite tuščią vietą, bet rašyti nepavyksta. Kodėl?
@@ -25,6 +25,6 @@ check:
         right: true
         why: Tada spausdinkite, pildykite ranka ir nuskenuokite.
       - text: Klaviatūra sugedo ir ją reikia keisti.
-        why: Ne. Tai nuskenuotas lapas, o ne forma.
+        why: Tai nuskenuotas lapas, o ne forma.
       - text: Reikia brangios PDF programos.
         why: Nebūtina. Tai lapas be laukelių – spausdinkite ir pildykite ranka.

@@ -10,13 +10,13 @@ check:
         right: true
         why: Taip. Atsakymą gaus tik mokytoja.
       - text: Spaudžiu „Atsakyti visiems“.
-        why: Ne. Jūsų atsakymą gautų visi tėvai, o jo laukia tik mokytoja.
+        why: Jūsų atsakymą gautų visi tėvai, o jo laukia tik mokytoja.
       - text: Rašau naują laišką visiems tėvams.
-        why: Ne. Mokytojai užtenka atsakyti į jos laišką.
+        why: Mokytojai užtenka atsakyti į jos laišką.
   - question: 'Draugas paprašė: „Atsiųsk man bilietą, kurį gavai el. paštu.“ Ką darote?'
     answers:
       - text: Spaudžiu „Atsakyti“.
-        why: Ne. Atsakymas nueis bilietų pardavėjui, o ne draugui.
+        why: Atsakymas nueis bilietų pardavėjui, o ne draugui.
       - text: Perrašau bilieto numerį.
         why: Galima suklysti, o bilieto kodo neperrašysite. Persiųskite visą laišką.
       - text: Spaudžiu „Persiųsti“.
@@ -30,4 +30,4 @@ check:
         right: true
         why: Taip. Jūsų atsakymą pamatys visi, kam laiškas išsiųstas.
       - text: Persiunčiu laišką mamai.
-        why: Ne. Laišką gaus mama, o sesuo atsakymo negaus.
+        why: Laišką gaus mama, o sesuo atsakymo negaus.

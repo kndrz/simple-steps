@@ -4,27 +4,27 @@ check:
   - question: A colleague who is already your friend has sent you a new friend request. What do you do?
     answers:
       - text: I accept it; I know him, after all.
-        why: No. First make sure he really sent it.
+        why: First make sure he really sent it.
       - text: I ask him by phone or in our old chat.
         right: true
-        why: Right. Your real colleague will tell you whether he made a new profile.
+        why: Your real colleague will tell you whether he made a new profile.
       - text: I accept it and ask him in a new chat.
-        why: No. In the new chat, whoever made that profile will answer.
+        why: In the new chat, whoever made that profile will answer.
   - question: A “friend” with a new profile asks you to send the code you just got in a text message. What do you do?
     answers:
       - text: I send it; it's only a code.
-        why: No. With such a code, scammers can take over your account or pay with your money.
+        why: With such a code, scammers can take over your account or pay with your money.
       - text: I ask her to explain why she needs it.
-        why: No. Scammers always have an explanation. Never send the code to anyone.
+        why: Scammers always have an explanation. Never send the code to anyone.
       - text: I send nothing and remove her from my friends.
         right: true
-        why: Right. Then report the profile and warn your real friend.
+        why: Then report the profile and warn your real friend.
   - question: Your friend says they didn't make a new profile. What else can you do?
     answers:
       - text: Report the fake profile.
         right: true
-        why: Right. Warn your shared friends too; they may get requests as well.
+        why: Warn your shared friends too; they may get requests as well.
       - text: Write to the fake profile that you know everything.
-        why: No. Don't talk to scammers; report the profile instead.
+        why: Don't talk to scammers; report the profile instead.
       - text: Nothing; the profile will disappear by itself.
-        why: No. It will keep inviting your friends. Report it.
+        why: It will keep inviting your friends. Report it.

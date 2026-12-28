@@ -4,7 +4,7 @@ check:
     answers:
       - text: Spusteliu „Taip“.
         right: true
-        why: Teisingai. Tai programa, kurią paleidote patys.
+        why: Tai programa, kurią paleidote patys.
       - text: Išjungiu kompiuterį.
         why: Nereikia. Tai įprastas „Windows“ klausimas.
       - text: Spusteliu „Ne“ – šitaip saugiau.
@@ -13,17 +13,17 @@ check:
     answers:
       - text: Spusteliu „Ne“.
         right: true
-        why: Teisingai. Neleiskite to, ko nepaleidote patys.
+        why: Neleiskite to, ko nepaleidote patys.
       - text: Spusteliu „Taip“, kad netrukdytų.
-        why: Ne. Šitaip galite įsileisti kenkėjišką programą.
+        why: Šitaip galite įsileisti kenkėjišką programą.
       - text: Palieku langą ir žiūriu toliau.
         why: Nepavyks – kol neatsakysite, nieko kito spustelėti negalėsite. Spustelėkite „Ne“.
   - question: 'Skambina „Microsoft“ darbuotojas: liepia atsisiųsti programą ir lange spustelėti „Taip“. Ką darote?'
     answers:
       - text: Padedu ragelį.
         right: true
-        why: Teisingai. Tai sukčiai – „Microsoft“ taip neskambina.
+        why: Tai sukčiai – „Microsoft“ taip neskambina.
       - text: Darau, kaip liepia – jis padės.
-        why: Ne. Programa leis sukčiams valdyti jūsų kompiuterį.
+        why: Programa leis sukčiams valdyti jūsų kompiuterį.
       - text: Spusteliu „Taip“, bet tik vieną kartą.
-        why: Ne. Užtenka vieno karto, kad sukčiai valdytų kompiuterį.
+        why: Užtenka vieno karto, kad sukčiai valdytų kompiuterį.

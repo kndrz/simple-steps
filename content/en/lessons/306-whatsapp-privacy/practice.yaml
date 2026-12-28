@@ -19,7 +19,7 @@ check:
         right: true
         why: If you don't show your time, you don't see theirs.
       - text: Yes, just as before.
-        why: No. Once you hide your time, you can't see theirs.
+        why: Once you hide your time, you can't see theirs.
       - text: Only in group chats.
         why: No, you won't see it anywhere.
   - question: Does “My contacts” hide your photo from your friends too?

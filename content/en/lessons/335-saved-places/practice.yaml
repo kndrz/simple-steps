@@ -5,7 +5,7 @@ check:
     answers:
       - text: I save it in the map.
         right: true
-        why: Right. In a month you'll find it in the list and on the map.
+        why: In a month you'll find it in the list and on the map.
       - text: I hope I'll remember the name.
         why: In a month, names often slip away. Save the place.
       - text: I take a screenshot of the map.
@@ -13,17 +13,17 @@ check:
   - question: Where do you find your saved places?
     answers:
       - text: In the phone's photos, among the screenshots.
-        why: No. They stay in the map app.
+        why: They stay in the map app.
       - text: In the map app, by pressing “You” at the bottom.
         right: true
-        why: Right. Your lists are there.
+        why: Your lists are there.
       - text: In the phone's settings, under “Location”.
-        why: No. Look in the map app, under “You”.
+        why: Look in the map app, under “You”.
   - question: You saved a place on an Android phone, but it isn't in the list. What might you have missed?
     answers:
       - text: I didn't press “Done”.
         right: true
-        why: Right. On an Android phone, after choosing the list, you also press “Done”.
+        why: On an Android phone, after choosing the list, you also press “Done”.
       - text: I didn't restart the phone.
         why: No restart needed. Pressing “Done” is enough.
       - text: I didn't turn on Wi-Fi.

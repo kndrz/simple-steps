@@ -16,7 +16,7 @@ status: published
 order: 644
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "e437b5a0049f", practice: "03252c8e7771"}
+translatedFrom: {lang: lt, source: "e437b5a0049f", practice: "34ed36b262ea"}
 title: Too many apps on the screen? Put them in folders
 summary: Banks in one folder, photos in another. You'll find the apps you use every day faster, and you won't need to delete anything.
 minutes: 3

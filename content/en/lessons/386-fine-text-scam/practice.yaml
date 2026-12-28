@@ -4,27 +4,27 @@ check:
   - question: 'You get a text: “Unpaid road toll. Pay 7.80 today”, with a link. What do you do?'
     answers:
       - text: I pay; it's only a small amount.
-        why: No. Scammers want your card details, not a few coins.
+        why: Scammers want your card details, not a few coins.
       - text: I don't press it, and I check on the official website.
         right: true
-        why: Right. A real debt shows up there without the link.
+        why: A real debt shows up there without the link.
       - text: I reply and ask what the toll is for.
         why: No need. A reply shows the scammers that the number is real.
   - question: You pressed the link in a message about a fine. A page with a coat of arms opens and asks for your card number. What do you do?
     answers:
       - text: I close the page and type nothing.
         right: true
-        why: Right. A coat of arms is easy to copy; it proves nothing.
+        why: A coat of arms is easy to copy; it proves nothing.
       - text: I type it in; there's a coat of arms.
-        why: No. Your card details would go to the scammers.
+        why: Your card details would go to the scammers.
       - text: I call the number shown on the page.
-        why: No. The same scammers will answer.
+        why: The same scammers will answer.
   - question: You typed in your card details. An hour later, a “bank” calls and asks for a code from a text to “stop the payment”. What do you do?
     answers:
       - text: I give the code; the bank is helping.
-        why: No. With the code, the scammers will spend your money.
+        why: With the code, the scammers will spend your money.
       - text: I ask them to call back later.
-        why: No. They'll call back and ask for the code again.
+        why: They'll call back and ask for the code again.
       - text: I hang up and call the bank myself.
         right: true
-        why: Right. A bank doesn't ask for codes. Call the number on your card.
+        why: A bank doesn't ask for codes. Call the number on your card.

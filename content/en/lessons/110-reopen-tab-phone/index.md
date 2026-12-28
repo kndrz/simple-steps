@@ -4,7 +4,7 @@ status: published
 order: 350
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a2edacb689ae", practice: "8df648a0583d"}
+translatedFrom: {lang: lt, source: "a2edacb689ae", practice: "3852e532b03b"}
 unverified: "Nobody has checked where the keys are in Chrome and Safari on a real phone"
 title: Reopen a tab you closed on your phone
 summary: Closed a website on your phone by mistake? The browser brings it back, so there's no need to search again.

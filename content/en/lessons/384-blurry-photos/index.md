@@ -21,7 +21,7 @@ status: published
 order: 653
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4ddbc5686b36", practice: "6fbf941ca8b5"}
+translatedFrom: {lang: lt, source: "4ddbc5686b36", practice: "d7733d330919"}
 title: Blurry photos? Wipe the camera lens
 summary: A fingerprint on the lens or a shaky hand spoils many photos. Wipe the lens, press on the screen where it should be sharp, and hold the phone steady.
 minutes: 3

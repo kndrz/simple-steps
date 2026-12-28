@@ -5,7 +5,7 @@ check:
     answers:
       - text: Išsaugau jį žemėlapyje.
         right: true
-        why: Teisingai. Po mėnesio rasite jį sąraše ir žemėlapyje.
+        why: Po mėnesio rasite jį sąraše ir žemėlapyje.
       - text: Tikiuosi, kad prisiminsiu pavadinimą.
         why: Per mėnesį pavadinimas dažnai pasimiršta. Išsaugokite vietą.
       - text: Nufotografuoju žemėlapį.
@@ -13,17 +13,17 @@ check:
   - question: Kur rasti išsaugotas vietas?
     answers:
       - text: Telefono nuotraukose, tarp ekrano kopijų.
-        why: Ne. Jos lieka žemėlapių programėlėje.
+        why: Jos lieka žemėlapių programėlėje.
       - text: Žemėlapių programėlėje, apačioje paspaudus „Jūs“.
         right: true
-        why: Teisingai. Ten – jūsų sąrašai.
+        why: Ten – jūsų sąrašai.
       - text: Telefono nustatymuose, skiltyje „Vieta“.
-        why: Ne. Ieškokite žemėlapių programėlėje, skiltyje „Jūs“.
+        why: Ieškokite žemėlapių programėlėje, skiltyje „Jūs“.
   - question: Išsaugojote vietą „Android“ telefone, bet ji neatsirado sąraše. Ką galėjote praleisti?
     answers:
       - text: Nepaspaudžiau „Atlikta“.
         right: true
-        why: Teisingai. „Android“ telefone pasirinkus sąrašą, dar reikia paspausti „Atlikta“.
+        why: „Android“ telefone pasirinkus sąrašą, dar reikia paspausti „Atlikta“.
       - text: Nepaleidau telefono iš naujo.
         why: Paleisti iš naujo nereikia. Užtenka paspausti „Atlikta“.
       - text: Neįjungiau „Wi-Fi“.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fold, haystack, holds, matching, searchWords } from '../../src/lib/search';
+import { fold, haystack, holds, matching, sameWords, searchWords } from '../../src/lib/search';
 
 describe('lesson search (src/lib/search.ts)', () => {
   it('drops accents and case, so a keyboard without ą, č, š still finds a word', () => {
@@ -38,5 +38,15 @@ describe('lesson search (src/lib/search.ts)', () => {
     expect(matching(cards, 'zzzz')).toEqual([]);
     expect(matching([haystack('Scan a QR code'), haystack('Set an alarm')], 'qr')).toEqual([0]);
     expect(matching(cards, '  ')).toEqual([0, 1, 2]);
+  });
+
+  it('a word of two letters is a whole word; words that mean the same find each other (live review 2026-12-28, finding 4)', () => {
+    const same = sameWords('di ai dirbtinis intelektas');
+    const cards = [haystack('Pirmasis klausimas DI'), haystack('Aiškiai ir didelėmis raidėmis'), haystack('Ką moka dirbtinis intelektas')];
+    expect(matching(cards, 'AI')).toEqual([]);
+    expect(matching(cards, 'AI', same)).toEqual([0, 2]);
+    expect(matching(cards, 'DI', same)).toEqual([0, 2]);
+    expect(matching(cards, 'dirbtinio intelekto', same)).toEqual([0, 2]);
+    expect(matching(cards, 'di')).toEqual([0]);
   });
 });

@@ -18,7 +18,7 @@ check:
       - text: Svetainė saugi.
         why: Žvaigždutė nieko nesako apie saugumą. Ji tik rodo, kad svetainė pažymėta.
       - text: Svetainė užblokuota.
-        why: Ne. Žvaigždutė tik išsaugo svetainę.
+        why: Žvaigždutė tik išsaugo svetainę.
   - question: Pažymėjote svetainę. Kur ją rasite kitą kartą?
     answers:
       - text: Paieškoje, jei ieškosiu iš naujo.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Atidarykite naują skirtuką – žymė bus juostoje po adreso eilute.
       - text: Kompiuterio darbalaukyje.
-        why: Ne. Žymė lieka naršyklėje, ne darbalaukyje.
+        why: Žymė lieka naršyklėje, ne darbalaukyje.

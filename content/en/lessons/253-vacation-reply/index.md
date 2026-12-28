@@ -20,7 +20,7 @@ status: published
 order: 522
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "8383d77b6476", practice: "b481186de819"}
+translatedFrom: {lang: lt, source: "8383d77b6476", practice: "73262097756f"}
 unverified: "The screens are drawn from Google's help pages, not from a real screen"
 title: Going away? Let your email reply for you
 summary: On holiday or in hospital? Gmail will politely tell everyone who writes when you'll be back.

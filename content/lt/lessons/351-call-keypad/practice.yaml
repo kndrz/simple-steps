@@ -4,27 +4,27 @@ check:
   - question: 'Įraše sakoma: „Norėdami kalbėti su konsultantu, spauskite 0.“ Ką darote?'
     answers:
       - text: Paspaudžiu raudoną mygtuką.
-        why: Ne. Raudonas mygtukas skambutį baigia.
+        why: Raudonas mygtukas skambutį baigia.
       - text: Atidarau klaviatūrą ir paspaudžiu 0.
         right: true
-        why: Teisingai. Po to palaukite – atsilieps konsultantas.
+        why: Po to palaukite – atsilieps konsultantas.
       - text: Baigiu skambutį ir surenku 0.
-        why: Ne. 0 reikia paspausti nebaigus skambučio.
+        why: 0 reikia paspausti nebaigus skambučio.
   - question: Laikote telefoną prie ausies, o ekranas užgeso. Kaip pamatyti klaviatūrą?
     answers:
       - text: Paspaudžiu šoninį mygtuką.
-        why: Ne. Šoninis mygtukas gali užrakinti telefoną ar net baigti skambutį.
+        why: Šoninis mygtukas gali užrakinti telefoną ar net baigti skambutį.
       - text: Baigiu skambutį ir skambinu iš naujo.
         why: Nereikia. Ekranas užgęsta tik prie ausies.
       - text: Atitraukiu telefoną nuo ausies.
         right: true
-        why: Teisingai. Ekranas vėl įsijungs, ir galėsite paspausti ženklą su taškais.
+        why: Ekranas vėl įsijungs, ir galėsite paspausti ženklą su taškais.
   - question: 'Įraše sakoma: „Surinkite kliento numerį ir paspauskite groteles.“ Kuris klavišas – grotelės?'
     answers:
       - text: '#'
         right: true
-        why: 'Teisingai. Grotelės – #, o žvaigždutė – *.'
+        why: 'Grotelės – #, o žvaigždutė – *.'
       - text: '*'
-        why: 'Ne. Tai žvaigždutė. Grotelės – #.'
+        why: 'Tai žvaigždutė. Grotelės – #.'
       - text: '0'
-        why: 'Ne. Grotelės – #, apačioje dešinėje.'
+        why: 'Grotelės – #, apačioje dešinėje.'

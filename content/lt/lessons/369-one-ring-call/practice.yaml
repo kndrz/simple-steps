@@ -4,26 +4,26 @@ check:
     answers:
       - text: Neperskambinu ir užblokuoju numerį.
         right: true
-        why: Teisingai. Taip išvengsite brangaus skambučio.
+        why: Taip išvengsite brangaus skambučio.
       - text: Iškart perskambinu – gal kas nutiko.
-        why: Ne. To sukčiai ir laukia, o pokalbis gali brangiai kainuoti.
+        why: To sukčiai ir laukia, o pokalbis gali brangiai kainuoti.
       - text: Perskambinu rytą, kai pigiau.
-        why: Ne. Mokama linija brangi bet kuriuo metu.
+        why: Mokama linija brangi bet kuriuo metu.
   - question: Skambina sesuo iš Airijos. Jos numeris išsaugotas. Ką matote?
     answers:
       - text: Tik užsienio numerį be vardo.
-        why: Ne. Kai numeris išsaugotas, telefonas rodo vardą.
+        why: Kai numeris išsaugotas, telefonas rodo vardą.
       - text: Sesers vardą.
         right: true
-        why: Teisingai. Todėl išsaugokite numerius tų, kurie skambina iš užsienio.
+        why: Todėl išsaugokite numerius tų, kurie skambina iš užsienio.
       - text: Įspėjimą apie sukčius.
-        why: Ne. Išsaugotas adresatas rodomas su vardu.
+        why: Išsaugotas adresatas rodomas su vardu.
   - question: Kodėl sukčiai skambina tik akimirką?
     answers:
       - text: Kad perskambintumėte patys.
         right: true
-        why: Teisingai. Pinigus jie uždirba iš jūsų skambučio.
+        why: Pinigus jie uždirba iš jūsų skambučio.
       - text: Kad patikrintų, ar telefonas veikia.
-        why: Ne. Jiems reikia, kad perskambintumėte jūs.
+        why: Jiems reikia, kad perskambintumėte jūs.
       - text: Nes jiems baigėsi pinigai sąskaitoje.
-        why: Ne. Trumpas skambutis – tyčinis triukas.
+        why: Trumpas skambutis – tyčinis triukas.

@@ -4,26 +4,26 @@ check:
     answers:
       - text: Baltos dėmės ant jos pilvo.
         right: true
-        why: Teisingai. Pagal ją atpažinsite tikrąjį radėją.
+        why: Pagal ją atpažinsite tikrąjį radėją.
       - text: Kada ir kur ji dingo.
-        why: Ne. Kitaip skelbimas nepadės.
+        why: Kitaip skelbimas nepadės.
       - text: Kokios ji spalvos.
-        why: Ne. Spalvą verta parašyti – taip katę atpažins.
+        why: Spalvą verta parašyti – taip katę atpažins.
   - question: 'Skambina „radėjas“: šunį grąžins, jei pirmiausia pervesite pinigų už maistą. Nuotraukos nesiunčia. Ką darote?'
     answers:
       - text: Nemoku ir prašau naujos nuotraukos.
         right: true
-        why: Teisingai. Tikras radėjas nuotrauką atsiųs.
+        why: Tikras radėjas nuotrauką atsiųs.
       - text: Pervedu – šuo svarbesnis už pinigus.
-        why: Ne. Sukčius pinigus paims, o šuns negrąžins.
+        why: Sukčius pinigus paims, o šuns negrąžins.
       - text: Siunčiu pusę sumos dėl visa ko.
-        why: Ne. Sukčiui užtenka ir pusės.
+        why: Sukčiui užtenka ir pusės.
   - question: '„Radėjas“ rašo: „Atsiųsiu kodą SMS. Pasakykite jį, kad žinočiau, jog šuo jūsų.“ Ką darote?'
     answers:
       - text: Kodo nesakau ir pokalbį baigiu.
         right: true
-        why: Teisingai. Kodu sukčiai užvaldo paskyras.
+        why: Kodu sukčiai užvaldo paskyras.
       - text: Pasakau kodą – juk tai tik skaitmenys.
-        why: Ne. Kodu gali būti užvaldyta jūsų paskyra.
+        why: Kodu gali būti užvaldyta jūsų paskyra.
       - text: Pasakau kodą, jei „radėjas“ atrodo malonus.
-        why: Ne. Sukčiai dažnai būna labai malonūs.
+        why: Sukčiai dažnai būna labai malonūs.

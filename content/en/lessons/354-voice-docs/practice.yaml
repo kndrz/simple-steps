@@ -4,27 +4,27 @@ check:
   - question: Voice typing is on, but you speak and nothing appears on the page. What do you do?
     answers:
       - text: Speak louder and faster.
-        why: No. First the microphone has to be on.
+        why: First the microphone has to be on.
       - text: Click the microphone so it turns red.
         right: true
-        why: Right. Text is only written while the microphone is red.
+        why: Text is only written while the microphone is red.
       - text: Close the document and open a new one.
-        why: No. Nothing appears because the microphone isn't on yet.
+        why: Nothing appears because the microphone isn't on yet.
   - question: You dictated a letter, but it has no full stops at all. Why?
     answers:
       - text: Voice typing may skip them in your language.
         right: true
-        why: Right. Add full stops and commas with the keyboard.
+        why: Add full stops and commas with the keyboard.
       - text: You spoke too quietly.
-        why: No. How loudly you speak doesn't add punctuation.
+        why: How loudly you speak doesn't add punctuation.
       - text: The computer's microphone is broken.
-        why: No. If text appeared, the microphone works.
+        why: If text appeared, the microphone works.
   - question: You've finished dictating. How do you stop voice typing?
     answers:
       - text: Close the browser.
-        why: No. Clicking the microphone is enough.
+        why: Clicking the microphone is enough.
       - text: Press Enter.
-        why: No. Enter just starts a new line.
+        why: Enter just starts a new line.
       - text: Click the microphone again.
         right: true
-        why: Right. The microphone stops being red, and voice typing stops.
+        why: The microphone stops being red, and voice typing stops.

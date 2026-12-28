@@ -7,7 +7,7 @@ check:
         why: Taip sukčių kompiuteris susiejamas su jūsų „WhatsApp“.
       - text: Uždarau puslapį.
         right: true
-        why: Teisingai. Balsuojant nieko skenuoti nereikia.
+        why: Balsuojant nieko skenuoti nereikia.
       - text: Nuskenuoju, paskui ištrinu žinutę.
         why: Žinutę ištrynus, sukčių įrenginys liks susietas.
   - question: Draugas prašo balsuoti už savo sūnų. Kaip patikrinti, ar jis tikrai rašė?
@@ -16,7 +16,7 @@ check:
         why: Atsakys sukčiai – jie valdo tą paskyrą.
       - text: Paskambinu jam įprastu skambučiu.
         right: true
-        why: Teisingai. Įprastas skambutis pasieks patį draugą, o ne sukčius.
+        why: Įprastas skambutis pasieks patį draugą, o ne sukčius.
       - text: Pažiūriu, ar žinutėje nėra klaidų.
         why: Sukčiai rašo ir be klaidų. Tai nieko neįrodo.
   - question: Kodą jau įrašėte. Kur pažiūrėti, ar prie jūsų „WhatsApp“ neprijungtas svetimas įrenginys?
@@ -27,4 +27,4 @@ check:
         why: Ten susietų įrenginių nėra. Ieškokite skiltyje „Susieti įrenginiai“.
       - text: Skiltyje „Susieti įrenginiai“.
         right: true
-        why: Teisingai. Nepažįstamą įrenginį paspauskite ir atjunkite.
+        why: Nepažįstamą įrenginį paspauskite ir atjunkite.

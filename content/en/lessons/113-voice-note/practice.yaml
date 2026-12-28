@@ -25,6 +25,6 @@ check:
         right: true
         why: All recordings are kept there.
       - text: In the photo gallery, with the videos.
-        why: No. Voice recordings stay in the recording app.
+        why: Voice recordings stay in the recording app.
       - text: In the messages app.
         why: No, unless you sent it to someone.

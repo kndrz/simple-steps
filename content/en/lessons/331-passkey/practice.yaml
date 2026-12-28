@@ -5,11 +5,11 @@ check:
     answers:
       - text: The phone asks for your fingerprint, face or PIN.
         right: true
-        why: Right. No password to type.
+        why: No password to type.
       - text: You have to make up a new password.
-        why: No. Unlocking the phone is enough.
+        why: Unlocking the phone is enough.
       - text: An email comes with a sign-in link.
-        why: No. You sign in with the phone's screen lock.
+        why: You sign in with the phone's screen lock.
   - question: An email came with a link. A page with the Google logo asks for your password, though you always sign in with your fingerprint. What do you do?
     answers:
       - text: I type the password; it's the Google logo.
@@ -18,13 +18,13 @@ check:
         why: Once is enough; the scammers get the password.
       - text: I close the page and open my account without the link.
         right: true
-        why: Right. The link could have opened a fake page.
+        why: The link could have opened a fake page.
   - question: The phone has no screen lock. Can you create a passkey?
     answers:
       - text: Yes, no lock is needed.
         why: It is needed. A passkey is unlocked with the phone's screen lock.
       - text: No. First set up a screen lock.
         right: true
-        why: Right. Set a PIN or a fingerprint, then create the passkey.
+        why: Set a PIN or a fingerprint, then create the passkey.
       - text: Yes, if you sign in on a computer.
         why: The phone still needs a lock. Set it up first.

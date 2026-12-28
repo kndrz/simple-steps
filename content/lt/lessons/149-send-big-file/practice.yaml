@@ -13,12 +13,12 @@ check:
   - question: Nusiuntėte nuorodą, o draugas rašo „Reikia prieigos“. Kas nutiko?
     answers:
       - text: Draugo telefonas sugedo.
-        why: Ne. Kitiems failas dar neprieinamas.
+        why: Kitiems failas dar neprieinamas.
       - text: Nepasirinkote „Visi nuorodą turintys asmenys“.
         right: true
         why: Pakeiskite prieigą – nuoroda atsidarys.
       - text: Diskas ištrynė failą po siuntimo, reikia įkelti iš naujo.
-        why: Ne. Failas vietoje, tik prieiga apribota.
+        why: Failas vietoje, tik prieiga apribota.
   - question: Reikia nusiųsti paso kopiją įstaigai. Ar tinka nuoroda su prieiga „Visi nuorodą turintys asmenys“?
     answers:
       - text: Ne, siunčiu tiesiogiai – taip, kaip prašo įstaiga.

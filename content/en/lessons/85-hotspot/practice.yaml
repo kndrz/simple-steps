@@ -18,7 +18,7 @@ check:
       - text: On the home internet box.
         why: That's the home Wi-Fi password. The phone's network password shows on the phone.
       - text: On the provider's bill.
-        why: No. The phone shows the password, on the hotspot page.
+        why: The phone shows the password, on the hotspot page.
   - question: You've finished working on the computer. What do you do with the hotspot?
     answers:
       - text: I leave it on, just in case.

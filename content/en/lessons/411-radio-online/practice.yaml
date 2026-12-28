@@ -4,16 +4,16 @@ check:
     answers:
       - text: On the station's own website.
         right: true
-        why: Right. It broadcasts there for free, without other people's ads.
+        why: It broadcasts there for free, without other people's ads.
       - text: On a site with lots of stations.
         why: You can, but there are lots of ads there, and some stations don't work.
       - text: Nowhere; you need a radio set.
-        why: No. A phone or a computer is enough.
+        why: A phone or a computer is enough.
   - question: What do you type in a search to find the station's broadcast quickly?
     answers:
       - text: The station's name and “live”.
         right: true
-        why: Right. The station's own site will be among the results.
+        why: The station's own site will be among the results.
       - text: Just the word “radio” and your town.
         why: You'll find lots of stations, not yours.
       - text: The word “music” and today's date.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Installing the station's app.
         right: true
-        why: Right. It keeps playing with the screen locked.
+        why: It keeps playing with the screen locked.
       - text: Searching for the station every time.
         why: You can, but the app is quicker.
       - text: Never locking the phone all day.

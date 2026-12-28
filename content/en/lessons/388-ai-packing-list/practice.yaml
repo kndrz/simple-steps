@@ -5,26 +5,26 @@ check:
     answers:
       - text: I add my medicines to the list.
         right: true
-        why: Right. AI doesn't know what you take, so you add it yourself.
+        why: AI doesn't know what you take, so you add it yourself.
       - text: I go without them; AI knows best.
-        why: No. AI's list is only a help, not a doctor's advice.
+        why: AI's list is only a help, not a doctor's advice.
       - text: I ask AI to guess which medicines I take.
-        why: No. AI can't know that.
+        why: AI can't know that.
   - question: What's worth telling AI so that the list suits your trip?
     answers:
       - text: Only the word “trip” and nothing more.
         why: Too little. AI makes a general list that may not suit you.
       - text: My bank card number.
-        why: No. AI doesn't need details like that.
+        why: AI doesn't need details like that.
       - text: Where, when and how long I'm going.
         right: true
-        why: Right. The clothes and things depend on that.
+        why: The clothes and things depend on that.
   - question: You're flying with hand luggage only. Where do you check what size of bag is allowed?
     answers:
       - text: I ask AI and trust the answer.
-        why: No. AI may know old rules.
+        why: AI may know old rules.
       - text: On the airline's website.
         right: true
-        why: Right. The airline sets the rules, and AI can get them wrong.
+        why: The airline sets the rules, and AI can get them wrong.
       - text: I ask a neighbour who flew recently.
-        why: No. Every airline has its own rules.
+        why: Every airline has its own rules.

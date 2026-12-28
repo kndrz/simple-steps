@@ -1,7 +1,7 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, guide, guideStepWith, guideUrl, lang, root, storedProgress, t } from './helpers';
+import { config, guide, guideStepWith, guideUrl, lang, practise, root, storedProgress, t } from './helpers';
 
 const back = { name: t('player.back'), exact: true };
 /** The one main key at the bottom: "Continue" (the last step: "Finish"); on a step to do it ticks the step on the way. */
@@ -11,6 +11,7 @@ const mainKey = (page: import('@playwright/test').Page) => page.locator('.player
  * (lesson 0's new tab): the first device it lists.
  */
 async function goOn(page: import('@playwright/test').Page) {
+  await practise(page); // a task's practice done, so its "Continue" ticks it
   await mainKey(page).click();
   await page.waitForLoadState();
   const asks = page.locator('[data-device-question] a');
@@ -51,7 +52,7 @@ test('player: step x of n, Continue, Back, the last step to the test, its key to
     await page.getByRole('link', { name: t('check.finish') }).click();
     await expect(page).toHaveURL(new RegExp(`${guideUrl}${device ? `${device}/` : ''}done/$`));
   }
-  // Every task left with its "Continue" key, so ticked: the win (tests/e2e/lesson-end.spec.ts).
+  // Every task done and left with its "Continue" key, so ticked: the win (tests/e2e/lesson-end.spec.ts).
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
 
   // The heading is filled in by the page script, which saves "finished" too: wait for it.

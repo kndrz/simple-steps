@@ -13,7 +13,7 @@ check:
   - question: Lipduko slaptažodis netinka, bet jūsų telefonas prie tinklo jau prijungtas. Ką darote?
     answers:
       - text: Paspaudžiu „Reset“ ant modemo.
-        why: Ne. Tai ištrins visus modemo nustatymus.
+        why: Tai ištrins visus modemo nustatymus.
       - text: Žiūriu telefone.
         right: true
         why: Taip. Prisijungęs telefonas jį parodys.

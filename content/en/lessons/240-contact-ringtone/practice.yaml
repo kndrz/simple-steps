@@ -19,15 +19,15 @@ check:
         right: true
         why: Look for a second entry for your mum in the contacts list and change it too.
       - text: The new ringtone starts working only after a week.
-        why: No. It works at once.
+        why: It works at once.
       - text: Mum has to turn on the ringtone on her phone.
-        why: No. The ringtone is set on your phone.
+        why: The ringtone is set on your phone.
   - question: The phone is on silent. Will you hear the person's own ringtone when they call?
     answers:
       - text: Yes, their own ringtone always plays.
-        why: No. A phone on silent plays no ringtone.
+        why: A phone on silent plays no ringtone.
       - text: Yes, but only at night.
-        why: No. A phone on silent plays no ringtone.
+        why: A phone on silent plays no ringtone.
       - text: No, not while the phone is on silent.
         right: true
         why: Turn the sound on, and the ringtone plays.

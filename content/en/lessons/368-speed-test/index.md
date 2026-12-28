@@ -17,7 +17,7 @@ unverified: "Nobody has seen the test's button or the sentence under the result 
 order: 637
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "d4777cedfb33", practice: "557df8485c09"}
+translatedFrom: {lang: lt, source: "d4777cedfb33", practice: "bd8509c0716c"}
 title: Slow internet? Test the speed before you call the provider
 summary: A video call freezes, a film stops? In half a minute you'll know the real internet speed and can compare it with your plan.
 minutes: 3

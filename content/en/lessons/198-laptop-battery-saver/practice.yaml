@@ -18,7 +18,7 @@ check:
         right: true
         why: Yes. The real energy saver is already on your computer.
       - text: I type in my email address to get the app.
-        why: No. Don't give your details to unknown websites.
+        why: Don't give your details to unknown websites.
   - question: You plugged in the charger, and energy saver turned off. What happened?
     answers:
       - text: The computer broke.
@@ -27,4 +27,4 @@ check:
         right: true
         why: Yes. With the charger in, there's no need to save. Unplug it, and you can turn energy saver on again.
       - text: The charger broke.
-        why: No. The charger works, and that's why energy saver turned off.
+        why: The charger works, and that's why energy saver turned off.

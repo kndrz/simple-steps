@@ -28,6 +28,6 @@ check:
         right: true
         why: The repair shop identifies your phone by its IMEI.
       - text: No, it's like a PIN.
-        why: No. Never give anyone your PIN, but the IMEI is fine.
+        why: Never give anyone your PIN, but the IMEI is fine.
       - text: Only if I pay first.
         why: It has nothing to do with paying.

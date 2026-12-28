@@ -7,7 +7,7 @@ check:
         why: Galima, bet ilgai. Išverskite visą failą skiltyje „Dokumentai“.
       - text: Išverčiu visą failą skiltyje „Dokumentai“.
         right: true
-        why: Teisingai. Vertėjas išvers visus puslapius iš karto.
+        why: Vertėjas išvers visus puslapius iš karto.
       - text: Perrašau tekstą į vertėją.
         why: Per ilgai. Įkelkite visą failą.
   - question: Telefone vertėjo skilties „Dokumentai“ nerandate. Kodėl?
@@ -16,15 +16,15 @@ check:
         why: Nereikia. Atidarykite vertėją kompiuteryje.
       - text: Ji veikia tik kompiuteryje.
         right: true
-        why: Teisingai. Telefone dokumentų vertimo nėra.
+        why: Telefone dokumentų vertimo nėra.
       - text: Telefonas per senas.
-        why: Ne. Dokumentus vertėjas verčia tik kompiuteryje.
+        why: Dokumentus vertėjas verčia tik kompiuteryje.
   - question: Išvertėte sutartį ir rengiatės ją pasirašyti. Ką darote?
     answers:
       - text: Pasirašau – vertimas visada tikslus.
         why: Vertime gali būti klaidų. Parodykite sutartį žmogui, kuris moka tą kalbą.
       - text: Parodau žmogui, kuris moka tą kalbą.
         right: true
-        why: Teisingai. Jis pastebės, jei vertimas ką nors iškraipė.
+        why: Jis pastebės, jei vertimas ką nors iškraipė.
       - text: Ištrinu originalą – turiu vertimą.
         why: Originalą pasilikite – pasirašote būtent jį.

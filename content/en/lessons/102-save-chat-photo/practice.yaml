@@ -27,4 +27,4 @@ check:
       - text: Only in that chat.
         why: Once saved, it's in the gallery too.
       - text: In my email.
-        why: No. A saved photo stays on the phone.
+        why: A saved photo stays on the phone.

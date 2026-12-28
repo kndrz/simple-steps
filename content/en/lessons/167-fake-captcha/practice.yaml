@@ -27,4 +27,4 @@ check:
       - text: Nothing; nothing happened.
         why: The program can work out of sight.
       - text: I go back to that page and try again.
-        why: No. Close it and call your bank.
+        why: Close it and call your bank.

@@ -5,26 +5,26 @@ check:
     answers:
       - text: I check in online.
         right: true
-        why: Right. Check in as soon as check-in opens.
+        why: Check in as soon as check-in opens.
       - text: I get to the airport earlier.
-        why: No. Arriving earlier won't cancel the fee.
+        why: Arriving earlier won't cancel the fee.
       - text: I buy a seat on the plane.
-        why: No. You don't have to buy a seat; checking in online is enough.
+        why: You don't have to buy a seat; checking in online is enough.
   - question: While checking in, you're offered a window seat, bags and insurance. Do you need them?
     answers:
       - text: Yes; without them I can't check in.
-        why: No. You can check in without buying them.
+        why: You can check in without buying them.
       - text: No; they're extras.
         right: true
-        why: Right. Buy only what you really need.
+        why: Buy only what you really need.
       - text: I need at least one of them.
-        why: No. You don't have to buy any of them.
+        why: You don't have to buy any of them.
   - question: You've checked in. What do you show at the airport?
     answers:
       - text: The booking email and the receipt.
-        why: No. At the airport you need the boarding pass.
+        why: At the airport you need the boarding pass.
       - text: The bank card I paid with.
-        why: No. You don't need the payment card at the airport.
+        why: You don't need the payment card at the airport.
       - text: The boarding pass and my ID.
         right: true
-        why: Right. You show the pass's code and your ID at the security check.
+        why: You show the pass's code and your ID at the security check.

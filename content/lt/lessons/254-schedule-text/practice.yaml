@@ -22,9 +22,9 @@ check:
   - question: Kada suplanuota žinutė išeis?
     answers:
       - text: Iš karto, tik žmogus ją pamatys vėliau.
-        why: Ne. Ji išeis tik jūsų pasirinktu laiku.
+        why: Ji išeis tik jūsų pasirinktu laiku.
       - text: Kai kitą kartą atrakinsite telefoną.
-        why: Ne. Atrakinti nereikia – ji išeis pati.
+        why: Atrakinti nereikia – ji išeis pati.
       - text: Tuo laiku, kurį pasirinkote.
         right: true
         why: Telefonas ją išsiųs pats.

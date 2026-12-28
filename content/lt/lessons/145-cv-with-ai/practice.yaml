@@ -23,7 +23,7 @@ check:
   - question: Kreipiatės dėl kito darbo, o skelbime prašoma kitų įgūdžių. Ką darote su gyvenimo aprašymu?
     answers:
       - text: Paprašau DI prirašyti skelbime minimų įgūdžių.
-        why: Ne. Rašykite tik tai, ką tikrai mokate – per darbo pokalbį apie tai paklaus.
+        why: Rašykite tik tai, ką tikrai mokate – per darbo pokalbį apie tai paklaus.
       - text: Paprašau DI pritaikyti jį skelbimui.
         right: true
         why: Taip. Įklijuokite skelbimą ir paprašykite pabrėžti, kas jam tinka, bet nieko nepridėti.

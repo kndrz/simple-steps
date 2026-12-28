@@ -16,7 +16,7 @@ check:
         right: true
         why: Tada skaičių eilės klavišai rašo raides. Laikykite nuspaustą ir dešinįjį Alt.
       - text: Klavišas 2 sugedo ir jį reikia keisti.
-        why: Ne. Klaviatūra rašo lietuviškai – laikykite nuspaustą ir dešinįjį Alt.
+        why: Klaviatūra rašo lietuviškai – laikykite nuspaustą ir dešinįjį Alt.
       - text: Kompiuterį reikia atnaujinti.
         why: Nereikia. Tai tik lietuviška klaviatūra.
   - question: 'Reikia ženklo #, nupiešto ant klavišo 3 viršuje. Kaip jį parašote?'

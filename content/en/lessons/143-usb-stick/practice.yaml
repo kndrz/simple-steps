@@ -13,12 +13,12 @@ check:
   - question: You find a USB stick in a car park. What do you do?
     answers:
       - text: I plug it in to see whose it is.
-        why: No. A found stick can carry a virus.
+        why: A found stick can carry a virus.
       - text: I don't put it in my computer.
         right: true
         why: Yes. You can hand it to the car park's or shop's staff.
       - text: I plug it into my work computer; it has antivirus.
-        why: No. You'd risk the whole work network.
+        why: You'd risk the whole work network.
   - question: After clicking “Eject”, it says the device is in use. What do you do?
     answers:
       - text: I pull it out anyway and hope for the best.

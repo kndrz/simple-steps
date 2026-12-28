@@ -8,13 +8,13 @@ check:
         right: true
         why: The text and the code stay hidden until you unlock the phone.
       - text: The whole code, just like before.
-        why: No. Only an unlocked phone shows the code.
+        why: Only an unlocked phone shows the code.
       - text: Nothing. The message never comes.
         why: The message comes, just without text on the lock screen.
   - question: Your phone unlocks with one swipe, no PIN. Does hiding the text help?
     answers:
       - text: Yes, the text is safe.
-        why: No. Whoever swipes the screen reads everything.
+        why: Whoever swipes the screen reads everything.
       - text: Yes, if the phone lies face down.
         why: That helps only until someone picks it up.
       - text: No, it needs a screen lock first.

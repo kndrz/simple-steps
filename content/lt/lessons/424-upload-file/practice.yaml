@@ -4,26 +4,26 @@ check:
     answers:
       - text: Ne – pirma pasirinksiu failą, paskui išsiųsiu formą.
         right: true
-        why: Teisingai. Mygtukas tik atidaro failų pasirinkimą.
+        why: Mygtukas tik atidaro failų pasirinkimą.
       - text: Taip – mygtukas viską išsiuntė.
-        why: Ne. Mygtukas tik leidžia pasirinkti failą.
+        why: Mygtukas tik leidžia pasirinkti failą.
       - text: Nežinau – reikia paskambinti darbdaviui.
         why: Nereikia. Pirma pasirinkite failą, tada išsiųskite formą.
   - question: Atsidariusiame lange nematote atsisiųstos sąskaitos. Kur jos ieškoti?
     answers:
       - text: Kairėje, aplanke „Atsisiuntimai“.
         right: true
-        why: Teisingai. Atsisiųsti failai dažniausiai būna ten.
+        why: Atsisiųsti failai dažniausiai būna ten.
       - text: Kompiuterio šiukšliadėžėje.
-        why: Ne. Ten būna tik ištrinti failai.
+        why: Ten būna tik ištrinti failai.
       - text: Naršyklės nustatymuose.
-        why: Ne. Nustatymuose failų nėra.
+        why: Nustatymuose failų nėra.
   - question: Mokykla prašo pažymos, o ji – popierinė. Kaip ją pridėti telefonu?
     answers:
       - text: Nufotografuoju ją telefonu.
         right: true
-        why: Teisingai. Tada svetainėje pasirinkite tą nuotrauką.
+        why: Tada svetainėje pasirinkite tą nuotrauką.
       - text: Aprašau pažymą žodžiais.
-        why: Ne. Mokyklai reikia pačios pažymos.
+        why: Mokyklai reikia pačios pažymos.
       - text: Siunčiu ją paštu – kitaip nepavyks.
         why: Pavyks. Nuotrauką pridėsite per minutę.

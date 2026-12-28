@@ -25,6 +25,6 @@ check:
         right: true
         why: Nothing to do. Check again in a month.
       - text: Updates are turned off.
-        why: No. It means everything is installed.
+        why: It means everything is installed.
       - text: I need to look for the update on websites.
-        why: No. Real updates come only through the settings.
+        why: Real updates come only through the settings.

@@ -7,24 +7,24 @@ check:
         why: Galima, bet iki vakaro pavadinimą lengva pamiršti.
       - text: Išsaugau sąraše „Žiūrėti vėliau“.
         right: true
-        why: Teisingai. Vakare jį rasite skirtuke „Jūs“.
+        why: Vakare jį rasite skirtuke „Jūs“.
       - text: Paprašau atsiųsti dar kartą vakare.
         why: Nebūtina. Išsaugotas įrašas liks sąraše.
   - question: Kaip vakare rasti išsaugotus vaizdo įrašus?
     answers:
       - text: Atidarau telefono nuotraukas.
-        why: Ne. Įrašai lieka „YouTube“ programėlėje, ne nuotraukose.
+        why: Įrašai lieka „YouTube“ programėlėje, ne nuotraukose.
       - text: Paieškoje parašau „vėliau“.
-        why: Ne. Paieška ras svetimų įrašų, o jūsų sąrašas – skirtuke „Jūs“.
+        why: Paieška ras svetimų įrašų, o jūsų sąrašas – skirtuke „Jūs“.
       - text: Paspaudžiu „Jūs“, tada „Žiūrėti vėliau“.
         right: true
-        why: Teisingai. Ten rasite visus išsaugotus vaizdo įrašus.
+        why: Ten rasite visus išsaugotus vaizdo įrašus.
   - question: Paspaudėte tris taškus prie vaizdo įrašo, bet eilutės su „Žiūrėti vėliau“ nėra. Kodėl?
     answers:
       - text: Tai vaikams skirtas vaizdo įrašas.
         right: true
-        why: Teisingai. Vaikams skirtų vaizdo įrašų išsaugoti negalima.
+        why: Vaikams skirtų vaizdo įrašų išsaugoti negalima.
       - text: Telefonas per senas.
-        why: Ne. Telefonas čia niekuo dėtas – vaikams skirtų įrašų išsaugoti negalima.
+        why: Telefonas čia niekuo dėtas – vaikams skirtų įrašų išsaugoti negalima.
       - text: Įrašas per ilgas.
-        why: Ne. Ilgis nesvarbus – vaikams skirtų įrašų išsaugoti negalima.
+        why: Ilgis nesvarbus – vaikams skirtų įrašų išsaugoti negalima.

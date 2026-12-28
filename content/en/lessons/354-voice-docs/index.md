@@ -15,7 +15,7 @@ unverified: "The Lithuanian menu words haven't been seen on a real screen: Googl
 order: 623
 group: work
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "44f1e4810600", practice: "9f2b4d5f7f09"}
+translatedFrom: {lang: lt, source: "44f1e4810600", practice: "0c846093c0a3"}
 title: Typing is slow? Say it, and Google Docs writes it down
 summary: A letter or a request is easier to say than to type with two fingers. Google Docs on a computer writes down what you say.
 minutes: 4

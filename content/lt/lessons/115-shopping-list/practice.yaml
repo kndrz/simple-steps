@@ -25,6 +25,6 @@ check:
         right: true
         why: Ten lieka visi užrašai, kol jų neištrinate.
       - text: Nuotraukų galerijoje, tarp nuotraukų.
-        why: Ne. Sąrašas – užraše, ne nuotraukoje.
+        why: Sąrašas – užraše, ne nuotraukoje.
       - text: Jį reikia kiekvieną kartą rašyti iš naujo.
-        why: Ne. Galite naudoti tą patį – tik nuimkite žymes.
+        why: Galite naudoti tą patį – tik nuimkite žymes.

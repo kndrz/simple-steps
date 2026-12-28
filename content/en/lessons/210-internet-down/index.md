@@ -40,7 +40,7 @@
 id: 210-internet-down
 status: published
 unverified: "nobody walked the steps on a real device; the ways come from Google, Samsung, Microsoft and Apple help pages. Not seen: exactly where the airplane and Wi-Fi buttons sit in the panel; every maker's router has its own lights and cables"
-translatedFrom: {lang: lt, source: "39aa1c02d373", practice: "859d70a7f1c8"}
+translatedFrom: {lang: lt, source: "39aa1c02d373", practice: "e27d2ae52a96"}
 order: 480
 group: device
 reviewed: 2026-12-26

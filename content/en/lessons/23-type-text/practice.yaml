@@ -35,7 +35,7 @@ try:
       target: box
       start: I am comign
       typos: false
-      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace, on a Mac: delete), then type **ng**.'
+      ask: 'Now fix the mistake we put in: **comign**. Delete the last two letters with the arrow with a cross (on a computer: Backspace, on a Mac: delete), then type **ng**.'
       accept: [I am coming]
       feedback:
         right: Fixed. You deleted and typed again.

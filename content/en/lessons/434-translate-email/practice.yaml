@@ -4,26 +4,26 @@ check:
     answers:
       - text: Translate it in Gmail.
         right: true
-        why: Right. Two presses are enough.
+        why: Two presses are enough.
       - text: Copy one sentence at a time into a dictionary.
         why: You can, but it takes long. Gmail translates the whole email at once.
       - text: Delete it; I won't understand it anyway.
-        why: No. It may be important news about your order.
+        why: It may be important news about your order.
   - question: In a translated bill, the amount looks strange. What do you do?
     answers:
       - text: I compare it with the original.
         right: true
-        why: Right. Translation isn't perfect.
+        why: Translation isn't perfect.
       - text: I trust the translation; it's always exact.
-        why: No. Translation sometimes gets things wrong.
+        why: Translation sometimes gets things wrong.
       - text: I pay at once, so I'm not late.
-        why: No. First check how much you really have to pay.
+        why: First check how much you really have to pay.
   - question: A translated email from a stranger promises a prize if you pay a fee. What do you do?
     answers:
       - text: I pay nothing; it's a scam.
         right: true
-        why: Right. You don't pay for a real prize.
+        why: You don't pay for a real prize.
       - text: I pay; the email is translated, after all.
-        why: No. Translation doesn't make an email real.
+        why: Translation doesn't make an email real.
       - text: I reply and ask for more information.
         why: No need. It's best not to answer scammers at all.

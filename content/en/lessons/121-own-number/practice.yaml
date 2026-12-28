@@ -16,7 +16,7 @@ check:
       alt: 'A phone with the phone information. On the line with a phone sign, only a short dash instead of the number.'
     answers:
       - text: I buy a new SIM card, because this one is broken.
-        why: No. Some cards just don't store the number, and calls still work.
+        why: Some cards just don't store the number, and calls still work.
       - text: I look for the number in the Wi-Fi settings.
         why: It isn't there. It's easier to call someone close to you.
       - text: I call someone close to me.

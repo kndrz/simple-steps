@@ -7,14 +7,14 @@ check:
         why: Nobody will know if you mean Saturday or the keys.
       - text: I answer the message about Saturday.
         right: true
-        why: Right. Everyone will see which question you answered.
+        why: Everyone will see which question you answered.
       - text: I call everyone one by one.
         why: No need. Answering that message is enough.
   - question: You swiped the wrong message, and it's already above the box. What do you do?
     answers:
       - text: Press the cross above the box.
         right: true
-        why: Right. The message goes away, and you can swipe the right one.
+        why: The message goes away, and you can swipe the right one.
       - text: Delete the whole chat.
         why: No need. Pressing the cross above the box is enough.
       - text: Send it anyway; it doesn't matter.
@@ -25,6 +25,6 @@ check:
         why: No need. The message they answered shows above their answer.
       - text: Press the message above their answer.
         right: true
-        why: Right. The chat jumps to that message.
+        why: The chat jumps to that message.
       - text: Scroll up the chat until I find it.
         why: You can, but it takes long. Press the message above the answer.

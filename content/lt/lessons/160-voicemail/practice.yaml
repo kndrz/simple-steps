@@ -4,12 +4,12 @@ check:
   - question: Ekrano viršuje atsirado ženklas su dviem ratukais. Ką tai reiškia?
     answers:
       - text: Telefone virusas.
-        why: Ne. Tai balso žinutės ženklas.
+        why: Tai balso žinutės ženklas.
       - text: Kažkas paliko balso žinutę.
         right: true
         why: Palaikykite 1 ir ją išklausysite.
       - text: Baigiasi vieta telefono atmintyje, reikia trinti.
-        why: Ne. Tai balso žinutės ženklas.
+        why: Tai balso žinutės ženklas.
   - question: Klaviatūroje trumpai paspaudėte 1 – atsirado tik skaitmuo 1. Kodėl telefonas neskambina?
     answers:
       - text: Balso paštas neveikia.

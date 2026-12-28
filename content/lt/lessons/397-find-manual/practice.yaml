@@ -3,26 +3,26 @@ check:
   - question: Ieškote šaldytuvo instrukcijos. Kur dažniausiai rasite jo modelį?
     answers:
       - text: Elektros sąskaitoje.
-        why: Ne. Sąskaitoje prietaisų modelių nėra.
+        why: Sąskaitoje prietaisų modelių nėra.
       - text: Lipduke ant šaldytuvo.
         right: true
-        why: Teisingai. Lipdukas būna viduje, ant sienelės ar galinėje pusėje.
+        why: Lipdukas būna viduje, ant sienelės ar galinėje pusėje.
       - text: Parduotuvės reklamoje.
-        why: Ne. Reklamoje gali būti visai kitas modelis.
+        why: Reklamoje gali būti visai kitas modelis.
   - question: Svetainėje siūloma instrukcija, bet pirmiausia prašoma įdiegti programą. Ką darote?
     answers:
       - text: Įdiegiu – kitaip negausiu.
-        why: Ne. Tokia programa gali būti kenkėjiška.
+        why: Tokia programa gali būti kenkėjiška.
       - text: Įrašau kortelės duomenis.
-        why: Ne. Gamintojai instrukcijas dalija nemokamai.
+        why: Gamintojai instrukcijas dalija nemokamai.
       - text: Uždarau svetainę.
         right: true
-        why: Teisingai. Instrukcijai skaityti programos nereikia.
+        why: Instrukcijai skaityti programos nereikia.
   - question: Instrukciją radote, bet ji tik anglų kalba. Ką darote?
     answers:
       - text: Išverčiu ją „Google“ vertėju.
         right: true
-        why: Teisingai. Vertėjas išvers visą failą.
+        why: Vertėjas išvers visą failą.
       - text: Spėju, ką reiškia mygtukai.
         why: Rizikinga. Galite ką nors sugadinti.
       - text: Perku naują prietaisą.

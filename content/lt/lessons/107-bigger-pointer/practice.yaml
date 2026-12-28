@@ -27,4 +27,4 @@ check:
       - text: Taip, reikia paspausti mygtuką „Išsaugoti“.
         why: Tokio mygtuko nėra. Pakeitimas jau veikia.
       - text: Taip, kitaip rytoj vėl bus mažas.
-        why: Ne. Nustatymas liks, kol jo nepakeisite.
+        why: Nustatymas liks, kol jo nepakeisite.

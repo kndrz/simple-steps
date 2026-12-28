@@ -23,7 +23,7 @@ check:
   - question: Vizitas pas odontologą atšauktas. Kas lieka kalendoriuje?
     answers:
       - text: Jis išsitrina pats.
-        why: Ne. Kalendorius nežino, kad vizitas atšauktas.
+        why: Kalendorius nežino, kad vizitas atšauktas.
       - text: Įrašas lieka, kol jo neištrinsite.
         right: true
         why: Atidarykite jį ir ištrinkite, kad telefonas veltui nepriminėtų.

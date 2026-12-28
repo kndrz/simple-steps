@@ -4,26 +4,26 @@ check:
     answers:
       - text: Uždarau ją iki galo ir atidarau iš naujo.
         right: true
-        why: Teisingai. Dažnai to ir užtenka.
+        why: Dažnai to ir užtenka.
       - text: Iškart ištrinu ją iš telefono.
-        why: Ne. Tai paskutinis žingsnis – teks iš naujo prisijungti.
+        why: Tai paskutinis žingsnis – teks iš naujo prisijungti.
       - text: Perku naują telefoną.
-        why: Ne. Bėda dažniausiai ne telefone, o programėlėje.
+        why: Bėda dažniausiai ne telefone, o programėlėje.
   - question: Programėlę uždarėte ir vėl atidarėte, bet ji vis tiek užsidaro. Kas toliau?
     answers:
       - text: Atnaujinu ją parduotuvėje.
         right: true
-        why: Teisingai. Naujoje versijoje klaida dažnai jau ištaisyta.
+        why: Naujoje versijoje klaida dažnai jau ištaisyta.
       - text: Laukiu, kol pati pasitaisys.
-        why: Ne. Pasenusi programėlė pati nepasitaisys.
+        why: Pasenusi programėlė pati nepasitaisys.
       - text: Įsidiegiu panašią iš svetainės.
-        why: Ne. Programėles diekite tik iš telefono parduotuvės.
+        why: Programėles diekite tik iš telefono parduotuvės.
   - question: Ruošiatės ištrinti ir vėl įdiegti programėlę. Ką verta padaryti pirma?
     answers:
       - text: Pasitikrinti, ar žinau slaptažodį.
         right: true
-        why: Teisingai. Įdiegus iš naujo, teks prisijungti.
+        why: Įdiegus iš naujo, teks prisijungti.
       - text: Išjungti telefono internetą.
-        why: Ne. Be interneto programėlės iš naujo neįdiegsite.
+        why: Be interneto programėlės iš naujo neįdiegsite.
       - text: Ištrinti visas nuotraukas.
-        why: Ne. Nuotraukos su programėle nesusijusios.
+        why: Nuotraukos su programėle nesusijusios.

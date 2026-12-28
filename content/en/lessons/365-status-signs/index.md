@@ -22,7 +22,7 @@ unverified: "The silent, Do Not Disturb and power-saving signs differ from maker
 order: 634
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1dead6811723", practice: "272268d4e018"}
+translatedFrom: {lang: lt, source: "1dead6811723", practice: "482d4ba46f43"}
 title: What do the signs at the top of the phone screen mean?
 summary: A plane, a crossed bell or a moon at the top of the screen explains why the phone doesn't ring or the internet doesn't work. Learn the few signs that matter.
 minutes: 3

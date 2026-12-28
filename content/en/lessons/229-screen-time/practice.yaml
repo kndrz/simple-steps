@@ -9,7 +9,7 @@ check:
       - text: The phone is broken and counts too much.
         why: It isn't broken. It counts the time the screen is on and you use apps.
       - text: From now on, the phone will limit videos by itself.
-        why: No. It only counts. You can set limits yourself if you want.
+        why: It only counts. You can set limits yourself if you want.
   - question: A friend says screen time is how long it takes for the screen to go dark. Is that right?
     answers:
       - text: No, it is how long you use the phone.
@@ -18,7 +18,7 @@ check:
       - text: Yes, it is the same thing.
         why: It is not the same. Screen time counts how long you use the phone.
       - text: No, it is how long the battery takes to charge.
-        why: No. Screen time counts how long you use the phone, and which apps.
+        why: Screen time counts how long you use the phone, and which apps.
   - question: In the evening you see that you spent more than 5 hours on the phone today. What do you do?
     image:
       src: media/shared/screentime/day-plain.svg

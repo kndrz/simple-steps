@@ -7,9 +7,9 @@ check:
         right: true
         why: Taip. Jį spustelėję matysite tinklų sąrašą.
       - text: Naršyklės adreso eilutėje.
-        why: Ne. Tinklai – prie laikrodžio, ne naršyklėje.
+        why: Tinklai – prie laikrodžio, ne naršyklėje.
       - text: Kompiuterio dėžutėje ar instrukcijoje.
-        why: Ne. Tinklo pavadinimo paklauskite darbuotojų, o sąrašas – prie laikrodžio.
+        why: Tinklo pavadinimo paklauskite darbuotojų, o sąrašas – prie laikrodžio.
   - question: Sąraše trys tinklai su spynele. Prie kurio prisijungiate?
     answers:
       - text: Prie to, kurio signalas stipriausias.
@@ -25,6 +25,6 @@ check:
         right: true
         why: Taip. Sutikite su taisyklėmis – tada internetas veiks.
       - text: Virusas – reikia išjungti kompiuterį.
-        why: Ne. Viešbučių tinklai dažnai taip prašo sutikti su taisyklėmis.
+        why: Viešbučių tinklai dažnai taip prašo sutikti su taisyklėmis.
       - text: Reklama, kurią reikia uždaryti.
         why: Uždarius internetas gali neveikti. Tai viešbučio tinklo puslapis.

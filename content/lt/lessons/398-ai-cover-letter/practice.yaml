@@ -4,26 +4,26 @@ check:
     answers:
       - text: Ištrinu tą sakinį.
         right: true
-        why: Teisingai. Laiške turi būti tik tiesa. Darbdavys gali paprašyti diplomo.
+        why: Laiške turi būti tik tiesa. Darbdavys gali paprašyti diplomo.
       - text: Palieku – skamba gerai.
-        why: Ne. Per pokalbį netiesa vis tiek paaiškėtų.
+        why: Per pokalbį netiesa vis tiek paaiškėtų.
       - text: Paprašau DI jį dar pagražinti.
-        why: Ne. Pagražintas sakinys tiesa netaps.
+        why: Pagražintas sakinys tiesa netaps.
   - question: Ką verta parašyti DI, kad laiškas tiktų jums?
     answers:
       - text: Savo asmens kodą ir adresą.
-        why: Ne. Tokių duomenų DI rašyti nereikia.
+        why: Tokių duomenų DI rašyti nereikia.
       - text: Kokį darbą dirbote ir ką mokate.
         right: true
-        why: Teisingai. Iš to DI ir parašys laišką.
+        why: Iš to DI ir parašys laišką.
       - text: Buvusio vadovo telefono numerį.
-        why: Ne. Svetimų duomenų DI nerašykite.
+        why: Svetimų duomenų DI nerašykite.
   - question: DI parašė laišką. Ką darote toliau?
     answers:
       - text: Iškart siunčiu darbdaviui.
-        why: Ne. Pirma perskaitykite – DI galėjo ką nors pridėti.
+        why: Pirma perskaitykite – DI galėjo ką nors pridėti.
       - text: Perskaitau laišką, pataisau jį ir įrašau savo vardą.
         right: true
-        why: Teisingai. Tik tada laiškas tikrai jūsų.
+        why: Tik tada laiškas tikrai jūsų.
       - text: Tą patį laišką siunčiu į visus skelbimus.
         why: Geriau ne. Kiekvienam darbui laišką verta pritaikyti.

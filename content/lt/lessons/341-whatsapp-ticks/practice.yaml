@@ -3,27 +3,27 @@ check:
   - question: Prie jūsų žinutės dukrai – dvi pilkos varnelės. Ką tai reiškia?
     answers:
       - text: Dukra žinutę jau perskaitė ir atsakys vėliau.
-        why: Ne. Perskaitytą žinutę rodo dvi mėlynos varnelės.
+        why: Perskaitytą žinutę rodo dvi mėlynos varnelės.
       - text: Žinutė jau jos telefone, bet dar neperskaityta.
         right: true
-        why: Teisingai. Kai dukra perskaitys, varnelės pamėlynuos.
+        why: Kai dukra perskaitys, varnelės pamėlynuos.
       - text: Žinutė dar neišsiųsta ir laukia interneto.
-        why: Ne. Išsiųstą žinutę rodo jau viena varnelė.
+        why: Išsiųstą žinutę rodo jau viena varnelė.
   - question: Grupėje „Šeima“ prie jūsų žinutės – dvi mėlynos varnelės. Ką tai reiškia?
     answers:
       - text: Žinutę perskaitė bent vienas grupės narys.
-        why: Ne. Grupėje varnelės pamėlynuoja, kai perskaito visi.
+        why: Grupėje varnelės pamėlynuoja, kai perskaito visi.
       - text: Žinutę perskaitė visi grupės nariai.
         right: true
-        why: Teisingai. Kas ir kada perskaitė, parodys žinutės informacija.
+        why: Kas ir kada perskaitė, parodys žinutės informacija.
       - text: Žinutė pasiekė visų telefonus, bet niekas neskaitė.
-        why: Ne. Tai rodytų dvi pilkos varnelės.
+        why: Tai rodytų dvi pilkos varnelės.
   - question: Žinutė jau visą dieną su viena pilka varnele. Kas labiausiai tikėtina?
     answers:
       - text: Gavėjas perskaitė, bet neatsako.
-        why: Ne. Perskaitytą žinutę rodo dvi mėlynos varnelės.
+        why: Perskaitytą žinutę rodo dvi mėlynos varnelės.
       - text: Gavėjo telefonas išjungtas arba be interneto.
         right: true
-        why: Teisingai. Kai jis prisijungs, atsiras antra varnelė.
+        why: Kai jis prisijungs, atsiras antra varnelė.
       - text: Žinutė pasimetė, ją reikia siųsti iš naujo.
-        why: Ne. Žinutė nukeliaus, kai gavėjo telefonas prisijungs.
+        why: Žinutė nukeliaus, kai gavėjo telefonas prisijungs.

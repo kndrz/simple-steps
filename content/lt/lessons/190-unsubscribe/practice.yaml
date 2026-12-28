@@ -13,18 +13,18 @@ check:
   - question: Laiške iš nepažįstamo siuntėjo siūloma „laimėti prizą“. Apačioje yra nuoroda „Atsisakyti“. Ką darote?
     answers:
       - text: Spaudžiu „Atsisakyti“, kad daugiau nerašytų.
-        why: Ne. Sukčiai taip sužino, kad adresas tikras.
+        why: Sukčiai taip sužino, kad adresas tikras.
       - text: Nieko jame nespaudžiu.
         right: true
-        why: Teisingai. Nepažįstamų siuntėjų laiškų nuorodos gali būti sukčių.
+        why: Nepažįstamų siuntėjų laiškų nuorodos gali būti sukčių.
       - text: Atsakau ir paprašau daugiau nerašyti.
-        why: Ne. Atsakymas irgi parodo, kad adresas tikras.
+        why: Atsakymas irgi parodo, kad adresas tikras.
   - question: Vakar atsisakėte naujienlaiškio, o šiandien jis vėl atėjo. Ką darote?
     answers:
       - text: Spaudžiu „Atšaukti prenumeratą“ dar dešimt kartų.
         why: Nereikia. Siuntėjui reikia kelių dienų.
       - text: Palaukiu kelias dienas.
         right: true
-        why: Teisingai. Laiškai gali ateiti dar kelias dienas.
+        why: Laiškai gali ateiti dar kelias dienas.
       - text: Skambinu į paštą.
         why: Nereikia. Užtenka palaukti kelias dienas.
