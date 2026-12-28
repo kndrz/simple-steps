@@ -17,7 +17,7 @@ unverified: "Nobody has sent these requests to ChatGPT: what kind of message it 
 order: 624
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "0c34bee99fbc", practice: "3483fde7441c"}
+translatedFrom: {lang: lt, source: "1bfb012901c3", practice: "3483fde7441c"}
 title: Can't find words of sympathy? AI can help with a first draft
 summary: We often write nothing because we're afraid of getting it wrong. AI writes a short first draft, and you add a memory of your own.
 minutes: 4
@@ -28,6 +28,7 @@ teaches: [ai-sympathy]
 uses: [copy-paste, ask-ai]
 skills: {ai-sympathy: Write a message of sympathy with AI}
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [412-ai-condolence]
 short:
   - Press **Open chatgpt.com** below. Usually you don't need an account.
   - 'Write: “Help me write a short message of sympathy.”'

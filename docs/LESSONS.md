@@ -207,6 +207,7 @@ teaches: [send-photo]      # skills a learner has afterwards (ids from content/s
 # skills: {send-photo: Send a photo}  # only a skill no lesson teaches yet: its name in this language
 uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
+replaces: [47-photo-by-mail] # optional: lessons folded into this one; their old addresses lead here
 short:                     # the short version, 3 to 5 lines, useful on its own
   - Open **Photos**, choose the picture, press **Share**.
   - Pick the app and the person, then press **Send**.
@@ -227,7 +228,8 @@ steps:
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
 [Explain it simply](#explain-it-simply). Level, topic, skills and devices:
 [Levels, tracks and skills](#levels-tracks-and-skills). A step for some devices only has
-`only: [iphone]`: [One lesson, several devices](#one-lesson-several-devices).
+`only: [iphone]`: [One lesson, several devices](#one-lesson-several-devices). `replaces:`:
+[Two lessons that teach the same thing](#two-lessons-that-teach-the-same-thing).
 
 - **A step picture shows exactly what the learner does on that step**: the real web address, the
   real page, the real button or icon, the spot marked. Could a beginner tell from the picture alone
@@ -1391,6 +1393,18 @@ leave a device's. Before the pull request:
 ```bash
 npm run step-moves:needed -- --base "$(git merge-base origin/main HEAD)"
 ```
+
+### Two lessons that teach the same thing
+
+Keep the better one and fold the other into it. Carry over what only the other one had, add
+`replaces: [<old id>]` to the lesson you keep in every language, and delete the other lesson's folder
+in every language (and its note in `changes/` if no release has listed it yet). The note in `changes/`
+that `step-moves:needed` asks for says so (`section: Removed`, the old id in backticks). Every address
+of the old lesson then forwards to the first page of the one you kept
+(`src/pages/[legacy]/[...rest].astro`), so saved links and bookmarks still lead to a lesson. Its ticks
+stay on learners' devices, unseen (its steps are not the kept lesson's), and a printed card skips its
+number. That number stays retired: the build stops if a new lesson takes it, or the old lesson's ticks
+on a printed card would land in the new one.
 
 ## Keeping facts fresh
 

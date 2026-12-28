@@ -27,6 +27,7 @@ teaches: [ai-sympathy]
 uses: [copy-paste, ask-ai]
 skills: {ai-sympathy: Su DI parašyti užuojautos žinutę}
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [412-ai-condolence]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Padėk parašyti trumpą užuojautos žinutę.“'

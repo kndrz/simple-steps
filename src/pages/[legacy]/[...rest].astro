@@ -1,11 +1,13 @@
 ---
 /**
- * Old addresses with the default language in them (/lt/lessons/… from before the default
- * language moved to the site root) still work: every page of the default language gets a copy
- * here that forwards to its new address. Static hosts have no server redirects, so this is a
- * meta refresh plus a tiny script that keeps ?query and #hash (the restore link on printed
- * progress cards carries the progress in its #hash). Hosts with a _redirects file can do it
- * with a real 301 instead (docs/DEPLOY.md).
+ * Old addresses still work. Those with the default language in them (/lt/lessons/… from before the
+ * default language moved to the site root): every page of the default language gets a copy here
+ * that forwards to its new address. Those of a lesson folded into another (`replaces:` on the
+ * lesson that took its place, docs/LESSONS.md): every page that lesson has gets a twin under the
+ * old id, in each language, that forwards to its first page (its steps are not the old lesson's).
+ * Static hosts have no server redirects, so this is a meta refresh plus a tiny script that keeps
+ * ?query and #hash (the restore link on printed progress cards carries the progress in its #hash).
+ * Hosts with a _redirects file can do it with a real 301 instead (docs/DEPLOY.md).
  */
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import '../../styles/radix.css';
@@ -13,13 +15,15 @@ import '../../styles/tokens.css';
 import '../../styles/base.css';
 import { loadConfig } from '../../lib/config';
 import { makeT } from '../../lib/i18n';
-import { absolute, asset, localeHref } from '../../lib/urls';
+import { foldedLessons } from '../../lib/paths';
+import { absolute, asset, langOf, localeHref } from '../../lib/urls';
 
 type Paths = { params: Record<string, string | undefined> }[];
 type PageModule = { getStaticPaths?: () => Paths | Promise<Paths> };
 
 export async function getStaticPaths() {
   const lang = loadConfig().defaultLocale;
+  const folded = await foldedLessons();
   const prefix = '../[...lang]/';
   const modules = import.meta.glob<PageModule>('../**/*.astro');
   const out = [];
@@ -29,21 +33,36 @@ export async function getStaticPaths() {
     if (!mod.getStaticPaths) continue;
     // "../[...lang]/lessons/[lesson]/[step].astro" → "lessons/[lesson]/[step]"
     const route = file.slice(prefix.length).replace(/\.astro$/, '').replace(/(^|\/)index$/, '');
+    const fill = (params: Record<string, string | undefined>) =>
+      route.replace(/\[(\w+)\]/g, (_, name: string) => String(params[name]));
     for (const { params } of await mod.getStaticPaths()) {
-      if (params.lang !== undefined) continue;
-      const rest = route.replace(/\[(\w+)\]/g, (_, name: string) => String(params[name]));
-      out.push({ params: { legacy: lang, rest: rest || undefined }, props: { target: localeHref(lang, rest) } });
+      if (params.lang === undefined) {
+        const rest = fill(params);
+        out.push({ params: { legacy: lang, rest: rest || undefined }, props: { lang, target: localeHref(lang, rest) } });
+      }
+      // A lesson folded into this one: this page's twin at the old lesson's address.
+      const into = route.startsWith('lessons/[lesson]') ? params.lesson : undefined;
+      if (!into) continue;
+      const pageLang = langOf(params.lang);
+      for (const old of folded.get(pageLang)?.get(into) ?? []) {
+        const [first, ...more] = [params.lang, ...fill({ ...params, lesson: old }).split('/')].filter(Boolean) as string[];
+        out.push({
+          params: { legacy: first, rest: more.join('/') || undefined },
+          props: { lang: pageLang, target: localeHref(pageLang, 'lessons', into) },
+        });
+      }
     }
   }
   return out;
 }
 
 interface Props {
+  /** The language of the page it forwards to. */
+  lang: string;
   target: string;
 }
-const { target } = Astro.props;
+const { lang, target } = Astro.props;
 const config = loadConfig();
-const lang = config.defaultLocale;
 const t = makeT(lang);
 ---
 <!doctype html>
