@@ -1,0 +1,33 @@
+# Check yourself for lesson 406 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You moved the mouse over the weather on the taskbar, and a panel of news popped up. What is it?
+    answers:
+      - text: Windows widgets, with news and ads.
+        right: true
+        why: It's part of Windows, not a virus. You can turn it off.
+      - text: A virus that has taken over the computer.
+        why: No. It's a normal part of Windows 11.
+      - text: An important message from the bank.
+        why: Banks don't write like this. It's only news and ads.
+  - question: Where do you turn off the news panel?
+    answers:
+      - text: In the taskbar settings, with the “Widgets” switch.
+        right: true
+        why: Right-click the taskbar to open them.
+      - text: In the browser's settings, in the part about ads.
+        why: The news panel isn't part of the browser. It's part of Windows.
+      - text: In the Control Panel, in the part about removing programs.
+        why: Nothing needs removing. One switch is enough.
+  - question: This window opened. What do you click?
+    image:
+      src: media/shared/newspanel/switch.svg
+      alt: 'The Settings window, with the pencil chosen on the left. On the right, rows; 1: the third one is ringed, with a four-square sign and a switch that is on.'
+    answers:
+      - text: The switch in the row marked 1.
+        right: true
+        why: It turns off the widgets, and the weather and the news are gone.
+      - text: The drop-down list in the first row.
+        why: It changes the search box, not the news.
+      - text: The arrow at the top left of the window.
+        why: It only goes back. The switch stays on.
