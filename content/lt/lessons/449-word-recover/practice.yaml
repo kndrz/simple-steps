@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 449 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Kompiuteris išsijungė, kol „Word“ programoje rašėte laišką. Ką darote pirmiausia?
+    answers:
+      - text: Atidarau „Word“ ir ieškau išsaugotos kopijos.
+        right: true
+        why: Teisingai. „Word“ kas kelias minutes kopiją išsaugo pats.
+      - text: Rašau visą laišką iš naujo, nuo pirmos eilutės.
+        why: Dar ne. Pirmiausia paieškokite kopijos – gal ji išliko.
+      - text: Ieškau laiško kompiuterio šiukšliadėžėje.
+        why: Ne. Neišsaugotas dokumentas į šiukšliadėžę nepatenka.
+  - question: „Word“ kairėje rodo dvi išsaugotas kopijas – 10:15 ir 10:40. Kurią atidarote?
+    answers:
+      - text: Tą, kurios laikas 10:40.
+        right: true
+        why: Teisingai. Naujausioje daugiausia jūsų teksto.
+      - text: Tą, kurios laikas 10:15.
+        why: Ne. Senesnėje trūks to, ką parašėte vėliau.
+      - text: Nė vienos – jos netikros.
+        why: Ne. Tai tikros „Word“ išsaugotos kopijos.
+  - question: Ką daryti, kad „Word“ užsidarius nedingtų visas tekstas?
+    answers:
+      - text: Išsaugoti dokumentą vos pradėjus rašyti.
+        right: true
+        why: Teisingai. Paskui kartais išsaugokite jį dar kartą.
+      - text: Rašyti tik trumpus dokumentus, ne ilgesnius nei puslapis.
+        why: Ne. Užsidaryti gali ir trumpas.
+      - text: Niekada visai neišjungti kompiuterio.
+        why: Ne. Išsijungti jis gali ir pats.
