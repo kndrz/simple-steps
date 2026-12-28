@@ -38,7 +38,7 @@ steps:
     kind: read
     text: Šį atsakymą gaus kiekvienas, kas jums parašys. Užtenka grįžimo datos ir to, kas padės skubiu atveju.
     compare:
-      - text: Grįšiu sausio 12 d. Skubiu atveju skambinkite tel. 8 600 00000.
+      - text: Grįšiu sausio 12 d. Skubiu atveju skambinkite tel. +370 600 00000.
         why: Tinka. Aišku, kada atsakysite ir kaip susisiekti skubiai.
         good: true
       - text: Visą savaitę būsiu Tenerifėje, namie nieko nėra.
