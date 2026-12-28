@@ -1,0 +1,33 @@
+# Check yourself for lesson 473 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: You're watching TV, and your phone asks “Trying to sign in?”. What do you do?
+    answers:
+      - text: I press “No, don't allow” and change my password.
+        right: true
+        why: You aren't signing in, so someone else is.
+      - text: I allow it. Maybe Google is checking my account.
+        why: Google doesn't ask for no reason. Someone is trying to sign in.
+      - text: I do nothing. The question will go away.
+        why: Better to refuse at once and change the password.
+  - question: A caller from your “bank” asks you to confirm a sign-in on your phone. What do you do?
+    answers:
+      - text: I hang up and confirm nothing.
+        right: true
+        why: A real bank never asks you to confirm your sign-in.
+      - text: I confirm it. The call is from the bank.
+        why: You'd let a scammer into your account.
+      - text: I ask for the caller's name, then confirm it.
+        why: A scammer can make up any name.
+  - question: It isn't you signing in. Which button do you press?
+    image:
+      src: media/shared/signprompt/prompt.svg
+      alt: 'A phone with a question. 1: the big heading under a four-colour sign is ringed. Below it, a computer, a place and a clock sign; at the bottom, two buttons.'
+    answers:
+      - text: The white one, on the left.
+        right: true
+        why: It's “No, don't allow”, so the stranger can't sign in.
+      - text: The blue one, on the right.
+        why: The blue button would let a stranger in.
+      - text: None. I'll just lock the phone.
+        why: The question stays unanswered. Better to refuse at once.
