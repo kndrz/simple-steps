@@ -21,7 +21,7 @@ order: 633
 group: device
 reviewed: 2026-12-28
 title: Pasikeitė „Wi-Fi“ slaptažodis? Prijunkite telefoną iš naujo
-summary: Naujas modemas ar naujas slaptažodis, o telefonas vis bando senąjį ir neprisijungia? Liepkite jam pamiršti tinklą ir prisijunkite su naujuoju slaptažodžiu.
+summary: Naujas modemas ar naujas slaptažodis, o telefonas vis bando senąjį ir neprisijungia? Liepkite jam pamiršti tinklą ir prisijunkite įrašę naująjį slaptažodį.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -33,11 +33,11 @@ short:
   - Atidarykite „Wi-Fi“ sąrašą, kaip jungdamiesi pirmą kartą.
   - „Android“ telefone palaikykite pirštą ant savo tinklo ir paspauskite **Pamiršti**.
   - „iPhone“ telefone paspauskite mėlyną „i“ prie tinklo, tada **Pamiršti šį tinklą**.
-  - Paspauskite tinklą dar kartą ir įrašykite naująjį slaptažodį.
+  - Paspauskite tinklo pavadinimą dar kartą ir įrašykite naująjį slaptažodį.
 steps:
   - title: Kodėl telefonas neprisijungia?
     kind: read
-    text: Telefonas atsimena senąjį slaptažodį ir bando jungtis su juo. Kai slaptažodis pakeistas, prisijungti nepavyksta. Ką darote?
+    text: Telefonas atsimena senąjį slaptažodį ir vis jį bando. Kai slaptažodis pakeistas, prisijungti nepavyksta. Ką darote?
     compare:
       - text: Kelis kartus paleisti modemą iš naujo
         why: Nepadės – telefonas vis tiek bandys senąjį slaptažodį.
@@ -105,4 +105,4 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas žodis viršuje dešinėje.'
     tip: Vėl nepavyksta? Patikrinkite slaptažodį lipduke ant modemo arba paklauskite to, kas jį keitė. Didžiosios ir mažosios raidės skiriasi.
 ---
-Naujojo slaptažodžio nežinote? Padės pamoka [„Sužinokite savo „Wi-Fi“ slaptažodį“](lesson:140-wifi-password). Neprisijungia nė vienas įrenginys? Tada bėda greičiausiai modeme: žr. pamoką [„Neveikia internetas? Raskite, kur bėda“](lesson:210-internet-down).
+Naujojo slaptažodžio nežinote? Padės pamoka [„Sužinokite savo „Wi-Fi“ slaptažodį“](lesson:140-wifi-password). Neprisijungia nė vienas įrenginys? Tada bėda greičiausiai modeme. Kaip ją rasti, rodo pamoka [„Neveikia internetas? Raskite, kur bėda“](lesson:210-internet-down).

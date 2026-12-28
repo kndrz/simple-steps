@@ -9,7 +9,7 @@ check:
         why: Nesulauksite – ji vis bandys senąjį slaptažodį.
       - text: Kelis kartus iš eilės išjungiu ir įjungiu modemą.
         why: Nepadės – bėda ne modeme, o senajame slaptažodyje.
-  - question: Ką įrašysite, kai prisijungsite prie tinklo iš naujo?
+  - question: Ką įrašysite jungdamiesi prie tinklo iš naujo?
     answers:
       - text: Telefono PIN kodą.
         why: Ne. PIN kodas atrakina telefoną, o ne tinklą.

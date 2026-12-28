@@ -32,8 +32,8 @@ skills: {status-signs: Suprasti ženklus telefono ekrano viršuje}
 platforms: [android, iphone]
 short:
   - Lankeliai – „Wi-Fi“, stulpeliai – mobilusis ryšys. Kuo daugiau jų užpildyta, tuo ryšys geresnis.
-  - Lėktuvas – įjungtas lėktuvo režimas. Skambinti negalite, ir jums neprisiskambins.
-  - Perbrauktas varpelis – telefonas tylus. Mėnulis – įjungtas „Netrukdyti“.
+  - Lėktuvas – įjungtas lėktuvo režimas. Skambinti negalite, ir jums niekas neprisiskambins.
+  - Perbrauktas varpelis – telefonas tylus. Mėnulis – įjungtas režimas „Netrukdyti“.
   - Žaibas akumuliatoriuje – telefonas kraunasi. Geltonas akumuliatorius – telefonas taupo energiją.
 explain:
   image: media/shared/explain/dashboard.svg
@@ -53,7 +53,7 @@ steps:
     tip: Šalia stulpelių parašyta 4G ar 5G? Tada internetas veikia per mobilųjį ryšį, ne per „Wi-Fi“.
   - title: Kodėl telefonas neskamba
     kind: read
-    text: Lėktuvas (1) – įjungtas lėktuvo režimas, todėl skambinti negalite. Perbrauktas varpelis (2) – telefonas tylus. Mėnulis (3) – įjungtas „Netrukdyti“, todėl skambučiai ateina tyliai.
+    text: Lėktuvas (1) – įjungtas lėktuvo režimas, todėl skambinti negalite. Perbrauktas varpelis (2) – telefonas tylus. Mėnulis (3) – įjungtas režimas „Netrukdyti“, todėl skambučiai ateina tyliai.
     image:
       src: media/shared/statusbar/quiet.svg
       alt: 'Padidintas telefono ekrano viršus. 1 – apibrėžtas lėktuvas. 2 – apibrėžtas perbrauktas varpelis. 3 – apibrėžtas mėnulis. Dešinėje – akumuliatorius.'
@@ -63,7 +63,7 @@ steps:
     text: Žaibas akumuliatoriuje (1) rodo, kad telefonas kraunasi. Geltonas ar oranžinis akumuliatorius (2) – telefonas taupo energiją, todėl veiks ilgiau.
     image:
       src: media/shared/statusbar/power.svg
-      alt: 'Du padidinti telefono ekrano viršai. 1 – kairėje apibrėžtas akumuliatorius su žaibu. 2 – dešinėje apibrėžtas akumuliatorius su geltona juosta.'
+      alt: 'Du padidinti telefono ekrano viršūs. 1 – kairėje apibrėžtas akumuliatorius su žaibu. 2 – dešinėje apibrėžtas akumuliatorius su geltona juosta.'
   - title: Pažiūrėkite į savo telefoną
     kind: do
     away: true

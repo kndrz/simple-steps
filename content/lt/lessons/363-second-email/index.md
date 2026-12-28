@@ -54,7 +54,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Paspauskite **Google** (1). Įrašykite antrą adresą ir jo slaptažodį, tada laikykitės nurodymų ekrane.
+    text: Paspauskite **Google** (1). Įrašykite antrą adresą ir jo slaptažodį, tada laikykitės ekrane rodomų nurodymų.
     image:
       src: media/shared/gmailadd/provider.svg
       alt: 'Telefonas su pašto paslaugų sąrašu. 1 – apibrėžta pirmoji eilutė su spalvotu ratu.'

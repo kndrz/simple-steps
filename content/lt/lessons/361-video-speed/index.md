@@ -54,7 +54,7 @@ steps:
     text: Vieną kartą paspauskite vaizdą, tada krumpliaratį (1). Atsidariusiame sąraše paspauskite **Atkūrimo sparta** (2).
     image:
       src: media/shared/videospeed/phone-menu.svg
-      alt: 'Du telefonai su „YouTube“ vaizdo įrašu. 1 – kairėje vaizdo viršuje dešinėje apibrėžtas krumpliaratis. 2 – dešinėje, apačioje atsidariusiame sąraše, apibrėžta eilutė su spidometro ženklu.'
+      alt: 'Du telefonai su „YouTube“ vaizdo įrašu. 1 – kairėje, vaizdo viršuje dešinėje, apibrėžtas krumpliaratis. 2 – dešinėje, apačioje atsidariusiame sąraše, apibrėžta eilutė su spidometro ženklu.'
       marked: [Atkūrimo sparta]
     tip: Krumpliaračio nematyti? Mygtukai po kelių sekundžių dingsta – vėl vieną kartą paspauskite vaizdą.
   - title: Sulėtinkite
@@ -66,7 +66,7 @@ steps:
       src: media/shared/videospeed/phone-slider.svg
       alt: 'Telefonas su vaizdo įrašu, apačioje – spartos skydelis, šalia jis padidintas. Viršuje – dabartinė sparta, po ja – juosta tarp minuso ir pliuso, apačioje – penki pasirinkimai. 1 – apibrėžtas minusas.'
     tip: Įprasta sparta – 1,0. Ją grąžinsite paspaudę 1,0 skydelio apačioje.
-  - title: Sulėtinkite klaviatūra
+  - title: Sulėtinkite klavišais
     kind: do
     only: [windows, mac, chromebook]
     away: true

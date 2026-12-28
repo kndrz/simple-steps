@@ -8,7 +8,7 @@ check:
         why: Teisingai. Abu adresai bus vienoje programėlėje.
       - text: Susikuriu trečią adresą.
         why: Ne. Trečias adresas tik padidins painiavą.
-      - text: Darbo laiškus persiunčiu sau ranka.
+      - text: Darbo laiškus po vieną persiunčiu sau.
         why: Nebūtina. Užtenka pridėti adresą į programėlę.
   - question: Pridėjote antrą adresą. Kaip pamatyti jo laiškus?
     answers:

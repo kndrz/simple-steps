@@ -51,14 +51,14 @@ steps:
       src: media/shared/watchlater/phone-save.svg
       alt: 'Du telefonai su „YouTube“ programėle. 1 – kairėje prie pirmojo vaizdo įrašo pavadinimo apibrėžti trys taškai. 2 – dešinėje, apačioje atsidariusiame sąraše, apibrėžta eilutė su laikrodžiu.'
       marked: [Išsaugoti grojaraštyje „Žiūrėti vėliau“]
-    tip: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir „Gmail“. Tokios eilutės nėra? Vaikams skirtų vaizdo įrašų išsaugoti negalima.
+    tip: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir prie „Gmail“. Tokios eilutės nėra? Vaikams skirtų vaizdo įrašų išsaugoti negalima.
   - title: Raskite vakare
     kind: do
     away: true
     text: Apačioje dešinėje paspauskite **Jūs** (1). Skiltyje „Grojaraščiai“ paspauskite **Žiūrėti vėliau** (2).
     image:
       src: media/shared/watchlater/phone-find.svg
-      alt: 'Du telefonai. 1 – kairėje apačioje dešinėje apibrėžta profilio nuotrauka. 2 – dešinėje, antroje eilutėje, apibrėžtas pirmasis langelis su laikrodžio ženklu.'
+      alt: 'Du telefonai. 1 – kairėje, apačioje dešinėje, apibrėžta profilio nuotrauka. 2 – dešinėje, antroje eilutėje, apibrėžtas pirmasis langelis su laikrodžio ženklu.'
       marked: [Jūs, Žiūrėti vėliau]
     tip: Peržiūrėto įrašo nebereikia? Prie jo paspauskite tris taškus ir **Pašalinti iš „Žiūrėti vėliau“**.
 ---

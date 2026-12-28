@@ -20,7 +20,7 @@ unverified: "Nobody has seen the iPhone's Forget This Network button in Lithuani
 order: 633
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "909b80fd4bed", practice: "db26b708583b"}
+translatedFrom: {lang: lt, source: "610234d2c3a9", practice: "e62387ae5550"}
 title: New Wi-Fi password? Connect your phone again
 summary: A new router or a new password, and the phone keeps trying the old one and won't connect? Tell it to forget the network, then join with the new password.
 minutes: 3

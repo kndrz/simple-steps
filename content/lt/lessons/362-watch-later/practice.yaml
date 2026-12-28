@@ -9,7 +9,7 @@ check:
         right: true
         why: Teisingai. Vakare jį rasite skirtuke „Jūs“.
       - text: Paprašau atsiųsti dar kartą vakare.
-        why: Nebūtina. Išsaugotas įrašas jūsų lauks sąraše.
+        why: Nebūtina. Išsaugotas įrašas liks sąraše.
   - question: Kaip vakare rasti išsaugotus vaizdo įrašus?
     answers:
       - text: Atidarau telefono nuotraukas.
@@ -18,7 +18,7 @@ check:
         why: Ne. Paieška ras svetimų įrašų, o jūsų sąrašas – skirtuke „Jūs“.
       - text: Paspaudžiu „Jūs“, tada „Žiūrėti vėliau“.
         right: true
-        why: Teisingai. Ten laukia visi išsaugoti vaizdo įrašai.
+        why: Teisingai. Ten rasite visus išsaugotus vaizdo įrašus.
   - question: Paspaudėte tris taškus prie vaizdo įrašo, bet eilutės su „Žiūrėti vėliau“ nėra. Kodėl?
     answers:
       - text: Tai vaikams skirtas vaizdo įrašas.
