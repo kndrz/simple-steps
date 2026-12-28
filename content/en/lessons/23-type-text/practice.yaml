@@ -64,6 +64,7 @@ check:
       - text: I write the whole message again.
         why: That wastes your work. Fixing one word is enough.
   - question: On a computer, you typed “Fridya”. How do you fix it?
+    only: [windows, mac, chromebook]
     answers:
       - text: I delete everything and type it again.
         why: No need. Fixing one word is enough.
@@ -73,6 +74,7 @@ check:
       - text: I press Enter and send it as it is.
         why: Then the message goes out with the mistake. Click after the word and fix it.
   - question: On your phone, you are writing “Café at six”, but you can't find “é”. What do you do?
+    only: [android, iphone]
     answers:
       - text: I hold my finger on “e”.
         right: true

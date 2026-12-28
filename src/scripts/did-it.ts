@@ -11,8 +11,11 @@ import { type ProgressStore, syncInBackground } from '../lib/progress';
 
 /** `store` gives the progress store of the moment (src/lib/progress › progressStore). */
 export function initDidIt(store: () => ProgressStore, lesson: string, step: number) {
-  for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea'))
+  for (const box of document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')) {
+    // Pressed before this script ran (a slow phone): it has the focus already.
+    if (document.activeElement === box) box.setAttribute('data-used', '');
     box.addEventListener('focus', () => box.setAttribute('data-used', ''), { once: true });
+  }
   document.querySelector('[data-did-it-next]')?.addEventListener('click', () => {
     if (!practised()) return;
     store().setStepDone(lesson, step, true); // localStorage writes at once, before the browser follows the link
@@ -24,5 +27,8 @@ export function initDidIt(store: () => ProgressStore, lesson: string, step: numb
 function practised(): boolean {
   const tries = [...document.querySelectorAll<HTMLElement>('[data-try]:not([hidden])')];
   const boxes = [...document.querySelectorAll<HTMLTextAreaElement>('.practice-field textarea')];
-  return tries.every((p) => 'tryFinished' in p.dataset) && boxes.every((box) => box.hasAttribute('data-used'));
+  return (
+    tries.every((p) => 'tryFinished' in p.dataset) &&
+    boxes.every((box) => box.hasAttribute('data-used') || box.value.trim() !== box.defaultValue.trim())
+  );
 }
