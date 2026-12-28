@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 375 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Banko programėlės išmėtytos per kelis ekranus. Kaip jas surinkti į vieną vietą?
+    answers:
+      - text: Ištrinu jas ir įdiegiu iš naujo.
+        why: Nereikia. Užtenka aplanko.
+      - text: Paprašau banko atsiųsti naują programėlę.
+        why: Ne. Programėlės jau yra, trūksta tik aplanko.
+      - text: Nuvelku vieną ant kitos – atsiranda aplankas.
+        right: true
+        why: Teisingai. Tada į jį suvilkite ir kitas.
+  - question: „iPhone“ programėlės ėmė judėti, prie jų atsirado minuso ženklai. Ką tai reiškia?
+    answers:
+      - text: Dabar jas galima perkelti.
+        right: true
+        why: Teisingai. Baigę paspauskite „Atlikta“.
+      - text: Telefonas sugedo.
+        why: Ne. Taip telefonas rodo, kad programėles galima perkelti.
+      - text: Programėlės tuoj išsitrins.
+        why: Ne. Kol nespaudžiate minuso, niekas neištrinama.
+  - question: Į aplanką pateko ne ta programėlė. Ką darote?
+    answers:
+      - text: Ištrinu visą aplanką.
+        why: Nereikia. Užtenka ištraukti vieną programėlę.
+      - text: Ištraukiu ją iš aplanko.
+        right: true
+        why: Teisingai. Ji grįš į pradžios ekraną.
+      - text: Ištrinu tą programėlę iš telefono.
+        why: Nereikia. Ją galima tiesiog ištraukti.
