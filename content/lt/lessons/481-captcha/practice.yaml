@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 481 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Puslapyje atsirado tuščias langelis ir užrašas, kad nesate robotas. Ką darote?
+    answers:
+      - text: Pažymiu langelį.
+        right: true
+        why: Teisingai. Dažnai to ir užtenka.
+      - text: Uždarau puslapį.
+        why: Ne. Tai įprastas patikrinimas – be jo formos neišsiųsite.
+      - text: Skambinu į įmonę.
+        why: Ne. Skambinti nereikia – tiesiog pažymėkite langelį.
+  - question: Pasirinkote paveikslėlius, bet atsirado naujų. Ką tai reiškia?
+    answers:
+      - text: Reikia rinktis dar kartą.
+        right: true
+        why: Teisingai. Kartais patikrinimas pasikartoja kelis kartus.
+      - text: Svetainė sugedo.
+        why: Ne. Svetainė veikia – tiesiog rinkitės dar kartą.
+      - text: Mane užblokavo visam laikui.
+        why: Ne. Niekas jūsų neužblokavo – rinkitės dar kartą.
+  - question: Puslapyje liepiama paspausti klavišus ir įklijuoti tekstą – neva taip įrodysite, kad nesate robotas. Ką darote?
+    answers:
+      - text: Uždarau puslapį.
+        right: true
+        why: Teisingai. Tikras patikrinimas to niekada neliepia – tai sukčiai.
+      - text: Darau, kaip liepiama.
+        why: Ne. Taip paleistumėte sukčių komandą.
+      - text: Paprašau artimojo, kad padarytų.
+        why: Ne. Sukčių komandos negalima paleisti niekam.
