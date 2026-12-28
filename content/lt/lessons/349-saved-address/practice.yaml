@@ -12,7 +12,7 @@ check:
         why: Ne. Tai jūsų išsaugotas adresas, jį siūlo pati naršyklė.
   - question: Persikraustėte. Kaip pakeisti išsaugotą adresą?
     answers:
-      - text: Nustatymuose prie jo paspausti tris taškus ir „Redaguoti“.
+      - text: Nustatymuose prie jo spustelėti tris taškus ir „Redaguoti“.
         right: true
         why: Teisingai. Pakeiskite adresą ir išsaugokite.
       - text: Niekaip – teks įsidiegti kitą naršyklę.
