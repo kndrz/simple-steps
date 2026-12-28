@@ -20,7 +20,7 @@ level: confident
 ai-stage: create
 teaches: [ai-sale-ad]
 uses: [copy-paste, ask-ai]
-skills: {ai-sale-ad: Su DI parašyti skelbimą apie parduodamą daiktą}
+skills: {ai-sale-ad: Parašyti skelbimą apie parduodamą daiktą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -92,7 +92,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko nėra daikte – išbraukite.
+    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko daiktas neturi – išbraukite.
   - title: Dabar – jūsų daiktas
     kind: do
     only: [windows, mac, chromebook]
@@ -104,6 +104,6 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko nėra daikte – išbraukite.
+    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko daiktas neturi – išbraukite.
 ---
 Skelbime palikite tik tiesą – pirkėjas vis tiek pamatys daiktą. Pirkėjas siunčia nuorodą „pinigams gauti“? Tai apgaulė, kaip rodo pamoka [„Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė“](lesson:162-selling-scam).

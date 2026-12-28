@@ -4,7 +4,7 @@ check:
     answers:
       - text: Fotografuoju su blykste.
         why: Ne. Blykstė atspindį tik padidins.
-      - text: Nuskaitau nuotrauką su „PhotoScan“.
+      - text: Nuskaitau nuotrauką programėle „PhotoScan“.
         right: true
         why: Teisingai. Programėlė atspindį pašalins pati.
       - text: Nuotrauką nuvalau drėgna šluoste.

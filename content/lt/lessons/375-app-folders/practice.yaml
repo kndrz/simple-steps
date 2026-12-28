@@ -17,7 +17,7 @@ check:
       - text: Telefonas sugedo.
         why: Ne. Taip telefonas rodo, kad programėles galima perkelti.
       - text: Programėlės tuoj išsitrins.
-        why: Ne. Kol nespaudžiate minuso, niekas neištrinama.
+        why: Ne. Kol nespaudžiate minuso, nieko neištrinsite.
   - question: Į aplanką pateko ne ta programėlė. Ką darote?
     answers:
       - text: Ištrinu visą aplanką.
