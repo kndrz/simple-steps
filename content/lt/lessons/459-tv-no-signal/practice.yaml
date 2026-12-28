@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 459 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Televizorius rašo, kad nėra signalo, o priedėlio lemputė nedega. Ką darote?
+    answers:
+      - text: Įjungiu priedėlį.
+        right: true
+        why: Teisingai. Išjungtas priedėlis vaizdo nesiunčia.
+      - text: Keičiu HDMI laidą.
+        why: Ne. Pirmiausia įjunkite priedėlį – jis išjungtas.
+      - text: Skambinu tiekėjui.
+        why: Ne. Priedėlis išjungtas – įjunkite jį patys.
+  - question: Priedėlis įjungtas į lizdą HDMI 2. Kurį šaltinį pasirenkate?
+    answers:
+      - text: HDMI 2.
+        right: true
+        why: Teisingai. Šaltinis turi sutapti su lizdu.
+      - text: HDMI 1.
+        why: Ne. Priedėlis įjungtas į HDMI 2.
+      - text: Bet kurį – vaizdas bus.
+        why: Ne. Vaizdas bus tik iš to lizdo, į kurį įjungtas priedėlis.
+  - question: Pultelyje nėra mygtuko su užrašu SOURCE ar INPUT. Ką darote?
+    answers:
+      - text: Ieškau šaltinių per mygtuką su nameliu.
+        right: true
+        why: Teisingai. Šaltinių sąrašas dažnai būna ten.
+      - text: Perku naują pultelį.
+        why: Ne. Šaltinį galima pasirinkti ir be to mygtuko.
+      - text: Ištraukiu televizoriaus laidą iš elektros lizdo.
+        why: Ne. Tai nepadės – ieškokite šaltinių per mygtuką su nameliu.
