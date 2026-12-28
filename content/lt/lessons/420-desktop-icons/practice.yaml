@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 420 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Įjungėte kompiuterį, o darbalaukis atrodo taip. Kur dingo jūsų failai?
+    image:
+      src: media/shared/desktopicons/empty.svg
+      alt: 'Nešiojamasis kompiuteris, kurio darbalaukyje – tik fonas ir užduočių juosta, nė vienos piktogramos.'
+    answers:
+      - text: Niekur – piktogramos tik paslėptos.
+        right: true
+        why: Vėl jas parodysite darbalaukio meniu.
+      - text: Kompiuteris juos pats ištrynė.
+        why: Niekas neištrinta – piktogramos tik nerodomos.
+      - text: Juos pavogė kompiuterio virusas.
+        why: Virusas čia niekuo dėtas – tai vienas darbalaukio nustatymas.
+  - question: Kur rasite eilutę, kuri vėl parodo piktogramas?
+    answers:
+      - text: Darbalaukio meniu, skiltyje „Rodyti“.
+        right: true
+        why: Spustelėkite tuščią darbalaukio vietą dešiniuoju pelės mygtuku.
+      - text: Šiukšlinėje, tarp ištrintų failų.
+        why: Piktogramos neištrintos, todėl šiukšlinėje jų nėra.
+      - text: Naršyklės nustatymuose.
+        why: Naršyklė darbalaukio nevaldo.
+  - question: Darbalaukyje visos piktogramos yra, trūksta tik vieno failo. Kur pirmiausia ieškote?
+    answers:
+      - text: Šiukšlinėje.
+        right: true
+        why: Gal failas ištrintas – iš šiukšlinės jį grąžinsite.
+      - text: Darbalaukio meniu.
+        why: Meniu slepia visas piktogramas iš karto, ne vieną.
+      - text: Užduočių juostoje.
+        why: Ten – tik programos, ne failai.
