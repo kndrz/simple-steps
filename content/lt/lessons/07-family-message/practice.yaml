@@ -16,7 +16,7 @@ check:
     answers:
       - text: Tik pačią žinutę ir savo vardą.
         right: true
-        why: Žodžiai prieš žinutę ir po jos skirti jums, ne Jonui. Vardas pabaigoje parodo, kad žinutė nuo jūsų.
+        why: Žodžiai prieš žinutę ir po jos skirti jums, ne Jonui. Vardas pabaigoje parodo, kad žinutę parašėte jūs.
       - text: Viską, žodis į žodį, kaip parašė DI.
         why: Jonas perskaitys ir tai, ką DI parašė jums. Palikite tik pačią žinutę ir pridėkite savo vardą.
       - text: Nieko. Žinutę rašau iš naujo.

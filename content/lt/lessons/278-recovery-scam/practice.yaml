@@ -4,7 +4,7 @@ check:
   - question: Laiškas iš „advokatų kontoros“ – atgausite 3 000 €, jei sumokėsite 200 € mokestį. Ką darote?
     image:
       src: media/shared/recovery/offer.svg
-      alt: 'Telefone – žinutė nuo siuntėjo su svarstyklių ženklu. Joje kelios eilutės, žalia didelė suma ir raudona mažesnė.'
+      alt: 'Telefone – žinutė, prie siuntėjo – svarstyklių ženklas. Joje kelios eilutės, žalia didelė suma ir raudona mažesnė.'
     answers:
       - text: Nemoku ir skambinu savo bankui.
         right: true

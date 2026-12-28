@@ -4,7 +4,7 @@ check:
   - question: Rodote ekraną, ir ateina žinutė su banko kodu. Ar žmogus ją mato?
     image:
       src: media/shared/screenshare/both.svg
-      alt: 'Kairėje – telefonas su pranešimu, kuriame kodas. Rodyklė į dešinę – kito žmogaus vaizdo skambutis, kuriame matosi tas pats pranešimas.'
+      alt: 'Kairėje – telefonas su pranešimu, kuriame kodas. Rodyklė į dešinę – kito žmogaus vaizdo skambutis, kuriame matyti tas pats pranešimas.'
     answers:
       - text: Taip – jis mato viską, kas ekrane.
         right: true
