@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 358 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Vietoje „lagaminas“ parašėte „lagamonas“. Brūkšnelis – sakinio gale. Ką darote?
+    image:
+      src: media/shared/cursor/miss.svg
+      alt: 'Telefone – pokalbis ir klaviatūra, laukelyje parašyti žodžiai. Dešinėje laukelis padidintas: pirštas uždengė kelias raides.'
+    answers:
+      - text: Pastumiu brūkšnelį už „o“ ir ją pakeičiu.
+        right: true
+        why: Pataisote vieną raidę, visa kita lieka.
+      - text: Ištrinu visą sakinį ir rašau iš naujo.
+        why: Per daug darbo – užtenka pataisyti vieną raidę.
+      - text: Siunčiu taip – vis tiek supras.
+        why: Gal ir supras, bet pataisyti užtrunka kelias sekundes.
+  - question: Brūkšnelis stovi iškart už klaidingos raidės. Kurį klavišą spaudžiate?
+    answers:
+      - text: Rodyklę su kryželiu.
+        right: true
+        why: Ji ištrina raidę prieš brūkšnelį.
+      - text: Tarpo klavišą.
+        why: Tarpas pridės tarpą, o klaidinga raidė liks.
+      - text: Rodyklę aukštyn.
+        why: Ji – didžiajai raidei. Trina rodyklė su kryželiu.
+  - question: „iPhone“ telefone slenkate pirštu per tarpo klavišą, bet brūkšnelis nejuda. Ką darote?
+    answers:
+      - text: Palaikau tarpą, kol raidės išnyks.
+        right: true
+        why: „iPhone“ pirma reikia palaikyti – tada klaviatūra pasidaro pilka ir brūkšnelį galima stumti.
+      - text: Kelis kartus spaudžiu tarpą.
+        why: Taip tik pridėsite tarpų.
+      - text: Paleidžiu telefoną iš naujo.
+        why: Nereikia – užtenka palaikyti tarpo klavišą.
