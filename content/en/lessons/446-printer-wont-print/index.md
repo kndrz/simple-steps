@@ -73,7 +73,7 @@ steps:
   - title: Open the print queue
     kind: do
     away: true
-    text: Click your printer (1), then **Open print queue** (2).
+    text: Choose your printer (1), then **Open print queue** (2).
     image:
       src: media/shared/printfix/queue-open.svg
       alt: 'A settings window. 1: on the right, a line with a printer sign, outlined. 2: on the page that opens, the first line, outlined.'
@@ -88,7 +88,7 @@ steps:
       marked: [Cancel all]
     tip: The queue is empty, or the printer is still silent? Restart the computer and print the document again.
 ---
-A printer with no cable, on Wi-Fi? It and the computer must be connected to the same Wi-Fi. Nothing helped? Take the printer to a repair shop and say what you've already tried.
+A printer connected without a cable, over Wi-Fi? It and the computer must be connected to the same Wi-Fi. Nothing helped? Take the printer to a repair shop and say what you've already tried.
 
 How to print a document is shown in the lesson [“Print a document”](lesson:57-print).
 

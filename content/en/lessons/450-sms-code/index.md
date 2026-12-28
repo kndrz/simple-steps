@@ -71,7 +71,7 @@ steps:
   - title: Still nothing?
     kind: read
     text: |
-      Look in your messages app; the message may be among spam or unknown senders. Not there either? Call the company on the number from its website.
+      Look in your messages app; the message may be among spam or unknown senders. Not there either? Call the company on the number given on its website.
     tip: Never tell anyone the code, even if a “bank employee” or a “police officer” calls. Real employees never ask for it.
 ---
 The code should have come by email? It may be in spam; the lesson [“An email didn't arrive? Look in Spam”](lesson:147-email-spam) helps.

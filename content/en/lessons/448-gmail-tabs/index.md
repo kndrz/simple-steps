@@ -31,7 +31,7 @@ short:
   - Gmail puts some emails into the Promotions and Social sections by itself.
   - On a computer, these sections are tabs above the list of emails.
   - On a phone, press the menu at the top left, then **Promotions**.
-  - Found an important email? Move it to **Primary**.
+  - Found an important email? Move it to the **Primary** section.
 steps:
   - title: Where do emails go?
     kind: read
