@@ -43,7 +43,7 @@ steps:
         why: Nepadės – telefonas vis tiek bandys senąjį slaptažodį.
         good: false
       - text: Liepti telefonui pamiršti tinklą ir prisijungti iš naujo
-        why: Gerai. Telefonas paprašys naujojo slaptažodžio, ir viskas veiks.
+        why: Tinka. Telefonas paprašys naujojo slaptažodžio, ir viskas veiks.
         good: true
   - title: Atidarykite „Wi-Fi“ sąrašą
     kind: do
