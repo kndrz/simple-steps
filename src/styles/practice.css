@@ -44,6 +44,7 @@
 }
 .try-noscript-chat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-2);
   margin-top: var(--s-3);
 }
@@ -53,6 +54,8 @@
   border-radius: var(--r-2);
   background: var(--card);
   white-space: pre-line;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 .try-noscript-chat .is-mine {
   justify-self: end;
