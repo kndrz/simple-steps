@@ -16,10 +16,20 @@
 #   checked there. Test question 2 holds either way: October and March both come up.
 # - Translating: ask the question once in your language, signed out, and show that answer shortened; a
 #   fork may ask about its own country and season.
+# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself could not be opened from the
+#   machine this was written on): "Sign in"; "You can use some features in the Gemini web
+#   app" without signing in, saving the history needs a Google Account; "The Gemini mobile app on an Android
+#   device" needs an account (support.google.com/gemini/answer/13278668 and /13275745).
+#   A subset of chats is read by human reviewers and kept up to three years, so "don't enter confidential
+#   information" (the explain line; support.google.com/gemini/answer/13594961). The switch for training on
+#   your chats is now under Settings > "Gemini History" (/13278892). Age: 13 "or the
+#   applicable age in your country" for a personal account (/13278668).
+# - 2026-12-28, walked as a newcomer: step 2's text names the Android phone too (its owner has a Google
+#   account), and its tip says what a learner sees who is signed in already (no Sign in key).
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "b58b7880f5f0", practice: "88ed0c726c50"}
+translatedFrom: {lang: lt, source: "eb4ca587a00e", practice: "88ed0c726c50"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"
@@ -65,14 +75,14 @@ steps:
     open: {url: https://gemini.google.com, name: Gemini}
     sensitive: true
     text: |
-      Have Gmail? The same Google account works.
+      Have Gmail or an Android phone? The same Google account works.
     there: There, press **Sign in** and choose your Google account.
     image:
       src: third-party/en/17-gemini/2.webp
       alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
       credit: Gemini is a trademark of Google LLC.
       marked: [Sign in]
-    tip: You can ask without signing in too, but then your chats are not saved. Asked for a password? Type the same one as for Gmail. An offer to pay for a plan? You do not need it.
+    tip: No “Sign in” button? Then you are signed in already. You can ask without signing in too, but then your chats are not saved. Asked for a password? Type the same one as for Gmail. An offer to pay for a plan? You do not need it.
   - title: Ask Gemini
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
