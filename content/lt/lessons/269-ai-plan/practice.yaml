@@ -9,7 +9,7 @@ check:
         right: true
         why: DI perkels šį darbą į paskutinę savaitę.
       - text: Išmetu visą planą ir darau be jo.
-        why: Nereikia – užtenka paprašyti pataisyti vieną darbą.
+        why: Kiti darbai plane geri. Užtenka paprašyti pataisyti vieną.
   - question: Plane kiekvienai savaitei – po dešimt darbų. Ką rašote DI?
     answers:
       - text: „Blogai.“
@@ -22,9 +22,9 @@ check:
   - question: Planuojate remontą. Ką verta parašyti DI?
     answers:
       - text: Tik žodį „remontas“.
-        why: Iš vieno žodžio DI atspės mažai. Parašykite, kiek turite laiko ir kam samdysite meistrą.
+        why: Iš vieno žodžio DI atspės mažai. Parašykite, kiek turite laiko ir kuriems darbams samdysite meistrą.
       - text: Savo vardą, adresą ir telefono numerį.
-        why: Planui jų nereikia. Parašykite, kiek turite laiko ir kam samdysite meistrą.
+        why: Planui jų nereikia. Parašykite, kiek turite laiko ir kuriems darbams samdysite meistrą.
       - text: Kiek turiu laiko ir kuriems darbams samdysiu meistrą.
         right: true
         why: Kuo daugiau DI žino apie darbą, tuo tikslesnis planas.
