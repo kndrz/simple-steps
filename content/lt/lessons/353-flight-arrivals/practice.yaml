@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 353 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Sesuo skrenda namo, o jūs ją pasitiksite. Ko jos paklausti, kad galėtumėte patikrinti skrydį?
+    answers:
+      - text: Skrydžio numerio.
+        right: true
+        why: Teisingai. Pagal jį skrydį rasite oro uosto svetainėje.
+      - text: Vietos numerio lėktuve.
+        why: Ne. Vieta lėktuve skrydžio laiko neparodys.
+      - text: Kokios spalvos lėktuvas.
+        why: Ne. Oro uosto sąraše skrydžiai surašyti pagal numerius.
+  - question: Paieškoje pirmas rezultatas – reklama, žadanti skrydžių būseną. Ką atidarote?
+    answers:
+      - text: Reklamą – ji pirmoji.
+        why: Ne. Reklamos dažnai veda į bilietų pardavėjų svetaines.
+      - text: Bet kurią – visur tas pats.
+        why: Ne. Tiksliausia informacija – paties oro uosto svetainėje.
+      - text: Oro uosto svetainę.
+        right: true
+        why: Teisingai. Paties oro uosto sąrašu galima pasitikėti.
+  - question: Sąraše parašyta, kad skrydis vėluoja 40 minučių. Ką darote?
+    answers:
+      - text: Važiuoju namo – skrydis atšauktas.
+        why: Ne. Vėluoja dar nereiškia, kad atšauktas.
+      - text: Išvažiuoju vėliau ir dar kartą patikrinu.
+        right: true
+        why: Teisingai. Laikas gali keistis, todėl patikrinkite prieš pat kelionę.
+      - text: Nieko – sąrašai dažnai klysta.
+        why: Ne. Oro uosto sąrašas – patikimiausias šaltinis.
