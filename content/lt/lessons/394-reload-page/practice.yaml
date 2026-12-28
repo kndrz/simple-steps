@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 394 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Orų puslapį atidarėte vakar ir palikote atidarytą. Šiandien jis rodo vakarykštę prognozę. Ką darote?
+    answers:
+      - text: Įkeliu puslapį iš naujo.
+        right: true
+        why: Puslapis atsisiųs dar kartą – su šiandienos prognoze.
+      - text: Perkraunu kompiuterį.
+        why: Galima, bet užtenka įkelti puslapį iš naujo.
+      - text: Ieškau kitos svetainės.
+        why: Nereikia – ši svetainė veikia, tik puslapis senas.
+  - question: Perkate bilietą, paspaudėte „Mokėti“, ir puslapis ilgai kraunasi. Ką darote?
+    answers:
+      - text: Palaukiu, kol jis baigs.
+        right: true
+        why: Mokėjimas gali užtrukti. Įkėlus iš naujo, jis gali pasikartoti.
+      - text: Įkeliu jį iš naujo.
+        why: Mokėjimo puslapio geriau neįkelti iš naujo – mokėjimas gali pasikartoti.
+      - text: Uždarau naršyklę.
+        why: Taip nesužinosite, ar mokėjimas pavyko.
+  - question: Spustelėjote šią apskritą rodyklę. Kas nutiks?
+    image:
+      src: media/shared/reload/computer.svg
+      alt: 'Kompiuterio ekrane – pusiau įsikėlęs puslapis su pilku langeliu. 1 – viršuje kairėje, šalia adreso, apibrėžta apskrita rodyklė.'
+    answers:
+      - text: Puslapis įsikels iš naujo.
+        right: true
+        why: Jis atsisiųs dar kartą, dažnai jau visas.
+      - text: Atsidarys ankstesnis puslapis.
+        why: Ne – tam skirta rodyklė į kairę.
+      - text: Puslapis užsidarys.
+        why: Ne – puslapis liks, tik įsikels iš naujo.
