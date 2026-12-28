@@ -115,8 +115,8 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
       <ol class="check-list">
         {
           questions.map((q, i) => (
-            <li class="check-question" lang={lesson.lang}>
-              <p class="check-count" lang={labelLang ?? lang}>
+            <li class="check-question" lang={lesson.lang} data-only={q.only?.join(' ')}>
+              <p class="check-count" lang={labelLang ?? lang} data-text={t('check.questionOf', { n: '{n}', total: '{total}' })}>
                 {t('check.questionOf', { n: i + 1, total })}
               </p>
               <h2 set:html={md(q.question)} />
@@ -243,8 +243,15 @@ const backOn = variants ? Object.fromEntries(walks.map((w) => [w.device, lastSte
   if (back && known && backOn[known]) back.href = backOn[known];
   const lesson = document.querySelector<HTMLElement>('[data-check-lesson]')?.dataset.checkLesson;
   if (lesson) paintStones(progressStore().get().lessons[lesson]);
+  // Questions for other devices go (`only:`), and the rest are counted again: "Question 2 of 3".
+  const asked = [...document.querySelectorAll<HTMLElement>('.check-question')];
+  if (known) for (const q of asked) if (q.dataset.only && !q.dataset.only.split(' ').includes(known)) q.hidden = true;
+  const questions = asked.filter((q) => !q.hidden);
+  questions.forEach((q, i) => {
+    const count = q.querySelector<HTMLElement>('.check-count');
+    if (count?.dataset.text) count.textContent = count.dataset.text.replace('{n}', String(i + 1)).replace('{total}', String(questions.length));
+  });
   // "Finish the lesson" turns amber once every question has an answer opened: the next thing to press.
-  const questions = [...document.querySelectorAll<HTMLElement>('.check-question')];
   const answered = new Set(questions.filter((q) => q.querySelector('details.check-answer[open]')));
   const paint = () => finish?.classList.toggle('button-secondary', answered.size < questions.length);
   for (const q of questions)

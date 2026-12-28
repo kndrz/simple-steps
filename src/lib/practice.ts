@@ -14,6 +14,7 @@
  */
 import { z } from 'astro/zod';
 import { BROWSER_WAYS, type BrowserWay } from './open-link.ts';
+import { platformList } from './schema.ts';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
 const text = z.string().min(1);
@@ -831,6 +832,12 @@ export const questionSchema = z
     /** The picture the question is about: a step picture or a drawing, as in a lesson. */
     image: z.object({ src: publicPath, alt: text, credit: text.optional() }).optional(),
     answers: z.array(answer).min(2).max(4),
+    /**
+     * Asked only of a learner on these devices (`#device=` from the lesson's last step): a phone's
+     * learner gets no question about Ctrl+V (live review 2026-12-28, finding 19). Without a device
+     * known, every question is asked.
+     */
+    only: platformList.optional(),
   })
   .refine((q) => q.answers.some((a) => a.right) && q.answers.some((a) => !a.right), {
     message: 'at least one answer has right: true, and at least one does not',

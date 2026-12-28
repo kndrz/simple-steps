@@ -1,5 +1,6 @@
 check:
   - question: You took a screenshot on your phone. Where do you find it?
+    only: [android, iphone]
     answers:
       - text: Nowhere. It is gone.
         why: It is not gone. The phone saves it in your photos.
@@ -9,6 +10,7 @@ check:
       - text: In the Downloads folder, with the files.
         why: Files from the internet go there. A screenshot waits in your photos.
   - question: You took a screenshot on a computer. How do you put it into a chat with AI?
+    only: [windows, mac, chromebook]
     answers:
       - text: I look for it among my photos and attach it from there.
         why: No need to look for it. The computer already holds it. Click the box and paste it.

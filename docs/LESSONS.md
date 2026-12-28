@@ -969,6 +969,9 @@ check:                          # "Check yourself": 2 or 3 questions
         why: Ads say **Sponsored** or **Ad**. They want to sell you something.   # every answer has one
       - text: It is the best recipe.
         why: The first place of an ad is bought, not earned.
+  - question: On a computer you typed "tursday". How do you fix it?
+    only: [windows, mac, chromebook]   # optional: asked only on these devices (the lesson's last step says which); without one known, every question is asked
+    answers: [...]
 
 own: Find the opening hours of a shop near you. Skip the ads on the way.   # optional: on the end page
 ```

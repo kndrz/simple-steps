@@ -241,7 +241,7 @@ const unique = (list: string[]) => new Set(list).size === list.length;
  */
 export const PLATFORMS = ['android', 'iphone', 'windows', 'mac', 'chromebook'] as const;
 export type Platform = (typeof PLATFORMS)[number];
-const platformList = z.array(z.enum(PLATFORMS)).min(1).refine(unique, 'a device is listed twice');
+export const platformList = z.array(z.enum(PLATFORMS)).min(1).refine(unique, 'a device is listed twice');
 
 /**
  * What a step asks of the learner (docs/LESSONS.md, "Step kinds"). The kind decides what the page

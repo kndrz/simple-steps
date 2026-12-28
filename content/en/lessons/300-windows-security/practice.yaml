@@ -2,6 +2,7 @@
 # When translating: translate the words, keep the order of the answers and right:.
 check:
   - question: In Windows Security, one tile has a red cross. What do you do?
+    only: [windows]
     image:
       src: media/shared/winsec/tiles.svg
       alt: 'The Windows Security window with six tiles. Five have a green tick, one has a red cross and a blue button.'
@@ -23,6 +24,7 @@ check:
       - text: I press “Clean” in that window.
         why: That could install a harmful program. Close the tab.
   - question: You have a Mac or a Chromebook. What's worth doing about viruses?
+    only: [mac, chromebook]
     answers:
       - text: Not putting off system updates.
         right: true

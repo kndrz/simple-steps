@@ -2,6 +2,7 @@
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
   - question: „Windows“ saugoje viena plytelė su raudonu kryžiuku. Ką darote?
+    only: [windows]
     image:
       src: media/shared/winsec/tiles.svg
       alt: '„Windows“ saugos langas su šešiomis plytelėmis. Penkios – su žalia varnele, viena – su raudonu kryžiuku ir mėlynu mygtuku.'
@@ -23,6 +24,7 @@ check:
       - text: Spaudžiu „Valyti“ tame lange.
         why: Taip galite įsidiegti kenkėjišką programą. Uždarykite skirtuką.
   - question: Turite „Mac“ ar „Chromebook“. Ką verta daryti dėl virusų?
+    only: [mac, chromebook]
     answers:
       - text: Neatidėti sistemos naujinių.
         right: true

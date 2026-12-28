@@ -3,6 +3,7 @@
 # Verčiant: verskite žodžius; atsakymų tvarką ir right: palikite.
 check:
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?
+    only: [android, iphone]
     answers:
       - text: Niekur, ji dingsta.
         why: Nedingsta. Telefonas ją išsaugo tarp nuotraukų.
@@ -12,6 +13,7 @@ check:
       - text: Atsisiuntimų aplanke, tarp failų.
         why: Ten patenka failai iš interneto. Ekrano kopija išsaugoma tarp nuotraukų.
   - question: Padarėte ekrano kopiją kompiuteryje. Kaip ją įdėti į pokalbį su DI?
+    only: [windows, mac, chromebook]
     answers:
       - text: Ieškau jos tarp nuotraukų ir pridedu iš ten.
         why: Ieškoti nereikia – kompiuteris ją jau įsiminė. Spustelėkite laukelį ir įklijuokite.
