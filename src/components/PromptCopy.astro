@@ -124,12 +124,15 @@ const t = makeT(lang);
      so the box keeps its three-line height and no word is cut under the key (walk 320, item 7). */
   .prompt[data-folded] .prompt-text:not(.is-open) {
     -webkit-line-clamp: 2;
-    margin-bottom: 0;
   }
+  /* The key's line is one line of the words (their size and height), so the box keeps the height of
+     three lines: the Open key stays where it was (tests/e2e/keyboard-journey.spec.ts). */
   .prompt[data-folded] .prompt-more[aria-expanded='false'] {
     position: relative;
     display: block;
-    margin: 0 0 var(--s-2);
+    margin: 0;
+    font-size: var(--t-body);
+    line-height: 1.4;
     padding: 0;
     background: none;
     text-align: start;
