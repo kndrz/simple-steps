@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 342 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Svečiai atvažiuos į jūsų sodybą miške, kur nėra adreso. Kaip jiems parodyti vietą?
+    answers:
+      - text: Palaikau pirštą ant žemėlapio ir nusiunčiu smeigtuką.
+        right: true
+        why: Teisingai. Smeigtukas parodo vietą ir be adreso.
+      - text: Nusiunčiu artimiausio kaimo pavadinimą.
+        why: Kaime jie dar ieškos. Smeigtukas parodo tikslią vietą.
+      - text: Paaiškinu kelią telefonu, kai jie jau važiuos.
+        why: Vairuojant sunku klausytis. Smeigtukas – tikslesnis.
+  - question: Draugas paspaudė jūsų atsiųstą nuorodą. Ką jis pamatys?
+    answers:
+      - text: Tik vietos pavadinimą be žemėlapio.
+        why: Ne. Atsidarys žemėlapis su ta vieta.
+      - text: Žemėlapį su ta vieta.
+        right: true
+        why: Teisingai. Iš ten jis galės rasti ir kelią.
+      - text: Jūsų buvimo vietą dabar.
+        why: Ne. Nuoroda rodo tik nusiųstą vietą, ne jus.
+  - question: Kurjeris klausia, kaip rasti jūsų dirbtuves. Ką paspausite vietos kortelėje?
+    answers:
+      - text: „Bendrinti“.
+        right: true
+        why: Teisingai. Tada pasirinksite programėlę ir nusiųsite nuorodą.
+      - text: „Išsaugoti“.
+        why: Taip vieta liktų jūsų sąraše, bet kurjeris jos negautų.
+      - text: Mėlyną kelio mygtuką.
+        why: Jis rodo kelią jums. Kurjeriui reikia nuorodos.
