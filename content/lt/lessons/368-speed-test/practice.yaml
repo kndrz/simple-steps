@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 368 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Namuose filmas vis sustoja. Ką darote pirmiausia?
+    answers:
+      - text: Patikrinu interneto greitį.
+        right: true
+        why: Teisingai. Skaičius parodys, ar kaltas internetas.
+      - text: Perku naują televizorių.
+        why: Ne. Pirma sužinokite, ar kaltas internetas.
+      - text: Iškart nutraukiu sutartį su tiekėju.
+        why: Per anksti. Pirma patikrinkite greitį.
+  - question: Prie modemo testas rodo didelį greitį, o miegamajame – mažą. Kodėl?
+    answers:
+      - text: Tiekėjas vakare sumažina greitį.
+        why: Ne. Prie modemo juk greitis geras.
+      - text: Toli nuo modemo „Wi-Fi“ silpnesnis.
+        right: true
+        why: Teisingai. Arčiau modemo internetas greitesnis.
+      - text: Telefonas sugedo.
+        why: Ne. Prie modemo tas pats telefonas veikia greitai.
+  - question: Kurį skaičių lyginsite su sutartimi?
+    answers:
+      - text: Kiek sekundžių truko testas.
+        why: Ne. Svarbu greitis, o ne testo trukmė.
+      - text: Kiek procentų liko akumuliatoriaus.
+        why: Ne. Akumuliatorius su internetu nesusijęs.
+      - text: Atsisiuntimo greitį.
+        right: true
+        why: Teisingai. Sutartyje paprastai parašytas būtent jis.
