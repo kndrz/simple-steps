@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 502 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys rašo tikram DI.
+check:
+  - question: Atsakyme DI parašė, kad dirbate ir šeštadieniais, nors nedirbate. Ką darote?
+    answers:
+      - text: Pataisau ir tik tada išsaugau.
+        right: true
+        why: Kitaip klientas atvažiuos šeštadienį, o durys bus uždarytos.
+      - text: Išsaugau – vėliau pataisysiu.
+        why: Galite pamiršti, o klientas atvažiuos prie uždarytų durų.
+      - text: Ištrinu visus atsakymus.
+        why: Nereikia – užtenka pataisyti vieną eilutę.
+  - question: Kur laikyti paruoštus atsakymus, kad greitai rastumėte?
+    answers:
+      - text: Tik atmintyje.
+        why: Tada vėl rašysite kiekvieną kartą iš naujo.
+      - text: Užraše telefone.
+        right: true
+        why: Atidarote užrašą, nukopijuojate atsakymą ir įklijuojate.
+      - text: „ChatGPT“ pokalbyje.
+        why: Pokalbį sąraše sunku rasti, o užrašą atidarysite iš karto.
+  - question: Klientas klausia to, ko užraše nėra. Ką darote?
+    answers:
+      - text: Nukopijuoju bet kurį atsakymą iš užrašo.
+        why: Atsakymas turi tikti klausimui.
+      - text: Neatsakau.
+        why: Klientas lauks ir gali nueiti kitur.
+      - text: Atsakau ir atsakymą įrašau į užrašą.
+        right: true
+        why: Kitą kartą atsakymas jau bus paruoštas.

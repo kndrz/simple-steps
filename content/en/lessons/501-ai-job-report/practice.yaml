@@ -1,0 +1,30 @@
+# Check yourself for lesson 501 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner writes to a real AI.
+check:
+  - question: AI's report says you replaced the wire too, but you didn't. What do you do?
+    answers:
+      - text: I send it; the client won't notice.
+        why: The report goes out in your name; the client will think the wire is new.
+      - text: I delete that line before sending it.
+        right: true
+        why: The report should hold only what you really did.
+      - text: I write it all again by hand.
+        why: No need; deleting one line is enough.
+  - question: What's better kept from AI?
+    answers:
+      - text: Which parts you replaced.
+        why: That's the heart of the report; without it AI doesn't know what to write.
+      - text: What the client should watch.
+        why: It will help the client a lot; do write it.
+      - text: The client's name and address.
+        right: true
+        why: You'll add them yourself once the report is written.
+  - question: AI's report is long and full of trade talk. What do you do?
+    answers:
+      - text: I write “Shorter and simpler” to AI.
+        right: true
+        why: AI rewrites the same report more briefly.
+      - text: I send it as it is; the client will work it out.
+        why: The client may not see what matters.
+      - text: I don't send a report at all.
+        why: No need to give up; just ask for a shorter one.

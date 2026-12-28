@@ -1,0 +1,30 @@
+# „Pasitikrinkite“ 505 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
+# žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Savo mažame vaizde matote, kad užrašas ant jūsų marškinėlių atvirkščias. Kaip jį mato kiti?
+    answers:
+      - text: Taip pat atvirkščiai.
+        why: Kiti jus mato ne per veidrodį.
+      - text: Teisingai.
+        right: true
+        why: Atvirkščias jis tik jūsų mažame vaizde.
+      - text: Visai jo nemato.
+        why: Užrašą jie mato, ir teisingai.
+  - question: Per vaizdo skambutį rodote draugui sąskaitą. Kaip laikote lapą?
+    answers:
+      - text: Aukštyn kojomis, kad draugui atrodytų teisingai.
+        why: Tada draugas raides matys aukštyn kojomis.
+      - text: Kuo toliau nuo kameros.
+        why: Iš toli raidės bus per mažos.
+      - text: Taip, kaip jį skaitau, arti kameros.
+        right: true
+        why: Draugas raides matys teisingai.
+  - question: Reikia, kad draugas perskaitytų dviejų puslapių laišką. Ką darote?
+    answers:
+      - text: Nufotografuoju lapus ir nusiunčiu žinute.
+        right: true
+        why: Nuotrauką draugas galės padidinti ir skaityti neskubėdamas.
+      - text: Laikau lapus prie kameros, kol perskaitys.
+        why: Galima, bet ilgai ir nepatogu. Nuotrauką skaityti lengviau.
+      - text: Skaitau garsiai labai greitai.
+        why: Draugas gali ką nors praleisti.

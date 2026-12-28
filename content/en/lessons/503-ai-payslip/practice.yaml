@@ -1,0 +1,30 @@
+# Check yourself for lesson 503 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner writes to a real AI.
+check:
+  - question: You want AI to explain your payslip. What do you write to it?
+    answers:
+      - text: My name and personal number.
+        why: The explanation doesn't need them, so don't give them to AI.
+      - text: The names of the lines.
+        right: true
+        why: The names are enough, such as income tax or social insurance.
+      - text: My bank account number.
+        why: The explanation doesn't need it.
+  - question: AI says your income tax is too high. What do you do?
+    answers:
+      - text: I complain to my employer straight away.
+        why: Don't rush. First check with the accounts office; AI can be wrong.
+      - text: I ask the accounts office at work.
+        right: true
+        why: AI can be wrong, and the accounts office sees all the numbers.
+      - text: Nothing.
+        why: Ask; it may really be a mistake, or AI may be wrong.
+  - question: Your employer doesn't give you a payslip. What do you do?
+    answers:
+      - text: I ask for one.
+        right: true
+        why: A payslip shows what you earned, what was taken off and the hours you worked.
+      - text: Nothing; a payslip doesn't matter.
+        why: Without one you can't check your pay.
+      - text: I ask AI to guess the sums.
+        why: AI doesn't know your sums.
