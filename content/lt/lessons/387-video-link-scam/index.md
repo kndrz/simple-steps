@@ -26,7 +26,7 @@ order: 656
 group: safe
 reviewed: 2026-12-28
 title: Žinutė „Ar čia tu vaizdo įraše?“ su nuoroda? Nespauskite
-summary: Tokią žinutę dažnai siunčia užvaldyta draugo paskyra. Nuoroda veda į netikrą prisijungimo puslapį, kuriame pavagiamas slaptažodis. Pirma paklauskite draugo kitu būdu.
+summary: Tokia žinutė dažnai siunčiama iš užvaldytos draugo paskyros. Nuoroda veda į netikrą prisijungimo puslapį, kuriame pavagiamas slaptažodis. Pirma paklauskite draugo kitu būdu.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -35,7 +35,7 @@ uses: [spot-scam]
 skills: {video-link-scam: Atpažinti apgaulingą nuorodą draugo žinutėje}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Draugas netikėtai siunčia nuorodą ir klausia „Ar čia tu?“? Nespauskite.
+  - 'Draugas netikėtai siunčia nuorodą ir klausia: „Ar čia tu?“ Nespauskite.'
   - Paskambinkite draugui ir paklauskite – greičiausiai jo paskyra užvaldyta.
   - Paspaudėte, ir prašoma prisijungti prie „Facebook“? Uždarykite puslapį.
   - Jau įrašėte slaptažodį? Iškart jį pasikeiskite.
@@ -72,7 +72,7 @@ steps:
     kind: read
     text: |
       Iškart pasikeiskite „Facebook“ slaptažodį. Tą patį slaptažodį naudojate ir kitur? Pakeiskite ir ten.
-    tip: Paskyros nebeatidarote? Atidarykite [facebook.com/hacked](https://www.facebook.com/hacked) ir sekite nurodymus.
+    tip: Paskyros nebeatidarote? Atidarykite [facebook.com/hacked](https://www.facebook.com/hacked) ir vykdykite nurodymus.
     warning: Sukčiai jau rašo jūsų draugams? Įspėkite juos kitu būdu, kad nespaustų nuorodų ir nesiųstų pinigų.
 ---
 Tokios žinutės būna įvairios: „Žiūrėk, ką radau“, „Ar tai tavo nuotrauka?“, „Liūdna žinia…“. Ženklas tas pats: netikėta nuoroda, o atsidariusiame puslapyje prašoma prisijungti.

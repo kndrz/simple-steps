@@ -14,7 +14,7 @@ order: 657
 group: life
 reviewed: 2026-12-28
 title: Ruošiatės į kelionę? DI sudarys sąrašą, ką pasiimti
-summary: Parašykite DI, kur, kada ir kiek dienų važiuojate. Jis sudarys sąrašą pagal grupes. Peržiūrėkite jį ir pridėkite, ko DI negalėjo žinoti.
+summary: Parašykite DI, kur, kada ir kiek dienų keliaujate. Jis sudarys sąrašą pagal grupes. Peržiūrėkite jį ir pridėkite, ko DI negalėjo žinoti.
 minutes: 4
 recipe: how-to
 level: confident
@@ -26,7 +26,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Sudaryk trumpą sąrašą, ką pasiimti į kelionę.“'
-  - Pridėkite, kur, kada ir kiek dienų važiuojate, kas važiuoja ir kuo.
+  - Pridėkite, kur, kada ir kiek dienų keliaujate, kas važiuoja ir kuo.
   - Peržiūrėkite sąrašą. Savo vaistus ir darbo daiktus pridėkite patys.
 open: https://chatgpt.com
 steps:
@@ -90,7 +90,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kur, kada ir kiek dienų važiuojate, kas važiuoja ir kuo.
+      Parašykite, kur, kada ir kiek dienų keliaujate, kas važiuoja ir kuo.
     there: Ten įklijuokite prašymą, po juo parašykite apie kelionę ir paspauskite rodyklę.
     prompt: 'Sudaryk trumpą sąrašą, ką pasiimti į kelionę. Suskirstyk jį į grupes: dokumentai, drabužiai, vaistai, kita. Kur, kada, kiek dienų, kas važiuoja ir kuo:'
     image:
@@ -102,7 +102,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kur, kada ir kiek dienų važiuojate, kas važiuoja ir kuo.
+      Parašykite, kur, kada ir kiek dienų keliaujate, kas važiuoja ir kuo.
     there: Ten įklijuokite prašymą, po juo parašykite apie kelionę ir paspauskite Enter.
     prompt: 'Sudaryk trumpą sąrašą, ką pasiimti į kelionę. Suskirstyk jį į grupes: dokumentai, drabužiai, vaistai, kita. Kur, kada, kiek dienų, kas važiuoja ir kuo:'
     image:
@@ -110,6 +110,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: Peržiūrėkite sąrašą. Savo vaistus, akinius ar darbo įrankius pridėkite patys.
 ---
-Sąrašo prireiks ne tik atostogoms: paprašykite jo prieš komandiruotę, žygį ar ligoninę.
+Sąrašo prireiks ne tik atostogoms: paprašykite jo ruošdamiesi į komandiruotę, žygį ar ligoninę.
 
 Skrendate? Ką galima vežtis rankiniame bagaže, tikrinkite oro linijų svetainėje – DI gali suklysti. Kada DI galima tikėti, rodo pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).

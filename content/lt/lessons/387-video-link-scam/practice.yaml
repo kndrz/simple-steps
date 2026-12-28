@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 387 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: 'Kolegė „Messenger“ programėlėje parašė „Žiūrėk, ką radau!“ ir atsiuntė nuorodą. Ji niekada taip nerašo. Ką darote?'
+  - question: 'Kolegė „Messenger“ programėlėje parašė: „Žiūrėk, ką radau!“ – ir atsiuntė nuorodą. Ji niekada taip nerašo. Ką darote?'
     answers:
       - text: Paspaudžiu – juk ją pažįstu.
         why: Ne. Jos paskyra gali būti užvaldyta.
@@ -15,7 +15,7 @@ check:
         why: Ne. Puslapis tik atrodo kaip „Facebook“.
       - text: Uždarau langą ir nieko neįrašau.
         right: true
-        why: Teisingai. Vaizdo įrašui pamatyti iš naujo jungtis nereikia.
+        why: Teisingai. Vaizdo įrašui pamatyti iš naujo prisijungti nereikia.
       - text: Parašau draugui toje pačioje programėlėje.
         why: Neužtenka. Ten gali atsakyti sukčiai. Langą uždarykite, o draugui paskambinkite.
   - question: Vakar tokiame puslapyje įrašėte slaptažodį. Ką darote dabar?

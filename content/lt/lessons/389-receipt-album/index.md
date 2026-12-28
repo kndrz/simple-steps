@@ -81,7 +81,7 @@ steps:
       marked: [Albumai, Naujas albumas]
       unmarked: {Kolekcijos: earlier}
     tip: Albumą matote tik jūs. Bendrinti jo nereikia.
-  - title: Pavadinkite ir įdėkite čekį
+  - title: Pavadinkite albumą, įdėkite čekį
     kind: do
     only: [iphone]
     away: true

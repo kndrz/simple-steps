@@ -32,8 +32,8 @@ skills: {medical-info: Įrašyti sveikatos informaciją telefone}
 platforms: [android, iphone]
 short:
   - Telefone galite įrašyti alergijas, ligas ir vaistus. Jie bus matomi net užrakintame ekrane.
-  - „Samsung“ telefone atidarykite **Nustatymai**, **Saugumas ir pavojus**, tada **Medicininiai duomenys**.
-  - „iPhone“ telefone atidarykite **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
+  - „Samsung“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Saugumas ir pavojus**, tada **Medicininiai duomenys**.
+  - „iPhone“ telefone atidarykite programėlę **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
   - Įrašykite, kam esate alergiški, kokias ligas turite ir kokius vaistus vartojate.
   - Kodų čia nerašykite – šią informaciją gali matyti bet kas.
 steps:
@@ -53,7 +53,7 @@ steps:
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu skydo ženklu.'
       marked: [Saugumas ir pavojus]
       unmarked: {Nustatymai: earlier}
-    tip: 'Tokios eilutės nėra? Kituose telefonuose atidarykite programėlę „Saugumas“, tada „Jūsų informacija“.'
+    tip: 'Tokios eilutės nėra? Kituose telefonuose atidarykite programėlę „Saugumas“ ir paspauskite „Jūsų informacija“.'
   - title: Įrašykite sveikatos informaciją
     kind: do
     only: [android]
@@ -72,7 +72,7 @@ steps:
     text: Atidarykite programėlę **Sveikata**. Viršuje paspauskite savo nuotrauką (1), tada **Medicininė kortelė** (2).
     image:
       src: media/shared/emergency/iphone-health.svg
-      alt: 'Du „iPhone“ telefonai. 1 – programos viršuje dešinėje apibrėžta apvali nuotrauka. 2 – kitame lange apibrėžta eilutė su raudona žvaigždute.'
+      alt: 'Du „iPhone“ telefonai. 1 – programėlės viršuje dešinėje apibrėžta apvali nuotrauka. 2 – kitame lange apibrėžta eilutė su raudona žvaigždute.'
       marked: [Medicininė kortelė]
       unmarked: {Sveikata: earlier}
     tip: „Sveikata“ – balta programėlė su raudona širdele.
@@ -88,6 +88,6 @@ steps:
       unmarked: {Redaguoti: earlier, Pradėti: earlier}
     tip: Slinkite į apačią – jungiklis „Rodyti, kai užrakintas“ turi būti įjungtas.
 ---
-Pradėjote vartoti naujus vaistus ar jų nebevartojate? Atnaujinkite informaciją telefone.
+Pradėjote vartoti naujus vaistus ar kurių nors nebevartojate? Atnaujinkite informaciją telefone.
 
 Užrakintame ekrane informacija matoma tik tada, kai įjungtas toks rodymas. Kaip jį įjungti ir kaip ten įrašyti artimojo numerį, rodo pamoka [„Artimojo numeris užrakintame ekrane“](lesson:60-emergency-contact).

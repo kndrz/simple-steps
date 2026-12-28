@@ -21,7 +21,7 @@ unverified: "The Google Photos and iPhone Photos words come from the help pages;
 order: 658
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "58809a44e5bb", practice: "7a931b9e506a"}
+translatedFrom: {lang: lt, source: "8ab503ba9c9f", practice: "7a931b9e506a"}
 title: Might need the receipt? Photograph it and keep it in an album
 summary: Shop receipts fade, and when something breaks, you need to show where and when you bought it. Photograph the receipt right away and keep those photos in one album.
 minutes: 3

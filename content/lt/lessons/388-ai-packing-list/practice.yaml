@@ -15,7 +15,7 @@ check:
         why: Per mažai. DI sudarys bendrą sąrašą, kuris gali netikti.
       - text: Savo banko kortelės numerį.
         why: Ne. Tokių duomenų DI rašyti nereikia.
-      - text: Kur, kada ir kiek dienų važiuosite.
+      - text: Kur, kada ir kiek dienų keliausite.
         right: true
         why: Teisingai. Nuo to priklauso drabužiai ir daiktai.
   - question: Skrendate tik su rankiniu bagažu. Kur patikrinsite, kokio dydžio krepšys tinka?
