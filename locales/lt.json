@@ -76,7 +76,7 @@
     "how": {
       "one": "Viena pamoka – vienas darbas, po vieną žingsnį.",
       "saved": "Svetainė prisimena, kur sustojote (tik šiame įrenginyje).",
-      "stuck": "Nežinote, ką daryti? Žingsnio viršuje spauskite „{stuck}“."
+      "stuck": "Nežinote, ką daryti? Žingsnio viršuje paspauskite „{stuck}“."
     }
   },
   "lessons": {
