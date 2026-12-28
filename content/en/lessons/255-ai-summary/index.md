@@ -4,13 +4,19 @@
 #   matters most. AI can drop or mix up a date or an amount, so the lesson teaches checking them in the text itself.
 # Lessons 11 (a contract), 25 (copy and paste) and 203 (mistakes) are close; 203 is the model.
 # The examples are made up: a school letter about a trip and a notice from a building manager (no names or addresses).
+# Facts checked 2026-12-28: ChatGPT without an account, OpenAI's help page "The ChatGPT home page" (article
+# 9125172): it works in Europe, but "some users may be asked to log in or sign up before sending a message", so
+# "You usually don't need an account" and the tip "It asks you to sign in?" stay.
+# 2026-12-28, a beginner's walk: ID numbers can be deleted only once the text is pasted, so "before you send",
+# not "before you paste"; the tip of the step with the learner's own text says how to copy a text elsewhere (the
+# learner may not have done lesson 25 yet) and that the request is pasted first.
 id: 255-ai-summary
 status: published
 unverified: "nobody has sent this request to ChatGPT yet: not seen on a real screen whether AI keeps every date and amount"
 order: 524
 group: ai
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "802e198b3126", practice: "78fc9693cced"}
+translatedFrom: {lang: lt, source: "eb976894333b", practice: "84a48245f688"}
 title: A long text? AI will tell you what matters
 summary: A long letter or notice? AI will cut it down to a few lines, and you check the dates and amounts yourself.
 minutes: 5
@@ -24,13 +30,13 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open chatgpt.com** below. You usually don't need an account.
   - 'Write: “Shorten this to 5 points. Keep dates, times and amounts exact.” Paste the text after the request.'
-  - Delete ID numbers and account numbers first.
+  - Before you send, delete ID numbers and account numbers.
   - Check the dates and amounts in the text itself; AI can make mistakes.
 open: https://chatgpt.com
 steps:
   - title: 'See it: a long letter, made short'
     kind: read
-    text: We made up this chat, and AI may answer differently. From a long school letter, AI kept only what you need to know and do.
+    text: From a long school letter, AI kept only what you need to know and do.
     example:
       app: An example we made up
       turns:
@@ -72,7 +78,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Compare the points with the text. They should include 10 June from 9:00 to 15:00, 20 June at 18:00, 120 and 18 June. If anything is missing, write it in the box (1) and press the arrow (2).
+      Compare the points with the notice. Look for 10 June from 9:00 to 15:00, 20 June at 18:00, 120 and 18 June. Anything missing? In the box (1), write, for example, “18 June is missing” and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -81,7 +87,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Compare the points with the text. They should include 10 June from 9:00 to 15:00, 20 June at 18:00, 120 and 18 June. If anything is missing, write it in the box (1) and press the arrow (2).
+      Compare the points with the notice. Look for 10 June from 9:00 to 15:00, 20 June at 18:00, 120 and 18 June. Anything missing? In the box (1), write, for example, “18 June is missing” and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -91,25 +97,25 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Before you paste, delete ID numbers and account numbers.
+      Once the text is pasted, delete ID numbers and account numbers before you send.
     there: There, paste the request, then your text under it, and press the arrow.
     prompt: 'Shorten this text to 5 points. Keep dates, times and amounts exact. Text:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you pasted, ringed.'
-    tip: Is the text in another app? Copy it there, come back to ChatGPT and paste it under the request.
+    tip: Is the text in an email or another app? Paste the request first. Then, there, hold your finger on the text, drag the markers to its start and end, and press **Copy**. Come back to ChatGPT and paste it under the request.
   - title: Now your own text
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Before you paste, delete ID numbers and account numbers.
+      Once the text is pasted, delete ID numbers and account numbers before you send.
     there: There, paste the request, then your text under it, and press Enter.
     prompt: 'Shorten this text to 5 points. Keep dates, times and amounts exact. Text:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you pasted, ringed.'
-    tip: Is the text in an email or another window? Copy it there, come back to ChatGPT and paste it under the request.
+    tip: Is the text in an email or another window? Paste the request first. Then, there, select the text with the mouse, hold down Ctrl (Cmd on a Mac) and press C. Come back to ChatGPT and paste it under the request.
 ---
 Shortening works well for long letters, notices and articles. A contract you're going to sign is worth reading in full. [The lesson on contracts](lesson:11-explain-document) shows how AI helps you understand one.
 

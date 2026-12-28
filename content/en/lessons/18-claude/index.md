@@ -16,6 +16,15 @@
 #   then "Continue with Google", "Continue with Apple", an email field and "Continue with email". What
 #   follows Continue with Google (the account chooser, the phone number, Verify code) was not seen: nobody
 #   signed up.
+# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself was not read live that day): "We require phone verification for all new users", a six-digit code by text
+#   message, "Verify code", the number cannot be changed once verified (articles/8287232, dated 2026-11-24);
+#   "Continue with Google", "Continue with Apple" (web and iPhone), "Continue with email" (a login link;
+#   articles/13189465); "only available to people over 18" (articles/15171100, dated 2026-11-20); the menus'
+#   languages are the same eleven, no Lithuanian (articles/10769299, dated 2026-10-23); the free plan's limit
+#   "will reset every five hours" (articles/8602283).
+# - 2026-12-28, walked as a newcomer: step 3 had "do not press links in the message" beside a sentence with
+#   no link in it; the line now stands in step 4's tip, where the learner pastes a real message. Step 2's tip
+#   says to choose the Google account and what "Verify code" means.
 # - Step 1's example: Claude needs an account, so the question was not asked in Claude. The answer shown is
 #   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the source language's question (lt:
 #   "translate and explain simply"), shortened and translated, shown under "AI app", not under Claude's
@@ -28,7 +37,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "5e93aca8d746", practice: "0233364083e5"}
+translatedFrom: {lang: lt, source: "c0a7ea7b09da", practice: "5f0df71fdcb7"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -81,12 +90,12 @@ steps:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
       marked: [Continue with Google]
-    tip: 'The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
+    tip: 'After **Continue with Google**, choose your Google account. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
   - title: Ask Claude
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Ask it to explain. Don't press links in the message.
+      Ask it to explain the same message.
     there: There, paste the text into the box, then press the arrow.
     prompt: 'Explain simply: “Your parcel is held at customs. Please provide an invoice within 5 days.”'
     image:
@@ -101,7 +110,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V).'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then press Ctrl and V (on a Mac, Cmd and V). A link in the message? Do not press it until you know who sent the message.'
 ---
 Everything here is free. Anthropic also sells paid plans: you do not need one.
 

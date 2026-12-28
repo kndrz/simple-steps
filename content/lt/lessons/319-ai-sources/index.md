@@ -9,6 +9,11 @@
 #   nematėme, todėl pamoka jį aprašo pagal išvaizdą. Šio prašymo „ChatGPT“ niekas nesiuntė – nuorodos gali būti kitos.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/); atsakymas su šaltinių
 #   nuorodomis ir atidarytas puslapis (media/shared/aisources/).
+# Dar kartą patikrinta 2026-12-28, „OpenAI“ pagalba „Searching the web with ChatGPT“ (straipsnis 9237897):
+#   „People who are not signed in can also use web search“ (todėl „Paskyros dažniausiai nereikia“ tinka ir čia);
+#   „Select a citation to open its source“; visus šaltinius rodo atsakymo meniu (•••) „View sources“, o „If the
+#   response has a Sources button, you can select it instead“ – mygtuko po atsakymu gali ir nebūti (4 žingsnio
+#   patarimas); jei DI atsakė nepaieškojęs – „ask it to search the web in a follow-up message“ (tas pats patarimas).
 id: 319-ai-sources
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokias nuorodas DI pateikia ir kaip lietuviškai vadinasi šaltinių mygtukas"
@@ -74,7 +79,7 @@ steps:
     image:
       src: media/shared/aisources/links-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Atsakymo eilučių gale – mažos nuorodos su spalvotu tašku. Dešinėje padidinta: 1 – nuoroda su raudonu tašku, 2 – po atsakymu mygtukas su trimis apskritimais.'
-    tip: 'Nuorodų nėra? Parašykite: „Pridėk nuorodas į šaltinius.“'
+    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų sakinių gale.'
   - title: Atidarykite šaltinį
     kind: do
     only: [windows, mac, chromebook]
@@ -82,10 +87,10 @@ steps:
     image:
       src: media/shared/aisources/links-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Atsakymo eilučių gale – mažos nuorodos su spalvotu tašku. 1 – nuoroda su raudonu tašku, 2 – po atsakymu mygtukas su trimis apskritimais.'
-    tip: 'Nuorodų nėra? Parašykite: „Pridėk nuorodas į šaltinius.“'
+    tip: 'Nuorodų nėra? Parašykite: „Paieškok internete ir pridėk nuorodas į šaltinius.“ Mygtuko po atsakymu nėra? Užtenka nuorodų sakinių gale.'
   - title: Raskite tą patį sakinį
     kind: do
-    text: Atsidariusiame puslapyje raskite sakinį ar skaičių, kurį minėjo DI (1). Nerandate arba parašyta kitaip? Netikėkite tuo atsakymu ir paieškokite kito šaltinio.
+    text: Atsidariusiame puslapyje raskite sakinį ar skaičių, kurį minėjo DI (1). Nerandate arba parašyta kitaip? Tuo sakiniu nepasikliaukite ir atidarykite kitą nuorodą.
     image:
       src: media/shared/aisources/page.svg
       alt: 'Interneto puslapis: viršuje raudonas ženklas ir pavadinimas, žemiau pilkos teksto eilutės. 1 – apibrėžta viena eilutė, pažymėta geltonai.'
@@ -115,4 +120,4 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: Ypač verta klausti šaltinių, kai kalba eina apie sveikatą, pinigus ar dokumentus.
 ---
-Nuoroda dar negarantuoja tiesos: pažiūrėkite, kieno tai puslapis. Gydytojų, bankų ar valstybės įstaigų puslapiais paprastai galima pasikliauti labiau nei atsitiktiniu tinklaraščiu. Kodėl DI klysta, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai). Kaip iš karto pasakyti, kokio atsakymo norite, rodo [289 pamoka](lesson:289-ai-answer-form).
+Nuoroda dar negarantuoja tiesos: pažiūrėkite, kieno tai puslapis. Gydytojų, bankų ar valstybės įstaigų puslapiais paprastai galima pasikliauti labiau nei atsitiktiniu tinklaraščiu. Kodėl DI klysta, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai). Kaip iš karto pasakyti, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form).

@@ -7,13 +7,17 @@
 # Facts: AI can make up details (lesson 13), so the request says "add nothing" and the text says to check.
 #   Nobody has sent these requests to ChatGPT; the answer may differ from the example in step 1.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/), with lesson 280's alt texts.
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out);
+#   the first sign under an answer copies it (two sheets), see the header of lesson 07 (read live 2026-12-24).
+# 2026-12-28, after walking the lesson in order: step 1 no longer repeats the label of the example; the tip of step 4
+#   says how to move the ad to the ad site; the link after the steps has no quotes inside quotes.
 id: 371-ai-sale-ad
 status: published
 unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real screen what kind of ad the AI writes"
 order: 640
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "f37ecd4ad352", practice: "5dfd288ce57f"}
+translatedFrom: {lang: lt, source: "ae4818dc5453", practice: "f010c9d8cff3"}
 title: Selling something you no longer need? AI can help write the ad
 summary: A bike, a pram or tools? Tell AI what it is, what condition it's in and the price. Then check it hasn't made anything up.
 minutes: 4
@@ -33,7 +37,7 @@ open: https://chatgpt.com
 steps:
   - title: "See it: an ad for a bike"
     kind: read
-    text: We made up this chat; the AI may answer differently. Notice that the AI wrote “excellent condition”, although the frame has scratches. Cross out words like that.
+    text: The AI added “excellent condition” by itself, although the frame has scratches. Cross out words like that.
     example:
       app: An example we made up
       turns:
@@ -94,7 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. On the right, the box enlarged: grey lines of the request at the top, and below them the text you wrote, ringed.'
-    tip: Read the ad before you post it. Cross out anything the item doesn't have.
+    tip: Under the answer, press the two sheets and paste the ad on the ad site. Read it there and cross out anything the item doesn't have.
   - title: Now your own item
     kind: do
     only: [windows, mac, chromebook]
@@ -106,6 +110,6 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and below them the text you wrote, ringed.'
-    tip: Read the ad before you post it. Cross out anything the item doesn't have.
+    tip: Under the answer, press the two sheets and paste the ad on the ad site. Read it there and cross out anything the item doesn't have.
 ---
-Keep only the truth in the ad; the buyer will see the item anyway. A buyer sends a link “to receive your money”? It's a scam, as the lesson [“Selling online? A “link to receive your money” is a scam”](lesson:162-selling-scam) shows.
+Keep only the truth in the ad; the buyer will see the item anyway. A buyer sends a link “to receive your money”? It's a scam, as the lesson [Selling online? A “link to receive your money” is a scam](lesson:162-selling-scam) shows.

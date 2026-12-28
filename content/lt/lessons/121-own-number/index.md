@@ -72,13 +72,13 @@ steps:
       marked: [Programos, Telefonas]
       unmarked: {Nustatymai: earlier}
     tip: 'Eilutės **Programos** nėra? Senesniame „iPhone“ eilutė **Telefonas** yra pačiame nustatymų sąraše.'
-  - title: Užsirašykite jį
+  - title: Įrašykite jį formoje
     kind: do
-    away: none
-    text: Užsirašykite numerį į užrašų knygutę ar ant lapelio piniginėje (1). Kitą kartą nereikės ieškoti.
+    away: true
+    text: Grįžkite į formą ir įrašykite numerį eilutėje telefonui (1). Prieš siųsdami palyginkite jį su nustatymuose matytu.
     image:
-      src: media/shared/mynumber/number-notebook.svg
-      alt: 'Užrašų knygutė ir rašiklis. 1 – apibrėžta eilutė su ragelio ženklu ir numeriu.'
-    tip: Norite įsiminti? Sakykite numerį garsiai po du ar tris skaitmenis – taip lengviau.
+      src: media/shared/mynumber/number-form.svg
+      alt: 'Forma su dviem laukeliais ir mėlynu mygtuku apačioje. 1 – apibrėžtas antrasis laukelis su telefono ženklu ir įrašytu numeriu.'
+    tip: Norite įsiminti numerį? Sakykite jį garsiai po du ar tris skaitmenis – taip lengviau.
 ---
 Numerio nėra, eilutė tuščia? Kai kurios SIM kortelės jo nesaugo. Paskambinkite artimam žmogui – jo telefone bus matyti jūsų numeris. Numeris būna ir ant SIM kortelės pakuotės. Numeris – ne paslaptis, jį galite duoti gydytojui ar parduotuvei. Žinute gautų kodų niekam nesakykite.

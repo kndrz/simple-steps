@@ -8,10 +8,15 @@
 #   to ChatGPT – the answer may differ. The example is a radiator bleed key.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/); for the check, the thing and the AI's
 #   answer (media/shared/ainame/).
+# Facts checked 2026-12-28: ChatGPT without an account, OpenAI's help page "The ChatGPT home page" (article
+#   9125172): it works in Europe, but "some users may be asked to log in or sign up before sending a message", so
+#   "you usually don't need an account" and the tip "Asked to sign in?" stay.
+# 2026-12-28, a beginner's walk: step 3 is our example and the learner has no thing at hand, so it no longer asks
+#   "The name doesn't fit?" and gives one refinement to write.
 id: 310-ai-name-thing
 status: published
 unverified: "nobody has sent this prompt to ChatGPT: which names AI suggests has not been seen on a real screen"
-translatedFrom: {lang: lt, source: "fc7fa75d3358", practice: "ccfa266e4d73"}
+translatedFrom: {lang: lt, source: "728988a5a912", practice: "ccfa266e4d73"}
 order: 579
 group: ai
 reviewed: 2026-12-27
@@ -71,7 +76,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      The name doesn't fit? In the box (1), write how your thing is different, for example “No, it's longer, with a handle”. Press the arrow (2).
+      Say the name doesn't fit. In the box (1), write how the thing is different: “No, it's longer, with a handle.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Zoomed in on the right: 1 marks a short reply typed in the box, 2 the round button with an arrow.'
@@ -80,7 +85,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      The name doesn't fit? In the box (1), write how your thing is different, for example “No, it's longer, with a handle”. Press the arrow (2).
+      Say the name doesn't fit. In the box (1), write how the thing is different: “No, it's longer, with a handle.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 marks a short reply typed in the box, 2 the round button with an arrow.'
@@ -110,4 +115,4 @@ steps:
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey prompt lines at the top, and the text you wrote below them is marked.'
     tip: 'Give its size, shape, colour, what it''s made of and where you saw it, for example “under the kitchen sink”.'
 ---
-Is the thing right in front of you? Taking a photo is quicker – [lesson 97](lesson:97-camera-search) shows how. [Lesson 289](lesson:289-ai-answer-form) shows how to say straight away what kind of answer you want. Talking to AI for the first time? Start with the lesson [“Your first question to AI”](lesson:05-first-ai-question).
+Is the thing right in front of you? Taking a photo is quicker – the lesson [“Find out what something is with your phone's camera”](lesson:97-camera-search) shows how. The lesson [“Tell AI what kind of answer you want”](lesson:289-ai-answer-form) shows how to say that up front. Talking to AI for the first time? Start with the lesson [“Your first question to AI”](lesson:05-first-ai-question).

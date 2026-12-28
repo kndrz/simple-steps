@@ -5,7 +5,7 @@ check:
     answers:
       - text: Įjungiu energijos taupymą.
         right: true
-        why: Taip. Ekranas pritems, fone veiks mažiau programų, ir akumuliatorius ištvers ilgiau.
+        why: Ekranas pritems, fone veiks mažiau programų, ir akumuliatorius ištvers ilgiau.
       - text: Padidinu ekrano šviesumą, kad geriau matyčiau.
         why: Šviesus ekranas akumuliatorių eikvoja greičiau. Įjunkite taupymą.
       - text: Paleidžiu kompiuterį iš naujo.
@@ -16,15 +16,15 @@ check:
         why: Tokios programos dažnai būna apgaulė. Taupymas jau yra kompiuterio nustatymuose.
       - text: Uždarau puslapį ir įjungiu taupymą nustatymuose.
         right: true
-        why: Taip. Tikras taupymas jau įdiegtas kompiuteryje.
+        why: Tikras taupymas jau įdiegtas kompiuteryje.
       - text: Įrašau savo el. pašto adresą, kad gaučiau programą.
         why: Nežinomose svetainėse savo duomenų nerašykite.
   - question: Prijungėte kroviklį, ir energijos taupymas išsijungė. Kas nutiko?
     answers:
       - text: Sugedo kompiuteris.
-        why: Ne, viskas gerai. Prijungus kroviklį, taupyti nebereikia.
+        why: Viskas gerai. Prijungus kroviklį, taupyti nebereikia.
       - text: Taip ir turi būti.
         right: true
-        why: Taip. Prijungus kroviklį, taupyti nebereikia. Atjungę jį, taupymą galėsite vėl įjungti.
+        why: Prijungus kroviklį, taupyti nebereikia. Atjungę jį, taupymą galėsite vėl įjungti.
       - text: Sugedo kroviklis.
         why: Kroviklis veikia, todėl taupymas ir išsijungė.

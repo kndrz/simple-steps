@@ -1,10 +1,10 @@
 # „Pasitikrinkite“ 417 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kompiuterio ekranas staiga atrodo taip, o vaizdas juda paskui pelę. Kas nutiko?
+  - question: Kompiuterio ekranas staiga atrodo taip, o vaizdas juda paskui pelės žymeklį. Kas nutiko?
     image:
       src: media/shared/pczoom/zoomed.svg
-      alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės rodyklė didelė.'
+      alt: 'Nešiojamasis kompiuteris, kurio ekrane – tik labai padidinta lango dalis: storos eilutės nukirptos ties kraštu, pelės žymeklis didelis.'
     answers:
       - text: Įsijungė ekrano didinimas.
         right: true
@@ -12,7 +12,7 @@ check:
       - text: Sugedo ekranas.
         why: Ekranas sveikas – jis tik rodo padidintą vaizdą.
       - text: Pasikeitė ekrano raiška.
-        why: Pakeitus raišką vaizdas nejuda paskui pelę – tai didinimas.
+        why: Pakeitus raišką vaizdas nejuda paskui pelės žymeklį – tai didinimas.
   - question: „Windows“ kompiuteryje įsijungė ekrano didinimas. Kaip jį išjungti?
     answers:
       - text: „Windows“ klavišas ir Esc.

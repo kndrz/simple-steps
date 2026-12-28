@@ -16,9 +16,9 @@ check:
         right: true
         why: Missed calls show in red. Press it to call back.
       - text: Her number is blocked.
-        why: No, a red entry is a missed call.
+        why: A red entry is a missed call.
       - text: Her message didn't get through.
-        why: No, this is the list of calls. She called.
+        why: This is the list of calls. She called.
   - question: At night, you missed a call from a strange foreign number. What do you do?
     answers:
       - text: I text that number and ask who called.

@@ -13,7 +13,7 @@ check:
   - question: You sent a message a week ago, and you only see “Delete for me”. Why?
     answers:
       - text: The phone is broken.
-        why: No, too much time has simply passed.
+        why: Too much time has simply passed.
       - text: Too much time has passed.
         right: true
         why: After about two days, you can’t delete it for everyone. Write that it wasn’t meant for them.

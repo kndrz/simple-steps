@@ -6,9 +6,9 @@ check:
         right: true
         why: It's the most common cause.
       - text: Whether the battery is charged.
-        why: No. The battery doesn't change the camera picture.
+        why: The battery doesn't change the camera picture.
       - text: Whether the sound is clear.
-        why: No. The sound has nothing to do with the camera.
+        why: The sound has nothing to do with the camera.
   - question: There's no cover, but the keyboard has a key with a crossed-out camera. What do you do?
     answers:
       - text: I press it.

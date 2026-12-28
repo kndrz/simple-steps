@@ -9,6 +9,9 @@
 #   Riba: „Tools such as image creation have separate limits“, „ChatGPT shows that you've reached your image creation
 #   limit and when you can try again“ (https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq); nemokamame
 #   plane – „Limited image creation“ (https://chatgpt.com/pricing/). Skaičiaus „OpenAI“ neskelbia, todėl nesakome.
+#   Patikrinta dar kartą 2026-12-28: https://chatgpt.com/pricing/ nemokamam planui tebesako „Limited image creation“,
+#   skaičiaus nėra. Ar paveikslėlį sukuria neprisijungus, nė vienas atidarytas puslapis nesako: pamoka lieka prie „gali
+#   paprašyti prisijungti“.
 # - „Gemini“: „you must be signed in to Gemini Apps“ (https://support.google.com/gemini/answer/14286560): be paskyros
 #   niekaip. Nemokamai – „Standard limits“, skaičiaus nėra (https://support.google.com/gemini/answer/16275805).
 # - „Copilot“: paveikslėlius kurti leidžia prisijungus su asmenine paskyra; nemokamos versijos ribos puslapis nemini
@@ -112,7 +115,7 @@ steps:
     text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Įrašyti** („Chromebook“ – **Išsaugoti**).
     image:
       src: media/shared/chatgpt/image-save-computer.svg
-      alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės rodyklė ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
+      alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės žymeklis ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Išsaugoti vaizdą kaip]
       unmarked: {Įrašyti: later, Išsaugoti: later}
     tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
@@ -122,7 +125,7 @@ steps:
     text: Laikydami nuspaustą klavišą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
     image:
       src: media/shared/chatgpt/image-save-mac.svg
-      alt: '„ChatGPT“ puslapis „Mac“ kompiuteryje, pokalbyje – nupieštos gėlės. 1 – klavišas su kampeliu, 2 – pelės rodyklė ant paveikslėlio, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
+      alt: '„ChatGPT“ puslapis „Mac“ kompiuteryje, pokalbyje – nupieštos gėlės. 1 – klavišas su kampeliu, 2 – pelės žymeklis ant paveikslėlio, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Save Image As]
       unmarked: {Save: later}
     tip: Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
@@ -130,7 +133,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite pokalbį su žmogumi, kurį sveikinate. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
+    text: Žinučių programėlėje atidarykite pokalbį su žmogumi, kurį sveikinate. Paspauskite paveikslėlio ženklą (1) ir pasirinkite naująjį paveikslėlį. Parašykite savo sveikinimą (2) ir išsiųskite (3).
     image:
       src: media/shared/phone/card-send.svg
       alt: 'Du telefonai su tuo pačiu pokalbiu. 1 – laukelio gale apibrėžtas paveikslėlio ženklas. 2 – po pridėtu gėlių paveikslėliu apibrėžtas parašytas tekstas. 3 – siuntimo rodyklė.'

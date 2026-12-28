@@ -16,7 +16,7 @@
 id: 377-notification-history
 status: published
 unverified: "the Android screens are drawn from Google's Pixel help; other phones may name the lines differently"
-translatedFrom: {lang: lt, source: "2401307951fe", practice: "888e63d377fc"}
+translatedFrom: {lang: lt, source: "2401307951fe", practice: "a17024b02f56"}
 order: 646
 group: device
 reviewed: 2026-12-28

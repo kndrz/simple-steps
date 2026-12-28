@@ -3,7 +3,7 @@
 check:
   - question: DI pataria pomidorus į lauką sodinti kitą savaitę, o prognozė tai savaitei žada šalnas. Ką darote?
     answers:
-      - text: Sodinu – DI žino geriau.
+      - text: Sodinu – kalendorius sudarytas mano daržui.
         why: DI nemato šių metų orų. Šalna pomidorus nušaldys.
       - text: Palaukiu, kol šalnos baigsis.
         right: true
@@ -13,7 +13,7 @@ check:
   - question: Kodėl prašyme verta parašyti, ar turite šiltnamį?
     answers:
       - text: Kitaip DI visai neatsakys.
-        why: Atsakys, tik kalendorius tiks lauko daržui.
+        why: DI atsakys, bet kalendorius tiks tik lauko daržui.
       - text: Šiltnamyje galima sodinti anksčiau.
         right: true
         why: Kuo daugiau DI žino, tuo tikslesnis kalendorius.

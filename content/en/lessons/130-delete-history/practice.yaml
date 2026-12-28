@@ -10,14 +10,14 @@ check:
         why: You'd delete the history of everything else too. What you searched for is enough.
       - text: The last hour.
         right: true
-        why: Yes. Only what you searched for in that hour goes.
+        why: Only what you searched for in that hour goes.
       - text: None needed, the history goes by itself when I close the browser.
         why: In an ordinary window the history stays until you delete it.
   - question: You deleted the history. What's left in the browser?
     answers:
       - text: Saved passwords and bookmarks.
         right: true
-        why: Yes. They stay unless you delete them separately.
+        why: They stay unless you delete them separately.
       - text: Nothing, the browser is like new now.
         why: Passwords, bookmarks and downloaded files stay.
       - text: Only the list of sites I visited.
@@ -28,6 +28,6 @@ check:
         why: No need. Some ads are picked using site data on your device.
       - text: I delete the history and site data for the week.
         right: true
-        why: Yes. The data some ads are picked by goes too.
+        why: The data some ads are picked by goes too.
       - text: I turn the computer off and on, so everything goes.
         why: After a restart the history and data stay.

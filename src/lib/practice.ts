@@ -330,9 +330,10 @@ const messagesWords = z
   .strict(); // a word it no longer has (`photo:`, the camera) is an error, not dropped in silence
 
 /**
- * ask-ai: a made-up ticket site on a phone and an AI chat beside it, for the loop "take a
- * screenshot, give it to AI, ask what to press, press it" (lesson 26). Each page of the site is a
- * state: cards of films with their times as big keys, or the plan of a hall. A page with `ask:` has
+ * ask-ai: a made-up ticket site on a phone, and an AI chat beside it for the loop "take a
+ * screenshot, give it to AI, ask what to press, press it" where a page asks (lesson 26 buys a ticket
+ * without it). Each page of the site is a state: cards of films with their times as big keys, the
+ * plan of a hall, or lines (an order) with a wide key under them (`button:`, Pay). A page with `ask:` has
  * two more states: `<id>-ask` (the chat, the screenshot and the ready question in its box, the key
  * `send`) and `<id>-answer` (the answer, the key `site` that goes back to the page). The key `shot`
  * under a page takes the screenshot. The answers are written here, in advance, and the chat says so
@@ -381,6 +382,8 @@ const askAiPage = z
       })
       .strict()
       .optional(),
+    /** A wide key under the page, to press: an order's "Pay". */
+    button: z.object({ id: slug, text }).strict().optional(),
     /** The learner's question that goes with the screenshot of this page, and the answer to it. */
     ask: text.optional(),
     answer: text.optional(),
@@ -388,19 +391,23 @@ const askAiPage = z
   .strict()
   .refine((p) => Boolean(p.ask) === Boolean(p.answer), { message: 'ask: and answer: go together' });
 
-const askAiWords = z.object({
-  /** The site's name at the top of its pages: a made-up one. */
-  site: text,
-  /** The made-up address, e.g. cinema.example. */
-  address: text,
-  /** The key that takes the screenshot, and the one that goes back to the site. */
-  shot: text,
-  back: text,
-  /** The chat's name, and the line that says its answers were written in advance. */
-  chat: text,
-  note: text,
-  pages: z.array(askAiPage).min(1),
-});
+const askAiWords = z
+  .object({
+    /** The site's name at the top of its pages: a made-up one. */
+    site: text,
+    /** The made-up address, e.g. cinema.example. */
+    address: text,
+    /** The key that takes the screenshot, and the one that goes back to the site (needed when a page has `ask:`). */
+    shot: text.optional(),
+    back: text.optional(),
+    /** The chat's name, and the line that says its answers were written in advance (needed when a page has `ask:`). */
+    chat: text.optional(),
+    note: text.optional(),
+    pages: z.array(askAiPage).min(1),
+  })
+  .refine((w) => !w.pages.some((p) => p.ask) || Boolean(w.shot && w.back && w.chat && w.note), {
+    message: 'a page with a question (ask:) needs the chat words shot:, back:, chat: and note:',
+  });
 
 const feedback = z.object({
   /** After the right answer: what it did, in one or two sentences. */
@@ -659,10 +666,11 @@ export function variantTry(t: TryIt, i: number): TryIt | undefined {
   return { ...t, words: own ? own.data : t.words, tasks: [asked] } as TryIt;
 }
 
-/** The parts of a page of the ask-ai screen: the times of its films and the free seats of its hall. */
+/** The parts of a page of the ask-ai screen: the times of its films, the free seats of its hall, its key. */
 const askAiItems = (p: z.infer<typeof askAiPage>): string[] => [
   ...p.films.flatMap((f) => f.times.map((x) => x.id)),
   ...(p.hall?.rows.flatMap((row) => row.seats.flatMap((s) => (s.id ? [s.id] : []))) ?? []),
+  ...(p.button ? [p.button.id] : []),
 ];
 
 /** Ids written in `words:` that are parts a task can name: links, results, apps, settings rows. */

@@ -5,7 +5,7 @@ check:
     answers:
       - text: In the sign by the clock.
         right: true
-        why: Yes. The list of networks is there.
+        why: The list of networks is there.
       - text: In the browser's address bar.
         why: Networks are by the clock, not in the browser.
       - text: In the computer's box or manual.
@@ -16,14 +16,14 @@ check:
         why: It may be a neighbour's. Join your own.
       - text: The one whose name is on the sticker.
         right: true
-        why: Yes. That's your network.
+        why: That's your network.
       - text: Each in turn until one connects.
         why: Without the password you can't connect. Look for your own.
   - question: After connecting in a hotel, a page opens with rules and a button. What is it?
     answers:
       - text: The hotel network's sign-in.
         right: true
-        why: Yes. Accept the rules and the internet works.
+        why: Accept the rules and the internet works.
       - text: A virus; I must switch the computer off.
         why: Hotel networks often ask you to accept their rules this way.
       - text: An ad to close.

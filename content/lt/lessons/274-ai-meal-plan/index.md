@@ -4,6 +4,10 @@
 # o žmogus prideda tai, ką žino tik jis (kas namuose jau yra, kas ko nevalgo, kiek norisi išleisti).
 # Faktai: 239 pamoka (gaminti iš to, kas yra šaldytuve) ir 269 pamoka (planas savaitėmis) – ta pati eiga ir piešiniai
 # (media/shared/chatgpt/*.svg, žodis „Įklijuoti“ sutikrintas ten). Pavyzdžio pokalbį sugalvojome patys.
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus);
+#   po atsakymu pirmas ženklas – „Kopijuoti atsakymą“ (du lapeliai) – 07 pamokos antraštė (perskaityta gyvai 2026-12-24).
+# 2026-12-28, perėjus pamoką iš eilės: 3 žingsnyje – trumpesnis sakinys rašyti; patarimas nebeprašo DI sutilpti į
+#   sumą (DI nežino parduotuvės kainų – taip sako ir tekstas po žingsnių); patarimas sako, kuo nukopijuoti sąrašą.
 id: 274-ai-meal-plan
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kaip DI suskirstys sąrašą"
@@ -29,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: vakarienės trims'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Kiekvienai dienai – vakarienė, o pabaigoje – vienas sąrašas.
+    text: Kiekvienai dienai – vakarienė, o pabaigoje – vienas pirkinių sąrašas.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -68,20 +72,20 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Namie jau turime ryžių ir bulvių – išbrauk juos iš sąrašo.“ Paspauskite rodyklę (2) – DI sąrašą sutrumpins.
+      Laukelyje (1) parašykite, pavyzdžiui: „Ryžių ir bulvių jau turime.“ Paspauskite rodyklę (2) – DI išbrauks juos iš sąrašo.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Meniu per brangus? Parašykite, pavyzdžiui: „Pakeisk meniu, kad visi pirkiniai tilptų į 60 eurų.“'
+    tip: 'Meniu per brangus? Parašykite: „Pasiūlyk pigesnių patiekalų.“'
   - title: Išbraukite tai, ką jau turite
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Namie jau turime ryžių ir bulvių – išbrauk juos iš sąrašo.“ Paspauskite rodyklę (2) – DI sąrašą sutrumpins.
+      Laukelyje (1) parašykite, pavyzdžiui: „Ryžių ir bulvių jau turime.“ Paspauskite rodyklę (2) – DI išbrauks juos iš sąrašo.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Meniu per brangus? Parašykite, pavyzdžiui: „Pakeisk meniu, kad visi pirkiniai tilptų į 60 eurų.“'
+    tip: 'Meniu per brangus? Parašykite: „Pasiūlyk pigesnių patiekalų.“'
   - title: Dabar – jūsų šeima
     kind: do
     only: [android, iphone]
@@ -93,7 +97,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Sąrašą nusikopijuokite į telefono užrašus – parduotuvėje pažymėsite, ką jau įsidėjote.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite sąrašą į telefono užrašus. Parduotuvėje žymėsite, ką jau įsidėjote.
   - title: Dabar – jūsų šeima
     kind: do
     only: [windows, mac, chromebook]

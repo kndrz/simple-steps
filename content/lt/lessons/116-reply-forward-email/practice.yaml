@@ -8,7 +8,7 @@ check:
     answers:
       - text: Spaudžiu „Atsakyti“.
         right: true
-        why: Taip. Atsakymą gaus tik mokytoja.
+        why: Atsakymą gaus tik mokytoja.
       - text: Spaudžiu „Atsakyti visiems“.
         why: Jūsų atsakymą gautų visi tėvai, o jo laukia tik mokytoja.
       - text: Rašau naują laišką visiems tėvams.
@@ -21,13 +21,13 @@ check:
         why: Galima suklysti, o bilieto kodo neperrašysite. Persiųskite visą laišką.
       - text: Spaudžiu „Persiųsti“.
         right: true
-        why: Taip. Įrašykite draugo adresą – jis gaus tą patį laišką.
+        why: Įrašykite draugo adresą – jis gaus tą patį laišką.
   - question: 'Sesuo visiems giminėms parašė: „Kas atvyks sekmadienį? Visi turime žinoti, kiek mūsų bus.“ Kaip atsakote?'
     answers:
       - text: Spaudžiu „Atsakyti“ – atsakau tik seseriai.
         why: Tada žinos tik sesuo, o ji prašė, kad žinotų visi.
       - text: Spaudžiu „Atsakyti visiems“.
         right: true
-        why: Taip. Jūsų atsakymą pamatys visi, kam laiškas išsiųstas.
+        why: Jūsų atsakymą pamatys visi, kam laiškas išsiųstas.
       - text: Persiunčiu laišką mamai.
         why: Laišką gaus mama, o sesuo atsakymo negaus.

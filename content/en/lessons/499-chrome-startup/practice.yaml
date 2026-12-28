@@ -7,9 +7,9 @@ check:
         right: true
         why: That's where you choose what Chrome opens at start.
       - text: On that lottery site.
-        why: No. A site can't change your browser's settings; a program did.
+        why: A site can't change your browser's settings; a program did.
       - text: In the computer's sound settings.
-        why: No. It's a browser setting.
+        why: It's a browser setting.
   - question: Which choice do you pick so that only a new tab opens at start?
     image:
       src: media/shared/chromestart/specific-page.svg

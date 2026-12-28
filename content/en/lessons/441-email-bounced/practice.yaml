@@ -6,24 +6,24 @@ check:
         right: true
         why: Check the address and send it again.
       - text: The person has already read the email.
-        why: No. Such a notice comes when an email isn't delivered.
+        why: Such a notice comes when an email isn't delivered.
       - text: The email will be delivered tomorrow.
-        why: No. It won't go by itself; the address needs fixing.
+        why: It won't go by itself; the address needs fixing.
   - question: You sent an email to name.surname@gmal.com, and it came back. Where is the mistake?
     answers:
       - text: A letter is missing in “gmal”.
         right: true
         why: It should be “gmail”.
       - text: The dot between the name and the surname.
-        why: No. An address may have a dot.
+        why: An address may have a dot.
       - text: The address is in small letters.
-        why: No. Capital or small letters don't matter in an address.
+        why: Capital or small letters don't matter in an address.
   - question: You checked the address and there are no mistakes, but the email still comes back. What do you do?
     answers:
       - text: I call the person and ask for the new address.
         right: true
         why: They may have changed it.
       - text: I send the same email every hour.
-        why: No. It will come back every time.
+        why: It will come back every time.
       - text: I wait; maybe it will arrive anyway.
-        why: No. An email that came back won't go by itself.
+        why: An email that came back won't go by itself.

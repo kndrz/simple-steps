@@ -5,6 +5,9 @@
 # piešiniais (media/shared/chatgpt/).
 # Patarimai bendri, be vienos svetainės taisyklių: atsakymas viešas, todėl jame nėra kliento vardo, adreso ar kainų;
 # ginčas viešai atbaido kitus; ramus atsakymas siūlo susisiekti. Pavyzdys sugalvotas.
+# 2026-12-28, perėjus pamoką kaip naujokui: „jūsų atsiliepimo“ žingsnyje atsiliepimas parašomas savais žodžiais, nes
+# mygtukas „1. Kopijuoti“ iškarpinėje pakeičia anksčiau nukopijuotą atsiliepimą; ilgo atsiliepimo kelias – patarime.
+# Eilutė „Kliento vardo nerašykite“ perkelta iš patarimo į matomą tekstą.
 id: 285-ai-review-reply
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį atsakymą DI parašys"
@@ -31,7 +34,7 @@ steps:
   - title: Kuris atsakymas padės?
     kind: read
     text: |
-      Klientas parašė: „Meistras vėlavo dvi valandas, daugiau nekviesiu.“ Atsakymą matys visi, kas jus renkasi.
+      Klientas parašė: „Meistras vėlavo dvi valandas, daugiau nekviesiu.“ Atsakymą matys ir būsimi klientai.
     compare:
       - text: „Patys kalti – nebuvote namie.“
         why: Viešą ginčą skaito ir kiti – ir pasirenka kitą meistrą.
@@ -40,7 +43,7 @@ steps:
         why: Kiti mato tik skundą ir nežino, ką apie tai manote jūs.
         good: false
       - text: „Atsiprašau už vėlavimą. Paskambinkite – susitarsime.“
-        why: Tinka. Trumpa, ramu ir aišku, kad problemas sprendžiate.
+        why: Trumpa, ramu ir aišku, kad problemas sprendžiate.
         good: true
   - title: Išbandykite mūsų pavyzdį
     kind: do
@@ -90,26 +93,26 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu įklijuokite atsiliepimą ir parašykite, kas nutiko iš tikrųjų.
-    there: Ten įklijuokite prašymą, tada atsiliepimą, parašykite, kas nutiko, ir paspauskite rodyklę.
+      Po prašymu parašykite, ką rašė klientas ir kas nutiko iš tikrųjų. Kliento vardo nerašykite.
+    there: Ten įklijuokite prašymą, parašykite, ką rašė klientas ir kas nutiko, spauskite rodyklę.
     prompt: 'Parašyk trumpą, ramų viešą atsakymą į kliento atsiliepimą. Nesiginčyk, padėkok už nuomonę, atsiprašyk, jei yra už ką, ir pasiūlyk susisiekti. Iki 4 sakinių. Atsiliepimas ir kas nutiko:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Kliento vardo DI nerašykite – atsakyme jo nereikia.
+    tip: Atsiliepimas ilgas? Pirma įklijuokite prašymą. Tada grįžkite prie atsiliepimo, nukopijuokite jį ir įklijuokite po prašymu.
   - title: Dabar – jūsų atsiliepimas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu įklijuokite atsiliepimą ir parašykite, kas nutiko iš tikrųjų.
-    there: Ten įklijuokite prašymą, tada atsiliepimą, parašykite, kas nutiko, ir paspauskite Enter.
+      Po prašymu parašykite, ką rašė klientas ir kas nutiko iš tikrųjų. Kliento vardo nerašykite.
+    there: Ten įklijuokite prašymą, parašykite, ką rašė klientas ir kas nutiko, spauskite Enter.
     prompt: 'Parašyk trumpą, ramų viešą atsakymą į kliento atsiliepimą. Nesiginčyk, padėkok už nuomonę, atsiprašyk, jei yra už ką, ir pasiūlyk susisiekti. Iki 4 sakinių. Atsiliepimas ir kas nutiko:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Kliento vardo DI nerašykite – atsakyme jo nereikia.
+    tip: Atsiliepimas ilgas? Pirma įklijuokite prašymą. Tada grįžkite prie atsiliepimo, nukopijuokite jį ir įklijuokite po prašymu.
 ---
-Atsakymą skaito ne tik piktas klientas, bet ir visi, kurie jus renkasi. Ramus atsakymas rodo, kad problemas sprendžiate. Ar atsakyti ir į gerus atsiliepimus? Verta – užtenka trumpo „Ačiū“.
+Atsakymą skaito ne tik piktas klientas, bet ir būsimi klientai. Ramus atsakymas rodo, kad problemas sprendžiate. Ar atsakyti ir į gerus atsiliepimus? Verta – užtenka trumpo „Ačiū“.
 
 Atsiliepimas melagingas ar įžeidžiantis? Daugelyje svetainių apie tokį galima pranešti – šalia jo yra tam skirtas mygtukas. Kaip atsakyti klientui laišku, rodo [pamoka apie atsakymus klientams](lesson:10-client-reply).

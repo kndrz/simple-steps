@@ -13,7 +13,7 @@ check:
   - question: You sent an email with a mistake an hour ago. Will “Undo” still help?
     answers:
       - text: Yes, if I find it in “Sent”.
-        why: No, “Undo” works for only a few seconds.
+        why: “Undo” works for only a few seconds.
       - text: No; I’ll write a short fix.
         right: true
         why: The time has passed. A second email with the fix is the best way.

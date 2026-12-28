@@ -30,4 +30,4 @@ check:
       - text: Everyone's bank account numbers.
         why: AI doesn't need them. Keep account numbers out of the chat.
       - text: How much each person earns.
-        why: Not needed – you're splitting it equally.
+        why: You're splitting it equally, so earnings don't matter.

@@ -30,7 +30,7 @@
 id: 223-doctor-questions-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes the note and three questions, uses only the notes, guesses no illness and gives no advice about medicines"
-translatedFrom: {lang: lt, source: "5d22c077ba9e", practice: "7ddc37219352"}
+translatedFrom: {lang: lt, source: "d0e7d9a24633", practice: "ec474f5cf358"}
 order: 492
 group: talk
 reviewed: 2026-12-26
@@ -59,7 +59,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: notes become questions'
     kind: read
-    text: 'We made up this example, and AI may answer differently. A few plain notes become a note for the doctor and three questions.'
+    text: 'A few plain notes become a note for the doctor and three questions.'
     warning: 'Suddenly unwell, or in severe pain? Don''t write to AI. Call the emergency number now.'
     example:
       app: An example we made up
@@ -133,7 +133,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Don't give ChatGPT your name, ID number, birth date or address. Describe your health in general.
+      Tell ChatGPT how you feel and what you take. Leave out your name, ID number, birth date and address.
     there: 'There, paste the request, write your notes after it, then press the arrow.'
     prompt: |
       Help me prepare for a doctor's visit. From my notes, write a short, clear note for the doctor and the 3 most important questions. Use only my notes. Do not guess the illness or give advice about medicines.
@@ -148,7 +148,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Don't give ChatGPT your name, ID number, birth date or address. Describe your health in general.
+      Tell ChatGPT how you feel and what you take. Leave out your name, ID number, birth date and address.
     there: 'There, paste the request, write your notes after it, then press Enter.'
     prompt: |
       Help me prepare for a doctor's visit. From my notes, write a short, clear note for the doctor and the 3 most important questions. Use only my notes. Do not guess the illness or give advice about medicines.

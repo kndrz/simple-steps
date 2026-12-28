@@ -3,6 +3,11 @@
 # Kodėl ši pamoka: didelis darbas atrodo neaprėpiamas, kol nesuskirstytas; DI per minutę pasiūlo planą, o žmogus pataiso
 # tai, ko DI nežino (savo laiką, šeimą, gyvūnus). Pamokos 224 (dienos išvyka) ir 255 (santrauka) – modelis.
 # Pavyzdžiai sugalvoti: jubiliejus namuose ir kraustymasis tame pačiame mieste (be vardų ir adresų).
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus);
+#   po atsakymu pirmas ženklas – „Kopijuoti atsakymą“ (du lapeliai) – 07 pamokos antraštė (perskaityta gyvai 2026-12-24);
+#   nemokamos paskyros teksto pokalbiai neriboti nuo 2026-08: https://engadget.com/2234173/chatgpt-free-features-2026
+# 2026-12-28, perėjus pamoką iš eilės: 1 žingsnis nebekartoja pavyzdžio užrašo; 3 žingsnyje – trumpesnis sakinys
+#   rašyti; patarimai sako, kuo nukopijuoti atsakymą.
 id: 269-ai-plan
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kaip DI išdėlios darbus"
@@ -28,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: šventė po 3 savaičių'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Vieną didelį darbą DI išskaidė į kelis mažus kiekvienai savaitei.
+    text: Vieną didelį darbą DI išskaidė į mažus – po kelis kiekvienai savaitei.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -66,7 +71,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o paskutinę savaitę dirbu iki vakaro.“ Paspauskite rodyklę (2) – DI planą pataisys.
+      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI planą pataisys.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -75,7 +80,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o paskutinę savaitę dirbu iki vakaro.“ Paspauskite rodyklę (2) – DI planą pataisys.
+      Laukelyje (1) parašykite, pavyzdžiui: „Turiu katę, o vakarais dirbu.“ Paspauskite rodyklę (2) – DI planą pataisys.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -91,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Norite planą visada turėti su savimi? Palaikykite pirštą ant atsakymo, nukopijuokite jį ir įklijuokite į užrašus.
+    tip: Norite planą turėti telefone? Po atsakymu paspauskite du lapelius, tada įklijuokite planą į užrašus.
   - title: Dabar – jūsų darbas
     kind: do
     only: [windows, mac, chromebook]
@@ -103,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Planą galite nusikopijuoti į dokumentą ar laišką šeimai.
+    tip: Po atsakymu paspauskite du lapelius – planas nukopijuotas. Įklijuokite jį į dokumentą ar laišką šeimai.
 ---
 DI nežino jūsų kainų, terminų ir to, kas jums padės. Planą perskaitykite ir pataisykite pagal save.
 

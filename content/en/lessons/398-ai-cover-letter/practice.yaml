@@ -26,4 +26,4 @@ check:
         right: true
         why: Only then is the letter really yours.
       - text: Send the same letter to every job ad.
-        why: Better not. It's worth fitting the letter to each job.
+        why: One letter for every job reads as generic. It's worth fitting it to each job.

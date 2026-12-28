@@ -14,7 +14,7 @@ status: published
 order: 610
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b34db4dcaecb", practice: "c6f179f7c478"}
+translatedFrom: {lang: lt, source: "1e37facb4a40", practice: "a2d80b170a5d"}
 title: What the ticks next to a WhatsApp message mean
 summary: Sent a message and waiting for an answer? The ticks next to it show whether it reached their phone and whether it's been read.
 minutes: 2
@@ -25,7 +25,7 @@ skills: {whatsapp-ticks: Understand WhatsApp's ticks}
 platforms: [android, iphone]
 short:
   - One grey tick means it's sent, but hasn't reached their phone yet.
-  - Two grey ticks mean it's on their phone, but not read yet.
+  - Two grey ticks mean it's on their phone. You can't tell yet if they've read it.
   - Two blue ticks mean it's been read.
   - In a group, the ticks turn blue once everyone has read it.
 explain:

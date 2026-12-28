@@ -14,10 +14,15 @@
 # Step 1's answers are made up by us, not by AI; the step says so.
 # Pictures: the ChatGPT drawings come from lesson 203 (media/shared/chatgpt/); the calculator from lesson 261
 #   (media/shared/materials/calc.svg).
+# Facts checked 2026-12-28: ChatGPT without an account, OpenAI's help page "The ChatGPT home page" (article
+#   9125172): it works in Europe, but "some users may be asked to log in or sign up before sending a message", so
+#   "you usually don't need an account" and the tip "It asks you to sign in?" stay.
+# 2026-12-28, a beginner's walk: the calculator step says to open it and its tip says how to find it (in lesson
+#   159's words): the learner may not have done that lesson yet.
 id: 329-ai-who-owes
 status: published
 unverified: "nobody has sent this request to ChatGPT: not seen on a real screen which transfers AI suggests"
-translatedFrom: {lang: lt, source: "21b8bfb3cda9", practice: "8942d3d64ca9"}
+translatedFrom: {lang: lt, source: "e3d5f5a1dbad", practice: "be6b6db54ad2"}
 order: 598
 group: ai
 reviewed: 2026-12-27
@@ -79,17 +84,17 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: 'On a calculator, press 240 + 120 + 80 and the equals key – you get 440, what you spent together. Then press ÷ 4 = (1). It should show 110 (2) – each person''s share. Did AI say the same?'
+    text: 'Open the calculator. Press 240 + 120 + 80 and the equals key – you get 440, what you spent together. Then press ÷ 4 = (1). It should show 110 (2) – each person''s share. Did AI say the same?'
     image:
       src: media/shared/materials/calc.svg
       alt: 'A phone calculator. At the top, a grey line of the sum typed in. 2 – under it, the answer is ringed. 1 – at the bottom right, the equals key is ringed.'
-    tip: 'Check the transfers too: whoever paid more than 110 gets the difference back. Alex gets back 240 − 110 = 130.'
+    tip: 'Can''t find the calculator? On the Home screen, swipe down (iPhone) or up (Android) and type “Calculator”. Check the transfers too: whoever paid more than 110 gets the difference back. Alex gets back 240 − 110 = 130.'
   - title: Now your own costs
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write down who paid how much: for a trip, a present or a dinner together.
+      Recall who paid how much: for a trip, a present or a dinner together.
     there: There, paste the request, write who paid how much after it, then press the arrow.
     prompt: 'Help us split our costs equally. Work out each person''s share, and tell us who should send whom how much, with as few transfers as possible. Show every step of the sum. Who paid how much:'
     image:
@@ -101,7 +106,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write down who paid how much: for a trip, a present or a dinner together.
+      Recall who paid how much: for a trip, a present or a dinner together.
     there: There, paste the request, write who paid how much after it, then press Enter.
     prompt: 'Help us split our costs equally. Work out each person''s share, and tell us who should send whom how much, with as few transfers as possible. Show every step of the sum. Who paid how much:'
     image:

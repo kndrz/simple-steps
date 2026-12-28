@@ -5,7 +5,7 @@ check:
     answers:
       - text: Išstumiu ją kompiuteryje.
         right: true
-        why: Taip. Kompiuteris baigs rašyti, ir failas nesuges.
+        why: Kompiuteris baigs rašyti, ir failas nesuges.
       - text: Išjungiu visą kompiuterį.
         why: Nebūtina. Užtenka išstumti atmintinę.
       - text: Nieko – traukiu iškart.
@@ -16,7 +16,7 @@ check:
         why: Rastoje atmintinėje gali būti virusas.
       - text: Nekišu jos į savo kompiuterį.
         right: true
-        why: Taip. Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
+        why: Galite atiduoti ją aikštelės ar parduotuvės darbuotojams.
       - text: Įkišu į darbo kompiuterį – ten yra antivirusinė.
         why: Taip rizikuojate visu darbo tinklu.
   - question: Spustelėjus „Išstumti“, kompiuteris praneša, kad įrenginys naudojamas. Ką darote?
@@ -25,6 +25,6 @@ check:
         why: Failas gali sugesti. Pirma uždarykite tai, kas atidaryta.
       - text: Uždarau failą ir bandau vėl.
         right: true
-        why: Taip. Kai atmintinės niekas nenaudoja, ją išstumti pavyks.
+        why: Kai atmintinės niekas nenaudoja, ją išstumti pavyks.
       - text: Paleidžiu modemą iš naujo.
         why: Modemas čia niekuo dėtas. Uždarykite iš atmintinės atidarytą failą.

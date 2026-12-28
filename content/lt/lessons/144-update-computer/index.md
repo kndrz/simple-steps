@@ -29,7 +29,7 @@ short:
   - Ieškokite jų tik kompiuterio nustatymuose. Svetainės langas „Atnaujinkite dabar“ – apgaulė.
   - „Windows“ – spustelėkite „Parametrai“, „Windows Update“, tada „Tikrinti, ar yra naujinimų“.
   - „Mac“ – spustelėkite obuolį, „System Settings“, „General“, tada „Software Update“.
-  - „Chromebook“ – spustelėkite laiką, „Nustatymai“, „Apie „ChromeOS““, tada „Patikrinkite, ar nėra naujinių“.
+  - „Chromebook“ – spustelėkite laiką, **Nustatymai**, **Apie „ChromeOS“**, tada **Patikrinkite, ar nėra naujinių**.
 steps:
   - title: Kur ieškoti naujinių
     kind: read

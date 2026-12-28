@@ -16,12 +16,12 @@ check:
       alt: 'Du telefonai su kamera. 1 – kairiajame apibrėžtas didelis apvalus mygtukas, ekrane trys žmonės ant sofos. Dešiniajame ant sofos jau keturi žmonės, virš jų didelis skaičius 3.'
     answers:
       - text: Baigiasi telefono baterija.
-        why: Ne, tai laikmatis – tiek sekundžių liko iki nuotraukos.
+        why: Tai laikmatis – tiek sekundžių liko iki nuotraukos.
       - text: Telefonas netrukus nufotografuos.
         right: true
         why: Skaičiai rodo, kiek sekundžių liko. Spėkite atsistoti prie kitų.
       - text: Telefonas užstrigo ir skaičiuoja klaidas.
-        why: Ne, tai laikmatis – tiek sekundžių liko iki nuotraukos.
+        why: Tai laikmatis – tiek sekundžių liko iki nuotraukos.
   - question: Telefonas vis nuvirsta nuo knygų. Ką darote?
     answers:
       - text: Atremiu jį į puodelį ar kitą knygą.

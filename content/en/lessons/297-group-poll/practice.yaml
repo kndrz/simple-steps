@@ -28,6 +28,6 @@ check:
         right: true
         why: Anyone in the group can look at who chose what.
       - text: No – the poll is secret.
-        why: No, everyone in the group can see the votes.
+        why: Everyone in the group can see the votes.
       - text: Only the person who made it.
         why: Not only them – every group member can see.

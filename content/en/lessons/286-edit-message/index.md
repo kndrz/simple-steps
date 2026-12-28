@@ -14,7 +14,7 @@
 id: 286-edit-message
 status: published
 unverified: "the WhatsApp words Edit and Edited not seen on a real phone; the steps come from the WhatsApp blog and articles"
-translatedFrom: {lang: lt, source: "c3ec6107fb74", practice: "a17213b99d4c"}
+translatedFrom: {lang: lt, source: "c3ec6107fb74", practice: "a0463d69ac83"}
 order: 555
 group: talk
 reviewed: 2026-12-27

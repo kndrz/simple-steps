@@ -18,7 +18,7 @@ check:
         right: true
         why: If the phone breaks, you lose at most one day of messages.
       - text: So friends can see your messages.
-        why: No, the copy is only for you, in your account.
+        why: The copy is only for you, in your account.
   - question: You bought a new phone. How do you get your chats back?
     answers:
       - text: Ask friends to send the messages again.

@@ -19,6 +19,15 @@
 #   in autumn (early October): https://www.vle.lt/straipsnis/cesnakai/ (via a search, 2026-12-24). Gemini
 #   said mid to late October and end of March to mid April: close, not the same, so the test teaches to
 #   check a date that matters.
+# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself was not read live that day): "Sign in" / „Prisijungti“; "You can use some features in the Gemini web
+#   app" without signing in, saving the history needs a Google Account; "The Gemini mobile app on an Android
+#   device" needs an account (support.google.com/gemini/answer/13278668 and /13275745, also with ?hl=lt).
+#   A subset of chats is read by human reviewers and kept up to three years, so "don't enter confidential
+#   information" (the explain line; support.google.com/gemini/answer/13594961). The switch for training on
+#   your chats is now under Settings > "Gemini History" („„Gemini“ istorija“; /13278892). Age: 13 "or the
+#   applicable age in your country" for a personal account (/13278668).
+# - 2026-12-28, walked as a newcomer: step 2's text names the Android phone too (its owner has a Google
+#   account), and its tip says what a learner sees who is signed in already (no Sign in key).
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
@@ -67,14 +76,14 @@ steps:
     open: {url: https://gemini.google.com, name: Gemini}
     sensitive: true
     text: |
-      Turite „Gmail“? Tinka ta pati „Google“ paskyra.
+      Turite „Gmail“ arba „Android“ telefoną? Tinka ta pati „Google“ paskyra.
     there: Ten spauskite **Prisijungti** ir pasirinkite savo „Google“ paskyrą.
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje, dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [Prisijungti]
-    tip: Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašoma slaptažodžio? Įrašykite tą patį kaip „Gmail“. Siūlomas mokamas planas? Jo nereikia.
+    tip: Mygtuko „Prisijungti“ nėra? Vadinasi, jau esate prisijungę. Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašoma slaptažodžio? Įrašykite tą patį kaip „Gmail“. Siūlomas mokamas planas? Jo nereikia.
   - title: Paklauskite „Gemini“
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}

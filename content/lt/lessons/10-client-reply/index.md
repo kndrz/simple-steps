@@ -29,6 +29,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   the Do block high); steps 2 and 3 draw pasting on a phone and on a computer side by side (paste-devices.svg).
 # - 2026-12-26, 320 px check: steps 2 and 3 are split by device. Phones get phone-paste.svg (the paste menu enlarged), computers
 #   paste-computer.svg (the computer half of paste-devices.svg, Ctrl and V ringed).
+# - 2026-12-28, after a walk as a newcomer: the short version asks for „Parašyk mandagų, trumpą atsakymą.“ and step 3
+#   did not, so its tip now has the sentence for the case AI answers something else.
 # Pictures: drawings of ChatGPT in a phone's browser beside a computer's (public/media/shared/chatgpt/), shared by
 #   every language.
 short:
@@ -101,7 +103,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI atsakė ne tai? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
@@ -115,7 +117,7 @@ steps:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Pelės žymeklis – teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI atsakė ne tai? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 681
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6b691cd04af3", practice: "643619b354ba"}
+translatedFrom: {lang: lt, source: "dfb095781ecc", practice: "7187ea377319"}
 title: Want to send condolences but can't find the words? AI suggests a start
 summary: Tell AI who the message is for and why. It suggests a few simple sentences, and you add your own memory.
 minutes: 3
@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: condolences to a colleague'
     kind: read
-    text: We made up this chat; the AI may answer differently. You don't know that everyone loved her father. The AI added that itself; delete sentences like that.
+    text: You don't know that everyone loved her father. The AI added that itself; delete sentences like that.
     example:
       app: An example we made up
       turns:
@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Add your own memory of the person and check the name.
+    tip: Under the answer, press the two sheets and paste the text into a message to that person. Add your own memory and check the name.
   - title: Now your own message
     kind: do
     only: [windows, mac, chromebook]
@@ -110,7 +110,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Add your own memory of the person and check the name.
+    tip: Under the answer, press the two sheets and paste the text into a message to that person. Add your own memory and check the name.
 ---
 A message of condolence doesn't need fine words; a few sincere sentences are enough. Your own memory of the person means more than any phrase.
 

@@ -27,6 +27,6 @@ check:
         right: true
         why: DI prisimena pokalbį ir iškart parašys paprastesnį variantą.
       - text: Visą sveikinimą parašau iš naujo.
-        why: Nereikia. Užtenka vieno žodžio tame pačiame pokalbyje.
+        why: Užtenka vieno žodžio tame pačiame pokalbyje.
       - text: Siunčiu, kaip yra. Tiks.
         why: Draugas pajus, kad tai ne jūsų žodžiai. Paprašykite paprastesnio.

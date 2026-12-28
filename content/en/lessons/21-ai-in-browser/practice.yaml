@@ -139,4 +139,4 @@ check:
       - text: I add an extension that blocks AI.
         why: No extension is needed, and many fake “AI” extensions exist. The switch is in the settings.
       - text: Nothing. It cannot be turned off.
-        why: 'It can. You do not have to use any of it: a switch in the settings turns it off.'
+        why: 'You do not have to use any of it: a switch in the settings turns it off.'

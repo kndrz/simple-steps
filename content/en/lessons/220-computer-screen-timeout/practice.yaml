@@ -5,7 +5,7 @@ check:
     answers:
       - text: I give the screen more time in settings.
         right: true
-        why: Yes. The screen waits longer, and it still goes dark when you step away.
+        why: The screen waits longer, and it still goes dark when you step away.
       - text: I press any key every minute.
         why: It works, but it's tiring. Change the setting once instead.
       - text: I restart the computer each time.
@@ -16,14 +16,14 @@ check:
         why: There's simply a separate time for when the computer runs on battery.
       - text: Only the time with the charger changed.
         right: true
-        why: Yes. Change the time for when the computer runs on battery too.
+        why: Change the time for when the computer runs on battery too.
       - text: The setting wasn't saved.
         why: It was saved, just for the other case. Change the second one too.
   - question: The screen now stays on longer. What do you do when you step away from the computer at work?
     answers:
       - text: I lock the computer.
         right: true
-        why: Yes. Then nobody else sees your emails.
+        why: Then nobody else sees your emails.
       - text: Nothing. The screen goes dark sooner or later.
         why: Until it does, someone could use the computer. Lock it.
       - text: I cover the screen with a sheet of paper.

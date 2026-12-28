@@ -25,6 +25,6 @@ check:
         right: true
         why: Tada jie rašys dar ir dar – iš šio ar kito numerio.
       - text: Operatorius už atsakymą nuskaičiuos pinigų.
-        why: Ne, bet sukčiai sužinos, kad numeris veikia.
+        why: Pinigų nenuskaičiuos, bet sukčiai sužinos, kad numeris veikia.
       - text: Rašyti nepažįstamiems nemandagu.
         why: Mandagumas čia niekuo dėtas – atsakymas parodo sukčiams, kad numeris veikia.

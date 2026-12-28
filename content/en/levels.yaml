@@ -8,12 +8,12 @@
 levels:
   - id: start
     title: First steps
-    summary: 'The very first things: this website, your device, and how to spot a scam.'
+    summary: 'Your first questions to AI and how far to trust it, this website, your device, and how to spot a scam.'
     canAlready: You can already switch your device on. That is enough.
     ladder: Complete beginner
   - id: everyday
     title: Everyday basics
-    summary: 'Email, passwords, Wi-Fi, logging in to your bank: what most days ask for.'
+    summary: 'Email, passwords, an AI account, Wi-Fi, logging in to your bank: what most days ask for.'
     canAlready: You can already open a website and type a few words.
     ladder: Your phone or computer is familiar
     questions:
@@ -21,7 +21,7 @@ levels:
       - Can you type a few words on your device, for example a name into a search box?
   - id: confident
     title: Confident steps
-    summary: Your first questions to AI and how far to trust it, removing unknown browser extensions and buying online.
+    summary: AI for everyday jobs and the other AI helpers, removing unknown browser extensions and buying online.
     canAlready: You can already read your email and log in to a website.
     ladder: Confident online, new to AI
     questions:

@@ -28,6 +28,6 @@ check:
         right: true
         why: You can only edit for 15 minutes. After that, say what has changed.
       - text: Yes, you can edit it all day.
-        why: No, only for 15 minutes after sending.
+        why: Only for 15 minutes after sending.
       - text: Yes, as long as nobody has read it yet.
         why: It doesn't matter whether it was read. After 15 minutes you can't edit it.

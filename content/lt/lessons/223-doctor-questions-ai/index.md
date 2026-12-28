@@ -54,13 +54,13 @@ short:
   - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.'
   - 'Parašykite: „Iš mano užrašų parašyk trumpą raštelį gydytojui ir 3 svarbiausius klausimus. Nespėk, kokia tai liga.“'
   - 'Po prašymu įrašykite, kas vargina, nuo kada ir kokius vaistus vartojate – be vardo, asmens kodo, gimimo datos ir adreso.'
-  - 'Tris klausimus perrašykite ant lapo. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenutraukite: tai sprendžia gydytojas.'
+  - 'Tris klausimus perrašykite ant lapo. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenustokite jų vartoti: tai sprendžia gydytojas.'
   - 'Staiga pasidarė bloga ar labai skauda? DI nerašykite, iškart skambinkite 112.'
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: užrašai virsta klausimais'
     kind: read
-    text: 'Iš kelių paprastų užrašų DI parašo raštelį gydytojui ir tris klausimus. Šį pavyzdį sugalvojome mes, DI gali atsakyti kitaip.'
+    text: 'Iš kelių paprastų užrašų DI parašo raštelį gydytojui ir tris klausimus.'
     warning: 'Staiga pasidarė bloga ar labai skauda? DI nerašykite, iškart skambinkite 112.'
     example:
       app: Mūsų sugalvotas pavyzdys
@@ -112,7 +112,7 @@ steps:
     text: |
       Raštelyje (1) turi likti dešinys kelis, trys savaitės ir rytinis vaistas. Po juo – trys klausimai (2).
 
-      DI gali suklysti. Ligą nustato ir vaistus skiria gydytojas. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenutraukite.
+      DI gali suklysti. Ligą nustato ir vaistus skiria gydytojas. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenustokite jų vartoti.
     image:
       src: media/shared/chatgpt/doctor-answer-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje atsakymas padidintas. 1 – apibrėžtas raštelis, 2 – po juo apibrėžtos trys eilutės su klaustukais.'
@@ -123,7 +123,7 @@ steps:
     text: |
       Raštelyje (1) turi likti dešinys kelis, trys savaitės ir rytinis vaistas. Po juo – trys klausimai (2).
 
-      DI gali suklysti. Ligą nustato ir vaistus skiria gydytojas. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenutraukite.
+      DI gali suklysti. Ligą nustato ir vaistus skiria gydytojas. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenustokite jų vartoti.
     image:
       src: media/shared/chatgpt/doctor-answer-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. 1 – apibrėžtas raštelis, 2 – po juo apibrėžtos trys eilutės su klaustukais.'
@@ -134,7 +134,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Apie sveikatą rašykite bendrai.
+      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Užtenka savijautos ir vaistų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite rodyklę.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
@@ -149,7 +149,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Apie sveikatą rašykite bendrai.
+      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Užtenka savijautos ir vaistų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite Enter.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.

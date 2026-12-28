@@ -7,12 +7,18 @@
 # sent this request with a real photo to ChatGPT, so the example answer is made up. The recipe is made up.
 # Next door: 08 (a photo to AI), 202 (copy a number from paper with the camera).
 # Pictures: lesson 08's ChatGPT drawings (media/shared/chatgpt/).
+# Checked again 2026-12-28 (OpenAI's help pages): "ChatGPT Image Inputs FAQ" (article 8400551), "On mobile web, you
+# can also attach photos before signing in", "Tap the + icon in the prompt area and select Add photos & files"
+# (signed in, the menu line may have another name: the tip); "File Uploads FAQ" (article 8555545), "Free users are
+# limited to 3 file uploads per day" (the tip about the limit, now in the Android step too).
+# 2026-12-28, a beginner's walk: the short version named the "Open chatgpt.com" key, but the lesson had no open:
+# line, so no key stood under the short version. The line is added. The short version now gives the request itself.
 id: 334-ai-handwriting
 status: published
 order: 603
 group: ai
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "3cfe1edea7c9", practice: "07a003c3eae9"}
+translatedFrom: {lang: lt, source: "14f9f09bd0ac", practice: "07a003c3eae9"}
 unverified: "nobody sent this request with a photo to ChatGPT: how AI types up the text hasn't been seen on a real screen"
 title: A handwritten recipe or list? AI types it up neatly
 summary: An old recipe, meeting notes or a list on paper? Take a photo, and AI types it up as text you can send or print.
@@ -27,13 +33,14 @@ platforms: [android, iphone]
 short:
   - Take a close photo of the page, in good light, with all the writing in it.
   - Press **Open chatgpt.com** below. There, press **+** and choose the photo.
-  - Paste the request and send it; AI types up the text.
+  - 'Write: “Type up this handwritten text and change nothing.” AI types up the text.'
   - Check the numbers, amounts and names; AI can get them wrong.
   - Don't send ID documents or bank papers.
+open: https://chatgpt.com
 steps:
   - title: 'Look: a recipe on a card'
     kind: read
-    text: A photo and one request, and you have text you can send or print.
+    text: A photo and one request, and you have text you can send or print. We made up this example.
     example:
       app: ChatGPT
       got:
@@ -61,6 +68,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1: the plus on the left of the text box; 2: the second line, with a picture, of the menu that opens above it.'
       marked: [+, Photos]
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. The menu looks different? Press the line that mentions photos.
   - title: Type up your own page
     kind: do
     only: [iphone]
@@ -72,8 +80,8 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1: the plus on the left of the text box; 2: the first line, with a picture, of the menu that opens above it.'
       marked: [+, Photo Library]
-    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in.
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. The menu looks different? Press the line that mentions photos.
 ---
 AI can usually read handwriting, but it may mix up numbers or rarer words. Compare amounts, dates and names with the page.
 
-You can copy the text you get and send it in a message or an email. To copy one number from paper without AI, see [“Copy a number from paper with your phone's camera”](lesson:202-copy-from-photo).
+To copy the text you get, press the sign with two sheets under the answer. Then paste it into a message or an email. To copy one number from paper without AI, see [“Copy a number from paper with your phone's camera”](lesson:202-copy-from-photo).

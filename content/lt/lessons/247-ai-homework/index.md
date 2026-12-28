@@ -4,7 +4,19 @@
 #   Prašymas „Neduok atsakymo, paaiškink po vieną žingsnį ir paklausk“ veikia bet kuriame pokalbių DI. Kaimynės: 05
 #   (pirmas klausimas DI), 28 (DI apie tai, kas ekrane), 244 (DI klausia po vieną klausimą).
 # Svarbiausia: DI gali suklysti skaičiuodamas, todėl atsakymą tikrina vadovėlis ar mokytojas. Vaiko vardo ir mokyklos DI nereikia.
-# Pavyzdys: 25 % nuolaida – 7 klasės procentai, atsakymas 60 eurų (DI jo neturi pasakyti).
+# Pavyzdys: 25 % nuolaida – 6 klasės procentai, atsakymas 60 eurų (DI jo neturi pasakyti).
+# Mokyklos faktai patikrinti 2026-12-28 (matematikos bendroji programa, įsakymas V-1269 su 2026-09-01 pakeitimais):
+# - trupmenos su skirtingais vardikliais – 5 klasė (28.1.2.2 p.); uždaviniai apie nuolaidas – 6 klasė (29.1.3 p.:
+#   „procento sąvoką taikyti, sprendžiant uždavinius apie pirkimą, pardavimą, nuolaidas“), todėl pavyzdyje – šeštokas,
+#   ne septintokas (https://emokykla.lt/upload/files/2026/08/31/bendrosios-programos-pakeitimu-gidas-matematika.pdf,
+#   https://smsm.lrv.lt/public/canonical/1787750995/7983/BP%20keitimai%202026.pdf);
+# - stačiakampio plotas – 4 klasė („apskaičiuoti … stačiakampio arba dviejų stačiakampių junginio plotą“,
+#   https://www.nsa.smm.lt/wp-content/uploads/2023/12/4-kl.-matematikos-NMPP-turinio-aspektai.pdf).
+# - „ChatGPT“ galima naudotis nuo 13 metų, iki 18 – su tėvų leidimu (https://openai.com/policies/eu-terms-of-use/,
+#   atnaujinta 2026-01-16): pamokoje rašo ir siunčia suaugęs žmogus, vaikas tik atsako.
+# - „ChatGPT“ turi mokymosi režimą („Study and learn“), bet tik prisijungus
+#   (https://openai.com/index/chatgpt-study-mode/, 2026-12-19 kopija); pamoka jo nemini, nes jos prašymas veikia ir
+#   be paskyros.
 # Paveikslėliai – esami „ChatGPT“ piešiniai (media/shared/chatgpt/), kaip 244 ir 245 pamokose.
 id: 247-ai-homework
 status: published
@@ -32,7 +44,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: trupmenos penktokui'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI nepasako atsakymo, o klausia, kad vaikas pagalvotų pats.
+    text: DI nepasako atsakymo, o klausia, kad vaikas pagalvotų pats.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -45,9 +57,9 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ paaiškins septintoko užduotį apie nuolaidą.
+      „ChatGPT“ paaiškins šeštoko užduotį apie nuolaidą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 7 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
+    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -58,9 +70,9 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ paaiškins septintoko užduotį apie nuolaidą.
+      „ChatGPT“ paaiškins šeštoko užduotį apie nuolaidą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 7 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
+    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -69,7 +81,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Perskaitykite DI klausimą kartu su vaiku. Jo atsakymą parašykite laukelyje (1) ir paspauskite rodyklę (2). DI pasakys, ar teisingai, ir užduos kitą klausimą.
+      Perskaitykite DI klausimą kartu su vaiku. Vaiko atsakymą parašykite laukelyje (1) ir paspauskite rodyklę (2). DI pasakys, ar teisingai, ir užduos kitą klausimą.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -78,7 +90,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Perskaitykite DI klausimą kartu su vaiku. Jo atsakymą parašykite laukelyje (1) ir paspauskite rodyklę (2). DI pasakys, ar teisingai, ir užduos kitą klausimą.
+      Perskaitykite DI klausimą kartu su vaiku. Vaiko atsakymą parašykite laukelyje (1) ir paspauskite rodyklę (2). DI pasakys, ar teisingai, ir užduos kitą klausimą.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

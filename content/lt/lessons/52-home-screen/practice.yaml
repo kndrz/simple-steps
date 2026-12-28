@@ -15,6 +15,6 @@ check:
         right: true
         why: Telefonas naują piktogramą deda į pirmą laisvą vietą, dažnai paskutiniame puslapyje.
       - text: Niekur – reikia įsidiegti programėlę iš parduotuvės.
-        why: Ne, piktograma atsiranda be parduotuvės. Ji tik atidaro svetainę.
+        why: Piktograma atsiranda be parduotuvės. Ji tik atidaro svetainę.
       - text: Naršyklės skirtukų sąraše.
         why: Ten – atidaryti puslapiai, ne piktogramos. Piktograma yra pradžios ekrane.
