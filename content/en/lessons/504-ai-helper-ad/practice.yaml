@@ -1,0 +1,30 @@
+# Check yourself for lesson 504 (docs/LESSONS.md): each question is a new situation. When translating: translate
+# the words, keep the order of answers and right:. No Try it screen: the learner writes to a real AI.
+check:
+  - question: 'AI''s ad says: “We''re looking for a young, energetic man.” What do you do?'
+    answers:
+      - text: I delete “young” and “man”.
+        right: true
+        why: Right. What matters is what the person can do, not their age or sex.
+      - text: I leave it; I'll find someone faster.
+        why: No. Such an ad is unfair, and in many countries it's forbidden.
+      - text: I delete the whole ad.
+        why: No need; deleting two words is enough.
+  - question: What's better kept from AI?
+    answers:
+      - text: What work is needed.
+        why: No. Without it AI doesn't know what to write.
+      - text: My phone number.
+        right: true
+        why: Right. You'll add it yourself once you've copied the ad.
+      - text: How much I'll pay.
+        why: No. The pay is the most important part of the ad.
+  - question: AI's ad says 15 an hour, but you offer 12. What do you do?
+    answers:
+      - text: I publish it and correct it when people call.
+        why: No. People who call will feel cheated.
+      - text: I write the ad again by hand.
+        why: No need; correcting the number is enough.
+      - text: I correct it to 12 before publishing.
+        right: true
+        why: Right. Otherwise people call expecting 15.
