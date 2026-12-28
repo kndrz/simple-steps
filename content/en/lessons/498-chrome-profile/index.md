@@ -15,7 +15,7 @@
 # Pictures: wordless drawings (media/shared/chromeprofile/).
 id: 498-chrome-profile
 status: published
-translatedFrom: {lang: lt, source: "6f3dbe4c7dcd", practice: "0c706c18bfa3"}
+translatedFrom: {lang: lt, source: "a7b41a189c11", practice: "0c706c18bfa3"}
 order: 767
 group: internet
 reviewed: 2026-12-28
@@ -28,9 +28,9 @@ teaches: [chrome-profile]
 skills: {chrome-profile: Make a separate Chrome profile for another person}
 platforms: [windows, mac]
 short:
-  - In Chrome, at the top right, click your profile picture, then “Add Chrome profile”.
+  - In Chrome, at the top right, click your profile picture, then **Add Chrome profile**.
   - The other person signs in with their Google Account, or carries on without one.
-  - Type a name, choose a colour and click “Done”.
+  - Type a name, choose a colour and click **Done**.
   - A separate window opens, with only that person's email, passwords and history.
 steps:
   - title: Add a profile
