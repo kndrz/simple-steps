@@ -629,7 +629,10 @@ function setUp(root: HTMLElement) {
     run = passTurn(run, hasVariant);
     const finished = !turnNow(run);
     // Done right to the end: the step's "Continue" may tick it (did-it.ts). Kept after "Practise again".
-    if (finished) root.dataset.tryFinished = '';
+    if (finished) {
+      root.dataset.tryFinished = '';
+      remember();
+    }
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
@@ -793,6 +796,9 @@ function setUp(root: HTMLElement) {
 
   restartKey.addEventListener('click', () => {
     run = startRun(data!.tasks.length);
+    // Practised again: Back no longer brings the end back.
+    const { [memory]: _done, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+    history.replaceState(rest, '');
     scenes.clear();
     ended = undefined;
     state = data!.states[0] ?? '';
@@ -816,6 +822,39 @@ function setUp(root: HTMLElement) {
   window.visualViewport?.addEventListener('resize', () => {
     if (document.activeElement === input && !form.hidden) reveal(typeAsk, form);
   });
+
+  /**
+   * Finished, then Next and Back: the practice shows its end again, not its first task with the
+   * mistake back in the field (live review 2026-12-28, finding 18). Kept in this page's own entry of
+   * the browser's history only, nothing stored: a new visit starts afresh.
+   */
+  const memory = `try:${[...document.querySelectorAll('[data-try]')].indexOf(root)}`;
+  function remember() {
+    const all = parts();
+    const end = keep();
+    const saved = {
+      state: end.state,
+      picked: end.picked,
+      typed: [...end.typed],
+      switches: [...end.switches].map(([p, on]) => [all.indexOf(p), on]),
+    };
+    history.replaceState({ ...(history.state ?? {}), [memory]: saved }, '');
+  }
+  const back = (history.state as Record<string, unknown> | null)?.[memory] as
+    | { state: string; picked?: string; typed: [string, string][]; switches: [number, string | undefined][] }
+    | undefined;
+  if (back) {
+    const all = parts();
+    while (turnNow(run)) run = passTurn(run, hasVariant);
+    ended = {
+      state: back.state,
+      picked: back.picked,
+      typed: new Map(back.typed),
+      switches: new Map(back.switches.flatMap(([i, on]) => (all[i] ? [[all[i]!, on]] : []))),
+    };
+    feedback.replaceChildren(...[clone('done')].filter((x): x is HTMLElement => Boolean(x)));
+    root.dataset.tryFinished = '';
+  }
 
   root.hidden = false;
   // The screen is there: its "this browser can't show the practice" line goes (base.css).
