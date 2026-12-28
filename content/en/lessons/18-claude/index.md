@@ -16,8 +16,7 @@
 #   then "Continue with Google", "Continue with Apple", an email field and "Continue with email". What
 #   follows Continue with Google (the account chooser, the phone number, Verify code) was not seen: nobody
 #   signed up.
-# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself could not be opened from the machine
-#   this was written on): "We require phone verification for all new users", a six-digit code by text
+# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself was not read live that day): "We require phone verification for all new users", a six-digit code by text
 #   message, "Verify code", the number cannot be changed once verified (articles/8287232, dated 2026-11-24);
 #   "Continue with Google", "Continue with Apple" (web and iPhone), "Continue with email" (a login link;
 #   articles/13189465); "only available to people over 18" (articles/15171100, dated 2026-11-20); the menus'
@@ -38,7 +37,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "b73542c89ad0", practice: "5f0df71fdcb7"}
+translatedFrom: {lang: lt, source: "c0a7ea7b09da", practice: "5f0df71fdcb7"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"

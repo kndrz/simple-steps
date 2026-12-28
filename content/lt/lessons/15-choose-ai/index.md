@@ -31,8 +31,7 @@
 #   https://privacy.claude.com/en/articles/12109829; Copilot Settings > Privacy > training on
 #   conversation activity, https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls;
 #   Gemini Settings & help > Activity > Keep Activity, https://support.google.com/gemini/answer/13278892.
-# - Read again 2026-12-28 on the makers' pages (the live sites could not be opened from the machine this was
-#   written on; help.openai.com neither):
+# - Read again 2026-12-28 on the makers' pages (the live sites and help.openai.com were not read that day):
 #   Gemini: "You can use some features in the Gemini web app" without signing in; saving the history and the
 #   rest need a Google Account; the Android app needs one (support.google.com/gemini/answer/13278668 and
 #   /13275745). So step 4 no longer says Gemini needs an account.

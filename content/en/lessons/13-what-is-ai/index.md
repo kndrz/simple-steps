@@ -30,8 +30,7 @@
 #   line (what you write goes to the company and is kept there: the sources above).
 # - 2026-12-28, walked as a newcomer who comes here straight after lesson 05 (copy, paste and the arrow are
 #   done there once): step 2's text now says what to do (ask, then check) before the question to copy; step 3
-#   and short line 4 name the card number too and say who keeps what you write (the app's maker). chatgpt.com
-#   itself could not be opened from the machine this was written on, so nothing was read live that day.
+#   and short line 4 name the card number too and say who keeps what you write (the app's maker). chatgpt.com itself was not read live that day.
 # Pictures: step 2 is lesson 12's paste Do block, split by device: ChatGPT's paste menu on a phone
 #   (public/media/shared/chatgpt/phone-paste.svg), Ctrl and V on a computer (paste-computer.svg).
 # Translating: potatoes are cooked everywhere, so every learner can judge the answer (the lt lesson uses its national
@@ -39,7 +38,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "b2c6112ce790", practice: "de32adf9adba"}
+translatedFrom: {lang: lt, source: "84ce46eeb008", practice: "de32adf9adba"}
 order: 13
 group: ai
 title: How far you can trust AI

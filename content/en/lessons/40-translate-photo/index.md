@@ -9,7 +9,7 @@
 #   is made up and names no brand. Translating: keep the label in a language your learners do not read (German
 #   here), and translate the question and the answer into yours.
 # - 2026-12-28, after a walk as a newcomer: step 3's tip says what to do at the daily limit (as lesson 6 does: without
-#   an account only a few pictures a day pass). help.openai.com does not load from here, so ChatGPT's button names
+#   an account only a few pictures a day pass). help.openai.com was not read that day, so ChatGPT's button names
 #   stay as read on 2026-12-24.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo

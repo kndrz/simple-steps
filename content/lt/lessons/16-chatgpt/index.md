@@ -33,8 +33,7 @@
 #   above) and what to do with no email at all; step 3 says what the square does (the words go into the box),
 #   and its tip what happened when AI starts to talk aloud (the key next to the microphone, „Pradėti pokalbį
 #   balsu“, read live 2026-12-24 above, was pressed).
-#   Not re-read that day: chatgpt.com could not be opened from the machine this was written on, and
-#   help.openai.com neither. Still not seen by anyone: what a new account is asked after Google's account
+#   Not re-read that day: chatgpt.com and help.openai.com. Still not seen by anyone: what a new account is asked after Google's account
 #   chooser (a name, a date of birth?), so the lesson does not name it. Free accounts: unlimited text chats
 #   since August 2026, training on by default, Settings > Data Controls > "Improve the model for everyone"
 #   (Engadget, 2026-08-12, https://engadget.com/2234173/chatgpt-free-features-2026, read 2026-12-28).

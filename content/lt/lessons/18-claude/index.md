@@ -17,8 +17,7 @@
 #   not press it), then "Continue with Google", "Continue with Apple", an email field and "Continue with
 #   email". What follows Continue with Google (the account chooser, the phone number, Verify code) was not
 #   seen: nobody signed up.
-# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself could not be opened from the machine
-#   this was written on): "We require phone verification for all new users", a six-digit code by text
+# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself was not read live that day): "We require phone verification for all new users", a six-digit code by text
 #   message, "Verify code", the number cannot be changed once verified (articles/8287232, dated 2026-11-24);
 #   "Continue with Google", "Continue with Apple" (web and iPhone), "Continue with email" (a login link;
 #   articles/13189465); "only available to people over 18" (articles/15171100, dated 2026-11-20); the menus'

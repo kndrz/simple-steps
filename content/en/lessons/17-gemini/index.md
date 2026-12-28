@@ -16,8 +16,7 @@
 #   checked there. Test question 2 holds either way: October and March both come up.
 # - Translating: ask the question once in your language, signed out, and show that answer shortened; a
 #   fork may ask about its own country and season.
-# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself could not be opened from the
-#   machine this was written on): "Sign in"; "You can use some features in the Gemini web
+# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself was not read live that day): "Sign in"; "You can use some features in the Gemini web
 #   app" without signing in, saving the history needs a Google Account; "The Gemini mobile app on an Android
 #   device" needs an account (support.google.com/gemini/answer/13278668 and /13275745).
 #   A subset of chats is read by human reviewers and kept up to three years, so "don't enter confidential
@@ -29,7 +28,7 @@
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
-translatedFrom: {lang: lt, source: "eb4ca587a00e", practice: "88ed0c726c50"}
+translatedFrom: {lang: lt, source: "7e971d232341", practice: "88ed0c726c50"}
 id: 17-gemini
 status: published
 unverified: "the first page, the sign-in key and a question signed out were read live (2026-12-24); what Google's account chooser shows after Sign in comes from Google's help pages; nobody signed in to write this lesson"

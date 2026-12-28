@@ -19,8 +19,7 @@
 #   in autumn (early October): https://www.vle.lt/straipsnis/cesnakai/ (via a search, 2026-12-24). Gemini
 #   said mid to late October and end of March to mid April: close, not the same, so the test teaches to
 #   check a date that matters.
-# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself could not be opened from the
-#   machine this was written on): "Sign in" / „Prisijungti“; "You can use some features in the Gemini web
+# - Read again 2026-12-28 on Google's help pages (gemini.google.com itself was not read live that day): "Sign in" / „Prisijungti“; "You can use some features in the Gemini web
 #   app" without signing in, saving the history needs a Google Account; "The Gemini mobile app on an Android
 #   device" needs an account (support.google.com/gemini/answer/13278668 and /13275745, also with ?hl=lt).
 #   A subset of chats is read by human reviewers and kept up to three years, so "don't enter confidential

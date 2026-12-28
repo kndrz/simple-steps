@@ -18,7 +18,7 @@
 #   (Google's account chooser, a password or a code, the chat) was not seen: nobody signed in. The wall
 #   may come from a data-centre address: on a home phone the chat may open at once (step 2 tip;
 #   capture/manual/ai-providers.md).
-# - Read again 2026-12-28 (copilot.com itself could not be opened from the machine this was written on):
+# - Read again 2026-12-28 (copilot.com itself was not read live that day):
 #   Microsoft's page on the Copilot experiences (support.microsoft.com, topic
 #   cfff4791-694a-4d90-9c9c-1eb3fb28e842, updated 2026-11-10) still says the free Copilot needs no sign-in and
 #   that a personal account adds chat history, longer chats and voice. Since August 2026 signed-out visitors
@@ -46,7 +46,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "881392c61e98", practice: "037b5873f7fc"}
+translatedFrom: {lang: lt, source: "f63b766bb722", practice: "037b5873f7fc"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"

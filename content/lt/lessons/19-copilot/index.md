@@ -18,7 +18,7 @@
 #   Apple". What follows (Google's account chooser, a password or a code, the chat) was not seen: nobody
 #   signed in. The wall may come from a data-centre address: on a home phone the chat may open at once
 #   (step 2 tip; capture/manual/ai-providers.md).
-# - Read again 2026-12-28 (copilot.com itself could not be opened from the machine this was written on):
+# - Read again 2026-12-28 (copilot.com itself was not read live that day):
 #   Microsoft's page on the Copilot experiences (support.microsoft.com, topic
 #   cfff4791-694a-4d90-9c9c-1eb3fb28e842, updated 2026-11-10) still says the free Copilot needs no sign-in and
 #   that a personal account adds chat history, longer chats and voice. Since August 2026 signed-out visitors
