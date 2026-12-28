@@ -49,3 +49,17 @@ describe('backend deployment files', () => {
     expect(env).toMatch(/^SMTP_HOST=smtp\.example\.org$/m);
   });
 });
+
+describe('the live-site check after a deploy', () => {
+  it('gives each lesson page several tries, so one CDN 5xx does not turn main red', () => {
+    type Step = { name?: string; run?: string };
+    const jobs = parse(readFileSync('.github/workflows/deploy.yml', 'utf8')).jobs as Record<string, { steps?: Step[] }>;
+    const step = Object.values(jobs)
+      .flatMap((j) => j.steps ?? [])
+      .find((s) => s.name === 'Compare the live catalog with the built one');
+    const run = step?.run ?? '';
+    // The per-page loop: the curl of a page sits inside a retry loop that stops at the first 200.
+    const pageLoop = run.slice(run.indexOf('while read -r path'));
+    expect(pageLoop).toMatch(/for try in [^;]*; do\s+code=\$\(curl [^\n]*\n\s+\[ "\$code" = "200" \] && break\n\s+sleep \d+/);
+  });
+});

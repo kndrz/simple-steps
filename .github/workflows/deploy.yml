@@ -169,8 +169,14 @@ jobs:
             exit 1
           fi
           bad=0
+          # Pages' CDN answers a 5xx now and then for a page it serves a moment later (main 2026-12-27:
+          # one 503 of 600 pages turned main red), so each page gets five tries before it counts as down.
           while read -r path; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}?deploy=${SOURCE_SHA::7}")
+            for try in 1 2 3 4 5; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "${origin}${path}?deploy=${SOURCE_SHA::7}-${try}" || true)
+              [ "$code" = "200" ] && break
+              sleep 6
+            done
             if [ "$code" != "200" ]; then echo "::error::${origin}${path} answers ${code}"; bad=1; fi
           done <<< "$built"
           [ "$bad" = 0 ] && echo "The live catalog lists the $(printf '%s\n' "$built" | wc -l) lessons of this build, each page answers: ${canonical}"
