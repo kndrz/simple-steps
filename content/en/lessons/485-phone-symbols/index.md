@@ -18,7 +18,7 @@ unverified: "nobody has seen the !#1 label on Samsung's symbols key; Samsung's h
 order: 754
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "82eabd01af44", practice: "5309461eac8c"}
+translatedFrom: {lang: lt, source: "82eabd01af44", practice: "84b6455de185"}
 title: Can't find numbers or signs on the phone keyboard? Press ?123
 summary: The phone keyboard shows only letters? Numbers and signs hide behind one key at the bottom left. Press ?123; the ABC key brings the letters back.
 minutes: 2

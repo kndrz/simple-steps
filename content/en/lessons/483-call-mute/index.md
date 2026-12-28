@@ -17,7 +17,7 @@ status: published
 order: 752
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "66f517a8c76a", practice: "b2829c2a1349"}
+translatedFrom: {lang: lt, source: "66f517a8c76a", practice: "a1a3bd35dbf6"}
 title: During a call, need to say something to someone next to you? Mute your microphone
 summary: On the phone and need to ask the person next to you something, or cough? Press the button with the crossed-out microphone; the other person won't hear you, but you'll still hear them. Press it again, and they hear you again.
 minutes: 2

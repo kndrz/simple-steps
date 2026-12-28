@@ -14,7 +14,7 @@ status: published
 order: 751
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "526d8d78d83b", practice: "61c9bfa82a08"}
+translatedFrom: {lang: lt, source: "526d8d78d83b", practice: "93b321796b2c"}
 title: Got a link to a document, but you need access? Ask for it
 summary: You open a link to a Google document, and the screen says you need access? The link works; the owner just hasn't shared the document with you yet. Request access and wait for an email.
 minutes: 2

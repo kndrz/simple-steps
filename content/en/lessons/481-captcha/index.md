@@ -14,7 +14,7 @@ status: published
 order: 750
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "fe99f227fb95", practice: "9da04df5b147"}
+translatedFrom: {lang: lt, source: "fe99f227fb95", practice: "cf8070d803e4"}
 title: Asked to prove you're not a robot? Tick the box
 summary: Filling in a form or buying a ticket, and the page asks you to prove you're not a robot? It's a normal check. Tick the box; if pictures appear, choose the ones it asks for.
 minutes: 2

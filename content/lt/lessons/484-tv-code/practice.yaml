@@ -4,26 +4,26 @@ check:
     answers:
       - text: Telefone atidarau adresą ir įrašau kodą.
         right: true
-        why: Teisingai. Tada pasirinkite savo paskyrą.
+        why: Tada pasirinkite savo paskyrą.
       - text: Kodą įrašau televizoriaus pulteliu.
-        why: Ne. Kodą reikia įrašyti telefone ar kompiuteryje.
+        why: Kodą reikia įrašyti telefone ar kompiuteryje.
       - text: Kodą nusiunčiu draugui.
-        why: Ne. Kodo niekam nesiųskite – televizorius prisijungtų prie draugo paskyros, ne prie jūsų.
+        why: Kodo niekam nesiųskite – televizorius prisijungtų prie draugo paskyros, ne prie jūsų.
   - question: Gavote žinutę su kodu ir prašymu įrašyti jį „YouTube“ puslapyje. Ką darote?
     answers:
       - text: Neįrašau.
         right: true
-        why: Teisingai. Įrašykite tik tą kodą, kurį rodo jūsų televizorius.
+        why: Įrašykite tik tą kodą, kurį rodo jūsų televizorius.
       - text: Įrašau – juk tai „YouTube“ puslapis.
-        why: Ne. Taip prie jūsų paskyros prisijungtų svetimas įrenginys.
+        why: Taip prie jūsų paskyros prisijungtų svetimas įrenginys.
       - text: Įrašau ir pasirenku savo paskyrą.
-        why: Ne. Taip atiduotumėte paskyrą svetimam įrenginiui.
+        why: Taip atiduotumėte paskyrą svetimam įrenginiui.
   - question: Kodą įrašėte, bet televizorius neprisijungia. Ką patikrinate?
     answers:
       - text: „Wi-Fi“ ryšį abiejuose įrenginiuose.
         right: true
-        why: Teisingai. Televizorius ir telefonas turi būti prijungti prie to paties „Wi-Fi“ tinklo.
+        why: Televizorius ir telefonas turi būti prijungti prie to paties „Wi-Fi“ tinklo.
       - text: Televizoriaus garso nustatymus.
-        why: Ne. Garsas prisijungimui nesvarbus.
+        why: Garsas prisijungimui nesvarbus.
       - text: Pultelio baterijas.
-        why: Ne. Pultelis čia nesvarbus – kodą įrašėte telefone.
+        why: Pultelis čia nesvarbus – kodą įrašėte telefone.

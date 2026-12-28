@@ -4,26 +4,26 @@ check:
     answers:
       - text: I open the address on my phone and type the code.
         right: true
-        why: Right. Then choose your account.
+        why: Then choose your account.
       - text: I type the code with the TV remote.
-        why: No. The code goes in on a phone or a computer.
+        why: The code goes in on a phone or a computer.
       - text: I send the code to a friend.
-        why: No. Never send the code; the TV would sign in to your friend's account, not yours.
+        why: Never send the code; the TV would sign in to your friend's account, not yours.
   - question: You get a message with a code, asking you to type it on a YouTube page. What do you do?
     answers:
       - text: I don't type it.
         right: true
-        why: Right. Only type the code your own TV shows.
+        why: Only type the code your own TV shows.
       - text: I type it; it's a YouTube page.
-        why: No. That would sign a stranger's device in to your account.
+        why: That would sign a stranger's device in to your account.
       - text: I type it and choose my account.
-        why: No. That would hand your account to a stranger's device.
+        why: That would hand your account to a stranger's device.
   - question: You typed the code, but the TV doesn't sign in. What do you check?
     answers:
       - text: The Wi-Fi on both devices.
         right: true
-        why: Right. The TV and the phone must be on the same Wi-Fi.
+        why: The TV and the phone must be on the same Wi-Fi.
       - text: The TV's sound settings.
-        why: No. The sound doesn't matter for signing in.
+        why: The sound doesn't matter for signing in.
       - text: The remote's batteries.
-        why: No. The remote doesn't matter here; you typed the code on the phone.
+        why: The remote doesn't matter here; you typed the code on the phone.

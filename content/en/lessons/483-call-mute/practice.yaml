@@ -4,26 +4,26 @@ check:
     answers:
       - text: The button with the crossed-out microphone.
         right: true
-        why: Right. They won't hear you until you press it again.
+        why: They won't hear you until you press it again.
       - text: The red button.
-        why: No. It ends the call.
+        why: It ends the call.
       - text: The volume button on the side.
-        why: No. It only makes the other person louder or quieter.
+        why: It only makes the other person louder or quieter.
   - question: You muted the microphone. Can you hear the other person?
     answers:
       - text: Yes, as before.
         right: true
-        why: Right. Only your voice is muted.
+        why: Only your voice is muted.
       - text: No, the call is paused.
-        why: No. The call goes on; only your microphone is muted.
+        why: The call goes on; only your microphone is muted.
       - text: No, the call has ended.
-        why: No. The call goes on; only the red button ends it.
+        why: The call goes on; only the red button ends it.
   - question: The other person says they can't hear you, though you're talking. What do you check?
     answers:
       - text: Whether the microphone is still muted.
         right: true
-        why: Right. Has the button with the crossed-out microphone changed colour? Press it again.
+        why: Has the button with the crossed-out microphone changed colour? Press it again.
       - text: Whether the speaker is on.
-        why: No. The speaker changes how loud you hear them, not how they hear you.
+        why: The speaker changes how loud you hear them, not how they hear you.
       - text: Whether the screen is bright enough.
-        why: No. The screen doesn't matter for the call.
+        why: The screen doesn't matter for the call.

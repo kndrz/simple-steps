@@ -4,26 +4,26 @@ check:
     answers:
       - text: I tick the box.
         right: true
-        why: Right. Often that's all it takes.
+        why: Often that's all it takes.
       - text: I close the page.
-        why: No. It's a normal check; without it, the form won't send.
+        why: It's a normal check; without it, the form won't send.
       - text: I call the company.
-        why: No. No need to call; just tick the box.
+        why: No need to call; just tick the box.
   - question: You chose the pictures, but new ones appeared. What does it mean?
     answers:
       - text: I need to choose again.
         right: true
-        why: Right. Sometimes the check repeats a few times.
+        why: Sometimes the check repeats a few times.
       - text: The website is broken.
-        why: No. The website works; just choose again.
+        why: The website works; just choose again.
       - text: I've been blocked for good.
-        why: No. Nobody blocked you; choose again.
+        why: Nobody blocked you; choose again.
   - question: A page tells you to press keys and paste some text, supposedly to prove you're not a robot. What do you do?
     answers:
       - text: I close the page.
         right: true
-        why: Right. A real check never asks for that; it's a scam.
+        why: A real check never asks for that; it's a scam.
       - text: I do as it says.
-        why: No. That would run the scammers' command.
+        why: That would run the scammers' command.
       - text: I ask a relative to do it.
-        why: No. Nobody should run a scammer's command.
+        why: Nobody should run a scammer's command.

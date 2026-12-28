@@ -4,26 +4,26 @@ check:
     answers:
       - text: The ?123 key.
         right: true
-        why: Right. The numbers appear.
+        why: The numbers appear.
       - text: The space bar.
-        why: No. It only separates words.
+        why: It only separates words.
       - text: The up arrow.
-        why: No. It types a capital letter.
+        why: It types a capital letter.
   - question: You've typed the numbers and need letters again. Which key do you press?
     answers:
       - text: ABC.
         right: true
-        why: Right. It brings the letters back.
+        why: It brings the letters back.
       - text: The arrow with a cross.
-        why: No. It deletes the last sign.
+        why: It deletes the last sign.
       - text: The key with a globe.
-        why: No. It switches the keyboard's language.
+        why: It switches the keyboard's language.
   - question: You can't find the % sign on the number keyboard. What do you do?
     answers:
       - text: I press the key above ABC.
         right: true
-        why: Right. More signs appear.
+        why: More signs appear.
       - text: I type the word “percent”.
         why: It works, but the sign is just one key away.
       - text: I restart the phone.
-        why: No. The phone works; the sign is just behind another key.
+        why: The phone works; the sign is just behind another key.
