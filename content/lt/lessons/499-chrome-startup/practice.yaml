@@ -5,11 +5,11 @@ check:
     answers:
       - text: Nustatymuose, skiltyje „Paleidžiant“.
         right: true
-        why: Teisingai. Ten pasirenkate, ką „Chrome“ atidaro paleidus.
+        why: Ten pasirenkate, ką „Chrome“ atidaro paleidus.
       - text: Toje loterijų svetainėje.
-        why: Ne. Svetainė jūsų naršyklės nustatymų nekeičia – tai daro programa.
+        why: Svetainė jūsų naršyklės nustatymų nekeičia – tai daro programa.
       - text: Kompiuterio garso nustatymuose.
-        why: Ne. Tai naršyklės nustatymas.
+        why: Tai naršyklės nustatymas.
   - question: Kurį pasirinkimą pažymite, kad paleidus atsidarytų tik naujas skirtukas?
     image:
       src: media/shared/chromestart/specific-page.svg
@@ -19,7 +19,7 @@ check:
         why: Būtent taip ir atsidaro keistas puslapis. Rinkitės pirmąjį.
       - text: „Atidaryti naujo skirtuko puslapį“.
         right: true
-        why: Teisingai. Paleidus atsidarys tik naujas skirtukas.
+        why: Paleidus atsidarys tik naujas skirtukas.
       - text: Jokio – puslapį kaskart uždarysiu.
         why: Puslapis grįš kas rytą. Geriau pažymėkite pirmąjį.
   - question: Pakeitėte nustatymą, bet po juo parašyta, kad jį valdo plėtinys. Ką darote?
@@ -28,6 +28,6 @@ check:
         why: Nepraeis. Kol plėtinys yra, puslapis grįš.
       - text: Pašalinu tą plėtinį.
         right: true
-        why: Teisingai. Tada pakeistas nustatymas išliks.
+        why: Tada pakeistas nustatymas išliks.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Nepadės. Plėtinys liks ir vėl pakeis nustatymą.

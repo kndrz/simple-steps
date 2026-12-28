@@ -15,7 +15,7 @@
 # Pictures: wordless drawings (media/shared/chromeprofile/).
 id: 498-chrome-profile
 status: published
-translatedFrom: {lang: lt, source: "725a156517bf", practice: "779b4fb9ddc7"}
+translatedFrom: {lang: lt, source: "d124cbd2bacd", practice: "8e595fbd8f7f"}
 order: 767
 group: internet
 reviewed: 2026-12-28

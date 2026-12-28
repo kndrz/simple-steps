@@ -21,7 +21,7 @@ check:
         why: Prisegta programėlė vaiko neišleis. Atsegti galite tik jūs.
   - question: „iPhone“ telefone įjungėte ribotąją prieigą. Kaip ją pradėti, kai programėlė jau atidaryta?
     answers:
-      - text: Tris kartus spusteliu šoninį mygtuką ir paspaudžiu „Pradėti“.
+      - text: Tris kartus paspaudžiu šoninį mygtuką, tada „Pradėti“.
         right: true
         why: Taip pradedama ribotoji prieiga. Baigsite lygiai taip – trimis spustelėjimais ir kodu.
       - text: Laikau nuspaustą šoninį mygtuką, kol telefonas išsijungs.

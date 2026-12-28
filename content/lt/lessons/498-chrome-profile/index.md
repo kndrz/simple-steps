@@ -45,7 +45,7 @@ steps:
   - title: Prisijunkite
     kind: do
     away: true
-    text: Atsidarys naujas langas. Tegul kitas žmogus spusteli **Prisijungti** (1) ir prisijungia savo „Google“ paskyra. Paskyros neturi? Spustelėkite mygtuką šalia (2).
+    text: Atsidarys naujas langas. Tegul kitas žmogus spusteli **Prisijungti** (1) ir prisijungia savo „Google“ paskyra. Žmogus paskyros neturi? Spustelėkite mygtuką šalia (2).
     image:
       src: media/shared/chromeprofile/signin.svg
       alt: 'Kompiuteryje – naujo profilio langas. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas. 2 – šalia jo apibrėžtas baltas mygtukas.'

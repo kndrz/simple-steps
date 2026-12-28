@@ -7,7 +7,7 @@ check:
         why: Ilgai, ir lengva pamiršti atsijungti. Su profiliu to nereikia.
       - text: Sukuriu jam atskirą „Chrome“ profilį.
         right: true
-        why: Teisingai. Jo paštas ir slaptažodžiai liks jo lange.
+        why: Jo paštas ir slaptažodžiai liks jo lange.
       - text: Perku antrą kompiuterį.
         why: Nebūtina. Užtenka atskiro profilio.
   - question: Ką spustelite, kad pridėtumėte profilį?
@@ -30,4 +30,4 @@ check:
         why: Jo slaptažodis gali likti išsaugotas jūsų „Chrome“.
       - text: Atidaryti inkognito langą.
         right: true
-        why: Teisingai. Uždarius langą, jo prisijungimas dings.
+        why: Uždarius langą, jo prisijungimas dings.

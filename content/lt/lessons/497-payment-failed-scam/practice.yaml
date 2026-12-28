@@ -4,10 +4,10 @@ check:
   - question: 'Gaunate el. laišką: „Muzikos prenumerata sustabdyta, mokėjimas nepavyko“ su mygtuku „Atnaujinti“. Ką darote?'
     answers:
       - text: Spaudžiu mygtuką – muzikos klausau kasdien.
-        why: Ne. Mygtukas gali vesti į netikrą puslapį.
+        why: Mygtukas gali vesti į netikrą puslapį.
       - text: Atidarau muzikos programėlę ir patikrinu paskyrą.
         right: true
-        why: Teisingai. Tikrą mokėjimo būseną matysite ten.
+        why: Tikrą mokėjimo būseną matysite ten.
       - text: Atsakau į laišką ir klausiu, kas nutiko.
         why: Nereikia. Atsakymas parodo sukčiams, kad adresas tikras.
   - question: Programėlėje matote, kad prenumerata galioja. Ką darote su žinute?
@@ -17,17 +17,17 @@ check:
     answers:
       - text: Ištrinu ją.
         right: true
-        why: Teisingai. Žinutė buvo netikra.
+        why: Žinutė buvo netikra.
       - text: Vis tiek spaudžiu nuorodą ir įrašau kortelės duomenis.
-        why: Ne. Puslapis netikras, o paslauga ir taip veikia.
+        why: Puslapis netikras, o paslauga ir taip veikia.
       - text: Atšaukiu prenumeratą, kad būtų ramiau.
         why: Nebūtina. Paslauga veikia, o žinutė – sukčių.
   - question: Puslapyje įrašėte kortelės numerį, o bankas atsiuntė kodą mokėjimui patvirtinti. Ką darote?
     answers:
       - text: Įrašau kodą – to prašo puslapis.
-        why: Ne. Kodu patvirtintumėte sukčių mokėjimą.
+        why: Kodu patvirtintumėte sukčių mokėjimą.
       - text: Kodo neįrašau ir skambinu bankui.
         right: true
-        why: Teisingai. Paprašykite užblokuoti kortelę.
+        why: Paprašykite užblokuoti kortelę.
       - text: Laukiu – gal nieko neatsitiks.
-        why: Ne. Kortelės duomenys jau pas sukčius. Skambinkite bankui.
+        why: Kortelės duomenys jau pas sukčius. Skambinkite bankui.

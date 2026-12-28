@@ -59,6 +59,6 @@ steps:
       src: media/shared/pageqr/done.svg
       alt: 'Telefone atidarytas tas pats receptas (1). Šalia – nešiojamasis kompiuteris, 2 – lango su kodu kampe apibrėžtas kryželis.'
 ---
-Spustelėti dešiniuoju mygtuku nepatogu? Viršuje dešinėje spustelėkite tris taškus, tada **Perdavimas, išsaugojimas ir bendrinimas** ir **Sukurti QR kodą**.
+Spustelėti dešiniuoju pelės mygtuku nepatogu? Viršuje dešinėje spustelėkite tris taškus, tada **Perdavimas, išsaugojimas ir bendrinimas** ir **Sukurti QR kodą**.
 
 Telefonas kodo neperskaito? Daugiau patarimų – [QR kodo pamokoje](lesson:44-scan-qr).

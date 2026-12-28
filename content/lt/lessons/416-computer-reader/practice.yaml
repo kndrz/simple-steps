@@ -28,6 +28,6 @@ check:
         right: true
         why: Tie patys klavišai skaitytuvą ir įjungia. Spauskite juos tik tada, kai kompiuteris kalba.
       - text: Taip – tada jis nebeįsijungs.
-        why: Ne – paspaudus šiuos klavišus jis kaip tik įsijungs.
+        why: Paspaudus šiuos klavišus, jis kaip tik įsijungs.
       - text: Taip – šitaip patikrinsite garsą.
         why: Garso taip nepatikrinsite – tik įjungsite skaitytuvą.

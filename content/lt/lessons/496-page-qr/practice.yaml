@@ -17,7 +17,7 @@ check:
     answers:
       - text: Kodas perduoda tik adresą, ne prisijungimą.
         right: true
-        why: Teisingai. Telefone prisijunkite patys.
+        why: Telefone prisijunkite patys.
       - text: Kodas sugedo, reikia sukurti naują.
         why: Kodas veikia. Jis perduoda tik adresą.
       - text: Telefone šis el. paštas neveikia.

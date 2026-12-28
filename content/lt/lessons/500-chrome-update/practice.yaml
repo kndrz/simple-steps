@@ -8,7 +8,7 @@ check:
     answers:
       - text: Spusteliu jį ir paleidžiu „Chrome“ iš naujo.
         right: true
-        why: Teisingai. Naujinys įsidiegs, o skirtukai atsidarys vėl.
+        why: Naujinys įsidiegs, o skirtukai atsidarys vėl.
       - text: Nekreipiu dėmesio – naršyklė ir taip veikia.
         why: Veikia, bet be naujausių saugumo pataisų.
       - text: Ištrinu „Chrome“ ir įdiegiu iš naujo.
@@ -16,18 +16,18 @@ check:
   - question: Naujienų svetainėje iššoko langas „Jūsų naršyklė pasenusi“ su mygtuku „Atsisiųsti“. Ką darote?
     answers:
       - text: Atsisiunčiu – naršyklę juk reikia atnaujinti.
-        why: Ne. Taip platinami virusai. „Chrome“ atsinaujina pati.
+        why: Taip platinami virusai. „Chrome“ atsinaujina pati.
       - text: Uždarau langą ir nieko nesisiunčiu.
         right: true
-        why: Teisingai. Tikras naujinys – tik mygtukas šalia trijų taškų.
+        why: Tikras naujinys – tik mygtukas šalia trijų taškų.
       - text: Spaudžiu „Atsisiųsti“, bet failo neatidarau.
-        why: Ne. Nieko nesisiųskite – „Chrome“ naujinių iš svetainių neprašo.
+        why: Nieko nesisiųskite – „Chrome“ naujinių iš svetainių neprašo.
   - question: Spustelėjote „Paleisti iš naujo, kad būtų atnaujinta“. Kas nutiks atidarytiems skirtukams?
     answers:
       - text: Jie dings visam laikui.
-        why: Ne. „Chrome“ juos atidarys vėl.
+        why: „Chrome“ juos atidarys vėl.
       - text: Jie netrukus atsidarys vėl.
         right: true
-        why: Teisingai. Neatsidarys tik inkognito langai.
+        why: Neatsidarys tik inkognito langai.
       - text: Jie atsidarys kitame kompiuteryje.
-        why: Ne. Jie atsidarys čia pat.
+        why: Jie atsidarys čia pat.

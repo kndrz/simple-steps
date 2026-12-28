@@ -15,7 +15,7 @@
 # Next door: 90 (subscriptions), 376 (the sender's address), 195 (a parcel text), 12 (is it a scam).
 id: 497-payment-failed-scam
 status: published
-translatedFrom: {lang: lt, source: "3847b0c83e6c", practice: "e1c1bf8d36f8"}
+translatedFrom: {lang: lt, source: "3847b0c83e6c", practice: "9a5569f709b7"}
 order: 766
 group: safe
 reviewed: 2026-12-28

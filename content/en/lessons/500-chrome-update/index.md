@@ -18,7 +18,7 @@
 # Pictures: wordless drawings (media/shared/chromeupdate/).
 id: 500-chrome-update
 status: published
-translatedFrom: {lang: lt, source: "55683e1eca2d", practice: "5f33ff4d58ed"}
+translatedFrom: {lang: lt, source: "55683e1eca2d", practice: "25c698d683c7"}
 order: 769
 group: internet
 reviewed: 2026-12-28

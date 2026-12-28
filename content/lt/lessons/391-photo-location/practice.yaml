@@ -28,6 +28,6 @@ check:
         right: true
         why: Jungiklis galioja tik naujoms nuotraukoms.
       - text: Jos bus ištrintos.
-        why: Ne – nuotraukos lieka, jungiklis veikia tik naujas.
+        why: Nuotraukos lieka, jungiklis veikia tik naujas.
       - text: Iš jų vieta dings.
-        why: Ne – vietos neturės tik naujos nuotraukos.
+        why: Vietos neturės tik naujos nuotraukos.

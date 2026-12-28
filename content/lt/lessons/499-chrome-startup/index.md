@@ -36,7 +36,7 @@ steps:
     text: Paleidžiate „Chrome“, ir kaskart atsidaro nepažįstama svetainė su reklamomis. Ką darote?
     compare:
       - text: Kaskart ją uždarau ir dirbu toliau
-        why: Ji grįš rytoj. Tai nepageidaujamos programos darbas, o ne jūsų.
+        why: Ji grįš rytoj. Ją atidaro nepageidaujama programa, todėl uždaryti neužtenka.
         good: false
       - text: Pakeičiu, ką „Chrome“ atidaro paleidus
         why: Tinka. Užtruks minutę, ir svetainė nebegrįš.

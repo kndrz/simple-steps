@@ -20,7 +20,7 @@ check:
         why: Taip pažymėsite tik tuos failus, kurių reikia.
       - text: Dukart spusteliu kiekvieną failą.
         why: Taip failai atsidarys, o ne pasižymės.
-      - text: Spusteliu kiekvieną dešiniuoju mygtuku.
+      - text: Spusteliu kiekvieną dešiniuoju pelės mygtuku.
         why: Taip atsiras meniu, bet failai nepasižymės. Laikykite Ctrl.
   - question: Draugas gavo jūsų ZIP failą. Ką jis turi padaryti?
     answers:
