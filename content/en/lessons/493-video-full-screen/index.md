@@ -40,7 +40,7 @@ steps:
     image:
       src: media/shared/fullvid/small.svg
       alt: 'On the left, an upright phone; 1: a small video at the top, outlined, with a list under it. An arrow to the right; 2: a phone on its side, the picture filling the screen, outlined.'
-  - title: Press the four-corners sign
+  - title: Press the sign with four corners
     kind: do
     away: true
     text: Open a video on YouTube. Press the picture once, then the four-corners sign at the bottom right (1).
