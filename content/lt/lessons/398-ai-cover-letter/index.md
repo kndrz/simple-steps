@@ -77,20 +77,20 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laiškas per ilgas ar per daug pagyrų? Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, be pagyrų.“ Paspauskite rodyklę (2).
+      Laiškas per ilgas ar jame per daug pagyrų? Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, be pagyrų.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite laišką išsaugoti? Nukopijuokite jį į telefono užrašus.
+    tip: Norite laišką išsaugoti? Po atsakymu spauskite du lapelius ir įklijuokite jį į telefono užrašus.
   - title: Paprašykite pataisyti
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laiškas per ilgas ar per daug pagyrų? Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, be pagyrų.“ Paspauskite rodyklę (2).
+      Laiškas per ilgas ar jame per daug pagyrų? Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, be pagyrų.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Laišką nukopijuokite į el. laišką ar dokumentą ir ten jį pataisykite.
+    tip: Po atsakymu spauskite du lapelius, įklijuokite laišką į el. laišką ar dokumentą ir ten jį pataisykite.
   - title: Dabar – jūsų laiškas
     kind: do
     only: [android, iphone]
