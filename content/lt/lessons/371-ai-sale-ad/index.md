@@ -6,6 +6,10 @@
 # Faktai: DI gali prisigalvoti smulkmenų (13 pamoka), todėl prašymas sako „nieko nepridėk“, o tekstas ragina tikrinti.
 #   Šių prašymų „ChatGPT“ niekas nesiuntė – atsakymas gali būti kitoks nei 1 žingsnio pavyzdys.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/), su 280 pamokos alt.
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus);
+#   po atsakymu pirmas ženklas – „Kopijuoti atsakymą“ (du lapeliai) – 07 pamokos antraštė (perskaityta gyvai 2026-12-24).
+# 2026-12-28, perėjus pamoką iš eilės: 1 žingsnis nebekartoja pavyzdžio užrašo; 4 žingsnio patarimas sako, kaip
+#   skelbimą perkelti į skelbimų svetainę; nuorodoje po žingsnių nebėra kabučių kabutėse.
 id: 371-ai-sale-ad
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį skelbimą DI parašo"
@@ -31,7 +35,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: skelbimas apie dviratį'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Atkreipkite dėmesį, kad DI parašė „puikios būklės“, nors ant rėmo yra įbrėžimų. Tokius žodžius išbraukite.
+    text: DI pats pridėjo „puikios būklės“, nors ant rėmo yra įbrėžimų. Tokius žodžius išbraukite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -92,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko daiktas neturi – išbraukite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite skelbimą skelbimų svetainėje. Ten jį perskaitykite. Ko daiktas neturi – išbraukite.
   - title: Dabar – jūsų daiktas
     kind: do
     only: [windows, mac, chromebook]
@@ -104,6 +108,6 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Prieš įkeldami skelbimą, perskaitykite jį. Ko daiktas neturi – išbraukite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite skelbimą skelbimų svetainėje. Ten jį perskaitykite. Ko daiktas neturi – išbraukite.
 ---
-Skelbime palikite tik tiesą – pirkėjas vis tiek pamatys daiktą. Pirkėjas siunčia nuorodą „pinigams gauti“? Tai apgaulė, kaip rodo pamoka [„Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė“](lesson:162-selling-scam).
+Skelbime palikite tik tiesą – pirkėjas vis tiek pamatys daiktą. Pirkėjas siunčia nuorodą „pinigams gauti“? Tai apgaulė, kaip rodo pamoka [Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė](lesson:162-selling-scam).
