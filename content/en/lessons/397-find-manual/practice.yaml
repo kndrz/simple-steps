@@ -1,0 +1,29 @@
+# Check questions for lesson 397 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You're looking for your fridge's manual. Where will you usually find its model?
+    answers:
+      - text: On the electricity bill.
+        why: No. The bill doesn't list appliance models.
+      - text: On a sticker on the fridge.
+        right: true
+        why: Right. The sticker is inside, on a side wall or at the back.
+      - text: In the shop's advert.
+        why: No. The advert may show a different model.
+  - question: A site offers the manual, but first asks you to install a program. What do you do?
+    answers:
+      - text: Install it; there's no other way.
+        why: No. A program like that may be harmful.
+      - text: Type in my card details.
+        why: No. Makers give their manuals away for free.
+      - text: Close the site.
+        right: true
+        why: Right. You don't need a program to read a manual.
+  - question: You found the manual, but it's only in a language you don't know. What do you do?
+    answers:
+      - text: Translate it with Google Translate.
+        right: true
+        why: Right. It translates the whole file.
+      - text: Guess what the buttons mean.
+        why: Risky. You might break something.
+      - text: Buy a new appliance.
+        why: Too expensive. The manual can be translated.
