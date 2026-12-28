@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 454 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Žymeklis nuolat nušoka pro mygtuką, kurį norite spustelėti. Ką darote su slankikliu?
+    answers:
+      - text: Patempiu jį kairėn.
+        right: true
+        why: Kairėn – lėčiau. Žymeklis judės ramiau ir lengviau pataikysite.
+      - text: Patempiu jį dešinėn.
+        why: Dešinėn – greičiau. Žymeklis lėktų dar labiau.
+      - text: Nieko – kalta pelė.
+        why: Pelė tvarkinga, tiesiog nustatytas per didelis greitis.
+  - question: „Windows“ kompiuteryje atidarėte „Parametrai“. Kur rasite pelės greitį?
+    image:
+      src: media/shared/pointerspeed/windows.svg
+      alt: 'Parametrų langas. 1 – kairėje apibrėžta antra sąrašo eilutė. 2 – dešinėje apibrėžta eilutė su slankikliu.'
+    answers:
+      - text: „Bluetooth ir įrenginiai“ › „Pelė“.
+        right: true
+        why: Ten yra pelės greičio slankiklis.
+      - text: „Sistema“ › „Ekranas“.
+        why: Ten keičiamas ekrano šviesumas ir dydis, ne pelė.
+      - text: „Programos“ › „Numatytosios programos“.
+        why: Ten pasirenkama, kuri programa ką atidaro.
+  - question: Patempėte slankiklį, bet žymeklis vis dar kiek per lėtas. Ką darote?
+    answers:
+      - text: Patempiu slankiklį dar kiek dešinėn.
+        right: true
+        why: Pakeitimas išsisaugo pats – bandykite, kol bus patogu.
+      - text: Paleidžiu kompiuterį iš naujo.
+        why: Nereikia – pakeitimas veikia iš karto.
+      - text: Išjungiu ir vėl įjungiu pelę.
+        why: Pelė niekuo dėta – tiesiog patempkite slankiklį dar kiek.

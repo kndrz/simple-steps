@@ -1,0 +1,33 @@
+# Check yourself for lesson 454 (docs/LESSONS.md): each question is a new situation.
+# When translating: translate the words, keep the order of answers and right:.
+check:
+  - question: The pointer keeps skipping past the button you want to click. What do you do with the slider?
+    answers:
+      - text: Drag it to the left.
+        right: true
+        why: Left is slower. The pointer moves more calmly, and you'll hit the button more easily.
+      - text: Drag it to the right.
+        why: Right is faster. The pointer would fly even more.
+      - text: Nothing, the mouse is to blame.
+        why: The mouse is fine. The speed is just set too high.
+  - question: On a Windows computer, you opened “Settings”. Where do you find the mouse speed?
+    image:
+      src: media/shared/pointerspeed/windows.svg
+      alt: 'The Settings window. 1: the second line of the list on the left is circled. 2: on the right, a line with a slider is circled.'
+    answers:
+      - text: “Bluetooth & devices” › “Mouse”.
+        right: true
+        why: The mouse speed slider is there.
+      - text: “System” › “Display”.
+        why: That's where you change the screen's brightness and size, not the mouse.
+      - text: “Apps” › “Default apps”.
+        why: That's where you choose which app opens what.
+  - question: You dragged the slider, but the pointer is still a little too slow. What do you do?
+    answers:
+      - text: Drag the slider a little more to the right.
+        right: true
+        why: The change saves by itself. Try until it feels right.
+      - text: Restart the computer.
+        why: No need. The change works at once.
+      - text: Turn the mouse off and on again.
+        why: The mouse isn't to blame. Just drag the slider a little more.
