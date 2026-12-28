@@ -48,7 +48,7 @@ reviewed: 2026-12-24
 short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti galima nemokamai.
   - Prisijungti tinka „Google“ arba „Microsoft“ paskyra. Mokamo plano nereikia.
-  - DI kartais prideda nuo savęs. Ką jis parašė, perskaitykite prieš siųsdami kitiems.
+  - DI kartais ko nors prideda pats. Ką jis parašė, perskaitykite prieš siųsdami kitiems.
   - 'Išbandykite: žemiau paspauskite **Atidaryti copilot.com**.'
 open: https://copilot.com
 explain:
@@ -100,7 +100,7 @@ steps:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa.'
+    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo pats, palikite tik tada, jei tai tiesa.'
   - title: Dabar – jūsų skelbimas
     kind: do
     text: |

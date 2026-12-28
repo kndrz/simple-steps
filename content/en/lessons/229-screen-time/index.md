@@ -17,7 +17,7 @@ status: published
 order: 498
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "8e1e1f904366", practice: "525fd84492eb"}
+translatedFrom: {lang: lt, source: "8eb6b22c38a6", practice: "525fd84492eb"}
 unverified: "Nobody has checked the line names and charts on a real phone"
 title: See how much time you spend on your phone
 summary: Wondering where the hours go? The phone counts by itself. See how long you used it today, and which apps took the time.

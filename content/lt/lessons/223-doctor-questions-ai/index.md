@@ -89,7 +89,7 @@ steps:
       Mano užrašai: „Lipant laiptais skauda dešinį kelį, jau tris savaites. Pailsėjus palengvėja. Kas rytą geriu vaistą nuo kraujospūdžio. Vasarą keliausiu, daug vaikščiosiu.“
     image:
       src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: 'Meniu neatsirado? Paspauskite laukelį vieną kartą, tada vėl palaikykite pirštą. Prašoma prisijungti? Užteks nemokamos paskyros.'
   - title: 'Išbandykite mūsų pavyzdį'
@@ -104,7 +104,7 @@ steps:
       Mano užrašai: „Lipant laiptais skauda dešinį kelį, jau tris savaites. Pailsėjus palengvėja. Kas rytą geriu vaistą nuo kraujospūdžio. Vasarą keliausiu, daug vaikščiosiu.“
     image:
       src: media/shared/chatgpt/type.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: 'Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašoma prisijungti? Užteks nemokamos paskyros.'
   - title: 'Palyginkite su užrašais'
     kind: do
@@ -126,7 +126,7 @@ steps:
       DI gali suklysti. Ligą nustato ir vaistus skiria gydytojas. Vien todėl, kad taip parašė DI, vaistų nekeiskite ir nenutraukite.
     image:
       src: media/shared/chatgpt/doctor-answer-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. 1 – apibrėžtas raštelis, 2 – po juo apibrėžtos trys eilutės su klaustukais.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. 1 – apibrėžtas raštelis, 2 – po juo apibrėžtos trys eilutės su klaustukais.'
     tip: 'Raštelyje atsirado tai, ko užrašuose nebuvo? Tame pačiame pokalbyje parašykite „Remkis tik mano užrašais“. Per ilgas? Parašykite „Trumpiau“.'
   - title: 'Dabar – jūsų užrašai'
     kind: do
@@ -154,7 +154,7 @@ steps:
       Mano užrašai (kas vargina, nuo kada, kokius vaistus vartoju):
     image:
       src: media/shared/chatgpt/doctor-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtos trys jūsų parašytos eilutės.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtos trys jūsų parašytos eilutės.'
     tip: 'Pavyzdžiui: „Dvi savaites prastai miegu, vaistų nevartoju.“ Vizito neplanuojate? Praleiskite šį žingsnį.'
   - title: 'Tris klausimus užsirašykite'
     kind: do
@@ -176,7 +176,7 @@ steps:
       Perrašykite ir raštelį. Jei jame kas nors ne taip, pataisykite. Per vizitą pradėkite nuo svarbiausio klausimo.
     image:
       src: media/shared/chatgpt/doctor-paper-computer.svg
-      alt: '„ChatGPT“ puslapis kompiuteryje, adreso juostoje – chatgpt.com. Priekyje – popieriaus lapas ir rašiklis. Lape apibrėžti trys sunumeruoti klausimai.'
+      alt: '„ChatGPT“ puslapis kompiuteryje, adreso eilutėje – chatgpt.com. Priekyje – popieriaus lapas ir rašiklis. Lape apibrėžti trys sunumeruoti klausimai.'
     tip: 'Vaistų pavadinimus perrašykite nuo pakuočių, o ne iš DI atsakymo. Įrašykite ir vitaminus bei papildus: gydytojui svarbu žinoti ir juos.'
 ---
 Raštelis ir trys klausimai užrašyti, todėl per vizitą nereikės visko laikyti galvoje. DI padeda pasiruošti, o atsako gydytojas.

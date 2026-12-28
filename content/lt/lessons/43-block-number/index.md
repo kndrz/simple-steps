@@ -85,7 +85,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna ir siūlys atblokuoti.
+      Telefonas paklaus dar kartą. Paspauskite raudoną užrašą **Blokuoti adresatą** (1). Apačioje raudona eilutė taps mėlyna, joje bus siūloma atblokuoti.
 
       Užblokavote ne tą numerį? Paspauskite tą mėlyną eilutę – numeris bus atblokuotas.
     image:

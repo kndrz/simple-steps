@@ -92,7 +92,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Paspauskite **Pradėti** (1). Laikykite telefoną prieš veidą. Lėtai sukite galvą ratu, kol aplink veidą užsipildys visas apskritimas (2). Telefonas paprašys dar kartą – pakartokite.
+    text: Paspauskite **Pradėti** (1). Laikykite telefoną priešais veidą. Lėtai sukite galvą ratu, kol aplink veidą užsipildys visas apskritimas (2). Telefonas paprašys dar kartą – pakartokite.
     image:
       src: media/shared/lock/faceid-scan-iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – apačioje apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas veidas apskritime, aplink jį – brūkšneliai, dauguma žali.'

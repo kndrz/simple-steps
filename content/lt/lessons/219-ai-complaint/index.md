@@ -36,7 +36,7 @@ order: 489
 group: life
 reviewed: 2026-12-26
 title: Aiškus skundas – padės DI
-summary: Sugedo prekė, vėluoja remontas ar neteisinga sąskaita? Pateikite DI faktus – jis parašys trumpą, mandagų skundą.
+summary: Sugedo prekė, vėluoja remontas ar neteisinga sąskaita? Faktus pateikite DI – jis parašys trumpą, mandagų skundą.
 minutes: 5
 recipe: how-to
 level: advanced
@@ -61,7 +61,7 @@ explain:
     - Skundas – tarsi gedimo aprašymas meistrui.
     - „Kažkas negerai“ – meistras nežino, nuo ko pradėti.
     - „Nuo antradienio nebeįsijungia“ – jis iškart žino, ką daryti.
-    - DI aprašymą parašo tvarkingai, bet faktus žinote tik jūs.
+    - Aprašymą DI parašo tvarkingai, bet faktus žinote tik jūs.
 steps:
   - title: 'Pažiūrėkite: iš faktų – skundas'
     kind: read
@@ -105,7 +105,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: Nieko neįsiklijavo? Pirmiausia šiame puslapyje paspauskite **Kopijuoti**. Prašoma prisijungti? Tinka nemokama paskyra.
+    tip: Nieko neatsirado? Pirmiausia šiame puslapyje paspauskite **Kopijuoti**. Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Dabar – jūsų skundas
     kind: do
     sensitive: false

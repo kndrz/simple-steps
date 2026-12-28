@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "cc6485a97392", practice: "5ef0a531baa2"}
+translatedFrom: {lang: lt, source: "40b7d2e05b24", practice: "5ef0a531baa2"}
 order: 6
 group: life
 reviewed: 2026-12-24

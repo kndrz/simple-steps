@@ -37,7 +37,7 @@ steps:
     image:
       src: media/shared/tv/tv-search.svg
       alt: 'Du vaizdo įrašų svetainės ekranai. 1 – viršuje dešinėje apibrėžtas didinamasis stiklas. 2 – po paieškos laukeliu apibrėžta pirmoji laida su trikampiu.'
-    tip: Prisijungti dažniausiai nereikia. Laidų sąrašą rasite ir meniu.
+    tip: Prisijungti dažniausiai nereikia. Laidų sąrašą rasite ir atidarę meniu.
   - title: Paleiskite ir padidinkite
     kind: do
     text: Paspauskite trikampį ant paveikslėlio (1). Kad vaizdas užpildytų ekraną, paspauskite keturis kampus apačioje dešinėje (2).

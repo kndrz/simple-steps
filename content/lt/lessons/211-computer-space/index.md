@@ -48,7 +48,7 @@ skills: {computer-space: Atlaisvinti vietos kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
   - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada skiltis **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles prie „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
-  - '„Mac“ laikinuosius failus išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
+  - 'Laikinuosius failus „Mac“ išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
   - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada skiltis **Sistemos nuostatos**, **Saugyklos tvarkymas**.
   - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos atpažįstate ir kurių nebereikia.
   - Pabaigoje peržiūrėkite šiukšlinę ir ją ištuštinkite. Tik tada ištrinti failai atlaisvins vietą.

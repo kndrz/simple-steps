@@ -150,7 +150,7 @@ steps:
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
     tip: Sustabdymo mygtukas dažniausiai yra kvadratėlis. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio.
     warning: Agentas prašo leidimo? Skaitykite kiekvieną klausimą. Neįjunkite nustatymo, kuris viską patvirtina pats.
-  - title: Puslapis gali duoti DI nurodymų
+  - title: Puslapyje gali būti nurodymų DI
     kind: read
     text: |
       Agentas perskaito visą puslapį, net tekstą, kurio jūs nematote, pavyzdžiui, baltas raides baltame fone.

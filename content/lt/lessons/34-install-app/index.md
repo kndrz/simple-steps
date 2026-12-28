@@ -112,7 +112,7 @@ steps:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje mygtuko **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]
@@ -122,7 +122,7 @@ steps:
       src: media/shared/apps/page-iphone.svg
       alt: 'Programėlės puslapis „iPhone“ parduotuvėje. Dešinėje padidinta: 1 – eilutės su žvaigždutėmis gale apibrėžtas žmogaus ženklas ir kūrėjo vardo pradžia, 2 – prie pavadinimo apibrėžtas tamsus mygtukas.'
       marked: [Gauti]
-    tip: Matote tik dalį kūrėjo vardo? Eilutę su žvaigždutėmis braukite į kairę. Vietoje **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Matote tik dalį kūrėjo vardo? Eilutę su žvaigždutėmis braukite į kairę. Vietoje mygtuko **Gauti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Atidarykite programėlę
     kind: do
     only: [android]
@@ -138,7 +138,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Telefonas paprašys patvirtinti – veidu, pirštu ar kodu. Darykite, ką rodo ekranas. Kai programėlė įsidiegs, vietoje „Gauti“ atsiras **Atidaryti** – spauskite.
+      Telefonas paprašys patvirtinti – veidu, pirštu ar kodu. Darykite, ką rodo ekranas. Kai programėlė įsidiegs, vietoje mygtuko „Gauti“ atsiras **Atidaryti** – spauskite.
     image:
       src: media/shared/apps/open-iphone.svg
       alt: 'Tas pats puslapis, kai programėlė įdiegta. Dešinėje padidinta: prie pavadinimo „Wikipedia“ apibrėžtas tamsus mygtukas, kuris ją atidaro.'

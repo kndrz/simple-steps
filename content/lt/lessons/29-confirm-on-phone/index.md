@@ -46,7 +46,7 @@ order: 29
 group: services
 reviewed: 2026-12-24
 title: 'Prisijunkite prie banko naudodami „Smart-ID“'
-summary: Prisijungimą ar mokėjimą banke patvirtinate programėle „Smart-ID“. Sužinosite, kada įvesti PIN1, kada PIN2, o kada spausti „Atšaukti“.
+summary: Prisijungimą ar mokėjimą banke patvirtinate programėle „Smart-ID“. Sužinosite, kada įrašyti PIN1, kada PIN2, o kada spausti „Atšaukti“.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -55,8 +55,8 @@ teaches: [confirm-on-phone]
 short:
   - '„Smart-ID“ turi du kodus: PIN1 – prisijungti, PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą.'
   - Banką visada atidarykite patys – per jo programėlę arba įrašę adresą, kurį žinote. Ne per nuorodą žinutėje ir ne per reklamą paieškoje.
-  - Prieš įvesdami PIN1 patikrinkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
-  - Prieš įvesdami PIN2 perskaitykite, ką tvirtinate ir kokia suma.
+  - Prieš rašydami PIN1 patikrinkite, ar kontrolinis kodas telefone toks pat kaip banko puslapyje.
+  - Prieš rašydami PIN2 perskaitykite, ką tvirtinate ir kokia suma.
   - Prašymas atėjo, nors nieko nepradėjote? Spauskite **Atšaukti**.
 explain:
   diagram: what-goes-where
@@ -79,10 +79,10 @@ steps:
   - title: 'Pažiūrėkite: trys prašymai'
     kind: read
     text: |
-      Prieš įvesdami PIN, patikrinkite tris dalykus: banką atidarėte patys, prisijungti pradėjote patys, kontroliniai kodai sutampa.
+      Prieš rašydami PIN, patikrinkite tris dalykus: banką atidarėte patys, prisijungti pradėjote patys, kontroliniai kodai sutampa.
     compare:
       - text: Patys atidarėte banko puslapį ir paspaudėte „Prisijungti“. Puslapyje ir telefone – tas pats kontrolinis kodas 4827.
-        why: Banką atidarėte ir prisijungti pradėjote patys, kodai sutampa – galite įvesti PIN1.
+        why: Banką atidarėte ir prisijungti pradėjote patys, kodai sutampa – galite įrašyti PIN1.
         good: true
       - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kontroliniu kodu 7391.
         why: Nieko nepradėjote – spauskite **Atšaukti**.
@@ -93,7 +93,7 @@ steps:
   - title: PIN1 ar PIN2?
     kind: read
     text: |
-      PIN1 skirtas prisijungti. PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą. Prieš įvesdami PIN2 perskaitykite sumą. Ne ta? Spauskite **Atšaukti**.
+      PIN1 skirtas prisijungti. PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą. Prieš rašydami PIN2 perskaitykite sumą. Ne ta? Spauskite **Atšaukti**.
     example:
       got:
         from: Smart-ID
@@ -102,13 +102,13 @@ steps:
     kind: do
     away: true
     text: |
-      Banką atidarykite patys, ne per nuorodą ar reklamą. Pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Kodai sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
+      Banką atidarykite patys, ne per nuorodą ar reklamą. Pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Kodai sutampa – įrašykite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
 
       Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:
       src: media/shared/services/code-first.svg
       alt: Telefonas su kodo ekranu, jo apatinė dalis padidinta. Viršuje apibrėžti keturi apskritimai kodui, pažymėti 1. Apačioje kairėje apibrėžtas atšaukimo mygtukas, pažymėtas 2.
       marked: [Atšaukti]
-    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvedus PIN, jis laikinai užblokuojamas. Bankas prašo naudotojo ID ar asmens kodo? Juos rašyti galima, bet tik tikrame banko puslapyje ar programėlėje.
+    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įrašius PIN, jis laikinai užblokuojamas. Bankas prašo naudotojo ID ar asmens kodo? Juos rašyti galima, bet tik tikrame banko puslapyje ar programėlėje.
 ---
 Šiai pamokai reikia programėlės, kuria telefone patvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.

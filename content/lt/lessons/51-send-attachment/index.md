@@ -71,7 +71,7 @@ steps:
       src: media/shared/email/email-attach-phone.svg
       alt: 'Telefonas su nauju laišku ir apačioje atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje apibrėžta sąvaržėlė, 2 – meniu apibrėžta pirmoji eilutė su paveikslėliu.'
       marked: [Pridėti, Nuotraukos]
-    tip: Dokumentas – ne nuotrauka? Vietoj „Nuotraukos“ pasirinkite „Failai“. Telefonas klausia, ar leisti „Gmail“ matyti nuotraukas? Leiskite.
+    tip: Dokumentas – ne nuotrauka? Vietoj eilutės „Nuotraukos“ pasirinkite „Failai“. Telefonas klausia, ar leisti „Gmail“ matyti nuotraukas? Leiskite.
   - title: Pridėkite nuotrauką
     kind: do
     only: [windows, mac, chromebook]

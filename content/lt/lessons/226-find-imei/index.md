@@ -63,7 +63,7 @@ steps:
     image:
       src: media/shared/imei/imei-dial.svg
       alt: 'Telefonas su skaičių klaviatūra. 1 – viršuje apibrėžta surinkta *#06#. 2 – šalia padidintame lange apibrėžtas 15 skaitmenų numeris.'
-    tip: Klaviatūra – ženklas iš devynių taškelių. Kodas neveikia? „Android“ – „Nustatymai“, „Apie telefoną“; „iPhone“ – „Nustatymai“, „Bendrieji“, viršutinė eilutė. Du numeriai? Išsaugokite abu.
+    tip: Klaviatūra – ženklas iš devynių taškelių. Kodas neveikia? „Android“ telefone nustatymuose paspauskite „Apie telefoną“, o „iPhone“ – „Bendrieji“ ir viršutinę eilutę. Du numeriai? Išsaugokite abu.
   - title: Išsaugokite numerį
     kind: do
     away: true

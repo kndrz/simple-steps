@@ -88,7 +88,7 @@ steps:
     prompt: 'Suplanuok vienos dienos išvyką su 3 sustojimais ir pietumis. Važiuosime dviese, automobiliu. Norime mažai vaikščioti ir išleisti nedaug. Parašyk tikslius vietų pavadinimus ir kiek laiko truks kelias. Planas tebūna trumpas. Iš kur, į kur ir kada:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: 'Vyksite autobusu ar su vaikais? Pakeiskite žodžius „automobiliu“ ir „dviese“. Užtenka miesto, namų adreso nereikia. Prašoma prisijungti? Užteks nemokamos paskyros.'
   - title: 'Paprašykite vieno pakeitimo'
     kind: do
@@ -104,7 +104,7 @@ steps:
     text: 'Laukelyje parašykite, ką pakeisti (1), pavyzdžiui, „Mažiau vaikščioti“ arba „Lis, reikia vietų po stogu“. Paspauskite rodyklę (2).'
     image:
       src: media/shared/chatgpt/trip-change-computer.svg
-      alt: '„ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Pokalbyje – planas su trimis smeigtukais. 1 – laukelyje įrašytas trumpas pakeitimas, 2 – apvalus mygtukas su rodykle.'
+      alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbyje – planas su trimis smeigtukais. 1 – laukelyje įrašytas trumpas pakeitimas, 2 – apvalus mygtukas su rodykle.'
     tip: 'Planas jau tinka? Vis tiek išbandykite: parašykite „Pakeisk antrą vietą kita“. DI prisimena pokalbį, todėl viso prašymo kartoti nereikia.'
   - title: 'Patikrinkite kiekvieną vietą'
     kind: do
@@ -139,7 +139,7 @@ steps:
     there: 'Ten parašykite vietą ir miestą (1), paspauskite Enter ir raskite, kada tą dieną dirba (2).'
     image:
       src: media/shared/chatgpt/trip-place-computer.svg
-      alt: 'Žemėlapis naršyklėje, adreso juostoje – google.com/maps. 1 – viršuje kairėje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – po vietos pavadinimu apibrėžta darbo laiko eilutė.'
+      alt: 'Žemėlapis naršyklėje, adreso eilutėje – google.com/maps. 1 – viršuje kairėje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – po vietos pavadinimu apibrėžta darbo laiko eilutė.'
     tip: 'Laiką patikrinkite ir vietos svetainėje: jos ieškokite po darbo laiku. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do

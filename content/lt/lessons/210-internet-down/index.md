@@ -130,7 +130,7 @@ steps:
     image:
       src: media/shared/internet/router-check.svg
       alt: 'Modemas su dviem antenomis. 1 – apibrėžtos trys lemputės. 2 – prie sienos apibrėžtas lizdas su įkištu kištuku. 3 – modemo šone apibrėžta interneto laido jungtis.'
-    tip: Lemputės vis tiek nešviečia? Išbandykite lizdą – įjunkite į jį lempą ar kitą prietaisą.
+    tip: Lemputės vis tiek nešviečia? Išbandykite lizdą – prijunkite prie jo lempą ar kitą prietaisą.
   - title: Paleiskite modemą iš naujo
     kind: do
     away: none

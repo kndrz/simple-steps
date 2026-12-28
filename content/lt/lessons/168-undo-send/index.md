@@ -30,7 +30,7 @@ steps:
   - title: Kelios sekundės pasitaisyti
     kind: read
     text: |
-      „Gmail“ laišką išsiunčia ne iš karto, o po kelių sekundžių. Tuo metu apačioje rodo „Anuliuoti“.
+      Laišką „Gmail“ išsiunčia ne iš karto, o po kelių sekundžių. Tuo metu apačioje rodo „Anuliuoti“.
     compare:
       - text: Pamiršau priedą ir iškart spaudžiu „Anuliuoti“
         why: Tinka. Laiškas grįš, pridėsite priedą.

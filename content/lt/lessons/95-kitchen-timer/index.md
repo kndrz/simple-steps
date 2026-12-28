@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/basics/timer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas smėlio laikrodžio ženklas. 2 – kitame ekrane apibrėžtas laikas 10:00 virš skaičių klaviatūros. 3 – apačioje apibrėžtas mėlynas mygtukas su trikampiu.'
-    tip: Surinkote tik 1 ir 0? Tai 10 sekundžių. Skaičiai pildosi iš dešinės, todėl minutėms reikia dar dviejų nulių.
+    tip: Surinkote tik 1 ir 0? Tai 10 sekundžių. Skaičiai rašomi iš dešinės, todėl minutėms reikia dar dviejų nulių.
   - title: Nustatykite laikmatį
     kind: do
     only: [iphone]

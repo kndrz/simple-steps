@@ -39,7 +39,7 @@ platforms: [android, iphone]
 short:
   - Klaviatūra spragsi ir virpa po kiekvieno paspaudimo? Tai galima išjungti.
   - „Android“ telefone paspauskite krumpliaratį virš klaviatūros, tada „Nuostatos“.
-  - „iPhone“ telefone atidarykite „Nustatymai“, tada „Garsai ir haptika“ ir „Klaviatūros atsakas“.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“, tada „Garsai ir haptika“ ir „Klaviatūros atsakas“.
   - Išjunkite garsą ir vibravimą – rašysite tyliai susirinkime ar naktį.
 steps:
   - title: Atidarykite klaviatūros nuostatas

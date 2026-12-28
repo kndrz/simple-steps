@@ -82,7 +82,7 @@ steps:
       src: media/shared/window/pin-chromebook.svg
       alt: 'Ekranas su paieškos laukeliu ir meniu. 1 – paieškos rezultatuose apibrėžta pirmoji eilutė su skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su smeigtuko ženklu.'
       marked: [Prisegti prie lentynos]
-    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Skaičiuotuvo paieška neranda? Parašykite „calculator“. Tokio pasirinkimo nėra? Ištrinkite, ką parašėte, ir dešiniuoju pelės mygtuku spustelėkite skaičiuotuvą tarp visų programų.
+    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Paieška skaičiuotuvo neranda? Parašykite „calculator“. Tokio pasirinkimo nėra? Ištrinkite, ką parašėte, ir dešiniuoju pelės mygtuku spustelėkite skaičiuotuvą tarp visų programų.
   - title: Patikrinkite
     kind: do
     only: [windows, chromebook]

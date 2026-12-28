@@ -74,7 +74,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Kelias sekundes palaikykite nuspaustus šoninį ir garsumo mygtukus (1). „Samsung“ telefone tai mažinimo mygtukas, „Pixel“ – didinimo. Tada paspauskite išjungimo ženklą (2). Nuimkite dėklą ir nušluostykite telefoną sausa šluoste.
+    text: Kelias sekundes palaikykite nuspaudę šoninį ir garsumo mygtukus (1). „Samsung“ telefone tai mažinimo mygtukas, „Pixel“ – didinimo. Tada paspauskite išjungimo ženklą (2). Nuimkite dėklą ir nušluostykite telefoną sausa šluoste.
     image:
       src: media/shared/wet/wet-off-android.svg
       alt: 'Du telefonai. 1 – šlapio telefono dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane apibrėžtas viršutinis apvalus mygtukas su išjungimo ženklu.'
@@ -87,7 +87,7 @@ steps:
     image:
       src: media/shared/wet/wet-wipe-iphone.svg
       alt: 'Du „iPhone“ su vandens lašais. 1 – apibrėžtas dėklas, iš kurio telefonas traukiamas aukštyn. 2 – apibrėžta šluostė ant telefono.'
-    tip: Kaip išjungti? Palaikykite nuspaustus šoninį ir bet kurį garsumo mygtuką, tada perbraukite viršutinį slankiklį. Jei apačioje yra apvalus mygtukas, palaikykite vien šoninį. Išjungtą „Apple“ pataria valyti vos drėgna šluoste.
+    tip: Kaip išjungti? Palaikykite nuspaudę šoninį ir bet kurį garsumo mygtuką, tada perbraukite viršutinį slankiklį. Jei apačioje yra apvalus mygtukas, palaikykite nuspaudę vien šoninį. „Apple“ pataria išjungtą telefoną valyti vos drėgna šluoste.
   - title: Iškratykite vandenį ir džiovinkite
     kind: do
     away: none

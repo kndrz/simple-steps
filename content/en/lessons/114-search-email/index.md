@@ -13,7 +13,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/email/email-search-*.svg).
 id: 114-search-email
 status: published
-translatedFrom: {lang: lt, source: "9c2a40b6dd81", practice: "4b21992e4430"}
+translatedFrom: {lang: lt, source: "893575bda3bb", practice: "4b21992e4430"}
 order: 354
 group: internet
 reviewed: 2026-12-26

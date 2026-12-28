@@ -54,7 +54,7 @@ steps:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
       unmarked: {Atidaryti deklaravimas.vmi.lt: earlier}
-    tip: Prisijungiama per elektroninius valdžios vartus, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainė gali paprašyti sutikti su taisyklėmis – sutikite.
+    tip: Prisijungiama per elektroninius valdžios vartus, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainėje gali būti prašoma sutikti su taisyklėmis – sutikite.
   - title: Atidarykite deklaraciją
     kind: do
     away: true
@@ -90,6 +90,6 @@ steps:
     image:
       src: media/shared/tax/tax-submit.svg
       alt: 'Du puslapiai. Kairiajame apačioje apibrėžtas tamsus mygtukas, pažymėtas 1. Dešiniajame – žalia varnelė, pažymėta 2, po ja mygtukas su rodykle žemyn.'
-    tip: Dar abejojate? Nespauskite – neužbaigta deklaracija palauks. VMI mygtukas – „Pateikti deklaraciją“. Pateiktas deklaracijas rasite meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
+    tip: Dar abejojate? Nespauskite – neužbaigta deklaracija niekur nedings. VMI mygtukas – „Pateikti deklaraciją“. Pateiktas deklaracijas rasite meniu „Deklaravimas“ › „Pateikti dokumentai ir formos“.
 ---
 Mokesčių inspekcija nesiunčia nuorodų „atsiimti permoką“ ir neprašo prisijungimo kodų. Tokį laišką ar SMS ištrinkite.

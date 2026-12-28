@@ -22,7 +22,7 @@ status: published
 order: 496
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a4ee967d851f", practice: "bc4028cad825"}
+translatedFrom: {lang: lt, source: "3afcee62acfb", practice: "bc4028cad825"}
 unverified: "Nobody has checked on a real phone exactly where Update All and App Updates sit"
 title: Update your apps
 summary: Your bank or chat app wants an update? Update every app at once in the app store.
