@@ -25,7 +25,7 @@ status: published
 order: 760
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1b2a8d7c912f", practice: "14899e8aff36"}
+translatedFrom: {lang: lt, source: "e29e70804f67", practice: "14899e8aff36"}
 title: The keyboard covers the button you need? Hide it
 summary: Filling in a form on your phone, and the keyboard covers the button you need to press? Hide it; what you typed stays, and the button shows again.
 minutes: 2
@@ -64,12 +64,11 @@ steps:
     only: [android]
     away: none
     field: Type here
-    text: Press the field below. When the keyboard appears, press the down arrow at the bottom (1).
+    text: Press the field below. When the keyboard appears, press the down arrow at the bottom once (1).
     image:
       src: media/shared/hidekb/android.svg
       alt: 'Two phones with an arrow between them. On the left, the keyboard is open, with three signs under it; 1: the down arrow, outlined. On the right, no keyboard, and a blue button shows.'
-    tip: No arrow? Swipe from the left or right edge of the screen towards the middle.
-    warning: Press it once. Press it a second time, and you go back to the previous page.
+    tip: No arrow? Swipe once from the left or right edge of the screen towards the middle.
   - title: Press above the keyboard
     kind: do
     only: [iphone]

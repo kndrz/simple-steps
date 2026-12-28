@@ -65,12 +65,11 @@ steps:
     only: [android]
     away: none
     field: Parašykite čia
-    text: Paspauskite laukelį žemiau. Kai atsiras klaviatūra, ekrano apačioje paspauskite rodyklę žemyn (1).
+    text: Paspauskite laukelį. Kai atsiras klaviatūra, apačioje vieną kartą paspauskite rodyklę žemyn (1).
     image:
       src: media/shared/hidekb/android.svg
       alt: 'Du telefonai, tarp jų rodyklė. Kairėje – atidaryta klaviatūra, po ja trys ženklai, 1 – apibrėžta rodyklė žemyn. Dešinėje klaviatūros nebėra, matyti mėlynas mygtukas.'
-    tip: Rodyklės nėra? Perbraukite pirštu nuo kairiojo ar dešiniojo ekrano krašto į vidurį.
-    warning: Spauskite vieną kartą. Paspaudę antrą kartą, grįšite į ankstesnį puslapį.
+    tip: Rodyklės nėra? Vieną kartą perbraukite pirštu nuo kairiojo ar dešiniojo ekrano krašto į vidurį.
   - title: Paspauskite virš klaviatūros
     kind: do
     only: [iphone]
