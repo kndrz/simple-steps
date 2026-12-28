@@ -27,6 +27,11 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   paste with a finger, computers with Ctrl and V; step 3 has one Android, one iPhone and one computer version, each
 #   with its own drawing. On a computer the screenshot is on the clipboard (lesson 31), so the question is typed, not
 #   copied: copying it would replace the screenshot. Pasting a picture on a computer may ask to sign in (lesson 28).
+# - 2026-12-28, walked as a newcomer who has only asked AI one question: the texts above Copy fit a phone's first
+#   screen, line 3 is shorter. Checked again that day: NKSC still gives phone 1843 and forms for a fake message or
+#   website, and sends people who lost money to epolicija.lt (https://www.nksc.lt/pranesti.html); the police: end
+#   the call, ring the bank on its official number, report fraud on 112
+#   (https://vilnius.policija.lrv.lt/en/news/hang-up-information-campaign-urges-people-to-pause-and-deny-scammers-an-opportunity-77g).
 # Pictures of the AI app are drawings of ChatGPT in a phone's and a computer's browser (public/media/shared/chatgpt/).
 short:
   - Gavote keistą žinutę? Nieko joje nespauskite.
@@ -85,7 +90,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pirmiausia paklauskite apie pavyzdinę žinutę. DI padės pastebėti, kas joje įtartina.
-    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Tada paspauskite rodyklę.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
@@ -97,9 +102,9 @@ steps:
     sensitive: true
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios žinutės neturite? Praleiskite šį žingsnį.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Įklijuokite klausimą, tada paspauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
@@ -111,9 +116,9 @@ steps:
     sensitive: true
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Tokios žinutės neturite? Praleiskite šį žingsnį.
+    text: Padarykite keistos žinutės ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir pasirinkite kopiją. Įklijuokite klausimą, tada paspauskite rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Įklijuokite klausimą, spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
@@ -125,10 +130,7 @@ steps:
     sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Raskite keistą laišką ar žinutę ir padarykite ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
-
-      Tokios žinutės dabar neturite? Praleiskite šį žingsnį.
+    text: Padarykite keisto laiško ekrano kopiją, be kodų ir slaptažodžių. Neturite? Žingsnį praleiskite.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Parašykite **Ar tai sukčiai?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
