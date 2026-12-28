@@ -1,0 +1,33 @@
+# „Pasitikrinkite“ 452 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
+# Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+check:
+  - question: Atsisiunčiate sąskaitą, o „Chrome“ rodo raudoną trikampį, kaip paveikslėlyje. Ar failas jau kompiuteryje?
+    image:
+      src: media/shared/chromedl/blocked.svg
+      alt: 'Naršyklė nešiojamajame kompiuteryje. Viršuje dešinėje – raudonas atsisiuntimo ženklas, po juo atidarytas sąrašas. 1 – apibrėžta eilutė su raudonu trikampiu ir raudonu brūkšniu.'
+    answers:
+      - text: Ne, „Chrome“ jį sustabdė.
+        right: true
+        why: Užblokuotas failas neatsisiunčiamas, todėl kompiuteriui jis nepakenks.
+      - text: Taip, bet jis sugadintas.
+        why: Failas visai neatsisiųstas – „Chrome“ jį sustabdė.
+      - text: Taip, ir jau užkrėtė kompiuterį.
+        why: Kol failas užblokuotas, jis nieko nepadarė.
+  - question: Puslapis su nemokamu filmu rašo – „Chrome“ įspės, bet spauskite „Vis tiek atsisiųsti“. Ką darote?
+    answers:
+      - text: Nespaudžiu ir uždarau puslapį.
+        right: true
+        why: Taip įkalbinėja sukčiai. Toks failas gali pavogti slaptažodžius.
+      - text: Spaudžiu – juk puslapis perspėjo.
+        why: Puslapis perspėja tam, kad apeitumėte apsaugą. Tai apgaulės ženklas.
+      - text: Išjungiu „Chrome“ apsaugą.
+        why: Tada „Chrome“ nebeįspės ir apie kitus pavojingus failus.
+  - question: Kur „Chrome“ nustatymuose patikrinsite, ar apsauga įjungta?
+    answers:
+      - text: „Privatumas ir sauga“ › „Sauga“.
+        right: true
+        why: Ten turi būti pažymėta „Įprasta apsauga“ arba „Sustiprinta apsauga“.
+      - text: „Išvaizda“ › „Tema“.
+        why: Ten keičiamos spalvos, ne apsauga.
+      - text: „Atsisiuntimai“ › „Vieta“.
+        why: Ten pasirenkama, kur išsaugoti failus, o apsauga – kitur.
