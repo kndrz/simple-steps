@@ -604,7 +604,13 @@ function setUp(root: HTMLElement) {
       if (reply) {
         reply.tabIndex = -1;
         reply.focus({ preventScroll: true });
-        reveal(reply, feedback!);
+        // From the note over the chat ("only an example, written in advance") when the note, the answer and
+        // the verdict's first line fit, so the scroll never hides it (walk of lesson 5); otherwise from the answer.
+        const note = screen!.querySelector<HTMLElement>('[data-try-state]:not([hidden]) .try-chat-note');
+        const verdict = (feedback!.firstElementChild as HTMLElement | null) ?? feedback!;
+        const { top, bottom } = roomOnView();
+        const fits = note && verdict.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
+        reveal(fits ? note : reply, feedback!);
       } else restartKey!.focus();
       clearAfterPress();
     }
@@ -858,7 +864,9 @@ function setUp(root: HTMLElement) {
 
   root.hidden = false;
   // The screen is there: its "this browser can't show the practice" line goes (base.css).
-  root.parentElement?.querySelector(':scope > [data-needs-js]')?.remove();
+  // All of them: a chat's question and answer for no JavaScript stands there too (lesson 5), and showed
+  // the answer before Send once its 4 s were up.
+  for (const late of root.parentElement?.querySelectorAll(':scope > [data-needs-js]') ?? []) late.remove();
   present(false);
   // The rows above settle after this (src/scripts/fit.ts, the fonts), the come-back card may close,
   // the phone may turn: the target finds its place again, nothing scrolled.
