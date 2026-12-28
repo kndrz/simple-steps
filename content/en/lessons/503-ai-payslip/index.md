@@ -70,7 +70,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      The answer should say: income tax goes to the state, and social insurance pays for pensions. The tax-free allowance is the part you pay no tax on. Unclear? Write “Explain with an example” (1) and press the arrow (2).
+      Check the answer: income tax goes to the state, and social insurance pays for pensions. No tax is paid on the tax-free allowance. Unclear? Write “Explain with an example” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -79,7 +79,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      The answer should say: income tax goes to the state, and social insurance pays for pensions. The tax-free allowance is the part you pay no tax on. Unclear? Write “Explain with an example” (1) and press the arrow (2).
+      Check the answer: income tax goes to the state, and social insurance pays for pensions. No tax is paid on the tax-free allowance. Unclear? Write “Explain with an example” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'

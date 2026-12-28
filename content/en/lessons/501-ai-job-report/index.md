@@ -74,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Compare it with the notes: breaker, two sockets, old wire. Did AI add something you didn't do? Write “Delete anything that isn't in my notes” (1) and press the arrow (2).
+      Compare it with the notes: breaker, two sockets, old wire. Did AI add something you didn't do? Write “Delete anything that isn't in my notes” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -83,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Compare it with the notes: breaker, two sockets, old wire. Did AI add something you didn't do? Write “Delete anything that isn't in my notes” (1) and press the arrow (2).
+      Compare it with the notes: breaker, two sockets, old wire. Did AI add something you didn't do? Write “Delete anything that isn't in my notes” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'

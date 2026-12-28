@@ -74,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Check the price and the hours: from 40, Mon to Fri, 8 am to 5 pm. Did AI add something you don't offer? Write “Delete anything I didn't write” (1) and press the arrow (2).
+      Check the price and the hours: from 40, Mon to Fri, 8 am to 5 pm. Did AI add something you don't offer? Write “Delete anything I didn't write” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -83,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Check the price and the hours: from 40, Mon to Fri, 8 am to 5 pm. Did AI add something you don't offer? Write “Delete anything I didn't write” (1) and press the arrow (2).
+      Check the price and the hours: from 40, Mon to Fri, 8 am to 5 pm. Did AI add something you don't offer? Write “Delete anything I didn't write” in the box (1) and press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'
