@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 371 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: DI parašė, kad jūsų spinta „kaip nauja“, nors durelės subraižytos. Ką darote?
+    answers:
+      - text: Palieku – taip greičiau parduosiu.
+        why: Ne. Pirkėjas pamatys įbrėžimus ir nusivils.
+      - text: Prašau DI spintą pagirti dar labiau.
+        why: Ne. Skelbime turi būti tiesa.
+      - text: Išbraukiu „kaip nauja“ ir parašau apie įbrėžimus.
+        right: true
+        why: Teisingai. Sąžiningas skelbimas sutaupys laiko ir jums, ir pirkėjui.
+  - question: Ko nereikia rašyti DI, kai prašote skelbimo?
+    answers:
+      - text: Namų adreso ir telefono numerio.
+        right: true
+        why: Teisingai. Juos įrašysite skelbimų svetainėje patys, jei reikės.
+      - text: Kokios būklės daiktas ir kiek jam metų.
+        why: Reikia. Pirkėjui tai svarbiausia.
+      - text: Kiek norite už jį gauti pinigų.
+        why: Reikia. Be kainos skelbimas neaiškus.
+  - question: Parduodate vaikišką vežimėlį, o skelbimui trūksta pavadinimo. Ką parašote DI?
+    answers:
+      - text: Parašyk man kitą skelbimą.
+        why: Ne. Skelbimas jau yra, trūksta tik pavadinimo.
+      - text: Sugalvok trumpą skelbimo pavadinimą.
+        right: true
+        why: Teisingai. DI pasiūlys trumpą pavadinimą, o jūs pasirinksite.
+      - text: Ištrink viską ir pradėk iš naujo.
+        why: Ne. Gerą skelbimą trinti nereikia.

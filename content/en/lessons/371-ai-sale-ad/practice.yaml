@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 371 (docs/LESSONS.md): each question gives a new example.
+# Translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: The AI wrote that your wardrobe is “as good as new”, but its doors are scratched. What do you do?
+    answers:
+      - text: Leave it; it'll sell faster that way.
+        why: No. The buyer will see the scratches and be let down.
+      - text: Ask the AI to praise it even more.
+        why: No. The ad has to be true.
+      - text: Cross out “as good as new” and mention the scratches.
+        right: true
+        why: Right. An honest ad saves time for you and the buyer.
+  - question: What don't you need to tell the AI when you ask for an ad?
+    answers:
+      - text: Your home address and phone number.
+        right: true
+        why: Right. You'll add those on the ad site yourself if needed.
+      - text: What condition the item is in and how old it is.
+        why: You do. That's what matters most to a buyer.
+      - text: How much money you want for it.
+        why: You do. Without a price, the ad is unclear.
+  - question: You're selling a child's pram, and the ad has no title. What do you write to the AI?
+    answers:
+      - text: Write me a different ad.
+        why: No. You have the ad; only the title is missing.
+      - text: Suggest a short title for the ad.
+        right: true
+        why: Right. The AI suggests a short title, and you choose.
+      - text: Delete everything and start again.
+        why: No. There's no need to delete a good ad.
