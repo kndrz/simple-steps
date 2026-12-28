@@ -8,7 +8,7 @@
 # The example is made up: only the names of the lines, no sums, names or numbers.
 id: 503-ai-payslip
 status: published
-translatedFrom: {lang: lt, source: "aabdcd30abe7", practice: "348012dc2e22"}
+translatedFrom: {lang: lt, source: "2095c72b5e1e", practice: "348012dc2e22"}
 unverified: "nobody has sent this request to ChatGPT: how AI explains the lines has not been seen on a real screen"
 order: 772
 group: work
@@ -86,6 +86,7 @@ steps:
     tip: Want to know more? Write “Why is the income tax different every month?”.
   - title: Now your own payslip
     kind: do
+    sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -98,6 +99,7 @@ steps:
     tip: A sum looks wrong? Ask the accounts office at work; AI can be wrong.
   - title: Now your own payslip
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |

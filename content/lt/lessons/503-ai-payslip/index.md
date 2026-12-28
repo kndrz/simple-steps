@@ -90,6 +90,7 @@ steps:
     tip: Norite sužinoti daugiau? Parašykite „Kodėl GPM kas mėnesį vis kitoks?“.
   - title: Dabar – jūsų algalapis
     kind: do
+    sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -102,6 +103,7 @@ steps:
     tip: Suma atrodo neteisinga? Darbe paklauskite buhalterijos – DI gali klysti.
   - title: Dabar – jūsų algalapis
     kind: do
+    sensitive: true
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
