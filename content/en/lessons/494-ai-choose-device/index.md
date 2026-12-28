@@ -42,7 +42,7 @@ steps:
             - B: the best camera of the three; the battery lasts about a day.
             - C: small and light; the screen is smaller.
             In the shop, check the price and whether the phone feels comfortable in your hand.
-  - title: Try it with our needs
+  - title: Try our example
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -56,7 +56,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: No menu? Press the box once, then hold your finger on it again. It asks you to sign in? A free account is enough.
-  - title: Try it with our needs
+  - title: Try our example
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

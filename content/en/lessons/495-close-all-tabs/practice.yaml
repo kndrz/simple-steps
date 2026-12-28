@@ -14,10 +14,10 @@ check:
       - text: It stays open.
         why: No. All tabs close, this one too.
       - text: It gets deleted.
-        why: No. The lesson doesn't go anywhere; come back through My progress.
+        why: No. The lesson doesn't go anywhere; come back through the My progress page.
       - text: It closes too.
         right: true
-        why: Right. You can come back through My progress.
+        why: Right. You can come back through the My progress page.
   - question: You've closed the tabs, but you need a recipe you saw yesterday. Where do you look?
     answers:
       - text: In the browser's history.

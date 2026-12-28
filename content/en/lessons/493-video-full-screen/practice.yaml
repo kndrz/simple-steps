@@ -24,7 +24,7 @@ check:
   - question: You've finished watching full screen. How do you get back to the list?
     answers:
       - text: I close the YouTube app and open it again.
-        why: No need. Leaving full screen is enough.
+        why: No need. Leaving full screen mode is enough.
       - text: I press the volume button.
         why: No. That only changes the sound.
       - text: I swipe down on the picture.

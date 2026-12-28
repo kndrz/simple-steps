@@ -33,8 +33,8 @@ skills: {close-all-tabs: Close all tabs on a phone}
 platforms: [android, iphone]
 short:
   - 'On an Android phone (Chrome): press the square with a number, the three dots, then “Close all tabs”.'
-  - 'On an iPhone (Safari): open the tabs and hold your finger on the tick. Then press “Close All”.'
-  - This lesson's tab closes too; come back through My progress.
+  - 'On an iPhone (Safari): open the list of tabs and hold your finger on the tick. Then press “Close All”.'
+  - This lesson's tab closes too; come back through the My progress page.
   - Need a website again? You'll find it in the browser's history.
 steps:
   - title: What do you do?
@@ -67,7 +67,7 @@ steps:
       alt: 'Two phones with an arrow between them. Enlarged on the left: 1, the three dots at the top right, outlined. On the right, 2: a line with a cross in the menu that opened, outlined.'
       marked: [Close all tabs]
     tip: Asked if you're sure? Confirm.
-    warning: This lesson's tab closes too. You can come back through My progress.
+    warning: This lesson's tab closes too. You can come back through the My progress page.
   - title: Open the list of tabs
     kind: do
     only: [iphone]
@@ -87,6 +87,6 @@ steps:
       alt: 'Two phones with an arrow between them. Enlarged on the left: 1, the blue tick, outlined, a finger beside it. On the right, 2: a red line with a cross above the tick, outlined.'
       marked: [Close All]
     tip: Instead of the tick, the word “Done”? Hold your finger on it. Asked if you're sure? Confirm.
-    warning: This lesson's tab closes too. You can come back through My progress.
+    warning: This lesson's tab closes too. You can come back through the My progress page.
 ---
 Need a website you closed? You'll find it in your history; the lesson [“Saw a page a few days ago? Find it in your history”](lesson:328-browser-history) shows how.
