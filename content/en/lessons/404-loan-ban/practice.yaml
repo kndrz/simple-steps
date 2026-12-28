@@ -1,0 +1,29 @@
+# Check questions for lesson 404 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You're on the register. Scammers with your details try to take out a quick loan. What happens?
+    answers:
+      - text: They get the loan, but the bank pays it back.
+        why: No. The lender doesn't give the loan at all.
+      - text: The lender checks the register and refuses the loan.
+        right: true
+        why: Right. That's what the register is for.
+      - text: Someone calls you to ask for permission.
+        why: No. The lender simply refuses the loan.
+  - question: You're on the register, and now you want to buy a washing machine in instalments. What do you do?
+    answers:
+      - text: Buy it; the register doesn't stop that.
+        why: It does. Buying in instalments is a loan too.
+      - text: Ask a friend to sign for me.
+        why: No need. Taking your name off the register is enough.
+      - text: Take my name off the register the same way.
+        right: true
+        why: Right. While you're on the register, you can't get a loan.
+  - question: When is it worth signing up to the register?
+    answers:
+      - text: When I'm not planning to borrow.
+        right: true
+        why: Right. If you need a loan, you take your name off.
+      - text: Only once a loan has been taken out in my name.
+        why: Better earlier; the register protects you in advance.
+      - text: When I want to get a loan faster.
+        why: No. While you're on the register, you can't get a loan.
