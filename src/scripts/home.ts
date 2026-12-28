@@ -6,7 +6,7 @@
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
-import { notForMine, ownHref } from '../lib/progress/my-device';
+import { notForMine, ownHref, saidDevice } from '../lib/progress/my-device';
 import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 import { labelOf, nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
@@ -61,10 +61,13 @@ if (root) {
     const start = $<HTMLAnchorElement>('[data-start]', hero);
     const hint = $<HTMLElement>('[data-start-hint]', hero);
     const progress = store.get().lessons;
+    const mine = myDevices().get(store.activeProfile().id);
     // One definition of done (src/lib/progress/state.ts): a lesson with a task skipped is not finished.
+    // The device they said they have counts as known, so "Continue" opens the step itself.
+    const said = saidDevice(mine);
     const shown = lessons.map((l) => ({
       ...l,
-      ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks, check: l.check }),
+      ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks, check: l.check }, undefined, said),
     }));
     const walk = shown.filter((l) => !l.draft);
     const byId = new Map(walk.map((l) => [l.id, l]));
@@ -78,7 +81,6 @@ if (root) {
     }
     // The one "next lesson" rule, the same as the lesson lists' marker and the end of a lesson.
     // Not for the learner's devices (a phone-only lesson on a laptop): passed over (my-device.ts).
-    const mine = myDevices().get(store.activeProfile().id);
     const skip = (id: string) => notForMine(byId.get(id)?.platforms, mine);
     const nextId = nextLessonId(walk, progress, (id) => byId.get(id)?.status.state === 'finished', undefined, skip);
     const next = nextId === undefined ? undefined : byId.get(nextId);

@@ -4,11 +4,11 @@
  */
 import { CardCodeCache } from './card-cache';
 import { LocalProgressStore, progressKey } from './local';
-import { MyDeviceStore } from './my-device';
+import { MyDeviceStore, saidDevice } from './my-device';
 import { fromAccount, syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
-import { factsById, isFinished } from './state';
+import { factsById, isFinished, useSaidDevice } from './state';
 import type { LessonProgress, ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
 
 export type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
@@ -104,6 +104,10 @@ export function cardCodes(): CardCodeCache {
 export function myDevices(): MyDeviceStore {
   return new MyDeviceStore(clientSettings().siteId, safeLocalStorage());
 }
+
+// Every screen counts the device the learner said they have (state.ts › useSaidDevice); only in a browser.
+if (typeof navigator !== 'undefined' && typeof document !== 'undefined')
+  useSaidDevice(() => saidDevice(myDevices().get(progressStore().activeProfile().id)));
 
 const sessions = () => new SessionStore(clientSettings().siteId, safeLocalStorage());
 

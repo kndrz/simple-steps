@@ -108,6 +108,7 @@ steps:
       marked: [Send]
     tip: No email? Wait one more minute and check that the address in the “To” line has no typo.
   - title: Now a real document
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -121,6 +122,7 @@ steps:
       marked: [Send]
     tip: 'Got the address in a message? Copy it and paste it: not one letter wrong.'
   - title: Now a real document
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     text: |

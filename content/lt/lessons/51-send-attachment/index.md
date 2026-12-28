@@ -107,6 +107,7 @@ steps:
       marked: [Siųsti]
     tip: Laiško nėra? Palaukite dar minutę ir patikrinkite, ar adresas eilutėje „Kam“ įrašytas be klaidų.
   - title: Dabar – tikras dokumentas
+    sensitive: true
     kind: do
     only: [android, iphone]
     away: true
@@ -120,6 +121,7 @@ steps:
       marked: [Siųsti]
     tip: Adresą gavote žinute? Nukopijuokite jį ir įklijuokite – nesuklysite nė raide.
   - title: Dabar – tikras dokumentas
+    sensitive: true
     kind: do
     only: [windows, mac, chromebook]
     text: |

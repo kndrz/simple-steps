@@ -40,6 +40,7 @@ short:
 open: {url: https://web.whatsapp.com, name: WhatsApp}
 steps:
   - title: Atidarykite „WhatsApp“ kompiuteryje
+    sensitive: true
     kind: do
     open: {url: https://web.whatsapp.com, name: WhatsApp}
     text: Kompiuteryje paspauskite **Atidaryti web.whatsapp.com**. Naujame skirtuke „WhatsApp“ parodys kodą (1).
@@ -66,6 +67,7 @@ steps:
       alt: 'Du telefonai. Kairėje – nustatymai, 1 – apibrėžta eilutė su kompiuterio ženklu. Dešinėje – ekranas su kompiuterio ženklu, 2 – apibrėžtas žalias mygtukas.'
       marked: [Susieti įrenginiai, Susieti įrenginį]
   - title: Nuskaitykite kodą
+    sensitive: true
     kind: do
     away: true
     text: Jei telefonas paprašys, atrakinkite jį. Nukreipkite kamerą į kodą kompiuterio ekrane (1) – netrukus ten pasirodys jūsų pokalbiai.

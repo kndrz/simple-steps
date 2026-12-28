@@ -15,7 +15,7 @@ status: published
 order: 128
 group: device
 reviewed: 2026-12-25
-translatedFrom: {lang: lt, source: "395b24425f18", practice: "1e6f49f5c3c0"}
+translatedFrom: {lang: lt, source: "340e01144176", practice: "1e6f49f5c3c0"}
 title: Turn off an app's pushy notifications
 summary: A shop or a game keeps buzzing? Turn off that one app's notifications, and calls and messages still come as before.
 minutes: 3
@@ -54,7 +54,7 @@ steps:
     text: Find the app that bothers you. Apps that sent notifications lately are usually near the top. Press the switch beside it (1) so that it slides to the left and turns grey. Leave your bank's switches alone.
     image:
       src: media/shared/notifications/notifications-off-android.svg
-      alt: 'A list of apps with switches. 1: the switch on the second line is ringed; it is off and grey.'
+      alt: 'A list of apps with switches. 1: the switch on the second line is ringed; it is still on and green.'
       marked: [switch]
   - title: Open the list of notifications
     kind: do

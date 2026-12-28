@@ -106,6 +106,15 @@ export function ownHref(href: string, steps: Record<string, unknown> | number | 
   return device ? `${href}${device}/` : href;
 }
 
+/**
+ * The device the learner said they have, for a lesson's devices, as the page they read on would pick
+ * it (remembered): handed to lessonView, so "Continue from step n" opens that step on their device
+ * instead of the lesson's first page, which would ask again (devices.ts › deviceFor › `guess`).
+ */
+export function saidDevice(mine: MyDevices): (devices: readonly string[]) => string | undefined {
+  return (devices) => remembered(mine, devices, browserDevice(navigator.userAgent, navigator.maxTouchPoints));
+}
+
 /** The storage key (one per site, so two forks on one domain don't mix). */
 export const myDeviceKey = (siteId: string) => `${siteId}:device:v1`;
 

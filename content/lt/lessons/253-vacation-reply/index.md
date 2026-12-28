@@ -93,7 +93,7 @@ steps:
     text: Paspauskite savo adresą, tada **Atostogų atsakiklis** (1). Įjunkite jungiklį (2). Įrašykite dienas, temą ir žinutę (3). Viršuje paspauskite **Atlikta** (4).
     image:
       src: media/shared/email/vacation-android.svg
-      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame 2 – apibrėžtas įjungtas jungiklis, 3 – dvi datos, tema ir žinutė, 4 – viršuje dešinėje mygtukas.'
+      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame 2 – apibrėžtas dar išjungtas jungiklis, 3 – dvi datos, tema ir žinutė, 4 – viršuje dešinėje mygtukas.'
       marked: [Atostogų atsakiklis, Atlikta]
   - title: Įjunkite atsakiklį
     kind: do
@@ -102,7 +102,7 @@ steps:
     text: Paspauskite **Atostogų atsakiklis** (1). Įjunkite jungiklį (2). Įrašykite dienas, temą ir žinutę (3). Viršuje dešinėje paspauskite **Išsaugoti** (4).
     image:
       src: media/shared/email/vacation-iphone.svg
-      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame 2 – apibrėžtas įjungtas jungiklis, 3 – dvi datos, tema ir žinutė, 4 – viršuje dešinėje mygtukas.'
+      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame 2 – apibrėžtas dar išjungtas jungiklis, 3 – dvi datos, tema ir žinutė, 4 – viršuje dešinėje mygtukas.'
       marked: [Atostogų atsakiklis, Išsaugoti]
 ---
 Atsakiklis pradeda veikti pirmos dienos 00:00 ir baigia paskutinės dienos 23:59. Grįžote anksčiau? Išjunkite jį toje pačioje vietoje.
