@@ -60,7 +60,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: užrašai virsta klausimais'
     kind: read
-    text: 'Iš kelių paprastų užrašų DI parašo raštelį gydytojui ir tris klausimus. Šį pavyzdį sugalvojome mes, DI gali atsakyti kitaip.'
+    text: 'Iš kelių paprastų užrašų DI parašo raštelį gydytojui ir tris klausimus.'
     warning: 'Staiga pasidarė bloga ar labai skauda? DI nerašykite, iškart skambinkite 112.'
     example:
       app: Mūsų sugalvotas pavyzdys

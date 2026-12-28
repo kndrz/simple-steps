@@ -54,7 +54,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kava angliškai'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI vaidina padavėją, žmogus – klientą. Klaida paaiškinama lietuviškai, ir pokalbis tęsiasi.
+    text: DI vaidina padavėją, žmogus – klientą. Klaida paaiškinama lietuviškai, ir pokalbis tęsiasi.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

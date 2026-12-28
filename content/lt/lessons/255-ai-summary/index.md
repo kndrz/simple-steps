@@ -35,7 +35,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: ilgas laiškas trumpai'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Iš ilgo mokyklos laiško DI paliko tik tai, ką reikia žinoti ir padaryti.
+    text: Iš ilgo mokyklos laiško DI paliko tik tai, ką reikia žinoti ir padaryti.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

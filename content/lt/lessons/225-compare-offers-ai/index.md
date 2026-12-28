@@ -52,7 +52,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kuris remontas pigesnis?'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Kuris pigesnis, dar neaišku. A nenurodė, kiek kainuos detalės, todėl to reikia paklausti meistro.
+    text: Kuris pigesnis, dar neaišku. A nenurodė, kiek kainuos detalės, todėl to reikia paklausti meistro.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

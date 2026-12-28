@@ -31,7 +31,7 @@
 id: 225-compare-offers-ai
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI writes a list and no table, writes “not stated”, recommends nothing and works out the 12-month cost correctly"
-translatedFrom: {lang: lt, source: "751adf72c6d5", practice: "90cc51329f72"}
+translatedFrom: {lang: lt, source: "acfedbe9300e", practice: "90cc51329f72"}
 order: 494
 group: talk
 reviewed: 2026-12-26
@@ -55,7 +55,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: which repair is cheaper?'
     kind: read
-    text: We made up this chat, and AI may answer differently. Which one is cheaper is not clear yet. A does not say what the parts cost, so ask the repairer.
+    text: Which one is cheaper is not clear yet. A does not say what the parts cost, so ask the repairer.
     example:
       app: An example we made up
       turns:

@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 681
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "a988550ce328", practice: "7187ea377319"}
+translatedFrom: {lang: lt, source: "dfb095781ecc", practice: "7187ea377319"}
 title: Want to send condolences but can't find the words? AI suggests a start
 summary: Tell AI who the message is for and why. It suggests a few simple sentences, and you add your own memory.
 minutes: 3
@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: condolences to a colleague'
     kind: read
-    text: We made up this chat; the AI may answer differently. You don't know that everyone loved her father. The AI added that itself; delete sentences like that.
+    text: You don't know that everyone loved her father. The AI added that itself; delete sentences like that.
     example:
       app: An example we made up
       turns:

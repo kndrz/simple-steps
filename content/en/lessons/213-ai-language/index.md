@@ -35,7 +35,7 @@
 id: 213-ai-language
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen: whether AI keeps to one sentence and explains mistakes in English. Voice was not tried: whether it works without an account, whether it carries on the written chat, and what its screen looks like"
-translatedFrom: {lang: lt, source: "4e196aa4273b", practice: "da3f5c29d12d"}
+translatedFrom: {lang: lt, source: "e392dc0607e7", practice: "da3f5c29d12d"}
 order: 483
 group: talk
 reviewed: 2026-12-26
@@ -59,7 +59,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a coffee in Spanish'
     kind: read
-    text: We made up this chat, and AI may answer differently. AI plays the waiter, the person is the customer. The mistake is explained in English, and the chat goes on.
+    text: AI plays the waiter, the person is the customer. The mistake is explained in English, and the chat goes on.
     example:
       app: An example we made up
       turns:

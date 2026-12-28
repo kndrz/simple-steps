@@ -44,7 +44,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: kas išeina iš kelių produktų'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Patiko kuris nors patiekalas? Paprašykite jo recepto.
+    text: Patiko kuris nors patiekalas? Paprašykite jo recepto.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

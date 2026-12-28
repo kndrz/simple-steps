@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: laiškas sandėlio pamainos vadovo darbui'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Paryškinto sakinio prašyme nebuvo, DI jį pridėjo pats. Tokį sakinį ištrinkite.
+    text: Paryškinto sakinio prašyme nebuvo, DI jį pridėjo pats. Tokį sakinį ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

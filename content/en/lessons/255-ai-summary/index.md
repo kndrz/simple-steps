@@ -16,7 +16,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 524
 group: ai
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "b4497aea04be", practice: "84a48245f688"}
+translatedFrom: {lang: lt, source: "eb976894333b", practice: "84a48245f688"}
 title: A long text? AI will tell you what matters
 summary: A long letter or notice? AI will cut it down to a few lines, and you check the dates and amounts yourself.
 minutes: 5
@@ -36,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a long letter, made short'
     kind: read
-    text: We made up this chat, and AI may answer differently. From a long school letter, AI kept only what you need to know and do.
+    text: From a long school letter, AI kept only what you need to know and do.
     example:
       app: An example we made up
       turns:

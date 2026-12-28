@@ -21,7 +21,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 513
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "6687ead10479", practice: "9501e626e1a1"}
+translatedFrom: {lang: lt, source: "9f1095a606b7", practice: "9501e626e1a1"}
 title: Rehearse a job interview with AI
 summary: A job interview coming up? AI plays the employer, asks the usual questions and tells you how to answer better.
 minutes: 5
@@ -41,7 +41,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a job interview'
     kind: read
-    text: We made up this chat; the AI may answer differently. The AI asks like an employer and, after each answer, says what to add.
+    text: The AI asks like an employer and, after each answer, says what to add.
     example:
       app: An example we made up
       turns:

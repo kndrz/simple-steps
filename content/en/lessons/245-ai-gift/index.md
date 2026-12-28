@@ -20,7 +20,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 514
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "8d07c7ac2aac", practice: "3f4d85d4ee03"}
+translatedFrom: {lang: lt, source: "d2b717932f4a", practice: "3f4d85d4ee03"}
 title: Don't know what to give? Ask AI
 summary: A birthday coming up and no ideas? Tell AI who the gift is for and how much you can spend, and it suggests a few ideas.
 minutes: 4
@@ -41,7 +41,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a gift for a ten-year-old'
     kind: read
-    text: We made up this chat; the AI may answer differently. The more you say about the person, the closer the AI gets.
+    text: The more you say about the person, the closer the AI gets.
     example:
       app: An example we made up
       turns:

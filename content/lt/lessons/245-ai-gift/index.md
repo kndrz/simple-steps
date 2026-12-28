@@ -39,7 +39,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: dovana dešimtmečiui'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kuo daugiau parašysite apie žmogų, tuo geriau DI pataikys.
+    text: Kuo daugiau parašysite apie žmogų, tuo geriau DI pataikys.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

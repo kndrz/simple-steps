@@ -59,7 +59,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: diena Birštone'
     kind: read
-    text: 'Šį pokalbį sugalvojome mes. DI duoda idėjų, bet du dalykus patikrinkite žemėlapyje: ar vieta tą dieną dirba ir kiek truks kelias.'
+    text: 'DI duoda idėjų, bet du dalykus patikrinkite žemėlapyje: ar vieta tą dieną dirba ir kiek truks kelias.'
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

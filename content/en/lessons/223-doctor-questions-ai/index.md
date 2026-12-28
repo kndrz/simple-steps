@@ -59,7 +59,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: notes become questions'
     kind: read
-    text: 'We made up this example, and AI may answer differently. A few plain notes become a note for the doctor and three questions.'
+    text: 'A few plain notes become a note for the doctor and three questions.'
     warning: 'Suddenly unwell, or in severe pain? Don''t write to AI. Call the emergency number now.'
     example:
       app: An example we made up

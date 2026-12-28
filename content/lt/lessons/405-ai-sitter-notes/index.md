@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: katė ir gėlės'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Pasivaikščiojimų niekas neprašė – DI juos pridėjo pats. Tokias eilutes ištrinkite.
+    text: Pasivaikščiojimų niekas neprašė – DI juos pridėjo pats. Tokias eilutes ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

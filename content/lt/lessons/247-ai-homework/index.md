@@ -44,7 +44,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: trupmenos penktokui'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI nepasako atsakymo, o klausia, kad vaikas pagalvotų pats.
+    text: DI nepasako atsakymo, o klausia, kad vaikas pagalvotų pats.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

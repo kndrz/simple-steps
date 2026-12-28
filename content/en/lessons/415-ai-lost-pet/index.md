@@ -24,7 +24,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 684
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "929491dc8055", practice: "8597f28f3232"}
+translatedFrom: {lang: lt, source: "2fb658624777", practice: "8597f28f3232"}
 title: Your dog or cat is missing? AI writes the notice fast
 summary: Tell AI where and when your pet went missing and what it looks like. It puts together a clear notice. Keep one mark to yourself; it shows you the real finder.
 minutes: 3
@@ -44,7 +44,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: a missing dog'
     kind: read
-    text: We made up this chat; the AI may answer differently. Nobody wrote that the dog is friendly; the AI added that itself. Delete lines like that.
+    text: Nobody wrote that the dog is friendly; the AI added that itself. Delete lines like that.
     example:
       app: An example we made up
       turns:

@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: užuojauta kolegei'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kad tėtį mylėjo visi, jūs nežinote. Tai DI pridėjo pats – tokius sakinius ištrinkite.
+    text: Kad tėtį mylėjo visi, jūs nežinote. Tai DI pridėjo pats – tokius sakinius ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 674
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "7d6abcbc14fa", practice: "bfe0a76403ce"}
+translatedFrom: {lang: lt, source: "b76cb2e690a5", practice: "bfe0a76403ce"}
 title: A neighbour feeds the cat and waters the plants? AI writes the notes
 summary: Tell AI what needs doing, and when, while you're away. It puts it all into clear notes. Give the door code in person.
 minutes: 3
@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: the cat and the plants'
     kind: read
-    text: We made up this chat; the AI may answer differently. Nobody asked for walks; the AI added them itself. Delete lines like that.
+    text: Nobody asked for walks; the AI added them itself. Delete lines like that.
     example:
       app: An example we made up
       turns:

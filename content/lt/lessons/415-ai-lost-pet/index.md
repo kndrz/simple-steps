@@ -42,7 +42,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: dingo šuo'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kad šuo draugiškas, niekas nerašė – DI tai pridėjo pats. Tokias eilutes ištrinkite.
+    text: Kad šuo draugiškas, niekas nerašė – DI tai pridėjo pats. Tokias eilutes ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

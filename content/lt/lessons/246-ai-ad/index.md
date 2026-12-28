@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: skelbimas apie dviračių taisymą'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Atkreipkite dėmesį – DI pridėjo pavarų reguliavimą, nors apie jį niekas nerašė. Tokius dalykus ištrinkite.
+    text: Atkreipkite dėmesį – DI pridėjo pavarų reguliavimą, nors apie jį niekas nerašė. Tokius dalykus ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

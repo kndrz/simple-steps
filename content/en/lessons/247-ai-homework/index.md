@@ -21,7 +21,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 516
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "61a15d852296", practice: "778322ee2fc4"}
+translatedFrom: {lang: lt, source: "b0fae0d5be1c", practice: "778322ee2fc4"}
 title: AI helps a child understand their homework
 summary: A child is stuck on a task, and you don't remember how to solve it? Ask the AI to explain it step by step, and let the child find the answer.
 minutes: 5
@@ -42,7 +42,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: fractions in year 5'
     kind: read
-    text: We made up this chat; the AI may answer differently. The AI doesn't give the answer; it asks, so the child thinks it through.
+    text: The AI doesn't give the answer; it asks, so the child thinks it through.
     example:
       app: An example we made up
       turns:
