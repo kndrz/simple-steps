@@ -8,7 +8,7 @@ check:
       - text: Leave it; the neighbours will understand.
         why: The neighbours would expect noise in the evening for nothing.
       - text: Delete the whole note.
-        why: No need. Correcting one line is enough.
+        why: The other lines are fine. Correcting one is enough.
   - question: What is better to add yourself than to give the AI?
     answers:
       - text: What work is planned.
@@ -21,9 +21,9 @@ check:
   - question: When is the best time to put up the note?
     answers:
       - text: When the work is already finished.
-        why: Too late. The note should warn in advance.
+        why: By then the note has nothing to warn about. Put it up in advance.
       - text: A few days before the work starts.
         right: true
         why: The neighbours will have time to get ready.
       - text: On the first day, just before the drilling.
-        why: Too late. The neighbours won't have time to get ready.
+        why: The neighbours won't have time to get ready. Put it up a few days earlier.
