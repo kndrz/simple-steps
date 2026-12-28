@@ -39,7 +39,7 @@ steps:
     text: |
       Atidarote svetainę, o vietoj jos matote raudoną ženklą ir užrašą „Jūsų ryšys nėra privatus“ (1). Naršyklė negali patikrinti, ar svetainė tikra, todėl jos neatidaro.
     image:
-      src: media/shared/notprivate/warning.svg
+      src: media/shared/notprivate/page.svg
       alt: 'Telefonas ir kompiuterio naršyklės langas su tuo pačiu puslapiu: raudonas ženklas su šauktuku, po juo antraštė ir tekstas, apačioje mėlynas mygtukas. 1 – abiejuose apibrėžta antraštė.'
     tip: „iPhone“ telefone naršyklė „Safari“ įspėja kitais žodžiais, bet patarimas tas pats – toliau neikite.
   - title: Ką darote?

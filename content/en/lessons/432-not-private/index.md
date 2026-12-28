@@ -19,7 +19,7 @@ status: published
 order: 701
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ca95b309f831", practice: "c35bc51e7280"}
+translatedFrom: {lang: lt, source: "474420dfc4ed", practice: "c35bc51e7280"}
 title: The browser says “Your connection is not private”? Don't go on
 summary: The browser is warning you that it can't check the website. Go back and open the website yourself. Every website shows it? Check the device's clock.
 minutes: 3
@@ -39,7 +39,7 @@ steps:
     text: |
       You open a website and see a red sign with the words “Your connection is not private” (1). The browser can't check that the website is real, so it doesn't open it.
     image:
-      src: media/shared/notprivate/warning.svg
+      src: media/shared/notprivate/page.svg
       alt: 'A phone and a computer browser window with the same page: a red sign with an exclamation mark, a heading and text below it, a blue button at the bottom. 1: on both, the heading, outlined.'
     tip: On an iPhone, Safari words the warning differently, but the advice is the same; don't go on.
   - title: What do you do?
