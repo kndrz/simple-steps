@@ -52,14 +52,14 @@ explain:
 steps:
   - title: Pažiūrėkite, kaip DI padeda
     kind: read
-    text: Įstrigote kino svetainėje? Nusiųskite DI ekrano kopiją su klausimu – jis pasakys, ką spausti.
+    text: Įstrigote kino svetainėje? Ekrano kopiją su klausimu nusiųskite DI – jis pasakys, ką spausti.
     example:
       app: ChatGPT
       turns:
         - me: Noriu nusipirkti bilietą į kiną. Ką spausti toliau? Sakyk po vieną žingsnį.
           image:
             src: media/shared/tickets/screenshot-films.svg
-            alt: 'Kino svetainės ekrano kopija telefone: dienų juosta, po ja trys filmai su plakatais ir geltonais seansų laikais, pirmame – 15:00, 18:30 ir 21:00.'
+            alt: 'Kino svetainės ekrano kopija telefone: dienų juosta, po ja trys filmai su plakatais ir geltonais seansų laikais. Pirmojo filmo laikai – 15:00, 18:30 ir 21:00.'
         - ai: |
             Matau filmų sąrašą. Prie norimo filmo paspauskite seanso laiką, pavyzdžiui, **18:30**.
 

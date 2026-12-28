@@ -33,7 +33,7 @@ short:
   - „Android“ nustatymuose ieškokite žodžių „prieigos taškas“ („Samsung“ – „saitvietė“), „iPhone“ nustatymuose atidarykite eilutę „Asmeninis interneto prieigos taškas“.
   - Įjunkite jungiklį ir įsidėmėkite tinklo pavadinimą ir slaptažodį.
   - Kompiuteryje pasirinkite tą tinklą ir įrašykite slaptažodį.
-  - Baigę išjunkite – kitaip plano duomenys bus naudojami toliau.
+  - Baigę išjunkite jungiklį – kitaip plano duomenys bus naudojami toliau.
 steps:
   - title: Įjunkite saitvietę
     kind: do
@@ -55,7 +55,7 @@ steps:
     tip: Eilutė vadinasi „Asmeninis interneto prieigos taškas“. Nėra? Ieškokite skiltyje „Mobilusis ryšys“. Telefono kalba – anglų? Ieškokite „Personal Hotspot“. „iPad“ planšetė be SIM kortelės internetu dalytis negali.
   - title: Prijunkite kompiuterį
     kind: do
-    text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite slaptažodį iš telefono (3).
+    text: Kompiuteryje apačioje dešinėje paspauskite „Wi-Fi“ ženklą (1), tada rodyklę › šalia „Wi-Fi“. Pasirinkite telefono tinklą (2), paspauskite „Prisijungti“ ir įrašykite telefone rodomą slaptažodį (3).
     image:
       src: media/shared/hotspot/hotspot-laptop.svg
       alt: 'Kompiuteris ir padidintas ekrano kampas. 1 – dešinėje apačioje apibrėžtas „Wi-Fi“ ženklas. Nuo mygtuko › – rodyklė į tinklus. 2 – apibrėžtas pirmas tinklas. 3 – apibrėžtas slaptažodžio laukelis.'
@@ -67,6 +67,6 @@ steps:
     image:
       src: media/shared/hotspot/hotspot-off.svg
       alt: 'Telefonas, šalia – padidinta jo viršutinė dalis. 1 – apibrėžtas įjungtas žalias jungiklis.'
-    warning: Kompiuteris per valandą gali suvartoti daug duomenų – vaizdo įrašai ir atnaujinimai greitai išnaudoja planą.
+    warning: Kompiuteris per valandą gali suvartoti daug duomenų – vaizdo įrašai ir naujinimai greitai išnaudoja planą.
 ---
 Telefonas tampa mažu „Wi-Fi“ tašku. Kompiuteris prie jo prisijungia taip pat, kaip prie namų „Wi-Fi“.

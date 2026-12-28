@@ -36,7 +36,7 @@ short:
   - Pradėkite nuo el. pašto slaptažodžio. Per el. paštą galima pakeisti visus kitus.
 explain:
   image: media/shared/explain/own-keys.svg
-  alt: Trys durys, kiekvienos turi savo, kitokį raktą. Kažkas nukopijavo vieną raktą ir atidarė trečias duris. Kitos dvejos durys lieka užrakintos ir pažymėtos žaliomis varnelėmis.
+  alt: Trejos durys, kiekvienos turi savo, kitokį raktą. Kažkas nukopijavo vieną raktą ir atidarė trečias duris. Kitos dvejos durys lieka užrakintos ir pažymėtos žaliomis varnelėmis.
   lines:
     - Slaptažodis – tai raktas. El. paštas ir bankas – durys.
     - Jei visoms durims tinka vienas raktas, viena kopija atidaro visas.
@@ -55,17 +55,17 @@ steps:
         why: Keturi nesusiję žodžiai – atspėti sunku, prisiminti lengva.
         good: true
       - text: Kibiras-debesis-ratas-stalas7
-        why: Tinka, kai svetainė prašo didžiosios raidės ir skaičiaus.
+        why: Tinka, kai svetainėje prašoma didžiosios raidės ir skaičiaus.
         good: true
   - title: Sugalvokite savo
     kind: do
     away: none
     text: |
-      Sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais, be lietuviškų raidžių. Užsirašykite į sąsiuvinį, kurį laikote namie.
+      Sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais, be lietuviškų raidžių. Slaptažodį užsirašykite į sąsiuvinį, kurį laikote namie.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: Kairėje lapelis su slaptažodžiu priklijuotas prie ekrano – taip nedarykite. Dešinėje sąsiuvinis su slaptažodžiais laikomas namuose.
-    tip: Pavyzdžio žodžių nenaudokite – sugalvokite savo. Telefonas siūlo slaptažodį įsiminti? Savo telefone, užrakintame kodu ar piršto atspaudu, galite sutikti.
+    tip: Pavyzdžio žodžių nenaudokite – sugalvokite savo. Telefonas siūlo slaptažodį išsaugoti? Savo telefone, užrakintame kodu ar piršto atspaudu, galite sutikti.
   - title: Pakeiskite el. pašto slaptažodį
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}

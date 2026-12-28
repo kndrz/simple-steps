@@ -122,7 +122,7 @@ check:
         right: true
         why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
       - text: Spaudžiu visus mygtukus iš eilės.
-        why: Taip galite nueiti ne ten ar net sumokėti. Geriau nusiųsti DI ekrano kopiją ir paklausti.
+        why: Taip galite nueiti ne ten ar net sumokėti. Geriau ekrano kopiją nusiųsti DI ir paklausti.
       - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
         why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
   - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
@@ -130,12 +130,12 @@ check:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
     answers:
-      - text: Klausiu DI žodžiais, be ekrano kopijos.
+      - text: DI klausiu žodžiais, be ekrano kopijos.
         right: true
         why: Kortelės numerio DI nereikia. Parašykite, kokius mygtukus matote.
       - text: Siunčiu ekrano kopiją, kaip ir anksčiau.
         why: Kopijoje būtų matyti kortelės numeris. Čia klauskite žodžiais.
-      - text: Parašau DI kortelės numerį, kad padėtų greičiau.
+      - text: Kortelės numerį parašau DI, kad padėtų greičiau.
         why: Kortelės numerio ir banko kodų DI niekada nerašykite.
   - question: Už kino bilietą sumokėjote, o laiško su bilietu nematote. Ką darote pirmiausia?
     answers:

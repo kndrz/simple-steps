@@ -100,7 +100,7 @@ steps:
       Tada pasirinkite **Sukurti savo „Gmail“ adresą** ir įrašykite adresą be „@gmail.com“ – šią dalį prideda „Google“. Kitame puslapyje du kartus įrašykite slaptažodį.
     image:
       src: third-party/lt/01-email/4.webp
-      alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
+      alt: „Google“ puslapis, kuriame prašoma el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: ['Neturite el. pašto adreso ar telefono numerio?']
       unmarked: {Sukurti savo „Gmail“ adresą: later}
@@ -114,7 +114,7 @@ steps:
     warning: Kodo niekam nesakykite.
     image:
       src: media/shared/email/terms-agree.svg
-      alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
+      alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis. 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo. 2 – tamsus mygtukas apačioje.'
       marked: [Praleisti, Sutinku]
     tip: 'Kompiuteryje vietoj SMS gali būti QR kodas: nukreipkite į jį telefono kamerą ir darykite, ką rodo telefonas. Telefone kodą skaitykite pranešime, žinutės neatidarę. „Google“ siūlo rinktis suasmeninimo būdą? Rinkitės bet kurį – vėliau galėsite pakeisti.'
 ---
