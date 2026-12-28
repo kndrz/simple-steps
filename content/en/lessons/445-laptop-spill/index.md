@@ -19,7 +19,7 @@ order: 714
 group: device
 reviewed: 2026-12-28
 translatedFrom: {lang: lt, source: "8f4ec2a9de14", practice: "21f9bd231978"}
-title: Spilled a drink on the laptop? Unplug the charger and turn it off at once
+title: Spilled a drink on the laptop? Unplug the charger and turn the computer off at once
 summary: Coffee or water on the keyboard? The first minute matters most; unplug the charger, turn the computer off and wipe it. Don't turn it on until it's completely dry.
 minutes: 2
 recipe: how-to
@@ -28,7 +28,7 @@ teaches: [laptop-spill]
 skills: {laptop-spill: Save a laptop after a spill}
 platforms: [windows, mac, chromebook]
 short:
-  - Pull out the charger at once and hold the power button until the computer turns off.
+  - Pull out the charger at once and press and hold the power button until the computer turns off.
   - Pull out all the other cables and USB sticks.
   - Wipe the liquid with a dry cloth and leave the computer open to dry.
   - Don't turn it on until it's completely dry.
@@ -42,13 +42,13 @@ steps:
       - text: I finish my work; the computer still works
         why: No. In a computer that's on, liquid can damage the parts.
         good: false
-      - text: I unplug the charger and turn it off at once
+      - text: I unplug the charger and turn the computer off at once
         why: Right. The sooner, the less damage.
         good: true
   - title: Unplug and turn off
     kind: do
     away: none
-    text: Pull out the charger (1). Hold the power button (2) until the screen goes dark. Unsaved work may be lost; the computer matters more.
+    text: Pull out the charger (1). Press and hold the power button (2) until the screen goes dark. Unsaved work may be lost; the computer matters more.
     image:
       src: media/shared/spill/off.svg
       alt: 'A laptop with drops on the keyboard and a tipped-over cup next to it. 1: the charger''s cable being pulled out of its side, outlined. 2: the button at the top right, outlined, with a finger on it.'

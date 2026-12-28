@@ -11,7 +11,7 @@ check:
         why: No. Files don't get lost that way.
   - question: You plugged in the charger and its light is on, but the computer still won't turn on. What do you do next?
     answers:
-      - text: I hold the power button for about 10 seconds.
+      - text: I press and hold the power button for about 10 seconds.
         right: true
         why: Right. Then press it once as usual.
       - text: I unplug the charger and wait a week.
