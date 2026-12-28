@@ -8,6 +8,11 @@
 #   niekas nesiuntė – atsakymas gali būti kitoks. Pavyzdys – radiatoriaus nuorinimo raktelis.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/); pasitikrinimui – daiktas
 #   ir DI atsakymas (media/shared/ainame/).
+# Faktai patikrinti 2026-12-28: „ChatGPT“ be paskyros – „OpenAI“ pagalba, „The ChatGPT home page“ (straipsnis
+#   9125172): veikia Europoje, bet „some users may be asked to log in or sign up before sending a message“, todėl
+#   „Paskyros dažniausiai nereikia“ ir patarimas „Prašoma prisijungti?“ lieka.
+# 2026-12-28, pradedančiojo perėjimas: 3 žingsnis – mūsų pavyzdys, mokinys daikto neturi, todėl jis ne klausia
+#   „Pavadinimas netinka?“, o duoda parašyti vieną patikslinimą.
 id: 310-ai-name-thing
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokius pavadinimus DI pasiūlo"
@@ -70,7 +75,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Pavadinimas netinka? Laukelyje (1) parašykite, kuo jūsų daiktas kitoks, pavyzdžiui, „Ne, jis ilgesnis, su rankenėle“. Paspauskite rodyklę (2).
+      Tarkime, pavadinimas netinka. Laukelyje (1) parašykite, kuo daiktas kitoks: „Ne, jis ilgesnis, su rankenėle.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -79,7 +84,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Pavadinimas netinka? Laukelyje (1) parašykite, kuo jūsų daiktas kitoks, pavyzdžiui, „Ne, jis ilgesnis, su rankenėle“. Paspauskite rodyklę (2).
+      Tarkime, pavadinimas netinka. Laukelyje (1) parašykite, kuo daiktas kitoks: „Ne, jis ilgesnis, su rankenėle.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -109,4 +114,4 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: 'Pasakykite dydį, formą, spalvą, iš ko daiktas ir kur jį matėte, pavyzdžiui: „po virtuvės kriaukle“.'
 ---
-Daiktas prieš akis? Greičiau – jį nufotografuoti: kaip, rodo [97 pamoka](lesson:97-camera-search). Kaip iš karto pasakyti DI, kokio atsakymo norite, rodo [289 pamoka](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).
+Daiktas prieš akis? Greičiau jį nufotografuoti – kaip, rodo pamoka [„Telefono fotoaparatu sužinokite, kas tai“](lesson:97-camera-search). Kaip iš karto pasakyti DI, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).

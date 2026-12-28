@@ -6,6 +6,9 @@
 #   niekas nesiuntė – atsakymas gali būti kitoks.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/); pasitikrinimui – DI
 #   klausimai ir jūsų atsakymai (media/shared/aiasks/).
+# Faktai patikrinti 2026-12-28: „ChatGPT“ be paskyros – „OpenAI“ pagalba, „The ChatGPT home page“ (straipsnis
+#   9125172): veikia Europoje, bet „some users may be asked to log in or sign up before sending a message“, todėl
+#   „Paskyros dažniausiai nereikia“ ir patarimas „Prašoma prisijungti?“ lieka.
 id: 299-ai-asks-first
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kaip DI klausia"
@@ -72,7 +75,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Nežinote, ką atsakyti? Parašykite: „Nežinau – pasiūlyk, kas dažniausiai tinka.“'
+    tip: 'Nežinote, ką atsakyti? Parašykite: „Nežinau – pasiūlyk, kas dažniausiai tinka.“ DI klausia visko iš karto? Parašykite: „Klausk po vieną.“'
   - title: Atsakykite į klausimus
     kind: do
     only: [windows, mac, chromebook]
@@ -81,7 +84,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: 'Nežinote, ką atsakyti? Parašykite: „Nežinau – pasiūlyk, kas dažniausiai tinka.“'
+    tip: 'Nežinote, ką atsakyti? Parašykite: „Nežinau – pasiūlyk, kas dažniausiai tinka.“ DI klausia visko iš karto? Parašykite: „Klausk po vieną.“'
   - title: Dabar – jūsų klausimas
     kind: do
     only: [android, iphone]
@@ -107,4 +110,4 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus, ypač apie sveikatą ir pinigus, pasitikrinkite.
 ---
-Klausimų skaičių keiskite, kaip patogu: „užduok 5 klausimus“ arba „klausk, kol suprasi“. Kaip iš karto pasakyti, kokio atsakymo norite, rodo [289 pamoka](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).
+Klausimų skaičių keiskite, kaip patogu: „užduok 5 klausimus“ arba „klausk, kol suprasi“. Kaip iš karto pasakyti, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).
