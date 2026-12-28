@@ -9,6 +9,8 @@
 # - DI klysta: „it can produce incorrect or misleading outputs“
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth). Todėl kainas ir prekes tikrina pats žmogus.
 # - Vardo ir pavardės nereikia: DI užtenka amžiaus ir pomėgių (13 pamoka: ką parašote DI, saugoma įmonėje).
+# - 2026-12-28, perėjus pamoką naujoko akimis: paskutinio žingsnio pavadinimas – „Dabar – jūsų dovana“ („jūsų žmogus“
+#   skambėjo kaip vertimas). Faktų nekeista.
 # Pokalbis 1 žingsnyje – mūsų sugalvotas, ne DI atsakymas; žingsnis tai pasako. „ChatGPT“ nieko neklausėme.
 # Paveikslėliai – iš 239 ir 213 pamokų (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg, fix-own-*.svg.
 id: 245-ai-gift
@@ -89,7 +91,7 @@ steps:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
     tip: Norite dovanos, kurią pagaminsite patys? Taip ir parašykite. Nė viena netinka? Parašykite, kodėl.
-  - title: Dabar – jūsų žmogus
+  - title: Dabar – jūsų dovana
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -101,7 +103,7 @@ steps:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: Kainas ir prekes patikrinkite parduotuvėje – DI gali suklysti arba nežinoti, kas parduodama dabar.
-  - title: Dabar – jūsų žmogus
+  - title: Dabar – jūsų dovana
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

@@ -9,6 +9,8 @@
 # - AI makes mistakes: "it can produce incorrect or misleading outputs"
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth). So the person checks prices and products.
 # - No name needed: age and interests are enough for the AI (lesson 13: what you write to the AI is kept by the company).
+# - 2026-12-28, after a walk as a newcomer: the last step's title is "Now your own gift", as in Lithuanian. No fact
+#   changed.
 # The chat in step 1 is ours, not an AI answer; the step says so. We asked ChatGPT nothing.
 # Amounts have no currency, as in lesson 09, so a fork writes its own.
 # Pictures: from lessons 239 and 213 (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg, fix-own-*.svg.
@@ -18,7 +20,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 514
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "dc33283e133a", practice: "3f4d85d4ee03"}
+translatedFrom: {lang: lt, source: "8d07c7ac2aac", practice: "3f4d85d4ee03"}
 title: Don't know what to give? Ask AI
 summary: A birthday coming up and no ideas? Tell AI who the gift is for and how much you can spend, and it suggests a few ideas.
 minutes: 4
@@ -91,7 +93,7 @@ steps:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short request typed in the box, 2: the round button with an arrow.'
     tip: Want a gift you'll make yourself? Say so. None of them right? Say why.
-  - title: Now your own person
+  - title: Now your own gift
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -103,7 +105,7 @@ steps:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. On the right, the box enlarged: grey lines of the request at the top, and below them the text you wrote, ringed.'
     tip: Check prices and products in the shop; AI can be wrong or not know what's on sale now.
-  - title: Now your own person
+  - title: Now your own gift
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}

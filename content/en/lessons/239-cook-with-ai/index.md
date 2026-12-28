@@ -11,6 +11,8 @@
 #   that juices are clear, not pink" (WHO Europe,
 #   https://www.who.int/europe/news-room/fact-sheets/item/public-health-advice-on-food-safety-during-summer).
 # - What you don't eat: AI doesn't know until you say; the example is "No nuts" (a preference, not health data).
+# - 2026-12-28, after a walk as a newcomer: the WHO page read again, both sentences unchanged. Step 4's text first says
+#   what to get ready (look in the fridge), then what you don't eat; that AI doesn't know it is taught by question 2.
 # The chat in step 1 is made up by us, not an AI answer; the step says so. We asked ChatGPT nothing.
 # The list: 4 eggs, 3 potatoes, an onion, cheese, sour cream; it makes an omelette, a potato bake and potato pancakes.
 # Pictures: from lessons 225, 213 and 203 (media/shared/chatgpt/): phone-paste.svg, type.svg, lang-reply-*.svg,
@@ -21,7 +23,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 508
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "7337c6131242", practice: "133b97d9dac6"}
+translatedFrom: {lang: lt, source: "c00332db104e", practice: "133b97d9dac6"}
 title: What can you cook from what's in the fridge? Ask AI
 summary: A few things in the fridge and no ideas? AI suggests a few dishes and writes a recipe in steps. No trip to the shop.
 minutes: 5
@@ -103,7 +105,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write what you don't eat too, for example “No nuts”. The AI doesn't know until you say.
+      Look in your fridge and cupboard. Say what you don't eat too, for example “No nuts”.
     there: There, paste the request, write what you have under it and press the arrow.
     prompt: 'Suggest 3 simple dishes using only what I have. I won''t buy anything, but I have salt, oil and spices. For each one, say how long it takes. I have:'
     image:
@@ -115,7 +117,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write what you don't eat too, for example “No nuts”. The AI doesn't know until you say.
+      Look in your fridge and cupboard. Say what you don't eat too, for example “No nuts”.
     there: There, paste the request, write what you have under it and press Enter.
     prompt: 'Suggest 3 simple dishes using only what I have. I won''t buy anything, but I have salt, oil and spices. For each one, say how long it takes. I have:'
     image:

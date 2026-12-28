@@ -5,7 +5,15 @@
 #   (first question to AI), 28 (AI about what's on the screen), 244 (the AI asks one question at a time).
 # The key point: the AI can get sums wrong, so the textbook or the teacher checks the answer. The AI doesn't need the
 #   child's name or school.
-# The example: 25% off, percentages in year 7; the answer is 60 (the AI must not say it).
+# The example: 25% off, percentages in year 6; the answer is 60 (the AI must not say it).
+# School facts checked 2026-12-28 for the Lithuanian lesson (its national mathematics programme): fractions with
+#   different denominators in year 5, discount tasks in year 6 (so the example is a year 6 task, not year 7), the area
+#   of a rectangle in year 4; the sources are in the Lithuanian file. A fork writes the years of its own schools.
+# - ChatGPT is for people of 13 and over, under 18 with a parent's permission
+#   (https://openai.com/policies/eu-terms-of-use/, updated 2026-01-16): in the lesson an adult types and sends, the
+#   child only answers.
+# - ChatGPT has a study mode ("Study and learn"), for signed-in users only
+#   (https://openai.com/index/chatgpt-study-mode/); the lesson leaves it out, as its request works without an account.
 # Pictures: the existing ChatGPT drawings (media/shared/chatgpt/), as in lessons 244 and 245.
 id: 247-ai-homework
 status: published
@@ -13,7 +21,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 516
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "55e8200a9709", practice: "778322ee2fc4"}
+translatedFrom: {lang: lt, source: "a016b0ecf916", practice: "778322ee2fc4"}
 title: AI helps a child understand their homework
 summary: A child is stuck on a task, and you don't remember how to solve it? Ask the AI to explain it step by step, and let the child find the answer.
 minutes: 5
@@ -47,9 +55,9 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      ChatGPT will explain a year 7 task about a discount.
+      ChatGPT will explain a year 6 task about a discount.
     there: There, hold your finger on the box, press **Paste**, then press the arrow.
-    prompt: Help my child understand a task. My child is in year 7. The task is “A jacket cost 80. Now it's 25% cheaper. What does it cost now?” Don't give the answer. Explain one step at a time, and after each step ask the child what comes next.
+    prompt: Help my child understand a task. My child is in year 6. The task is “A jacket cost 80. Now it's 25% cheaper. What does it cost now?” Don't give the answer. Explain one step at a time, and after each step ask the child what comes next.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
@@ -60,9 +68,9 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      ChatGPT will explain a year 7 task about a discount.
+      ChatGPT will explain a year 6 task about a discount.
     there: There, click the box, hold down Ctrl (on a Mac, Cmd) and press V, then press Enter.
-    prompt: Help my child understand a task. My child is in year 7. The task is “A jacket cost 80. Now it's 25% cheaper. What does it cost now?” Don't give the answer. Explain one step at a time, and after each step ask the child what comes next.
+    prompt: Help my child understand a task. My child is in year 6. The task is “A jacket cost 80. Now it's 25% cheaper. What does it cost now?” Don't give the answer. Explain one step at a time, and after each step ask the child what comes next.
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. Several lines of text in the grown text box, which is ringed.'
@@ -71,7 +79,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Read the AI's question with the child. Type their answer in the box (1) and press the arrow (2). The AI says whether it's right and asks the next question.
+      Read the AI's question with the child. Type the child's answer in the box (1) and press the arrow (2). The AI says whether it's right and asks the next question.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1: a short answer typed in the box, 2: the round button with an arrow.'
@@ -80,7 +88,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Read the AI's question with the child. Type their answer in the box (1) and press the arrow (2). The AI says whether it's right and asks the next question.
+      Read the AI's question with the child. Type the child's answer in the box (1) and press the arrow (2). The AI says whether it's right and asks the next question.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short answer typed in the box, 2: the round button with an arrow.'
