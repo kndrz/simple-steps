@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 443 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Belaidė pelė vakar veikė, o šiandien žymeklis nejuda. Ką tikrinate pirmiausia?
+    answers:
+      - text: Jungiklį apačioje ir baterijas.
+        right: true
+        why: Teisingai. Dažniausiai kaltos išsikrovusios baterijos.
+      - text: Ar kompiuteryje neliko vietos.
+        why: Ne. Vieta pelės darbui netrukdo.
+      - text: Ar internetas veikia.
+        why: Ne. Pelei internetas nereikalingas.
+  - question: Baterijos naujos, jungiklis įjungtas, bet pelė vis tiek neveikia. Ką darote toliau?
+    answers:
+      - text: Įkišu imtuvą į kitą USB lizdą.
+        right: true
+        why: Teisingai. Gal tas lizdas ar ryšys sutriko.
+      - text: Iš naujo įdiegiu visas kompiuterio programas.
+        why: Ne. Programos pelės neišjungia.
+      - text: Išmetu pelę ir perku kitą.
+        why: Per anksti. Pirmiausia pabandykite kitą lizdą.
+  - question: Pelė veikia, bet žymeklis trūkčioja, kai ją stumdote ant stiklinio stalo. Ką darote?
+    answers:
+      - text: Padedu po pele kilimėlį ar popieriaus lapą.
+        right: true
+        why: Teisingai. Stiklas ir blizgūs paviršiai pelei trukdo.
+      - text: Stumdau pelę ant stiklo greičiau.
+        why: Ne. Nuo to žymeklis nejudės sklandžiau.
+      - text: Paleidžiu kompiuterį iš naujo ir bandau vėl.
+        why: Nepadės. Kaltas paviršius po pele.

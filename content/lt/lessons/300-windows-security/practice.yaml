@@ -28,7 +28,7 @@ check:
     answers:
       - text: Neatidėti sistemos naujinių.
         right: true
-        why: Apsauga jau įmontuota. Naujiniai užlopo naujai rastas spragas.
+        why: Apsauga jau įmontuota. Naujiniai užlopo neseniai rastas spragas.
       - text: Įsidiegti pirmą rastą antivirusinę.
         why: Nebūtina – apsauga jau įmontuota.
       - text: Nieko – „Mac“ virusų nebūna.

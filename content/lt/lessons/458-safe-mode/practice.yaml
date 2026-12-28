@@ -1,0 +1,29 @@
+# „Pasitikrinkite“ 458 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
+check:
+  - question: Telefone dingo banko programėlė, o ekrano kampe parašyta „Saugus režimas“. Kas atsitiko programėlei?
+    answers:
+      - text: Ji tik laikinai išjungta.
+        right: true
+        why: Teisingai. Paleiskite telefoną iš naujo – ji grįš.
+      - text: Ją ištrynė virusas.
+        why: Ne. Saugiuoju režimu jūsų įdiegtos programėlės tik išjungiamos.
+      - text: Ją uždarė bankas.
+        why: Ne. Bankas čia niekuo dėtas – telefonas veikia saugiuoju režimu.
+  - question: Paleidote telefoną iš naujo, užrašo nebėra, bet neveikia internetas. Viršuje matyti lėktuvas. Ką darote?
+    answers:
+      - text: Išjungiu lėktuvo režimą.
+        right: true
+        why: Teisingai. Saugusis režimas kartais jį įjungia.
+      - text: Dar kartą paleidžiu telefoną iš naujo.
+        why: Ne. Kol įjungtas lėktuvo režimas, interneto nebus.
+      - text: Skambinu interneto tiekėjui.
+        why: Ne. Užtenka išjungti lėktuvo režimą.
+  - question: Telefonas kaskart vėl pasileidžia saugiuoju režimu. Ką darote?
+    answers:
+      - text: Nuimu dėklą ir paleidžiu telefoną iš naujo.
+        right: true
+        why: Teisingai. Dėklas gali spausti garsumo mygtuką.
+      - text: Ištrinu visas programėles.
+        why: Ne. Pirmiausia nuimkite dėklą – jis gali spausti mygtuką.
+      - text: Atkuriu gamyklinius nustatymus.
+        why: Ne. Taip ištrinsite viską. Pirmiausia nuimkite dėklą.
