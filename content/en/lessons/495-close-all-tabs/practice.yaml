@@ -1,0 +1,29 @@
+# "Check yourself" for lesson 495 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You've closed all tabs. What happened to the websites?
+    answers:
+      - text: They're deleted for good.
+        why: You can open a website again at any time.
+      - text: They closed, but you can open them again.
+        right: true
+        why: Only the tabs closed; the websites didn't go anywhere.
+      - text: They're still open, just hidden.
+        why: They're no longer in the list of tabs.
+  - question: You're about to close all tabs. What happens to this lesson?
+    answers:
+      - text: It stays open.
+        why: All tabs close, this one too.
+      - text: It gets deleted.
+        why: The lesson doesn't go anywhere; come back through the My progress page.
+      - text: It closes too.
+        right: true
+        why: You can come back through the My progress page.
+  - question: You've closed the tabs, but you need a recipe you saw yesterday. Where do you look?
+    answers:
+      - text: In the browser's history.
+        right: true
+        why: Recently visited websites are there.
+      - text: Nowhere; it's gone.
+        why: The website isn't deleted; you'll find it in your history.
+      - text: In the phone's photos.
+        why: Websites aren't kept there; look in your history.

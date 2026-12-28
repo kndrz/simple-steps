@@ -1,0 +1,32 @@
+# "Check yourself" for lesson 493 (docs/LESSONS.md): each question is a new example.
+check:
+  - question: You want the video to fill the whole screen. What do you press?
+    image:
+      src: media/shared/fullvid/controls.svg
+      alt: 'A video at the top of the phone, with buttons: two bars and two arrows in the middle, a gear at the top right, four corners at the bottom right.'
+    answers:
+      - text: The four corners at the bottom right.
+        right: true
+        why: Then turn the phone sideways.
+      - text: The two bars in the middle.
+        why: They pause the video.
+      - text: The gear at the top.
+        why: That's the settings, such as subtitles and quality.
+  - question: There are no buttons on the picture. What do you do?
+    answers:
+      - text: I restart the phone.
+        why: Pressing the picture is enough.
+      - text: I press the picture once.
+        right: true
+        why: The buttons show for a few seconds.
+      - text: I wait for them to appear by themselves.
+        why: They only show when you press the picture.
+  - question: You've finished watching full screen. How do you get back to the list?
+    answers:
+      - text: I close the YouTube app and open it again.
+        why: No need. Leaving full screen mode is enough.
+      - text: I press the volume button.
+        why: That only changes the sound.
+      - text: I swipe down on the picture.
+        right: true
+        why: Or press the picture and the sign at the bottom right.

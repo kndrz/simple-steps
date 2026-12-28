@@ -1,0 +1,30 @@
+# "Check yourself" for lesson 492 (docs/LESSONS.md): each question is a new situation. The AI's words here are made up.
+# When translating: translate the words, keep the order of the answers and right:.
+check:
+  - question: When you ask AI, why paste the whole sentence, not just one word?
+    answers:
+      - text: The sentence shows AI which meaning fits.
+        right: true
+        why: The same word or abbreviation can mean several things.
+      - text: So AI has more text to read.
+        why: It isn't about the amount; the sentence shows what it's about.
+      - text: AI doesn't explain single words.
+        why: It does, but it may pick the wrong meaning.
+  - question: The sentence has your name and account number in it. What do you do before you paste it?
+    answers:
+      - text: Nothing; AI will forget them.
+        why: You don't know where the text will be kept. Delete them.
+      - text: I delete them.
+        right: true
+        why: They aren't needed to explain a word.
+      - text: I ask AI not to read them.
+        why: That won't help; the text is sent all the same. Delete them.
+  - question: AI has explained it, but it still isn't clear. What do you do?
+    answers:
+      - text: I close the page; AI can't help here.
+        why: Ask it to explain more simply; AI will put it another way.
+      - text: I ask the same thing in the same words.
+        why: You'll get a similar answer. Ask it to explain more simply.
+      - text: I ask it to explain more simply, with an example.
+        right: true
+        why: AI will explain it in other words.
