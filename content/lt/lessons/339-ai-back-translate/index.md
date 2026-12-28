@@ -10,6 +10,14 @@
 # - 1 žingsnio vertimai atgal – mūsų sugalvoti; žingsnis tai pasako.
 # Paveikslėliai: „ChatGPT“ piešiniai – iš 203, 145 ir 329 pamokų (media/shared/chatgpt/); praktikos piešinys –
 #   media/shared/backtr/.
+# Patikrinta 2026-12-28, „OpenAI“ pagalba „The ChatGPT home page“ (straipsnis 9125172): be paskyros „ChatGPT“ veikia
+#   Europoje, bet „some users may be asked to log in or sign up before sending a message“; „While logged out, you
+#   can only have one conversation at a time. If you have an existing chat, your current chat will no longer be
+#   accessible once you start a new chat.“ Todėl pasitikrinimo atsakymas nebeteigia, kad senas pokalbis lieka.
+#   Nepatikrinta tikrame ekrane: ar neprisijungus mygtukas „Atidaryti chatgpt.com“ naujame skirtuke visada rodo
+#   tuščią naują pokalbį (žr. pirmą punktą aukščiau).
+# 2026-12-28, pradedančiojo perėjimas: kopijavimo ženklas vadinamas „ženklas su dviem lapeliais“; savo žinutės
+#   žingsnis vienu sakiniu pasako sąskaitos numerio DI nerašyti (pavyzdyje prašoma grąžinti užstatą į sąskaitą).
 id: 339-ai-back-translate
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kaip DI išvers pavyzdį ir kaip – atgal"
@@ -72,7 +80,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: Po atsakymu paspauskite du lapelius – vertimas nukopijuotas.
+    text: Po atsakymu paspauskite ženklą su dviem lapeliais – vertimas nukopijuotas.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
@@ -80,7 +88,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Po atsakymu spustelėkite du lapelius – vertimas nukopijuotas.
+    text: Po atsakymu spustelėkite ženklą su dviem lapeliais – vertimas nukopijuotas.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
@@ -94,7 +102,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    tip: Žodžiai šiek tiek kitokie? Tai normalu. Svarbu, kad sutaptų prasmė, datos ir skaičiai.
+    tip: Žodžiai šiek tiek kitokie? Nieko tokio. Svarbu, kad sutaptų prasmė, datos ir skaičiai.
   - title: Išverskite atgal naujame pokalbyje
     kind: do
     only: [windows, mac, chromebook]
@@ -105,13 +113,13 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
-    tip: Žodžiai šiek tiek kitokie? Tai normalu. Svarbu, kad sutaptų prasmė, datos ir skaičiai.
+    tip: Žodžiai šiek tiek kitokie? Nieko tokio. Svarbu, kad sutaptų prasmė, datos ir skaičiai.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pagalvokite, kokią žinutę norite išsiųsti kita kalba.
+      Sugalvokite žinutę, kurią siųsite kita kalba. Sąskaitos numerį įrašysite vėliau patys.
     there: Ten įklijuokite prašymą, po juo parašykite savo žinutę ir spauskite rodyklę.
     prompt: 'Išversk į anglų kalbą. Rašyk paprastai ir mandagiai, atsakyk tik vertimu:'
     image:
@@ -123,7 +131,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pagalvokite, kokią žinutę norite išsiųsti kita kalba.
+      Sugalvokite žinutę, kurią siųsite kita kalba. Sąskaitos numerį įrašysite vėliau patys.
     there: Ten įklijuokite prašymą, po juo parašykite savo žinutę ir paspauskite Enter.
     prompt: 'Išversk į anglų kalbą. Rašyk paprastai ir mandagiai, atsakyk tik vertimu:'
     image:

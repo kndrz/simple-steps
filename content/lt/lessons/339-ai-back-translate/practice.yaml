@@ -18,8 +18,8 @@ check:
       - text: Ten DI nemato jūsų teksto.
         right: true
         why: Tada DI išvers tai, kas parašyta, o ne tai, ką prisimena iš jūsų žinutės.
-      - text: Senas pokalbis jau dingo.
-        why: Ne – jis lieka. Bet jame DI mato ir jūsų žinutę.
+      - text: Senas pokalbis per ilgas.
+        why: Pokalbio ilgis čia nesvarbus. Svarbu, kad DI nematytų jūsų žinutės.
       - text: Naujame pokalbyje DI greitesnis.
         why: Greitis tas pats. Svarbu, kad DI nematytų jūsų žinutės.
   - question: 'Išvertus atgal, vietoje „Atvažiuosiu“ parašyta „Atvyksiu“. Ką darote?'
@@ -28,6 +28,6 @@ check:
         right: true
         why: Žodžiai skiriasi, bet prasmė ta pati – vertimas geras.
       - text: Verčiu, kol žodžiai sutaps.
-        why: Nebūtina – kalbos skiriasi, todėl žodžiai retai sutampa visiškai.
+        why: Kalbos skiriasi, todėl žodžiai retai sutampa visiškai.
       - text: Rašau be DI.
-        why: Nereikia – vertimas geras, prasmė išliko.
+        why: Vertimas geras, prasmė išliko – galite siųsti.
