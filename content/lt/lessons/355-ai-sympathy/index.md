@@ -111,4 +111,4 @@ steps:
 ---
 Trumpa žinutė geriau už tylą. Artimam žmogui galite ir paskambinti – užteks pasakyti, kad jums labai gaila ir kad esate šalia.
 
-DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Kaip su DI parašyti sveikinimą ar padėką, rodo pamoka [„Žinutė artimiesiems – padės DI“](lesson:07-family-message).
+DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Taip pat su DI galite parašyti sveikinimą ar padėką.
