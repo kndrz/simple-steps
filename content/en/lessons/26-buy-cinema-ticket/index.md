@@ -13,7 +13,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [short 1, step 3 open]
-translatedFrom: {lang: lt, source: "5e507017694b", practice: "62b2062af611"}
+translatedFrom: {lang: lt, source: "94a6c91e285d", practice: "62b2062af611"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -55,7 +55,7 @@ steps:
   - title: Try buying a ticket
     kind: do
     text: |
-      In a made-up cinema, choose a show and a seat, check the order and pay. You pay nothing here. The example shows a phone, but a computer works the same way.
+      This is only practice: you pay nothing. In a made-up cinema, choose a show and a seat, check the order and pay. A computer works the same way.
   - title: Open a cinema's website
     kind: do
     open: {url: https://www.google.com, name: Google}
