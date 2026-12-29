@@ -12,7 +12,7 @@ status: published
 order: 601
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "11ccb9a79ce3", practice: "a8c0c992b0a6"}
+translatedFrom: {lang: lt, source: "c1dd4341e212", practice: "a8c0c992b0a6"}
 title: Someone keeps emailing you? Block the sender
 summary: A pushy seller or a stranger keeps writing? In Gmail you can block the sender, and their emails go to spam.
 minutes: 2
@@ -59,4 +59,4 @@ steps:
 ---
 A blocked person's emails go to the Spam folder. Changed your mind? Open their email and choose “Unblock …” in the same menu.
 
-To stop shop emails, see [“Too many shop emails? Unsubscribe”](lesson:190-unsubscribe). To block an unwanted phone number, see [“Block an unwanted number”](lesson:43-block-number).
+To stop shop emails, see [“Get rid of emails you don't want”](lesson:78-unsubscribe). To block an unwanted phone number, see [“Block an unwanted number”](lesson:43-block-number).

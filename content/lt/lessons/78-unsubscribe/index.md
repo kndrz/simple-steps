@@ -21,6 +21,7 @@ teaches: [unsubscribe]
 skills: {unsubscribe: Atsisakyti nereikalingų laiškų}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [190-unsubscribe]
 short:
   - Pažįstamos parduotuvės laiškas? Viršuje prie siuntėjo paspauskite „Atšaukti prenumeratą“.
   - Nepažįstamas siuntėjas? Nieko laiške nespauskite – pažymėkite jį kaip šlamštą.

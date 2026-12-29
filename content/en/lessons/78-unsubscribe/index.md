@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "7cf1c9b8ec90", practice: "48b8da5f3ee2"}
+translatedFrom: {lang: lt, source: "3d9491d6f921", practice: "48b8da5f3ee2"}
 order: 306
 group: safe
 reviewed: 2026-12-25
@@ -22,6 +22,7 @@ teaches: [unsubscribe]
 skills: {unsubscribe: Stop emails you don't want}
 uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [190-unsubscribe]
 short:
   - A letter from a shop you know? At the top, by the sender, press “Unsubscribe”.
   - A sender you don't know? Do not press anything in the letter; mark it as spam.
