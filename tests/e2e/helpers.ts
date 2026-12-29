@@ -47,7 +47,31 @@ export function builtPages(): string[] {
   return walk('dist')
     .filter((f: string) => f.endsWith('.html') && !f.replace(/\\/g, '/').startsWith(legacyPrefix))
     .map((f: string) => f.replace(/index\.html$/, '').replace(/\\/g, '/'))
+    .filter((path: string) => !forwardsFolded(path))
     .sort();
+}
+
+/**
+ * A page at the address of a lesson that is gone (folded into another, `replaces:`): it only
+ * forwards (src/pages/[legacy]/[...rest].astro), like the old /<defaultLocale>/ addresses.
+ */
+function forwardsFolded(path: string): boolean {
+  const id = path.match(/(?:^|\/)lessons\/(\d[^/]*)\//)?.[1];
+  return id !== undefined && !lessonIds.has(id);
+}
+
+/** A lesson that replaces another (`replaces:`, docs/LESSONS.md) in the default language, if any. */
+export function foldedLesson(): { id: string; old: string } | undefined {
+  for (const id of readdirSync(`content/${lang}/lessons`)) {
+    const file = `content/${lang}/lessons/${id}/index.md`;
+    const old = existsSync(file)
+      ? readFileSync(file, 'utf8')
+          .match(/^replaces: \[([^\],]+)/m)?.[1]
+          ?.trim()
+      : undefined;
+    if (old) return { id, old };
+  }
+  return undefined;
 }
 
 /**

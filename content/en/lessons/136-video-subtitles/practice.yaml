@@ -27,4 +27,4 @@ check:
       - text: You need to install a new app.
         why: No need. This video simply has no subtitles.
       - text: You must pay for a YouTube subscription.
-        why: No, subtitles are free. This video doesn't have any.
+        why: Subtitles are free. This video doesn't have any.

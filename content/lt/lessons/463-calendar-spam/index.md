@@ -45,7 +45,7 @@ steps:
     text: Įvykyje rašoma, kad telefone virusas, o pašalinsite jį paspaudę nuorodą.
     compare:
       - text: Paspausti nuorodą
-        why: Ji veda į sukčių svetainę. Ten prašys mokėti ar įdiegti programėlę.
+        why: Ji veda į sukčių svetainę. Ten bus prašoma sumokėti ar įdiegti programėlę.
         good: false
       - text: Nespausti ir pašalinti tą kalendorių
         why: Tinka. Telefonas neužkrėstas – tereikia atsikratyti šlamšto.

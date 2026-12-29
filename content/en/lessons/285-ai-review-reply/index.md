@@ -9,7 +9,7 @@ unverified: "Nobody has sent ChatGPT this request: the reply it writes hasn't be
 order: 554
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "db934d6674bd", practice: "afdb977ebf64"}
+translatedFrom: {lang: lt, source: "9fa16ec29bdb", practice: "afdb977ebf64"}
 title: A bad review online? AI helps you answer calmly
 summary: A customer posted an angry review? AI helps you write a short, calm reply that future customers will read too.
 minutes: 5
@@ -30,7 +30,7 @@ steps:
   - title: Which reply helps?
     kind: read
     text: |
-      A customer wrote: “Two hours late. I won't call them again.” Everyone choosing you will see your reply.
+      A customer wrote: “Two hours late. I won't call them again.” Future customers will see your reply too.
     compare:
       - text: “Your own fault; you weren't home.”
         why: Others read a public argument, and they pick someone else.
@@ -39,7 +39,7 @@ steps:
         why: Others see only the complaint and never hear your side.
         good: false
       - text: “Sorry for being late. Please call me and we'll sort it out.”
-        why: That works. It's short and calm, and it shows you solve problems.
+        why: It's short and calm, and it shows you solve problems.
         good: true
   - title: Try our example
     kind: do
@@ -89,26 +89,26 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, paste the review and write what really happened.
-    there: There, paste the request, then the review and what happened under it, and press the arrow.
+      Under the request, write what the customer wrote and what really happened. Leave out their name.
+    there: There, paste the request, add what the customer wrote and what happened, press the arrow.
     prompt: 'Write a short, calm public reply to a customer''s review. Don''t argue; thank them for the feedback, apologise if there''s a reason to, and offer to get in touch. Up to 4 sentences. The review and what happened:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, outlined.'
-    tip: Don't give the AI the customer's name; the reply doesn't need it.
+    tip: A long review? Paste the request first. Then go back to the review, copy it and paste it under the request.
   - title: Now, your review
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, paste the review and write what really happened.
-    there: There, paste the request, then the review and what happened under it, and press Enter.
+      Under the request, write what the customer wrote and what really happened. Leave out their name.
+    there: There, paste the request, add what the customer wrote and what happened, press Enter.
     prompt: 'Write a short, calm public reply to a customer''s review. Don''t argue; thank them for the feedback, apologise if there''s a reason to, and offer to get in touch. Up to 4 sentences. The review and what happened:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you wrote, outlined.'
-    tip: Don't give the AI the customer's name; the reply doesn't need it.
+    tip: A long review? Paste the request first. Then go back to the review, copy it and paste it under the request.
 ---
-It's not only the angry customer who reads your reply, but everyone choosing you. A calm reply shows you solve problems. Reply to good reviews too? It's worth it; a short “Thank you” is enough.
+It's not only the angry customer who reads your reply, but future customers too. A calm reply shows you solve problems. Reply to good reviews too? It's worth it; a short “Thank you” is enough.
 
 Is the review false or offensive? Most sites have a button to report it. To answer a customer by email, see [the lesson on replying to clients](lesson:10-client-reply).

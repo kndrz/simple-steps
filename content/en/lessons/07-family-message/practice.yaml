@@ -27,6 +27,6 @@ check:
         right: true
         why: AI remembers the chat and writes a simpler version at once.
       - text: I write the whole greeting again myself.
-        why: No need. One word in the same chat is enough.
+        why: One word in the same chat is enough.
       - text: I send it as it is. It will do.
         why: Your friend will feel these are not your words. Ask for a simpler one.

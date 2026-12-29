@@ -7,10 +7,14 @@
 #   Nobody has sent these requests to ChatGPT – the answer may differ from the example in step 1.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/); for the check, two glasses
 #   (media/shared/toast/).
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out).
+# 2026-12-28, after walking the lesson in order: step 1 no longer repeats the label of the example; step 3 has a
+#   shorter sentence to type; in the check, a more likely wrong answer stands in place of the ID number (step 4
+#   says no surname or address is needed).
 id: 280-ai-toast
 status: published
 unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real screen how long the toast is or what tone the AI writes in"
-translatedFrom: {lang: lt, source: "02a487a740b7", practice: "8a75bcd7090a"}
+translatedFrom: {lang: lt, source: "f8026160161e", practice: "93d1f8b349bc"}
 order: 549
 group: life
 reviewed: 2026-12-27
@@ -34,7 +38,7 @@ open: https://chatgpt.com
 steps:
   - title: "See it: a toast for Mum's 60th"
     kind: read
-    text: We made up this chat; the AI may answer differently. The more real details you give, the more the toast sounds like that person.
+    text: The more real details you give, the more the toast is about that person and nobody else.
     example:
       app: An example we made up
       turns:
@@ -70,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      In the box (1), write: “Shorter and simpler, so it's easy to say.” Press the arrow (2).
+      In the box (1), write: “Shorter and simpler.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 – a short request typed in the box, 2 – the round button with an arrow.'
@@ -79,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      In the box (1), write: “Shorter and simpler, so it's easy to say.” Press the arrow (2).
+      In the box (1), write: “Shorter and simpler.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 – a short request typed in the box, 2 – the round button with an arrow.'

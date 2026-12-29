@@ -21,12 +21,12 @@ check:
         why: Jonas perskaitys ir tai, ką DI parašė jums. Palikite tik pačią žinutę ir pridėkite savo vardą.
       - text: Nieko. Žinutę rašau iš naujo.
         why: Žinutė gera. Užtenka ištrinti DI žodžius ir pridėti savo vardą.
-  - question: DI parašė sveikinimą draugui, bet jis per daug oficialus. Ką darote?
+  - question: DI parašė draugui sveikinimą, bet jis per daug oficialus. Ką darote?
     answers:
       - text: Pokalbyje parašau „Paprasčiau“.
         right: true
         why: DI prisimena pokalbį ir iškart parašys paprastesnį variantą.
       - text: Visą sveikinimą parašau iš naujo.
-        why: Nereikia. Užtenka vieno žodžio tame pačiame pokalbyje.
+        why: Užtenka vieno žodžio tame pačiame pokalbyje.
       - text: Siunčiu, kaip yra. Tiks.
         why: Draugas pajus, kad tai ne jūsų žodžiai. Paprašykite paprastesnio.

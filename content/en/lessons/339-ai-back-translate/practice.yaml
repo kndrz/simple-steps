@@ -18,8 +18,8 @@ check:
       - text: There AI can't see your text.
         right: true
         why: Then AI translates what's written, not what it remembers from your message.
-      - text: The old chat is gone.
-        why: No – it's still there. But in it, AI sees your message too.
+      - text: The old chat is too long.
+        why: The chat's length doesn't matter here. What matters is that AI can't see your message.
       - text: AI is faster in a new chat.
         why: Same speed. What matters is that AI can't see your message.
   - question: Translated back, “I'll be there” became “I'll arrive”. What do you do?
@@ -28,6 +28,6 @@ check:
         right: true
         why: The words differ, but the meaning is the same – it's a good translation.
       - text: I translate until the words match.
-        why: No need – languages differ, so the words rarely match exactly.
+        why: Languages differ, so the words rarely match exactly.
       - text: I write it without AI.
-        why: No need – the translation is good, the meaning held.
+        why: The translation is good and the meaning held. You can send it.

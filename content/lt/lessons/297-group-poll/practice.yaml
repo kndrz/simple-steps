@@ -10,9 +10,9 @@ check:
         right: true
         why: Skaičius rodo, kiek žmonių pasirinko tą atsakymą.
       - text: Šeštadienį liko trys laisvos vietos.
-        why: Ne – skaičius rodo, kiek žmonių jau pasirinko.
+        why: Skaičius rodo, kiek žmonių jau pasirinko, o ne kiek vietų liko.
       - text: Trys žmonės dar nebalsavo.
-        why: Ne – tai tie, kurie pažymėjo šeštadienį.
+        why: Trys – tai tie, kurie jau pažymėjo šeštadienį.
   - question: Norite, kad kiekvienas pasirinktų tik vieną dieną. Ką darote prieš siųsdami?
     answers:
       - text: Išjungiu kelių atsakymų jungiklį.
@@ -28,6 +28,6 @@ check:
         right: true
         why: Kas ką pasirinko, gali pažiūrėti kiekvienas grupės narys.
       - text: Ne – apklausa slapta.
-        why: Ne, balsus mato visi grupėje.
+        why: Balsus mato visi grupėje.
       - text: Mato tik tas, kas ją sukūrė.
         why: Ne tik – mato visi grupės nariai.

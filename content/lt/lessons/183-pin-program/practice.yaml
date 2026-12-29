@@ -4,12 +4,12 @@ check:
   - question: Prisegėte naršyklę prie apatinės juostos ir uždarėte jos langą. Kas liko juostoje?
     answers:
       - text: Nieko – teks ieškoti iš naujo.
-        why: Ne, prisegta piktograma lieka ir uždarius programą.
+        why: Prisegta piktograma lieka ir uždarius programą.
       - text: Naršyklės piktograma.
         right: true
-        why: Taip. Spustelėsite ją, ir naršyklė vėl atsidarys.
+        why: Spustelėsite ją, ir naršyklė vėl atsidarys.
       - text: Visi atidaryti puslapiai.
-        why: Ne, lieka tik programos piktograma, o ne jos puslapiai.
+        why: Lieka tik programos piktograma, o ne jos puslapiai.
   - question: Apatinėje juostoje per daug piktogramų, kai kurių nenaudojate. Ką daryti?
     answers:
       - text: Ištrinti tas programas iš kompiuterio.
@@ -18,12 +18,12 @@ check:
         why: Galima. Nereikalingą piktogramą atsegsite tuo pačiu meniu.
       - text: Atsegti tas, kurių nenaudojate.
         right: true
-        why: Taip. Spustelėkite piktogramą dešiniuoju pelės mygtuku ir atsekite („Mac“ – nutempkite iš juostos).
+        why: Spustelėkite piktogramą dešiniuoju pelės mygtuku ir atsekite („Mac“ – nutempkite iš juostos).
   - question: Vakar uždarėte skaičiuotuvą, o šiandien jo nerandate. Ką daryti?
     answers:
       - text: Rasti jį paieškoje ir prisegti.
         right: true
-        why: Taip. Programa niekur nedingo, o prisegta bus visada čia pat.
+        why: Programa niekur nedingo, o prisegta bus visada čia pat.
       - text: Įdiegti skaičiuotuvą iš naujo.
         why: Nereikia – jis kompiuteryje yra. Užtenka jį rasti paieškoje.
       - text: Laukti, kol atsiras pats.

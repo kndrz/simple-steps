@@ -5,26 +5,26 @@ check:
     answers:
       - text: Ar neįjungtas Caps Lock.
         right: true
-        why: Taip. Kai Caps Lock įjungtas, slaptažodis parašomas didžiosiomis ir netinka.
+        why: Kai Caps Lock įjungtas, slaptažodis parašomas didžiosiomis ir netinka.
       - text: Ar veikia internetas.
         why: Tada užrašas būtų kitoks. Pirmiausia patikrinkite Caps Lock.
       - text: Ar nepasenęs kompiuteris.
-        why: Ne, slaptažodžiui tai nesvarbu. Patikrinkite Caps Lock.
+        why: Slaptažodžiui tai nesvarbu. Patikrinkite Caps Lock.
   - question: Rašote laišką, o visos raidės – DIDŽIOSIOS. Ką darote?
     answers:
-      - text: Ištrinu ir rašau iš naujo, su Shift.
+      - text: Ištrinu ir rašau iš naujo, o Shift laikau nuspaustą.
         why: Nereikia. Vienas Caps Lock paspaudimas grąžins mažąsias.
       - text: Vieną kartą paspaudžiu Caps Lock.
         right: true
-        why: Taip. Parašytą tekstą, jei reikia, pataisysite.
+        why: Parašytą tekstą, jei reikia, pataisysite.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Nereikia – užtenka vieno klavišo.
   - question: Skaičių blokas klaviatūros dešinėje nerašo skaičių. Ką paspausti?
     answers:
       - text: Caps Lock.
-        why: Ne, jis keičia tik raidžių dydį.
+        why: Jis keičia tik raidžių dydį.
       - text: Enter.
-        why: Ne, Enter tik pradeda naują eilutę.
+        why: Enter tik pradeda naują eilutę.
       - text: Num Lock.
         right: true
-        why: Taip. Jis įjungia to bloko skaičius.
+        why: Jis įjungia to bloko skaičius.

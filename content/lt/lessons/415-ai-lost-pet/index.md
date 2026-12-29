@@ -42,7 +42,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: dingo šuo'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kad šuo draugiškas, niekas nerašė – DI tai pridėjo pats. Tokias eilutes ištrinkite.
+    text: Kad šuo draugiškas, niekas nerašė – DI tai pridėjo pats. Tokias eilutes ištrinkite.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -83,25 +83,25 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas, kur ir kada dingo ir kaip jis atrodo.
+      Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal jį atpažinsite tikrąjį radėją.
     there: Ten įklijuokite prašymą, po juo parašykite, kas ir kur dingo, ir paspauskite rodyklę.
     prompt: 'Parašyk trumpą skelbimą apie dingusį augintinį. Kas, kur ir kada dingo, kaip atrodo:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Namų adreso irgi nereikia – užteks telefono numerio.
+    tip: Namų adreso nereikia – užteks telefono numerio. Po atsakymu paspauskite du lapelius ir įklijuokite skelbimą ten, kur jį skelbsite.
   - title: Dabar – jūsų skelbimas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas, kur ir kada dingo ir kaip jis atrodo.
+      Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal jį atpažinsite tikrąjį radėją.
     there: Ten įklijuokite prašymą, po juo parašykite, kas ir kur dingo, ir paspauskite Enter.
     prompt: 'Parašyk trumpą skelbimą apie dingusį augintinį. Kas, kur ir kada dingo, kaip atrodo:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Namų adreso irgi nereikia – užteks telefono numerio.
+    tip: Namų adreso nereikia – užteks telefono numerio. Po atsakymu paspauskite du lapelius ir įklijuokite skelbimą ten, kur jį skelbsite.
   - title: Atsiliepė „radėjas“?
     kind: read
     text: Paprašykite naujos nuotraukos ir paklauskite apie ženklą, kurio nerašėte. Kuris „radėjas“ tikras?
@@ -110,7 +110,7 @@ steps:
         why: Sukčiaus ženklas. Iš anksto nemokėkite.
         good: false
       - text: Prašo pasakyti kodą iš SMS, „kad įsitikintų, jog šuo jūsų“
-        why: Taip vagiamos paskyros. Kodo niekam nesakykite.
+        why: Šitaip vagiamos paskyros. Kodo niekam nesakykite.
         good: false
       - text: Atsiunčia naują nuotrauką ir žino ženklą, kurio nerašėte
         why: Panašu į tikrą radėją. Susitikite viešoje vietoje.
@@ -118,4 +118,4 @@ steps:
 ---
 Skelbimą išspausdinkite ir priklijuokite netoli vietos, kur augintinis dingo. Tekstą įkelkite ir į savo vietovės grupes socialiniuose tinkluose.
 
-Kaip sukčiai kodu iš SMS užvaldo paskyrą, rodo pamoka [„Prašoma balsuoti konkurse? Taip vagiamos „WhatsApp“ paskyros“](lesson:311-vote-scam).
+Kaip sukčiai kodu iš SMS užvaldo paskyrą, rodo pamoka [Prašoma balsuoti konkurse? Taip vagiamos „WhatsApp“ paskyros](lesson:311-vote-scam).

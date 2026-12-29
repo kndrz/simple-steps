@@ -30,4 +30,4 @@ check:
       - text: When you ask for a fun joke.
         why: A joke doesn't need a source.
       - text: Never – AI is always right.
-        why: It isn't, which is why checking is worth it.
+        why: AI is sometimes wrong, which is why checking is worth it.

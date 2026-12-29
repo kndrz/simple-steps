@@ -14,7 +14,7 @@ check:
         why: The backup shows the same as the phone, so a deleted photo disappears from it too.
       - text: It goes from the backup too, but can be restored for 30 days.
         right: true
-        why: Yes. A photo deleted by mistake can be brought back within 30 days.
+        why: A photo deleted by mistake can be brought back within 30 days.
       - text: The phone will not let you delete it while backing up.
         why: It will. So delete only what you really do not need.
   - question: You just switched the backup on, and the phone has 3000 photos. What next?

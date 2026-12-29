@@ -27,4 +27,4 @@ check:
       - text: In the photo gallery, with the videos.
         why: Voice recordings stay in the recording app.
       - text: In the messages app.
-        why: No, unless you sent it to someone.
+        why: Only if you sent it to someone.

@@ -18,8 +18,8 @@ check:
       - text: Įjungtas energijos taupymo režimas.
         right: true
         why: Kol jis įjungtas, ekranas užgęsta po 30 sekundžių. Geltonas akumuliatorius tai ir rodo.
-      - text: Pasirinkimas kažkodėl neišsisaugojo.
-        why: Išsisaugojo. Tik energijos taupymo režimas jį riboja iki 30 sekundžių.
+      - text: Pasirinkimas kažkodėl neišsaugotas.
+        why: Išsaugotas. Tik energijos taupymo režimas jį riboja iki 30 sekundžių.
       - text: Telefono ekranas sugedo.
         why: Nesugedo. Geltonas akumuliatorius rodo energijos taupymo režimą.
   - question: Kaimynas siūlo nustatyti, kad ekranas neužgestų niekada. Ką atsakote?

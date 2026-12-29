@@ -7,16 +7,16 @@ check:
       alt: 'Dviejų langų viršutiniai kampai. Kairėje – brūkšnelis, kvadratėlis ir kryželis. Dešinėje – raudonas, geltonas ir žalias taškai.'
     answers:
       - text: Langas paslėptas apatinėje juostoje.
-        why: Ne, slepia brūkšnelis („Mac“ – geltonas taškas). Kryželis langą uždaro.
+        why: Slepia brūkšnelis („Mac“ – geltonas taškas). Kryželis langą uždaro.
       - text: Langas uždarytas.
         right: true
-        why: Taip. Jį teks atidaryti iš naujo.
+        why: Jį teks atidaryti iš naujo.
       - text: Langas išsiskleidė per visą ekraną.
-        why: Ne, tai daro kvadratėlis („Mac“ – žalias taškas).
+        why: Tai daro kvadratėlis („Mac“ – žalias taškas).
   - question: Rašėte laišką ir spustelėjote ne tą mygtuką – langas dingo. Kur jo ieškoti?
     answers:
       - text: Šiukšlinėje.
-        why: Ne, langas neištrintas. Pažiūrėkite į apatinę juostą.
+        why: Langas neištrintas. Pažiūrėkite į apatinę juostą.
       - text: Niekur – teks rašyti iš naujo.
         why: Nebūtina. Pirmiau pažiūrėkite į apatinę juostą.
       - text: Apatinėje juostoje.

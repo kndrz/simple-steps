@@ -27,4 +27,4 @@ check:
         right: true
         why: Then only the programs you left will start.
       - text: Only after a few weeks.
-        why: No, sooner. You'll notice the difference the next time you switch it on.
+        why: Sooner. You'll notice the difference the next time you switch it on.

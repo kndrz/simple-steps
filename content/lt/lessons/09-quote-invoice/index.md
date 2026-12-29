@@ -18,6 +18,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - Lithuania: the tax office's phone, read live on vmi.lt › Kontaktai 2026-12-24: „Konsultacijos mokesčių klausimais
 #   ir paslaugos gyventojams: +370 5 260 5060“, „Kreipkitės telefonu +370 5 260 5060“ (https://www.vmi.lt/evmi/kontaktai).
 #   The old short number 1882 is no longer on vmi.lt (phone directories say it ran until 2024-10-01).
+#   Read again 2026-12-28: the same number, no 1882.
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
 #   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (the Open key names it).
 # - Step 2's prompt asked live 2026-12-24 on chatgpt.com, signed out, in Lithuanian, at 360 x 640 (Chromium set up as
@@ -107,7 +108,7 @@ steps:
     text: |
       Tame pačiame pokalbyje, laukelyje (1), parašykite užrašus: koks darbas, kokio dydžio, kada ir už kiek. Pridėkite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“ Spauskite rodyklę (2).
 
-      Skaičius palyginkite su užrašais. Tinka? Po atsakymu spauskite du lapelius ir įklijuokite jį laiške klientui.
+      Skaičius palyginkite su užrašais. Po atsakymu spauskite du lapelius ir įklijuokite tekstą laiške klientui.
     image:
       src: media/shared/chatgpt/shorter-devices.svg
       alt: '„ChatGPT“ telefone ir kompiuteryje, viršuje – chatgpt.com. Abiejuose po atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'

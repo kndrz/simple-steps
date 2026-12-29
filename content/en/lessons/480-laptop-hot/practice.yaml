@@ -6,24 +6,24 @@ check:
         right: true
         why: On a hard surface, air reaches the holes freely.
       - text: On a pillow.
-        why: No. A pillow covers the holes, and the computer heats up.
+        why: A pillow covers the holes, and the computer heats up.
       - text: On a blanket in bed.
-        why: No. A blanket covers the holes, and the computer heats up.
+        why: A blanket covers the holes, and the computer heats up.
   - question: The computer on your lap roars and gets hot. What do you do?
     answers:
       - text: I put it on a hard surface.
         right: true
         why: That way it cools down more easily.
       - text: I cover it with a blanket.
-        why: No. A blanket keeps the heat in.
+        why: A blanket keeps the heat in.
       - text: Nothing; that's how it should be.
-        why: No. A hot computer slows down and can break.
+        why: A hot computer slows down and can break.
   - question: The computer is a few years old and roars even on a table. What can help?
     answers:
       - text: A repair shop cleans out the dust.
         right: true
         why: Dust builds up inside over the years.
       - text: A new mat under the mouse.
-        why: No. A mouse mat won't cool the computer.
+        why: A mouse mat won't cool the computer.
       - text: Making the screen brighter.
-        why: No. The screen's brightness won't cool the computer.
+        why: The screen's brightness won't cool the computer.

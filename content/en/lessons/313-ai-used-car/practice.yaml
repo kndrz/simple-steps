@@ -12,13 +12,13 @@ check:
         why: The seller may not tell the truth. Have it checked at a garage.
   - question: What is worth writing to the AI?
     answers:
-      - text: The seller's name and phone number.
-        why: The AI doesn't need them. The car's facts are enough.
-      - text: The year, mileage, fuel and price from the ad.
+      - text: Only the price; the AI will say if it's worth it.
+        why: The AI can tell nothing from a price alone. Add the make, year and mileage.
+      - text: The make, year, mileage and price from the ad.
         right: true
         why: From these, the AI suggests questions.
-      - text: My bank account number.
-        why: The AI doesn't need it; the car's facts are enough.
+      - text: The whole ad, with the seller's name and phone.
+        why: The AI doesn't need the seller's name or phone. The car's facts are enough.
   - question: The AI uses a word you don't understand. What do you do?
     answers:
       - text: I ask it to explain simply.
@@ -27,4 +27,4 @@ check:
       - text: I skip it; maybe it doesn't matter.
         why: It may matter. Ask the AI to explain.
       - text: I close the chat.
-        why: No need. Ask it to explain simply.
+        why: The chat is worth going on with. Ask it to explain simply.

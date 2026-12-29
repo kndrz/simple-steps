@@ -7,14 +7,14 @@ check:
         why: No need. The prescription is already in the system, and the pharmacist finds it with your ID.
       - text: I show my ID.
         right: true
-        why: Yes. With it, the pharmacist finds your prescription.
+        why: With it, the pharmacist finds your prescription.
       - text: I ask for the medicine without a prescription and say I forgot.
         why: They won’t sell a prescription medicine that way. Show your ID; the prescription is in the system.
   - question: A medicine you take every day shows a date that has passed. What does it mean?
     answers:
       - text: The prescription is no longer valid.
         right: true
-        why: Yes. Ask your doctor to write a new prescription.
+        why: Ask your doctor to write a new prescription.
       - text: The app is broken; I need to delete it.
         why: The date shows until when the prescription was valid.
       - text: I can still buy the medicine for another month.
@@ -30,4 +30,4 @@ check:
         why: Never tell anyone the code. Scammers say they are anyone.
       - text: I don’t tell them the code and I hang up.
         right: true
-        why: Yes. Your doctor writes prescriptions, and the code is only for you to sign in.
+        why: Your doctor writes prescriptions, and the code is only for you to sign in.

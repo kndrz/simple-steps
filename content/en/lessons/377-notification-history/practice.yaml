@@ -19,7 +19,7 @@ check:
         right: true
         why: The message or the email still waits in the app – look there.
       - text: Yes – the history keeps everything.
-        why: No, the history keeps only the last day.
+        why: The history keeps only the last day.
       - text: Yes, if the phone was charged.
         why: Charging doesn't matter here – the history keeps only the last day.
   - question: On your iPhone you cleared a notification about money you received. Where do you see the payment now?

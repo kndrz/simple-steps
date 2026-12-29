@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 667
 group: work
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "538b602d6760", practice: "292a266e5d36"}
+translatedFrom: {lang: lt, source: "b3e93822c02e", practice: "281696c2b883"}
 title: The job ad asks for a cover letter? AI writes a first draft
 summary: Tell AI which job you're applying for and what you can do. It writes a short letter. Read it and delete anything that isn't true.
 minutes: 4
@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: a letter for a warehouse shift leader job'
     kind: read
-    text: We made up this chat; the AI may answer differently. The sentence in bold wasn't in the request; the AI added it by itself. Delete a sentence like that.
+    text: The sentence in bold wasn't in the request; the AI added it by itself. Delete a sentence like that.
     example:
       app: An example we made up
       turns:
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1, a short request typed in the box; 2, the round button with an arrow.'
-    tip: Want to keep the letter? Copy it into the phone's notes.
+    tip: Want to keep the letter? Under the answer, press the two sheets and paste it into the phone's notes.
   - title: Ask for changes
     kind: do
     only: [windows, mac, chromebook]
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short request typed in the box; 2: the round button with an arrow.'
-    tip: Copy the letter into an email or a document and correct it there.
+    tip: Under the answer, press the two sheets, paste the letter into an email or a document and correct it there.
   - title: Now your letter
     kind: do
     only: [android, iphone]

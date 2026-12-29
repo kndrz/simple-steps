@@ -6,24 +6,24 @@ check:
         right: true
         why: Usually everything works afterwards.
       - text: I pull the plug and never turn the computer on again.
-        why: No. The computer is sorting itself out; let it finish.
+        why: The computer is sorting itself out; let it finish.
       - text: I press all the keys one after another.
-        why: No. Keys won't help here; just wait.
+        why: Keys won't help here; just wait.
   - question: A blue window opens in the browser, with a phone number and the words “Call us, your computer is infected”. What is it?
     answers:
       - text: A scam window that you should close.
         right: true
         why: A real Windows error screen shows no phone number.
       - text: A real Windows error screen.
-        why: No. A Windows error screen shows no phone number.
+        why: A Windows error screen shows no phone number.
       - text: A notice from the internet provider about a fault.
-        why: No. It's a scam window; close it.
+        why: It's a scam window; close it.
   - question: The error screen appears every time you connect a new camera. What do you do?
     answers:
       - text: I unplug the camera and update Windows.
         right: true
         why: A new device is often the cause.
       - text: Nothing; that's how it should be.
-        why: No. The screen keeps coming back, so something is wrong.
+        why: The screen keeps coming back, so something is wrong.
       - text: I connect one more camera.
-        why: No. First unplug the one you connected recently.
+        why: First unplug the one you connected recently.

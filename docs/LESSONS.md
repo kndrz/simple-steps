@@ -207,6 +207,7 @@ teaches: [send-photo]      # skills a learner has afterwards (ids from content/s
 # skills: {send-photo: Send a photo}  # only a skill no lesson teaches yet: its name in this language
 uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
+replaces: [47-photo-by-mail] # optional: lessons folded into this one; their old addresses lead here
 short:                     # the short version, 3 to 5 lines, useful on its own
   - Open **Photos**, choose the picture, press **Share**.
   - Pick the app and the person, then press **Send**.
@@ -227,7 +228,8 @@ steps:
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
 [Explain it simply](#explain-it-simply). Level, topic, skills and devices:
 [Levels, tracks and skills](#levels-tracks-and-skills). A step for some devices only has
-`only: [iphone]`: [One lesson, several devices](#one-lesson-several-devices).
+`only: [iphone]`: [One lesson, several devices](#one-lesson-several-devices). `replaces:`:
+[Two lessons that teach the same thing](#two-lessons-that-teach-the-same-thing).
 
 - **A step picture shows exactly what the learner does on that step**: the real web address, the
   real page, the real button or icon, the spot marked. Could a beginner tell from the picture alone
@@ -1069,7 +1071,8 @@ fix (`I am comign`).
   parcel waits and asks for your card. What do you do?"), not the recall of a word. Two to four
   answers: one right, the others mistakes a beginner really makes; no trick questions. They open
   as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right." or "Not
-  this one." and its `why:`. No score, nothing stored.
+  this one." and its `why:`. No score, nothing stored. So a `why:` starts with its reason, never
+  with "Right." or "No." again ("Right. Right. …" on the page; `meta.rightWords` and `meta.wrongWords`).
 - **They come back a day, a week and a month later** (the quick look back, decision 010): write
   each question so it makes sense to someone who has not seen the lesson for a month, with the
   situation in the question itself, never "the button from step 3" or "as above".
@@ -1263,7 +1266,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or none with a picture |
+| a Check yourself answer without `why:`, or one whose `why:` starts with the verdict the page already shows ("Right. …", "No. …"); an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or none with a picture |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
@@ -1392,6 +1395,18 @@ leave a device's. Before the pull request:
 ```bash
 npm run step-moves:needed -- --base "$(git merge-base origin/main HEAD)"
 ```
+
+### Two lessons that teach the same thing
+
+Keep the better one and fold the other into it. Carry over what only the other one had, add
+`replaces: [<old id>]` to the lesson you keep in every language, and delete the other lesson's folder
+in every language (and its note in `changes/` if no release has listed it yet). The note in `changes/`
+that `step-moves:needed` asks for says so (`section: Removed`, the old id in backticks). Every address
+of the old lesson then forwards to the first page of the one you kept
+(`src/pages/[legacy]/[...rest].astro`), so saved links and bookmarks still lead to a lesson. Its ticks
+stay on learners' devices, unseen (its steps are not the kept lesson's), and a printed card skips its
+number. That number stays retired: the build stops if a new lesson takes it, or the old lesson's ticks
+on a printed card would land in the new one.
 
 ## Keeping facts fresh
 

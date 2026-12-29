@@ -7,6 +7,10 @@
 # Faktai: išorinių faktų nėra. Šių prašymų „ChatGPT“ niekas nesiuntė – atsakymas gali būti kitoks nei 1 žingsnio
 #   pavyzdys.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/), su 280 pamokos alt.
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus);
+#   po atsakymu pirmas ženklas – „Kopijuoti atsakymą“ (du lapeliai) – 07 pamokos antraštė (perskaityta gyvai 2026-12-24).
+# 2026-12-28, perėjus pamoką iš eilės: 1 žingsnis nebekartoja pavyzdžio užrašo; patarimai sako, kuo nukopijuoti
+#   raštelį; pasitikrinimo paaiškinimai nebeprasideda verdiktu.
 id: 400-ai-neighbour-note
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį raštelį DI parašo"
@@ -32,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: keičiamos grindys'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Jūsų telefono numerio DI nežino, todėl paliko jam vietą. Ją užpildykite patys.
+    text: Jūsų telefono numerio DI nežino, todėl paliko jam vietą. Numerį įrašykite patys.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -76,7 +80,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Raštelį galite nusiųsti ir į namo pokalbių grupę.
+    tip: Po atsakymu paspauskite du lapelius – raštelį galėsite įklijuoti ir namo pokalbių grupėje.
   - title: Paprašykite pataisyti
     kind: do
     only: [windows, mac, chromebook]
@@ -85,7 +89,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Raštelį nukopijuokite į dokumentą ir atsispausdinkite jį stambiu šriftu.
+    tip: Po atsakymu paspauskite du lapelius, įklijuokite raštelį į dokumentą ir atsispausdinkite stambiu šriftu.
   - title: Dabar – jūsų raštelis
     kind: do
     only: [android, iphone]

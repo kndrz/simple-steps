@@ -29,6 +29,23 @@
 #   „OpenAI“: tokių atakų „greičiausiai niekada nepavyks visiškai išspręsti“:
 #   https://openai.com/index/hardening-atlas-against-prompt-injection/
 # - Netikri DI plėtiniai (11 žingsnis): šaltiniai – 20 pamokoje.
+# - Dar kartą skaityta 2026-12-28 (pagalbos puslapiai; tikros naršyklės pamatyti nebuvo kaip):
+#   „Edge“: „Copilot“ mygtukas viršuje dešinėje, asmeninė „Microsoft“ paskyra, naršymo kontekstas (puslapis, jo
+#   pavadinimas, atidaryti skirtukai, istorija), Settings > Copilot and AI > „Allow Copilot to read context clues on
+#   the web“ (abu „Microsoft“ puslapiai aukščiau, atnaujinti 2026-10-19).
+#   „Chrome“: „Gemini in Chrome“ šalių sąraše ES šalių, taigi ir Lietuvos, vis dar nėra, lietuvių kalba palaikoma;
+#   Settings > AI innovations > Gemini in Chrome, „Share current tab by default“ skiltyje „Permissions“
+#   (support.google.com/chrome/answer/16283624). „Chrome 161“ stabili vis dar numatyta 2027-01-19, ankstyvoji
+#   stabili – 2027-01-06 (chromiumdash.appspot.com). „Chromium“ eilučių failų šį kartą perskaityti nepavyko.
+#   Agentai: „Google“ automatinis naršymas – mokami planai, JAV ir Indija, anglų kalba, „Stop“, „Take over task“
+#   (support.google.com/gemini/answer/16821166). „Claude in Chrome“ – visi mokami planai; režimas „Automatically
+#   approve“ veiksmus tvirtina pats ir vienoje vietoje įjungtas iš karto, „Manually approve“ klausia dėl kiekvieno
+#   (support.claude.com/en/articles/12902428): todėl 7 žingsnio įspėjimas sako tokį nustatymą laikyti išjungtą, ne
+#   tik „neįjunkite“. „Microsoft“ agentas naršyklėje „Edge“ dabar vadinasi „Browse with Copilot“ (anksčiau –
+#   „Copilot Actions“), vienas mokamas planas, JAV; „Copilot Mode“ atsisakyta 2026-05-13
+#   (https://momenticmarketing.com/ai-updates/microsoft-copilot-browse-with-copilot-2026-05.md, „Microsoft“ tinklaraščio
+#   santrauka). „OpenAI“ naršyklės „Atlas“ atsisakoma, agentas dabar – „ChatGPT Work“
+#   (https://openai.com/index/chatgpt-for-your-most-ambitious-work/). Todėl 5 žingsnio patarime nebėra žodžio „veiksmai“.
 # Paveikslėliai – bežodžiai bendros naršyklės su bendru DI skydeliu piešiniai (public/media/shared/browser/),
 # ne kurios nors įmonės ekranas. Rašant pamoką nesukurta ir nenaudota jokia paskyra.
 # Translating: 9 žingsnyje („Edge“) eilutės aprašytos pagal vietą, ne pavadinimu: lietuviškų „Edge“ žodžių ekrane
@@ -126,7 +143,7 @@ steps:
     image:
       src: media/shared/browser/agent.svg
       alt: 'Interneto puslapis su forma. Pelės žymeklis, šalia kurio mažas pokalbio debesėlis, pats spaudžia mygtuką po forma. Skydelyje dešinėje – žingsnių sąrašas: du pažymėti varnele, vienas dar vykdomas.'
-    tip: 'Šiuo metu daugumai agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
+    tip: 'Šiuo metu daugumai naršyklės agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: automatinis naršymas, „naršyti už jus“, naršymas su „Copilot“, agento režimas. Visi reiškia tą patį.'
   - title: Trys taisyklės agentui
     kind: read
     text: |
@@ -149,7 +166,7 @@ steps:
       src: media/shared/browser/agent-stop.svg
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
     tip: Sustabdymo mygtukas dažniausiai yra kvadratėlis. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio.
-    warning: Agentas prašo leidimo? Skaitykite kiekvieną klausimą. Neįjunkite nustatymo, kuris viską patvirtina pats.
+    warning: Agentas prašo leidimo? Skaitykite kiekvieną klausimą. Nustatymas, kuris veiksmus patvirtina pats, tebūna išjungtas.
   - title: Puslapyje gali būti nurodymų DI
     kind: read
     text: |

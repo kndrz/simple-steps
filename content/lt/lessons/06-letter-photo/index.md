@@ -20,6 +20,11 @@
 # - 2026-12-24, rewritten (See, Do, Your own, Test). A do step cannot carry an example, so the „delspinigiai“
 #   turn of step 3 is shown in step 1 (as lesson 05 does). Step 2 is lesson 12's photo Do block: the photo is
 #   taken first (lesson 24), then **+** and **Nuotraukos**.
+# - 2026-12-28, after a walk as a newcomer: step 1's answers say „jūs“ (ChatGPT wrote „tu“; the site addresses the
+#   learner formally everywhere, example answers included; nothing else in them changed). Step 2 and the short
+#   version name what stays out of the photo: the personal code, the bank account number, the signature. Line 3 of
+#   step 2 is lesson 40's (paste the question, **+**, **Nuotraukos**, the photo, the arrow): under 90 characters.
+#   help.openai.com could not be read again, so the button names stay as read live on 2026-12-24.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 06-letter-photo
 status: published
@@ -36,7 +41,7 @@ teaches: [ai-photo, ai-explain]
 platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
-  - Nufotografuokite neaiškią lapo dalį, be vardo, adreso ir asmens kodo.
+  - Nufotografuokite tik neaiškią lapo dalį – be asmens kodo, banko sąskaitos numerio ir parašo.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
@@ -61,39 +66,39 @@ steps:
       turns:
         - me: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
         - ai: |
-            Paprastai tariant, šiame pranešime tau pranešama, kad turi **18,40 € skolą** už lapkričio mėnesio paslaugas.
+            Paprastai tariant, šiame pranešime jums pranešama, kad turite **18,40 € skolą** už lapkričio mėnesio paslaugas.
 
             Ką reikia padaryti:
 
             1. **Sumokėti 18,40 €.**
             2. Sumokėti reikia **iki 2027 m. sausio 15 d. (imtinai)**.
-            3. Jei iki šios datos nesumokėsi, už kiekvieną uždelstą dieną bus skaičiuojami **0,02 % delspinigiai**.
+            3. Jei iki šios datos nesumokėsite, už kiekvieną uždelstą dieną bus skaičiuojami **0,02 % delspinigiai**.
         - me: Kas yra delspinigiai?
         - ai: |
-            **Delspinigiai – tai papildomi pinigai, kuriuos turi sumokėti, jei pavėluoji apmokėti skolą.**
+            **Delspinigiai – tai papildomi pinigai, kuriuos turite sumokėti, jei pavėluojate apmokėti skolą.**
 
-            Pavyzdžiui, jei pavėluotum 10 dienų, delspinigiai būtų apie **0,04 €**.
-  - title: Parodykite DI savo lapą
+            Pavyzdžiui, jei pavėluotumėte 10 dienų, delspinigiai būtų apie **0,04 €**.
+  - title: Parodykite „ChatGPT“ savo lapą
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite tik neaiškią dalį, be asmens kodo, banko duomenų ir parašo.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
-  - title: Parodykite DI savo lapą
+  - title: Parodykite „ChatGPT“ savo lapą
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite neaiškią dalį, be vardo ir asmens kodo. „ChatGPT“ paskyros nereikia.
+      Nufotografuokite tik neaiškią dalį, be asmens kodo, banko duomenų ir parašo.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite lapo nuotrauką, įklijuokite klausimą ir išsiųskite.
+    there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'

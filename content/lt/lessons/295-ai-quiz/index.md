@@ -6,6 +6,9 @@
 # vaikui; ši – klausimai iš savo teksto. Sudaryta kaip 255 pamoka, su tais pačiais „ChatGPT“ piešiniais.
 # Pavyzdinis tekstas – kaip naudotis gesintuvu (ištraukti kaištį, nukreipti į ugnies pagrindą, suspausti rankeną,
 # judinti iš šono į šoną): bendra taisyklė, ne vienos šalies.
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus).
+# 2026-12-28, perėjus pamoką iš eilės: 4 žingsnio patarimas sako eilę (pirma įklijuoti prašymą, tada kopijuoti savo
+#   tekstą – kitaip savo tekstas iškarpinėje pakeičia prašymą); tekstas po žingsnių sako, ką daryti su tekstu popieriuje.
 id: 295-ai-quiz
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokius klausimus DI užduos"
@@ -31,7 +34,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: klausimai iš teksto'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Jis klausia tik iš jūsų teksto, o kai suklystate, parodo, kas ten parašyta.
+    text: DI klausia tik iš jūsų teksto, o kai suklystate, parodo, kas ten parašyta.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -93,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Tekstas kitoje programėlėje? Ten jį nukopijuokite, grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
+    tip: Tekstas kitoje programėlėje? Pirma įklijuokite prašymą, bet dar nesiųskite. Tada toje programėlėje nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
   - title: Dabar – jūsų tekstas
     kind: do
     only: [windows, mac, chromebook]
@@ -105,10 +108,10 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Tekstas laiške ar kitame lange? Ten jį nukopijuokite, grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
+    tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą, bet Enter dar nespauskite. Tada laiške ar kitame lange nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
 ---
 Prašymas „tik iš šio teksto“ ir sakinys iš teksto padeda DI nieko neišsigalvoti. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
 
-Ilgą tekstą geriau įklijuoti dalimis, po vieną skyrių. Kai baigsite, parašykite: „Paklausk dar kartą to, į ką atsakiau neteisingai.“
+Ilgą tekstą geriau įklijuoti dalimis, po vieną skyrių. Tekstas popieriuje? Perrašykite tik tą pastraipą, kurios mokotės. Kai baigsite, parašykite: „Paklausk dar kartą to, į ką atsakiau neteisingai.“
 
 Tikri egzamino klausimai gali būti kitokie, todėl išspręskite ir oficialius pavyzdinius testus, jei jų yra.

@@ -16,9 +16,9 @@ check:
         right: true
         why: Raudonai rodomi praleisti skambučiai. Paspauskite – perskambinsite.
       - text: Jos numeris užblokuotas.
-        why: Ne, raudonas įrašas – praleistas skambutis.
+        why: Raudonas įrašas – praleistas skambutis.
       - text: Jai nepavyko išsiųsti žinutės.
-        why: Ne, tai skambučių sąrašas. Ji skambino.
+        why: Tai skambučių sąrašas. Ji skambino.
   - question: Naktį praleidote skambutį iš keisto užsienio numerio. Ką darote?
     answers:
       - text: Parašau tuo numeriu ir klausiu, kas skambino.

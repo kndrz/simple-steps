@@ -11,16 +11,16 @@ check:
       - text: 'Tikra žinutė: mokesčių inspekcija grąžina permokas.'
         why: Permokų būna, bet kortelės duomenų per nuorodą niekas neprašo. Tai sukčių masalas.
       - text: Reikia paspausti nuorodą ir pažiūrėti.
-        why: Nuoroda veda į netikrą svetainę. Ji paprašys kortelės duomenų.
+        why: Nuoroda veda į netikrą svetainę. Joje prašoma kortelės duomenų.
   - question: 'Užsisakėte batus. Ateina SMS: „Siunta paštomate. Atsiėmimo kodas 4471, galioja iki penktadienio.“ Kas tai?'
     answers:
-      - text: 'Panaši į tikrą: neprašo nei mokėti, nei ko nors spausti.'
+      - text: 'Panaši į tikrą: neprašoma nei mokėti, nei ko nors spausti.'
         right: true
         why: Siuntinio laukiate, o žinutėje nėra nei nuorodos, nei prašymo mokėti.
       - text: Sukčiai. Ištrinu.
-        why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
+        why: Ne kiekviena žinutė – apgavystė. Šioje nieko iš jūsų neprašoma.
       - text: Persiunčiu ją draugui ir klausiu, ką daryti.
-        why: Nereikia. Žinutė nieko neprašo, o siuntinio laukiate.
+        why: Nereikia. Žinutėje nieko neprašoma, o siuntinio laukiate.
   - question: 'Skambina: „Kalba policijos tyrėja. Perveskite pinigus į saugią sąskaitą.“ Ką darote?'
     answers:
       - text: Padedu ragelį.

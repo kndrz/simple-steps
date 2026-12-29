@@ -11,12 +11,15 @@
 # - ChatGPT without an account, the Open key, there and prompt: as in lesson 203.
 # - AI makes mistakes: "Sometimes, it might sound confident - even when it's wrong"
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth).
+# - 2026-12-28, walked as a newcomer: step 4 says to open the phone's calculator; the "your own measurements" step
+#   asks in sight to check the answer, and its tip says what to press. The tile page was read again that day
+#   (10% laid straight, 15% diagonal or herringbone, round up to a full box).
 # Step 1's answers are made up by us, not by AI; the step says so.
 # Pictures: the ChatGPT drawings come from lesson 203; the calculator is new, after lesson 159's.
 id: 261-ai-materials
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen whether AI shows every step and rounds up to 4 boxes"
-translatedFrom: {lang: lt, source: "09b9db80710e", practice: "2870d046e985"}
+translatedFrom: {lang: lt, source: "9a8a26ccf864", practice: "2870d046e985"}
 order: 530
 group: work
 reviewed: 2026-12-27
@@ -78,7 +81,7 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: 'On a calculator, press 2.4 × 1.8 × 1.1 ÷ 1.44 = (1). Multiplying by 1.1 adds the 10% extra. It should show 3.3 (2), so you need 4 boxes. Did AI say the same?'
+    text: 'Open your phone''s calculator and press 2.4 × 1.8 × 1.1 ÷ 1.44 = (1). Multiplying by 1.1 adds the 10% extra. It should show 3.3 (2), so you need 4 boxes. Did AI say the same?'
     image:
       src: media/shared/materials/calc.svg
       alt: 'A phone calculator. At the top, a grey line of the sum typed in. 2 – under it, the answer is ringed. 1 – at the bottom right, the equals key is ringed.'
@@ -88,24 +91,24 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Measure the floor or wall in metres. How many square metres one box covers is printed on the box.
+      Measure the floor in metres. The box says how many m² it holds. Check the answer with a calculator.
     there: There, paste the request, write your measurements after it, then press the arrow.
     prompt: 'Help me work out how many tiles to buy. Add 10% extra for cuts. Show every step of the sum and round the boxes up. My measurements:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Laying them diagonally or in a herringbone? Say so – you'll need more extra, about 15%.
+    tip: 'On the calculator press: length × width × 1.1 ÷ the box''s m². Laying them diagonally or in a herringbone? Say so – you''ll need more extra, about 15%.'
   - title: Now your own measurements
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Measure the floor or wall in metres. How many square metres one box covers is printed on the box.
+      Measure the floor in metres. The box says how many m² it holds. Check the answer with a calculator.
     there: There, paste the request, write your measurements after it, then press Enter.
     prompt: 'Help me work out how many tiles to buy. Add 10% extra for cuts. Show every step of the sum and round the boxes up. My measurements:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Laying them diagonally or in a herringbone? Say so – you'll need more extra, about 15%.
+    tip: 'On the calculator press: length × width × 1.1 ÷ the box''s m². Laying them diagonally or in a herringbone? Say so – you''ll need more extra, about 15%.'
 ---
 You can ask about paint, laminate or paving too. Say how many square metres a litre of paint or one pack covers – it's printed on the pack. AI can make mistakes, so check the numbers with a calculator, and when in doubt ask the seller too.

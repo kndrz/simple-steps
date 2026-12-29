@@ -5,6 +5,9 @@
 # Faktai: „Cruse Bereavement Support“ patarimai („What to say when someone dies“, https://www.cruse.org.uk/):
 #   trumpai ir nuoširdžiai, paminėti mirusįjį, pasidalyti prisiminimu, pasiūlyti konkrečią pagalbą; vengti „žinau, ką
 #   jauti“ ir „laikas gydo“. DI gali prisigalvoti smulkmenų (13 pamoka), todėl tekstas ragina siųsti tik tai, kas tikra.
+#   Patikrinta 2026-12-28, „What to say when someone is grieving“ (https://www.cruse.org.uk/understanding-grief/how-to-help-someone-with-grief/what-to-say-when-someone-is-grieving/):
+#   „If you knew them you could share your memories“, „It's better to make specific suggestions about how you might help“;
+#   tarp vengtinų frazių – „I know how you feel“ ir „Time is a great healer“. Žodžių „trumpai ir nuoširdžiai“ puslapyje nėra.
 #   Šių prašymų „ChatGPT“ niekas nesiuntė – atsakymas gali būti kitoks.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/), su 280 pamokos alt tekstais.
 #   Šalia: 07 (žinutė artimiesiems), 280 (tostas).
@@ -24,6 +27,7 @@ teaches: [ai-sympathy]
 uses: [copy-paste, ask-ai]
 skills: {ai-sympathy: Su DI parašyti užuojautos žinutę}
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [412-ai-condolence]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Padėk parašyti trumpą užuojautos žinutę.“'
@@ -95,7 +99,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Perskaitykite žinutę garsiai. Ko nesakytumėte savais žodžiais – išbraukite arba pakeiskite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę į pokalbį su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [windows, mac, chromebook]
@@ -107,8 +111,10 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Perskaitykite žinutę garsiai. Ko nesakytumėte savais žodžiais – išbraukite arba pakeiskite.
+    tip: Po atsakymu paspauskite du lapelius ir įklijuokite žinutę į pokalbį su tuo žmogumi. Perskaitykite ją garsiai. Ko nesakytumėte savais žodžiais, išbraukite arba pakeiskite.
 ---
 Trumpa žinutė geriau už tylą. Artimam žmogui galite ir paskambinti – užteks pasakyti, kad jums labai gaila ir kad esate šalia.
 
-DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Taip pat su DI galite parašyti sveikinimą ar padėką.
+DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Kodėl DI prisigalvoja, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+
+Taip pat su DI galite parašyti sveikinimą ar padėką.

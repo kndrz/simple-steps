@@ -16,7 +16,7 @@ check:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'
     answers:
       - text: Pradedu viską iš naujo.
-        why: Nereikia. Tiesiog pataisykite šį atsakymą.
+        why: Pradėti iš naujo nereikia – pataisykite tik šį atsakymą.
       - text: Parašau atsakymą dar kartą, su pavyzdžiu.
         right: true
         why: Taip ir mokomasi. DI pasakys, ar dabar geriau.
@@ -30,4 +30,4 @@ check:
         right: true
         why: DI pataisys patarimą. Sakykite tik tai, kas tiesa.
       - text: Į pokalbį nebeinu.
-        why: Nereikia. Tiesiog nesakykite to, kas netiesa.
+        why: Pokalbio atsisakyti nereikia. Tiesiog nesakykite to, kas netiesa.

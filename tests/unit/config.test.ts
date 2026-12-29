@@ -209,4 +209,11 @@ describe('site config', () => {
     const eu = parseConfig(variant((c) => (c.legal.hostingProvider = { name: 'EU Host', country: 'Lithuania' })));
     expect(siteContext('en', eu).legal.outsideEEA).toBe(false);
   });
+
+  it("a provider's country as each language writes it (countryIn; review 2026-12-28: „USA“ on a Lithuanian page)", () => {
+    const named = parseConfig(variant((c) => (c.legal.hostingProvider.countryIn = { lt: 'JAV' })));
+    expect(siteContext('lt', named).legal.hostingProvider.country).toBe('JAV');
+    expect(siteContext('en', named).legal.hostingProvider.country).toBe('USA');
+    expect(siteContext('en', named).legal.emailProvider.country).toBe('Your country');
+  });
 });

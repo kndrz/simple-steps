@@ -62,6 +62,8 @@ const BACKEND_URL = /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.
 const provider = z.object({
   name: z.string().min(1),
   country: z.string().min(1),
+  /** Its country in another language of the site (`en: Spain` beside `country: España`); a language left out shows `country`. */
+  countryIn: z.record(z.string(), z.string().min(1)).default({}),
   /** Is the company (or where it keeps the data) outside the European Economic Area? */
   outsideEEA: z.boolean().default(false),
   /** The legal ground for the transfer, e.g. "EU-US Data Privacy Framework". Needed when outsideEEA. */

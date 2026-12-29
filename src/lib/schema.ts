@@ -657,6 +657,12 @@ export const lessonSchema = z
      */
     phone: slug.optional(),
     /**
+     * Lessons folded into this one and deleted (their ids): every old address of theirs forwards to
+     * this lesson's first page (src/pages/[legacy]/[...rest].astro), so a saved link still leads to a
+     * lesson. An id that is still a lesson stops the build. The same in every language.
+     */
+    replaces: z.array(z.string().regex(LESSON_ID)).optional(),
+    /**
      * The short version: the answer in half a minute, shown before the steps.
      * 3 to 5 plain sentences; **bold** for the words to press or to type.
      */

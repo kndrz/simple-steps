@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: telefonas pagal poreikius'
     kind: read
-    text: Šį pokalbį sugalvojome mes, o modelių pavadinimus pakeitėme raidėmis. DI gali atsakyti kitaip ir nežinoti naujausių modelių ar kainų.
+    text: Modelių pavadinimus pakeitėme raidėmis. DI gali nežinoti naujausių modelių ar kainų.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

@@ -438,6 +438,31 @@ describe('practice.yaml schema', () => {
     for (const screen of SCREENS) expect(SCREEN_PARTS[screen].fields.every((f) => SCREEN_PARTS[screen].parts.includes(f))).toBe(true);
   });
 
+  it("ask-ai: an order's key (button:) is a part to press on its page; the chat words only with a question (review 2026-12-28)", () => {
+    const shop = (extra: Record<string, unknown> = {}, page: Record<string, unknown> = {}) => ({
+      try: {
+        step: 1,
+        screen: 'ask-ai',
+        words: {
+          site: 'Star Cinema',
+          address: 'cinema.example',
+          pages: [{ id: 'order', title: 'Your order', lines: ['Row 6'], button: { id: 'pay', text: 'Pay 7.50' }, ...page }],
+          ...extra,
+        },
+        tasks: [{ do: 'tap', target: 'pay', show: 'order', ask: 'Pay.', feedback: { right: 'Y', again: 'N', hint: 'H' } }],
+        done: { text: 'D' },
+      },
+    });
+    expect(problems(shop())).toEqual([]);
+    const parsed = practiceSchema.parse(shop()).try;
+    if (parsed?.screen !== 'ask-ai') throw new Error('ask-ai expected');
+    expect(partsInState(parsed, 'order')).toEqual(['pay']);
+    // A page that asks AI brings the chat, and with it the words of the chat.
+    const asking = { ask: 'What now?', answer: 'Press Pay.' };
+    expect(ok(shop({}, asking))).toBe(false);
+    expect(ok(shop({ shot: 'Screenshot', back: 'Back', chat: 'Chat', note: 'An example.' }, asking))).toBe(true);
+  });
+
   it('app-store with details: true: pressing an app opens its page (maker, install key); without it, no such state', () => {
     const store = (details: boolean, tasks: Record<string, unknown>[]) => ({
       try: {

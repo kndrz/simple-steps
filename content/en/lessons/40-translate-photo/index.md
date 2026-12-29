@@ -8,10 +8,13 @@
 #   lesson 12's paste Do block with the same label. The label
 #   is made up and names no brand. Translating: keep the label in a language your learners do not read (German
 #   here), and translate the question and the answer into yours.
+# - 2026-12-28, after a walk as a newcomer: step 3's tip says what to do at the daily limit (as lesson 6 does: without
+#   an account only a few pictures a day pass). help.openai.com was not read that day, so ChatGPT's button names
+#   stay as read on 2026-12-24.
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 id: 40-translate-photo
 status: published
-translatedFrom: {lang: lt, source: "3a1b6bdf3fad", practice: "fcd1312433ad"}
+translatedFrom: {lang: lt, source: "d19269c9a605", practice: "fcd1312433ad"}
 order: 275
 group: life
 reviewed: 2026-12-24
@@ -69,26 +72,26 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Photograph the text (cover ID numbers with a finger) and send it to ChatGPT.
-    there: There, paste the question, press **+** (1), **Photos** (2), choose the photo, then press the arrow.
+    there: There, paste the question, press **+** (1), **Photos** (2), the photo, then the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
-    tip: AI may misread text photographed at an angle.
+    tip: AI may misread text photographed at an angle. ChatGPT says you have reached a limit? Try again tomorrow, or log in.
   - title: Add your photo
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Photograph the text (cover ID numbers with a finger) and send it to ChatGPT.
-    there: There, paste the question, press **+** (1), **Photo Library** (2), choose the photo, then press the arrow.
+    there: There, paste the question, press **+** (1), **Photo Library** (2), the photo, then the arrow.
     prompt: Translate this into English and explain in plain words what it means.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
-    tip: AI may misread text photographed at an angle.
+    tip: AI may misread text photographed at an angle. ChatGPT says you have reached a limit? Try again tomorrow, or log in.
   - title: Ask more
     kind: do
     text: |

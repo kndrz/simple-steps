@@ -4,10 +4,10 @@ check:
   - question: Your message to your daughter has two grey ticks. What does that mean?
     answers:
       - text: She has read it and will answer later.
-        why: A message that's been read has two blue ticks.
-      - text: It's on her phone, but not read yet.
+        why: Two grey ticks can't tell you that. A read message usually has two blue ticks.
+      - text: It's on her phone. You can't tell yet if she's read it.
         right: true
-        why: When she reads it, the ticks turn blue.
+        why: When she reads it, the ticks turn blue, unless she turned off blue ticks in her settings.
       - text: It hasn't been sent yet and is waiting for the internet.
         why: One tick already means it's been sent.
   - question: In the “Family” group, your message has two blue ticks. What does that mean?

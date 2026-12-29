@@ -6,26 +6,26 @@ check:
     answers:
       - text: Whether Caps Lock is on.
         right: true
-        why: Yes. With Caps Lock on, the password comes out in capitals and doesn't match.
+        why: With Caps Lock on, the password comes out in capitals and doesn't match.
       - text: Whether the internet works.
         why: Then the message would be different. Check Caps Lock first.
       - text: Whether the computer is too old.
-        why: No, that doesn't matter for a password. Check Caps Lock.
+        why: That doesn't matter for a password. Check Caps Lock.
   - question: You're writing an email, and every letter is a CAPITAL. What do you do?
     answers:
       - text: I delete it and type it again with Shift.
         why: No need. One press of Caps Lock brings back small letters.
       - text: I press Caps Lock once.
         right: true
-        why: Yes. Fix what you've typed already, if you need to.
+        why: Fix what you've typed already, if you need to.
       - text: I restart the computer.
         why: No need. One key is enough.
   - question: The number block on the right of the keyboard types no digits. What do you press?
     answers:
       - text: Caps Lock.
-        why: No, it only turns capitals on and off.
+        why: It only turns capitals on and off.
       - text: Enter.
-        why: No, Enter only starts a new line.
+        why: Enter only starts a new line.
       - text: Num Lock.
         right: true
-        why: Yes. It turns on that block's digits.
+        why: It turns on that block's digits.

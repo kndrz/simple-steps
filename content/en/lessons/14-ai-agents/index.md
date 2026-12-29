@@ -5,6 +5,20 @@
 #   risk "is not zero": https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
 # - Another maker's browsing agent is a preview for paying subscribers in one country:
 #   https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/
+# - Read again 2026-12-28 on the makers' pages:
+#   Claude in Chrome is "available for all paid plans"; hidden instructions are "the biggest risk facing
+#   browser-using AI tools" and "the risk is not zero"; it has a mode that approves actions by itself
+#   ("Automatically approve") beside "Manually approve" (support.claude.com/en/articles/12902428).
+#   Google's auto browse: paid plans, 18 or over, the US and India, English; a Stop key in the side panel,
+#   "Take over task"; it asks before sending, submitting forms and on sites with money or health data, and
+#   hands over for payments (support.google.com/gemini/answer/16821166).
+#   Microsoft's agent in Edge is now "Browse with Copilot" (before: Copilot Actions), for one paid plan in
+#   the US; Copilot Mode was retired on 2026-05-13 (a summary of Microsoft's Edge blog,
+#   https://momenticmarketing.com/ai-updates/microsoft-copilot-browse-with-copilot-2026-05.md).
+#   OpenAI's agent is now "ChatGPT Work": on the web and phones for paid plans, in the desktop app "on every
+#   plan, including Free", with limits (https://openai.com/index/chatgpt-for-your-most-ambitious-work/, 2026-07-09,
+#   updated 2026-12-14). So step 2's tip no longer says the name often has the word agent in it, nor that an
+#   agent is mostly part of a paid plan: a free plan often has none or a limited one.
 # - Agent products were renamed twice in 2026, so the lesson names none of them and describes buttons by
 #   their shape (the square stop button), not by their words.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/), so
@@ -13,7 +27,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, source: "fb145c97e14c", practice: "a7f70b293a60"}
+translatedFrom: {lang: lt, source: "38426a03999d", practice: "a99a3ca6b09b"}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'
@@ -64,7 +78,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: On the left a short request. An arrow points to a list of steps. Two are ticked, the third is being done, two more are waiting.
-    tip: Each app gives its agent a different name, often with the word agent in it. Today it is mostly part of a paid plan, and not in every country.
+    tip: Each app gives its agent a different name, and the names change often. You know it by what it does. It acts, and does not only answer. A free plan often has no agent, or a limited one, and some work in a few countries only.
   - title: What an agent is useful for
     kind: read
     text: |

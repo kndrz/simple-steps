@@ -16,7 +16,7 @@ check:
   - question: 'DI vaidina viešbučio darbuotoją ir angliškai klausia jūsų pavardės bei paso numerio. Ką rašote?'
     answers:
       - text: Tikrus duomenis, kad viskas būtų kaip gyvenime.
-        why: Sakiniai tie patys ir su sugalvotais duomenimis. DI tikrų duomenų nereikia.
+        why: Sakiniai tie patys ir su sugalvotais duomenimis. Tikrų duomenų DI nereikia.
       - text: Nieko. Pokalbį nutraukiu, nes tai sukčiai.
         why: Viešbutyje to klausia dažnai, todėl DI taip vaidina. Užtenka duomenis sugalvoti.
       - text: Sugalvotą pavardę ir numerį.

@@ -60,7 +60,7 @@ steps:
       src: media/shared/recovery/open.svg
       alt: 'Puslapis su eilučių sąrašu. Dešinėje padidinta: keturios eilutės, 1 – apibrėžta trečia, su telefono ženklu.'
       marked: [Atkūrimo telefono numeris]
-    tip: Eilutės nematote? Slinkite žemyn iki skilties „Kaip prisijungiate prie „Google““.
+    tip: Eilutės nematote? Slinkite žemyn iki skilties **Kaip prisijungiate prie „Google“**.
   - title: Įrašykite telefono numerį
     kind: do
     away: notice

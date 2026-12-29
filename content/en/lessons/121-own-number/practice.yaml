@@ -7,7 +7,7 @@ check:
         why: That has other people's numbers, not yours.
       - text: In the phone's settings.
         right: true
-        why: "Yes. Android: “About phone”. iPhone: “Apps”, then “Phone”."
+        why: "Android: “About phone”. iPhone: “Apps”, then “Phone”."
       - text: On the sticker on the phone's box.
         why: That's the phone's own code (IMEI), not the number people call.
   - question: In the settings, where the number should be, there's nothing, as in the picture. What do you do?
@@ -21,12 +21,12 @@ check:
         why: It isn't there. It's easier to call someone close to you.
       - text: I call someone close to me.
         right: true
-        why: Yes. Your number shows on their phone, so they can read it out.
+        why: Your number shows on their phone, so they can read it out.
   - question: "A stranger calls: “Tell me your number and the code you just got by text message.” What do you do?"
     answers:
       - text: I end the call.
         right: true
-        why: Yes. Your number isn't a secret, but a code from a text message is for you alone.
+        why: Your number isn't a secret, but a code from a text message is for you alone.
       - text: I tell them both. My number isn't a secret anyway.
         why: The number isn't, but the code is. With it, someone can sign in to your accounts.
       - text: I tell them the code, but not my number.

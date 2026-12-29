@@ -6,13 +6,17 @@
 #   Next door: 280 (a toast with AI), 07 (a family message), 371 and 388 (the same pattern), 13 (how far to trust AI).
 # Facts: no outside facts. Nobody has sent these requests to ChatGPT; the answer may differ from the example in step 1.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/), with lesson 280's alt texts.
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out);
+#   the first sign under an answer copies it (two sheets), see the header of lesson 07 (read live 2026-12-24).
+# 2026-12-28, after walking the lesson in order: step 1 no longer repeats the label of the example; the tips say how
+#   to copy the note; the whys of the check no longer open with a verdict.
 id: 400-ai-neighbour-note
 status: published
 unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real screen what kind of note the AI writes"
 order: 669
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "8b5f5a43d738", practice: "6cd05f205111"}
+translatedFrom: {lang: lt, source: "a385a958aaa5", practice: "43f235b87648"}
 title: Renovation coming? AI writes a note for the neighbours
 summary: Tell AI what work is planned and when. It writes a polite note to put up in the stairwell. Add your phone number yourself.
 minutes: 3
@@ -32,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: new floors'
     kind: read
-    text: We made up this chat; the AI may answer differently. The AI doesn't know your phone number, so it left a space for it. Fill it in yourself.
+    text: The AI doesn't know your phone number, so it left a space for it. Write the number in yourself.
     example:
       app: An example we made up
       turns:
@@ -76,7 +80,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1, a short request typed in the box; 2, the round button with an arrow.'
-    tip: You can also send the note to the building's group chat.
+    tip: Under the answer, press the two sheets. You can then paste the note into the building's group chat too.
   - title: Ask for changes
     kind: do
     only: [windows, mac, chromebook]
@@ -85,7 +89,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short request typed in the box; 2: the round button with an arrow.'
-    tip: Copy the note into a document and print it in large letters.
+    tip: Under the answer, press the two sheets, paste the note into a document and print it in large letters.
   - title: Now your note
     kind: do
     only: [android, iphone]

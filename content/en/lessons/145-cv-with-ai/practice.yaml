@@ -6,7 +6,7 @@ check:
     answers:
       - text: I delete that line.
         right: true
-        why: Yes. A CV holds only the truth. An employer may ask you something in German at the interview.
+        why: A CV holds only the truth. An employer may ask you something in German at the interview.
       - text: I keep it. It sounds good.
         why: At the interview it will turn out not to be true. Delete the line.
       - text: I start again in another AI.
@@ -17,7 +17,7 @@ check:
         why: Speed doesn't matter here. Add your name, phone and address yourself once the text is in a document.
       - text: I don't. I'll add them in the document.
         right: true
-        why: Yes. AI does not need them, and chats may be used to improve it.
+        why: AI does not need them, and chats may be used to improve it.
       - text: I close AI and write the whole CV by hand.
         why: No need. The text is written already. Just don't take up the offer.
   - question: You are writing to another job, and the ad asks for other skills. What do you do with your CV?
@@ -26,6 +26,6 @@ check:
         why: Write only what you really can do. At the interview, they will ask about it.
       - text: I ask AI to fit it to the ad.
         right: true
-        why: Yes. Paste the ad and ask AI to bring forward what fits it, adding nothing.
+        why: Paste the ad and ask AI to bring forward what fits it, adding nothing.
       - text: I send the same one, unchanged.
         why: You can, but a CV fitted to the ad stands out more, and it takes a minute.

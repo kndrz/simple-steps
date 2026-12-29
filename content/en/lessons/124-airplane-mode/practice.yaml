@@ -10,7 +10,7 @@ check:
         why: It won't while airplane mode is on. Press the button with a plane.
       - text: I switch airplane mode off.
         right: true
-        why: Yes. While it's on, calls don't come in.
+        why: While it's on, calls don't come in.
       - text: 'I take the phone in for repair: the signal is broken.'
         why: The phone isn't broken. Airplane mode is on, so switch it off.
   - question: You're flying with airplane mode on. The crew says you can connect to the plane's Wi-Fi. What do you do?
@@ -21,12 +21,12 @@ check:
         why: There is, if the plane has Wi-Fi. You can switch it on in airplane mode too.
       - text: I leave airplane mode on and switch on Wi-Fi.
         right: true
-        why: Yes. The mobile network stays off, and the internet works over the plane's Wi-Fi.
+        why: The mobile network stays off, and the internet works over the plane's Wi-Fi.
   - question: 'Suddenly the internet doesn''t work on your phone: neither pages nor chat apps open. What do you try first?'
     answers:
       - text: I switch airplane mode on and off after 10 seconds.
         right: true
-        why: Yes. The phone connects to the network again, and that's often enough.
+        why: The phone connects to the network again, and that's often enough.
       - text: I delete the browser.
         why: Other apps don't work either, so the browser isn't to blame. Connect again first.
       - text: I call my provider and ask for a pricier plan with more data.

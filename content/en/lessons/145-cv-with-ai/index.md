@@ -1,7 +1,7 @@
 ---
 id: 145-cv-with-ai
 status: published
-translatedFrom: {lang: lt, source: "b060ae20059f", practice: "20fc34aa56b0"}
+translatedFrom: {lang: lt, source: "8fd5c3f459fd", practice: "3b7f81f868ee"}
 order: 385
 group: work
 reviewed: 2026-12-26
@@ -30,6 +30,9 @@ platforms: [android, iphone, windows, mac, chromebook]
 # - Step 1's answer is made up to show an added line, so it stands under "AI app", never under a product's name
 #   (builder rule 6). Step 2's prompt has not been asked live yet: a walker asks it once on chatgpt.com and notes
 #   what ChatGPT adds.
+# - 2026-12-28, after a walk as a newcomer: the last step sends the text "into a document or an email", and no step
+#   makes a document, so its tip names the way that needs none: an email to yourself. Step 2's prompt is still not
+#   asked live.
 # Pictures: lesson 09's drawings (public/media/shared/explain/clean-copy.svg, public/media/shared/chatgpt/) and lesson 07's
 #   copy drawing (chatgpt/phone-copy.svg), shared by every language.
 # Translating: the notes name a driving licence "for cars and lorries"; use your country's words or categories.
@@ -110,7 +113,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
+    tip: No document yet? Paste the text into an email to yourself, so it isn't lost. Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
   - title: Copy it and finish it
     kind: do
     only: [windows, mac, chromebook]
@@ -120,7 +123,7 @@ steps:
     image:
       src: media/shared/chatgpt/copy.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. A row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
+    tip: No document yet? Paste the text into an email to yourself, so it isn't lost. Rather fix it in the chat? Tell AI what to delete, for example “Delete the line about the team”. Then copy the new answer. Applying for another job? Paste the job ad and ask AI to fit the CV to it, adding nothing.
 ---
 You know what work you did. AI turns your notes into a clear text.
 

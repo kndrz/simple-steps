@@ -7,6 +7,10 @@
 # Faktai: DI gali suklysti (13 pamoka), todėl tekstas ragina sąrašą peržiūrėti; ką galima vežtis lėktuve, sako oro
 #   linijų svetainė, ne DI. Šių prašymų „ChatGPT“ niekas nesiuntė – atsakymas gali būti kitoks nei 1 žingsnio pavyzdys.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/), su 280 pamokos alt.
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus);
+#   po atsakymu pirmas ženklas – „Kopijuoti atsakymą“ (du lapeliai) – 07 pamokos antraštė (perskaityta gyvai 2026-12-24).
+# 2026-12-28, perėjus pamoką iš eilės: 1 žingsnis nebekartoja pavyzdžio užrašo; patarimai sako, kuo nukopijuoti
+#   sąrašą; pasitikrinime – įtikimesni neteisingi atsakymai.
 id: 388-ai-packing-list
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį sąrašą DI sudaro"
@@ -32,7 +36,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: savaitgalis prie jūros'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Sąrašas sudarytas pagal jūsų žodžius. Bet DI nežino, kokius vaistus vartojate kasdien. Juos pridėkite patys.
+    text: DI nežino, kokius vaistus vartojate kasdien, todėl įrašė tik įprastus. Savuosius pridėkite patys.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -75,7 +79,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite sąrašą išsaugoti? Nukopijuokite jį į telefono užrašus.
+    tip: Norite sąrašą išsaugoti? Po atsakymu paspauskite du lapelius ir įklijuokite jį į telefono užrašus.
   - title: Paprašykite pataisyti
     kind: do
     only: [windows, mac, chromebook]
@@ -84,7 +88,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite sąrašą atsispausdinti? Nukopijuokite jį į dokumentą.
+    tip: Norite sąrašą atsispausdinti? Po atsakymu paspauskite du lapelius ir įklijuokite jį į dokumentą.
   - title: Dabar – jūsų kelionė
     kind: do
     only: [android, iphone]

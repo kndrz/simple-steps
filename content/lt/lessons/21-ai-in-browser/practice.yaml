@@ -139,4 +139,4 @@ check:
       - text: Įsidiegiu plėtinį, kuris blokuoja DI.
         why: Plėtinio nereikia, o netikrų „DI“ plėtinių daug. Jungiklis yra nustatymuose.
       - text: Nieko. Jo išjungti neįmanoma.
-        why: 'Įmanoma. Naudotis juo neprivalote: jį išjungia jungiklis nustatymuose.'
+        why: 'Naudotis juo neprivalote: jį išjungia jungiklis nustatymuose.'

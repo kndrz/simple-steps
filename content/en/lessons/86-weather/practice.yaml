@@ -13,12 +13,12 @@ check:
   - question: Tomorrow at 9, under a rain sign, it says 80%. What does it mean?
     answers:
       - text: 80% of the sky will be cloudy.
-        why: No, the number under the rain sign is the chance of rain.
+        why: The number under the rain sign is the chance of rain.
       - text: Rain is very likely.
         right: true
         why: 80% means it will most likely rain. Take an umbrella.
       - text: It will rain for 80 minutes.
-        why: No, it's a chance, not a length of time.
+        why: It's a chance, not a length of time.
   - question: The forecast ten days ahead shows sun. Do you plan a trip on that alone?
     answers:
       - text: Yes, the forecast is always right.

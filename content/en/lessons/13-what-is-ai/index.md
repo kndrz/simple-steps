@@ -28,6 +28,9 @@
 # - 2026-12-24, after the pre-merge walk: step 1 no longer says "it" before the answer is seen; step 2's way on when
 #   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
 #   line (what you write goes to the company and is kept there: the sources above).
+# - 2026-12-28, walked as a newcomer who comes here straight after lesson 05 (copy, paste and the arrow are
+#   done there once): step 2's text now says what to do (ask, then check) before the question to copy; step 3
+#   and short line 4 name the card number too and say who keeps what you write (the app's maker). chatgpt.com itself was not read live that day.
 # Pictures: step 2 is lesson 12's paste Do block, split by device: ChatGPT's paste menu on a phone
 #   (public/media/shared/chatgpt/phone-paste.svg), Ctrl and V on a computer (paste-computer.svg).
 # Translating: potatoes are cooked everywhere, so every learner can judge the answer (the lt lesson uses its national
@@ -35,14 +38,14 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "653d4d9389bd", practice: "05bc6ee2d8f0"}
+translatedFrom: {lang: lt, source: "34a3e551f88e", practice: "de32adf9adba"}
 order: 13
 group: ai
 title: How far you can trust AI
 summary: AI sounds sure even when it is wrong. When you can trust it, and what to check.
 minutes: 5
 recipe: understand
-level: confident
+level: start
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]
@@ -52,7 +55,7 @@ short:
   - AI sounds sure, even when it is wrong.
   - 'A greeting, an idea for dinner or a first draft of an ad: a mistake costs nothing.'
   - 'Medicines, money, dates, phone numbers: check them somewhere else.'
-  - Do not type passwords, PINs or your ID number into AI.
+  - Do not type passwords, PINs, your ID number or a card number into AI.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: A person and a helper at a table. Beside the helper, a pile of books. Of its three lines, two have a green tick, one a red cross. At the next table, someone takes notes.
@@ -75,7 +78,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You know your town better than AI does. Are all five things right?
+      You know your town better than AI does. Ask, then check whether it gets anything wrong.
     prompt: 'What is my town known for? Name five things. My town:'
     there: There, hold your finger on the box, press **Paste**, add your town, then press the arrow.
     image:
@@ -88,7 +91,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You know your town better than AI does. Are all five things right?
+      You know your town better than AI does. Ask, then check whether it gets anything wrong.
     prompt: 'What is my town known for? Name five things. My town:'
     there: There, click the box, hold down Ctrl (on a Mac, ⌘ Cmd) and press V, add your town, then press the arrow.
     image:
@@ -98,7 +101,7 @@ steps:
     tip: 'On a Mac, Cmd and V. All five right? Ask about your work or a hobby.'
   - title: When to trust it, when to check
     kind: read
-    text: 'Not every mistake costs the same. Also: what you write to AI goes to the company and is kept there. So do not type passwords, PINs or your ID number.'
+    text: 'Not every mistake costs the same. Also: the company that made the AI gets and keeps all you write. So do not type passwords, PINs, your ID number or a card number.'
     compare:
       - text: A greeting, an idea for dinner, a first draft of an ad
         why: A mistake costs nothing.

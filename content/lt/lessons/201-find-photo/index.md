@@ -100,7 +100,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Dabar paieškos laukelyje (1) vietoj „šuo“ įrašykite mėnesį, metus arba miestą. Pavyzdžiui, „liepa“, jei fotografavote liepą. Vėl paspauskite paieškos mygtuką (2).
+    text: Dabar paieškos laukelyje (1) vietoj žodžio „šuo“ įrašykite mėnesį, metus arba miestą. Pavyzdžiui, „liepa“, jei fotografavote liepą. Vėl paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/findphoto/when-android.svg
       alt: 'Du telefonai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis viršuje, 2 – padidintas ir apibrėžtas klaviatūros mygtukas su didinamuoju stiklu. Dešinėje – rastų nuotraukų tinklelis.'
@@ -109,7 +109,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Dabar paieškos laukelyje (1) vietoj „šuo“ įrašykite mėnesį, metus arba miestą. Pavyzdžiui, „liepa“, jei fotografavote liepą. Vėl paspauskite paieškos mygtuką (2).
+    text: Dabar paieškos laukelyje (1) vietoj žodžio „šuo“ įrašykite mėnesį, metus arba miestą. Pavyzdžiui, „liepa“, jei fotografavote liepą. Vėl paspauskite paieškos mygtuką (2).
     image:
       src: media/shared/findphoto/when-iphone.svg
       alt: 'Du „iPhone“ ekranai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis virš klaviatūros, 2 – padidintas ir apibrėžtas mėlynas klaviatūros mygtukas. Dešinėje – rastų nuotraukų tinklelis.'

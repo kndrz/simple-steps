@@ -42,7 +42,7 @@ steps:
     text: Dešiniuoju pelės mygtuku spustelėkite tuščią užduočių juostos vietą (1). Atsidariusiame meniu spustelėkite **Užduočių juostos parametrai** (2).
     image:
       src: media/shared/newspanel/menu.svg
-      alt: 'Darbalaukis. 1 – apibrėžta tuščia užduočių juostos vieta su pelės rodykle. 2 – virš jos apibrėžta vienintelė meniu eilutė su krumpliaračiu.'
+      alt: 'Darbalaukis. 1 – apibrėžta tuščia užduočių juostos vieta su pelės žymekliu. 2 – virš jos apibrėžta vienintelė meniu eilutė su krumpliaračiu.'
       marked: [Užduočių juostos parametrai]
     tip: Naudojatės jutikliniu pultu? Vietoj dešiniojo mygtuko paspauskite pultą dviem pirštais vienu metu.
   - title: Išjunkite valdiklius

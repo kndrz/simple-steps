@@ -10,7 +10,7 @@ check:
         right: true
         why: Pradedančiajam jos daro tą patį. Pakeitę prarasite tik senus pokalbius.
       - text: Pirmiausia savaitę skaitau apie visas keturias.
-        why: Nereikia. Tarp jų daugiau panašumų nei skirtumų. Pasirinkite vieną arba paklauskite dviejų to paties.
+        why: Tarp jų daugiau panašumų nei skirtumų. Pasirinkite vieną arba paklauskite dviejų to paties.
       - text: Moku už geriausios programėlės planą.
         why: Mokytis ir kasdien klausti užtenka nemokamos versijos.
       - text: Laukiu, kol paaiškės, kuri geriausia.
@@ -31,7 +31,7 @@ check:
     answers:
       - text: Prisijungsiu prie paskyros, kurią jau turiu.
         right: true
-        why: Tik dėl to. Su jau turima paskyra registruotis nereikia.
+        why: Paskyrą jau turite, tad registruotis nereikia. Kitų pranašumų pradedančiajam nėra.
       - text: Ji vienintelė nemokama.
         why: Visomis keturiomis pradėti naudotis galima nemokamai.
       - text: Jos atsakymai visada geriausi ir tiksliausi.

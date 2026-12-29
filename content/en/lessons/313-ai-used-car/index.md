@@ -6,15 +6,20 @@
 # Privacy: only the car's facts, not the seller's name or phone number (a tip and a question). AI can't see the car,
 # so the text after the steps sends the learner to a garage and to lesson 04 (scams: don't send money in advance).
 # The example is made up: 2014, 210,000 km, diesel, 4,500. Next door: 225 (compare offers with AI).
+# Facts checked 2026-12-28: the lesson names no register, tax or car-history site, so there was none to check.
+#   ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out).
+# 2026-12-28, after walking the lesson in order: the request also asks for the make (without it the questions stay
+#   general); step 4 says in sight that no names or numbers are needed; the summary no longer says to paste the
+#   whole ad (it holds the seller's phone number).
 id: 313-ai-used-car
 status: published
 unverified: "nobody has sent this request to ChatGPT: what questions the AI suggests hasn't been seen on a real screen"
 order: 582
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "f5c7f32c3776", practice: "4e245a70297f"}
+translatedFrom: {lang: lt, source: "efb1cdf9d706", practice: "4fb55fcbb83b"}
 title: Buying a used car? AI lists the questions to ask the seller
-summary: Don't know what to ask the seller or what to look at when you see the car? Paste the facts from the ad, and AI suggests what to ask and what to check.
+summary: Don't know what to ask the seller or what to look at when you see the car? Write the car's facts from the ad, and AI suggests what to ask and what to check.
 minutes: 5
 recipe: how-to
 level: confident
@@ -25,13 +30,13 @@ skills: {ai-used-car: Get ready to buy a used car with AI's help}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open chatgpt.com** below. Usually you don't need an account.
-  - 'Write the year, mileage, fuel and price from the ad. Ask: “What should I ask the seller and check when I see the car?”'
+  - 'Write the make, year, mileage, fuel and price from the ad. Ask: “What should I ask the seller and check when I see the car?”'
   - AI can't see the car. Before you buy, take it to a garage to be checked.
 open: https://chatgpt.com
 steps:
   - title: 'Look: questions for the seller'
     kind: read
-    text: We made up this chat; the AI may answer differently. It suggests what to ask on the phone, before you go to see the car.
+    text: The AI suggests what to ask on the phone, before you go to see the car.
     example:
       app: Our made-up example
       turns:
@@ -89,26 +94,26 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, write the car's facts from the ad: the year, mileage, fuel and price.
+      Under the request, write the make, year, mileage, fuel and price. No names or numbers needed.
     there: There, paste the request, write the facts under it and press the arrow.
     prompt: "I'm buying a used car. What questions should I ask the seller on the phone, and what should I check when I see the car? Keep it short, as two lists, with no introduction. The facts from the ad:"
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is zoomed in on the right: grey lines of the request at the top, and below them the line you typed, outlined.'
-    tip: You don't need to write the seller's name or phone number; the car's facts are enough.
+    tip: The AI doesn't need the seller's name, phone number or the car's plate number. The facts from the ad are enough.
   - title: Now, your car
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Under the request, write the car's facts from the ad: the year, mileage, fuel and price.
+      Under the request, write the make, year, mileage, fuel and price. No names or numbers needed.
     there: There, paste the request, write the facts under it and press Enter.
     prompt: "I'm buying a used car. What questions should I ask the seller on the phone, and what should I check when I see the car? Keep it short, as two lists, with no introduction. The facts from the ad:"
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and below them the line you typed, outlined.'
-    tip: You don't need to write the seller's name or phone number; the car's facts are enough.
+    tip: The AI doesn't need the seller's name, phone number or the car's plate number. The facts from the ad are enough.
 ---
 AI can't see the car and doesn't know if the seller tells the truth. Before you buy, take the car to a garage; a mechanic will notice what you won't.
 
-Don't send money in advance before you've seen the car. [“Scams: how to spot them”](lesson:04-scams) shows how to spot scammers. Choosing between several cars? [“Compare two offers with AI”](lesson:225-compare-offers-ai) helps.
+Don't send money before you've seen the car. [“Scams: how to spot them”](lesson:04-scams) shows how to spot scammers. Choosing between several cars? [“Compare two offers with AI”](lesson:225-compare-offers-ai) helps.

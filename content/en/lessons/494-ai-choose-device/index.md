@@ -12,7 +12,7 @@ unverified: "nobody has sent these requests to ChatGPT: nobody has seen on a rea
 order: 763
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "a8012ad89e50", practice: "3d497791e92e"}
+translatedFrom: {lang: lt, source: "2bda2fff8133", practice: "3d497791e92e"}
 title: Choosing a new phone or computer? AI suggests three, and you check them
 summary: Not sure which phone or laptop to buy? Tell AI what you'll use it for and how much you want to spend; AI suggests three and says what each is good at. Check the price in a shop.
 minutes: 5
@@ -32,7 +32,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a phone for your needs'
     kind: read
-    text: We made up this chat and replaced the model names with letters. AI may answer differently and may not know the newest models or prices.
+    text: We replaced the model names with letters. AI may not know the newest models or prices.
     example:
       app: An example we made up
       turns:

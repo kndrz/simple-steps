@@ -5,7 +5,7 @@ check:
     answers:
       - text: I eject it on the computer.
         right: true
-        why: Yes. The computer finishes writing and the file stays whole.
+        why: The computer finishes writing and the file stays whole.
       - text: I switch the whole computer off.
         why: No need. Ejecting the stick is enough.
       - text: Nothing; I pull it out at once.
@@ -16,7 +16,7 @@ check:
         why: A found stick can carry a virus.
       - text: I don't put it in my computer.
         right: true
-        why: Yes. You can hand it to the car park's or shop's staff.
+        why: You can hand it to the car park's or shop's staff.
       - text: I plug it into my work computer; it has antivirus.
         why: You'd risk the whole work network.
   - question: After clicking “Eject”, it says the device is in use. What do you do?
@@ -25,6 +25,6 @@ check:
         why: The file may be spoiled. Close what's open first.
       - text: I close the file and try again.
         right: true
-        why: Yes. When nothing uses it, ejecting works.
+        why: When nothing uses it, ejecting works.
       - text: I restart the router.
         why: The router has nothing to do with it. Close the file from the stick.

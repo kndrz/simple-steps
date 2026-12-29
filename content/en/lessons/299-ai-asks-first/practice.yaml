@@ -10,7 +10,7 @@ check:
         right: true
         why: AI will suggest a cheaper and a dearer option, and you choose.
       - text: Nothing – I close the chat.
-        why: No need. Say you don't know, and AI will help.
+        why: Saying you don't know is enough. AI will suggest something itself.
       - text: I write any amount at all.
         why: Then the advice will be just as random. Better to say you don't know.
   - question: When is it worth asking AI to ask you first?
@@ -19,7 +19,7 @@ check:
         right: true
         why: For example, choosing a purchase or a trip – AI finds out what you need.
       - text: When you ask what a word means.
-        why: No questions needed here – the answer is the same for everyone.
+        why: Questions aren't needed here – the answer is the same for everyone.
       - text: Never – AI knows everything.
         why: AI doesn't know what you need until you tell it.
   - question: AI asks 10 questions all at once. What do you write?
@@ -28,6 +28,6 @@ check:
         right: true
         why: One question is easier to answer than ten at once.
       - text: I start a new chat.
-        why: No need. Just write, “Ask me one at a time.”
+        why: Writing “Ask me one at a time” is enough. The chat goes on.
       - text: I answer only the first and skip the rest.
         why: Then AI will guess what it doesn't know. Better ask for one at a time.

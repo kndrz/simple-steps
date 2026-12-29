@@ -17,7 +17,7 @@ check:
         why: Nereikia. Įjungta kopija veikia pati.
       - text: Nieko, numeris į paskyrą nukeliaus pats.
         right: true
-        why: Taip. Nauji adresatai išsaugomi paskyroje patys.
+        why: Nauji adresatai išsaugomi paskyroje patys.
       - text: Užsirašyti numerį ant popieriaus.
         why: Galima, bet nebūtina. Numeris jau paskyroje.
   - question: Telefone ištrinate seną, nebereikalingą adresatą. Kas nutinka paskyroje?
@@ -28,4 +28,4 @@ check:
         why: Leis. Todėl trinkite tik tai, ko nebereikia.
       - text: Jis dingsta ir iš paskyros.
         right: true
-        why: Taip. Paskyroje ir telefone – tie patys adresatai.
+        why: Paskyroje ir telefone – tie patys adresatai.

@@ -10,7 +10,7 @@ check:
         why: Pavojinga. Kol kištukas lizde, telefono iš vandens netraukite.
       - text: Sausomis rankomis ištraukiu kištuką.
         right: true
-        why: Taip. Pirma atjunkite elektrą, tada imkite telefoną.
+        why: Pirma atjunkite elektrą, tada imkite telefoną.
       - text: Patraukiu už laido, kad telefonas iškiltų.
         why: Laido irgi nelieskite, kol kištukas lizde.
   - question: Telefonas permirko per liūtį. Jau nušluostėte jį ir iškratėte vandenį. Kur jį dedate?
@@ -21,12 +21,12 @@ check:
         why: Karštis gali pakenkti telefonui.
       - text: Ant stalo vėdinamame kambaryje.
         right: true
-        why: Taip. Jam reikia sausos vietos, kur juda oras.
+        why: Jam reikia sausos vietos, kur juda oras.
   - question: Sušlapęs telefonas džiūvo visą popietę. Prijungiate laidą, ir ekrane pasirodo įspėjimas apie skystį. Ką darote?
     answers:
       - text: Atjungiu laidą ir palieku džiūti toliau.
         right: true
-        why: Taip. Jungtyje ar laide dar yra drėgmės, o kraunama jungtis gali surūdyti.
+        why: Jungtyje ar laide dar yra drėgmės, o kraunama jungtis gali surūdyti.
       - text: Išvalau jungtį vatos krapštuku ir kraunu.
         why: Nekiškite nieko – galite pažeisti jungtį. Geriau palaukite.
       - text: Kraunu toliau, juk išorė jau sausa.

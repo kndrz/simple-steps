@@ -10,7 +10,7 @@ check:
         why: Dangerous. While it's plugged in, don't pull the phone out of the water.
       - text: I pull out the plug with dry hands.
         right: true
-        why: Yes. First cut the power, then take the phone.
+        why: First cut the power, then take the phone.
       - text: I pull on the cable to lift the phone out.
         why: Don't touch the cable either while it's plugged in.
   - question: Your phone got soaked in heavy rain. You have wiped it and got the water out of the connector. Where do you put it?
@@ -21,12 +21,12 @@ check:
         why: Heat can harm the phone.
       - text: On a table in an airy room.
         right: true
-        why: Yes. It needs a dry place where the air moves.
+        why: It needs a dry place where the air moves.
   - question: A wet phone has been drying all afternoon. You plug in the cable, and a liquid warning appears. What do you do?
     answers:
       - text: I unplug the cable and let it dry longer.
         right: true
-        why: Yes. The connector or the cable is still damp, and charging it like that can cause corrosion.
+        why: The connector or the cable is still damp, and charging it like that can cause corrosion.
       - text: I clean the connector with a cotton swab, then charge.
         why: Put nothing in; you could damage the connector. It's better to wait.
       - text: I keep charging. The outside is dry.

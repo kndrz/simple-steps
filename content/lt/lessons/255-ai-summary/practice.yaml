@@ -9,16 +9,16 @@ check:
         right: true
         why: DI gali suklysti. Tikslią datą rodo laiškas.
       - text: Nueisiu abi dienas.
-        why: Nereikia. Užtenka pažiūrėti datą laiške.
-  - question: Laiške yra jūsų asmens kodas. Ką darote prieš įklijuodami?
+        why: Užtenka pažiūrėti datą laiške – ji ten tiksli.
+  - question: Įklijavote laišką, o jame – jūsų asmens kodas. Ką darote prieš siųsdami?
     answers:
       - text: Asmens kodą ištrinu.
         right: true
         why: Santraukai jo nereikia, o asmens duomenų geriau niekur nesiųsti.
       - text: Nieko, DI jį pamirš.
-        why: Nežinote, kur tekstas bus saugomas. Asmens kodą ištrinkite.
+        why: Kas išsiųsta, lieka pokalbyje. Asmens kodą ištrinkite prieš siųsdami.
       - text: Paprašau DI jo neskaityti.
-        why: Tai nepadės – tekstas vis tiek bus išsiųstas. Kodą ištrinkite.
+        why: Tekstas vis tiek bus išsiųstas visas. Kodą ištrinkite.
   - question: Kada DI santrauka ypač pravers?
     answers:
       - text: Kai tekstas – du sakiniai.

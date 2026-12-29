@@ -5,7 +5,7 @@ check:
     answers:
       - text: I turn on energy saver.
         right: true
-        why: Yes. The screen dims, less runs in the background, and the battery lasts longer.
+        why: The screen dims, less runs in the background, and the battery lasts longer.
       - text: I turn the screen brighter to see better.
         why: A bright screen drains the battery faster. Turn on energy saver.
       - text: I restart the computer.
@@ -16,15 +16,15 @@ check:
         why: Such apps are often a trick. Energy saver is already in your computer's settings.
       - text: I close the page and turn on energy saver in settings.
         right: true
-        why: Yes. The real energy saver is already on your computer.
+        why: The real energy saver is already on your computer.
       - text: I type in my email address to get the app.
         why: Don't give your details to unknown websites.
   - question: You plugged in the charger, and energy saver turned off. What happened?
     answers:
       - text: The computer broke.
-        why: No, all is well. With the charger in, there's no need to save.
+        why: All is well. With the charger in, there's no need to save.
       - text: That's how it should be.
         right: true
-        why: Yes. With the charger in, there's no need to save. Unplug it, and you can turn energy saver on again.
+        why: With the charger in, there's no need to save. Unplug it, and you can turn energy saver on again.
       - text: The charger broke.
         why: The charger works, and that's why energy saver turned off.

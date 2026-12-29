@@ -10,9 +10,9 @@ check:
         right: true
         why: The number shows how many people chose that answer.
       - text: Saturday still has three free places.
-        why: No – the number shows how many people have already chosen.
+        why: The number shows how many people have already chosen, not how many places are left.
       - text: Three people in the group haven't voted yet.
-        why: No – those are the people who marked Saturday.
+        why: Those three are the people who have already marked Saturday.
   - question: You want everyone to choose just one day. What do you do before sending?
     answers:
       - text: I turn off the switch for several answers.
@@ -28,6 +28,6 @@ check:
         right: true
         why: Anyone in the group can look at who chose what.
       - text: No – the poll is secret.
-        why: No, everyone in the group can see the votes.
+        why: Everyone in the group can see the votes.
       - text: Only the person who made it.
         why: Not only them – every group member can see.

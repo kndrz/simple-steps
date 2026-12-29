@@ -28,6 +28,6 @@ check:
         right: true
         why: The same keys turn the screen reader on. Press them only when the computer talks.
       - text: Yes, then it never comes back.
-        why: No. Pressing these keys is exactly what turns it on.
+        why: Pressing these keys is exactly what turns it on.
       - text: Yes, that tests the sound.
         why: It doesn't test the sound. It only turns on the screen reader.

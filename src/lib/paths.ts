@@ -30,6 +30,40 @@ export async function lessonPaths() {
   return out;
 }
 
+/**
+ * Lessons folded into another and deleted, per language: the lesson that took their place (its
+ * `replaces:`) → their old ids, whose addresses forward to it (src/pages/[legacy]/[...rest].astro).
+ * An old id that is still a lesson, or one that two lessons replace, stops the build (two pages would
+ * claim the same address), as does a new lesson with an old one's number (a printed card names a
+ * lesson by it).
+ */
+export async function foldedLessons(): Promise<Map<string, Map<string, readonly string[]>>> {
+  const out = new Map<string, Map<string, readonly string[]>>();
+  for (const lang of loadConfig().locales) {
+    const lessons = await lessonPagesFor(lang);
+    const ids = new Set(lessons.map((l) => l.slug));
+    const number = (id: string) => Number(id.match(/^\d+/)?.[0]);
+    const numbers = new Map(lessons.map((l) => [number(l.slug), l.slug]));
+    const taken = new Set<string>();
+    const folded = new Map<string, readonly string[]>();
+    for (const lesson of lessons) {
+      const old = lesson.data.replaces ?? [];
+      for (const id of old) {
+        if (ids.has(id))
+          throw new Error(`${lang}/${lesson.slug} replaces ${id}, which is still a lesson: delete it, or take it out of replaces.`);
+        if (taken.has(id)) throw new Error(`${lang}: two lessons replace ${id}; keep it in one of them.`);
+        // A printed card names a lesson by its number: the old lesson's ticks would land in the new one.
+        const heir = numbers.get(number(id));
+        if (heir) throw new Error(`${lang}/${heir} has the number of ${id}, which ${lesson.slug} replaces: give it another number.`);
+        taken.add(id);
+      }
+      if (old.length) folded.set(lesson.slug, old);
+    }
+    out.set(lang, folded);
+  }
+  return out;
+}
+
 /** The lessons a list, a path or the sitemap may name: not those whose switch is off on this site. */
 export async function listedLessonPaths() {
   return (await lessonPaths()).filter(({ props }) => !isSwitchedOff(props.lesson));

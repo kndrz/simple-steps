@@ -6,6 +6,13 @@
 # Privatumas: tik suapvalintos sumos, jokių banko išrašų, sąskaitų ar kortelių numerių (sakoma trumpojoje versijoje,
 # patarime ir klausime). DI gali suklysti skaičiuodamas, todėl tekstas po žingsnių siunčia į 159 pamoką (skaičiuotuvas).
 # Pavyzdys sugalvotas: 1200 € pajamų; 450 + 350 + 40 + 120 = 960 €, lieka 240 € (100 € atidėti, 140 € kitiems dalykams).
+# 2 žingsnio prašyme dar 100 € smulkių išlaidų: 960 + 100 = 1060 €, lieka 140 € – tiek mokinys ir pasitikrina.
+# Faktai, tikrinti 2026-12-28: 1200 € pajamų į rankas – daugiau už minimalią algą. Minimali mėnesinė alga
+#   2026 m. – 1153 € popieriuje, 846 € į rankas; 2027 m. – 1245 € popieriuje, ne mažiau kaip 902 € į rankas:
+#   https://socmin.lrv.lt/en/news/minimum-monthly-wage-to-increase-in-2027-a3P
+#   „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus).
+# 2026-12-28, perėjus pamoką iš eilės: 2 žingsnis sako, kiek turi likti (mokinys iškart mato, ar DI suskaičiavo
+#   teisingai); 3 žingsnio sakinyje nebėra ženklo €; 4 žingsnio tekste matyti, kad banko išrašo nereikia.
 id: 304-ai-budget
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokį biudžetą DI sudarys"
@@ -31,7 +38,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: vieno mėnesio planas'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Jis sudeda išlaidas, parodo, kiek lieka, ir pasiūlo, kiek atidėti.
+    text: DI sudeda išlaidas, parodo, kiek lieka, ir pasiūlo, kiek atidėti.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -45,7 +52,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys mėnesio biudžetą iš pavyzdinių sumų.
+      „ChatGPT“ sudarys biudžetą iš pavyzdinių sumų. Pasitikrinkite: turi likti 140 €.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Mano pajamos – 1200 € per mėnesį. Išlaidos: butas ir komunalinės paslaugos – 450 €, maistas – 350 €, telefonas ir internetas – 40 €, kuras – 120 €, smulkios išlaidos – apie 100 €. Sudaryk mano mėnesio biudžetą: sugrupuok išlaidas, parodyk, kiek lieka, ir pasiūlyk, kiek atidėti. Rašyk trumpai, sąrašu.'
     image:
@@ -58,7 +65,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys mėnesio biudžetą iš pavyzdinių sumų.
+      „ChatGPT“ sudarys biudžetą iš pavyzdinių sumų. Pasitikrinkite: turi likti 140 €.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Mano pajamos – 1200 € per mėnesį. Išlaidos: butas ir komunalinės paslaugos – 450 €, maistas – 350 €, telefonas ir internetas – 40 €, kuras – 120 €, smulkios išlaidos – apie 100 €. Sudaryk mano mėnesio biudžetą: sugrupuok išlaidas, parodyk, kiek lieka, ir pasiūlyk, kiek atidėti. Rašyk trumpai, sąrašu.'
     image:
@@ -69,7 +76,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Kaip per metus sutaupyti 1000 € atostogoms?“ Paspauskite rodyklę (2) – DI pataisys planą.
+      Laukelyje (1) parašykite, pavyzdžiui: „Kaip per metus sutaupyti 1000 eurų?“ Paspauskite rodyklę (2) – DI pataisys planą.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -78,7 +85,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite, pavyzdžiui: „Kaip per metus sutaupyti 1000 € atostogoms?“ Paspauskite rodyklę (2) – DI pataisys planą.
+      Laukelyje (1) parašykite, pavyzdžiui: „Kaip per metus sutaupyti 1000 eurų?“ Paspauskite rodyklę (2) – DI pataisys planą.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -88,7 +95,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu apvaliais skaičiais parašykite, kiek gaunate ir kiek išleidžiate.
+      Po prašymu parašykite apvalias sumas: kiek gaunate ir kiek išleidžiate. Banko išrašo nereikia.
     there: Ten įklijuokite prašymą, po juo parašykite savo sumas ir paspauskite rodyklę.
     prompt: 'Sudaryk mano mėnesio biudžetą: sugrupuok išlaidas, parodyk, kiek lieka, ir pasiūlyk, kiek atidėti. Rašyk trumpai, sąrašu, be įžangos. Mano pajamos ir išlaidos per mėnesį:'
     image:
@@ -100,7 +107,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu apvaliais skaičiais parašykite, kiek gaunate ir kiek išleidžiate.
+      Po prašymu parašykite apvalias sumas: kiek gaunate ir kiek išleidžiate. Banko išrašo nereikia.
     there: Ten įklijuokite prašymą, po juo parašykite savo sumas ir paspauskite Enter.
     prompt: 'Sudaryk mano mėnesio biudžetą: sugrupuok išlaidas, parodyk, kiek lieka, ir pasiūlyk, kiek atidėti. Rašyk trumpai, sąrašu, be įžangos. Mano pajamos ir išlaidos per mėnesį:'
     image:

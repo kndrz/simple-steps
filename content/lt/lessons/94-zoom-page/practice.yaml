@@ -28,7 +28,7 @@ check:
       - text: Kiekviena svetainė turi savo dydį.
         right: true
         why: Naršyklė įsimena kiekvienos svetainės dydį. Padidinkite ir šią – kitą kartą ji atsidarys didelė.
-      - text: Padidinimas kažkodėl neišsisaugojo.
-        why: Išsisaugojo, bet tik toje svetainėje.
+      - text: Padidinimas kažkodėl neišsaugotas.
+        why: Išsaugotas, bet tik toje svetainėje.
       - text: Kita svetainė veikia blogai.
         why: Ji veikia gerai. Tiesiog padidinkite ir ją.

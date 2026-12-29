@@ -16,9 +16,9 @@ check:
         right: true
         why: You'll add those on the ad site yourself if needed.
       - text: What condition the item is in and how old it is.
-        why: You do. That's what matters most to a buyer.
+        why: Do tell the AI the condition and age; that's what matters most to a buyer.
       - text: How much money you want for it.
-        why: You do. Without a price, the ad is unclear.
+        why: Do tell the AI the price; without it, the ad is unclear.
   - question: You're selling a child's pram, and the ad has no title. What do you write to the AI?
     answers:
       - text: Write me a different ad.

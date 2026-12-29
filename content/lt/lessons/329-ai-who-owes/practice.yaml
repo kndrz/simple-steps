@@ -30,4 +30,4 @@ check:
       - text: Visų banko sąskaitų numerius.
         why: Jų DI nereikia. Sąskaitų numerių į pokalbį nerašykite.
       - text: Kiek kas uždirba.
-        why: Nereikia – dalijama po lygiai.
+        why: Dalijama po lygiai, todėl uždarbis nesvarbus.

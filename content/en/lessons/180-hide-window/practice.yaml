@@ -7,16 +7,16 @@ check:
       alt: 'The top corners of two windows. On the left, a line, a square and a cross. On the right, a red, a yellow and a green dot.'
     answers:
       - text: The window is hidden in the bar at the bottom.
-        why: No, the line hides it (on a Mac, the yellow dot). The cross closes the window.
+        why: The line hides it (on a Mac, the yellow dot). The cross closes the window.
       - text: The window is closed.
         right: true
-        why: Yes. You'll have to open it again.
+        why: You'll have to open it again.
       - text: The window now fills the screen.
-        why: No, that's the square (on a Mac, the green dot).
+        why: That's the square (on a Mac, the green dot).
   - question: You were writing an email, clicked the wrong key, and the window vanished. Where do you look?
     answers:
       - text: In the bin.
-        why: No, the window isn't deleted. Look at the bar at the bottom.
+        why: The window isn't deleted. Look at the bar at the bottom.
       - text: Nowhere; I'll have to write it again.
         why: No need. Look at the bar at the bottom first.
       - text: In the bar at the bottom.

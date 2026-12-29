@@ -10,7 +10,7 @@ check:
       - text: I pay, or it will not answer.
         why: It answers for free too. Just close the offer.
       - text: I close Copilot.
-        why: No need. Close only the offer, then ask.
+        why: 'Copilot can stay open: close only the offer, then ask.'
   - question: On your work computer, Copilot is signed in with the company account. Do you ask about your health there?
     answers:
       - text: No, the work account belongs to my employer.

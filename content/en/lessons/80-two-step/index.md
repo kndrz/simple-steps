@@ -16,7 +16,7 @@
 # box for the device and place and two keys (the right one blue). No words, every text is a bar.
 id: 80-two-step
 status: published
-translatedFrom: {lang: lt, source: "310fc8c8b3e8", practice: "b3cff058cef5"}
+translatedFrom: {lang: lt, source: "450bd95d3955", practice: "515ab3322acc"}
 order: 308
 group: safe
 reviewed: 2026-12-25
@@ -42,27 +42,33 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open your Google Account. In Settings, press “Google”, then “Manage your Google Account”. Press “Security & sign-in” (1).
+    text: Open your Google Account. In Settings, press **Google**, then **Manage your Google Account**. Press **Security & sign-in** (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'A phone with an account page. 1, the line with a shield sign, outlined.'
+      marked: [Security & sign-in]
+      unmarked: {Google: earlier, Manage your Google Account: earlier}
     tip: On a computer or in the phone's browser, the account opens at myaccount.google.com. Can't see the line? Swipe the top row to the left.
   - title: Open security
     kind: do
     only: [iphone]
     away: true
-    text: Open your Google Account. In the Gmail app, press your picture, then “Manage your Google Account”. Press “Security & sign-in” (1).
+    text: Open your Google Account. In the Gmail app, press your picture, then **Manage your Google Account**. Press **Security & sign-in** (1).
     image:
       src: media/shared/twostep/twostep-open-iphone.svg
       alt: 'An iPhone with an account page. 1, the line with a shield sign, outlined.'
+      marked: [Security & sign-in]
+      unmarked: {Manage your Google Account: earlier}
     tip: On a computer or in the phone's browser, the account opens at myaccount.google.com. Can't see the line? Swipe the top row to the left.
   - title: Turn on 2-Step Verification
     kind: do
     away: true
-    text: Under “How you sign in to Google”, press “2-Step Verification” (1). Press “Turn on” (2) and do what the screen shows. Then press “Backup codes” there and write them down. Keep them at home in case you lose your phone.
+    text: Under how you sign in to Google, press **2-Step Verification** (1). Press **Turn on** (2) and do what the screen shows. Then press **Backup codes** there and write them down. Keep them at home in case you lose your phone.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Two phones. 1, in the list, the line with a phone sign, outlined. 2, on the next page, at the bottom, a blue key, outlined.'
+      marked: [2-Step Verification, Turn on]
+      unmarked: {Backup codes: later}
     tip: You get the codes by pressing “Get backup codes”. You can print them too. Without the codes and without the phone, you may not get into your email.
   - title: Confirm it's you
     kind: do

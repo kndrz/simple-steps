@@ -4,13 +4,17 @@
 # and the learner adds what only they know (what's already at home, who doesn't eat what, how much to spend).
 # Facts: lesson 239 (cooking from what's in the fridge) and lesson 269 (a plan by weeks) use the same steps and drawings
 # (media/shared/chatgpt/*.svg; the word "Paste" was checked there). We made up the example chat.
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out);
+#   the first sign under an answer copies it (two sheets), see the header of lesson 07 (read live 2026-12-24).
+# 2026-12-28, after walking the lesson in order: step 3 has a shorter sentence to type; its tip asks for cheaper
+#   dishes (AI does not know a shop's prices, as the text after the steps says); a tip says how to copy the list.
 id: 274-ai-meal-plan
 status: published
 unverified: "Nobody has sent ChatGPT this request: how the AI groups the list hasn't been seen on a real screen"
 order: 543
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "255dfddeaf0a", practice: "1937c232d691"}
+translatedFrom: {lang: lt, source: "43ce4134ff67", practice: "73b753b3058a"}
 title: What's for dinner this week? AI will plan the meals and a shopping list
 summary: Tired of deciding what to cook every day? AI will plan the week's dinners and make one shopping list.
 minutes: 5
@@ -30,7 +34,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: dinners for three'
     kind: read
-    text: We made up this chat; the AI may answer differently. A dinner for each day, then one list at the end.
+    text: A dinner for each day, then one shopping list at the end.
     example:
       app: Our made-up example
       turns:
@@ -69,20 +73,20 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      In the box (1), write, for example, “We already have rice and potatoes; take them off the list”. Press the arrow (2), and the AI will shorten the list.
+      In the box (1), write, for example, that you already have rice and potatoes. Press the arrow (2), and the AI will take them off the list.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1, a short answer typed in the box; 2, a round button with an arrow.'
-    tip: Too expensive? Write, for example, “Make it cheaper; I want to spend less.”
+    tip: 'Too expensive? Write: “Suggest cheaper dishes.”'
   - title: Cross out what you have
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      In the box (1), write, for example, “We already have rice and potatoes; take them off the list”. Press the arrow (2), and the AI will shorten the list.
+      In the box (1), write, for example, that you already have rice and potatoes. Press the arrow (2), and the AI will take them off the list.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short answer typed in the box; 2: a round button with an arrow.'
-    tip: Too expensive? Write, for example, “Make it cheaper; I want to spend less.”
+    tip: 'Too expensive? Write: “Suggest cheaper dishes.”'
   - title: Now, your family
     kind: do
     only: [android, iphone]
@@ -94,7 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, outlined.'
-    tip: Copy the list into your phone's notes; in the shop you can tick off what's in the basket.
+    tip: Under the answer, press the two sheets and paste the list into your phone's notes. In the shop you can tick off what's in the basket.
   - title: Now, your family
     kind: do
     only: [windows, mac, chromebook]

@@ -6,9 +6,9 @@ check:
         right: true
         why: Tai apsaugotas rodinys, ne gedimas.
       - text: Dokumentas sugedęs.
-        why: Ne. Dokumentas sveikas – jis tik atidarytas saugiai.
+        why: Dokumentas sveikas – jis tik atidarytas saugiai.
       - text: Siuntėjas uždraudė jį skaityti.
-        why: Ne. Skaityti galite, tik rašyti kol kas negalite.
+        why: Skaityti galite, tik rašyti kol kas negalite.
   - question: Kolega atsiuntė ataskaitą, kurios laukėte. Ji atsidarė su geltona juosta. Ką darote?
     answers:
       - text: Spustelėju „Įgalinti redagavimą“.
@@ -24,6 +24,6 @@ check:
         right: true
         why: Raudona juosta reiškia, kad faile rasta problema.
       - text: Spustelėju „Vis tiek redaguoti“.
-        why: Ne. Toks failas gali pakenkti kompiuteriui.
+        why: Toks failas gali pakenkti kompiuteriui.
       - text: Persiunčiu failą draugui patikrinti.
-        why: Ne. Taip pavojingas failas pasieks ir jį.
+        why: Šitaip pavojingas failas pateks ir pas draugą.

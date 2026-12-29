@@ -43,7 +43,7 @@ operator:
   forUrl: https://irasmoku.lt
 
 legal:
-  lastUpdated: 2026-12-27
+  lastUpdated: 2026-12-28
   # The data protection authority of the operator's country (privacy notice, right to complain).
   dataProtectionAuthority:
     name: Valstybinė duomenų apsaugos inspekcija (VDAI)
@@ -58,9 +58,12 @@ legal:
   #   which criteria it keeps them, as its own terms say (GDPR Art. 13(2)(a)), and the notice links
   #   privacyUrl, its own notice. A public build stops while a language has neither. GitHub Pages
   #   logs visitors' IP addresses for security and names no period (docs/LEGAL-CHECKLIST.md › Hosting).
+  # country: as the site's first language writes it; countryIn: as its other languages do (left out: country).
   hostingProvider:
     name: GitHub, Inc. (GitHub Pages)
-    country: USA
+    country: JAV
+    countryIn:
+      en: USA
     outsideEEA: true
     safeguard: EU-US Data Privacy Framework
     logRetentionDays: 0

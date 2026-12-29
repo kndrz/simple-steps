@@ -4,13 +4,17 @@
 # Asking for "only from this text" and the sentence from the text helps AI not make rules up, and teaches
 # checking its answer. Lessons 213 and 244 are role plays; this one is a quiz from your own text.
 # The example text is how to use a fire extinguisher: a general rule, not one country's.
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out).
+# 2026-12-28, after walking the lesson in order: the tip of step 4 gives the order (paste the request first, then copy
+#   your own text; otherwise the text replaces the request on the clipboard); the text after the steps says what to do
+#   with a text on paper.
 id: 295-ai-quiz
 status: published
 unverified: "Nobody has sent ChatGPT this request: the questions it asks haven't been seen on a real screen"
 order: 564
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1bab25df16bc", practice: "8ce11229ee84"}
+translatedFrom: {lang: lt, source: "d3cc54a5e421", practice: "3dfc81bca963"}
 title: Studying for an exam? AI quizzes you from your notes
 summary: A driving theory test or a work exam coming up? AI asks questions only from your own text and, when you get one wrong, shows what it says.
 minutes: 5
@@ -30,7 +34,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: questions from your text'
     kind: read
-    text: We made up this chat; the AI may answer differently. It asks only from your text, and when you get one wrong, it shows what the text says.
+    text: The AI asks only from your text, and when you get one wrong, it shows what the text says.
     example:
       app: Our made-up example
       turns:
@@ -92,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is zoomed in on the right: grey lines of the request at the top, and below them the line you typed, outlined.'
-    tip: Is the text in another app? Copy it there, come back to ChatGPT and paste it under the request.
+    tip: Is the text in another app? Paste the request first, but don't send it yet. Then copy the text there, come back to ChatGPT and paste it under the request.
   - title: Now, your text
     kind: do
     only: [windows, mac, chromebook]
@@ -104,10 +108,10 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and below them the line you typed, outlined.'
-    tip: Is the text in an email or another window? Copy it there, come back to ChatGPT and paste it under the request.
+    tip: Is the text in an email or another window? Paste the request first, but don't press Enter yet. Then copy the text there, come back to ChatGPT and paste it under the request.
 ---
 The words “only from this text” and the sentence from the text help keep the AI from making things up. Still, if an answer looks strange, find that sentence in your text. Why AI sometimes gets things wrong is in [“How far you can trust AI”](lesson:13-what-is-ai).
 
-A long text works better in parts, one chapter at a time. When you finish, write: “Ask me again the ones I got wrong.”
+A long text works better in parts, one chapter at a time. Is the text on paper? Type only the paragraph you are learning. When you finish, write: “Ask me again the ones I got wrong.”
 
 Real exam questions may be different, so also do the official practice tests if there are any.

@@ -10,14 +10,14 @@ check:
         why: Ištrintumėte ir visą kitą istoriją. Užtenka ištrinti tai, ko ieškojote.
       - text: Pastarąją valandą.
         right: true
-        why: Taip. Dings tik tai, ko ieškojote per tą valandą.
+        why: Dings tik tai, ko ieškojote per tą valandą.
       - text: Laikotarpio nereikia – istorija išsitrins pati, uždarius naršyklę.
         why: Įprastame lange istorija lieka, kol jos neištrinate.
   - question: Ištrynėte istoriją. Kas liko naršyklėje?
     answers:
       - text: Išsaugoti slaptažodžiai ir žymės.
         right: true
-        why: Taip. Jie lieka, nebent juos ištrintumėte atskirai.
+        why: Jie lieka, nebent juos ištrintumėte atskirai.
       - text: Nieko – naršyklė dabar visai kaip nauja.
         why: Slaptažodžiai, žymės ir atsisiųsti failai lieka.
       - text: Tik lankytų svetainių sąrašas.
@@ -28,6 +28,6 @@ check:
         why: Nebūtina. Dalis reklamų parenkama pagal svetainių duomenis jūsų įrenginyje.
       - text: Ištrinu pastarosios savaitės istoriją ir svetainių duomenis.
         right: true
-        why: Taip. Dings ir duomenys, pagal kuriuos dalis reklamų parenkama.
+        why: Dings ir duomenys, pagal kuriuos parenkama dalis reklamų.
       - text: Išjungiu kompiuterį ir vėl įjungiu, kad viskas dingtų.
         why: Kompiuterį išjungus ir vėl įjungus, istorija ir duomenys lieka.

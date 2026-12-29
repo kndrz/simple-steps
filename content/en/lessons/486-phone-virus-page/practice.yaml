@@ -19,7 +19,7 @@ check:
         right: true
         why: So close the tab itself, with its cross.
       - text: The phone really has a virus.
-        why: No. It's just a page the browser remembers.
+        why: It's just a page the browser remembers.
       - text: The phone needs a repair shop.
         why: No need. Closing the tab is enough.
   - question: The page talked you into installing a “cleaning” app, and now it asks for your card. What do you do?

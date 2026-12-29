@@ -10,7 +10,7 @@ check:
         right: true
         why: DI pasiūlys pigesnį ir brangesnį variantą, o jūs pasirinksite.
       - text: Nieko – uždarau pokalbį.
-        why: Nereikia. Parašykite, kad nežinote, ir DI padės.
+        why: Užtenka parašyti, kad nežinote, – DI pasiūlys pats.
       - text: Parašau bet kokią sumą.
         why: Tada ir patarimas bus bet koks. Geriau pasakykite, kad nežinote.
   - question: Kada verta paprašyti, kad DI pirma paklaustų?
@@ -28,6 +28,6 @@ check:
         right: true
         why: Į vieną klausimą atsakyti lengviau nei į dešimt iš karto.
       - text: Pradedu naują pokalbį.
-        why: 'Nebūtina. Užtenka parašyti: „Klausk po vieną.“'
+        why: 'Užtenka parašyti: „Klausk po vieną.“ Pokalbis tęsis toliau.'
       - text: Atsakau tik į pirmą, kitus praleidžiu.
         why: Tada DI spės, ko nežino. Geriau paprašykite klausti po vieną.

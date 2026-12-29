@@ -7,7 +7,7 @@ check:
       alt: 'Telefone – žinutė su geltonu įspėjimo trikampiu ir nuoroda apačioje.'
     answers:
       - text: Paspaudžiu nuorodą ir atnaujinu.
-        why: Taip sukčiai įkiša netikrą programėlę. Nuorodos nespauskite.
+        why: Per tokią nuorodą sukčiai įkiša netikrą programėlę. Nuorodos nespauskite.
       - text: Skambinu numeriu iš žinutės.
         why: Numerį parašė siuntėjas – galite patekti pas sukčius.
       - text: Atnaujinu telefono parduotuvėje.
@@ -30,4 +30,4 @@ check:
         why: Nereikia. Jos jau naujausios.
       - text: Visos programėlės jau naujausios.
         right: true
-        why: Taip. Kai atsiras naujinių, mygtukas vėl pasirodys.
+        why: Kai atsiras naujinių, mygtukas vėl pasirodys.

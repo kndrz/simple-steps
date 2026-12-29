@@ -47,7 +47,7 @@ explain:
 steps:
   - title: Pasipraktikuokite žinučių programėlėje
     kind: do
-    text: Tai bandomasis pokalbis su drauge Ana – ji kviečia jus šeštadienį. Atsakykite, ištaisykite klaidą ir nusiųskite. Žinutė niekam nenueis.
+    text: Tai bandomasis pokalbis su drauge Ana – ji kviečia jus šeštadienį į svečius. Atsakykite, ištaisykite klaidą ir nusiųskite. Žinutė niekam nenueis.
   - title: Klaida ir pataisymas
     kind: read
     text: Klaidą taisote ten, kur ji yra. Pataisomas vienas žodis, visa kita lieka.
@@ -64,7 +64,7 @@ steps:
     away: none
     field: Pataisykite čia
     fieldText: Atvažiuosim penktadeni.
-    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite rodyklę su kryželiu, kol žodis išnyks (2), ir parašykite „penktadienį“.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už žodžio „penktadeni“ (1). Spauskite rodyklę su kryželiu, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Tekstas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
@@ -75,7 +75,7 @@ steps:
     away: none
     field: Pataisykite čia
     fieldText: Atvažiuosim penktadeni.
-    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už „penktadeni“ (1). Spauskite Backspace, kol žodis išnyks (2), ir parašykite „penktadienį“.
+    text: Laukelyje žemiau – sakinys su klaida. Paspauskite iškart už žodžio „penktadeni“ (1). Spauskite Backspace, kol žodis išnyks (2), ir parašykite „penktadienį“.
     image:
       src: media/shared/basics/computer-fix.svg
       alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'

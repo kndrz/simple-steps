@@ -13,12 +13,12 @@ check:
   - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80 %. Ką tai reiškia?
     answers:
       - text: 80 % dangaus bus debesuota.
-        why: Ne, skaičius po lietaus ženklu – lietaus tikimybė.
+        why: Skaičius po lietaus ženklu – lietaus tikimybė.
       - text: Lietus labai tikėtinas.
         right: true
         why: 80 % – greičiausiai lis. Pasiimkite skėtį.
       - text: Lis 80 minučių.
-        why: Ne, tai tikimybė, ne trukmė.
+        why: Tai tikimybė, ne trukmė.
   - question: Prognozė rodo, kad po dešimties dienų švies saulė. Ar planuojate iškylą tik pagal ją?
     answers:
       - text: Taip, prognozė visada teisinga.

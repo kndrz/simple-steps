@@ -20,7 +20,7 @@ check:
         why: Netrukdymo režimas žadintuvo nenutildo.
       - text: Ne, reikės jį perkelti į 7:01.
         why: Nereikia. Žadintuvas suskambės ir veikiant netrukdymo režimui.
-      - text: Tik jei telefonas įkraunamas.
+      - text: Tik jei telefonas kraunamas.
         why: Įkrovimas čia nesvarbus. Žadintuvas skamba visada.
   - question: Naktį kaimynas, kurio nėra sąraše, skambina du kartus iš eilės. Kas nutiks?
     answers:
