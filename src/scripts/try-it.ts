@@ -613,14 +613,10 @@ function setUp(root: HTMLElement) {
         // A longer answer on a phone: the note and the whole answer still, the verdict just under them.
         const fits = (end: Element) => note && end.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
         reveal(fits(verdict) || fits(reply) ? note! : reply, feedback!);
-        // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, cut by
-        // their top edge or by the window's bottom, goes wholly under them; the note and the verdict stay
-        // in view (Back / Next are taller than the key).
-        let key = restartKey!.getBoundingClientRect();
-        if (key.top < bottom && key.bottom > bottom) window.scrollBy({ top: key.top - bottom, behavior: 'instant' });
-        key = restartKey!.getBoundingClientRect();
-        const past = key.bottom - window.innerHeight;
-        if (key.top >= bottom - 0.5 && past > 0 && key.top - past >= bottom - 0.5) window.scrollBy({ top: past, behavior: 'instant' });
+        // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, not wholly
+        // above them, goes down out of the window; what was brought into view moves down with it and stays.
+        const key = restartKey!.getBoundingClientRect();
+        if (key.bottom > bottom + 0.5 && key.top < window.innerHeight) window.scrollBy({ top: key.top - window.innerHeight, behavior: 'instant' });
       } else restartKey!.focus();
       clearAfterPress();
     }
