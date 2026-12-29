@@ -26,7 +26,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "484de26bf2e6", practice: "5ef0a531baa2"}
+translatedFrom: {lang: lt, source: "1d9a53557ff3", practice: "5ef0a531baa2"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -82,7 +82,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph just the unclear part: no ID number, bank account or signature. No account needed.
+      Photograph only the unclear part, without your ID number, bank details or signature.
     prompt: Explain this in simple words. What do I have to do, and by when?
     there: There, paste the question, press **+** (1), **Photos** (2), the photo, then the arrow.
     image:
@@ -95,7 +95,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Photograph just the unclear part: no ID number, bank account or signature. No account needed.
+      Photograph only the unclear part, without your ID number, bank details or signature.
     prompt: Explain this in simple words. What do I have to do, and by when?
     there: There, paste the question, press **+** (1), **Photo Library** (2), the photo, then the arrow.
     image:

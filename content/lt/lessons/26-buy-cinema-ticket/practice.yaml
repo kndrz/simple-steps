@@ -39,7 +39,7 @@ try:
     - do: tap
       target: sea-evening
       show: films
-      ask: Norite vakare pamatyti „Jūros paslaptį“. Paspauskite vakarinio seanso laiką.
+      ask: Paspauskite vakarinio „Jūros paslapties“ seanso laiką.
       wrong:
         sea-day: Tai dienos seansas. Vakarinis prasideda 18:30.
         bear: Tai kitas filmas. Ieškokite „Jūros paslapties“.
