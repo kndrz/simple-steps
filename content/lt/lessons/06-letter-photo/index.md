@@ -83,7 +83,7 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite tik neaiškią dalį – be asmens kodo, banko sąskaitos ir parašo. Paskyros nereikia.
+      Nufotografuokite tik neaiškią dalį, be asmens kodo, banko duomenų ir parašo.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukos** (2), nuotrauką ir rodyklę.
     image:
@@ -96,7 +96,7 @@ steps:
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nufotografuokite tik neaiškią dalį – be asmens kodo, banko sąskaitos ir parašo. Paskyros nereikia.
+      Nufotografuokite tik neaiškią dalį, be asmens kodo, banko duomenų ir parašo.
     prompt: Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?
     there: Ten įklijuokite klausimą, spauskite **+** (1), **Nuotraukų biblioteka** (2), nuotrauką ir rodyklę.
     image:

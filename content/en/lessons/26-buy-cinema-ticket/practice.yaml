@@ -39,7 +39,7 @@ try:
     - do: tap
       target: sea-evening
       show: films
-      ask: You want to see Secret of the Sea this evening. Press the time of the evening show.
+      ask: Press the time of the evening show of Secret of the Sea.
       wrong:
         sea-day: That is the afternoon show. The evening one starts at 18:30.
         bear: That is another film. Look for Secret of the Sea.
