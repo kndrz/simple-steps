@@ -604,13 +604,15 @@ function setUp(root: HTMLElement) {
       if (reply) {
         reply.tabIndex = -1;
         reply.focus({ preventScroll: true });
-        // From the note over the chat ("only an example, written in advance") when the note, the answer and
-        // the verdict's first line fit, so the scroll never hides it (walk of lesson 5); otherwise from the answer.
+        // From the note over the chat ("only an example, written in advance") when the note and the answer
+        // fit (with the verdict's first line where it does), so the scroll never hides it (walk of lesson 5);
+        // otherwise from the answer.
         const note = screen!.querySelector<HTMLElement>('[data-try-state]:not([hidden]) .try-chat-note');
         const verdict = (feedback!.firstElementChild as HTMLElement | null) ?? feedback!;
         const { top, bottom } = roomOnView();
-        const fits = note && verdict.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
-        reveal(fits ? note : reply, feedback!);
+        // A longer answer on a phone: the note and the whole answer still, the verdict just under them.
+        const fits = (end: Element) => note && end.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
+        reveal(fits(verdict) || fits(reply) ? note! : reply, feedback!);
         // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, cut by
         // their top edge or by the window's bottom, goes wholly under them; the note and the verdict stay
         // in view (Back / Next are taller than the key).
