@@ -17,7 +17,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "31f416a398bc", practice: "73bd1b2a7b6b"}
+translatedFrom: {lang: lt, source: "79b3e8bb52b7", practice: "73bd1b2a7b6b"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -45,7 +45,7 @@ explain:
 steps:
   - title: Answer Ana
     kind: do
-    text: This is a practice chat with your friend Ana, who is inviting you over on Saturday. It is only an example, and the message goes to nobody.
+    text: This is only an example, and the message goes to nobody. Your friend Ana is inviting you over on Saturday.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.

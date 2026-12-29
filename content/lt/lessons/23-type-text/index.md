@@ -47,7 +47,7 @@ explain:
 steps:
   - title: Atsakykite Anai
     kind: do
-    text: Tai bandomasis pokalbis su drauge Ana – ji kviečia jus šeštadienį į svečius. Čia viskas tik pavyzdys, žinutė niekam nenueis.
+    text: Tai tik pavyzdys, žinutė niekam nenueis. Draugė Ana kviečia jus šeštadienį į svečius.
   - title: Klaida ir pataisymas
     kind: read
     text: Klaidą taisote ten, kur ji yra. Pataisomas vienas žodis, visa kita lieka.
