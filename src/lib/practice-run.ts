@@ -4,7 +4,8 @@
  *
  * First every task once, in the file's order. A task the learner missed on that first go (a wrong
  * answer, or **Show me a hint**) comes back once after the last one, in the order missed, as its
- * `variant:` when it has one (another example of the same skill). A task done right the first
+ * `variant:` when it has one (another example of the same skill), unless it would follow itself at
+ * once (the last task, without a variant, first to come back). A task done right the first
  * time never comes back, and one that comes back is never asked a third time, whatever happens
  * on its second go. Nothing is counted for the learner and nothing is stored: a reload starts a
  * new run.
@@ -59,7 +60,11 @@ export function passTurn(run: Run, hasVariant: (task: number) => boolean = () =>
   if (!turnNow(run)) return run;
   const at = run.at + 1;
   if (at !== run.tasks) return { ...run, at };
-  return { ...run, at, turns: [...run.turns, ...comingBack(run.missed, hasVariant)] };
+  // The task just done right, without a variant, is not asked again at once: the same screen twice
+  // in a row ("Once more: 1 of 1" after a one-task practice's miss, lesson 5) teaches nothing.
+  const back = comingBack(run.missed, hasVariant);
+  if (back[0] && back[0].task === run.tasks - 1 && !back[0].variant) back.shift();
+  return { ...run, at, turns: [...run.turns, ...back] };
 }
 
 /** The tasks that come back, in the order missed, each once, as its variant when it has one. */

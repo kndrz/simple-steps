@@ -604,7 +604,21 @@ function setUp(root: HTMLElement) {
       if (reply) {
         reply.tabIndex = -1;
         reply.focus({ preventScroll: true });
-        reveal(reply, feedback!);
+        // From the note over the chat ("only an example, written in advance") when the note, the answer and
+        // the verdict's first line fit, so the scroll never hides it (walk of lesson 5); otherwise from the answer.
+        const note = screen!.querySelector<HTMLElement>('[data-try-state]:not([hidden]) .try-chat-note');
+        const verdict = (feedback!.firstElementChild as HTMLElement | null) ?? feedback!;
+        const { top, bottom } = roomOnView();
+        const fits = note && verdict.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
+        reveal(fits ? note : reply, feedback!);
+        // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, cut by
+        // their top edge or by the window's bottom, goes wholly under them; the note and the verdict stay
+        // in view (Back / Next are taller than the key).
+        let key = restartKey!.getBoundingClientRect();
+        if (key.top < bottom && key.bottom > bottom) window.scrollBy({ top: key.top - bottom, behavior: 'instant' });
+        key = restartKey!.getBoundingClientRect();
+        const past = key.bottom - window.innerHeight;
+        if (key.top >= bottom - 0.5 && past > 0 && key.top - past >= bottom - 0.5) window.scrollBy({ top: past, behavior: 'instant' });
       } else restartKey!.focus();
       clearAfterPress();
     }
@@ -629,7 +643,10 @@ function setUp(root: HTMLElement) {
     run = passTurn(run, hasVariant);
     const finished = !turnNow(run);
     // Done right to the end: the step's "Continue" may tick it (did-it.ts). Kept after "Practise again".
-    if (finished) root.dataset.tryFinished = '';
+    if (finished) {
+      root.dataset.tryFinished = '';
+      remember();
+    }
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
@@ -793,6 +810,9 @@ function setUp(root: HTMLElement) {
 
   restartKey.addEventListener('click', () => {
     run = startRun(data!.tasks.length);
+    // Practised again: Back no longer brings the end back.
+    const { [memory]: _done, ...rest } = (history.state ?? {}) as Record<string, unknown>;
+    history.replaceState(rest, '');
     scenes.clear();
     ended = undefined;
     state = data!.states[0] ?? '';
@@ -817,9 +837,47 @@ function setUp(root: HTMLElement) {
     if (document.activeElement === input && !form.hidden) reveal(typeAsk, form);
   });
 
+  /**
+   * Finished, then Next and Back: the practice shows its end again, not its first task with the
+   * mistake back in the field (live review 2026-12-28, finding 18). Kept in this page's own entry of
+   * the browser's history only, nothing stored: a new visit starts afresh.
+   */
+  const memory = `try:${[...document.querySelectorAll('[data-try]')].indexOf(root)}`;
+  function remember() {
+    const all = parts();
+    const end = ended ?? keep();
+    const saved = {
+      state: end.state,
+      picked: end.picked,
+      typed: [...end.typed],
+      switches: [...end.switches].map(([p, on]) => [all.indexOf(p), on]),
+    };
+    history.replaceState({ ...(history.state ?? {}), [memory]: saved }, '');
+  }
+  // Only coming Back or Forward to the page brings its end again: a reload, or the same link opened again
+  // (the browser keeps the entry and its state then), starts afresh, as docs/LESSONS.md says.
+  const cameBack = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'back_forward';
+  const back = (cameBack ? (history.state as Record<string, unknown> | null)?.[memory] : undefined) as
+    | { state: string; picked?: string; typed: [string, string][]; switches: [number, string | undefined][] }
+    | undefined;
+  if (back) {
+    const all = parts();
+    while (turnNow(run)) run = passTurn(run, hasVariant);
+    ended = {
+      state: back.state,
+      picked: back.picked,
+      typed: new Map(back.typed),
+      switches: new Map(back.switches.flatMap(([i, on]) => (all[i] ? [[all[i]!, on]] : []))),
+    };
+    feedback.replaceChildren(...[clone('done')].filter((x): x is HTMLElement => Boolean(x)));
+    root.dataset.tryFinished = '';
+  }
+
   root.hidden = false;
   // The screen is there: its "this browser can't show the practice" line goes (base.css).
-  root.parentElement?.querySelector(':scope > [data-needs-js]')?.remove();
+  // All of them: a chat's question and answer for no JavaScript stands there too (lesson 5), and showed
+  // the answer before Send once its 4 s were up.
+  for (const late of root.parentElement?.querySelectorAll(':scope > [data-needs-js]') ?? []) late.remove();
   present(false);
   // The rows above settle after this (src/scripts/fit.ts, the fonts), the come-back card may close,
   // the phone may turn: the target finds its place again, nothing scrolled.

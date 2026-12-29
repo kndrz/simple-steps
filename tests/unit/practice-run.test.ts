@@ -91,4 +91,16 @@ describe('the return queue', () => {
     expect(missTurn(end)).toBe(end);
     expect(passTurn(end)).toBe(end);
   });
+
+  it('a task is never asked twice in a row: the last one missed, without a variant, does not come back first (lesson 5)', () => {
+    expect(rest(missTurn(startRun(1)))).toEqual(['0']);
+    let run = pass(startRun(3), 2);
+    run = missTurn(run); // the last task
+    expect(rest(run)).toEqual(['2']);
+    // Behind another one coming back, or as its variant, it still comes back.
+    run = pass(missTurn(startRun(2)));
+    run = missTurn(run);
+    expect(rest(run)).toEqual(['1', '0+', '1+']);
+    expect(rest(missTurn(startRun(1)), () => true)).toEqual(['0', '0v']);
+  });
 });

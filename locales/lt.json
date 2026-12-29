@@ -430,7 +430,8 @@
     "hintLabel": "Užuomina:",
     "done": "Praktika baigta.",
     "restart": "Praktikuotis dar kartą",
-    "noScript": "Ši naršyklė negali parodyti praktikos ekrano. Žingsniai veikia ir be jo."
+    "noScript": "Ši naršyklė negali parodyti praktikos ekrano. Žingsniai veikia ir be jo.",
+    "noScriptChat": "Štai klausimas ir DI atsakymas, kaip juos matytumėte pokalbyje:"
   },
   "check": {
     "title": "Pasitikrinkite",
