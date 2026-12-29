@@ -6,24 +6,24 @@ check:
         right: true
         why: A full battery ages faster.
       - text: The charger is broken.
-        why: No. The charger works; the phone stops on purpose.
+        why: The charger works; the phone stops on purpose.
       - text: The power at home went off.
-        why: No. Then the phone wouldn't charge at all.
+        why: Then the phone wouldn't charge at all.
   - question: A long trip tomorrow. What do you do with the phone?
     answers:
       - text: I charge it fully.
         right: true
         why: Before a long day, 100% helps.
       - text: I buy a new battery.
-        why: No. The battery is fine; just charge it fully.
+        why: The battery is fine; just charge it fully.
       - text: I charge it only to 50%.
-        why: No. Before a long day, better charge it fully.
+        why: Before a long day, better charge it fully.
   - question: Where on an iPhone do you press Charge Now?
     answers:
       - text: On the charging notification.
         right: true
         why: Touch and hold the notification, and the button appears.
       - text: In the Camera app.
-        why: No. The camera has nothing to do with charging.
+        why: The camera has nothing to do with charging.
       - text: In the Clock app.
-        why: No. The button is on the charging notification.
+        why: The button is on the charging notification.

@@ -135,11 +135,11 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Dešiniuoju pelės mygtuku spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Pasirinkite **Pašalinti** (2) arba „Pašalinti iš „Chrome““, tada dar kartą **Pašalinti** (3). Programa dings iš sąrašo.
+    text: Dešiniuoju pelės mygtuku spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Pasirinkite **Pašalinti** (2) arba **Pašalinti iš „Chrome“**, tada dar kartą **Pašalinti** (3). Programa dings iš sąrašo.
     image:
       src: media/shared/programs/remove-chromebook.svg
       alt: 'Programų sąrašas. 1 – apibrėžta viena programa. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
-      marked: [Pašalinti]
+      marked: [Pašalinti, Pašalinti iš „Chrome“]
     tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais.
 ---
 Nežinote, kam programa skirta? Palikite ją ir pirma paklauskite žmogaus, kuris išmano kompiuterius.

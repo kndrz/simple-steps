@@ -6,24 +6,24 @@ check:
         right: true
         why: Some computers can't open it.
       - text: A computer virus.
-        why: No. It's just a photo format.
+        why: It's just a photo format.
       - text: A damaged photo.
-        why: No. The photo is fine, just in another format.
+        why: The photo is fine, just in another format.
   - question: Where on an iPhone do you change the photo format?
     answers:
       - text: In Settings, on the Camera line.
         right: true
         why: There you'll find the Formats line.
       - text: In the computer's settings.
-        why: No. You change the format on the phone.
+        why: You change the format on the phone.
       - text: In a photo album.
-        why: No. You change the format in Settings.
+        why: You change the format in Settings.
   - question: You chose Most Compatible. What format will new photos be?
     answers:
       - text: JPEG.
         right: true
         why: Any computer opens JPEG.
       - text: HEIC.
-        why: No. HEIC stays only if you choose the other format.
+        why: HEIC stays only if you choose the other format.
       - text: PDF.
-        why: No. PDF is a format for documents.
+        why: PDF is a format for documents.

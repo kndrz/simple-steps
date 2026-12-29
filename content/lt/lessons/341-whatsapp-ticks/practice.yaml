@@ -3,10 +3,10 @@ check:
   - question: Prie jūsų žinutės dukrai – dvi pilkos varnelės. Ką tai reiškia?
     answers:
       - text: Dukra žinutę jau perskaitė ir atsakys vėliau.
-        why: Perskaitytą žinutę rodo dvi mėlynos varnelės.
-      - text: Žinutė jau jos telefone, bet dar neperskaityta.
+        why: Iš dviejų pilkų varnelių to nesužinosite. Perskaitytą žinutę paprastai rodo dvi mėlynos.
+      - text: Žinutė jau jos telefone. Ar perskaitė, dar nežinia.
         right: true
-        why: Kai dukra perskaitys, varnelės pamėlynuos.
+        why: Kai dukra perskaitys, varnelės pamėlynuos, nebent ji nustatymuose išjungė mėlynas varneles.
       - text: Žinutė dar neišsiųsta ir laukia interneto.
         why: Išsiųstą žinutę rodo jau viena varnelė.
   - question: Grupėje „Šeima“ prie jūsų žinutės – dvi mėlynos varnelės. Ką tai reiškia?

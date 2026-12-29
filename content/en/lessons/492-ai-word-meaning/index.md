@@ -12,7 +12,7 @@ unverified: "nobody has sent these requests to ChatGPT: nobody has seen on a rea
 order: 761
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "c9791723b75a", practice: "c4e35524fc3a"}
+translatedFrom: {lang: lt, source: "bc5003cbd50b", practice: "c4e35524fc3a"}
 title: A word or an abbreviation you don't understand? Ask AI what it means
 summary: Found a word or an abbreviation you don't know in a letter or a bill? Ask AI and paste the whole sentence; from it, AI can tell which meaning fits and explain it simply.
 minutes: 4
@@ -27,12 +27,12 @@ short:
   - Press **Open chatgpt.com** below. You usually don't need an account.
   - 'Write: “Explain this sentence and all its abbreviations in plain words:” Paste the whole sentence after the request.'
   - From the sentence, AI can tell which meaning fits here.
-  - Delete names, ID numbers and account numbers first.
+  - Before you send, delete names, ID numbers and account numbers.
 open: https://chatgpt.com
 steps:
   - title: 'See it: an abbreviation in a sentence'
     kind: read
-    text: We made up this chat, and AI may answer differently. Given the whole sentence, AI explained the abbreviation and also what it means for you.
+    text: Given the whole sentence, AI explained the abbreviation and also what it means for you.
     example:
       app: An example we made up
       turns:
@@ -90,7 +90,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Before you paste, delete names, ID numbers and account numbers.
+      Once pasted, and before you send, delete names, ID numbers and account numbers.
     there: There, paste the request, then your whole sentence under it, and press the arrow.
     prompt: 'Explain this sentence and all its abbreviations in plain words:'
     image:
@@ -103,7 +103,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Before you paste, delete names, ID numbers and account numbers.
+      Once pasted, and before you send, delete names, ID numbers and account numbers.
     there: There, paste the request, then your whole sentence under it, and press Enter.
     prompt: 'Explain this sentence and all its abbreviations in plain words:'
     image:

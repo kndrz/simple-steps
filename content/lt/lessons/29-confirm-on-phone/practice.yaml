@@ -3,30 +3,30 @@
 # „Smart-ID“ kodų vardai: rašykite taip, kaip juos vadina jūsų šalies programėlė.
 # „Try it“ ekrano nėra: tikrą prisijungimą mokinys atlieka savo banke (3 žingsnis). Įmonės ir sumos išgalvotos.
 check:
-  - question: 'Skambina „elektros bendrovė“: „Grąžinsime permoką, tik įveskite PIN2.“ Ką darote?'
+  - question: 'Skambina „elektros bendrovė“: „Grąžinsime permoką, tik įrašykite PIN2.“ Ką darote?'
     answers:
-      - text: 'Neįvedu: PIN2 patvirtina mokėjimą iš sąskaitos.'
+      - text: 'Neįrašau: PIN2 patvirtina mokėjimą iš sąskaitos.'
         right: true
-        why: Pinigams gauti kodo nereikia. Įvedę PIN2, patvirtintumėte mokėjimą sukčiams.
-      - text: Įvedu – juk jie grąžina man pinigus.
+        why: Pinigams gauti kodo nereikia. Įrašę PIN2, patvirtintumėte mokėjimą sukčiams.
+      - text: Įrašau – juk jie grąžina man pinigus.
         why: Grąžinant pinigus jūsų kodo nereikia. PIN2 patvirtintų mokėjimą iš jūsų sąskaitos.
-      - text: Įvedu tik PIN1 – jis mokėjimų netvirtina.
-        why: 'Neįveskite nė vieno: įvedus PIN1, sukčiai patektų į jūsų banką.'
+      - text: Įrašau tik PIN1 – jis mokėjimų netvirtina.
+        why: 'Neįrašykite nė vieno: įrašius PIN1, sukčiai patektų į jūsų banką.'
   - question: Mokate už vandenį 25 €. Telefone parašyta 250 €. Ką darote?
     answers:
       - text: Atšaukiu ir tikrinu sumą.
         right: true
-        why: Prieš įvedant PIN2 suma turi sutapti. Kitokia suma – ženklas, kad kažkas negerai.
-      - text: Įvedu PIN2 – bankas pataisys.
-        why: 'Įvedę PIN2, patvirtinate tai, kas parašyta telefone: 250 €.'
-      - text: Įvedu PIN1.
+        why: Prieš įrašant PIN2 suma turi sutapti. Kitokia suma – ženklas, kad kažkas negerai.
+      - text: Įrašau PIN2 – bankas pataisys.
+        why: 'Įrašę PIN2, patvirtinate tai, kas parašyta telefone: 250 €.'
+      - text: Įrašau PIN1.
         why: 'PIN1 skirtas prisijungti. Čia mokėjimas su neteisinga suma: atšaukite jį.'
   - question: Paieškoje paspaudėte pirmą eilutę su banko pavadinimu. Puslapis atrodo kaip banko, kodas jame ir telefone sutampa. Tik adresas – ne banko. Ką darote?
     answers:
       - text: Atšaukiu. Banką atidarau per jo programėlę.
         right: true
-        why: Netikras puslapis rodo tą patį kodą. Įvedę PIN1, įleistumėte sukčius į savo banką.
-      - text: Įvedu PIN1 – juk kodai sutampa, o puslapis kaip banko.
+        why: Netikras puslapis rodo tą patį kodą. Įrašę PIN1, įleistumėte sukčius į savo banką.
+      - text: Įrašau PIN1 – juk kodai sutampa, o puslapis kaip banko.
         why: Kodai sutampa ir netikrame puslapyje. Svarbu, ar banką atidarėte patys.
-      - text: Įvedu PIN2.
-        why: PIN2 patvirtintų mokėjimą. Čia neįveskite nė vieno kodo – atšaukite.
+      - text: Įrašau PIN2.
+        why: PIN2 patvirtintų mokėjimą. Čia neįrašykite nė vieno kodo – atšaukite.

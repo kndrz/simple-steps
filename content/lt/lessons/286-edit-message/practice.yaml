@@ -28,6 +28,6 @@ check:
         right: true
         why: Taisyti galima tik 15 minučių. Paskui parašykite, kas pasikeitė.
       - text: Taip, taisyti galima visą dieną.
-        why: Ne, tik 15 minučių nuo išsiuntimo.
+        why: Tik 15 minučių nuo išsiuntimo.
       - text: Taip, jei žinutės dar niekas neperskaitė.
         why: Nesvarbu, ar perskaitė. Po 15 minučių taisyti nebegalima.

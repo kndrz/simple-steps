@@ -19,9 +19,9 @@ check:
         right: true
         why: Tai jos ir partnerių uždarbis.
       - text: Kad telefonas veiktų greičiau.
-        why: Ne. Sekimas telefono nepagreitina.
+        why: Sekimas telefono nepagreitina.
       - text: Kad apsaugotų nuo virusų.
-        why: Ne. Sekimas skirtas reklamai.
+        why: Sekimas skirtas reklamai.
   - question: Nusibodo, kad kiekviena nauja programėlė klausia to paties. Ką darote?
     answers:
       - text: Skiltyje „Sekimas“ išjungiu klausimus.

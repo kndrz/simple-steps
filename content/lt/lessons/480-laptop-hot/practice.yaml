@@ -6,24 +6,24 @@ check:
         right: true
         why: Ant kieto paviršiaus oras laisvai patenka į angas.
       - text: Ant pagalvės.
-        why: Ne. Pagalvė uždengia angas, ir kompiuteris įkaista.
+        why: Pagalvė uždengia angas, todėl kompiuteris įkaista.
       - text: Ant antklodės lovoje.
-        why: Ne. Antklodė uždengia angas, ir kompiuteris įkaista.
+        why: Antklodė uždengia angas, todėl kompiuteris įkaista.
   - question: Kompiuteris ant kelių garsiai ūžia ir kaista. Ką darote?
     answers:
       - text: Padedu jį ant kieto paviršiaus.
         right: true
         why: Taip jis lengviau atvės.
       - text: Apkloju jį antklode.
-        why: Ne. Antklodė sulaiko šilumą.
+        why: Antklodė sulaiko šilumą.
       - text: Nieko – taip ir turi būti.
-        why: Ne. Įkaitęs kompiuteris lėtėja ir gali sugesti.
+        why: Įkaitęs kompiuteris lėtėja ir gali sugesti.
   - question: Kompiuteriui keleri metai, ir jis ūžia net ant stalo. Kas gali padėti?
     answers:
       - text: Taisykla išvalys dulkes.
         right: true
         why: Per kelerius metus viduje prisikaupia dulkių.
       - text: Naujas pelės kilimėlis.
-        why: Ne. Kilimėlis kompiuterio neatvėsins.
+        why: Kilimėlis kompiuterio neatvėsins.
       - text: Ryškesnis ekranas.
-        why: Ne. Ryškesnis ekranas kompiuterio neatvėsins.
+        why: Ryškesnis ekranas kompiuterio neatvėsins.

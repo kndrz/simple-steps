@@ -7,6 +7,10 @@
 #   Šių prašymų „ChatGPT“ niekas nesiuntė – atsakymas gali būti kitoks nei 1 žingsnio pavyzdys.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/); pasitikrinimui – taurės
 #   (media/shared/toast/).
+# Faktai, tikrinti 2026-12-28: „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus).
+# 2026-12-28, perėjus pamoką iš eilės: 1 žingsnis nebekartoja pavyzdžio užrašo; 3 žingsnyje – trumpesnis sakinys
+#   rašyti; pasitikrinime vietoj asmens kodo – įtikimesnis neteisingas atsakymas (kad pavardės ir adreso nereikia,
+#   sako 4 žingsnis).
 id: 280-ai-toast
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokio ilgio ir tono tostą DI parašo"
@@ -14,7 +18,7 @@ order: 549
 group: life
 reviewed: 2026-12-27
 title: Keli šilti žodžiai šventei? Tostą padės parašyti DI
-summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o žodžiai nesugalvojami? Parašykite DI kelis faktus ir vieną prisiminimą, tada juodraštį pasidarykite savą.
+summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o žodžiai nesugalvojami? Kelis faktus ir vieną prisiminimą parašykite DI, tada juodraštį pataisykite savais žodžiais.
 minutes: 4
 recipe: how-to
 level: confident
@@ -33,7 +37,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: tostas mamos jubiliejui'
     kind: read
-    text: Šį pokalbį sugalvojome mes – DI gali atsakyti kitaip. Kuo daugiau tikrų smulkmenų parašysite, tuo labiau tostas skambės apie tą žmogų.
+    text: Kuo daugiau tikrų smulkmenų parašysite, tuo labiau tostas bus apie tą žmogų, o ne apie bet ką.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -69,7 +73,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, kad būtų lengva pasakyti.“ Paspauskite rodyklę (2).
+      Laukelyje (1) parašykite: „Trumpiau ir paprasčiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
@@ -78,7 +82,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite: „Trumpiau ir paprasčiau, kad būtų lengva pasakyti.“ Paspauskite rodyklę (2).
+      Laukelyje (1) parašykite: „Trumpiau ir paprasčiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'

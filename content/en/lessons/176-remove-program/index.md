@@ -26,7 +26,7 @@
 # and removing one on each computer, emptying a Mac's Trash; for question 1, an icon with an arrow and a bin.
 id: 176-remove-program
 status: published
-translatedFrom: {lang: lt, source: "7292a9a111ae", practice: "99a6deab8d05"}
+translatedFrom: {lang: lt, source: "a5b1e6d1f6ed", practice: "99a6deab8d05"}
 order: 416
 group: device
 reviewed: 2026-12-26
@@ -134,11 +134,11 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Right-click the program you don't need (1). Leave any you don't recognise. Choose **Uninstall** (2) or “Remove from Chrome”, then **Uninstall** again (3). The program disappears from the list.
+    text: Right-click the program you don't need (1). Leave any you don't recognise. Choose **Uninstall** (2) or **Remove from Chrome**, then **Uninstall** again (3). The program disappears from the list.
     image:
       src: media/shared/programs/remove-chromebook.svg
       alt: 'The list of programs. 1: one program, outlined. 2: the line in the menu that opened, outlined. 3: the blue button in a small window, outlined.'
-      marked: [Uninstall]
+      marked: [Uninstall, Remove from Chrome]
     tip: No mouse? Click the touchpad with two fingers.
 ---
 Not sure what a program is for? Leave it, and first ask someone who knows computers.

@@ -10,10 +10,18 @@
 # - The translations back in step 1 are made up; the step says so.
 # Pictures: ChatGPT drawings from lessons 203, 145 and 329 (media/shared/chatgpt/); the practice drawing is
 #   media/shared/backtr/.
+# Checked 2026-12-28, OpenAI's help page "The ChatGPT home page" (article 9125172): ChatGPT works without an account
+#   in Europe, but "some users may be asked to log in or sign up before sending a message"; "While logged out, you
+#   can only have one conversation at a time. If you have an existing chat, your current chat will no longer be
+#   accessible once you start a new chat." So the test no longer says the old chat stays.
+#   Not checked on a real screen: whether, signed out, the "Open chatgpt.com" key always shows an empty new chat in
+#   the new tab (see the first point above).
+# 2026-12-28, a beginner's walk: the copy sign is called "the sign with two sheets"; the step with the learner's
+#   own message says in one sentence to keep the account number out (the example asks for a deposit to an account).
 id: 339-ai-back-translate
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen how AI translates the example, and how it translates it back"
-translatedFrom: {lang: lt, source: "6cbf086becdd", practice: "dc787f635bc0"}
+translatedFrom: {lang: lt, source: "0f84440e1320", practice: "3bba6dfe5eed"}
 order: 608
 group: ai
 reviewed: 2026-12-28
@@ -73,7 +81,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: Under the answer, press the two sheets – the translation is copied.
+    text: Under the answer, press the sign with two sheets – the translation is copied.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
@@ -81,7 +89,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Under the answer, click the two sheets – the translation is copied.
+    text: Under the answer, click the sign with two sheets – the translation is copied.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. A row of small signs under the answer. The first one, two sheets, is ringed.'
@@ -95,7 +103,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
-    tip: The words differ a little? That's normal. What matters is that the meaning, the dates and the numbers match.
+    tip: The words differ a little? That's fine. What matters is that the meaning, the dates and the numbers match.
   - title: Translate it back in a new chat
     kind: do
     only: [windows, mac, chromebook]
@@ -106,13 +114,13 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. The text box has grown and holds a few lines of writing. The box is ringed.'
-    tip: The words differ a little? That's normal. What matters is that the meaning, the dates and the numbers match.
+    tip: The words differ a little? That's fine. What matters is that the meaning, the dates and the numbers match.
   - title: Now your own message
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a message you want to send in another language.
+      Think of a message to send in another language. You add an account number later, yourself.
     there: There, paste the request, write your message under it and press the arrow.
     prompt: 'Translate into Spanish. Keep it simple and polite, reply with the translation only:'
     image:
@@ -124,7 +132,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a message you want to send in another language.
+      Think of a message to send in another language. You add an account number later, yourself.
     there: There, paste the request, write your message under it and press Enter.
     prompt: 'Translate into Spanish. Keep it simple and polite, reply with the translation only:'
     image:

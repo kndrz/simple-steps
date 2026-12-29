@@ -26,6 +26,12 @@
 # - No prompt of this lesson was sent to ChatGPT (builders send no forms). Step 1's answer is made up, so it stands under
 #   „DI programėlė“, never under a product's name (builder rule 6); its letter only repeats the facts. A walker asks
 #   step 2's prompt once on chatgpt.com, signed out, and notes what ChatGPT adds.
+# - 2026-12-28, after a walk as a newcomer: step 4's tip lets the learner practise on an old case, so step 5's tip says
+#   not to send a letter written only to try; the computer's tip names the key as the page shows it, **1. Kopijuoti**;
+#   its line 3 is under 90 characters. Read again 2026-12-28: the FTC page (the four quoted lines unchanged) and the
+#   EU page in Lithuanian (a copy of 2026-10-31, last checked by its authors 2026-09-21; if the trader does not help, it names an alternative
+#   dispute resolution body or the European Consumer Centre of one's country). The lesson still quotes no deadline and
+#   no authority.
 # Pictures: lesson 12's, 10's and 07's drawings of ChatGPT in a phone's and a computer's browser
 #   (public/media/shared/chatgpt/), shared by every language; no new drawing.
 # Translating: the kettle, the date, the order number, the washing machine and the bill are made up; write the date as
@@ -99,13 +105,13 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ parašys skundą. Palyginkite jį su faktais: ar nieko nepridėjo?
-    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada – rodyklę.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada rodyklę.
     prompt: |
       Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: Nieko neatsirado? Pirmiausia šiame puslapyje paspauskite **Kopijuoti**. Prašoma prisijungti? Tinka nemokama paskyra.
+    tip: Nieko neatsirado? Pirmiausia šiame puslapyje paspauskite **1. Kopijuoti**. Prašoma prisijungti? Tinka nemokama paskyra.
   - title: Dabar – jūsų skundas
     kind: do
     sensitive: false
@@ -116,7 +122,7 @@ steps:
     there: Ten įklijuokite tekstą, prirašykite savo faktus ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-devices.svg
-      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas ant laukelio, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje pelės žymeklis – laukelyje, apibrėžti klavišai Ctrl ir V.'
       marked: [Įklijuoti, Ctrl, V]
     tip: Datą ir užsakymo numerį rasite kvite, sąskaitoje ar patvirtinimo laiške. Šiuo metu nėra kuo skųstis? Prisiminkite seną atvejį.
   - title: Patikrinkite ir išsiųskite
@@ -126,7 +132,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Įmonės el. pašto adresas dažnai būna sąskaitoje ar svetainės kontaktuose. Svetainėje yra forma? Įklijuokite tekstą į ją.
+    tip: Įmonės el. pašto adresas dažnai būna sąskaitoje ar svetainės kontaktuose. Svetainėje yra forma? Įklijuokite tekstą į ją. Tik bandėte? Laiško nesiųskite.
 ---
 Skundas be faktų dažnai lieka be atsakymo. DI iš jūsų faktų per minutę parašo trumpą, mandagų laišką.
 

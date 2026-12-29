@@ -26,13 +26,30 @@
 #   OpenAI: such attacks are "unlikely to ever be fully solved":
 #   https://openai.com/index/hardening-atlas-against-prompt-injection/
 # - Fake AI extensions (step 11): see the sources in lesson 20.
+# - Read again 2026-12-28 (help pages; no real browser could be seen):
+#   Edge: the Copilot button at the top right, a personal Microsoft account, the browsing context (the page, its
+#   title, open tabs, history), Settings > Copilot and AI > "Allow Copilot to read context clues on the web" (both
+#   Microsoft pages above, updated 2026-10-19).
+#   Chrome: the list of countries for Gemini in Chrome still has no EU country; Settings > AI innovations >
+#   Gemini in Chrome, "Share current tab by default" under "Permissions" (support.google.com/chrome/answer/16283624).
+#   Chrome 161 is still planned as stable for 2027-01-19, early stable 2027-01-06 (chromiumdash.appspot.com).
+#   Chromium's string files could not be read this time.
+#   Agents: Google's auto browse is for paid plans, the US and India, in English, with Stop and "Take over task"
+#   (support.google.com/gemini/answer/16821166). Claude in Chrome is for all paid plans; its mode "Automatically
+#   approve" approves actions by itself and is on from the start in one place, "Manually approve" asks about each
+#   (support.claude.com/en/articles/12902428): so step 7's warning says to keep such a setting off, not only "do
+#   not switch it on". Microsoft's agent in Edge is now "Browse with Copilot" (before: Copilot Actions), one paid
+#   plan, the US; Copilot Mode was retired on 2026-05-13
+#   (https://momenticmarketing.com/ai-updates/microsoft-copilot-browse-with-copilot-2026-05.md, a summary of
+#   Microsoft's blog). OpenAI's Atlas browser is being closed, its agent is now ChatGPT Work
+#   (https://openai.com/index/chatgpt-for-your-most-ambitious-work/). So step 5's tip no longer says "actions".
 # Pictures: wordless drawings of a generic browser with a generic AI panel (public/media/shared/browser/),
 # no company's screen. No account was made or used to write this lesson.
 # Translating: write the names in steps 9 and 10 in bold as the browser shows them in your language. If you cannot
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "e3d95bff5138", practice: "daca05d82cae"}
+translatedFrom: {lang: lt, source: "b02b8cb2c79b", practice: "c68b4c2eae80"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -124,7 +141,7 @@ steps:
     image:
       src: media/shared/browser/agent.svg
       alt: 'A web page with a form. The mouse pointer, with a small speech bubble next to it, presses the button under the form by itself. The panel on the right lists steps: two ticked, one in progress.'
-    tip: 'Today most agents need a paid plan, and some are offered in a few countries only. Other names for an agent: agent mode, auto browse, “browse for you”, actions. They all mean the same thing.'
+    tip: 'Today most browser agents need a paid plan, and some are offered in a few countries only. Other names for an agent: auto browse, “browse for you”, “Browse with Copilot”, agent mode. They all mean the same thing.'
   - title: Three rules for an agent
     kind: read
     text: |
@@ -147,7 +164,7 @@ steps:
       src: media/shared/browser/agent-stop.svg
       alt: The browser while an agent works. The mouse pointer is on the page and the panel shows a list of steps. At the bottom of the panel, a round button with a square is circled.
     tip: The stop button is usually a square. While an agent works, its panel shows what it is doing, step by step.
-    warning: The agent asks for permission? Read every question. Do not switch on a setting that approves everything by itself.
+    warning: The agent asks for permission? Read every question. Keep any setting that approves actions by itself switched off.
   - title: A page can give orders to the AI
     kind: read
     text: |

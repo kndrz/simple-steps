@@ -10,7 +10,7 @@ check:
         why: Red means it isn't open now. Closed for good? It would say so.
       - text: It isn't open now.
         right: true
-        why: Yes. Next to it, you can see when it opens again.
+        why: Next to it, you can see when it opens again.
       - text: My phone has no internet.
         why: The red word is about the place, not your phone.
   - question: Tomorrow is a holiday, and the map says the post office opens as usual. What do you do?
@@ -21,12 +21,12 @@ check:
         why: Not always. Some places open. Call and find out.
       - text: I call and ask if it's open.
         right: true
-        why: Yes. The handset button is on the same card.
+        why: The handset button is on the same card.
   - question: You need to send a parcel. What do you type in the map's search?
     answers:
       - text: The words “post office”.
         right: true
-        why: Yes. The map shows the nearest post offices and their hours.
+        why: The map shows the nearest post offices and their hours.
       - text: My home address and town.
         why: That finds your home, not a post office. Type “post office”.
       - text: The question “where can I send a parcel?”

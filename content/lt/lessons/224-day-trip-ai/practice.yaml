@@ -6,9 +6,9 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'
     answers:
-      - text: Važiuoju. DI planą sudarė būtent pirmadieniui.
+      - text: Važiuoju. Planą DI sudarė būtent pirmadieniui.
         why: DI galėjo suklysti. Darbo laiką geriau žino pats muziejus.
-      - text: Pirmadieniui paprašau DI kitos vietos.
+      - text: Paprašau DI pirmadieniui pasiūlyti kitą vietą.
         right: true
         why: Idėjų DI turi daug. Naują vietą taip pat patikrinkite žemėlapyje.
       - text: Dar kartą klausiu DI, ar muziejus tikrai dirba.

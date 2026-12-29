@@ -25,7 +25,7 @@ check:
   - question: Nuotrauka padidinta per daug. Kaip grąžinti įprastą dydį?
     answers:
       - text: Ištrinu nuotrauką.
-        why: Ne! Nuotrauka dings. Užtenka suglausti pirštus.
+        why: Nuotrauka dings. Užtenka suglausti pirštus.
       - text: Suglaudžiu du pirštus.
         right: true
         why: Nuotrauka sumažės iki įprasto dydžio.

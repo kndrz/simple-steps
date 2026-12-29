@@ -16,7 +16,7 @@ check:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer below it. On the right, the answer enlarged and ringed.'
     answers:
       - text: I start all over again.
-        why: No need. Just improve this answer.
+        why: Starting over isn't needed; just improve this answer.
       - text: I write my answer again, with an example.
         right: true
         why: That's how you learn. The AI will say whether it's better now.
@@ -30,4 +30,4 @@ check:
         right: true
         why: The AI will correct its tip. Say only what's true.
       - text: I don't go to the interview.
-        why: No need. Just don't say anything that isn't true.
+        why: Skipping the interview isn't needed. Just don't say anything that isn't true.

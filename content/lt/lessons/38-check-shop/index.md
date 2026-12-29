@@ -11,6 +11,10 @@
 # - „ChatGPT“: paveikslėliai priimami ir nemokamame plane, telefono naršyklėje ir be paskyros
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); 3 žingsnis telefone – kaip 12
 #   pamokos 3 žingsnis; kompiuteryje kopija įklijuojama Ctrl ir V, nes 31 pamokos kopija lieka iškarpinėje (Kopijuoti ją pakeistų).
+# - 2026-12-28, perėjus pamoką kaip naujokui: „jūsų parduotuvės“ žingsnis sako, ką daryti (perskaityti adresą, slinkti
+#   į apačią, padaryti kopiją), 3 eilutė trumpesnė, paieškos žingsnio tekstas telpa virš mygtuko. VVTAT puslapis tą
+#   dieną perskaitytas dar kartą: kontaktai (adresas, telefonas, el. paštas), per gera kaina, atsiliepimai kitose
+#   svetainėse, mokėti atsiimant – kaip pamokoje; apie pavedimą tame puslapyje nerašoma (šaltinis – aukščiau minėta santrauka).
 # Nė viena tikra parduotuvė neįvardyta nei gera, nei bloga. Piešinys – bendras, be žodžių (media/shared/shop/search-reviews.svg);
 # 1 ir 2 žingsnių pavyzdys – išgalvota parduotuvė shop.example.
 id: 38-check-shop
@@ -78,7 +82,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
-    there: Ten spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Tada paspauskite rodyklę.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada spustelėkite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
@@ -88,47 +92,47 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atidarykite parduotuvės svetainę. Patikrinkite adresą ir padarykite puslapio apačios ekrano kopiją.
+      Atidarykite parduotuvę ir perskaitykite jos adresą. Slinkite į apačią ir padarykite ekrano kopiją.
     only: [android]
     prompt: Ar ši parduotuvė patikima? Ką tikrinti prieš mokant?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir pasirinkite kopiją. Palaikę pirštą ant laukelio, įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten paspauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Nieko panašaus nėra? Tai įspėjamasis ženklas. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Taip ir mokėkite.
+    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide, todėl skaitykite jį paraidžiui. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Nieko panašaus nėra? Tai įspėjamasis ženklas. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Taip ir mokėkite.
   - title: Dabar – parduotuvė, kurioje norite pirkti
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atidarykite parduotuvės svetainę. Patikrinkite adresą ir padarykite puslapio apačios ekrano kopiją.
+      Atidarykite parduotuvę ir perskaitykite jos adresą. Slinkite į apačią ir padarykite ekrano kopiją.
     only: [iphone]
     prompt: Ar ši parduotuvė patikima? Ką tikrinti prieš mokant?
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Palaikę pirštą ant laukelio, įklijuokite klausimą ir spauskite rodyklę.
+    there: Ten paspauskite **+** (1), **Nuotraukų biblioteka** (2) ir kopiją. Įklijuokite klausimą, paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Nieko panašaus nėra? Tai įspėjamasis ženklas. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Taip ir mokėkite.
+    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide, todėl skaitykite jį paraidžiui. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Nieko panašaus nėra? Tai įspėjamasis ženklas. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Taip ir mokėkite.
   - title: Dabar – parduotuvė, kurioje norite pirkti
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atidarykite parduotuvės svetainę. Patikrinkite adresą ir padarykite puslapio apačios ekrano kopiją.
+      Atidarykite parduotuvę ir perskaitykite jos adresą. Slinkite į apačią ir padarykite ekrano kopiją.
     only: [windows, mac, chromebook]
-    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V. Parašykite **Ar parduotuvė tikra?** (1) ir spauskite rodyklę (2).
+    there: Spustelėkite laukelį. Laikydami Ctrl („Mac“ – Cmd), spauskite V. Parašykite **Ar parduotuvė tikra?** (1), spustelėkite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. „ChatGPT“ prašo prisijungti? Tinka nemokama paskyra.
+    tip: Netikros parduotuvės adresas nuo tikrosios dažnai skiriasi viena raide, todėl skaitykite jį paraidžiui. Apačioje turi būti nurodytas įmonės adresas, telefonas ir tai, kaip grąžinti prekę. Vis dar abejojate? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. „ChatGPT“ prašo prisijungti? Tinka nemokama paskyra.
   - title: Paieškokite atsiliepimų
     kind: do
     open: https://www.google.com
     text: |
-      Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Žiūrėkite kitų svetainių rezultatus (2), ne pačios parduotuvės.
+      Parašykite parduotuvės pavadinimą ir „atsiliepimai“ (1). Skaitykite, ką rašo kitose svetainėse (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'

@@ -8,7 +8,7 @@ check:
         right: true
         why: The notes must give the real times.
       - text: Delete all the notes.
-        why: No need. Correcting one line is enough.
+        why: Correcting one line is enough.
   - question: What is better not to give the AI?
     answers:
       - text: When to feed the cat.

@@ -14,6 +14,11 @@
 # 1 žingsnio atsakymai – mūsų sugalvoti, ne DI; žingsnis tai pasako.
 # Paveikslėliai: „ChatGPT“ piešiniai – iš 203 pamokos (media/shared/chatgpt/); skaičiuotuvas – 261 pamokos
 #   (media/shared/materials/calc.svg).
+# Faktai patikrinti 2026-12-28: „ChatGPT“ be paskyros – „OpenAI“ pagalba, „The ChatGPT home page“ (straipsnis
+#   9125172): veikia Europoje, bet „some users may be asked to log in or sign up before sending a message“, todėl
+#   „Paskyros dažniausiai nereikia“ ir patarimas „Prašoma prisijungti?“ lieka.
+# 2026-12-28, pradedančiojo perėjimas: skaičiuotuvo žingsnis pasako jį atidaryti, o patarimas – kaip jį rasti
+#   (159 pamokos žodžiais): mokinys tos pamokos gali būti dar nedaręs.
 id: 329-ai-who-owes
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokius pervedimus DI pasiūlys"
@@ -78,17 +83,17 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: 'Skaičiuotuve paspauskite 240 + 120 + 80 ir lygybės ženklą – gausite 440, tiek išleidote kartu. Tada paspauskite ÷ 4 = (1). Turi būti 110 (2) – tiek tenka kiekvienam. Ar DI parašė tą patį?'
+    text: 'Atidarykite skaičiuotuvą. Paspauskite 240 + 120 + 80 ir lygybės ženklą – gausite 440, tiek išleidote kartu. Tada paspauskite ÷ 4 = (1). Turi būti 110 (2) – tiek tenka kiekvienam. Ar DI parašė tą patį?'
     image:
       src: media/shared/materials/calc.svg
       alt: 'Telefono skaičiuotuvas. Viršuje – pilka surinkto skaičiavimo eilutė. 2 – po ja apibrėžtas atsakymas. 1 – apačioje dešinėje apibrėžtas lygybės klavišas.'
-    tip: 'Patikrinkite ir pervedimus: kas sumokėjo daugiau nei 110, tas atgauna skirtumą. Jonui grąžinama 240 − 110 = 130.'
+    tip: 'Skaičiuotuvo nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. Patikrinkite ir pervedimus: kas sumokėjo daugiau nei 110, tas atgauna skirtumą. Jonui grąžinama 240 − 110 = 130.'
   - title: Dabar – jūsų išlaidos
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Surašykite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
+      Prisiminkite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
     there: Ten įklijuokite prašymą, po juo parašykite, kas kiek sumokėjo, ir spauskite rodyklę.
     prompt: 'Padėk pasidalyti išlaidas po lygiai. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
     image:
@@ -100,7 +105,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Surašykite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
+      Prisiminkite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
     there: Ten įklijuokite prašymą, po juo parašykite, kas kiek sumokėjo, ir paspauskite Enter.
     prompt: 'Padėk pasidalyti išlaidas po lygiai. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
     image:

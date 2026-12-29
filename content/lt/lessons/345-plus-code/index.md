@@ -29,8 +29,8 @@ skills: {plus-code: Įrašyti numerį su šalies kodu}
 platforms: [android, iphone]
 short:
   - Kontaktuose paspauskite vardą žmogaus, kurio numeris prasideda 8.
-  - Paspauskite pieštuką arba **Redaguoti** ir ištrinkite numerį.
-  - Įrašykite jį iš naujo, tik vietoj 8 – +370. Pavyzdžiui, 8 600 00000 virsta +370 600 00000.
+  - Paspauskite pieštuką arba **Redaguoti**, tada numerį iškart už pirmojo 8.
+  - Ištrinkite tik 8 ir jo vietoje įrašykite +370. Pavyzdžiui, 8 600 00000 virsta +370 600 00000.
   - Užsienyje gyvenančių artimųjų numerius irgi įrašykite su + ir šalies kodu, be pradinio 0.
 steps:
   - title: Kodėl +370
@@ -65,7 +65,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite numerį (1) ir ištrinkite jį rodykle su kryželiu (2). Įrašykite iš naujo, tik vietoj 8 – +370. Tada paspauskite **Išsaugoti** (3).
+    text: Paspauskite numerį (1) iškart už pirmojo 8. Rodykle su kryželiu (2) ištrinkite tik 8 ir jo vietoje įrašykite +370. Kitų skaitmenų nekeiskite. Tada paspauskite **Išsaugoti** (3).
     image:
       src: media/shared/editcontact/number-android.svg
       alt: 'Du „Android“ telefonai su taisomu kontaktu. 1 – apibrėžtas laukelis su numeriu. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžtas mėlynas mygtukas viršuje dešinėje.'
@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite numerį (1) ir ištrinkite jį rodykle su kryželiu (2). Įrašykite iš naujo, tik vietoj 8 – +370. Tada paspauskite varnelę viršuje dešinėje (3).
+    text: Paspauskite numerį (1) iškart už pirmojo 8. Rodykle su kryželiu (2) ištrinkite tik 8 ir jo vietoje įrašykite +370. Kitų skaitmenų nekeiskite. Tada paspauskite varnelę viršuje dešinėje (3).
     image:
       src: media/shared/editcontact/number-iphone.svg
       alt: 'Du „iPhone“ telefonai su taisomu kontaktu. 1 – apibrėžtas numeris. 2 – klaviatūroje apibrėžta rodyklė su kryželiu. 3 – įrašius naują numerį, apibrėžta mėlyna varnelė viršuje dešinėje.'

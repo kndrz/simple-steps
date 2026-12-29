@@ -15,6 +15,6 @@ check:
         right: true
         why: The phone puts a new icon in the first free place, often on the last page.
       - text: 'Nowhere: you need to install an app from the store.'
-        why: No, the icon appears without the store. It only opens the website.
+        why: The icon appears without the store. It only opens the website.
       - text: In the browser’s list of tabs.
         why: That is where open pages are, not icons. The icon is on the Home screen.

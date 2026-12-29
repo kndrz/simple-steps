@@ -16,7 +16,7 @@ check:
         why: That was the scammers' plan from the first message. Don't send money.
       - text: I block her and talk it over with someone close.
         right: true
-        why: Right; a chat “by mistake” and a request to invest are a scammer's work.
+        why: A chat “by mistake” and a request to invest are a scammer's work.
       - text: I ask her to show how much she's earned.
         why: Scammers will show fake earnings. Block her.
   - question: Why is even a short reply like “wrong number” a bad idea?
@@ -25,6 +25,6 @@ check:
         right: true
         why: Then they'll write again and again, from this number or another.
       - text: Your phone company will charge you for replying.
-        why: No, but scammers will learn that the number works.
+        why: It costs nothing, but scammers will learn that the number works.
       - text: Writing to strangers is rude.
         why: Manners don't come into it; a reply shows scammers the number works.

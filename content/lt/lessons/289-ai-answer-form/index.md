@@ -8,6 +8,10 @@
 #   būti kitoks.
 # Paveikslėliai: „ChatGPT“ piešiniai, bendri su kitomis pamokomis (media/shared/chatgpt/); pasitikrinimui – ilgas ir
 #   trumpas atsakymas (media/shared/aianswer/).
+# Faktai patikrinti 2026-12-28: „ChatGPT“ be paskyros – „OpenAI“ pagalba, „The ChatGPT home page“ (straipsnis
+#   9125172): veikia Europoje, bet „some users may be asked to log in or sign up before sending a message“, todėl
+#   „Paskyros dažniausiai nereikia“ ir patarimas „Prašoma prisijungti?“ lieka.
+# 2026-12-28, pradedančiojo perėjimas: 3 žingsnis pasako, kad rašoma tame pačiame pokalbyje (mygtuko „Atidaryti“ jame nėra).
 id: 289-ai-answer-form
 status: published
 unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kaip DI atsako"
@@ -70,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite: „Kokių įrankių reikės? Parašyk trumpu sąrašu.“ Paspauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite: „Kokių įrankių reikės? Parašyk trumpu sąrašu.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
@@ -79,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite: „Kokių įrankių reikės? Parašyk trumpu sąrašu.“ Paspauskite rodyklę (2).
+      Tame pačiame pokalbyje, laukelyje (1), parašykite: „Kokių įrankių reikės? Parašyk trumpu sąrašu.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'

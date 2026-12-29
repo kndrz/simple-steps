@@ -18,7 +18,7 @@ check:
       - text: They're gone; only the ZIP file is left.
         why: Look for a new folder next to the ZIP.
       - text: On the computer's desktop, at the bottom.
-        why: No, the folder appears where the ZIP file is.
+        why: The folder appears where the ZIP file is.
   - question: An email from someone you don't know has a ZIP called “Invoice”. You weren't expecting it. What do you do?
     answers:
       - text: I open it; maybe I owe money.

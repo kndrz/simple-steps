@@ -19,6 +19,8 @@
 # - Google Maps, the way: the Directions button; on Android the start is your location and can be changed at the top; on a
 #   computer you enter the start and the destination, and "Each route shows the estimated travel time on the map"
 #   (https://support.google.com/maps/answer/144339?hl=en, the Computer tab; the Android tab read in Lithuanian).
+#   The Computer tab was read again in Lithuanian on 2026-12-28: the Directions button, the start and the destination,
+#   and "Your location" at the top to change the start.
 # - iPhone, Maps: a place card has the address, phone number and website, "Scroll down in the place card"
 #   (https://support.apple.com/guide/iphone/get-information-about-places-iph8c9c2528b/ios; the page doesn't mention
 #   opening hours); the directions button, and travel time "may change based on predicted traffic"
@@ -36,7 +38,7 @@
 id: 224-day-trip-ai
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen: what the plan looks like and whether AI gives exact names. The map screens follow Google's and Apple's help pages: not seen are the hours line (on a computer, its place too), where the travel time stands and the name on the map's browser tab"
-translatedFrom: {lang: lt, source: "cdfb36516745", practice: "587011f0d30c"}
+translatedFrom: {lang: lt, source: "d99d927ec7ce", practice: "abd616f7f2d3"}
 order: 493
 group: talk
 reviewed: 2026-12-26
@@ -60,7 +62,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a day in a nearby town'
     kind: read
-    text: 'We made up this chat. AI gives ideas. Check two things on the map: is the place open that day, and how long does the way take?'
+    text: 'AI gives ideas. Check two things on the map: is the place open that day, and how long does the way take?'
     example:
       app: An example we made up
       turns:
@@ -87,7 +89,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: 'At the end, add where from, where to and when. A town near you is a good start.'
-    there: 'There, hold down Ctrl (on a Mac, Cmd) and press V. Add your line, then press Enter.'
+    there: 'Click the box, hold down Ctrl (on a Mac, Cmd) and press V. Add your line, press Enter.'
     prompt: 'Plan a one-day trip with 3 stops and lunch. Two of us are going by car. We want little walking and a small budget. Give the exact names of the places and how long the way takes. Keep the plan short. Where from, where to and when:'
     image:
       src: media/shared/chatgpt/trip-own-computer.svg

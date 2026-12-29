@@ -3,7 +3,7 @@
 check:
   - question: The AI says to plant the tomatoes outside next week, but the forecast for that week shows frost. What do you do?
     answers:
-      - text: Plant them; the AI knows better.
+      - text: Plant them; the calendar was made for my garden.
         why: The AI can't see this year's weather. Frost will kill the tomatoes.
       - text: Wait until the frosts are over.
         right: true
@@ -13,7 +13,7 @@ check:
   - question: Why say in your request whether you have a greenhouse?
     answers:
       - text: Otherwise the AI won't answer at all.
-        why: It will answer, but the calendar will fit an outdoor garden.
+        why: The AI will answer, but the calendar will fit only an outdoor garden.
       - text: In a greenhouse you can plant earlier.
         right: true
         why: The more the AI knows, the more accurate the calendar.

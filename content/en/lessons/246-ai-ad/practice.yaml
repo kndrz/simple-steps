@@ -9,7 +9,7 @@ check:
         right: true
         why: The AI fixes the text, and only what's true stays in the ad.
       - text: Throw the ad away and never ask the AI again.
-        why: No need. Just ask the AI to fix it.
+        why: Throwing it away isn't needed; just ask the AI to fix it.
   - question: The AI answered with an ad. What do you do before you post it?
     image:
       src: media/shared/chatgpt/phone-answer.svg
@@ -21,7 +21,7 @@ check:
         right: true
         why: That way you'll see if the AI added or mixed something up.
       - text: Delete it all and start over.
-        why: No need. Just fix what's wrong.
+        why: Deleting it all isn't needed; just fix what's wrong.
   - question: What doesn't the AI need from you?
     answers:
       - text: What services you offer.

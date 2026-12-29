@@ -14,7 +14,7 @@ check:
         why: No need. Once on, the backup works by itself.
       - text: Nothing. It gets there by itself.
         right: true
-        why: Yes. New contacts are saved to your account by themselves.
+        why: New contacts are saved to your account by themselves.
       - text: Write the number down on paper.
         why: You can, but you don't have to. The number is already in your account.
   - question: On your phone, you delete an old contact you no longer need. What happens in your account?
@@ -25,4 +25,4 @@ check:
         why: It will. So delete only what you no longer need.
       - text: It goes from your account too.
         right: true
-        why: Yes. Your account and your phone hold the same contacts.
+        why: Your account and your phone hold the same contacts.

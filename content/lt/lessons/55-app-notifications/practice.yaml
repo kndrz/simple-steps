@@ -19,7 +19,7 @@ check:
         right: true
         why: Atidaryti ir žaisti galite kaip anksčiau.
       - text: Jis nustos veikti.
-        why: Išsijungia tik pranešimai.
+        why: Išjungiami tik pranešimai.
   - question: Kurios programėlės pranešimus geriau palikti įjungtus?
     answers:
       - text: Žaidimo.

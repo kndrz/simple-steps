@@ -10,7 +10,7 @@ check:
         why: Raudonas žodis reiškia, kad dabar ji nedirba. Uždaryta visam laikui? Taip ir bus parašyta.
       - text: Dabar ji nedirba.
         right: true
-        why: Taip. Šalia parašyta, kada ji vėl atsidarys.
+        why: Šalia parašyta, kada ji vėl atsidarys.
       - text: Telefonas neturi interneto ryšio.
         why: Raudonas žodis – apie vietą, ne apie jūsų telefoną.
   - question: Rytoj – šventė, o žemėlapis rodo, kad paštas dirbs kaip visada. Ką darote?
@@ -21,12 +21,12 @@ check:
         why: Nebūtinai. Kai kurios vietos dirba. Paskambinkite ir sužinosite.
       - text: Paskambinu ir paklausiu, ar dirbs.
         right: true
-        why: Taip. Ragelio mygtukas – toje pačioje kortelėje.
+        why: Ragelio mygtukas – toje pačioje kortelėje.
   - question: Reikia išsiųsti siuntinį. Ką rašote žemėlapio paieškoje?
     answers:
       - text: Žodį „paštas“.
         right: true
-        why: Taip. Žemėlapis parodys artimiausius paštus ir jų darbo laiką.
+        why: Žemėlapis parodys artimiausius paštus ir jų darbo laiką.
       - text: Savo namų adresą ir miestą.
         why: Taip rasite savo namus, o ne paštą. Parašykite „paštas“.
       - text: Klausimą „kur išsiųsti siuntinį?“

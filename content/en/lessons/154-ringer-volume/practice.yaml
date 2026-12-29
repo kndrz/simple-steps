@@ -6,7 +6,7 @@ check:
     answers:
       - text: The button changed a different volume.
         right: true
-        why: Yes. The ringer has a slider of its own. Turn that one up.
+        why: The ringer has a slider of its own. Turn that one up.
       - text: The phone's speaker is broken and needs repairing.
         why: Probably not. First turn up the ringer slider.
       - text: I need a louder ringtone.
@@ -17,14 +17,14 @@ check:
         why: Probably not. The screen lights up, so the call comes in. The phone is only silenced.
       - text: The phone is silenced.
         right: true
-        why: Yes. A silenced phone doesn't ring at any volume. Turn the sound back on.
+        why: A silenced phone doesn't ring at any volume. Turn the sound back on.
       - text: The ringtone is too quiet, I need another.
         why: A ringtone sounds even when it's quiet. Full silence means the phone is silenced.
   - question: On the bus, your phone rings so loudly that everyone turns round. What do you do afterwards?
     answers:
       - text: I turn the ringer slider down.
         right: true
-        why: Yes. The same slider works both ways.
+        why: The same slider works both ways.
       - text: I turn the phone off.
         why: Then important calls won't reach you either. Turning it down is enough.
       - text: Nothing. The volume will change by itself.

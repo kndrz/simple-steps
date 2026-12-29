@@ -20,7 +20,7 @@ status: published
 order: 562
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "6ab66db86365", practice: "384659b245a9"}
+translatedFrom: {lang: lt, source: "5e341ea2b391", practice: "384659b245a9"}
 sensitive: true
 unverified: "The row names come from Google's help page; nobody has seen the number and code screens on a real device"
 title: Get ready to recover your Google account

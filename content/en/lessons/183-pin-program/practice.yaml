@@ -4,12 +4,12 @@ check:
   - question: You pinned the browser to the bar at the bottom and closed its window. What is left in the bar?
     answers:
       - text: Nothing. You'll have to search again.
-        why: No, a pinned icon stays after the program closes.
+        why: A pinned icon stays after the program closes.
       - text: The browser's icon.
         right: true
-        why: Yes. Click it, and the browser opens again.
+        why: Click it, and the browser opens again.
       - text: All the pages you had open.
-        why: No, only the program's icon stays, not its pages.
+        why: Only the program's icon stays, not its pages.
   - question: The bar at the bottom has too many icons, and you don't use some of them. What do you do?
     answers:
       - text: Delete those programs from the computer.
@@ -18,12 +18,12 @@ check:
         why: It can. Unpin an icon you don't need from the same menu.
       - text: Unpin the ones you don't use.
         right: true
-        why: Yes. Right-click, then unpin (on a Mac, drag it out of the bar).
+        why: Right-click, then unpin (on a Mac, drag it out of the bar).
   - question: Yesterday you closed the calculator, and today you can't find it. What do you do?
     answers:
       - text: Find it in search and pin it.
         right: true
-        why: Yes. The program didn't go anywhere, and once pinned, it's always at hand.
+        why: The program didn't go anywhere, and once pinned, it's always at hand.
       - text: Install the calculator again.
         why: No need, it's on the computer. Finding it in search is enough.
       - text: Wait for it to come back by itself.

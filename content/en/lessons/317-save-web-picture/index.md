@@ -15,7 +15,7 @@
 #   a cake instead of flowers.
 id: 317-save-web-picture
 status: published
-translatedFrom: {lang: lt, source: "7bdfb3821378", practice: "cad97fc81cc1"}
+translatedFrom: {lang: lt, source: "d952787f90b1", practice: "cad97fc81cc1"}
 order: 586
 group: internet
 reviewed: 2026-12-27

@@ -30,7 +30,7 @@ short:
   - Taisyklose, parduotuvėse ir pagalbos puslapiuose klausiama kompiuterio modelio ir sistemos versijos.
   - „Windows“ – spustelėkite „Pradžia“, „Parametrai“, „Sistema“, tada „Apie“.
   - „Mac“ – spustelėkite obuolį, tada „About This Mac“.
-  - „Chromebook“ – spustelėkite laiką, „Nustatymai“, tada „Apie „ChromeOS““. Modelis – lipduke apačioje.
+  - „Chromebook“ – spustelėkite laiką, **Nustatymai**, tada **Apie „ChromeOS“**. Modelis – lipduke apačioje.
   - Nufotografuokite tą langą telefonu – nereikės nieko perrašinėti.
 steps:
   - title: Ko klausia meistras?

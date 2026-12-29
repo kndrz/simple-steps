@@ -33,7 +33,7 @@
 id: 01-email
 status: published
 unverified: steps 3 and 4 were read live off Google's sign-up pages at phone size (2026-12-24, up to the password page); step 1 (the address in the Gmail app) and step 5 (phone number, SMS code, Skip, I agree) come from Google's help pages, because nobody may make an account to write this lesson (capture/manual/01-email.md)
-translatedFrom: {lang: lt, source: "0e1f34fedf6d", practice: "ba7a4145913c"}
+translatedFrom: {lang: lt, source: "9e1018afc120", practice: "7f378051156f"}
 order: 1
 reviewed: 2026-12-24
 group: talk
@@ -61,7 +61,9 @@ steps:
     kind: read
     sensitive: true
     text: |
-      Have an Android phone, or ever used Gmail? Then you most likely have an address already. In Gmail, press the round picture at the top right: your address is there. Found it? No need for a new one.
+      Have an Android phone, or ever used Gmail? You likely have an address. In Gmail, press the round picture at the top right: your address is there.
+
+      Found it? Then [learn to reply to an email](lesson:116-reply-forward-email) instead.
     image:
       src: media/shared/email/gmail-account.svg
       alt: 'A phone with Gmail: a search bar at the top, the list of emails under it. The circle with a person sign at the top right is ringed; beside it, the same corner enlarged.'

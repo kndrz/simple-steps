@@ -3,8 +3,8 @@
 check:
   - question: The AI says your answer is wrong, but you think it's right. What do you do?
     answers:
-      - text: Trust the AI; it doesn't make mistakes.
-        why: AI sometimes gets things wrong. Check that sentence in the text itself.
+      - text: Trust the AI; it has read the text.
+        why: AI sometimes gets things wrong even with the text in front of it. Check that sentence in the text itself.
       - text: Check that sentence in my text.
         right: true
         why: Your text matters more than the AI's answer.

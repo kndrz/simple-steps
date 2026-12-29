@@ -10,14 +10,14 @@ check:
         why: There you'd search the internet, not your emails.
       - text: In the email search box.
         right: true
-        why: Yes. It's below the address bar and searches only your emails.
+        why: It's below the address bar and searches only your emails.
       - text: In a new email window.
         why: That's for writing a new email, not for searching.
   - question: You ordered something online, but search can't find the shop's confirmation. What do you do?
     answers:
       - text: I look in the spam folder.
         right: true
-        why: Yes. A normal search leaves out spam, and emails like that sometimes end up there.
+        why: A normal search leaves out spam, and emails like that sometimes end up there.
       - text: I wait until tomorrow and search again.
         why: No need. The email may already be in the spam folder, so look there.
       - text: I order it again.
@@ -30,4 +30,4 @@ check:
         why: Your name is in lots of emails, so you'd find too many.
       - text: The tax office's name.
         right: true
-        why: Yes. Only its emails stay.
+        why: Only its emails stay.

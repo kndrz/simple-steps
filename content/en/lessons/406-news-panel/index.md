@@ -12,7 +12,7 @@
 id: 406-news-panel
 status: published
 unverified: "the menu and switch names come from Microsoft's help; drawn from it, not checked on a real screen"
-translatedFrom: {lang: lt, source: "9fda2e4809e9", practice: "351a772d889a"}
+translatedFrom: {lang: lt, source: "43acdf792ade", practice: "351a772d889a"}
 order: 675
 group: device
 reviewed: 2026-12-28

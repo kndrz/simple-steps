@@ -1,17 +1,14 @@
 # „Išbandykite čia“ ir „Pasitikrinkite“ 26-ajai pamokai (docs/LESSONS.md, "Try it").
-# Praktika – visa pamokos eiga: ekrano kopija, klausimas DI, atsakymas, paspaudimas. Du kartus.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:, icon:). Kinas, filmai ir
-# adresas (….example) išgalvoti; adresas lieka toks pats. DI atsakymai parašyti iš anksto (note:).
+# Praktika – visas pirkimas išgalvotame kine: seanso laikas, vieta, užsakymo patikra ir mokėjimas, tada bilietas.
+# DI čia nereikia: pamokoje jis – tik pagalba įstrigus (4–6 žingsniai).
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:, icon:). Kinas, filmai, kaina ir
+# adresas (….example) išgalvoti; adresas lieka toks pats.
 try:
   step: 2
   screen: ask-ai
   words:
     site: Kinas „Žvaigždė“
     address: cinema.example
-    shot: Ekrano kopija
-    back: Grįžti į kiną
-    chat: Pokalbis su DI
-    note: Pavyzdys. Atsakymas parašytas iš anksto.
     pages:
       - id: films
         title: Šiandien rodome
@@ -22,8 +19,6 @@ try:
           - title: Meškiukas ir medus
             icon: paw-print
             times: [{ id: bear, text: '16:00' }]
-        ask: Noriu vakare pamatyti „Jūros paslaptį“. Ką spausti?
-        answer: Prie filmo „Jūros paslaptis“ paspauskite 18:30.
       - id: seats
         title: Jūros paslaptis, 18:30
         hall:
@@ -33,109 +28,69 @@ try:
               seats: [{ id: r1s1, text: '1' }, { id: r1s2, text: '2' }, { text: '3' }]
             - name: 6 eilė
               seats: [{ text: '1' }, { id: r6s2, text: '2' }, { id: r6s3, text: '3' }]
-        ask: Ką spausti dabar?
-        answer: Iš 6 eilės matysite geriau. 6 eilėje paspauskite geltoną 2 arba 3.
+      - id: order
+        title: Jūsų užsakymas
+        lines: [Jūros paslaptis, 'Šiandien, 18:30', 6 eilė, 'Kaina: 7,50 €']
+        button: { id: pay, text: 'Mokėti 7,50 €' }
       - id: ticket
         title: Jūsų bilietas
-        lines: ['Jūros paslaptis, šiandien, 18:30', 6 eilė]
+        lines: ['Jūros paslaptis, šiandien, 18:30', 6 eilė, Bilietą išsiuntėme el. paštu.]
   tasks:
-    - do: tap
-      target: shot
-      show: films
-      ask: Norite į kiną, bet neaišku, ką spausti. Parodykite ekraną DI. Paspauskite mygtuką „Ekrano kopija“.
-      feedback:
-        right: Turite savo ekrano kopiją. Telefone ją padarysite šoniniais mygtukais, kompiuteryje – klavišais.
-        again: Pirmiausia parodykite ekraną DI. Mygtukas – virš kino puslapio.
-        hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
-    - do: tap
-      target: send
-      show: films-ask
-      ask: Kopija ir klausimas jau pokalbyje. Paspauskite **Siųsti**.
-      feedback:
-        right: Taip atsakytų DI, pamatęs jūsų ekraną.
-        again: Mygtukas „Siųsti“ – po klausimu.
-        hint: Tai mygtukas su rodykle, „Siųsti“.
-    - do: tap
-      target: site
-      show: films-answer
-      ask: Perskaitykite, ką spausti. Tada paspauskite „Grįžti į kiną“.
-      feedback:
-        right: Vėl esate kino puslapyje.
-        again: Mygtukas – po DI atsakymu.
-        hint: Tai platus mygtukas apačioje, „Grįžti į kiną“.
     - do: tap
       target: sea-evening
       show: films
-      ask: Paspauskite tai, ką pasakė DI.
+      ask: Paspauskite vakarinio „Jūros paslapties“ seanso laiką.
       wrong:
-        sea-day: Tai dienos seansas. DI pasakė 18:30.
-        bear: Tai kitas filmas. DI pasakė prie „Jūros paslapties“ spausti 18:30.
-        shot: Kopiją jau turite. Dabar paspauskite laiką, kurį pasakė DI.
+        sea-day: Tai dienos seansas. Vakarinis prasideda 18:30.
+        bear: Tai kitas filmas. Ieškokite „Jūros paslapties“.
       feedback:
         right: Atsidarė salės planas.
-        again: DI pasakė 18:30, prie „Jūros paslapties“.
-        hint: Tai antrasis geltonas mygtukas, 18:30.
-    - do: tap
-      target: shot
-      show: seats
-      ask: Naujas puslapis, ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
-      feedback:
-        right: Padarėte naują kopiją, nes ekranas jau kitas.
-        again: Pirmiausia parodykite DI šį naują ekraną. Mygtukas – viršuje.
-        hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
-    - do: tap
-      target: send
-      show: seats-ask
-      ask: Nusiųskite ją DI.
-      feedback:
-        right: Taip atsakytų DI.
-        again: Mygtukas „Siųsti“ – po klausimu.
-        hint: Tai mygtukas su rodykle, „Siųsti“.
-    - do: tap
-      target: site
-      show: seats-answer
-      ask: Perskaitykite atsakymą ir grįžkite į kiną.
-      feedback:
-        right: Vėl matote salės planą.
-        again: Mygtukas – po DI atsakymu.
-        hint: Tai platus mygtukas apačioje, „Grįžti į kiną“.
+        again: Vakarinis „Jūros paslapties“ seansas prasideda 18:30.
+        hint: Tai antrasis geltonas mygtukas prie „Jūros paslapties“, 18:30.
     - do: tap
       target: [r6s2, r6s3]
       show: seats
-      ask: Paspauskite vietą, kurią pasiūlė DI.
+      ask: Iš toliau matysite geriau. Paspauskite laisvą vietą 6 eilėje.
       wrong:
-        r1s1: Tai 1 eilė, prie pat ekrano. DI pasiūlė 6 eilę.
-        r1s2: Tai 1 eilė, prie pat ekrano. DI pasiūlė 6 eilę.
-        shot: Kopiją jau turite. Dabar paspauskite vietą, kurią pasiūlė DI.
+        r1s1: Tai 1 eilė, prie pat ekrano. Rinkitės 6 eilę.
+        r1s2: Tai 1 eilė, prie pat ekrano. Rinkitės 6 eilę.
       feedback:
-        right: Vieta jūsų.
-        again: DI pasiūlė 6 eilę, 2 arba 3 vietą.
+        right: Vieta jūsų. Atsidarė užsakymas.
+        again: Laisvos vietos – geltonos. Rinkitės 6 eilę.
         hint: Tai geltonos vietos apatinėje eilėje.
+    - do: tap
+      target: pay
+      show: order
+      ask: Patikrinkite filmą, laiką ir kainą. Jei viskas tinka, paspauskite mokėjimo mygtuką.
+      feedback:
+        right: Tikroje svetainėje dabar atsidarytų banko ar kortelės puslapis. Čia nieko nemokate.
+        again: Mokėjimo mygtukas – po užsakymu.
+        hint: Tai platus geltonas mygtukas apačioje.
   done:
-    text: 'Kopija, klausimas, atsakymas, paspaudimas. Taip susitvarkysite bet kurioje svetainėje.'
+    text: Seansas, vieta, užsakymo patikra ir mokėjimas. Bilietas ateina el. paštu, o kine jį parodote telefone.
     show: ticket
 
 check:
-  - question: Perkate autobuso bilietą internetu ir nežinote, ką spausti toliau. Ką darote?
+  - question: Atsidarė užsakymas. Ką patikrinate prieš mokėdami?
     answers:
-      - text: Padarau ekrano kopiją, nusiunčiu ją DI ir klausiu, ką spausti.
+      - text: Filmą, datą, laiką ir kainą.
         right: true
-        why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
-      - text: Spaudžiu visus mygtukus iš eilės.
-        why: Taip galite nueiti ne ten ar net sumokėti. Geriau nusiųsti DI ekrano kopiją ir paklausti.
-      - text: Uždarau puslapį ir pabandysiu kitą kartą, kai turėsiu laiko.
-        why: Kitą kartą bus ta pati painiava. Dabar užtenka ekrano kopijos ir vieno klausimo.
+        why: Kol nesumokėjote, klaidą ištaisyti lengva – grįžkite ir pasirinkite iš naujo.
+      - text: Nieko, svetainė viską sudėjo pati.
+        why: Svetainė įrašo tai, ką paspaudėte. Netyčia paspaustas rytojaus seansas liks rytojaus.
+      - text: Tik kainą.
+        why: Kaina gali tikti, o diena ar laikas – ne. Patikrinkite ir filmą, datą bei laiką.
   - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
     answers:
-      - text: Klausiu DI žodžiais, be ekrano kopijos.
+      - text: DI klausiu žodžiais, be ekrano kopijos.
         right: true
         why: Kortelės numerio DI nereikia. Parašykite, kokius mygtukus matote.
       - text: Siunčiu ekrano kopiją, kaip ir anksčiau.
         why: Kopijoje būtų matyti kortelės numeris. Čia klauskite žodžiais.
-      - text: Parašau DI kortelės numerį, kad padėtų greičiau.
+      - text: Kortelės numerį parašau DI, kad padėtų greičiau.
         why: Kortelės numerio ir banko kodų DI niekada nerašykite.
   - question: Už kino bilietą sumokėjote, o laiško su bilietu nematote. Ką darote pirmiausia?
     answers:

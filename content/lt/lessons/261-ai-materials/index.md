@@ -14,6 +14,10 @@
 # - „ChatGPT“ be paskyros, mygtukas „Atidaryti“, laukai there ir prompt – kaip 203 pamokoje.
 # - DI klysta: „Sometimes, it might sound confident—even when it's wrong“
 #   (https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth).
+# - 2026-12-28, perėjus pamoką kaip naujokui: 4 žingsnis pasako atidaryti telefono skaičiuotuvą; „jūsų išmatavimų“
+#   žingsnis matomai prašo atsakymą patikrinti, o patarime – ką spausti skaičiuotuve. Mokinio tekste – „apskaičiuoti“
+#   (įgūdžio pavadinimas eilutėje skills: paliktas). „Tile Mountain“ puslapis tą dieną perskaitytas dar kartą: 10 %
+#   klojant tiesiai, 15 % – įstrižai ar eglute, dėžes apvalinti į didesnę pusę.
 # 1 žingsnio atsakymai – mūsų sugalvoti, ne DI; žingsnis tai pasako.
 # Paveikslėliai: „ChatGPT“ piešiniai – iš 203 pamokos (media/shared/chatgpt/); skaičiuotuvas – naujas,
 #   pagal 159 pamokos skaičiuotuvą (media/shared/materials/calc.svg).
@@ -23,7 +27,7 @@ unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematy
 order: 530
 group: work
 reviewed: 2026-12-27
-title: Kiek pirkti plytelių? Paskaičiuokite su DI ir patikrinkite
+title: Kiek pirkti plytelių? Apskaičiuokite su DI ir patikrinkite
 summary: DI išmatavimus paverčia dėžėmis su atsarga pjovimui. Skaičiuotuvu patikrinate, ar jis nesuklydo.
 minutes: 4
 recipe: how-to
@@ -55,10 +59,10 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Mūsų pavyzdys – vonios grindys. „ChatGPT“ paskaičiuos per kelias sekundes.
+      Mūsų pavyzdys – vonios grindys. „ChatGPT“ apskaičiuos per kelias sekundes.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
     prompt: |
-      Padėk paskaičiuoti, kiek pirkti plytelių. Vonios grindys – 2,4 m ilgio ir 1,8 m pločio. Vienoje dėžėje – 1,44 m² plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę.
+      Padėk apskaičiuoti, kiek pirkti plytelių. Vonios grindys – 2,4 m ilgio ir 1,8 m pločio. Vienoje dėžėje – 1,44 m² plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -69,10 +73,10 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Mūsų pavyzdys – vonios grindys. „ChatGPT“ paskaičiuos per kelias sekundes.
+      Mūsų pavyzdys – vonios grindys. „ChatGPT“ apskaičiuos per kelias sekundes.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada Enter.
     prompt: |
-      Padėk paskaičiuoti, kiek pirkti plytelių. Vonios grindys – 2,4 m ilgio ir 1,8 m pločio. Vienoje dėžėje – 1,44 m² plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę.
+      Padėk apskaičiuoti, kiek pirkti plytelių. Vonios grindys – 2,4 m ilgio ir 1,8 m pločio. Vienoje dėžėje – 1,44 m² plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -81,7 +85,7 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: 'Skaičiuotuve paspauskite 2,4 × 1,8 × 1,1 ÷ 1,44 = (1). Daugindami iš 1,1, pridedate 10 % atsargą. Turi būti 3,3 (2), vadinasi, reikia 4 dėžių. Ar DI parašė tą patį?'
+    text: 'Atidarykite telefono skaičiuotuvą ir paspauskite 2,4 × 1,8 × 1,1 ÷ 1,44 = (1). Daugindami iš 1,1, pridedate 10 % atsargą. Turi būti 3,3 (2), vadinasi, reikia 4 dėžių. Ar DI parašė tą patį?'
     image:
       src: media/shared/materials/calc.svg
       alt: 'Telefono skaičiuotuvas. Viršuje – pilka surinkto skaičiavimo eilutė. 2 – po ja apibrėžtas atsakymas. 1 – apačioje dešinėje apibrėžtas lygybės klavišas.'
@@ -91,24 +95,24 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Išmatuokite grindis ar sieną metrais. Kiek kvadratinių metrų padengia viena dėžė, parašyta ant jos.
+      Išmatuokite grindis metrais. Kiek m² dėžėje, parašyta ant jos. Atsakymą patikrinkite skaičiuotuvu.
     there: Ten įklijuokite prašymą, po juo parašykite savo išmatavimus ir spauskite rodyklę.
-    prompt: 'Padėk paskaičiuoti, kiek pirkti plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę. Mano išmatavimai:'
+    prompt: 'Padėk apskaičiuoti, kiek pirkti plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę. Mano išmatavimai:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.
+    tip: 'Skaičiuotuve paspauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
   - title: Dabar – jūsų išmatavimai
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Išmatuokite grindis ar sieną metrais. Kiek kvadratinių metrų padengia viena dėžė, parašyta ant jos.
+      Išmatuokite grindis metrais. Kiek m² dėžėje, parašyta ant jos. Atsakymą patikrinkite skaičiuotuvu.
     there: Ten įklijuokite prašymą, po juo parašykite savo išmatavimus ir paspauskite Enter.
-    prompt: 'Padėk paskaičiuoti, kiek pirkti plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę. Mano išmatavimai:'
+    prompt: 'Padėk apskaičiuoti, kiek pirkti plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę. Mano išmatavimai:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.
+    tip: 'Skaičiuotuve paspauskite: ilgis × plotis × 1,1 ÷ dėžės m². Klosite įstrižai ar eglute? Parašykite ir tai – atsargos reikės daugiau, apie 15 %.'
 ---
 Taip pat galite paklausti apie dažus, laminatą ar trinkeles. Parašykite, kiek kvadratinių metrų nudažo litras dažų ar padengia viena pakuotė – tai parašyta ant pakuotės. DI gali suklysti, todėl skaičius patikrinkite skaičiuotuvu, o abejodami paklauskite ir pardavėjo.

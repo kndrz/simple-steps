@@ -12,13 +12,13 @@ check:
         why: Pardavėjas gali sakyti netiesą. Patikrinkite servise.
   - question: Ką verta parašyti DI?
     answers:
-      - text: Pardavėjo vardą ir telefono numerį.
-        why: Jų DI nereikia. Užtenka automobilio duomenų.
-      - text: Metus, ridą, kurą ir kainą iš skelbimo.
+      - text: Tik kainą – DI pasakys, ar verta pirkti.
+        why: Iš vienos kainos DI nieko nesupras. Parašykite ir markę, metus, ridą.
+      - text: Markę, metus, ridą ir kainą iš skelbimo.
         right: true
         why: Pagal juos DI pasiūlys klausimus.
-      - text: Savo banko sąskaitos numerį.
-        why: Jo DI nereikia – užtenka automobilio duomenų.
+      - text: Visą skelbimą su pardavėjo vardu ir telefonu.
+        why: Pardavėjo vardo ir telefono DI nereikia. Užtenka automobilio duomenų.
   - question: DI vartoja žodį, kurio nesuprantate. Ką darote?
     answers:
       - text: Paprašau paaiškinti paprastai.
@@ -27,4 +27,4 @@ check:
       - text: Praleidžiu – gal nesvarbu.
         why: Gali būti svarbu. Paprašykite paaiškinti.
       - text: Uždarau pokalbį.
-        why: Nebūtina. Paprašykite paaiškinti paprastai.
+        why: Pokalbį verta tęsti – paprašykite paaiškinti paprastai.

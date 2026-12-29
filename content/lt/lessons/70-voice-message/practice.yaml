@@ -5,11 +5,11 @@ check:
     answers:
       - text: Nepakeliu piršto ir nuslenku juo į kairę.
         right: true
-        why: Taip įrašas išsitrina ir niekur neiškeliauja.
+        why: Taip įrašas ištrinamas ir niekur neiškeliauja.
       - text: Pakeliu pirštą ir tikiuosi, kad neišsiųs.
         why: Pakėlus pirštą, žinutė išsiunčiama. Pirma nuslinkite pirštu į kairę.
       - text: Išjungiu telefono ekraną mygtuku.
-        why: Taip žinutė gali išsisiųsti. Nuslinkite pirštu į kairę, kol dar laikote mygtuką.
+        why: Taip žinutė vis tiek gali būti išsiųsta. Nuslinkite pirštu į kairę, kol dar laikote mygtuką.
   - question: Norite papasakoti ilgą istoriją, o pirštas pavargsta laikyti. Ką darote?
     answers:
       - text: Įrašau kelias trumpas žinutes iš eilės.

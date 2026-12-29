@@ -15,7 +15,7 @@ try:
     reply: |-
       Įpilkite į virdulį vandens ir įberkite šaukštą citrinos rūgšties.
       Užvirinkite ir palaukite 15 minučių.
-      Išpilkite ir gerai išskalaukite.
+      Vandenį išpilkite, o virdulį gerai išskalaukite.
   tasks:
     - do: tap
       target: send
@@ -29,7 +29,7 @@ try:
         again: Siuntimo mygtukas – apvalus, su rodykle, laukelio dešinėje.
         hint: Paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
   done:
-    text: Paklausėte DI ir gavote atsakymą. Toliau – tas pats tikrame „ChatGPT“, tada jūsų pačių klausimas.
+    text: Paklausėte DI ir gavote atsakymą. Toliau to paties paklausite tikro DI – „ChatGPT“, tada užduosite savo klausimą.
     show: sent
 
 check:

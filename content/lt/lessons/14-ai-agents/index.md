@@ -5,6 +5,20 @@
 #   risk "is not zero": https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
 # - Another maker's browsing agent is a preview for paying subscribers in one country:
 #   https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/
+# - Read again 2026-12-28 on the makers' pages:
+#   Claude in Chrome is "available for all paid plans"; hidden instructions are "the biggest risk facing
+#   browser-using AI tools" and "the risk is not zero"; it has a mode that approves actions by itself
+#   ("Automatically approve") beside "Manually approve" (support.claude.com/en/articles/12902428).
+#   Google's auto browse: paid plans, 18 or over, the US and India, English; a Stop key in the side panel,
+#   "Take over task"; it asks before sending, submitting forms and on sites with money or health data, and
+#   hands over for payments (support.google.com/gemini/answer/16821166).
+#   Microsoft's agent in Edge is now "Browse with Copilot" (before: Copilot Actions), for one paid plan in
+#   the US; Copilot Mode was retired on 2026-05-13 (a summary of Microsoft's Edge blog,
+#   https://momenticmarketing.com/ai-updates/microsoft-copilot-browse-with-copilot-2026-05.md).
+#   OpenAI's agent is now "ChatGPT Work": on the web and phones for paid plans, in the desktop app "on every
+#   plan, including Free", with limits (https://openai.com/index/chatgpt-for-your-most-ambitious-work/, 2026-07-09,
+#   updated 2026-12-14). So step 2's tip no longer says the name often has the word agent in it, nor that an
+#   agent is mostly part of a paid plan: a free plan often has none or a limited one.
 # - Agent products were renamed twice in 2026, so the lesson names none of them and describes keys by
 #   their shape (the square stop key), not by their words.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/), so
@@ -42,12 +56,12 @@ steps:
     text: |
       Pokalbyje jūs klausiate, DI parašo atsakymą, o visa kita darote patys.
 
-      DI agentas eina toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Jis atidaro puslapius, spaudžia mygtukus ir pildo formas.
+      DI agentas padaro daugiau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Jis atidaro puslapius, spaudžia mygtukus ir pildo formas.
 
       Paveikslėlyje: pokalbis (1) ir dirbantis agentas (2).
     image:
       src: media/shared/ai-basics/agent-acts.svg
-      alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
+      alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame pelės žymeklis su maža žvaigždute pats spaudžia mygtuką.'
   - title: Viena užduotis, daug mažų žingsnių
     kind: read
     text: |
@@ -61,7 +75,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai jo pavadinime yra žodis „agentas“ (agent). Šiuo metu jis dažniausiai įeina tik į mokamą planą ir veikia ne visose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, o pavadinimai dažnai keičiasi. Atpažinsite jį iš to, kad jis ne tik atsako, bet ir pats ką nors daro. Nemokamame plane agento dažnai nėra arba jis ribotas, o kai kurie agentai veikia tik keliose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -83,7 +97,7 @@ steps:
       Jį gali apgauti ir tinklalapis: paslėptame tekste jam gali būti liepta nusiųsti jūsų duomenis svetimiems.
     image:
       src: media/shared/ai-basics/agent-trick.svg
-      alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
+      alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento pelės žymeklį. Šalia – įspėjamasis trikampis.
     explain:
       image: media/shared/explain/strangers-note.svg
       alt: Pagalbininkas su pirkinių sąrašu, pažymėtu žalia varnele, skaito prie lentynos prisegtą raštelį. Raštelis pažymėtas raudonu kryžiuku. Už lentynos slepiasi nepažįstamasis su kepure.
@@ -113,7 +127,7 @@ steps:
       2. Slaptažodžius ir kodus įrašykite patys.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
-      alt: 'Du paveikslėliai su puslapiu, kuriame prašoma slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
+      alt: 'Du paveikslėliai su puslapiu, kuriame prašoma slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento pelės žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
     tip: Geras agentas prisijungimo ar mokėjimo puslapyje sustoja ir leidžia tęsti jums.
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
     kind: read
@@ -136,7 +150,7 @@ steps:
       Abejojate? Paprastame pokalbyje paklauskite DI, kaip atlikti užduotį, ir žingsnius atlikite patys.
     image:
       src: media/shared/ai-basics/agent-look.svg
-      alt: 'Du paveikslėliai. Su žalia varnele – didinamasis stiklas virš sąrašo. Su raudonu kryželiu – agento žymeklis ant mokėjimo mygtuko, šalia monetų.'
+      alt: 'Du paveikslėliai. Su žalia varnele – didinamasis stiklas virš sąrašo. Su raudonu kryželiu – agento pelės žymeklis ant mokėjimo mygtuko, šalia monetų.'
 ---
 DI agentas – tai DI, kuris ne tik atsako, bet ir pats atlieka darbą. Šioje pamokoje paaiškinta, ką tai reiškia, ir pateiktos trys taisyklės.
 

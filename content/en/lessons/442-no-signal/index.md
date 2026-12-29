@@ -20,7 +20,7 @@ status: published
 order: 711
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "99d17a12bb02", practice: "adbf3115fabf"}
+translatedFrom: {lang: lt, source: "99d17a12bb02", practice: "4a679f2c40d6"}
 title: No mobile signal on the phone? Turn airplane mode on and off
 summary: The signal bars are empty, and calls and texts don't work? Airplane mode usually helps; turn it on, and after 15 seconds turn it off. Didn't help? Restart the phone.
 minutes: 2

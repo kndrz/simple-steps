@@ -18,7 +18,7 @@ check:
         right: true
         why: Sugedus telefonui, prarasite daugiausia vienos dienos žinutes.
       - text: Kad draugai matytų jūsų žinutes.
-        why: Ne, kopija – tik jums, jūsų paskyroje.
+        why: Kopija – tik jums, jūsų paskyroje.
   - question: Nusipirkote naują telefoną. Kaip susigrąžinti pokalbius?
     answers:
       - text: Paprašyti draugų atsiųsti žinutes iš naujo.

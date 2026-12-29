@@ -25,7 +25,7 @@ check:
   - question: The photo is far too big now. How do you get it back?
     answers:
       - text: I delete the photo.
-        why: No! The photo would be gone. Just pinch your fingers together.
+        why: The photo would be gone. Just pinch your fingers together.
       - text: I pinch two fingers together.
         right: true
         why: The photo gets smaller, back to its usual size.

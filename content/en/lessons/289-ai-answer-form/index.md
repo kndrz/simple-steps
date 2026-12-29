@@ -8,10 +8,14 @@
 #   ChatGPT - the answer may differ.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/); for the check, a long and a short
 #   answer (media/shared/aianswer/).
+# Facts checked 2026-12-28: ChatGPT without an account, OpenAI's help page "The ChatGPT home page" (article
+#   9125172): it works in Europe, but "some users may be asked to log in or sign up before sending a message", so
+#   "you usually don't need an account" and the tip "Asked to sign in?" stay.
+# 2026-12-28, a beginner's walk: step 3 says the words go into the same chat (it has no Open key).
 id: 289-ai-answer-form
 status: published
 unverified: "nobody sent these prompts to ChatGPT: how the AI answers has not been seen on a real screen"
-translatedFrom: {lang: lt, source: "bddd4ea9a9d3", practice: "1df7d7a4df88"}
+translatedFrom: {lang: lt, source: "7f1a5c32b3b9", practice: "1df7d7a4df88"}
 order: 558
 group: ai
 reviewed: 2026-12-27
@@ -71,7 +75,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      In the box (1), write: “What tools will I need? Give me a short list.” Press the arrow (2).
+      In the same chat, in the box (1), write: “What tools will I need? Give me a short list.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 – a short request typed in the box, 2 – the round button with an arrow.'
@@ -80,7 +84,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      In the box (1), write: “What tools will I need? Give me a short list.” Press the arrow (2).
+      In the same chat, in the box (1), write: “What tools will I need? Give me a short list.” Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 – a short request typed in the box, 2 – the round button with an arrow.'

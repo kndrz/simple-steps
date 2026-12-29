@@ -9,7 +9,7 @@ check:
         right: true
         why: DI pataisys tekstą, ir skelbime liks tik tai, kas tiesa.
       - text: Skelbimą išmetu ir daugiau DI neklausiu.
-        why: Nereikia. Užtenka paprašyti DI pataisyti.
+        why: Išmesti nereikia – užtenka paprašyti DI pataisyti.
   - question: DI atsakė skelbimu. Ką darote prieš jį paskelbdami?
     image:
       src: media/shared/chatgpt/phone-answer.svg
@@ -19,9 +19,9 @@ check:
         why: DI gali pridėti to, ko nedarote.
       - text: Perskaitau ir patikrinu kiekvieną faktą.
         right: true
-        why: Taip pamatysite, jei DI ką nors pridėjo ar supainiojo.
+        why: Patikrinę pamatysite, ar DI ko nors nepridėjo ar nesupainiojo.
       - text: Ištrinu viską ir rašau iš naujo.
-        why: Nebūtina. Užtenka pataisyti tai, kas netikslu.
+        why: Trinti visko nebūtina – užtenka pataisyti tai, kas netikslu.
   - question: Ko nerašote DI?
     answers:
       - text: Kokias paslaugas teikiate.

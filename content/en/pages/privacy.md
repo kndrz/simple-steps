@@ -6,10 +6,10 @@ Last updated: {{legal.lastUpdated}}
 
 ## In short
 
-- You can use every lesson **without an account**. We don't need your name, age or phone number.
+- You can use every lesson **without an account**. We don't need your name, age or phone number. If you type a name, it stays on your device.
 - No ads, no tracking, no analytics tools, no embeds from other companies (such as video players or web fonts).
 {{#if features.progressSync}}- If you choose to save your progress across devices, we keep only your **email address, the tasks you did (you pressed "Continue") and the lessons you finished**. The steps you only opened stay on your device.
-{{else}}- Right now this website does not ask for your email address or any other personal data.
+{{else}}- Right now this website does not ask for your email address, and your progress is not sent to us.
 {{/if}}- You can see or delete your data at any time.
 
 ## Who is responsible for your data
@@ -37,7 +37,19 @@ Like every website, the server that sends you the pages, run by {{legal.hostingP
 
 ### 2. Progress on your device
 
-In your browser's local storage (*localStorage*), the website remembers the learners on this device (the name or picture you picked, for example "Mum") and, for each of them, which lesson steps were seen, which were done (with "Continue"), and when a lesson was finished{{#if features.lookBack}}, and how many times its questions were opened for a quick look back (at most three) and when the last time was{{else}}, and, if this website offered a quick look back before, how many times a lesson's questions were opened for it and when the last time was{{/if}}. It also remembers that you closed the card "Keep this lesson open, then come back here." with "Got it", and, for each learner, which phone and which computer they use (the one they chose when a lesson asked "Which device do you have?", or the one whose steps they already followed), so the next lessons don't ask again. While the page is open, it also notes that "Who is learning?" was already answered, whose progress this tab shows and which step to go back to if you left it for another lesson (*sessionStorage*, gone when you close the tab). This data **stays on your device and is never sent to us**. Anyone who uses the same device and browser can see it.
+You don't have to give a name. If you type one, it stays in this device's browser. Your progress is kept there too. You can delete it on the "My progress" page, and the name on the "Who is learning?" page.
+
+This data **stays on your device and is never sent to us**. Anyone who uses the same device and browser can see it.
+
+In detail, the website keeps this in your browser's local storage (*localStorage*):
+
+- the name or picture you picked for each learner on this device (for example "Mum");
+- which lesson steps each of them has seen, which they did (with "Continue") and when they finished a lesson;
+- {{#if features.lookBack}}how many times a lesson's questions were opened for a quick look back (at most three) and when the last time was{{else}}if this website offered a quick look back before, how many times a lesson's questions were opened for it and when the last time was{{/if}};
+- which phone and which computer each of them uses: the one they chose when a lesson asked "Which device do you have?", or the one whose steps they already followed. That way the next lessons don't ask again;
+- that you closed the card "Keep this lesson open, then come back here." with "Got it".
+
+While the page is open, the website also notes that "Who is learning?" was already answered, whose progress this tab shows and which step to go back to if you left it for another lesson. This is kept in the browser's session storage (*sessionStorage*) and is gone when you close the tab.
 
 - **Why:** so you can continue where you stopped. You ask for this by using the lessons.
 - **How to delete it:** on the "My progress" page, or clear this website's data in your browser settings.

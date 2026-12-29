@@ -17,15 +17,15 @@ check:
         right: true
         why: DI kartais suklysta. Naujoje kopijoje jis mato, kas ekrane yra iš tikrųjų.
       - text: Spaudžiu kitus mygtukus iš eilės, kol kuris nors tiks.
-        why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra.
+        why: Spaudydami iš eilės galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra.
       - text: Ieškau toliau. Jei DI taip parašė, mygtukas tikrai yra.
         why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir parodykite ekraną.
   - question: Ekrane – jūsų kortelės numeris ir užrašas „Mokėjimas nepavyko“. Ką darote?
     answers:
       - text: Parašau tik tą užrašą, be numerio.
         right: true
-        why: DI užtenka paties užrašo. Kortelės numerio jam nereikia.
+        why: Užtenka paties užrašo. Kortelės numerio DI nereikia.
       - text: Siunčiu viso ekrano kopiją, kaip visada.
         why: Kortelės numerio niekam siųsti nereikia. Perrašykite tik užrašą.
       - text: Nieko neklausiu. Čia DI nepadės.
-        why: Padės. Parašykite užrašą ir paklauskite, ką daryti toliau.
+        why: DI padės ir be kopijos. Parašykite užrašą ir paklauskite, ką daryti toliau.

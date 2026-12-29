@@ -3,13 +3,18 @@
 # Why this lesson: a big job feels overwhelming until it's broken up; AI suggests a plan in a minute, and the learner
 # fixes what AI can't know (their time, family, pets). Lessons 224 (a day trip) and 255 (a summary) are the model.
 # The examples are made up: a big birthday at home and a move within the same town (no names or addresses).
+# Facts checked 2026-12-28: ChatGPT without an account, see the header of lesson 05 (asked live 2026-12-23, signed out);
+#   the first sign under an answer copies it (two sheets), see the header of lesson 07 (read live 2026-12-24);
+#   text chats on a free account are unlimited since 2026-08: https://engadget.com/2234173/chatgpt-free-features-2026
+# 2026-12-28, after walking the lesson in order: step 1 no longer repeats the label of the example; step 3 has a
+#   shorter sentence to type; the tips say how to copy the answer.
 id: 269-ai-plan
 status: published
 unverified: "nobody has sent this request to ChatGPT yet: not seen on a real screen how AI lays out the jobs"
 order: 538
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "dec2a03c44d5", practice: "3d2397debda7"}
+translatedFrom: {lang: lt, source: "42ddeb23f0a1", practice: "b2d0f321d29f"}
 title: A big job ahead? AI will plan it week by week
 summary: Moving house, a renovation or a party? AI lays out the jobs week by week, and you add what only you know.
 minutes: 5
@@ -29,7 +34,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See it: a party in 3 weeks'
     kind: read
-    text: We made up this chat, and AI may answer differently. AI broke one big job into a few small ones for each week.
+    text: AI broke one big job into small ones, a few for each week.
     example:
       app: An example we made up
       turns:
@@ -69,7 +74,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Tell AI what it doesn't know. For example, write “I have a cat and work late in the last week” in the box (1). Press the arrow (2).
+      Tell AI what it doesn't know. For example, write “I have a cat and I work evenings” in the box (1). Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -78,7 +83,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Tell AI what it doesn't know. For example, write “I have a cat and work late in the last week” in the box (1). Press the arrow (2).
+      Tell AI what it doesn't know. For example, write “I have a cat and I work evenings” in the box (1). Press the arrow (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1 is a short answer typed in the box, 2 the round button with the arrow.'
@@ -94,7 +99,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them the line you wrote, ringed.'
-    tip: Want the plan to hand? Hold your finger on the answer, copy it and paste it into your notes.
+    tip: Want the plan on your phone? Under the answer, press the two sheets, then paste the plan into your notes.
   - title: Now your own job
     kind: do
     only: [windows, mac, chromebook]
@@ -106,7 +111,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them the line you wrote, ringed.'
-    tip: You can copy the plan into a document or an email to your family.
+    tip: Under the answer, press the two sheets, and the plan is copied. Paste it into a document or an email to your family.
 ---
 AI doesn't know your prices, your deadlines or who will help you. Read the plan and adjust it to suit you.
 

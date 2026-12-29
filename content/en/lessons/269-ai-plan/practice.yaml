@@ -9,7 +9,7 @@ check:
         right: true
         why: AI will move that job to the last week.
       - text: I throw out the plan and do without it.
-        why: No need; just ask it to fix one job.
+        why: The other jobs in the plan are fine. Just ask it to fix one.
   - question: The plan has ten jobs for every week. What do you write to AI?
     answers:
       - text: “Wrong.”

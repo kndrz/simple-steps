@@ -1,24 +1,24 @@
 # "Check yourself" for lesson 345 (docs/LESSONS.md): each question gives a new example.
 # Translating: translate the words, keep the order of the answers and right:.
 check:
-  - question: Your brother's number is saved as 0600 00000, and your country code is +000. How do you save it now?
-    answers:
-      - text: +000 0600 00000
-        why: Delete the first 0.
-      - text: +000 600 00000
-        right: true
-        why: The country code instead of the first 0.
-      - text: 00 0600 00000
-        why: Start with + and the country code.
-  - question: Your son lives in the UK, and his number is 07700 900123. How do you save it?
+  - question: Your brother's UK number is saved as 07700 900123. How do you save it with the country code?
     answers:
       - text: +44 07700 900123
         why: Delete the first 0.
-      - text: +000 7700 900123
-        why: That's your own country's code; the UK's is +44.
       - text: +44 7700 900123
         right: true
-        why: The country code, and no first 0.
+        why: The country code instead of the first 0.
+      - text: 44 7700 900123
+        why: Start with +. That's what makes it work from any country.
+  - question: Your son moved to another country and has a new number there. How do you save it?
+    answers:
+      - text: With + and your own country's code, as for family at home
+        why: That code is for numbers of your country. His number is from his new one.
+      - text: Exactly as he wrote it, with the first 0
+        why: Without + and the code, it may not work from your phone.
+      - text: With + and his new country's code, without the first 0
+        right: true
+        why: The code of the country the number belongs to.
   - question: You're on holiday abroad and calling your mum at home. How should her number start?
     answers:
       - text: With + and your country's code

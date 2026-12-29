@@ -70,7 +70,7 @@ steps:
     text: Spustelėkite paveikslėlį dešiniuoju pelės mygtuku (1). Meniu pasirinkite **Išsaugoti vaizdą kaip** (2), o atsidariusiame lange – **Įrašyti** („Chromebook“ – **Išsaugoti**).
     image:
       src: media/shared/savepic/computer.svg
-      alt: 'Interneto puslapis kompiuteryje su torto nuotrauka. 1 – pelės rodyklė ant nuotraukos, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
+      alt: 'Interneto puslapis kompiuteryje su torto nuotrauka. 1 – pelės žymeklis ant nuotraukos, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Išsaugoti vaizdą kaip]
       unmarked: {Įrašyti: later, Išsaugoti: later}
     tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Paveikslėlį rasite aplanke „Atsisiuntimai“.
@@ -80,7 +80,7 @@ steps:
     text: Laikydami nuspaustą klavišą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
     image:
       src: media/shared/savepic/mac.svg
-      alt: 'Interneto puslapis „Mac“ kompiuteryje su torto nuotrauka. 1 – klavišas su kampeliu, 2 – pelės rodyklė ant nuotraukos, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
+      alt: 'Interneto puslapis „Mac“ kompiuteryje su torto nuotrauka. 1 – klavišas su kampeliu, 2 – pelės žymeklis ant nuotraukos, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Save Image As]
       unmarked: {Save: later}
     tip: Paveikslėlį rasite aplanke „Downloads“ (atsisiuntimai).

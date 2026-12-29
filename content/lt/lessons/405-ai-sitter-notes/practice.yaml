@@ -8,7 +8,7 @@ check:
         right: true
         why: Atmintinėje turi būti parašyta, kiek kartų katė ėda iš tikrųjų.
       - text: Ištrinu visą atmintinę.
-        why: Nereikia. Užtenka pataisyti vieną eilutę.
+        why: Užtenka pataisyti vieną eilutę.
   - question: Ko geriau DI nerašyti?
     answers:
       - text: Kada šerti katę.

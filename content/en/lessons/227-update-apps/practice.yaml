@@ -30,4 +30,4 @@ check:
         why: No need. They are already up to date.
       - text: Every app is already up to date.
         right: true
-        why: Yes. When updates come, the key shows up again.
+        why: When updates come, the key shows up again.

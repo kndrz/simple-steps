@@ -25,12 +25,12 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Paaiškink paprastai šį sakinį ir visas jo santrumpas:“, o po prašymu įklijuokite visą sakinį.'
   - Iš sakinio DI supras, kuri reikšmė tinka būtent čia.
-  - Vardus, asmens kodus ir sąskaitų numerius prieš tai ištrinkite.
+  - Prieš siųsdami ištrinkite vardus, asmens kodus ir sąskaitų numerius.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: santrumpa sakinyje'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Gavęs visą sakinį, DI paaiškino ne tik santrumpą, bet ir ką visas sakinys reiškia jums.
+    text: Gavęs visą sakinį, DI paaiškino ne tik santrumpą, bet ir ką visas sakinys reiškia jums.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -88,7 +88,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Prieš įklijuodami ištrinkite vardus, asmens kodus ir sąskaitų numerius.
+      Įklijavę, bet dar nesiuntę, ištrinkite vardus, asmens kodus ir sąskaitų numerius.
     there: Ten įklijuokite prašymą, po juo – visą savo sakinį, ir paspauskite rodyklę.
     prompt: 'Paaiškink paprastai šį sakinį ir visas jo santrumpas:'
     image:
@@ -101,7 +101,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Prieš įklijuodami ištrinkite vardus, asmens kodus ir sąskaitų numerius.
+      Įklijavę, bet dar nesiuntę, ištrinkite vardus, asmens kodus ir sąskaitų numerius.
     there: Ten įklijuokite prašymą, po juo – visą savo sakinį, ir paspauskite Enter.
     prompt: 'Paaiškink paprastai šį sakinį ir visas jo santrumpas:'
     image:

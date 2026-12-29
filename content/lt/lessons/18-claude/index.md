@@ -17,6 +17,15 @@
 #   not press it), then "Continue with Google", "Continue with Apple", an email field and "Continue with
 #   email". What follows Continue with Google (the account chooser, the phone number, Verify code) was not
 #   seen: nobody signed up.
+# - Read again 2026-12-28 on Anthropic's help pages (claude.ai itself was not read live that day): "We require phone verification for all new users", a six-digit code by text
+#   message, "Verify code", the number cannot be changed once verified (articles/8287232, dated 2026-11-24);
+#   "Continue with Google", "Continue with Apple" (web and iPhone), "Continue with email" (a login link;
+#   articles/13189465); "only available to people over 18" (articles/15171100, dated 2026-11-20); the menus'
+#   languages are the same eleven, no Lithuanian (articles/10769299, dated 2026-10-23); the free plan's limit
+#   "will reset every five hours" (articles/8602283).
+# - 2026-12-28, walked as a newcomer: step 3 had "do not press links in the message" beside a sentence with
+#   no link in it; the line now stands in step 4's tip, where the learner pastes a real message. Step 2's tip
+#   says to choose the Google account and what "Verify code" means.
 # - Step 1's example: Claude needs an account, so the question was not asked in Claude. The answer shown is
 #   the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the same words, shortened, shown under
 #   „DI programėlė“, not under Claude's name. Not asked live in Claude: check it there once somebody can.
@@ -78,12 +87,12 @@ steps:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
-    tip: 'Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Neturite „Google“ paskyros? Įrašykite el. pašto adresą ir spauskite **Continue with email**.'
+    tip: 'Paspaudę **Continue with Google**, pasirinkite savo „Google“ paskyrą. **Verify code** reiškia „patvirtinti kodą“. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Neturite „Google“ paskyros? Įrašykite el. pašto adresą ir spauskite **Continue with email**.'
   - title: Paklauskite „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Paprašykite išversti. Nuorodų laiške nespauskite.
+      Paprašykite išversti tą patį tekstą.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:
@@ -98,7 +107,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Laiške yra nuoroda? Nespauskite jos, kol nežinote, kas laišką siuntė.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
 

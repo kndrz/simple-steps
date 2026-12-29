@@ -40,7 +40,7 @@
 # pages here. The amounts are made up: add your currency.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "7f6702e79ecd", practice: "0af959e4abb5"}
+translatedFrom: {lang: lt, source: "7f6702e79ecd", practice: "1d67d94ada33"}
 countryChecked: [title, summary, short 1, short 4, step 3 tip]
 order: 29
 group: services

@@ -3,7 +3,7 @@ check:
     answers:
       - text: I ask for its name and password, then pick it in the list.
         right: true
-        why: Yes. Your hosts know both, or they are on the internet box.
+        why: Your hosts know both, or they are on the internet box.
       - text: I choose any network without a lock sign.
         why: That may be a neighbour's or a shop's network. Ask which one is your friend's.
       - text: I type the password into the web browser.
@@ -25,4 +25,4 @@ check:
         why: No need. Everything is already set up.
       - text: Nothing. The phone connects by itself.
         right: true
-        why: Yes. The phone joins a network it knows by itself.
+        why: The phone joins a network it knows by itself.

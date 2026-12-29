@@ -5,7 +5,7 @@ check:
     answers:
       - text: Tiek laiko šiandien naudojotės telefonu.
         right: true
-        why: Taip, ir daugiausia jo užėmė vaizdo įrašai. Ką su tuo daryti, sprendžiate jūs.
+        why: Daugiausia jo užėmė vaizdo įrašai. Ką su tuo daryti, sprendžiate jūs.
       - text: Telefonas sugedęs ir skaičiuoja per daug.
         why: Nesugedęs. Jis skaičiuoja laiką, kai ekranas įjungtas ir naudojate programėles.
       - text: Telefonas nuo šiol pats ribos vaizdo įrašus.
@@ -14,7 +14,7 @@ check:
     answers:
       - text: Ne, tai kiek laiko naudojatės telefonu.
         right: true
-        why: Taip. Kada užgęsta ekranas – kitas nustatymas (91 pamoka).
+        why: Kada užgęsta ekranas – kitas nustatymas (91 pamoka).
       - text: Taip, tai tas pats.
         why: Ne tas pats. Ekrano laikas skaičiuoja, kiek naudojatės telefonu.
       - text: Ne, tai kiek laiko kraunasi akumuliatorius.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Pažiūriu, kurios programėlės užėmė daugiausia laiko.
         right: true
-        why: Taip. Sąrašas parodo, kur nuėjo laikas, o ką keisti – jūsų sprendimas.
+        why: Sąrašas parodo, kur nuėjo laikas, o ką keisti – jūsų sprendimas.
       - text: Ištrinu visas programėles.
         why: Nereikia. Pirmiausia pažiūrėkite, kurios programėlės užėmė daugiausia laiko.
       - text: Nieko – tas skaičius vis tiek netikras.

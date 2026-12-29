@@ -18,7 +18,7 @@ status: published
 order: 518
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "47922e1b131b", practice: "825c1e9ba0ce"}
+translatedFrom: {lang: lt, source: "47922e1b131b", practice: "0899b03ad374"}
 unverified: "The buttons come from Google's, Samsung's and Apple's help pages and from reviews, not from a real screen. Still to see: where Samsung's four dots and the iPhone's six dots sit on the newest systems"
 title: A group photo with you in it
 summary: The phone waits 10 seconds and takes the photo itself. Turn on the timer, stand the phone up, and you'll have time to join the others.

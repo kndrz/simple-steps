@@ -27,4 +27,4 @@ check:
         why: Don't reply. Don't pay, and report it to the police.
       - text: Stop paying and report it to the police.
         right: true
-        why: Yes. Tell the police about the money already paid too.
+        why: Tell the police about the money already paid too.

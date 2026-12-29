@@ -1,10 +1,11 @@
 /**
  * Addresses: the default language is the site root, other languages live under
- * their ISO code (/en/), and the old /<defaultLocale>/... addresses still lead to the right page.
+ * their ISO code (/en/), and the old /<defaultLocale>/... addresses, like those of a lesson folded
+ * into another, still lead to the right page.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, guide, guideUrl, lang, legacyPrefix, root, storedProgress, t } from './helpers';
+import { config, foldedLesson, guide, guideUrl, lang, legacyPrefix, root, storedProgress, t } from './helpers';
 
 const others: string[] = config.locales.filter((l: string) => l !== lang);
 
@@ -71,6 +72,23 @@ test('without JavaScript an old address still forwards (meta refresh)', async ({
   await page.goto(`${legacyPrefix}lessons/`);
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
   await context.close();
+});
+
+test('a lesson folded into another: its old addresses lead to the lesson that took its place', async ({ page }) => {
+  const folded = foldedLesson();
+  test.skip(!folded, 'no lesson replaces another');
+  const { id, old } = folded!;
+  for (const rest of ['', 'done/']) {
+    await page.goto(`lessons/${old}/${rest}`);
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/${id}/$`));
+  }
+  // Each language whose copy of the lesson replaces it too.
+  for (const other of others.filter((l) => existsSync(`content/${l}/lessons/${id}/index.md`))) {
+    if (!readFileSync(`content/${other}/lessons/${id}/index.md`, 'utf8').includes(old)) continue;
+    await page.goto(`${other}/lessons/${old}/`);
+    await expect(page).toHaveURL(new RegExp(`${root}${other}/lessons/${id}/$`));
+    await expect(page.locator('html')).toHaveAttribute('lang', other);
+  }
 });
 
 test('a wrong address says "not found" in the language of the address', async ({ page }) => {

@@ -6,6 +6,10 @@
 # Privatumas: tik automobilio duomenys, be pardavėjo vardo ir telefono numerio (patarimas ir klausimas). DI automobilio
 # nemato, todėl tekstas po žingsnių siunčia į servisą ir į 04 pamoką (sukčiai: nesiųsti pinigų iš anksto).
 # Pavyzdys sugalvotas: 2014 m., 210 000 km, dyzelinis, 4500 €. Šalia: 225 (palyginti pasiūlymus su DI).
+# Faktai, tikrinti 2026-12-28: pamoka nemini nė vieno registro, mokesčio ar istorijos tikrinimo svetainės – tikrinti
+#   nebuvo ko. „ChatGPT“ be paskyros – 05 pamokos antraštė (klausta gyvai 2026-12-23, neprisijungus).
+# 2026-12-28, perėjus pamoką iš eilės: prašoma parašyti ir markę (be jos DI klausimai bendri); 4 žingsnio tekste
+#   matyti, kad vardų ir numerių nereikia; santrauka nebesiūlo įklijuoti viso skelbimo (jame – pardavėjo telefonas).
 id: 313-ai-used-car
 status: published
 unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematyta, kokius klausimus DI pasiūlys"
@@ -13,7 +17,7 @@ order: 582
 group: life
 reviewed: 2026-12-27
 title: Perkate naudotą automobilį? DI sudarys klausimus pardavėjui
-summary: Nežinote, ko klausti pardavėjo ir į ką žiūrėti apžiūrint? Įklijuokite skelbimo duomenis – DI pasiūlys, ko paklausti ir ką patikrinti.
+summary: Nežinote, ko klausti pardavėjo ir į ką žiūrėti apžiūrint? Parašykite automobilio duomenis iš skelbimo – DI pasiūlys, ko paklausti ir ką patikrinti.
 minutes: 5
 recipe: how-to
 level: confident
@@ -24,13 +28,13 @@ skills: {ai-used-car: Pasiruošti naudoto automobilio pirkimui padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite metus, ridą, kurą ir kainą iš skelbimo ir paklauskite: „Ko klausti pardavėjo ir ką patikrinti apžiūrint?“'
+  - 'Parašykite markę, metus, ridą, kurą ir kainą iš skelbimo ir paklauskite: „Ko klausti pardavėjo ir ką patikrinti apžiūrint?“'
   - DI automobilio nemato. Prieš pirkdami nuvežkite jį į servisą patikrinti.
 open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: klausimai pardavėjui'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. Jis pasiūlo, ko paklausti telefonu, dar prieš važiuojant apžiūrėti.
+    text: DI pasiūlo, ko paklausti telefonu dar prieš važiuojant apžiūrėti.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
@@ -88,26 +92,26 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite automobilio duomenis iš skelbimo: metus, ridą, kurą ir kainą.
+      Po prašymu parašykite markę, metus, ridą, kurą ir kainą. Vardų ir numerių nereikia.
     there: Ten įklijuokite prašymą, po juo parašykite duomenis ir paspauskite rodyklę.
     prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais, be įžangos. Duomenys iš skelbimo:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Pardavėjo vardo ir telefono numerio rašyti nereikia – užtenka automobilio duomenų.
+    tip: Pardavėjo vardo, telefono ir automobilio valstybinio numerio DI nereikia – užtenka duomenų iš skelbimo.
   - title: Dabar – jūsų automobilis
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Po prašymu parašykite automobilio duomenis iš skelbimo: metus, ridą, kurą ir kainą.
+      Po prašymu parašykite markę, metus, ridą, kurą ir kainą. Vardų ir numerių nereikia.
     there: Ten įklijuokite prašymą, po juo parašykite duomenis ir paspauskite Enter.
     prompt: 'Perku naudotą automobilį. Kokius klausimus užduoti pardavėjui telefonu ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais, be įžangos. Duomenys iš skelbimo:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Pardavėjo vardo ir telefono numerio rašyti nereikia – užtenka automobilio duomenų.
+    tip: Pardavėjo vardo, telefono ir automobilio valstybinio numerio DI nereikia – užtenka duomenų iš skelbimo.
 ---
 DI automobilio nemato ir nežino, ar pardavėjas sako tiesą. Prieš pirkdami nuvežkite automobilį į servisą – meistras pastebės tai, ko nepastebėsite jūs.
 
-Pinigų iš anksto nesiųskite, kol nepamatėte automobilio. Kaip atpažinti sukčius, rodo pamoka [„Sukčiai: kaip juos atpažinti“](lesson:04-scams). Renkatės iš kelių automobilių? Padės pamoka [„Palyginkite du pasiūlymus su DI“](lesson:225-compare-offers-ai).
+Kol automobilio nematėte, pinigų nesiųskite. Kaip atpažinti sukčius, rodo pamoka [„Sukčiai: kaip juos atpažinti“](lesson:04-scams). Renkatės iš kelių automobilių? Padės pamoka [„Palyginkite du pasiūlymus su DI“](lesson:225-compare-offers-ai).

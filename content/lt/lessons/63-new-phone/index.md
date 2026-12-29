@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite „Iš „Android““, o senajame atidarykite programėlę „Perkėlimas į „iOS““.'
+    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite **Iš „Android“**, o senajame atidarykite programėlę **Perkėlimas į „iOS“**.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]

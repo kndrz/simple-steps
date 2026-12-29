@@ -15,7 +15,7 @@ check:
       - text: Believe it; AI works things out fast.
         why: Fast, but not always right. Check on the calculator.
       - text: Buy even more, just in case.
-        why: No need to guess. The calculator gives the exact number.
+        why: Why guess? The calculator gives the exact number.
       - text: 'Check on the calculator: 2 × 2.5 = 5.'
         right: true
         why: You need 5 eggs, not 7. Trust the calculator.

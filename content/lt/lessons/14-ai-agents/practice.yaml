@@ -4,7 +4,7 @@ check:
   - question: Norite išbandyti DI agentą. Kokią užduotį jam duotumėte pirmiausia?
     image:
       src: media/shared/ai-basics/agent-acts.svg
-      alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
+      alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame pelės žymeklis su maža žvaigždute pats spaudžia mygtuką.'
     answers:
       - text: Palyginti gręžtuvo kainą trijose parduotuvėse ir nieko nepirkti.
         right: true
@@ -30,12 +30,12 @@ check:
   - question: Agentas atidarė puslapį, kurio neprašėte atidaryti. Ką darysite?
     image:
       src: media/shared/ai-basics/agent-trick.svg
-      alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
+      alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento pelės žymeklį. Šalia – įspėjamasis trikampis.
     answers:
       - text: Spaudžiu sustabdymo mygtuką su kvadratu, tada tikrinu, ką agentas padarė.
         right: true
         why: Kas jau padaryta, liks. Todėl pirma sustabdykite, tada žiūrėkite.
       - text: Leidžiu baigti. Jis žino, ką daro.
-        why: Tinklalapis gali agentą apgauti. Jei kas nors atrodo keistai, sustabdykite jį.
+        why: Tinklalapis gali agentą apgauti. Jei kas nors atrodo keistai, sustabdykite agentą.
       - text: Leidžiu baigti, o paskui atšaukiu, ką jis padarė.
         why: Pirkinį ar išsiųstą formą atšaukti gali būti nelengva. Paspauskite kvadratą dabar.

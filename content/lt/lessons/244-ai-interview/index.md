@@ -38,7 +38,7 @@ open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: pokalbis dėl darbo'
     kind: read
-    text: Šį pokalbį sugalvojome mes, DI gali atsakyti kitaip. DI klausia kaip darbdavys, o po atsakymo pasako, ką pridėti.
+    text: DI klausia kaip darbdavys, o po atsakymo pasako, ką pridėti.
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:

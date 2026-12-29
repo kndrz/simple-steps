@@ -19,16 +19,16 @@ check:
       - text: Pasirašau.
         why: DI gali praleisti svarbią eilutę. Dėl tokios sutarties pirma pasitarkite su teisininku.
       - text: Paprašau DI patikrinti dar kartą ir pasirašau.
-        why: Antras patikrinimas – vis tiek DI. Dėl paskolos ar būsto pirma pasitarkite su teisininku.
+        why: Antrą kartą tikrina tas pats DI. Dėl paskolos ar būsto pirma pasitarkite su teisininku.
       - text: Vis tiek parodau sutartį teisininkui.
         right: true
-        why: Dėl paskolos ar būsto DI teisininko neatstoja, tik padeda paruošti jam klausimus.
+        why: Paskolos ar būsto sutarčiai reikia teisininko. DI jo neatstoja, tik padeda paruošti jam klausimus.
   - question: DI paaiškino punktą, bet jūs vis tiek nesuprantate. Ką darote?
     answers:
-      - text: Paprašau paaiškinti paprasčiau, su pavyzdžiu.
+      - text: Paprašau paaiškinti paprasčiau ir pateikti pavyzdį.
         right: true
         why: DI paaiškins kitaip tiek kartų, kiek reikia. Pavyzdys su skaičiais dažnai padeda geriausiai.
       - text: Pasirašau, nes DI juk viską paaiškino.
         why: Pasirašote jūs, ne DI. Pasirašykite tik tai, ką supratote.
       - text: Daugiau nebeklausiu – DI kalba per sudėtingai.
-        why: Parašykite „paprasčiau“ arba „su pavyzdžiu“, ir DI pritaikys atsakymą jums.
+        why: Parašykite „paprasčiau“ arba „pateik pavyzdį“, ir DI pritaikys atsakymą jums.

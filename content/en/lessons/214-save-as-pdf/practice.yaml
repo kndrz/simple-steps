@@ -7,7 +7,7 @@ check:
         why: It opens, but it may be refused at the door. Do what the ticket says.
       - text: I open the ticket in the app.
         right: true
-        why: Yes. The ticket says where to show it. Check it at home, ahead of time.
+        why: The ticket says where to show it. Check it at home, ahead of time.
       - text: I print the PDF file I saved.
         why: Paper is the same copy, and the ticket asks for the app.
   - question: You saved a train ticket and opened the file. The place for the code is empty. What do you do?
@@ -21,12 +21,12 @@ check:
         why: That makes the file easier to find, but it won't bring the code back.
       - text: I open the ticket on the website and save it again.
         right: true
-        why: Yes. Wait until the code shows first, then check the file. Still no code? Ask the seller.
+        why: Wait until the code shows first, then check the file. Still no code? Ask the seller.
   - question: Tomorrow, at a cottage with no signal, you will bake a cake from a recipe on a website. What do you do today?
     answers:
       - text: I save the recipe as a PDF.
         right: true
-        why: Yes. The file is on your phone, so you won't need a signal.
+        why: The file is on your phone, so you won't need a signal.
       - text: I bookmark the website with a star.
         why: A bookmark only remembers the address. Without a signal the website may not open.
       - text: I send myself a link to the website.

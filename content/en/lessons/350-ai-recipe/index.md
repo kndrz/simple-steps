@@ -9,13 +9,20 @@
 # multiplier is 2.5: 625 g, 5 eggs, 1.25 l, 2.5 tablespoons. Worked out by hand.
 # Nobody has sent the request to ChatGPT: see unverified.
 # Next door: 239 (the fridge), 261 (tiles, then check), 274 (a week's meals), 159 (calculator).
+# Facts checked 2026-12-28: ChatGPT without an account, OpenAI's help page "The ChatGPT home page" (article
+#   9125172): it works in Europe, but "some users may be asked to log in or sign up before sending a message", so
+#   "you usually don't need an account" and the tip "It asks you to sign in?" stay.
+# 2026-12-28, a beginner's walk: the calculator step says to open it and its tip says how to find it (in lesson
+#   159's words): the learner may not have done that lesson yet.
+#   The step with the learner's own recipe: a short recipe is easiest to type; who copies it from a website pastes
+#   the request first (or the Copy key would replace the copied recipe).
 id: 350-ai-recipe
 status: published
 unverified: "Nobody has sent this request to ChatGPT: it hasn't been seen on a real screen whether AI shows the multiplier and the amounts in grams"
 order: 619
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "c409cbdc18b0", practice: "afc77ea1e6c8"}
+translatedFrom: {lang: lt, source: "95f2c124fb07", practice: "afc77ea1e6c8"}
 title: Cooking for more people? AI recalculates the recipe, and you check it
 summary: A recipe for four, and ten guests are coming? AI recalculates every amount in seconds. You check one amount on the calculator.
 minutes: 4
@@ -28,7 +35,7 @@ skills: {ai-recipe: "Recalculate a recipe with AI's help, then check it"}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open chatgpt.com** below. You usually don't need an account.
-  - 'Paste the recipe and ask: “Recalculate this recipe for 10 people. Show what you multiplied by.”'
+  - 'Type or paste the recipe and ask: “Recalculate this recipe for 10 people. Show what you multiplied by.”'
   - Check one amount on the calculator.
 open: https://chatgpt.com
 steps:
@@ -73,35 +80,35 @@ steps:
     kind: do
     away: true
     onPhone: true
-    text: On the calculator, press 250 × 2.5 = (1). It should be 625 (2); that's how many grams of flour ten people need. Did AI write the same?
+    text: Open the calculator and press 250 × 2.5 = (1). It should be 625 (2); that's how many grams of flour ten people need. Did AI write the same?
     image:
       src: media/shared/materials/calc.svg
       alt: 'A phone calculator. At the top, a grey line of the sum typed in. 2 – under it, the answer is ringed. 1 – at the bottom right, the equals key is ringed.'
-    tip: 'AI gave a different number? In the same chat, write: “Check again; my calculator shows 625.” Trust the calculator.'
+    tip: 'Can''t find the calculator? On the Home screen, swipe down (iPhone) or up (Android) and type “Calculator”. AI gave a different number? In the same chat, write: “Check again; my calculator shows 625.” Trust the calculator.'
   - title: Now your own recipe
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find your own recipe. You can copy it from a website, or type it up from paper.
+      Find your own recipe. A short recipe is easiest to type.
     there: There, paste the request, then the recipe and how many people under it; press the arrow.
     prompt: 'Recalculate this recipe for a different number of people. Show what you multiplied by, and write the amounts in grams, litres and pieces. The recipe and the number of people:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: 'The recipe uses cups? Ask: “Turn the cups into grams.”'
+    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson “Copy and paste” shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
   - title: Now your own recipe
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find your own recipe. You can copy it from a website, or type it up from paper.
+      Find your own recipe. A short recipe is easiest to type.
     there: There, paste the request, then the recipe and how many people under it; press Enter.
     prompt: 'Recalculate this recipe for a different number of people. Show what you multiplied by, and write the amounts in grams, litres and pieces. The recipe and the number of people:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: 'The recipe uses cups? Ask: “Turn the cups into grams.”'
+    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson “Copy and paste” shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
 ---
 When you cook a bigger amount, baking or boiling may take longer; check whether it's done. Add spices a little at a time and taste.
 

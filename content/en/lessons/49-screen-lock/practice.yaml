@@ -13,14 +13,14 @@ check:
         why: Neighbours and friends know them. Choose digits with no public link to you.
       - text: Six random digits.
         right: true
-        why: Yes. Write them on a slip of paper and keep it at home. Easy for you, hard for others.
+        why: Write them on a slip of paper and keep it at home. Easy for you, hard for others.
   - question: Where is the best place to keep the code you wrote down?
     answers:
       - text: On a slip of paper in the phone case.
         why: If you lose the phone, the code goes with it.
       - text: At home, somewhere safe.
         right: true
-        why: Yes. You find it if you forget, and whoever finds the phone does not.
+        why: You find it if you forget, and whoever finds the phone does not.
       - text: In a message to yourself on the same phone.
         why: You can't read it on a locked phone once you forget the code.
   - question: A friend asks for your phone's code “to look at the photos”. What do you do?
@@ -29,6 +29,6 @@ check:
         why: The code is like a house key. Better to unlock the phone yourself and show them.
       - text: I unlock the phone myself and show the photos.
         right: true
-        why: Yes. They see the photos, and the code stays yours.
+        why: They see the photos, and the code stays yours.
       - text: I turn the code off so I don't have to tell it.
         why: Then the phone is left unprotected. Unlock it yourself.

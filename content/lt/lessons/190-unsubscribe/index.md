@@ -55,10 +55,10 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite „Gmail“ naršyklėje ir parduotuvės laišką. Šalia siuntėjo vardo spustelėkite **Atšaukti prenumeratą** (1). Lange spustelėkite **Atšaukti prenumeratą** (2) dar kartą.
+    text: Naršyklėje atidarykite „Gmail“ paštą ir parduotuvės laišką. Šalia siuntėjo vardo spustelėkite **Atšaukti prenumeratą** (1). Lange spustelėkite **Atšaukti prenumeratą** (2) dar kartą.
     image:
       src: media/shared/unsubscribe/unsub-computer.svg
       alt: 'Pašto langas su atidarytu laišku. 1 – šalia siuntėjo vardo apibrėžtas mėlynas pabrauktas žodis. 2 – lange virš laiško apibrėžtas mėlynas mygtukas dešinėje.'
       marked: [Atšaukti prenumeratą]
 ---
-Atsisakius laiškų, jie gali ateiti dar kelias dienas – siuntėjui reikia laiko. Jei vis tiek ateina, „Gmail“ juos perkels į aplanką „Šlamštas“. Mygtukas tinka tik siuntėjams, kuriuos pažįstate: parduotuvei, kurioje pirkote, ar naujienlaiškiui, kurį kažkada užsisakėte. Nepažįstamo siuntėjo laiške nieko nespauskite, net „atsisakyti“: sukčiai taip sužino, kad adresas tikras (4 pamoka). Lange parašyta „Eiti į svetainę“? Tada laiškų atsisakykite parduotuvės puslapyje; slaptažodžio ar kortelės tam nereikia. Kompiuteryje kairėje po „Daugiau“ gali būti eilutė „Tvarkyti prenumeratas“ – ten matyti visi siuntėjai vienoje vietoje.
+Atsisakius laiškų, jie gali ateiti dar kelias dienas – siuntėjui reikia laiko. Jei vis tiek ateina, „Gmail“ juos perkels į aplanką „Šlamštas“. Mygtukas tinka tik siuntėjams, kuriuos pažįstate: parduotuvei, kurioje pirkote, ar naujienlaiškiui, kurį kažkada užsisakėte. Nepažįstamo siuntėjo laiške nieko nespauskite, net „atsisakyti“: sukčiai taip sužino, kad adresas tikras (4 pamoka). Lange parašyta „Eiti į svetainę“? Tada laiškų atsisakykite parduotuvės puslapyje; slaptažodžio ar kortelės tam nereikia. Kompiuteryje kairėje po eilute „Daugiau“ gali būti eilutė „Tvarkyti prenumeratas“ – ten matyti visi siuntėjai vienoje vietoje.

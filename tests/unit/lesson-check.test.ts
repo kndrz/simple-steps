@@ -34,6 +34,7 @@ import {
   sameKey,
   unlabeledControls,
   unverifiedAllowed,
+  verdictEcho,
   wordCount,
   type CheckContext,
   type LessonInput,
@@ -986,6 +987,41 @@ describe('lesson checks', () => {
     ).filter((i) => i.rule === 'glossary');
     expect(errors).toMatchObject([{ level: 'error', where: 'step 1 › tip' }]);
     expect(errors[0]?.message).toMatch(/write "press"/);
+  });
+
+  it('practice: a why that only repeats the verdict in front of it (meta.rightWords, meta.wrongWords) is an error', () => {
+    const words = hintWordsOf({ rightWords: 'right, yes', wrongWords: 'no' });
+    expect(words.verdict).toEqual({ right: ['right', 'yes'], wrong: ['no'] });
+    // The word, then a full stop, a comma or an exclamation mark; any case.
+    expect(verdictEcho('Right. The code is on the card.', words.verdict?.right)).toBe('Right');
+    expect(verdictEcho('Yes, and it stays there.', words.verdict?.right)).toBe('Yes');
+    expect(verdictEcho('NO! Never.', words.verdict?.wrong)).toBe('NO');
+    // A why that starts with its reason, a longer word or a word without a stop is fine.
+    expect(verdictEcho('Nobody sees it.', words.verdict?.wrong)).toBeUndefined();
+    expect(verdictEcho('No need. It works without.', words.verdict?.wrong)).toBeUndefined();
+    expect(verdictEcho('Right after the call, it rings.', words.verdict?.right)).toBeUndefined();
+    // An empty list (a new language) keeps the rule silent.
+    expect(verdictEcho('No. It goes.', hintWordsOf({}).verdict?.wrong)).toBeUndefined();
+    const practice = practiceSchema.parse({
+      check: [
+        {
+          question: 'You picked the photo. What do you press?',
+          answers: [
+            { text: 'Send.', right: true, why: 'Right. It sends the photo.' },
+            { text: 'Back.', why: 'No. It goes back.' },
+            { text: 'Close.', why: 'Right after that, the photo is gone.' },
+          ],
+        },
+        quiz.check?.[1],
+      ],
+    });
+    const errors = checkLessonOf({ lang: 'en', folder: '01-x', lesson: lesson({}), body: '', practice }, { ...ctx, hintWords: () => words })
+      .filter((i) => i.rule === 'practice' && i.level === 'error')
+      .map((i) => `${i.where}: ${i.message.slice(0, 40)}`);
+    expect(errors).toEqual([
+      'practice › check › question 1 › answer 1: the why starts with "Right", but the pag',
+      'practice › check › question 1 › answer 2: the why starts with "No", but the page a',
+    ]);
   });
 
   it('away: none, a step done on paper or by hand; a drawing that shows no screen asks for it', () => {

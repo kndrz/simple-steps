@@ -41,27 +41,33 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ paskyrą. Nustatymuose paspauskite „Google“, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. Nustatymuose paspauskite **Google**, tada **Tvarkyti „Google“ paskyrą**. Paspauskite **Sauga ir prisijungimas** (1).
     image:
       src: media/shared/twostep/twostep-open.svg
       alt: 'Telefonas su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
+      marked: [Sauga ir prisijungimas]
+      unmarked: {Google: earlier, Tvarkyti „Google“ paskyrą: earlier}
     tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
   - title: Atidarykite saugos nustatymus
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite „Google“ paskyrą. „Gmail“ programėlėje paspauskite savo nuotrauką, tada „Tvarkyti „Google“ paskyrą“. Paspauskite „Sauga ir prisijungimas“ (1).
+    text: Atidarykite „Google“ paskyrą. „Gmail“ programėlėje paspauskite savo nuotrauką, tada **Tvarkyti „Google“ paskyrą**. Paspauskite **Sauga ir prisijungimas** (1).
     image:
       src: media/shared/twostep/twostep-open-iphone.svg
       alt: '„iPhone“ su paskyros puslapiu. 1 – apibrėžta eilutė su skydo ženklu.'
+      marked: [Sauga ir prisijungimas]
+      unmarked: {Tvarkyti „Google“ paskyrą: earlier}
     tip: Kompiuteryje ar telefono naršyklėje paskyra atsidaro adresu myaccount.google.com. Eilutės nematote? Viršutinę juostą perbraukite į kairę.
   - title: Įjunkite patvirtinimą dviem veiksmais
     kind: do
     away: true
-    text: Skiltyje „Kaip prisijungiate prie „Google““ paspauskite „Patvirtinimas dviem veiksmais“ (1). Paspauskite „Įjungti“ (2) ir darykite, ką nurodo ekranas. Įjungę ten pat paspauskite „Atsarginiai kodai“ ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
+    text: Skiltyje apie prisijungimą prie „Google“ paspauskite **Patvirtinimas dviem veiksmais** (1). Paspauskite **Įjungti** (2) ir vykdykite nurodymus ekrane. Įjungę ten pat paspauskite **Atsarginiai kodai** ir užsirašykite juos. Laikykite namie – jų reikės, jei pamesite telefoną.
     image:
       src: media/shared/twostep/twostep-on.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su telefono ženklu. 2 – kitame puslapyje apačioje apibrėžtas mėlynas mygtukas.'
+      marked: [Patvirtinimas dviem veiksmais, Įjungti]
+      unmarked: {Atsarginiai kodai: later}
     tip: Kodus gausite paspaudę „Gauti atsarginių kodų“. Galima juos ir atsispausdinti. Be kodų ir be telefono prie pašto galite nebeprisijungti.
   - title: Patvirtinkite, kad tai jūs
     kind: do

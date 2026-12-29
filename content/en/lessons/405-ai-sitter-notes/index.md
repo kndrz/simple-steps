@@ -13,7 +13,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 674
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "df1c89398f29", practice: "f9130b2b9e1a"}
+translatedFrom: {lang: lt, source: "b76cb2e690a5", practice: "bfe0a76403ce"}
 title: A neighbour feeds the cat and waters the plants? AI writes the notes
 summary: Tell AI what needs doing, and when, while you're away. It puts it all into clear notes. Give the door code in person.
 minutes: 3
@@ -33,7 +33,7 @@ open: https://chatgpt.com
 steps:
   - title: 'See: the cat and the plants'
     kind: read
-    text: We made up this chat; the AI may answer differently. Nobody asked for walks; the AI added them itself. Delete lines like that.
+    text: Nobody asked for walks; the AI added them itself. Delete lines like that.
     example:
       app: An example we made up
       turns:
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A chat in short lines. Enlarged on the right: 1, a short request typed in the box; 2, the round button with an arrow.'
-    tip: Send the notes to your neighbour in a message.
+    tip: AI remembers the chat, so you don't need to repeat the notes.
   - title: Ask it to add something
     kind: do
     only: [windows, mac, chromebook]
@@ -90,31 +90,31 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. A chat in short lines. 1: a short request typed in the box; 2: the round button with an arrow.'
-    tip: Copy the notes into a document and print them.
+    tip: AI remembers the chat, so you don't need to repeat the notes.
   - title: Now your notes
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write what needs doing, and when, while you're away.
+      Don't give AI the door code. You'll tell it to your neighbour yourself.
     there: There, paste the request, write what needs doing under it and press the arrow.
     prompt: 'Write clear notes for the person who''ll look after my home while I''m away. What needs doing, and when:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box enlarged on the right: the grey lines of the request at the top, and the text you wrote under them, outlined.'
-    tip: Check the times and the amounts. Don't give the AI the door code; tell it to the person yourself.
+    tip: Check the times and the amounts. Under the answer, press the two sheets and paste the notes into a message to your neighbour.
   - title: Now your notes
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Write what needs doing, and when, while you're away.
+      Don't give AI the door code. You'll tell it to your neighbour yourself.
     there: There, paste the request, write what needs doing under it and press Enter.
     prompt: 'Write clear notes for the person who''ll look after my home while I''m away. What needs doing, and when:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, the grey lines of the request at the top, and the text you wrote under them, outlined.'
-    tip: Check the times and the amounts. Don't give the AI the door code; tell it to the person yourself.
+    tip: Check the times and the amounts. Under the answer, click the two sheets, paste the notes into a document and print them.
 ---
 Leave the notes where they're easy to see, on the fridge for example, and send a copy in a message.
 

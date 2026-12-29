@@ -6,6 +6,9 @@
 # Facts: Cruse Bereavement Support's advice ("What to say when someone dies", https://www.cruse.org.uk/): short and
 #   sincere, mention the person who died, share a memory, offer practical help; avoid "I know how you feel" and "time
 #   heals". AI can make up details (lesson 13), so the text says to send only what's true.
+#   Checked 2026-12-28, "What to say when someone is grieving" (https://www.cruse.org.uk/understanding-grief/how-to-help-someone-with-grief/what-to-say-when-someone-is-grieving/):
+#   "If you knew them you could share your memories", "It's better to make specific suggestions about how you might help";
+#   among the phrases to avoid: "I know how you feel" and "Time is a great healer". The page does not say "short and sincere".
 #   Nobody has sent these requests to ChatGPT; the answer may differ.
 # Pictures: ChatGPT drawings shared with other lessons (media/shared/chatgpt/). Next door: 07 (family message), 280 (toast).
 id: 355-ai-sympathy
@@ -14,7 +17,7 @@ unverified: "Nobody has sent these requests to ChatGPT: what kind of message it 
 order: 624
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "7344604167e2", practice: "3483fde7441c"}
+translatedFrom: {lang: lt, source: "e40fcf0e6742", practice: "3483fde7441c"}
 title: Can't find words of sympathy? AI can help with a first draft
 summary: We often write nothing because we're afraid of getting it wrong. AI writes a short first draft, and you add a memory of your own.
 minutes: 4
@@ -25,6 +28,7 @@ teaches: [ai-sympathy]
 uses: [copy-paste, ask-ai]
 skills: {ai-sympathy: Write a message of sympathy with AI}
 platforms: [android, iphone, windows, mac, chromebook]
+replaces: [412-ai-condolence]
 short:
   - Press **Open chatgpt.com** below. Usually you don't need an account.
   - 'Write: “Help me write a short message of sympathy.”'
@@ -96,7 +100,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Read the message out loud. Anything you wouldn't say in your own words, cross out or change.
+    tip: Under the answer, press the two sheets and paste the message into your chat with that person. Read it out loud. Anything you wouldn't say in your own words, cross out or change.
   - title: Now your own message
     kind: do
     only: [windows, mac, chromebook]
@@ -108,8 +112,10 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: Read the message out loud. Anything you wouldn't say in your own words, cross out or change.
+    tip: Under the answer, press the two sheets and paste the message into your chat with that person. Read it out loud. Anything you wouldn't say in your own words, cross out or change.
 ---
 A short message is better than silence. With someone close, you can also call; it's enough to say you're very sorry and that you're there.
 
-AI doesn't know what the person was like, and sometimes it makes up details. Send only what's true. A greeting or a thank-you can be written with AI the same way.
+AI doesn't know what the person was like, and sometimes it makes up details. Send only what's true. The lesson [“How far you can trust AI”](lesson:13-what-is-ai) explains why AI makes things up.
+
+A greeting or a thank-you can be written with AI the same way.

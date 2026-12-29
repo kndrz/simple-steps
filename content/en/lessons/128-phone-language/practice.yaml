@@ -16,7 +16,7 @@ check:
         right: true
         why: Every language in the list is written in its own words, so you will find it.
       - text: It's always first in the list.
-        why: No, the list is sorted, and the first one is often the current language. Look for your language's own name.
+        why: The list is sorted, and the first one is often the current language. Look for your language's own name.
       - text: It has a little flag.
         why: Usually there are no flags. Look for your language's own name.
   # lt names English here; a fork may name the most likely other language.

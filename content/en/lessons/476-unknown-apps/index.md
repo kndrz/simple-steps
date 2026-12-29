@@ -23,7 +23,7 @@ unverified: "nobody has seen the words Samsung and other makers' phones show; th
 order: 745
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "094b3a1b385b", practice: "eb6543b2270d"}
+translatedFrom: {lang: lt, source: "094b3a1b385b", practice: "60f0b79468d3"}
 title: The phone won't let you install an app from a link? Press Cancel
 summary: A link asks you to install an app, and the phone won't allow unknown apps? It's protecting you. Press Cancel; real bank and courier apps are in the Play store.
 minutes: 2

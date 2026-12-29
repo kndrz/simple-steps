@@ -8,7 +8,7 @@ check:
     answers:
       - text: Prašau paprasčiau, pridedu prisiminimą.
         right: true
-        why: Tikra smulkmena tostą padaro jūsų, o paprasti žodžiai skamba nuoširdžiai.
+        why: Su tikra smulkmena tostas tampa savas, o paprasti žodžiai skamba nuoširdžiai.
       - text: Perskaitau taip, kaip parašyta.
         why: Svečiai išgirs bendras frazes, tinkančias bet kam.
       - text: Prašau parašyti ilgiau ir gražiau.
@@ -20,8 +20,8 @@ check:
         why: Iš jų DI parašys tekstą, kuris tinka tik tam žmogui.
       - text: Tik progos pavadinimo.
         why: Iš vieno žodžio išeis tostas, tinkantis bet kam.
-      - text: Žmogaus asmens kodo ir adreso.
-        why: Tokių duomenų DI nereikia – jų niekam nerašykite.
+      - text: Daug gražių žodžių apie jį.
+        why: Gražūs žodžiai tinka bet kam. Koks tas žmogus, parodo faktai ir prisiminimas.
   - question: DI į tostą įrašė istoriją, kurios nebuvo. Ką darote?
     answers:
       - text: Ištrinu ją – sakysiu tik tai, kas buvo.

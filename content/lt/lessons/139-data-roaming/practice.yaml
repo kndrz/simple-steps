@@ -7,7 +7,7 @@ check:
         why: Nepadės – jungiklis liks išjungtas.
       - text: Įjungiu tarptinklinį duomenų ryšį.
         right: true
-        why: Taip. Kol jis išjungtas, užsienyje telefono internetas neveikia.
+        why: Kol jis išjungtas, užsienyje telefono internetas neveikia.
       - text: Perku vietinę SIM kortelę oro uoste.
         why: Nereikia. Čia jūsų planas veikia kaip namie – tik įjunkite jungiklį.
   - question: Keltas išplaukė į jūrą, ir telefonas prisijungė prie laivo tinklo. Ką darote?
@@ -19,7 +19,7 @@ check:
         why: Laivo tinklas veikia per palydovą, ir įprastos kainos jam negalioja.
       - text: Įjungiu lėktuvo režimą.
         right: true
-        why: Taip. Laivo tinklas veikia per palydovą, o lėktuvo režimas atjungia ir internetą, ir brangius skambučius.
+        why: Laivo tinklas veikia per palydovą, o lėktuvo režimas atjungia ir internetą, ir brangius skambučius.
       - text: Paskambinu operatoriui iš laivo.
         why: Ir skambutis eis per brangų laivo tinklą. Pirmiausia atsijunkite nuo jo.
   - question: Jums atvykus į kitą šalį, operatorius atsiuntė SMS – čia internetas kainuoja papildomai. Ką darote?
@@ -28,6 +28,6 @@ check:
         why: Tokią žinutę operatorius siunčia atvykusiems. Joje nieko spausti nereikia – jei yra nuoroda, jos nespauskite.
       - text: Išjungiu tarptinklinį ryšį.
         right: true
-        why: Taip. Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.
+        why: Internetu naudositės per „Wi-Fi“ – viešbutyje ar kavinėje.
       - text: Naudojuosi tik žemėlapiais.
         why: Programėlės internetu naudojasi ir pačios, tad sąskaita vis tiek augs.

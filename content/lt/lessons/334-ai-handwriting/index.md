@@ -8,6 +8,12 @@
 # sugalvotas. Receptas sugalvotas.
 # Šalia: 08 (nuotrauka DI), 202 (numeris nuo popieriaus kamera).
 # Paveikslėliai – 8 pamokos „ChatGPT“ piešiniai (media/shared/chatgpt/).
+# Dar kartą patikrinta 2026-12-28 („OpenAI“ pagalbos puslapiai): „ChatGPT Image Inputs FAQ“ (straipsnis 8400551) –
+# „On mobile web, you can also attach photos before signing in“, „Tap the + icon in the prompt area and select Add
+# photos & files“ (prisijungus meniu eilutė gali vadintis kitaip – patarimas); „File Uploads FAQ“ (straipsnis
+# 8555545) – „Free users are limited to 3 file uploads per day“ (patarimas apie ribą, dabar ir „Android“ žingsnyje).
+# 2026-12-28, pradedančiojo perėjimas: trumpoji versija minėjo mygtuką „Atidaryti chatgpt.com“, bet pamoka neturėjo
+# eilutės open: – mygtuko po trumpąja versija nebuvo. Eilutė pridėta. Trumpoji versija dabar pati pasako prašymą.
 id: 334-ai-handwriting
 status: published
 order: 603
@@ -27,13 +33,14 @@ platforms: [android, iphone]
 short:
   - Nufotografuokite lapą iš arti, prie šviesos, kad tilptų visas tekstas.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+** ir pasirinkite nuotrauką.
-  - Įklijuokite prašymą ir išsiųskite – DI perrašys tekstą.
+  - 'Parašykite: „Perrašyk šį ranka rašytą tekstą, nieko nekeisk.“ DI perrašys tekstą.'
   - Patikrinkite skaičius, kiekius ir vardus – DI gali suklysti.
   - Asmens dokumentų ir banko popierių nesiųskite.
+open: https://chatgpt.com
 steps:
   - title: 'Pažiūrėkite: receptas ant kortelės'
     kind: read
-    text: Nuotrauka ir vienas prašymas – ir turite tekstą, kurį galima nusiųsti ar atsispausdinti.
+    text: Nuotrauka ir vienas prašymas – ir turite tekstą, kurį galima nusiųsti ar atsispausdinti. Šį pavyzdį sugalvojome mes.
     example:
       app: ChatGPT
       got:
@@ -61,6 +68,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos.
   - title: Perrašykite savo lapą
     kind: do
     only: [iphone]
@@ -72,8 +80,8 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Meniu atrodo kitaip? Paspauskite eilutę, kurioje minimos nuotraukos.
 ---
 DI ranka rašytą tekstą dažniausiai perskaito, bet gali supainioti skaičius ar retesnius žodžius. Kiekius, datas ir vardus palyginkite su lapu.
 
-Gautą tekstą galite nukopijuoti ir nusiųsti žinute ar el. laišku. Kaip nukopijuoti vieną numerį nuo popieriaus be DI, rodo pamoka [„Nukopijuokite numerį nuo popieriaus telefono kamera“](lesson:202-copy-from-photo).
+Gautą tekstą nukopijuosite paspaudę ženklą su dviem lapeliais po atsakymu. Tada įklijuokite jį į žinutę ar el. laišką. Kaip nukopijuoti vieną numerį nuo popieriaus be DI, rodo pamoka [„Nukopijuokite numerį nuo popieriaus telefono kamera“](lesson:202-copy-from-photo).

@@ -20,7 +20,7 @@ check:
         why: Įmonė gali patikrinti, ar skambinote. Radusi netiesą, mažiau patikės ir kitais jūsų žodžiais.
       - text: Viską rašau iš naujo, be DI.
         why: Nereikia. Užtenka ištrinti vieną neteisingą sakinį.
-  - question: Rašote DI faktus apie neteisingą sąskaitą už internetą. Ko nerašote?
+  - question: Faktus apie neteisingą sąskaitą už internetą rašote DI. Ko nerašote?
     image:
       src: media/shared/chatgpt/phone-type.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: teksto laukelyje – kelios parašyto teksto eilutės, laukelis apibrėžtas.'

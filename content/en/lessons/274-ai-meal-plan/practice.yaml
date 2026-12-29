@@ -6,10 +6,10 @@ check:
       - text: 'I write: “We have potatoes; take them off the list.”'
         right: true
         why: AI doesn't know what's in your home. Tell it.
-      - text: I buy another sack; the AI knows best.
-        why: AI can't see your cupboard. Cross out what you have.
+      - text: I buy another sack; it will come in handy.
+        why: AI can't see your cupboard. Tell it what you have, and the list gets shorter.
       - text: I start all over again in a new chat.
-        why: No need; just write what to take off.
+        why: The menu is fine, so you don't need a new chat. Just write what to take off.
   - question: Your daughter is allergic to nuts. What do you do with the AI's menu?
     answers:
       - text: Nothing; AI knows what suits whom.
@@ -18,13 +18,13 @@ check:
         right: true
         why: AI can make mistakes, so read the label in the shop yourself.
       - text: I give up on the menu; AI can't help with allergies.
-        why: It can, if you tell it about the allergy. Still check the ingredients.
+        why: AI can help if you tell it about the allergy. Still check the ingredients.
   - question: The list is long and jumbled. How can you save time in the shop?
     answers:
       - text: I ask the AI to group the list by the shop's aisles.
         right: true
         why: Then you'll pick up vegetables, dairy and meat one after another.
       - text: I copy the list out by hand in alphabetical order.
-        why: No need; ask the AI to group it by aisles.
+        why: The alphabet doesn't help in a shop; things are laid out by aisle. Ask the AI to group the list.
       - text: I take whatever I see and read the list at home.
         why: That way it's easy to forget something. Ask the AI to group it by aisles.

@@ -105,7 +105,7 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Six more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Eleven more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
 `cookieWindows`: the Open keys name those keys until you translate them; then write the keys as
 the windows say them in your language:
@@ -121,6 +121,8 @@ the windows say them in your language:
 | `handWords` | work done by hand, away from any screen, so a step that names it is checked for `away: none` (rule `come-back`); may stay empty, which turns the hint off | pack, packing, packed, stick on, post office, by hand, the lid | supakuok\*, priklijuok\*, pašto skyri\*, ranka, dangtel\* |
 | `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
 | `secretWords` | what a screen shows that nobody else may see (a password, a PIN, a code, a card or a bank, an app that lets a stranger in): a step to do that names one must say `sensitive: true` or `false` (rule `sensitive`), so "Stuck?" never says to photograph a password or a bank's confirmation for an AI app. Where a word also means something harmless (a map's card, a QR code), write the phrase instead; an entry in capitals counts only in capitals | password\*, PIN\*, card detail\*, code\* from your bank, remote access | slaptažod\*, pin, kortelės duomen\*, kod\* iš banko, nuotolin\* prieig\* |
+| `rightWords` | what only says an answer is right, so a Check yourself `why:` that starts with it (then a full stop, comma or exclamation mark) fails: the page already says your `check.right` in front of it (rule `practice`) | right, correct, yes | teisingai, taip |
+| `wrongWords` | the same for a wrong answer (the page says `check.wrong`) | no, wrong | ne |
 
 Rule `plain` (a hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words
 to write instead. Add a phrase when a reader of your language stumbled on it (review round

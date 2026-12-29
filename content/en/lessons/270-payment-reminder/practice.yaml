@@ -9,7 +9,7 @@ check:
         right: true
         why: Always check the number, amount and date yourself.
       - text: I rewrite the whole thing by hand.
-        why: No need; just fix the number.
+        why: Rewriting it all isn't needed; just fix the number.
   - question: What's worth giving AI when you ask for a reminder?
     answers:
       - text: The client's name, address and ID number.

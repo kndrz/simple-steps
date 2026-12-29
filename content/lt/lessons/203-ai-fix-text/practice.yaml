@@ -10,7 +10,7 @@ check:
         right: true
         why: DI žino, ką daryti ir ko neliesti. O iš sąrašo matysite, kas pakeista.
       - text: Ar šis laiškas geras?
-        why: Taip sužinosite tik DI nuomonę. Klaidos gali likti neištaisytos.
+        why: Šitaip sužinosite tik DI nuomonę. Klaidos gali likti neištaisytos.
   - question: 'Rašėte: „Atvyksiu birželio 3 dieną.“ DI tekste – birželio 13 diena, nors sąraše apie datą nieko nėra. Ką darote?'
     image:
       src: media/shared/chatgpt/fix-check-phone.svg

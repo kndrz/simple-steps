@@ -7,7 +7,7 @@ check:
         why: Nereikia. Kitos svetainės veikia, vadinasi, internetas yra.
       - text: Palaukiu ir pabandau vėliau.
         right: true
-        why: Taip. Greičiausiai sutriko tik ta viena svetainė.
+        why: Greičiausiai sutriko tik ta viena svetainė.
       - text: Skambinu interneto tiekėjui.
         why: Per anksti. Jūsų internetas veikia, nes kitos svetainės atsidaro.
   - question: Internetas dingo kompiuteryje ir planšetėje. Telefone svetainės atsidaro, bet viršuje vietoj „Wi-Fi“ ženklo – „4G“. Ką tai reiškia?
@@ -18,7 +18,7 @@ check:
         why: „4G“ rodo, kad telefonas naudoja mobiliuosius duomenis.
       - text: Neveikia visų namų internetas.
         right: true
-        why: Taip. Telefonas naudoja mobiliuosius duomenis, todėl jam namų interneto nereikia.
+        why: Telefonas naudoja mobiliuosius duomenis, todėl jam namų interneto nereikia.
   - question: Modemo lemputės šviečia, bet internetas neveikia niekur. Kaimynas siūlo sąvaržėle paspausti skylutę „Reset“. Ką darote?
     image:
       src: media/shared/internet/router-check.svg
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Ištraukiu modemo kištuką, palaukiu ir vėl įkišu.
         right: true
-        why: Taip. Modemas pasileis iš naujo, o nustatymai liks.
+        why: Modemas pasileis iš naujo, o nustatymai liks.
       - text: Paspaudžiu, juk tai tas pats, kas ištraukti kištuką.
         why: Ne tas pats. „Reset“ ištrins modemo nustatymus, taip pat „Wi-Fi“ pavadinimą ir slaptažodį.
       - text: Paspaudžiu, bet tik labai trumpai.

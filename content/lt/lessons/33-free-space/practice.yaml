@@ -23,7 +23,7 @@ check:
         why: Kol šiukšliadėžė neištuštinta, vakarykštis įrašas ten ir guli.
       - text: Diegiu programėlę, kuri žada atkurti failus.
         why: Jos nereikia. Įrašas tebėra jūsų telefono šiukšliadėžėje.
-  - question: Vietos vis dar trūksta. Reklama siūlo programėlę, kuri „išvalys telefoną“. Ką darote?
+  - question: Vietos vis dar trūksta. Reklamoje siūloma programėlė, kuri „išvalys telefoną“. Ką darote?
     answers:
       - text: Įsidiegiu – ji pati viską sutvarkys ir išvalys.
         why: Jos nereikia, ji pati užima vietos. Telefonas turi savo įrankį – saugyklą nustatymuose.
