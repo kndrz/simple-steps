@@ -62,8 +62,9 @@ args=(run --rm --init --pull=never
   # Chromium needs more shared memory than the 64 MB default.
   --shm-size=1g
   # Settings the scripts read, passed only when set on the host (GITHUB_REPOSITORY: the fork test
-  # never skips in upstream's own CI, scripts/lib/fork-steps.mjs).
-  -e CI -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e NOINDEX -e SITE_CONFIG -e PW_PORT -e PW_WORKERS -e GATE_LESSONS)
+  # never skips in upstream's own CI, scripts/lib/fork-steps.mjs; GITHUB_EVENT_NAME: a unit test over
+  # its time budget fails a pull request, tests/config/time-budget.ts).
+  -e CI -e GITHUB_ACTIONS -e GITHUB_EVENT_NAME -e GITHUB_REPOSITORY -e NOINDEX -e SITE_CONFIG -e PW_PORT -e PW_WORKERS -e GATE_LESSONS)
 # An empty tmpfs hides a host node_modules (maybe built for another OS); the entrypoint fills it
 # with links to the image's dependencies. Podman would copy the host's in first (tmpcopyup): off.
 tmpfs=/work/node_modules:rw,exec,mode=1777
