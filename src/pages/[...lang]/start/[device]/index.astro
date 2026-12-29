@@ -1,0 +1,29 @@
+---
+/**
+ * The start flow, question 2 of 3 (decision 014): how far the learner is, in the words of the levels
+ * (levels.yaml › ladder, and what someone there can already do). Each answer leads to question 3.
+ */
+import Base from '../../../../layouts/Base.astro';
+import StartQuestion from '../../../../components/StartQuestion.astro';
+import { lessonLevelsFor } from '../../../../lib/content';
+import { makeT } from '../../../../lib/i18n';
+import { startPaths } from '../../../../lib/paths';
+import { langOf, localeHref } from '../../../../lib/urls';
+
+export const getStaticPaths = () => startPaths(1);
+
+const lang = langOf(Astro.params.lang);
+const device = Astro.params.device as string;
+const t = makeT(lang);
+const levels = await lessonLevelsFor(lang);
+const answers = levels.map((level) => ({
+  id: level.id,
+  href: localeHref(lang, 'start', device, level.id),
+  title: level.ladder ?? level.title,
+  sub: level.canAlready,
+  lang: level.lang !== lang ? level.lang : undefined,
+}));
+---
+<Base lang={lang} title={`${t('start.levelQ')} – ${t('start.title')}`} description={t('start.levelHint')}>
+  <StartQuestion lang={lang} n={2} question={t('start.levelQ')} hint={t('start.levelHint')} back={localeHref(lang, 'start')} answers={answers} />
+</Base>

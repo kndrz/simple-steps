@@ -125,9 +125,9 @@ device**, before any lesson uses them, each with a practice screen first (decisi
 | 31 Take a screenshot | `screenshot` | no practice screen: the page itself is the screen to copy | the learner's own phone or computer, then the copy shown on the page (`proof: true`) |
 | 27 Make the words on your phone bigger | `text-size` | on `screen: settings`: the line about the screen, the text size, which way the slider goes | Settings on the learner's own phone: search (Android) or two lines (iPhone), then the slider |
 
-- **Where "Start here" begins.** Lesson 23's practice is the first thing a newcomer does: the big
-  key on home opens its step 1 (`start.first` in `site.config.yaml`), a first right answer within a
-  minute, before reading anything ([DESIGN.md](DESIGN.md#screens), "Start here: try it").
+- **Where "Start here" begins.** The start flow asks three questions and suggests three lessons
+  ([decision 014](decisions/DECISIONS.md#014-a-start-flow-three-questions-then-three-lessons)): on the
+  first two levels "How this website works" first, then the lesson of the chosen task and its group.
 - **The order:** typing first, everything else needs it; the photo next, it needs only a press;
   copy and paste last, it needs a press and hold and a drag, the gestures beginners find hardest.
   An eye-tracking study saw people unable to tell a short press from a long one

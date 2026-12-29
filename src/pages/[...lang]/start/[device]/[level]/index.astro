@@ -1,0 +1,35 @@
+---
+/**
+ * The start flow, question 3 of 3 (decision 014): what the learner wants to learn first, the tasks of
+ * site.config.yaml › start.choices in their words, then "Not sure yet". Each answer leads to the
+ * suggested lessons.
+ */
+import Base from '../../../../../layouts/Base.astro';
+import StartQuestion from '../../../../../components/StartQuestion.astro';
+import { loadConfig } from '../../../../../lib/config';
+import { makeT } from '../../../../../lib/i18n';
+import { startPaths } from '../../../../../lib/paths';
+import { ANY_TOPIC } from '../../../../../lib/start';
+import { langOf, localeHref } from '../../../../../lib/urls';
+
+export const getStaticPaths = () => startPaths(2);
+
+const lang = langOf(Astro.params.lang);
+const { device, level } = Astro.params as { device: string; level: string };
+const t = makeT(lang);
+/** A task's words (locales › start.choices.<words>); a key missing everywhere stops the build with where to add it. */
+const wordsOf = (words: string) => {
+  try {
+    return t(`start.choices.${words}`);
+  } catch (e) {
+    throw new Error(`site.config.yaml: start.choices has "words: ${words}": ${(e as Error).message}. Add it to every locales/<lang>.json under start.choices.`);
+  }
+};
+const answers = [
+  ...(loadConfig().start?.choices ?? []).map((c) => ({ id: c.lesson, href: localeHref(lang, 'start', device, level, c.lesson), title: wordsOf(c.words) })),
+  { id: ANY_TOPIC, href: localeHref(lang, 'start', device, level, ANY_TOPIC), title: t('start.any') },
+];
+---
+<Base lang={lang} title={`${t('start.topicQ')} – ${t('start.title')}`} description={t('start.topicHint')}>
+  <StartQuestion lang={lang} n={3} question={t('start.topicQ')} hint={t('start.topicHint')} back={localeHref(lang, 'start', device)} answers={answers} />
+</Base>

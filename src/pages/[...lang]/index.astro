@@ -1,11 +1,10 @@
 ---
 /**
  * Home: one giant key, what stays private, and every lesson one press away, level by level in the
- * walking order of the site. New visitors get "Start here": half a minute on what the site is and
- * how it works (/welcome/, decision 013), whose one key opens a practice task (step 1 of the lesson
- * site.config.yaml › start.first names, src/lib/start.ts): a first right answer within a minute. Someone who already began gets "Continue where you
- * stopped" (filled in the browser from the progress on the device). The start question, "What do
- * you want to do?", is a plain link among the ways into the lessons.
+ * walking order of the site. New visitors get "Start here": three short questions (device, level, topic)
+ * and the lessons to start with (the start flow, /start/, decision 014). Someone who already began gets "Continue where you
+ * stopped" (filled in the browser from the progress on the device), and the start flow stays a plain
+ * link among the ways into the lessons.
  * Above the title, a short link to the lesson `featured:` in site.config.yaml names, for visitors
  * who came for it (lesson 5, a first question to AI): on the first screen of every phone, until the
  * learner begins a lesson (src/scripts/home.ts).
@@ -16,7 +15,6 @@ import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-colum
 import Check from '@lucide/astro/icons/check';
 import Compass from '@lucide/astro/icons/compass';
 import Info from '@lucide/astro/icons/info';
-import Signpost from '@lucide/astro/icons/signpost';
 import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -25,13 +23,12 @@ import LearnerPictures from '../../components/LearnerPictures.astro';
 import LookBack from '../../components/LookBack.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, groupsFor, hasCheck, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
+import { fill, groupsFor, hasCheck, lessonLevelsFor, lessonsFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { forEveryDevice, variantsOf } from '../../lib/progress/devices';
 import { ticksOf } from '../../lib/schema';
 import { jsonForScript } from '../../lib/safe-json';
-import { hasStartQuestion } from '../../lib/start';
 import { langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = localePaths;
@@ -45,16 +42,14 @@ const HOME_FIRST = 5;
 // The walking order: the first lesson of the first level comes first ("How this website works").
 const lessons = await lessonsFor(lang);
 const first = lessons[0];
-const where = (await whereFor(lang)).questions.length > 0;
 // The featured lesson, when this language has it; its track's picture in front of its title.
 const featured = config.featured ? lessons.find((l) => l.slug === config.featured) : undefined;
 const featuredIcon = featured && (await groupsFor(lang)).groups.find((g) => g.id === featured.data.group)?.icon;
 const lessonsHref = localeHref(lang, 'lessons');
-const question = hasStartQuestion(config.start);
 const firstHref = first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
-// A newcomer first gets half a minute on what the site is and how it works ("Before you start",
-// decision 013), whose one key opens the first practice; the hint under the key says so.
-const startHref = localeHref(lang, 'welcome');
+// A newcomer gets three short questions (device, level, topic) and the lessons to start with (the start
+// flow, /start/, decision 014); someone who already began gets "Continue" (src/scripts/home.ts).
+const startHref = localeHref(lang, 'start');
 const data = jsonForScript(
   await Promise.all(lessons.map(async (l) => ({
     id: l.slug,
@@ -104,7 +99,7 @@ const data = jsonForScript(
         >
       </p>
       <p class="hint" data-start-hint>
-        {t('home.welcomeHint')}
+        {t('home.startHint')}
       </p>
       {/* Under the giant key's line, never above the title: one start, with a quieter "or straight to" for the
           visitor who came for that one lesson (walk 2026-12-26: two starts). On a phone the lead follows it, so it
@@ -171,34 +166,20 @@ const data = jsonForScript(
             ))
           }
         </div>
-        <!-- The ways into the lessons in one row: the key to the whole list, then the two other
-             ways to choose (tests/e2e/look.spec.ts). The start question "What do you want to do?"
-             stands where "Where do I start?" would: it links that walk for anyone not sure, and
-             two links that both ask where to begin read as one too many. -->
+        <!-- The ways into the lessons in one row: the key to the whole list, then the other ways to
+             choose (tests/e2e/look.spec.ts): the start flow "Where to start?", for a learner whose
+             big key already says "Continue". -->
         <div class="home-ways">
           <p class="home-all" data-all-row>
             <a class="button button-secondary" href={lessonsHref}><BookOpen class="icon" />{t('home.allLessons')}</a>
           </p>
           <ul class="link-list">
-            {
-              question ? (
-                <li>
-                  <a class="icon-link" href={localeHref(lang, 'start')} data-start-question>
-                    <Compass class="icon" />
-                    {t('start.title')}
-                  </a>
-                </li>
-              ) : (
-                where && (
-                  <li>
-                    <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
-                      <Signpost class="icon" />
-                      {t('where.title')}
-                    </a>
-                  </li>
-                )
-              )
-            }
+            <li>
+              <a class="icon-link" href={localeHref(lang, 'start')} data-start-question>
+                <Compass class="icon" />
+                {t('start.title')}
+              </a>
+            </li>
             <li>
               <a class="icon-link" href={localeHref(lang, 'levels')} data-levels-link>
                 <ChartNoAxesColumnIncreasing class="icon" />

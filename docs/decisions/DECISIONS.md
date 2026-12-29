@@ -18,6 +18,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 011 | 2026-12-24 | Ask "Which device do you have?" on every lesson, or once | **Once**: the first lesson that needs it asks, the answer is kept on the device (one phone and one computer per learner) and later lessons open that device's steps; every lesson keeps "Not your device? Choose another". [Below](#011-ask-the-device-once). | Maintainer | Low: one local key; without it every lesson asks again |
 | 012 | 2026-12-26 | Does a finished lesson stay finished when we rewrite it | **Yes, with the label "Updated"**: a lesson once finished counts as learned whatever we change in it later, and no page leads back to it; the lists, its first page and My progress say that it changed, until its new steps were opened. [Below](#012-a-finished-lesson-stays-finished). | Maintainer | Low: one condition in `src/lib/progress/state.ts` |
 | 013 | 2026-12-28 | What a newcomer sees before the first task | **Half a minute on what the site is first**: "Start here" opens "Before you start" (what the site is, why, what you learn, how a lesson works), whose one key opens the first practice; the first right answer still comes after two presses. The first practice says it is a pretend chat with a friend. [Below](#013-say-what-the-site-is-before-the-first-task). | Maintainer | Low: point the home key back at the first practice |
+| 014 | 2026-12-29 | How a newcomer finds where to start | **A start flow**: "Start here" asks three questions, one a page (phone or computer, how much you know, what to learn first) and suggests three lessons; beginners get "How this website works" first. Replaces "Before you start" and the first practice at once ([details](#014-a-start-flow-three-questions-then-three-lessons)) |
 
 ## 004: levels, topics and devices
 
@@ -385,3 +386,29 @@ and reads the answer, written in advance and said so on the screen (`messages` s
 the start question. "Before you start" became two chat bubbles ("What is AI?" and its answer), one
 line of promises and the key; the rest is folded or cut. Home features no lesson any more (it was
 lesson 5). Undo: `start.first` back to `23-type-text` in `site.config.yaml`.
+
+## 014: a start flow, three questions, then three lessons
+
+**Date:** 2026-12-29. **Status:** accepted (the maintainer picked it from three mock-ups).
+
+**The problem.** "Start here" opened "Before you start" and then lesson 5's first task (decision 013).
+The maintainer: the first lesson should be how to use the website, and a newcomer should be led by
+what they use, how much they know and what they are curious about. One fixed first task fits nobody
+in particular.
+
+**The options** (mock-ups, 2026-12-29). A: three questions, one a page, then "Your start" with three
+lessons. B: the three questions on one page, the suggestion under them updated as you answer. C:
+"How this website works" first, the questions at its end.
+
+**The decision.** A. One decision a screen suits a beginner; it works without JavaScript and stores
+nothing (the answers are in the address); beginners still learn the site first, as its first
+lesson, and an experienced visitor is not made to. The questions use what the site already has:
+the levels' everyday words (`ladder`, `canAlready`) and the tasks of `start.choices`; the lessons
+follow the walking order (`startPath`). "Before you start" (`/welcome/`) and `start.first` are gone;
+`tests/e2e/start-flow.spec.ts` replaces the first-answer-within-a-minute test.
+
+**Not done (yet).** "Next lesson" at a lesson's end still follows the walking order, not the three
+suggested: remembering them would store more than finished steps on the device.
+
+**Undo.** Medium: home's key back to a lesson's step 1 (`src/pages/[...lang]/index.astro`); the flow's
+pages can stay as a link.

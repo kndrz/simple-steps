@@ -368,10 +368,12 @@ export async function startLessonsFor(lang: string): Promise<(StartLesson & { lo
   return (await lessonPagesFor(lang)).map((l) => ({
     slug: l.slug,
     shortOnly: Boolean(l.data.draft) || l.data.steps.length === 0,
-    practiceFirst: l.data.practiceFirst === true,
     // A lesson for every device plays its shared first steps without asking (lessons 0, 23 and 25): only one whose step 1 differs asks first.
     perDevice: variantsOf(l.data) !== undefined && !sharedStart(variantsOf(l.data)).includes(1),
     switchedOff: isSwitchedOff(l),
+    group: l.data.group,
+    level: l.data.level,
+    platforms: l.data.platforms,
     localized: l,
   }));
 }

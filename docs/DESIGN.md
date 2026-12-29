@@ -683,19 +683,13 @@ line on a laptop): "First time here? See how this website works" (`info`, when "
 another lesson than the first) and "Do several people learn on this device? Choose who is
 learning" (`users`). No pictures: the lessons are the content.
 
-**"Start here"** ([decision 010](decisions/DECISIONS.md), [013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)).
-For a newcomer the giant key opens **"Before you start"** (`/welcome/`, below), and its one amber key
-opens step 1 of a lesson that opens with its practice (`practiceFirst:`; `start.first` in
-`site.config.yaml`, else the first such lesson of the walking order, `src/lib/start.ts`): the Try
-it is right under the step's title, so the first thing a visitor does after half a minute of reading
-is press Send in a drawn AI chat (lesson 5, its question already written) and see the answer. Under
-the home key one line says so, "First a few words about AI, then your first question." Both are plain links (no JavaScript
-needed). Measured on every build (`tests/e2e/first-win.spec.ts`): from home, "Right." after at most
-two presses on the site's own keys plus the task, the task's words and what it asks to press on the
-first screen with nothing scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every
-language; with the text twice as big the page may scroll, but the task is never under Back / Next.
-A site without such a
-lesson keeps the key "Start here", to the start question or the first lesson of the level path.
+**"Start here"** ([decision 014](decisions/DECISIONS.md#014-a-start-flow-three-questions-then-three-lessons)).
+For a newcomer the giant key opens the **start flow** (`/start/`, below): three short questions,
+then the lessons to start with. Under the key one line says so, "Three short questions, and we
+suggest where to start." A plain link (no JavaScript needed). Measured on every build
+(`tests/e2e/start-flow.spec.ts`): from home to step 1 of the first suggested lesson in five presses,
+each question and its first answer on the first screen with nothing scrolled, at 320 × 568,
+360 × 740 and 390 × 844, in every language.
 Under the key's line, one lesson may wait as a short link with its track's icon, "Or go straight to:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667); once the
@@ -789,26 +783,21 @@ same links, so the list is not shown twice (`tests/e2e/look.spec.ts`). The two c
 main's room in rem (45.6rem, a container query), not the screen's width: with the text twice as big
 a laptop shows the text alone, as a phone does (a lesson's first page the same way).
 
-**Before you start** (`/welcome/`, what "Start here" opens; [decision 013](decisions/DECISIONS.md#013-say-what-the-site-is-before-the-first-task)):
-AI first, one look. The learner's question "What is AI?" (the h1) as a chat bubble on the right and
-its answer on the left (lesson 5's own short words: a program you talk to in plain words; it
-answers; sometimes it is wrong), then one line "Free. No ads. No account needed.", one amber key
-"Ask AI your first question" with "Your first task: <title>" under it, a link "Other lessons:
-phone, computer, email, scams" to the start question, and "How do lessons work?" folded (one task,
-step by step; progress on this device; "Stuck?" at the top of a step). About 25 words before the
-key, which stands on the first screen of a 320 × 568 phone. From 56rem of room (a container query)
-the bubbles stand left and the rest right. Words in `locales/<lang>.json > welcome` (design spec of
-28 December 2026, agreed with the outside designer).
-
-**Start question** (`/start/`, linked from home): "What do you want to do?" with at most four
-tasks in the learner's words, each a big plain key with the lesson it opens under it ("Spot a scam"
-/ "Lesson: Spotting scams"): use my phone or computer, start using email, spot a scam, ask AI a
-question (`site.config.yaml > start.choices`; the words in `locales/<lang>.json > start.choices`).
-Two by two on a wide screen, one under the other on a phone. Under them two plain links: "Not
-sure? Answer a few questions" ("Where do I start?") and "See all lessons". No amber key: the
-learner picks. Nothing is typed, nothing is stored. Until 2026-12 it asked "Do you have an email
-address?" before anything else; a visitor came to learn something, not to be sorted, and asking
-for a task lets them say it in their own words (Duolingo study, [decision 010](decisions/DECISIONS.md)).
+**Start flow** (`/start/`, what "Start here" opens, also linked from home for a learner whose key
+says "Continue"; [decision 014](decisions/DECISIONS.md#014-a-start-flow-three-questions-then-three-lessons)).
+One question a page, like a lesson's steps: "Question n of 3", the question, its answers as big
+plain keys, one line why it is asked, and Back. 1. "What will you learn on?": a phone (Android or
+iPhone) or a computer (Windows, Mac or Chromebook). 2. "How much do you already know?": the levels
+in their everyday words (`levels.yaml > ladder`), each with what someone there can already do
+(`canAlready`). 3. "What would you like to learn first?": the tasks of `site.config.yaml >
+start.choices` in the learner's words (upstream: use AI, use a phone or computer, start using
+email, spot scams), then "Not sure yet: show me where to start". The answer page, "Your start":
+the one amber key "Start the first lesson" on the first screen, then three lessons in order, each
+with its time (`src/lib/start.ts > startPath`): on the first two levels the walking order's first
+lesson ("How this website works") comes first; then the task's lesson, then its group's next
+lessons for that device and not below the level; too few, the rest of the walking order. Under
+them "Answer again" and "See all lessons". The answers are in the address (`/start/phone/start/
+05-first-ai-question/`): nothing is typed, nothing is stored, it all works without JavaScript.
 Four at most: more is a list, and home already has the list. An old config with the email
 question's keys (`start.noEmail`, `start.hasEmail`) stops the build with what to write instead;
 `npm run setup` takes them out. On a phone "Skip the questions" on "Where do I start?" (and

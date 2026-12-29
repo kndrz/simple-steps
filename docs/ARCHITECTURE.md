@@ -159,10 +159,9 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   order (`suggestedOrder`), the walking order of the whole site (`levelPath`), the questions of
   "Where do I start?" (`whereWalk`) and the checks the build and `lessons:check` share
   (`curriculumIssues`). [CURRICULUM.md](CURRICULUM.md) explains the model.
-- **`src/lib/start.ts`** (pure) is how a newcomer starts: the lesson whose practice "Start here"
-  opens at step 1 (`firstTry`: `start.first`, else the first lesson of the walking order that opens
-  with its practice) and the tasks of the start question (`startChoices`), each checked at build
-  time with the reason when it cannot be.
+- **`src/lib/start.ts`** (pure) is how a newcomer starts: the lessons the start flow suggests for a
+  device kind, a level and a topic (`startPath`) and the tasks of its third question
+  (`startChoices`), checked at build time with the reason when a task names a missing lesson.
 - **`src/lib/progress/devices.ts`** (pure) holds steps per device: each device's step list
   (`deviceSteps`, `variantsOf`), which device a learner is on (`deviceFor`: the address, else the
   steps already seen) and what they see counted over that list (`viewFor`: "Step 4 of 5", where to
@@ -273,7 +272,7 @@ Every route is in `src/pages/[...lang]/`; addresses below are for the default la
 | `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
 | `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |
 | `/practice/` | `practice.astro` | "Practise": every lesson with a Try it or questions, level by level (`src/lib/practice-page.ts`), and the quick look back (`LookBack`) |
-| `/start/`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start.astro` … | The start question ("What do you want to do?"), who is learning, my progress, the progress card, restoring from it, saving with email |
+| `/start/…`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start/` … | The start flow (three questions, then "Your start"), who is learning, my progress, the progress card, restoring from it, saving with email |
 | `/<page>/` | `[page].astro` | Privacy, terms, accessibility, imprint |
 
 ## Runtime

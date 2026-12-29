@@ -26,18 +26,15 @@ test('a newcomer meets no offer to save by email before the end page of a first 
   const seen: string[] = [];
   await page.goto('');
   seen.push(...(await offers(page)));
-  if (config.start?.choices?.length) {
-    await page.goto('start/');
-    seen.push(...(await offers(page)));
-    await page.goto('');
-  }
   // "Start here", then on through the first lesson with its own keys, every step, to its end page.
   await page.locator('[data-start]').click();
-  // "Start here" opens "Before you start" first (2026-12-28), whose one key opens the first practice.
-  if (/\/welcome\/$/.test(new URL(page.url()).pathname)) {
+  // "Start here" opens the start flow (decision 014): three questions, then the key to the first lesson.
+  for (let n = 0; n < 3; n++) {
     seen.push(...(await offers(page)));
-    await page.locator('[data-welcome-go]').click();
+    await page.locator('main .choice').first().click();
   }
+  seen.push(...(await offers(page)));
+  await page.locator('[data-start-go]').click();
   const lesson = new URL(page.url()).pathname.match(/\/lessons\/([^/]+)\//)?.[1];
   expect(lesson, `"Start here" opened ${page.url()}`).toBeTruthy();
   await page.goto(`lessons/${lesson}/`);

@@ -39,8 +39,7 @@
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Arba iš karto: {title}",
-    "welcomeHint": "Pirmiausia trumpai apie DI, tada – pirmasis klausimas.",
-    "tryHint": "Pirmoji užduotis: {title}.",
+    "startHint": "Trys trumpi klausimai – ir pasiūlysime, nuo ko pradėti.",
     "allLessons": "Visos pamokos",
     "moreLessons": "Rodyti kitas šio lygio pamokas ({n})",
     "noAccount": "Be paskyros ir be slaptažodžio.",
@@ -55,29 +54,30 @@
     "howItWorks": "Čia pirmą kartą? Pažiūrėkite, kaip veikia ši svetainė"
   },
   "start": {
-    "title": "Ko norite išmokti?",
-    "hint": "Pasirinkite, nuo ko pradėti. Kitos pamokos niekur nedings – visos atviros.",
+    "title": "Nuo ko pradėti?",
+    "count": "Klausimas {n} iš {total}",
+    "back": "Atgal",
+    "deviceQ": "Kuo mokysitės?",
+    "deviceHint": "Pamokose rodysime būtent šį įrenginį. Vėliau galėsite pasirinkti ir kitą.",
+    "devices": {
+      "phone": { "title": "Telefonu", "sub": "„Android“ ar „iPhone“" },
+      "computer": { "title": "Kompiuteriu", "sub": "„Windows“, „Mac“ ar „Chromebook“" }
+    },
+    "levelQ": "Kiek jau mokate?",
+    "levelHint": "Rinkitės, kas tinka labiausiai. Neteisingo atsakymo nėra.",
+    "topicQ": "Ko norite išmokti pirmiausia?",
+    "topicHint": "Vėliau galėsite mokytis ir visko kito – visos pamokos atviros.",
     "choices": {
       "device": "Naudotis telefonu ar kompiuteriu",
       "email": "Pradėti naudotis el. paštu",
       "scams": "Atpažinti sukčius",
-      "ai": "Paklausti dirbtinio intelekto"
+      "ai": "Naudotis dirbtiniu intelektu (DI)"
     },
-    "lesson": "Pamoka: {title}",
-    "where": "Nežinote? Atsakykite į kelis klausimus"
-  },
-  "welcome": {
-    "title": "Kas yra DI?",
-    "lead": "Dirbtinis intelektas (DI) – programa, su kuria kalbatės paprastais žodžiais. Klausiate – ji atsako. Kartais suklysta.",
-    "free": "Nemokamai. Be reklamų. Paskyros nereikia.",
-    "go": "Paklausti DI",
-    "choose": "Kitos pamokos: telefonas, kompiuteris, el. paštas, sukčiai",
-    "howTitle": "Kaip vyksta pamokos?",
-    "how": {
-      "one": "Viena pamoka – vienas darbas, po vieną žingsnį.",
-      "saved": "Svetainė prisimena, kur sustojote (tik šiame įrenginyje).",
-      "stuck": "Nežinote, ką daryti? Žingsnio viršuje paspauskite „{stuck}“."
-    }
+    "any": "Dar nežinau – parodykite, nuo ko pradėti",
+    "resultTitle": "Jūsų pradžia",
+    "resultHint": "Siūlome šias pamokas šia tvarka. Kitos niekur nedings – visos atviros.",
+    "go": "Pradėti pirmąją pamoką",
+    "again": "Atsakyti iš naujo"
   },
   "lessons": {
     "title": "Pamokos",

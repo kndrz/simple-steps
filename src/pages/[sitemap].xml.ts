@@ -8,7 +8,6 @@ import type { APIRoute } from 'astro';
 import { loadConfig } from '../lib/config';
 import { isNoindexBuild } from '../lib/context';
 import { levelPaths, listedLessonPaths, pagePaths, practicePaths, wherePaths } from '../lib/paths';
-import { hasStartQuestion } from '../lib/start';
 import { absolute, langOf, localeHref } from '../lib/urls';
 
 export function getStaticPaths() {
@@ -22,7 +21,7 @@ export const GET: APIRoute = async () => {
   const urls: string[] = [];
   for (const lang of config.locales) {
     urls.push(localeHref(lang), localeHref(lang, 'lessons'), localeHref(lang, 'lessons', 'topics'), localeHref(lang, 'levels'));
-    if (hasStartQuestion(config.start)) urls.push(localeHref(lang, 'start'));
+    urls.push(localeHref(lang, 'start'));
   }
   for (const { params } of await levelPaths()) urls.push(localeHref(langOf(params.lang), 'levels', params.level));
   // The questions after the first are steps of one walk, like a lesson's steps: not listed.
