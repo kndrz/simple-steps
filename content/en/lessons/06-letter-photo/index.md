@@ -77,7 +77,7 @@ steps:
             **Late fees are extra money you have to pay if you pay a debt late.**
 
             For example, if you were 10 days late, the late fees would come to about **0.04**.
-  - title: Show ChatGPT your sheet
+  - title: Show it to ChatGPT
     kind: do
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -90,7 +90,7 @@ steps:
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos**.
-  - title: Show ChatGPT your sheet
+  - title: Show it to ChatGPT
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
