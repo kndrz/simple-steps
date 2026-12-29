@@ -51,9 +51,12 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
       if (!more) return;
       const open = words.classList.contains('is-open');
       if (open) words.classList.remove('is-open');
+      delete box.dataset.folded;
       foldable = words.scrollHeight > words.clientHeight + 1;
       if (open) words.classList.add('is-open');
       more.hidden = !foldable;
+      // Folded: two lines and "…", the key on the third line of its own, never over a cut word (walk 320, item 7).
+      if (foldable) box.dataset.folded = '';
       if (!foldable && open) unfold(false);
     };
     // Three lines in sight on a phone; pressing the words shows them all (and again folds them).

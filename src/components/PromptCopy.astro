@@ -120,6 +120,24 @@ const t = makeT(lang);
       background: none;
     }
   }
+  /* Folded (src/scripts/prompt-copy.ts): two lines end in "…" and the key takes the third line,
+     so the box keeps its three-line height and no word is cut under the key (walk 320, item 7). */
+  .prompt[data-folded] .prompt-text:not(.is-open) {
+    -webkit-line-clamp: 2;
+  }
+  /* The key's line is one line of the words (their size and height), so the box keeps the height of
+     three lines: the Open key stays where it was (tests/e2e/keyboard-journey.spec.ts). */
+  .prompt[data-folded] .prompt-more[aria-expanded='false'] {
+    position: relative;
+    display: block;
+    margin: 0;
+    font-size: var(--t-body);
+    /* The words' own line height: 1.4, or the player's closer 1.3 (player.css, is-words-close). */
+    line-height: var(--prompt-line, 1.4);
+    padding: 0;
+    background: none;
+    text-align: start;
+  }
   .prompt-more[hidden] {
     display: none;
   }

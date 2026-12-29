@@ -414,7 +414,8 @@ word next to them is the name.
   another app:**" the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
   key the line is one way, "**Back to this lesson:** …", its number ("4.") in the line itself. The
-  words to copy above the keys show three lines and **Show all the text** on every screen; the Copy
+  words to copy above the keys show three lines on every screen; when there are more, two lines end
+  in "…" and **Show all the text** takes the third line of its own (never over a cut word). The Copy
   key copies them all, and without JavaScript every line shows. On a step for computers only, the
   screenshot box's key is a plain **Or choose a file** and the step's text says Ctrl and V; once the
   picture shows, Next turns amber. The site's line ends with a plain link
@@ -507,7 +508,7 @@ word next to them is the name.
   opens, with the same first-line guard (the 320 × 568 walk: about 60 settings steps, lessons 27, 33,
   36, 37, 12 step 7 and 31 step 5 on Android, ran on under the keys with nothing to say so;
   `tests/e2e/fold.spec.ts` at 320 × 568). It is a solid band: its paper runs to the screen's edges,
-  and a line of words its edge would cut, or a box's frame peeking over it, goes wholly under it.
+  and a line of words its edge would cut (the step's, the words to copy's, a note's, an example chat's; lessons 35, 45 and 12 at 320 × 640), or a box's frame peeking over it, goes wholly under it.
   It began with a step with the Open key whose line 3, line 4, cookie line or picture waits
   under the keys, wholly or cut, as the step opens (walkthrough round 19: at 360 × 740 lesson 40
   step 3 ended at **Copy**, and the Open key, lines 3 and 4 and the picture they point at waited
