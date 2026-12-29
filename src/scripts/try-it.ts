@@ -611,6 +611,10 @@ function setUp(root: HTMLElement) {
         const { top, bottom } = roomOnView();
         const fits = note && verdict.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
         reveal(fits ? note : reply, feedback!);
+        // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, cut by
+        // their edge, goes wholly under it; the note and the verdict stay in view.
+        const key = restartKey!.getBoundingClientRect();
+        if (key.top < bottom && key.bottom > bottom) window.scrollBy({ top: key.top - bottom, behavior: 'instant' });
       } else restartKey!.focus();
       clearAfterPress();
     }
