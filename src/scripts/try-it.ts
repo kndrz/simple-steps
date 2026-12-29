@@ -612,9 +612,13 @@ function setUp(root: HTMLElement) {
         const fits = note && verdict.getBoundingClientRect().bottom - note.getBoundingClientRect().top <= bottom - top;
         reveal(fits ? note : reply, feedback!);
         // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, cut by
-        // their edge, goes wholly under it; the note and the verdict stay in view.
-        const key = restartKey!.getBoundingClientRect();
+        // their top edge or by the window's bottom, goes wholly under them; the note and the verdict stay
+        // in view (Back / Next are taller than the key).
+        let key = restartKey!.getBoundingClientRect();
         if (key.top < bottom && key.bottom > bottom) window.scrollBy({ top: key.top - bottom, behavior: 'instant' });
+        key = restartKey!.getBoundingClientRect();
+        const past = key.bottom - window.innerHeight;
+        if (key.top >= bottom - 0.5 && past > 0 && key.top - past >= bottom - 0.5) window.scrollBy({ top: past, behavior: 'instant' });
       } else restartKey!.focus();
       clearAfterPress();
     }
