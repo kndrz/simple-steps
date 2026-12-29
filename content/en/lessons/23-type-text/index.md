@@ -17,7 +17,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "769b075fc58e", practice: "73bd1b2a7b6b"}
+translatedFrom: {lang: lt, source: "31f416a398bc", practice: "73bd1b2a7b6b"}
 order: 23
 group: device
 reviewed: 2026-12-24
@@ -43,9 +43,9 @@ explain:
     - The blinking line is the tip of your pen. Letters appear there.
     - You delete the wrong word and write it again. The rest stays as it was.
 steps:
-  - title: Practise in a messages app
+  - title: Answer Ana
     kind: do
-    text: This is a practice chat with your friend Ana, who is inviting you over on Saturday. Answer her, fix a mistake and send. The message goes to nobody.
+    text: This is a practice chat with your friend Ana, who is inviting you over on Saturday. It is only an example, and the message goes to nobody.
   - title: A mistake and its fix
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
