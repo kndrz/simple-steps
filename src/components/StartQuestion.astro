@@ -1,0 +1,47 @@
+---
+/**
+ * One question of the start flow (docs/DESIGN.md, "Start flow"; decision 014): "Question n of 3",
+ * the question, one line why it is asked, and its answers as big plain links, each to the next
+ * question or to the suggested lessons. Back to the question before. No script, nothing typed,
+ * nothing stored: the answers so far are in the address.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  n: number;
+  question: string;
+  hint: string;
+  back: string;
+  answers: { href: string; title: string; sub?: string; id: string; lang?: string }[];
+}
+const { lang, n, question, hint, back, answers } = Astro.props;
+const t = makeT(lang);
+---
+<div class="where start-flow" data-start-flow={n}>
+  <div class="where-head">
+    <p class="lesson-name">{t('start.title')}</p>
+    <p class="step-count">{t('start.count', { n, total: 3 })}</p>
+  </div>
+  <h1>{question}</h1>
+  <p class="lead measure">{hint}</p>
+  <ul class="choices start-choices">
+    {
+      answers.map((a) => (
+        <li>
+          <a class="choice" href={a.href} data-answer={a.id}>
+            <span class="choice-title" lang={a.lang}>{a.title}</span>
+            {a.sub && <span lang={a.lang}>{a.sub}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="start-skip">
+    <a class="icon-link" href={back} data-back>
+      <ArrowLeft class="icon icon-dir" />
+      {t('start.back')}
+    </a>
+  </p>
+</div>

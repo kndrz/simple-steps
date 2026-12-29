@@ -3,12 +3,8 @@ import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { builtPages, config, draftLesson, guide, guideCover, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
 
-const welcomeHtml = () => readFileSync('dist/welcome/index.html', 'utf8');
-/** The lesson "Before you start" opens at step 1, a practice to try at once (src/lib/start.ts), if any. */
-const firstTry = () => welcomeHtml().match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-welcome-go\b/)?.[1];
 /** The words of "Start here" for a newcomer. */
 const startWords = () => t('home.start');
-const question = existsSync('dist/start/index.html');
 
 test('home: one big "Start here" key, seen without scrolling', async ({ page }) => {
   await page.goto(``);
@@ -48,72 +44,71 @@ test('home: says what stays private, and every lesson is one press away', async 
 test.describe('"Start here" without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('opens "Before you start", whose one key is a plain link to step 1 of a lesson that opens with its Try it (decision 013)', async ({
+  test('opens the start flow: three questions as plain links, then the suggested lessons, the first one key away (decision 014)', async ({
     page,
   }) => {
-    const id = firstTry();
-    test.skip(!id, 'no lesson opens with its practice here: "Before you start" opens the question or the first lesson');
-    if (config.start?.first) expect(id).toBe(config.start.first);
     await page.goto(``);
-    const title = (await page.locator(`[data-home-lesson][href="${config.basePath}lessons/${id}/"]`).textContent())?.trim() ?? '';
-    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.welcomeHint'));
+    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.startHint'));
     await page.getByRole('link', { name: t('home.start'), exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${root}welcome/$`));
-    await expect(page.locator('h1')).toHaveText(t('welcome.title'));
-    await expect(page.locator('.button-giant')).toHaveCount(1);
-    await expect(page.locator('[data-welcome-hint]')).toHaveText(t('home.tryHint', { title }));
-    await page.getByRole('link', { name: t('welcome.go') }).click();
-    await expect(page).toHaveURL(new RegExp(`${root}lessons/${id}/1/$`));
-    await expect(page.locator('main [data-try]')).toHaveCount(1);
+    await expect(page).toHaveURL(new RegExp(`${root}start/$`));
+    // Three questions, one a page: "Question n of 3", the question as the page's one heading.
+    for (const [n, key] of [
+      [1, 'start.deviceQ'],
+      [2, 'start.levelQ'],
+      [3, 'start.topicQ'],
+    ] as const) {
+      await expect(page.locator('.step-count')).toHaveText(t('start.count', { n, total: 3 }));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(t(key));
+      await expect(page.locator('input, textarea, select, form')).toHaveCount(0); // pressed, never typed
+      await page.locator('main .choice').first().click();
+    }
+    // The first device, the first level, the first topic: a beginner starts with the walking order's first lesson.
+    const first = config.start?.choices?.[0]?.lesson ?? 'any';
+    await expect(page).toHaveURL(new RegExp(`${root}start/phone/[^/]+/${first}/$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('start.resultTitle'));
+    const lessons = page.locator('[data-path-lesson]');
+    await expect(lessons).toHaveCount(3);
+    const walk = await page.request.get(`lessons/`).then((r) => r.text());
+    const firstOfWalk = walk.match(/data-lesson-id="([^"]+)"/)?.[1];
+    await expect(lessons.first()).toHaveAttribute('data-path-lesson', firstOfWalk!);
+    await page.locator('[data-start-go]').click();
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/${firstOfWalk}/1/$`));
   });
 });
 
-test('home: the start question is a plain link among the ways into the lessons, in the place of "Where do I start?"', async ({ page }) => {
+test('home: the start flow is also a plain link among the ways into the lessons (for a learner whose key says "Continue")', async ({
+  page,
+}) => {
   await page.goto(``);
   const ways = page.locator('.home-ways');
-  if (!question) {
-    await expect(ways.locator('[data-start-question]')).toHaveCount(0);
-    return;
-  }
-  // One link that asks where to begin: the question links "Where do I start?" for anyone not sure.
-  await expect(ways.locator('[data-where-link]')).toHaveCount(0);
   await ways.getByRole('link', { name: t('start.title'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}start/$`));
 });
 
-test('start: "What do you want to do?": up to four tasks, each a plain key to its lesson, named under it', async ({ page }) => {
-  test.skip(!question, 'this site has no start question');
-  const choices = config.start!.choices!;
+test('start: every answer leads on, Back goes one question back, nothing is stored by asking', async ({ page }) => {
   await page.goto(`start/`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('start.title'));
+  await expect(page.locator('main .choice')).toHaveCount(2); // a phone or a computer
+  await page.locator('[data-answer="computer"]').click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/computer/$`));
+  const levels = await page.locator('main .choice').count();
+  expect(levels).toBeGreaterThanOrEqual(2);
+  await page.locator('main .choice').last().click();
+  // The tasks of start.choices in their words, then "Not sure yet".
+  const choices = config.start?.choices ?? [];
   const keys = page.locator('main .choice');
-  await expect(keys).toHaveCount(choices.length);
-  expect(choices.length).toBeLessThanOrEqual(4);
-  await expect(page.locator('main .button:not(.button-secondary), main .button-giant')).toHaveCount(0); // no amber key: the learner picks
-  await expect(page.locator('input, textarea, select, form')).toHaveCount(0); // pressed, never typed
-  for (const [i, choice] of choices.entries()) {
-    const key = keys.nth(i);
-    await expect(key.locator('.choice-title')).toHaveText(t(`start.choices.${choice.words}`));
-    const title = (await page.request.get(`lessons/${choice.lesson}/`).then((r) => r.text())).match(/<h1[^>]*>([^<]+)</)?.[1]?.trim() ?? '';
-    await expect(key).toContainText(t('start.lesson', { title }));
-    await expect(key).toHaveAttribute('href', `${config.basePath}lessons/${choice.lesson}/`);
-  }
-  // Nothing is stored by asking.
+  await expect(keys).toHaveCount(choices.length + 1);
+  for (const [i, choice] of choices.entries())
+    await expect(keys.nth(i).locator('.choice-title')).toHaveText(t(`start.choices.${choice.words}`));
+  await expect(keys.last()).toHaveText(t('start.any'));
+  await page.locator('[data-back]').click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/computer/$`));
+  await page.locator('main .choice').last().click();
+  await keys.last().click();
+  await expect(page.locator('[data-path-lesson]')).toHaveCount(3);
+  await expect(page.locator('.button-giant')).toHaveCount(1);
   expect(await page.evaluate(() => [Object.keys(localStorage), document.cookie])).toEqual([[], '']);
-  await keys.first().click();
-  await expect(page).toHaveURL(new RegExp(`${root}lessons/${choices[0]!.lesson}/$`));
-});
-
-test('start: under the tasks, "Not sure? Answer a few questions" and "See all lessons"', async ({ page }) => {
-  test.skip(!question, 'this site has no start question');
-  await page.goto(`start/`);
-  if (existsSync('dist/where/index.html')) {
-    await page.getByRole('link', { name: t('start.where'), exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${root}where/$`));
-    await page.goBack();
-  }
-  await page.getByRole('link', { name: t('home.allLessons'), exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
+  await page.getByRole('link', { name: t('start.again'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
 });
 
 test('lesson: "Show me step by step" comes first, then the short version', async ({ page }) => {

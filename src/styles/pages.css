@@ -1478,86 +1478,70 @@ main[data-state="end"] .done-badge {
   content: '−' / '';
 }
 
-/* "Before you start" (/welcome/, decision 013): the learner's question and its answer as two chat
-   bubbles, then the promises, the one amber key, the other ways in and how lessons work, folded.
-   Two columns once the page has the room (a container query in rem, like home's). */
-.welcome-room {
-  container: welcome / inline-size;
-}
-.welcome-chat {
+/* The start flow's answer (/start/…/, decision 014): the suggested lessons as a numbered list, each a
+   big link with its title, what it is about and its time; then the one amber key to the first. */
+.start-path {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
-  max-width: 37.5rem;
-  margin-block: var(--s-4) var(--s-2);
+  max-width: 44rem;
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
 }
-.welcome-q {
-  justify-self: end;
-  max-width: 90%;
-  margin: 0;
-  padding: 0.5rem 1rem;
-  border: var(--bw) solid var(--line-strong);
-  border-radius: var(--r-2) var(--r-2) 0.3rem var(--r-2);
-  background: var(--card);
-  color: var(--ink);
-  font-size: 1.7rem;
-  font-weight: 750;
-  line-height: 1.2;
-}
-.welcome-a {
-  justify-self: start;
-  max-width: 95%;
-  margin: 0;
-  padding: 0.7rem 1rem;
-  border-radius: var(--r-2) var(--r-2) var(--r-2) 0.3rem;
-  background: var(--info-soft);
-  color: var(--info-ink);
-  line-height: 1.4;
-}
-.welcome-free {
-  margin: var(--s-2) 0 0;
-  font-weight: 600;
-}
-.welcome .home-start {
-  margin: var(--s-3) 0 var(--s-2);
-}
-.welcome-other {
-  margin-block: var(--s-4) var(--s-2);
-}
-.welcome-how {
-  margin-block: var(--s-2) var(--s-5);
-}
-.welcome-how > summary {
+.start-path-link {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
   min-height: 3rem;
-  padding-block: 0.6rem;
-  font-weight: 600;
-  cursor: pointer;
+  padding: var(--s-3) var(--s-4);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-3);
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
 }
-.welcome-how > ul {
-  margin: var(--s-2) 0 0;
+.start-path-link:hover .start-path-title {
+  text-decoration: underline;
 }
-@media (max-height: 600px) {
-  .welcome-q {
-    font-size: 1.5rem;
-  }
-  .welcome-chat {
-    gap: var(--s-2);
-    margin-block: var(--s-2) 0;
-  }
-  .welcome-free {
-    margin-top: var(--s-2);
-  }
+.start-path-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 800;
 }
-@container welcome (min-width: 56rem) {
-  .welcome {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: var(--s-6);
-    align-items: start;
-  }
-  .welcome-q {
-    font-size: 2.4rem;
-  }
-  .welcome-a {
-    font-size: 1.25rem;
+.start-path li:not(:first-child) .start-path-n {
+  background: var(--sunken);
+  color: var(--ink);
+}
+.start-path-words {
+  display: grid;
+  flex: 1;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.start-path-title {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.start-path-time {
+  color: var(--ink-soft);
+}
+/* Back on a question and the links under "Your start": plain links on their own line, 48px tall to press. */
+.start-flow [data-back],
+.start-result .icon-link {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.75rem;
+}
+@media (max-width: 33.99em) {
+  .start-path-link {
+    padding: var(--s-3);
   }
 }

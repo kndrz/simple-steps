@@ -1,0 +1,3 @@
+section: Changed
+
+**"Start here" asks three short questions, then suggests where to start.** Which device (a phone or a computer), how much you already know (the levels, in their everyday words) and what you want to learn first (the tasks of `start.choices`, then "Not sure yet"), one question a page, then "Your start": three lessons in order, beginners first "How this website works". It replaces "Before you start" (`/welcome/`) and `start.first`, which is ignored now. Forks: translate the new `start` words in `locales/<lang>.json` (the `welcome` block is gone) and check `ladder:` in `content/<lang>/levels.yaml`.

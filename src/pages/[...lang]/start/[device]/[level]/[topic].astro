@@ -1,0 +1,67 @@
+---
+/**
+ * The start flow's answer (decision 014): the lessons suggested for the device, level and topic, in
+ * order (src/lib/start.ts › startPath): the one amber key to the first one's step 1 on the first
+ * screen, then the list, each with its time. Under them: answer again, or all lessons.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
+import Base from '../../../../../layouts/Base.astro';
+import { fill, levelsFor, startLessonsFor } from '../../../../../lib/content';
+import { makeT } from '../../../../../lib/i18n';
+import { startPaths } from '../../../../../lib/paths';
+import { type DeviceKind, startPath } from '../../../../../lib/start';
+import { langOf, localeHref } from '../../../../../lib/urls';
+
+export const getStaticPaths = () => startPaths(3);
+
+const lang = langOf(Astro.params.lang);
+const { device, level, topic } = Astro.params as { device: DeviceKind; level: string; topic: string };
+const t = makeT(lang);
+const levels = (await levelsFor(lang)).levels.map((l) => l.id);
+const path = startPath(await startLessonsFor(lang), levels, { device, level, topic });
+const first = path[0];
+const firstHref = first ? (first.perDevice ? localeHref(lang, 'lessons', first.slug) : localeHref(lang, 'lessons', first.slug, 1)) : localeHref(lang, 'lessons');
+---
+<Base lang={lang} title={`${t('start.resultTitle')} – ${t('start.title')}`} description={t('start.resultHint')}>
+  <div class="start-result" data-start-result>
+    <h1>{t('start.resultTitle')}</h1>
+    <p class="lead measure">{t('start.resultHint')}</p>
+    <p class="home-start">
+      <a class="button button-giant" href={firstHref} data-start-go>
+        {t('start.go')}
+        <ArrowRight class="icon icon-dir" />
+      </a>
+    </p>
+    <ol class="start-path">
+      {
+        path.map(({ localized: l }, i) => (
+          <li data-path-lesson={l.slug}>
+            <a class="start-path-link" href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined}>
+              <span class="start-path-n" aria-hidden="true">{i + 1}</span>
+              <span class="start-path-words">
+                <span class="start-path-title">{fill(l.data.title, l.lang, l.source)}</span>
+                <span class="start-path-time" lang={lang}>{t('lessons.minutes', { n: l.data.minutes })}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+    <ul class="link-list start-other">
+      <li>
+        <a class="icon-link" href={localeHref(lang, 'start')} data-start-again>
+          <RotateCcw class="icon" />
+          {t('start.again')}
+        </a>
+      </li>
+      <li>
+        <a class="icon-link" href={localeHref(lang, 'lessons')} data-all-link>
+          <BookOpen class="icon" />
+          {t('home.allLessons')}
+        </a>
+      </li>
+    </ul>
+  </div>
+</Base>

@@ -24,7 +24,6 @@ legal:
 features: { progressSync: false, emailCodeLogin: false }
 backend: { url: '' }
 start:
-  first: 23-type-text
   choices: [{ words: device, lesson: 23-type-text }, { words: email, lesson: 01-email }]
 `);
 const variant = (patch: (c: any) => void) => {
@@ -100,7 +99,6 @@ describe('site config', () => {
     ['duplicate locale', (c: any) => (c.locales = ['lt', 'lt'])],
     ['host outside the EEA without a safeguard', (c: any) => (c.legal.hostingProvider = { name: 'H', country: 'US', outsideEEA: true })],
     ['analytics switched on (principles: never)', (c: any) => (c.features.analytics = true)],
-    ['start.first that is not a lesson id', (c: any) => (c.start.first = '../privacy')],
     ['a start task pointing at something that is not a lesson id', (c: any) => (c.start.choices[1].lesson = '../privacy')],
     ['a start task without its words', (c: any) => delete c.start.choices[0].words],
     ['a start task whose words are not a locales key', (c: any) => (c.start.choices[0].words = 'Use my phone')],
@@ -117,13 +115,12 @@ describe('site config', () => {
 
   it('the start block is optional, each part of it too, and names lessons that exist in every language', () => {
     const c = parseConfig(readFileSync('site.config.yaml', 'utf8'));
-    const ids = [c.start?.first, ...(c.start?.choices ?? []).map((choice) => choice.lesson)].filter((id) => id !== undefined);
+    const ids = (c.start?.choices ?? []).map((choice) => choice.lesson);
     for (const id of ids) {
       for (const lang of c.locales) expect(existsSync(`content/${lang}/lessons/${id}/index.md`), `${lang}: ${id}`).toBe(true);
     }
     expect(parseConfig(variant((c) => delete c.start)).start).toBeUndefined();
-    expect(parseConfig(variant((c) => delete c.start.first)).start).toEqual({ choices: base.start.choices });
-    expect(parseConfig(variant((c) => delete c.start.choices)).start).toEqual({ first: '23-type-text' });
+    expect(parseConfig(variant((c) => delete c.start.choices)).start).toEqual({});
   });
 
   it('an older config with the email question (start.noEmail / hasEmail) stops with what to do, not in silence', () => {

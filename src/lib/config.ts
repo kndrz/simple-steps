@@ -157,15 +157,13 @@ const configSchema = z
      */
     allowUnverified: z.union([z.boolean(), z.url()]).default(false),
     /**
-     * How a newcomer starts (src/lib/start.ts). `first`: the lesson "Start here" opens at its first
-     * step, a practice to try at once (it needs `practiceFirst: true`); left out = the first such
-     * lesson of the walking order. `choices`: the start question "What do you want to do?", up to
-     * four tasks, each the key of its words in locales/<lang>.json (`start.choices.<words>`) and the
-     * lesson it opens; left out = no question page.
+     * How a newcomer starts (src/lib/start.ts, the start flow). `choices`: the answers of its question
+     * "What would you like to learn first?", up to four tasks, each the key of its words in
+     * locales/<lang>.json (`start.choices.<words>`) and a lesson of its topic (the first suggested, its
+     * group the rest); left out = only "Not sure yet".
      */
     start: z
       .object({
-        first: lessonId.optional(),
         choices: z
           .array(
             z.object({

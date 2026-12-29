@@ -94,23 +94,20 @@ features:
 
 # How a newcomer starts. Lessons are named by id (the folder name in content/<lang>/lessons/).
 start:
-  # "Start here" on home opens this lesson at step 1, a practice to try at once: a first right answer
-  # within a minute. It must be published and open with its practice (practiceFirst: true). Leave the
-  # line out for the first such lesson of the walking order; with none at all, "Start here" opens
-  # the question below, or the first lesson.
-  first: 05-first-ai-question
-  # The question "What do you want to do?" (/start/, linked from home): up to 4 tasks, each the key
-  # of its words in every locales/<lang>.json (start.choices.<words>) and the lesson it opens. Under
-  # them: "Not sure? Answer a few questions" and "See all lessons". Leave it out for no question.
+  # "Start here" on home opens the start flow (/start/, decision 014): which device, how far the
+  # learner is (the levels in levels.yaml), what to learn first, then three lessons to start with.
+  # choices: the answers of "What would you like to learn first?", up to 4, each the key of its words
+  # in every locales/<lang>.json (start.choices.<words>) and a lesson of its topic: the first one
+  # suggested, then the next of its group (groups.yaml). "Not sure yet" always comes last.
   choices:
+    - { words: ai, lesson: 05-first-ai-question }
     - { words: device, lesson: 23-type-text }
     - { words: email, lesson: 01-email }
     - { words: scams, lesson: 04-scams }
-    - { words: ai, lesson: 05-first-ai-question }
 
 # One lesson offered on home above the title, a short link for visitors who came for it (its id;
-# the link shows the lesson's title). Leave it out for none. Upstream has none: the first question
-# to AI is where "Start here" leads already (decision 013).
+# the link shows the lesson's title). Leave it out for none. Upstream has none: "Start here" asks
+# what to learn first (decision 014).
 
 # Lessons marked unverified: (their button names are not yet read off the real screen) may be
 # published, each page with a short note saying so: false, true, or the url of the site this was

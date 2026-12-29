@@ -1,7 +1,7 @@
 {
   "about": "Marks on step pictures: x, y, width, height in pixels of the file. Written by scripts/picture-marks.mjs; fix by hand if a find is wrong.",
   "pictures": {
-    "7558f8495eae6e71": {
+    "95652dbeade2c134": {
       "file": "media/en/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -10,7 +10,7 @@
         [32,756,1104,144]
       ]
     },
-    "960b02458217f012": {
+    "7e64ec1748f3739d": {
       "file": "media/en/00-how-to-use/2.webp",
       "size": [1200,900],
       "marks": [
@@ -18,15 +18,15 @@
         [64,564,1072,336]
       ]
     },
-    "221828473414f527": {
+    "76c18d7e81793873": {
       "file": "media/en/00-how-to-use/4.webp",
-      "size": [1200,590],
+      "size": [1200,900],
       "marks": [
-        [332,84,304,188],
-        [64,284,1072,120]
+        [332,460,304,188],
+        [64,664,1072,120]
       ]
     },
-    "c0a49f2fc2b29ce5": {
+    "ec343523bc2892e8": {
       "file": "media/en/00-how-to-use/5-poster.webp",
       "size": [1200,900],
       "marks": [
@@ -35,12 +35,12 @@
         [292,492,188,64]
       ]
     },
-    "30bf5dac4d0d91ba": {
+    "7a28fe6f3484926d": {
       "file": "media/en/00-how-to-use/6.webp",
-      "size": [518,248],
+      "size": [492,248],
       "marks": [
-        [256,8,240,128],
-        [52,44,188,60]
+        [228,8,244,128],
+        [24,44,192,60]
       ]
     },
     "a2aed75998cf8ce2": {

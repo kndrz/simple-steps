@@ -1,57 +1,93 @@
 /**
- * How a newcomer starts (src/lib/start.ts): the lesson "Start here" opens at step 1, and the tasks
- * of the start question. Made-up lessons, so the rules hold in a fork whatever it publishes; the
+ * How a newcomer starts (src/lib/start.ts): the lessons the start flow suggests, and the tasks of its
+ * question "What would you like to learn first?". Made-up lessons, so the rules hold in a fork whatever it publishes; the
  * last test reads this site's own config and lessons.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
-import { firstTry, hasStartQuestion, type StartLesson, startChoices } from '../../src/lib/start';
+import { ANY_TOPIC, hasStartQuestion, PATH_LENGTH, type StartLesson, startChoices, startPath } from '../../src/lib/start';
 
 const lesson = (slug: string, own: Partial<StartLesson> = {}): StartLesson => ({
   slug,
   shortOnly: false,
-  practiceFirst: false,
   perDevice: false,
   switchedOff: false,
+  group: 'device',
+  level: 'start',
   ...own,
 });
 
-/** A walking order: a guide, a draft practice, a practice per device, then two that open with their practice. */
+const levels = ['start', 'everyday', 'confident', 'advanced'];
+/** A walking order: the guide, AI lessons, device lessons (one for phones only), a draft, one switched off, a scam lesson. */
 const walk = [
-  lesson('00-guide'),
-  lesson('20-draft', { practiceFirst: true, shortOnly: true }),
-  lesson('21-photo', { practiceFirst: true, perDevice: true }),
-  lesson('22-off', { practiceFirst: true, switchedOff: true }),
-  lesson('23-type', { practiceFirst: true }),
-  lesson('24-copy', { practiceFirst: true }),
-  lesson('01-email'),
+  lesson('00-guide', { group: 'internet' }),
+  lesson('05-ai-first', { group: 'ai' }),
+  lesson('23-type'),
+  lesson('24-photo', { platforms: ['android', 'iphone'] }),
+  lesson('20-draft', { shortOnly: true }),
+  lesson('22-off', { switchedOff: true }),
+  lesson('04-scams', { group: 'safe' }),
+  lesson('01-email', { group: 'talk', level: 'everyday' }),
+  lesson('13-trust-ai', { group: 'ai', level: 'confident' }),
+  lesson('16-chatgpt', { group: 'ai', level: 'confident' }),
+  lesson('14-agents', { group: 'ai', level: 'advanced' }),
 ];
+const ids = (l: StartLesson[]) => l.map((x) => x.slug);
 
-describe('the first try ("Start here")', () => {
-  it('left out: the first lesson of the walking order that opens with its practice, at once', () => {
-    expect(firstTry(undefined, walk, 'en')?.slug).toBe('23-type');
-    expect(firstTry({ choices: [{ words: 'email', lesson: '01-email' }] }, walk, 'en')?.slug).toBe('23-type');
+describe('the lessons the start flow suggests', () => {
+  it('a beginner starts with the first lesson, then the topic and its group', () => {
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'start', topic: '05-ai-first' }))).toEqual([
+      '00-guide',
+      '05-ai-first',
+      '13-trust-ai',
+    ]);
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'start', topic: '23-type' }))).toEqual([
+      '00-guide',
+      '23-type',
+      '24-photo',
+    ]);
   });
 
-  it('named: that lesson, also when it is not the first such one', () => {
-    expect(firstTry({ first: '24-copy' }, walk, 'en')?.slug).toBe('24-copy');
+  it('a lesson for other devices is left out', () => {
+    expect(ids(startPath(walk, levels, { device: 'computer', level: 'start', topic: '23-type' }))).not.toContain('24-photo');
   });
 
-  it('none at all: undefined ("Start here" opens the question or the first lesson, as before)', () => {
-    expect(firstTry(undefined, [lesson('00-guide'), lesson('01-email')], 'en')).toBeUndefined();
+  it('further on: no first lesson, nothing below the level, then other groups so the list is full', () => {
+    expect(ids(startPath(walk, levels, { device: 'computer', level: 'confident', topic: '05-ai-first' }))).toEqual([
+      '13-trust-ai',
+      '16-chatgpt',
+      '14-agents',
+    ]);
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'advanced', topic: '05-ai-first' }))).toEqual([
+      '14-agents',
+      '05-ai-first',
+      '13-trust-ai',
+    ]);
   });
 
-  it.each([
-    ['99-nope', /no such lesson in content\/es\//],
-    ['00-guide', /does not open with its practice \(practiceFirst: true\)/],
-    ['20-draft', /only its short version is published here/],
-    ['21-photo', /differ per device/],
-    ['22-off', /switched off on this site/],
-  ])('named %s: the build stops and says why', (first, why) => {
-    expect(() => firstTry({ first }, walk, 'es')).toThrow(why);
-    expect(() => firstTry({ first }, walk, 'es')).toThrow(`site.config.yaml: start.first is "${first}", but in es`);
+  it('not sure yet: the walking order from the level', () => {
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'start', topic: ANY_TOPIC }))).toEqual([
+      '00-guide',
+      '05-ai-first',
+      '23-type',
+    ]);
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'everyday', topic: ANY_TOPIC }))).toEqual([
+      '00-guide',
+      '01-email',
+      '13-trust-ai',
+    ]);
+  });
+
+  it('never a draft or a lesson switched off, always as many as it can', () => {
+    for (const level of levels)
+      for (const topic of [ANY_TOPIC, '05-ai-first', '23-type', '04-scams', '01-email']) {
+        const path = startPath(walk, levels, { device: 'phone', level, topic });
+        expect(path).toHaveLength(PATH_LENGTH);
+        expect(ids(path)).not.toContain('20-draft');
+        expect(ids(path)).not.toContain('22-off');
+      }
   });
 });
 
@@ -72,7 +108,7 @@ describe('the start question ("What do you want to do?")', () => {
 
   it('no tasks: no question page', () => {
     expect(hasStartQuestion(undefined)).toBe(false);
-    expect(hasStartQuestion({ first: '23-type' })).toBe(false);
+    expect(hasStartQuestion({})).toBe(false);
     expect(startChoices(undefined, walk, 'en')).toEqual([]);
   });
 
@@ -94,11 +130,5 @@ describe("this site's start", () => {
       const words = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).start?.choices ?? {};
       for (const choice of config.start?.choices ?? []) expect(words[choice.words], `${lang}: start.choices.${choice.words}`).toBeTruthy();
     }
-  });
-
-  it('the lesson named as the first try opens with its practice in every language', () => {
-    const first = config.start?.first;
-    if (!first) return;
-    for (const lang of config.locales) expect(front(lang, first).practiceFirst, `${lang}: ${first}`).toBe(true);
   });
 });

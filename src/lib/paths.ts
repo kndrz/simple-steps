@@ -2,6 +2,7 @@ import { loadConfig } from './config';
 import { isSwitchedOff, lessonLevelsFor, lessonPagesFor, pagesFor, whereFor } from './content';
 import { practiceLevelsFor } from './practice-page';
 import { variantsOf } from './progress/devices';
+import { ANY_TOPIC, DEVICE_KINDS, hasStartQuestion } from './start';
 import { langParam } from './urls';
 
 // The default language has no URL segment (it lives at the site root), so its `lang` param is
@@ -135,6 +136,34 @@ export async function pagePaths() {
   const out = [];
   for (const lang of loadConfig().locales) {
     for (const page of await pagesFor(lang)) out.push({ params: { lang: langParam(lang), page: page.slug }, props: { page } });
+  }
+  return out;
+}
+
+/**
+ * The pages of the start flow (src/pages/[...lang]/start/, decision 014), `depth` answers deep: 1 the level
+ * question (a device kind), 2 the topic question (and a level), 3 the suggested lessons (and a topic).
+ * Topics: the lessons of start.choices, then ANY_TOPIC.
+ */
+export async function startPaths(depth: 1 | 2 | 3) {
+  const config = loadConfig();
+  const topics = [...(hasStartQuestion(config.start) ? (config.start?.choices ?? []).map((c) => c.lesson) : []), ANY_TOPIC];
+  const out = [];
+  for (const lang of config.locales) {
+    const levels = (await lessonLevelsFor(lang)).map((l) => l.id);
+    for (const device of Object.keys(DEVICE_KINDS)) {
+      if (depth === 1) {
+        out.push({ params: { lang: langParam(lang), device } });
+        continue;
+      }
+      for (const level of levels) {
+        if (depth === 2) {
+          out.push({ params: { lang: langParam(lang), device, level } });
+          continue;
+        }
+        for (const topic of topics) out.push({ params: { lang: langParam(lang), device, level, topic } });
+      }
+    }
   }
   return out;
 }

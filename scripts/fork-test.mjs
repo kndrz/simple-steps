@@ -532,26 +532,25 @@ const groups = parse(readFileSync(join(work, `content/${lang}/groups.yaml`), 'ut
 const base = forked.basePath;
 must(/class="short-list"/.test(read('lessons/00-how-to-use/index.html')), 'a lesson does not start with its short version');
 must(existsSync(join(dist, 'lessons/00-how-to-use/print/index.html')), 'no printable lesson page');
-// "Start here" opens "Before you start", whose one key opens the first try at its step 1, a practice
-// (site.config.yaml › start.first); home links the start question, whose tasks open the lessons the
-// config names, with a way to the list.
-must(read('index.html').includes(`href="${base}welcome/" data-start`), 'the big home button does not open "Before you start" (/welcome/)');
-must(
-  new RegExp(`href="${base}lessons/${forked.start.first}/1/"[^>]*\\sdata-welcome-go\\b`).test(read('welcome/index.html')),
-  `the key of "Before you start" does not open the practice of ${forked.start.first} (start.first) at step 1`,
-);
-must(
-  read(`lessons/${forked.start.first}/1/index.html`).includes('data-try-data'),
-  `step 1 of ${forked.start.first} has no practice to try`,
-);
-must(read('index.html').includes(`href="${base}start/" data-start-question`), 'home does not link the start question');
-for (const choice of forked.start.choices) {
+// "Start here" opens the start flow (decision 014): which device, which level, what first, then the
+// lessons to start with. The third question offers the tasks of site.config.yaml › start.choices;
+// the answer page opens the first lesson and links the list.
+must(read('index.html').includes(`href="${base}start/" data-start`), 'the big home button does not open the start flow (/start/)');
+must(read('start/index.html').includes(`href="${base}start/phone/"`), 'the start flow does not ask for the device');
+const firstLevel = levelsFile[0].id;
+must(read('start/phone/index.html').includes(`href="${base}start/phone/${firstLevel}/"`), 'the start flow does not ask for the level');
+for (const choice of forked.start?.choices ?? []) {
   must(
-    read('start/index.html').includes(`href="${base}lessons/${choice.lesson}/" data-choice`),
-    `the start question does not lead to ${choice.lesson} (start.choices)`,
+    read(`start/phone/${firstLevel}/index.html`).includes(`href="${base}start/phone/${firstLevel}/${choice.lesson}/"`),
+    `the start flow does not offer ${choice.lesson} (start.choices)`,
   );
 }
-must(read('start/index.html').includes(`href="${base}lessons/" data-all-link`), 'the start question has no way to the list of lessons');
+const startAnswer = read(`start/phone/${firstLevel}/any/index.html`);
+must(
+  new RegExp(`href="${base}lessons/[^"/]+/(1/)?"[^>]*\\sdata-start-go\\b`).test(startAnswer),
+  '"Your start" has no key to its first lesson',
+);
+must(startAnswer.includes(`href="${base}lessons/" data-all-link`), '"Your start" has no way to the list of lessons');
 must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');
 // Levels, tracks and short versions come from content/es/ (copied from the English template). The
 // lessons list and home go level by level, the list by topic track by track; a level or a track
@@ -603,12 +602,8 @@ for (let n = 1; n <= questions; n++) {
   must(read(where).includes(yes), `${where}: "Yes" does not lead on (${yes})`);
 }
 must(!existsSync(join(dist, `where/${questions + 1}`)), 'a "Where do I start?" page beyond the last question');
-// Home links it itself, or through the start question ("Not sure? Answer a few questions").
-must(
-  read('lessons/index.html').includes(`href="${base}where/"`) &&
-    (read('index.html').includes(`href="${base}where/"`) || read('start/index.html').includes(`href="${base}where/"`)),
-  'the lessons list, or home and its start question, do not link to "Where do I start?"',
-);
+// The lessons list links it (home's start flow asks its own questions, decision 014).
+must(read('lessons/index.html').includes(`href="${base}where/"`), 'the lessons list does not link to "Where do I start?"');
 must(
   existsSync(join(dist, 'en/levels/index.html')) && existsSync(join(dist, 'en/where/index.html')),
   'English lacks the levels or "Where do I start?"',

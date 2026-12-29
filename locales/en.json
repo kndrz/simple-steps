@@ -41,8 +41,7 @@
     "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
     "start": "Start here",
     "featured": "Or go straight to: {title}",
-    "welcomeHint": "First a few words about AI, then your first question.",
-    "tryHint": "Your first task: {title}.",
+    "startHint": "Three short questions, and we suggest where to start.",
     "allLessons": "See all lessons",
     "moreLessons": "Show the other lessons at this level ({n})",
     "noAccount": "No account and no password.",
@@ -57,29 +56,30 @@
     "howItWorks": "First time here? See how this website works"
   },
   "start": {
-    "title": "What do you want to do?",
-    "hint": "Pick one to start with. Every lesson stays open.",
-    "choices": {
-      "device": "Use my phone or computer",
-      "email": "Start using email",
-      "scams": "Spot a scam",
-      "ai": "Ask AI a question"
+    "title": "Where to start?",
+    "count": "Question {n} of {total}",
+    "back": "Back",
+    "deviceQ": "What will you learn on?",
+    "deviceHint": "The lessons will show this device. You can pick another one later.",
+    "devices": {
+      "phone": { "title": "A phone", "sub": "Android or iPhone" },
+      "computer": { "title": "A computer", "sub": "Windows, Mac or Chromebook" }
     },
-    "lesson": "Lesson: {title}",
-    "where": "Not sure? Answer a few questions"
-  },
-  "welcome": {
-    "title": "What is AI?",
-    "lead": "Artificial intelligence (AI) is a program you talk to in plain words. You ask, it answers. Sometimes it gets things wrong.",
-    "free": "Free. No ads. No account needed.",
-    "go": "Ask AI",
-    "choose": "Other lessons: phone, computer, email, scams",
-    "howTitle": "How do lessons work?",
-    "how": {
-      "one": "One lesson, one task, one step at a time.",
-      "saved": "The site remembers where you stopped (on this device only).",
-      "stuck": "Not sure what to do? Press “{stuck}” at the top of the step."
-    }
+    "levelQ": "How much do you already know?",
+    "levelHint": "Pick what fits best. There is no wrong answer.",
+    "topicQ": "What would you like to learn first?",
+    "topicHint": "You can learn everything else later too: every lesson is open.",
+    "choices": {
+      "device": "Use a phone or a computer",
+      "email": "Start using email",
+      "scams": "Spot scams",
+      "ai": "Use artificial intelligence (AI)"
+    },
+    "any": "Not sure yet: show me where to start",
+    "resultTitle": "Your start",
+    "resultHint": "We suggest these lessons, in this order. The others stay where they are: every lesson is open.",
+    "go": "Start the first lesson",
+    "again": "Answer again"
   },
   "lessons": {
     "title": "Lessons",

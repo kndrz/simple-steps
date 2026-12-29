@@ -1,0 +1,27 @@
+---
+/**
+ * The start flow, question 1 of 3 (docs/DESIGN.md, "Start flow"; decision 014): "Start here" on home
+ * opens it. Which device the learner will learn on: a phone or a computer. Each answer leads to
+ * question 2 (src/components/StartQuestion.astro).
+ */
+import Base from '../../../layouts/Base.astro';
+import StartQuestion from '../../../components/StartQuestion.astro';
+import { makeT } from '../../../lib/i18n';
+import { localePaths } from '../../../lib/paths';
+import { DEVICE_KINDS } from '../../../lib/start';
+import { langOf, localeHref } from '../../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const t = makeT(lang);
+const answers = Object.keys(DEVICE_KINDS).map((kind) => ({
+  id: kind,
+  href: localeHref(lang, 'start', kind),
+  title: t(`start.devices.${kind}.title`),
+  sub: t(`start.devices.${kind}.sub`),
+}));
+---
+<Base lang={lang} title={`${t('start.deviceQ')} – ${t('start.title')}`} description={t('start.deviceHint')}>
+  <StartQuestion lang={lang} n={1} question={t('start.deviceQ')} hint={t('start.deviceHint')} back={localeHref(lang)} answers={answers} />
+</Base>
