@@ -13,6 +13,7 @@
  * The one shown of several items (`data-try-item`) is the part pressed last (src/scripts/try-it.ts).
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowUp from '@lucide/astro/icons/arrow-up';
 import Copy from '@lucide/astro/icons/copy';
 import SendHorizontal from '@lucide/astro/icons/send-horizontal';
 import PhoneFrame from './PhoneFrame.astro';
@@ -27,6 +28,9 @@ interface Props {
 }
 const { tryIt, t, w, labelLang } = Astro.props;
 const words = tryIt.words;
+// A chat with an AI (an answer written in advance, lesson 5) sends with a round arrow-up key, as AI apps draw
+// it; a chat with a person keeps the paper plane of messaging apps.
+const aiChat = Boolean(words.reply);
 ---
 {/* Each state is drawn whole (the top of the chat: Back drawn only, a round picture, the name); only what a task can press is a button. */}
 <PhoneFrame>
@@ -62,7 +66,7 @@ const words = tryIt.words;
         }
       </button>
       <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
-        <SendHorizontal class="icon icon-dir" />
+        {aiChat ? <ArrowUp class="icon icon-ai-send" /> : <SendHorizontal class="icon icon-dir" />}
       </button>
     </div>
   </div>
@@ -114,7 +118,7 @@ const words = tryIt.words;
             <span class="try-caret" aria-hidden="true" />
           </span>
           <span class="try-icon-key try-send">
-            <SendHorizontal class="icon icon-dir" />
+            {aiChat ? <ArrowUp class="icon icon-ai-send" /> : <SendHorizontal class="icon icon-dir" />}
           </span>
         </div>
       </div>
@@ -150,7 +154,7 @@ const words = tryIt.words;
             ))}
           </button>
           <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
-            <SendHorizontal class="icon icon-dir" />
+            {aiChat ? <ArrowUp class="icon icon-ai-send" /> : <SendHorizontal class="icon icon-dir" />}
           </button>
         </div>
       </div>
@@ -193,7 +197,7 @@ const words = tryIt.words;
     </ul>
     <div class="try-compose">
       <span class="try-field try-box"><span class="try-placeholder">{w(words.placeholder)}</span></span>
-      <span class="try-icon-key try-send"><SendHorizontal class="icon icon-dir" /></span>
+      <span class="try-icon-key try-send">{aiChat ? <ArrowUp class="icon icon-ai-send" /> : <SendHorizontal class="icon icon-dir" />}</span>
     </div>
   </div>
 </PhoneFrame>

@@ -223,6 +223,8 @@ const data = {
      the step still shows what the task was for (review of PR 506). */
   chat?.draft && chat.reply && (
     <div class="try-noscript try-noscript-chat" data-needs-js lang={lesson.lang}>
+      {/* Nothing to send here: say what the two lines are (walk of lesson 5 without JavaScript). */}
+      <p class="try-noscript-lead" lang={labelLang ?? lang}>{t('practice.noScriptChat')}</p>
       <p class="is-mine">{w(chat.draft)}</p>
       <p>{w(chat.reply)}</p>
     </div>

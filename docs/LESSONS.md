@@ -1051,8 +1051,10 @@ fix (`I am comign`).
   Over it, "Once more: 1 of 2" instead of "Task 3 of 3", and one plain line why ("This task comes
   back once, so it sticks."), never how many were missed. Missed again, it does not come back a
   third time. "Practice finished." and the Open key come after it; a task right the first time
-  never returns. Remembered only while the page is open: a reload starts the practice clean, and
-  Next never waits for it.
+  never returns. The last task, without a variant, does not come back first: right after itself it
+  would be the same screen twice in a row ("Once more: 1 of 1" in a practice of one task, lesson 5),
+  which teaches nothing. Remembered only while the page is open: a reload starts the practice clean
+  (Back after Next shows a finished practice's end again), and Next never waits for it.
 - **A variant: the same skill on another example** (`variant:`, optional). Asked instead of the
   task when it comes back: retrieval on a new example is what carries over to the learner's own
   screen. The same kind of task as its own (no `do:`), with its own `ask`, `target` (or `accept`,

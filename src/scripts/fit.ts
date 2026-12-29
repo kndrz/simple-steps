@@ -755,18 +755,26 @@ export function initFit() {
       if (edge - box.top >= PRESSABLE * remPx()) continue;
       cover = Math.max(cover, Math.ceil(edge - box.top) + 1);
     }
-    // A line of the step's words the line's edge runs through: the bar covers it whole, a solid band
-    // under the last whole line (the 320 × 568 walk: "↓ More below" lay over half a line of words).
-    const walker = document.createTreeWalker(
-      player?.querySelector('.player-say > .step-text') ?? document.createElement('div'),
-      NodeFilter.SHOW_TEXT,
-    );
+    // A line of the step's words (or of the words to copy, a note's) the line's edge runs through: the
+    // bar covers it whole, a solid band under the last whole line (the 320 × 568 walk: "↓ More below"
+    // lay over half a line of words; the sweep at 320 × 640: lesson 35 step 2, the Copy box's second line).
+    // An example chat's or card's line too (the sweep at 320 × 640: half of "You: Thanks, …" over the band, lessons 45, 12 and some 40 more step 1s).
+    const walker = document.createTreeWalker(player ?? document.createElement('div'), NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (!node.textContent?.trim() || !node.parentElement?.checkVisibility() || node.parentElement.closest('dialog, [hidden]')) continue;
+      const parent = node.parentElement;
+      if (
+        !node.textContent?.trim() ||
+        !parent?.checkVisibility() ||
+        parent.closest('dialog, [hidden], button, .button, input, select, textarea, .player-nav, .player-try, svg')
+      )
+        continue;
+      // Lines a folded box hides (the words to copy past their third line) are no lines in sight.
+      const clip = parent.closest('.prompt-text:not(.is-open)')?.getBoundingClientRect().bottom ?? Number.POSITIVE_INFINITY;
       const range = document.createRange();
       range.selectNodeContents(node);
       for (const line of range.getClientRects()) {
-        if (line.height > 0 && line.top < edge - 0.5 && line.bottom > edge + 0.5) cover = Math.max(cover, Math.ceil(edge - line.top) + 1);
+        if (line.height > 0 && line.top < clip - 0.5 && line.top < edge - 0.5 && line.bottom > edge + 0.5)
+          cover = Math.max(cover, Math.ceil(edge - line.top) + 1);
       }
     }
     // A block whose top edge only peeks over the line (a Copy box's dashed frame): under the band too.

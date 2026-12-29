@@ -342,8 +342,10 @@ for (const path of tries.filter(inScope)) {
         await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
         expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);
       }
-      // Each task answered wrong comes back once, in that order, "Once more: 1 of 2"; then the end.
+      // Each task answered wrong comes back once, in that order, "Once more: 1 of 2"; then the end. The last
+      // task, without a variant, does not come back first: never the same screen twice in a row (lesson 5).
       const variants = await variantsOf(page);
+      if (missed[0] === tasks.length - 1 && !variants[missed[0]]) missed.shift();
       for (const [n, i] of missed.entries()) {
         const now = await taskNow(page);
         expect(now?.key, `coming back ${n + 1}`).toBe(variants[i] ? `v${i}` : `${i}`);

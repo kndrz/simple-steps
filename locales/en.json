@@ -432,7 +432,8 @@
     "hintLabel": "Hint:",
     "done": "Practice finished.",
     "restart": "Practise again",
-    "noScript": "This browser can't show the practice screen. The steps work without it."
+    "noScript": "This browser can't show the practice screen. The steps work without it.",
+    "noScriptChat": "Here are the question and the AI's answer, as you would see them in the chat:"
   },
   "check": {
     "title": "Check yourself",

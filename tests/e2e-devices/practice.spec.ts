@@ -75,10 +75,10 @@ test('phone-home: a grid of apps with their names; the one pressed opens', async
   await page.getByRole('button', { name: t('practice.hint') }).click();
   await expect(part(page, 'camera')).toHaveClass(/is-hinted/);
   await doRight(page, (await tasksOf(page))[0]!);
-  // Missed first (a wrong app, then the hint): the task comes back once on the grid, then the end.
-  await expect(state(page, 'home')).toBeVisible();
-  expect(await doReturns(page)).toBe(1);
+  // Missed first (a wrong app, then the hint), but the only task: it does not come back at once on the
+  // same grid (never one screen twice in a row, docs/LESSONS.md); the end.
   await expect(state(page, 'opened')).toBeVisible();
+  await expect(feedback(page)).toContainText(await says(page, 'done'));
   await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'camera');
 });
 

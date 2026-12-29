@@ -1141,6 +1141,9 @@ html[data-js] main .help:not(:target) {
   .player.is-words-close .prompt-text {
     line-height: 1.3;
   }
+  .player.is-words-close .prompt {
+    --prompt-line: 1.3;
+  }
   /* The question and its answers closer: a long answer keeps one row where it can. */
   .player.is-tight .try-ask {
     line-height: 1.3;

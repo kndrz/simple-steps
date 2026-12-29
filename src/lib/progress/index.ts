@@ -106,8 +106,19 @@ export function myDevices(): MyDeviceStore {
 }
 
 // Every screen counts the device the learner said they have (state.ts › useSaidDevice); only in a browser.
+// Read once per task: My progress asks for ~350 lessons in one render, and each read parses the whole
+// saved progress. A change of device or learner comes in an event of its own, so no render sees an old one.
+let said: { hint: ReturnType<typeof saidDevice> } | undefined;
 if (typeof navigator !== 'undefined' && typeof document !== 'undefined')
-  useSaidDevice(() => saidDevice(myDevices().get(progressStore().activeProfile().id)));
+  useSaidDevice(() => {
+    if (!said) {
+      said = { hint: saidDevice(myDevices().get(progressStore().activeProfile().id)) };
+      queueMicrotask(() => {
+        said = undefined;
+      });
+    }
+    return said.hint;
+  });
 
 const sessions = () => new SessionStore(clientSettings().siteId, safeLocalStorage());
 

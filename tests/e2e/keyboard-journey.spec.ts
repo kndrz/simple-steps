@@ -333,8 +333,11 @@ test.describe('names and roles', () => {
       const more = box.locator('[data-prompt-more]');
       if (!(await more.isVisible())) continue;
       const shown = (await box.boundingBox())!.height;
+      // Folded, the key takes the third line of the box: without it (and unfolded) three lines of words stand there.
       await more.evaluate((b: HTMLElement) => {
         b.hidden = true;
+        const folded = b.closest<HTMLElement>('[data-folded]');
+        if (folded) delete folded.dataset.folded;
       });
       const without = (await box.boundingBox())!.height;
       if (Math.abs(shown - without) > 1) grew.push(`${p}: ${Math.round(shown - without)}px`);

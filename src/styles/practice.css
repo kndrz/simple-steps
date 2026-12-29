@@ -57,6 +57,10 @@
   max-width: 100%;
   overflow-wrap: break-word;
 }
+.try-noscript-chat .try-noscript-lead {
+  padding: 0;
+  background: none;
+}
 .try-noscript-chat .is-mine {
   justify-self: end;
   font-weight: 600;
