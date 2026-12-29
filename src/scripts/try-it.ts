@@ -616,7 +616,8 @@ function setUp(root: HTMLElement) {
         // A key never half under Back / Next (too small to press, WCAG 2.5.8): Practise again, not wholly
         // above them, goes down out of the window; what was brought into view moves down with it and stays.
         const key = restartKey!.getBoundingClientRect();
-        if (key.bottom > bottom + 0.5 && key.top < window.innerHeight) window.scrollBy({ top: key.top - window.innerHeight, behavior: 'instant' });
+        if (key.bottom > bottom + 0.5 && key.top < window.innerHeight)
+          window.scrollBy({ top: key.top - window.innerHeight, behavior: 'instant' });
       } else restartKey!.focus();
       clearAfterPress();
     }
