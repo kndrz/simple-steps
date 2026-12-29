@@ -9,7 +9,8 @@ describe('unit test time budget', () => {
     expect(budgetCheck(BUDGET_MS, 'pull_request')).toBe('ok');
     expect(budgetCheck(BUDGET_MS + 1, 'pull_request')).toBe('fail');
     expect(budgetCheck(BUDGET_MS + 1, 'push')).toBe('warn');
-    expect(budgetCheck(BUDGET_MS + 1, undefined)).toBe('warn');
+    // '' is a local run; undefined would fall back to this run's own GITHUB_EVENT_NAME.
+    expect(budgetCheck(BUDGET_MS + 1, '')).toBe('warn');
   });
 
   it('runs for every unit test, with the hard timeout well above the budget', () => {
