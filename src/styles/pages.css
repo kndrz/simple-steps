@@ -1532,7 +1532,13 @@ main[data-state="end"] .done-badge {
 }
 .start-path-time {
   color: var(--ink-soft);
-  font-size: 0.9em;
+}
+/* Back on a question and the links under "Your start": plain links on their own line, 48px tall to press. */
+.start-flow [data-back],
+.start-result .icon-link {
+  display: inline-block;
+  max-width: 100%;
+  padding-block: 0.75rem;
 }
 @media (max-width: 33.99em) {
   .start-path-link {
