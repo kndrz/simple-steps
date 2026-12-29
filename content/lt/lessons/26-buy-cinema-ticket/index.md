@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/tickets/order.svg
       alt: 'Penkios kortelės su ženklais: 1 – filmo juosta, 2 – laikrodis, 3 – kėdė, 4 – vokas, 5 – banko kortelė.'
-  - title: Pabandykite nusipirkti bilietą
+  - title: Išbandykite pirkimą
     kind: do
     text: |
       Išgalvotame kine pasirinkite seansą ir vietą, patikrinkite užsakymą ir sumokėkite. Čia nieko nemokate. Pavyzdys rodomas telefone, kompiuteryje eiga ta pati.
