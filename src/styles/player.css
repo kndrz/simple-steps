@@ -1138,9 +1138,11 @@ html[data-js] main .help:not(:target) {
   :where(.player.is-words-close) .step-text > [data-step-way] > :last-child {
     margin-bottom: var(--s-3);
   }
-  .player.is-words-close .prompt-text,
-  .player.is-words-close .prompt[data-folded] .prompt-more[aria-expanded='false'] {
+  .player.is-words-close .prompt-text {
     line-height: 1.3;
+  }
+  .player.is-words-close .prompt {
+    --prompt-line: 1.3;
   }
   /* The question and its answers closer: a long answer keeps one row where it can. */
   .player.is-tight .try-ask {
