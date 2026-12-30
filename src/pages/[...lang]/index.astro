@@ -23,12 +23,10 @@ import LearnerPictures from '../../components/LearnerPictures.astro';
 import LookBack from '../../components/LookBack.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, groupsFor, hasCheck, lessonLevelsFor, lessonsFor } from '../../lib/content';
+import { fill, groupsFor, lessonLevelsFor, lessonsFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
-import { forEveryDevice, variantsOf } from '../../lib/progress/devices';
-import { ticksOf } from '../../lib/schema';
-import { jsonForScript } from '../../lib/safe-json';
+import { lessonDataHref } from '../../lib/lesson-data';
 import { langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = localePaths;
@@ -50,22 +48,9 @@ const firstHref = first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
 // A newcomer gets three short questions (device, level, topic) and the lessons to start with (the start
 // flow, /start/, decision 014); someone who already began gets "Continue" (src/scripts/home.ts).
 const startHref = localeHref(lang, 'start');
-const data = jsonForScript(
-  await Promise.all(lessons.map(async (l) => ({
-    id: l.slug,
-    title: fill(l.data.title, l.lang, l.source),
-    steps: l.data.steps.length,
-    variants: variantsOf(l.data),
-    ...(l.data.platforms?.length && !forEveryDevice(l.data.platforms) ? { platforms: l.data.platforms } : {}),
-    ticks: ticksOf(l.data),
-    check: await hasCheck(l),
-    draft: l.data.draft,
-    url: localeHref(lang, 'lessons', l.slug),
-  }))),
-);
 ---
 <Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')} icons={['circle-check']}>
-  <div class="home" data-home data-lessons-url={lessonsHref}>
+  <div class="home" data-home data-lessons-url={lessonsHref} data-lessons-data={lessonDataHref(lang, 'home')}>
     <!-- "Who is learning?" on a shared device: put in place by the script only when it asks, so the
          page always has exactly one h1 (tests/e2e/a11y.spec.ts). An h2 here, the h1 once it is shown
          (src/lib/client/ui.ts › promoteHeading): the HTML has one h1 too. -->
@@ -210,7 +195,6 @@ const data = jsonForScript(
       </ul>
     </div>
   </div>
-  <script type="application/json" data-lessons is:inline set:html={data} />
 </Base>
 <script>
   import '../../scripts/home';

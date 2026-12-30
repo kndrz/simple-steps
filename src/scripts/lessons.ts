@@ -4,9 +4,10 @@
  * started ones a "Continue from step n" key
  * (after the end with a task skipped: that task), and one lesson, the next one, gets the marker
  * key. The next one follows the site's one rule (src/lib/progress/state.ts › nextLessonId, over the
- * walking order of the whole site, the list's data-walk: every lesson with steps, with its steps,
+ * walking order of the whole site, the list's data-walk-src: every lesson with steps, with its steps,
  * tasks and questions), so every list, home and the end of a lesson name the same lesson, whatever
- * order a list shows them in, and a list that does not hold it (one level) marks none. A lesson
+ * order a list shows them in, and a list that does not hold it (one level) marks none. The walking
+ * order is fetched (src/lib/lesson-data.ts) only once the device holds progress: a first visit needs none. A lesson
  * whose steps are all done with only its questions left leads to its questions ("Answer the questions").
  * A first-time visitor gets no marker at all: they came for something, and pick it themselves.
  * Lessons that only have their short version yet (drafts) have no steps to follow, so no state.
@@ -14,6 +15,7 @@
  * steps seen do not tell the device, "Continue" opens the lesson's first page, which asks for it.
  * Logged in with the optional backend: drawn again once progress from other devices arrives.
  */
+import { anyLessonProgress, lessonDataText } from '../lib/client/lesson-data';
 import { $ } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants } from '../lib/progress/devices';
@@ -22,16 +24,31 @@ import { continueHref, type LessonFacts, factsById, lessonView, nextLessonId, un
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
 
-/** The site's lessons with steps, in the walking order, with their steps and tasks (data-walk on the list). */
+/** The site's lessons with steps, in the walking order, with their steps and tasks (data-walk-src on the list). */
 function walkingOrder(text: string | undefined): (LessonFacts & { id: string })[] {
   return [...factsById(text)].map(([id, facts]) => ({ id, ...facts }));
 }
 
+/** The walking order, once fetched; undefined before. */
+let walkText: string | undefined;
+
 function render(data: ProgressData) {
   if (!list) return;
   const progress = data.lessons;
+  // Nothing on this device yet: no lesson begun, no marker, so no walking order to fetch; the cards
+  // still lead to the device the learner said they have.
+  const fresh = !anyLessonProgress(progress);
+  if (walkText === undefined && !fresh) {
+    void lessonDataText(list.dataset.walkSrc).then((text) => {
+      if (walkText !== undefined || text === undefined) return;
+      walkText = text;
+      render(progressStore().get());
+      if (location.hash.startsWith('#lesson-')) requestAnimationFrame(() => requestAnimationFrame(revealKey));
+    });
+    return;
+  }
   const at = (id: string) => (Object.hasOwn(progress, id) ? progress[id] : undefined);
-  const walk = walkingOrder(list.dataset.walk);
+  const walk = walkingOrder(fresh ? undefined : walkText);
   const facts = new Map(walk.map((l) => [l.id, l]));
   const cards = [...list.querySelectorAll<HTMLElement>('[data-lesson-id]:not([data-draft])')];
   // Finished means every task done (src/lib/progress/state.ts): a lesson with a task skipped is not.

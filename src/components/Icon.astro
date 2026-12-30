@@ -5,6 +5,8 @@
  * `<use>` of the page's `<symbol>` inside instead of the drawing; the symbol carries the rest of
  * Lucide's line (no fill, `currentColor`, round ends), so the icon still takes the text's colour. For the icons a list repeats on
  * every lesson; the page names them in `<Base icons={...}>`. A one-off icon stays a Lucide component.
+ * No width, height or viewBox: the symbol carries the drawing's box and `.icon` (base.css) its size, so
+ * a list of a thousand cards does not repeat them on every icon (finding 28 of the 2026-12-28 review).
  */
 import { iconClass, iconId } from '../lib/icons';
 
@@ -17,9 +19,6 @@ interface Props {
 const { name, class: className, 'stroke-width': strokeWidth = 2, ...rest } = Astro.props;
 ---
 <svg
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
   stroke-width={strokeWidth}
   class={iconClass(name, className)}
   aria-hidden="true"
