@@ -364,23 +364,26 @@ test('a lesson for some devices only says which, on its cover and its card', asy
   await expect(page.locator(`[data-lesson-id="${id}"] .meta`)).toContainText(before!);
 });
 
-test('find a lesson: the search box keeps the cards that match, says how many, and points to the topics when none do', async ({ page }) => {
+test('find a lesson: the search box shows the cards that match, best first, says how many, and points to the topics when none do', async ({ page }) => {
   await page.goto(`lessons/`);
   const box = page.getByRole('searchbox', { name: t('lessons.search') });
   const cards = page.locator('[data-lesson-list] [data-lesson-id]');
   const total = await cards.count();
-  // A lesson's own title, typed without accents and in lower case, still finds it.
+  // Each group folded: its first cards in sight.
+  const inSight = await cards.locator('visible=true').count();
+  // A lesson's own title, typed without accents and in lower case, still finds it, and first.
   const last = cards.last();
   const id = await last.getAttribute('data-lesson-id');
   // textContent, not innerText: a card far down is not drawn yet (content-visibility), and innerText of
   // an undrawn card is empty.
-  const title = ((await last.getByRole('heading', { level: 3 }).textContent()) ?? '')
+  const title = ((await last.locator('h3').textContent()) ?? '')
     .trim()
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase();
   await box.fill(title);
   await expect(page.locator(`#lesson-${id}`)).toBeVisible();
+  await expect(page.locator('[data-search-results] [data-lesson-id]').first()).toHaveAttribute('data-lesson-id', id!);
   const shown = await cards.locator('visible=true').count();
   expect(shown).toBeLessThan(total);
   await expect(page.getByRole('status').filter({ hasText: t('lessons.searchFound', { n: shown }) })).toBeVisible();
@@ -391,10 +394,33 @@ test('find a lesson: the search box keeps the cards that match, says how many, a
   await expect(page.locator('.lesson-group').locator('visible=true')).toHaveCount(0);
   await expect(page.getByRole('status').filter({ hasText: t('lessons.searchNone') })).toBeVisible();
   await expect(page.getByRole('link', { name: t('lessons.byTopicTitle') }).last()).toBeVisible();
-  // Emptied again: the whole list is back.
+  // Emptied again: the whole list is back, folded as before, and every card in it.
   await box.fill('');
-  await expect(cards.locator('visible=true')).toHaveCount(total);
+  await expect(cards.locator('visible=true')).toHaveCount(inSight);
+  await expect(cards).toHaveCount(total);
   await expect(page.locator('.group-jump')).toBeVisible();
+});
+
+test('find a lesson: Enter closes the keyboard and brings the results up; the words stay in the address for Back', async ({ page }) => {
+  await page.goto(`lessons/`);
+  const box = page.getByRole('searchbox', { name: t('lessons.search') });
+  const cards = page.locator('[data-search-results] [data-lesson-id]');
+  const title = ((await page.locator('[data-lesson-list] [data-lesson-id] h3').first().textContent()) ?? '').trim();
+  await box.fill(title);
+  await expect(cards.first()).toBeVisible();
+  await box.press('Enter');
+  await expect(box).not.toBeFocused();
+  await expect.poll(() => page.getByRole('status').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBeLessThan(80);
+  expect(decodeURIComponent(new URL(page.url()).hash)).toBe(`#q=${title}`);
+  // Opened again from the address (Back after the browser dropped the page): the same search.
+  const found = await cards.count();
+  await page.goto('about:blank');
+  await page.goto(`lessons/#q=${encodeURIComponent(title)}`);
+  await expect(box).toHaveValue(title);
+  await expect(cards).toHaveCount(found);
+  // Emptied: the words leave the address.
+  await box.fill('');
+  await expect.poll(() => new URL(page.url()).hash).toBe('');
 });
 
 test.describe('the search box without JavaScript', () => {

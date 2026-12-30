@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fold, haystack, holds, matching, sameWords, searchWords } from '../../src/lib/search';
+import { fold, haystack, holds, holdsNear, matching, oneLetterOff, ranked, sameWords, searchWords } from '../../src/lib/search';
 
 describe('lesson search (src/lib/search.ts)', () => {
   it('drops accents and case, so a keyboard without ą, č, š still finds a word', () => {
@@ -48,5 +48,36 @@ describe('lesson search (src/lib/search.ts)', () => {
     expect(matching(cards, 'DI', same)).toEqual([0, 2]);
     expect(matching(cards, 'dirbtinio intelekto', same)).toEqual([0, 2]);
     expect(matching(cards, 'di')).toEqual([0]);
+  });
+
+  it('ranks the best match first, a word in the title counting twice (design council 2026-12-30)', () => {
+    const titles = ['How far to trust AI', 'Stuck on a screen?', 'Safe passwords'];
+    const bodies = ['How far to trust AI: never give it a password', 'Stuck? Your password may be wrong', 'Safe passwords: long and your own'];
+    const cards = bodies.map(haystack);
+    expect(matching(cards, 'password')).toEqual([0, 1, 2]);
+    expect(ranked(cards, 'password', [], titles.map(haystack))).toEqual([2, 0, 1]);
+    expect(ranked(cards, '', [], titles.map(haystack))).toEqual([0, 1, 2]);
+  });
+
+  it('a long word with one letter wrong still finds its lesson, only when nothing matches as typed', () => {
+    expect(oneLetterOff('passwr', 'passwo')).toBe(true);
+    expect(oneLetterOff('paswo', 'passwo')).toBe(true);
+    expect(oneLetterOff('abcd', 'abdc')).toBe(true);
+    expect(oneLetterOff('abcd', 'axyd')).toBe(false);
+    expect(holdsNear(haystack('Safe passwords'), 'passwr')).toBe(true);
+    const cards = [haystack('Safe passwords'), haystack('Set an alarm')];
+    expect(matching(cards, 'passwrod')).toEqual([0]);
+    expect(matching(cards, 'pasword')).toEqual([0]);
+    // Short words must be right: "alrm" is not "alarm".
+    expect(matching(cards, 'alrm')).toEqual([]);
+    // A match as typed wins: no near ones are added.
+    expect(matching([haystack('Print a page'), haystack('Paint a picture')], 'print')).toEqual([0]);
+  });
+
+  it("everyday words find the lesson's own word (locales › lessons.searchSame)", () => {
+    const same = sameWords('baterija akumuliatorius; printeris spausdintuvas');
+    const cards = [haystack('Įkraukite telefono akumuliatorių'), haystack('Spausdinkite su spausdintuvu')];
+    expect(matching(cards, 'baterija', same)).toEqual([0]);
+    expect(matching(cards, 'printeris', same)).toEqual([1]);
   });
 });

@@ -7,7 +7,9 @@
  * word (under 5 letters) must start a word on the card, so "art" does not find "start"; a longer one
  * may sit inside a word, so „blokuoti“ still finds „užblokuokite“. A word of one or two letters is a
  * whole word on the card, so "AI" does not find „aiškiai“ (live review 2026-12-28, finding 4). Words
- * that mean the same (locales › lessons.searchSame) find each other: "AI" finds „DI“.
+ * that mean the same (locales › lessons.searchSame) find each other: "AI" finds „DI“. The best
+ * matches come first (a word in the title counts twice), and a long word typed with one letter
+ * wrong still finds its lesson when nothing else does.
  */
 
 /** Whether a card (a haystack) holds a search word, by the rule above. */
@@ -57,31 +59,82 @@ export function searchWords(query: string): string[] {
 }
 
 /**
- * Which cards a search shows, by index, in the list's own order. Each word of the search weighs by
- * how few cards hold it: one on many cards ("how", „kaip“) says little, a rare one a lot. The cards
- * that score at least three quarters of the best one stay, so "how do I block a number" finds the
- * lesson about blocking, not every "how". Words of one or two letters count only when the search
- * has nothing longer ("qr"). An empty search shows every card.
+ * Whether two words are one but for a single letter: one wrong, one missing, one too many, or two
+ * side by side swapped ("passwrod").
  */
-export function matching(cards: readonly string[], query: string, same: readonly string[][] = []): number[] {
+export function oneLetterOff(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  if (a.length === b.length) {
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+
+/** Whether a word on the card starts with the search word but for one letter (the search word is a stem). */
+export function holdsNear(card: string, word: string): boolean {
+  return card.split(' ').some((w) => {
+    for (let n = word.length - 1; n <= word.length + 1; n++) if (w.length >= n && oneLetterOff(w.slice(0, n), word)) return true;
+    return false;
+  });
+}
+
+/** Typed words of this length or more may match with one letter off, when nothing matches as typed. */
+const NEAR_FROM = 6;
+
+/**
+ * Each card's score for a search, the score that decides what is shown, and the one that orders it
+ * (the words in its title count twice). With `near`, the long words match with one letter off.
+ */
+function scores(cards: readonly string[], query: string, same: readonly string[][], titles: readonly string[], near: boolean) {
   const all = cards.map((_, i) => i);
+  const typedRaw = fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const typed = searchWords(query);
-  if (typed.length === 0) return all;
   const inGroup = (w: string) => same.find((group) => group.some((g) => sameWord(g, w)));
   // A word of a group counts as any word of it; "dirbtinis intelektas" is then one word, not two.
   const long = typed.filter((w) => w.length >= 3 || inGroup(w));
-  const terms = new Map<string, readonly string[]>();
+  const terms = new Map<string, { words: readonly string[]; near: boolean }>();
   for (const w of long.length > 0 ? long : typed) {
     const group = inGroup(w);
-    terms.set(group ? group.join(' ') : w, group ?? [w]);
+    const raw = typedRaw[typed.indexOf(w)] ?? w;
+    terms.set(group ? group.join(' ') : w, { words: group ?? [w], near: near && !group && raw.length >= NEAR_FROM });
   }
-  const has = (i: number, term: readonly string[]) => term.some((w) => holds(cards[i]!, w));
-  const weight = new Map<readonly string[], number>();
+  const has = (text: string | undefined, term: { words: readonly string[]; near: boolean }) =>
+    text !== undefined && term.words.some((w) => (term.near ? holdsNear(text, w) : holds(text, w)));
+  const weight = new Map<{ words: readonly string[]; near: boolean }, number>();
   for (const term of terms.values()) {
-    const on = all.filter((i) => has(i, term)).length;
+    const on = all.filter((i) => has(cards[i], term)).length;
     if (on > 0) weight.set(term, Math.log((cards.length + 1) / on));
   }
-  const score = all.map((i) => [...weight].reduce((sum, [term, v]) => sum + (has(i, term) ? v : 0), 0));
-  const best = Math.max(0, ...score);
-  return best === 0 ? [] : all.filter((i) => score[i]! >= best * 0.75);
+  const score = all.map((i) => [...weight].reduce((sum, [term, v]) => sum + (has(cards[i], term) ? v : 0), 0));
+  const rank = all.map((i) => [...weight].reduce((sum, [term, v]) => sum + (has(titles[i], term) ? v : 0), score[i]!));
+  return { all, score, rank, typed };
+}
+
+/**
+ * Which cards a search shows, best first. Each word of the search weighs by how few cards hold it:
+ * one on many cards ("how", „kaip“) says little, a rare one a lot. The cards that score at least
+ * three quarters of the best one stay, so "how do I block a number" finds the lesson about
+ * blocking, not every "how". Words of one or two letters count only when the search has nothing
+ * longer ("qr"). Then they are ordered by score, a word in the card's title (`titles`, ready as
+ * haystacks) counting twice, ties in the list's own order. Nothing found as typed: a word of six
+ * letters or more may then have one letter wrong ("passwrod" finds "password"). An empty search
+ * shows every card, in the list's order.
+ */
+export function ranked(cards: readonly string[], query: string, same: readonly string[][] = [], titles: readonly string[] = []): number[] {
+  for (const near of [false, true]) {
+    const { all, score, rank, typed } = scores(cards, query, same, titles, near);
+    if (typed.length === 0) return all;
+    const best = Math.max(0, ...score);
+    if (best === 0) continue;
+    return all.filter((i) => score[i]! >= best * 0.75).sort((a, b) => rank[b]! - rank[a]! || a - b);
+  }
+  return [];
+}
+
+/** The cards a search shows (as `ranked`), in the list's own order. */
+export function matching(cards: readonly string[], query: string, same: readonly string[][] = []): number[] {
+  return ranked(cards, query, same).sort((a, b) => a - b);
 }
