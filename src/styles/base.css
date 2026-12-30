@@ -999,4 +999,13 @@ dialog::backdrop {
   .nav-list a[aria-current] {
     border-bottom: 0.3rem solid Highlight;
   }
+  /* The one next key keeps standing out: the theme's own highlight colours (access review 7: in a
+     contrast theme it looked like every other key). */
+  .button:not(.button-secondary, .button-careful, :disabled, [aria-disabled='true']) {
+    forced-color-adjust: none;
+    border-color: HighlightText;
+    outline-color: CanvasText;
+    background: Highlight;
+    color: HighlightText;
+  }
 }
