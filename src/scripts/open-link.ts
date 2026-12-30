@@ -9,10 +9,11 @@
  * words for any device stay, and the "Show me how" panel shows every device and browser.
  *
  * On a step with the "Open …" key the key is the amber one until the learner presses it: then the
- * main key ("I did it, next") takes the amber back (docs/DESIGN.md, "The marker").
+ * main key ("I did it, next") takes the amber back (docs/DESIGN.md, "The marker"; src/scripts/marker.ts).
  */
 import { type BackFamily, type BackWay, familyOfWay } from '../lib/open-link';
 import { browserDevice } from '../lib/progress/my-device';
+import { updateMarker } from './marker';
 
 /** The device a browser says it runs on: an iPad (tabs at the top, like a computer) counts as a computer. */
 export function familyOf(userAgent: string): BackFamily {
@@ -138,21 +139,18 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
 
 export function initOpenLink(root: ParentNode = document, userAgent = navigator.userAgent) {
   showWayBack(root, familyOf(userAgent), wayOf(userAgent), pathOf(userAgent));
-  // The Open key leads until it is pressed; then "I did it, next" is the key to press.
-  const key = root.querySelector<HTMLElement>('[data-open]');
-  const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');
-  if (!key || !next) return;
+  // The Open key leads until it is pressed; then "I did it, next" is the key to press (src/scripts/marker.ts).
+  const key = root.querySelector<HTMLElement>('[data-open-site] [data-open]');
+  if (!key) return;
   // A step done on a phone, read on a computer (as Copy, src/scripts/prompt-copy.ts): the site is
   // opened on the phone, so the Open key here stays plain and the step's main key takes the amber.
   if (familyOf(userAgent) === 'computer' && key.dataset.phonesOnly !== undefined && key.closest('.player-say')) {
-    key.classList.add('button-secondary');
-    next.classList.remove('button-secondary');
-    delete next.dataset.openFirst;
+    key.dataset.notHere = '';
+    updateMarker(root);
     return;
   }
   key.addEventListener('click', () => {
-    next.classList.remove('button-secondary');
-    key.classList.add('button-secondary');
-    delete next.dataset.openFirst;
+    key.dataset.pressed = '';
+    updateMarker(root);
   });
 }

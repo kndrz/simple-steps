@@ -11,6 +11,7 @@
  */
 import { copyText } from './email-copy';
 import { showAboveKeys } from './fit';
+import { updateMarker } from './marker';
 import { familyOf, pathOf } from './open-link';
 
 export function initPromptCopy(root: ParentNode = document, userAgent = navigator.userAgent) {
@@ -30,11 +31,7 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
     // words stay to read; Next takes the amber. An iPad writes them itself, as an iPhone does (pathOf).
     if (path === 'computer' && button.dataset.phonesOnly !== undefined && button.closest('.player-say')) {
       button.hidden = true;
-      const next = (root as Document | Element).querySelector<HTMLElement>('.player-nav [data-open-first]');
-      if (next && !(root as Document | Element).querySelector('.player-say [data-open]')) {
-        next.classList.remove('button-secondary');
-        delete next.dataset.openFirst;
-      }
+      updateMarker(root);
     }
     const more = box.querySelector<HTMLButtonElement>('[data-prompt-more]');
     const what = box.querySelector<HTMLElement>('[data-prompt-what]');
@@ -89,16 +86,9 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
       // The Open key turning amber comes into sight with line 3 and the way back under it (live
       // review 2026-12-24, F1: they stood under Back / Next, and learners left without reading them).
       if (copied && button.closest('.player-say') && !button.classList.contains('button-secondary')) {
-        button.classList.add('button-secondary');
-        const open = root.querySelector<HTMLElement>('.player-say [data-open]');
-        const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');
-        if (open) {
-          open.classList.remove('button-secondary');
-          showAboveKeys(open.closest('[data-open-site]') ?? open);
-        } else if (next) {
-          next.classList.remove('button-secondary');
-          delete next.dataset.openFirst;
-        }
+        updateMarker(root);
+        const open = root.querySelector<HTMLElement>('.player-say [data-open]:not(.button-secondary)');
+        if (open) showAboveKeys(open.closest('[data-open-site]') ?? open);
       }
       status.textContent = '';
       setTimeout(() => {

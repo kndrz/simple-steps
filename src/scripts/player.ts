@@ -7,6 +7,7 @@ import { initDidIt } from './did-it';
 import { initExplain, initWayBackHow } from './explain';
 import { initFit } from './fit';
 import { initHelp } from './help';
+import { updateMarker } from './marker';
 import { initMoreBelow } from './more-below';
 import { initOpenLink } from './open-link';
 import { initPromptCopy } from './prompt-copy';
@@ -39,6 +40,8 @@ initPromptCopy();
 initExplain();
 initWayBackHow();
 initTryIt();
+// The one amber key, once every key of the step is in place (src/scripts/marker.ts).
+if (main) updateMarker();
 // Before initFit: its window, text size and layout listeners run first (src/scripts/more-below.ts).
 initMoreBelow();
 initFit();

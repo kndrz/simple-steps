@@ -35,6 +35,7 @@ import { addressPieces } from '../lib/address-breaks';
 import { judge } from '../lib/practice-match';
 import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
+import { updateMarker } from './marker';
 import { wayOf } from './open-link';
 
 interface TaskData {
@@ -108,7 +109,7 @@ function setUp(root: HTMLElement) {
    * When the practice is finished it moves under "Practice finished." (`[data-try-open]`), in sight
    * above Back / Next and with the focus: the done text says to press it. "Practise again" puts it back.
    * Until then it is a plain key (the practice comes first); finished, it is the amber one, unless
-   * the learner has pressed it already (src/scripts/open-link.ts swaps it with "Continue").
+   * the learner has pressed it already (src/scripts/marker.ts).
    */
   const openSite = document.querySelector<HTMLElement>('.player-say [data-open-site]');
   const openSpot = root.querySelector<HTMLElement>('[data-try-open]');
@@ -129,13 +130,6 @@ function setUp(root: HTMLElement) {
   }
   const openHome = document.createComment('open key');
   openSite?.before(openHome);
-  const openKey = openSite?.querySelector<HTMLElement>('[data-open][data-after-practice]');
-  /** Amber (the next thing to press) once the practice is finished, while it has not been pressed. */
-  const leadOpen = (lead: boolean) => {
-    const pressed = !document.querySelector('.player-nav [data-open-first]');
-    openKey?.classList.toggle('button-secondary', !lead || pressed);
-  };
-
   const parts = () => [...screen.querySelectorAll<HTMLElement>('[data-part]')];
   /** Switch and tick box rows (settings): on or off now, and as practice.yaml set them. */
   const switches = new Map(parts().map((p) => [p, p.dataset.switch]));
@@ -591,7 +585,6 @@ function setUp(root: HTMLElement) {
     } else if (openSite && openSpot) {
       openSpot.append(openSite);
       openSpot.hidden = false;
-      leadOpen(true);
       openSite.querySelector<HTMLElement>('[data-open]')?.focus({ preventScroll: true });
       reveal(feedback!, openSpot);
       // The Open key in view above Back / Next; Start again after it waits whole under them.
@@ -644,7 +637,10 @@ function setUp(root: HTMLElement) {
     // Done right to the end: the step's "Continue" may tick it (did-it.ts). Kept after "Practise again".
     if (finished) {
       root.dataset.tryFinished = '';
+      delete root.dataset.tryAgain;
       remember();
+      // Finished: the step's next key (Copy, Open or Next) turns amber (src/scripts/marker.ts).
+      updateMarker();
     }
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
@@ -809,6 +805,9 @@ function setUp(root: HTMLElement) {
 
   restartKey.addEventListener('click', () => {
     run = startRun(data!.tasks.length);
+    // Practised again: the step's keys wait plain until it ends again (it still counts as done: did-it.ts).
+    if ('tryFinished' in root.dataset) root.dataset.tryAgain = '';
+    updateMarker();
     // Practised again: Back no longer brings the end back.
     const { [memory]: _done, ...rest } = (history.state ?? {}) as Record<string, unknown>;
     history.replaceState(rest, '');
@@ -822,7 +821,6 @@ function setUp(root: HTMLElement) {
     if (openSite && openSpot && !openSpot.hidden) {
       openHome.after(openSite);
       openSpot.hidden = true;
-      leadOpen(false);
     }
     present(false);
     ask!.focus({ preventScroll: true });

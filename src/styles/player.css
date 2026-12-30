@@ -198,6 +198,14 @@ html.has-bottom-keys {
 .player-nav .button[rel='next'] {
   flex-grow: 1.5;
 }
+/* Next waits plain until the step's practice or box is done (src/scripts/marker.ts). Without
+   JavaScript the practice is not shown and nothing is counted: Next is the amber key, as on any step. */
+html:not([data-js]) .player-nav .button-secondary[data-amber-without-js] {
+  --_bg: var(--marker);
+  --_bg-press: var(--marker-press);
+  --_fg: var(--on-marker);
+  --_line: var(--marker-line);
+}
 /* A step that has just opened takes no press on Back / Next for half a second: a clear sheet lies
    over the bar, then is gone. A second quick press (a double click by habit, or one more because
    nothing seemed to happen) lands on the next step's keys, which stand in the same place: it

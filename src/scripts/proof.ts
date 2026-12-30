@@ -4,6 +4,7 @@
  * memory and never sent or saved: read as a data: URL, which the page's image policy already allows
  * (astro.config.ts, img-src 'self' data:), so no blob: is added to it.
  */
+import { updateMarker } from './marker';
 
 /** The first picture among pasted or picked files, if any. */
 export function firstImage(files: ArrayLike<File> | null | undefined): File | undefined {
@@ -53,8 +54,8 @@ export function initProof(): void {
         status.textContent = status.dataset.done ?? '';
       }, 50);
     }
-    // The next key turns amber: the step is done.
-    document.querySelector('.player-nav [rel="next"]')?.classList.remove('button-secondary');
+    // The next key turns amber: the step is done (src/scripts/marker.ts).
+    updateMarker();
     const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     shown.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   };

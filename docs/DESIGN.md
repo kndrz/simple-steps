@@ -29,7 +29,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 
 | Idea | Rule | Why |
 |---|---|---|
-| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. Words to copy with no Open key after them: their "Copy" key is the amber one, then Next. In a Windows contrast theme (forced colours) the next key takes the theme's highlight colours instead. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
+| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. Words to copy with no Open key after them: their "Copy" key is the amber one, then Next. A step with a practice ("Try it") or a box to write in: Next is plain until the practice is finished or the box pressed, then amber (still pressable, nothing locked); the walk Copy, Open, Next follows the practice. One function decides it (`src/lib/marker.ts`, `src/scripts/marker.ts`). In a Windows contrast theme (forced colours) the next key takes the theme's highlight colours instead. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
 | **Stones** | Steps are a path of round stones: done = green with a tick (a step to read once opened, a step to do left with "Continue"), a step to do seen but not done = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A finished lesson is all green (owner, 2026-12-24: half grey read as "not finished"). Opened on step 6, steps 1 to 5 are hollow. |
 
@@ -382,7 +382,8 @@ word next to them is the name.
   On a Try it step the key follows the practice and the text: practise first, then the real thing.
   Until the practice is finished it is a plain key (the practice is the thing to do); then it moves
   into the "Practice finished" box, turns amber, whole and in sight above Back / Next on a 320px
-  phone, and takes the focus (`tests/e2e/way-back.spec.ts`). "Practise again" makes it plain again. Without such a
+  phone, and takes the focus (`tests/e2e/way-back.spec.ts`). "Practise again" makes it plain again
+until the practice ends again. Pressed before the practice ended, it leaves Next to turn amber at the end. Without such a
   key, a chat whose answer is written in advance (`reply:`, AI's in lesson 5) ends with that answer in view, the verdict
   under it, and the focus on it: the answer is what the task was for. A lesson with
   `open:` of its own has the same key and way back at the foot of its short version on its first
@@ -964,8 +965,11 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   it stood behind the keys, as if nothing happened).
 
 A field being typed into shows a still caret; nothing blinks or slides. On a narrow frame
-or with big text the address bar moves under the browser's keys. No amber key in the block: Next
-stays the one amber key of the step.
+or with big text the address bar moves under the browser's keys. No amber key in the block. Until
+the practice is finished nothing on the step is amber: Next waits as a plain key (pressing it goes on
+and counts nothing), then turns amber, or the step's Copy or Open key does first (design council
+2026-12-30: amber from the first paint walked learners past lesson 5's task and lesson 23's boxes).
+Without JavaScript the practice is not shown and Next is amber.
 
 **Check yourself** (`/lessons/<id>/check/`, the lesson's last stone: its last step's key opens it):
 two or three questions, each with "Question 1 of 3", most with a picture, and the answers as

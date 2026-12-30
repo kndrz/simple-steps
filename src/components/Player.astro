@@ -404,14 +404,18 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
       <a class="button button-secondary" href={back} rel="prev" data-squeeze-label="1">
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>
+      {/* Amber only once the step's own task is done: a practice or a box first, then Copy, then Open
+           (src/scripts/marker.ts). Without JavaScript a step with a practice or a box keeps it amber:
+           the practice is not shown and nothing is counted (player.css, data-amber-without-js). */}
       <a
-        class:list={['button', { 'button-secondary': open || step.prompt || step.proof }]}
+        class:list={['button', { 'button-secondary': open || step.prompt || step.proof || practice || step.field }]}
         href={next}
         rel="next"
         data-did-it-next={tick ? '' : undefined}
         data-last-step={after === undefined ? '' : undefined}
         data-detour-done={after === undefined && detourTarget ? t('player.detourDone', { n: '{n}' }) : undefined}
         data-open-first={open || step.prompt ? '' : undefined}
+        data-amber-without-js={(practice || step.field) && !open && !step.prompt && !step.proof ? '' : undefined}
         data-squeeze-arrow="2"
       >
         <span>{last ? t('player.finish') : t('player.next')}</span>
