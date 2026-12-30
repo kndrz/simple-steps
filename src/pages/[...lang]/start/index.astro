@@ -2,7 +2,8 @@
 /**
  * The start flow, question 1 of 3 (docs/DESIGN.md, "Start flow"; decision 014): "Start here" on home
  * opens it. Which device the learner will learn on: a phone or a computer. Each answer leads to
- * question 2 (src/components/StartQuestion.astro).
+ * question 2 (src/components/StartQuestion.astro). The kind pressed is kept on this device
+ * (src/scripts/start.ts), so lessons show that kind's devices first.
  */
 import Base from '../../../layouts/Base.astro';
 import StartQuestion from '../../../components/StartQuestion.astro';
@@ -25,3 +26,6 @@ const answers = Object.keys(DEVICE_KINDS).map((kind) => ({
 <Base lang={lang} title={`${t('start.deviceQ')} – ${t('start.title')}`} description={t('start.deviceHint')}>
   <StartQuestion lang={lang} n={1} question={t('start.deviceQ')} hint={t('start.deviceHint')} back={localeHref(lang)} answers={answers} />
 </Base>
+<script>
+  import '../../../scripts/start';
+</script>

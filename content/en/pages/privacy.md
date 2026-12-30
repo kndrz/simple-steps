@@ -46,7 +46,7 @@ In detail, the website keeps this in your browser's local storage (*localStorage
 - the name or picture you picked for each learner on this device (for example "Mum");
 - which lesson steps each of them has seen, which they did (with "Continue") and when they finished a lesson;
 - {{#if features.lookBack}}how many times a lesson's questions were opened for a quick look back (at most three) and when the last time was{{else}}if this website offered a quick look back before, how many times a lesson's questions were opened for it and when the last time was{{/if}};
-- which phone and which computer each of them uses: the one they chose when a lesson asked "Which device do you have?", or the one whose steps they already followed. That way the next lessons don't ask again;
+- which phone and which computer each of them uses: the one they chose when a lesson asked "Which device do you have?", or the one whose steps they already followed. That way the next lessons don't ask again. Also whether they said at the start questions that they will learn on a phone or on a computer, so a lesson shows those devices first;
 - that you closed the card "Keep this lesson open, then come back here." with "Got it".
 
 While the page is open, the website also notes that "Who is learning?" was already answered, whose progress this tab shows and which step to go back to if you left it for another lesson. This is kept in the browser's session storage (*sessionStorage*) and is gone when you close the tab.

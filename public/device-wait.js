@@ -7,7 +7,8 @@
 (function () {
   try {
     var kept = localStorage.getItem(document.currentScript.getAttribute('data-key'));
-    if (!kept || kept === '{}' || location.hash === '#choose') return;
+    // Only the kind said at the start ("kind":"phone") is no device: the question shows at once.
+    if (!kept || !/"(phone|computer)":/.test(kept) || location.hash === '#choose') return;
     var root = document.documentElement;
     root.classList.add('device-wait');
     setTimeout(function () {

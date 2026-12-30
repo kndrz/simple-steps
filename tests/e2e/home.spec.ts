@@ -1,7 +1,7 @@
 /** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
-import { builtPages, config, draftLesson, guide, guideCover, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
+import { builtPages, config, draftLesson, guide, guideCover, guideStepWith, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
 
 /** The words of "Start here" for a newcomer. */
 const startWords = () => t('home.start');
@@ -85,7 +85,7 @@ test('home: the start flow is also a plain link among the ways into the lessons 
   await expect(page).toHaveURL(new RegExp(`${root}start/$`));
 });
 
-test('start: every answer leads on, Back goes one question back, nothing is stored by asking', async ({ page }) => {
+test('start: every answer leads on, Back goes one question back, only the kind of device is kept', async ({ page }) => {
   await page.goto(`start/`);
   await expect(page.locator('main .choice')).toHaveCount(2); // a phone or a computer
   await page.locator('[data-answer="computer"]').click();
@@ -106,9 +106,37 @@ test('start: every answer leads on, Back goes one question back, nothing is stor
   await keys.last().click();
   await expect(page.locator('[data-path-lesson]')).toHaveCount(3);
   await expect(page.locator('.button-giant')).toHaveCount(1);
-  expect(await page.evaluate(() => [Object.keys(localStorage), document.cookie])).toEqual([[], '']);
+  // Question 1's answer is kept for the lessons' device question (src/scripts/start.ts); the level
+  // and the topic only in the address, no cookie.
+  const kept = await page.evaluate((key) => [Object.values(JSON.parse(localStorage.getItem(key) ?? '{}')), document.cookie], `${config.siteId}:device:v1`);
+  expect(kept).toEqual([[{ kind: 'computer' }], '']);
   await page.getByRole('link', { name: t('start.again'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}start/$`));
+});
+
+test('start: "a phone" at question 1, and the first lesson\'s device question shows the phones, the computers one press away', async ({
+  page,
+}) => {
+  let n: number;
+  try {
+    n = guideStepWith('data-device-question');
+  } catch {
+    return test.skip(true, 'the first lesson asks no device question');
+  }
+  await page.goto(`start/`);
+  await page.locator('[data-answer="phone"]').click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/phone/$`));
+  await page.goto(`${guideUrl}${n}/`);
+  const devices = page.locator('[data-device-choices] li');
+  const kinds = await devices.evaluateAll((all) => all.map((li) => (li as HTMLElement).dataset.device ?? ''));
+  const phones = kinds.filter((d) => d === 'android' || d === 'iphone');
+  test.skip(phones.length === 0 || phones.length === kinds.length, 'the question is not for phones and computers both');
+  await expect(page.locator('[data-device-choices] li:visible')).toHaveCount(phones.length);
+  for (const d of phones) await expect(page.locator(`[data-device-choices] li[data-device="${d}"]`)).toBeVisible();
+  const more = page.getByRole('button', { name: t('devices.showComputers'), exact: true });
+  await more.click();
+  await expect(page.locator('[data-device-choices] li:visible')).toHaveCount(kinds.length);
+  await expect(more).toBeHidden();
 });
 
 test('lesson: "Show me step by step" comes first, then the short version', async ({ page }) => {

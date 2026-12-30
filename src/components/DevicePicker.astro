@@ -11,6 +11,9 @@
  * A learner whose progress from before tells the device is not asked either (fromProgress, from
  * every lesson's steps per device, `#device-variants`). DeviceWait.astro, before the question,
  * keeps it out of sight while the page goes on to the kept device, so it does not flash.
+ * Learner said at the start which kind they learn on (/start/ question 1, src/scripts/start.ts): a
+ * lesson for phones and computers shows that kind's devices, the others behind "Show computers too"
+ * or "Show phones too" (`data-device-more`).
  * Without JavaScript nothing is kept: the device is part of the address each link leads to.
  *
  * A lesson for computers only, read on a phone or tablet: a note under the links (the first device
@@ -85,6 +88,9 @@ const twin = twinId ? lessons.find((l) => l.slug === twinId) : undefined;
   )
 }
 <p class="device-remember measure" lang={labelLang} data-device-remember hidden>{t('devices.remember')}</p>
+<p class="device-more" data-device-more hidden>
+  <button type="button" class="button button-secondary" data-phones={t('devices.showPhones')}>{t('devices.showComputers')}</button>
+</p>
 <details class="device-how measure" lang={labelLang} data-device-how>
   <summary>{t('devices.howTo.title')}</summary>
   <p class="device-seems" data-device-seems data-text={t('devices.seems', { device: '{device}' })} hidden></p>

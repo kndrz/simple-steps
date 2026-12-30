@@ -158,6 +158,8 @@
     "stepsFor": "Žingsniai šiam įrenginiui: {device}",
     "other": "Ne jūsų įrenginys? Pasirinkite kitą",
     "here": "Čia buvote praėjusį kartą",
+    "showComputers": "Rodyti ir kompiuterius",
+    "showPhones": "Rodyti ir telefonus",
     "remember": "Atsakymą įsiminsime šiame įrenginyje, tad kitose pamokose to nebeklausime. Norėsite pakeisti – pamokos pradžioje paspauskite „Ne jūsų įrenginys? Pasirinkite kitą“.",
     "computerOnly": "Ši pamoka – kompiuteriui. Atlikite ją kompiuteryje, o čia galite tik paskaityti žingsnius.",
     "phoneTwin": "Telefonui: {title}",

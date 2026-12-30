@@ -5,13 +5,14 @@
  * it), so the question is not asked again; Back leads where they came from. Asked on purpose
  * ("Not your device? Choose another", `#choose`), or nothing kept yet: the question stays, a
  * line says the answer will be kept, and the device they press is kept for the next lessons.
- * Progress from before this was kept tells the device too (fromProgress). Until this runs,
+ * Progress from before this was kept tells the device too (fromProgress). The kind said at the
+ * start (/start/ question 1) puts that kind's devices first, the others one press away (pickOrder). Until this runs,
  * DeviceWait.astro (public/device-wait.js) keeps the question out of sight when a device is kept (`device-wait`).
  */
 import { pageData } from '../lib/client/ui';
 import { myDevices, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
-import { browserDevice, fromProgress, remembered } from '../lib/progress/my-device';
+import { browserDevice, fromProgress, kindOf, pickOrder, remembered } from '../lib/progress/my-device';
 import { cameBackHere } from './detour';
 
 const list = document.querySelector<HTMLElement>('[data-device-choices]');
@@ -47,6 +48,27 @@ if (list) {
     // the lessons and to the lesson that does it on a phone when there is one (DevicePicker.astro).
     const computerOnly = document.querySelector<HTMLElement>('[data-computer-only]');
     if (computerOnly && (reading === 'android' || reading === 'iphone')) computerOnly.hidden = false;
+    // Said at the start "a phone" (or "a computer"): a lesson for both shows that kind's devices,
+    // the one this page is read on first, and the others behind "Show computers too" (first-visit
+    // review 2). Not when asked again on purpose (#choose): then every device, as before.
+    const order = pickOrder(choices, location.hash === '#choose' ? undefined : store.get(learner).kind, reading);
+    const more = document.querySelector<HTMLElement>('[data-device-more]');
+    if (order.later.length && more) {
+      for (const device of [...order.shown].reverse()) {
+        const li = items.find((x) => x.dataset.device === device);
+        if (li && list.firstElementChild !== li) list.prepend(li);
+      }
+      const later = items.filter((li) => order.later.includes(li.dataset.device ?? ''));
+      for (const li of later) li.hidden = true;
+      more.hidden = false;
+      const key = more.querySelector('button');
+      if (key && kindOf(order.later[0] ?? '') === 'phone') key.textContent = key.dataset.phones ?? key.textContent;
+      key?.addEventListener('click', () => {
+        for (const li of later) li.hidden = false;
+        more.hidden = true;
+        later[0]?.querySelector('a')?.focus();
+      });
+    }
     // Before anything is stored the learner is only a draft, with a new id on each page: written down first.
     for (const li of items)
       li.querySelector('a')?.addEventListener('click', () => store.pick(progressStore().keepLearner(), li.dataset.device ?? ''));

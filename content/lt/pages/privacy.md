@@ -46,7 +46,7 @@ Vardo nurodyti neprivalote. Jei jį įrašysite, jis liks šio įrenginio naršy
 - kiekvieno šiame įrenginyje besimokančiojo vardą ar paveikslėlį, kurį pasirinkote (pvz., „Mama“);
 - kuriuos pamokų žingsnius kiekvienas jų jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką;
 - {{#if features.lookBack}}kiek kartų pamokos klausimai buvo atidaryti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}jei ši svetainė anksčiau siūlė trumpą prisiminimą, – kiek kartų pamokos klausimai buvo dėl jo atidaryti ir kada paskutinį kartą{{/if}};
-- kokį telefoną ir kokį kompiuterį kiekvienas jų naudoja: tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko. Todėl kitose pamokose to nebeklausiama;
+- kokį telefoną ir kokį kompiuterį kiekvienas jų naudoja: tą, kurį pasirinko, kai pamokoje buvo paklausta „Kokį įrenginį turite?“, arba tą, kurio žingsnius jau atliko. Todėl kitose pamokose to nebeklausiama. Taip pat – ar pradžios klausimuose atsakė, kad mokysis telefonu, ar kompiuteriu: tada pamokoje pirmiausia rodome tokius įrenginius;
 - kad kortelę „Palikite šią pamoką atidarytą, tada grįžkite čia.“ uždarėte mygtuku „Supratau“.
 
 Kol puslapis atidarytas, svetainė dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos. Tai laikoma naršyklės sesijos saugykloje (angl. *sessionStorage*) ir dingsta uždarius skirtuką.

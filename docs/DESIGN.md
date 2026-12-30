@@ -648,6 +648,10 @@ too: a learner who walked the iPhone's own steps is not asked again. Without Jav
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
+  Answered "A phone" (or "A computer") on the start flow's first question and nothing of that kind
+  kept yet: a question for both kinds shows only that kind's devices, the one the page is read on
+  first, and under them a plain key "Show computers too" ("Show phones too") that unfolds the rest
+  (`pickOrder`; not on "Not your device? Choose another", which shows them all).
 - **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
   iPhone" under the Start key and a plain link under it, "Not your device? Choose another", back to
   the question (`#choose`: it asks again even with a device kept, and the new pick replaces it). The giant key, the step count, "Continue from step n" and the list of steps are the
@@ -811,13 +815,16 @@ iPhone) or a computer (Windows, Mac or Chromebook). 2. "How much do you already 
 in their everyday words (`levels.yaml > ladder`), each with what someone there can already do
 (`canAlready`). 3. "What would you like to learn first?": the tasks of `site.config.yaml >
 start.choices` in the learner's words (upstream: use AI, use a phone or computer, start using
-email, spot scams), then "Not sure yet: show me where to start". The answer page, "Your start":
+email, spot scams), then "Not sure yet: show me where to start". The answer page, "Start with these lessons":
 the one amber key "Start the first lesson" on the first screen, then three lessons in order, each
 with its time (`src/lib/start.ts > startPath`): on the first two levels the walking order's first
-lesson ("How this website works") comes first; then the task's lesson, then its group's next
+lesson ("How this website works") comes first; then the task's lesson on any level (someone at
+home with the phone but new to AI still gets the first AI lesson), then its group's next
 lessons for that device and not below the level; too few, the rest of the walking order. Under
 them "Answer again" and "See all lessons". The answers are in the address (`/start/phone/start/
-05-first-ai-question/`): nothing is typed, nothing is stored, it all works without JavaScript.
+05-first-ai-question/`): nothing is typed, it all works without JavaScript. With JavaScript only
+the first answer, the kind of device, is kept on the device (`src/scripts/start.ts`), so a lesson's
+"Which device do you have?" shows that kind first: the start says "we'll show this device" and keeps its word.
 Four at most: more is a list, and home already has the list. An old config with the email
 question's keys (`start.noEmail`, `start.hasEmail`) stops the build with what to write instead;
 `npm run setup` takes them out. On a phone "Skip the questions" on "Where do I start?" (and

@@ -5,6 +5,9 @@
  * with an Android phone and a Windows laptop is asked once for each. Every lesson keeps the way to
  * change it ("Not your device? Choose another"), and a new pick replaces the old one.
  *
+ * The start flow's first answer ("a phone" or "a computer") is kept beside them, so that question
+ * shows that kind first (pickOrder).
+ *
  * Kept in localStorage only (`<siteId>:device:v1`, docs/SECURITY-MODEL.md): never synced, printed
  * or put under a word code. Deleting a learner or their progress forgets it (src/lib/progress/index.ts).
  * The address still wins: a shared link to /lessons/<id>/iphone/ opens the iPhone steps for anyone.
@@ -16,10 +19,15 @@ import type { KeyValueStorage } from './types';
 
 export type Kind = 'phone' | 'computer';
 
-/** What is kept for one learner: their phone and their computer. */
+/**
+ * What is kept for one learner: their phone and their computer, and the kind they said they learn
+ * on at the start ("What will you learn on?", /start/ question 1): until a device of that kind is
+ * kept, a lesson's "Which device do you have?" shows that kind's devices first (pickOrder).
+ */
 export interface MyDevices {
   phone?: string;
   computer?: string;
+  kind?: Kind;
 }
 
 export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phone' : 'computer');
@@ -99,6 +107,19 @@ export function notForMine(platforms: readonly string[] | undefined, mine: MyDev
   return !!platforms?.length && have.length > 0 && !platforms.some((p) => have.includes(p));
 }
 
+/**
+ * The order "Which device do you have?" shows a lesson's devices in: when the learner said at the
+ * start which kind they learn on and the lesson has devices of both kinds, that kind's devices
+ * (`shown`, the one the page is read on first) and the others behind "Show computers too"
+ * or "Show phones too" (`later`). Said nothing, asked again on purpose, or a lesson for one kind only: all shown as they are.
+ */
+export function pickOrder(choices: readonly string[], kind: Kind | undefined, reading?: string): { shown: string[]; later: string[] } {
+  const own = choices.filter((c) => kindOf(c) === kind);
+  if (!kind || own.length === 0 || own.length === choices.length) return { shown: [...choices], later: [] };
+  if (reading && own.includes(reading)) own.sort((a, b) => Number(b === reading) - Number(a === reading));
+  return { shown: own, later: choices.filter((c) => kindOf(c) !== kind) };
+}
+
 /** A lesson's first page as this learner opens it: on the device they said they have, when the lesson has steps for it, so no question page stands before it. */
 export function ownHref(href: string, steps: Record<string, unknown> | number | undefined, mine: MyDevices): string {
   if (!steps || typeof steps === 'number') return href;
@@ -156,7 +177,16 @@ export class MyDeviceStore {
     const ok = (d: unknown, kind: Kind) => (typeof d === 'string' && KNOWN.has(d) && kindOf(d) === kind ? d : undefined);
     const phone = ok(mine.phone, 'phone');
     const computer = ok(mine.computer, 'computer');
-    return { ...(phone && { phone }), ...(computer && { computer }) };
+    const kind = mine.kind === 'phone' || mine.kind === 'computer' ? mine.kind : undefined;
+    return { ...(phone && { phone }), ...(computer && { computer }), ...(kind && { kind }) };
+  }
+
+  /** The learner said at the start which kind of device they learn on (/start/, question 1): replaces what they said before. */
+  sayKind(profileId: string, kind: string) {
+    if (kind !== 'phone' && kind !== 'computer') return;
+    const all = this.read();
+    all[profileId] = { ...this.get(profileId), kind };
+    this.write(all);
   }
 
   /** The learner picked `device`: it replaces the one of its kind. */
@@ -175,7 +205,7 @@ export class MyDeviceStore {
     const computer = kept.computer ?? found.computer;
     if (phone === kept.phone && computer === kept.computer) return false;
     const all = this.read();
-    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }) };
+    all[profileId] = { ...(phone && { phone }), ...(computer && { computer }), ...(kept.kind && { kind: kept.kind }) };
     this.write(all);
     return true;
   }

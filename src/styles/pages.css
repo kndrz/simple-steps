@@ -438,6 +438,10 @@
 .device-how {
   margin: 0 0 var(--s-5);
 }
+/* "Show computers too" / "Show phones too": the other kind, after the start's "a phone" / "a computer" (only with JavaScript). */
+.device-more {
+  margin: 0 0 var(--s-4);
+}
 .device-how summary {
   display: inline-flex;
   align-items: center;
@@ -1587,7 +1591,7 @@ main[data-state="end"] .done-badge {
 .start-path-time {
   color: var(--ink-soft);
 }
-/* Back on a question and the links under "Your start": plain links on their own line, 48px tall to press. */
+/* Back on a question and the links under "Start with these lessons": plain links on their own line, 48px tall to press. */
 .start-flow [data-back],
 .start-result .icon-link {
   display: inline-block;

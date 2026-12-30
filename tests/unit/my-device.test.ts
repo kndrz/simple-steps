@@ -4,7 +4,7 @@
  * opens the one it has steps for.
  */
 import { describe, expect, it } from 'vitest';
-import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, notForMine, remembered } from '../../src/lib/progress/my-device';
+import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, notForMine, pickOrder, remembered } from '../../src/lib/progress/my-device';
 
 class Memory {
   data = new Map<string, string>();
@@ -141,5 +141,41 @@ describe('notForMine', () => {
     expect(notForMine(['android', 'iphone'], {})).toBe(false);
     expect(notForMine(['android', 'iphone'], {}, 'mac')).toBe(true);
     expect(notForMine(undefined, { computer: 'windows' })).toBe(false);
+  });
+});
+
+describe('the kind said at the start ("What will you learn on?", first-visit review 2)', () => {
+  it('is kept beside the devices, survives a pick and fill, and an edited value is dropped', () => {
+    const storage = new Memory();
+    const store = new MyDeviceStore('site', storage);
+    store.sayKind('a', 'phone');
+    expect(store.get('a')).toEqual({ kind: 'phone' });
+    store.pick('a', 'windows');
+    expect(store.fill('a', { phone: 'iphone' })).toBe(true);
+    expect(store.get('a')).toEqual({ kind: 'phone', computer: 'windows', phone: 'iphone' });
+    store.sayKind('a', 'computer');
+    expect(store.get('a').kind).toBe('computer');
+    store.sayKind('a', 'tablet');
+    expect(store.get('a').kind).toBe('computer');
+    storage.setItem(myDeviceKey('site'), JSON.stringify({ b: { kind: 'fridge' } }));
+    expect(store.get('b')).toEqual({});
+  });
+
+  it('only a kind is no device: no lesson opens on it', () => {
+    expect(remembered({ kind: 'phone' }, ['android', 'iphone', 'windows'], 'android')).toBeUndefined();
+  });
+
+  it("a lesson for both shows that kind's devices, the one read on first, the others later", () => {
+    const all = ['android', 'iphone', 'windows', 'mac', 'chromebook'];
+    expect(pickOrder(all, 'phone', 'iphone')).toEqual({ shown: ['iphone', 'android'], later: ['windows', 'mac', 'chromebook'] });
+    expect(pickOrder(all, 'computer', 'android')).toEqual({ shown: ['windows', 'mac', 'chromebook'], later: ['android', 'iphone'] });
+    expect(pickOrder(all, 'computer', 'mac')).toEqual({ shown: ['mac', 'windows', 'chromebook'], later: ['android', 'iphone'] });
+  });
+
+  it('nothing said, or a lesson for one kind only: every device as it is', () => {
+    const all = ['android', 'iphone', 'windows'];
+    expect(pickOrder(all, undefined, 'android')).toEqual({ shown: all, later: [] });
+    expect(pickOrder(['windows', 'mac'], 'phone', 'android')).toEqual({ shown: ['windows', 'mac'], later: [] });
+    expect(pickOrder(['android', 'iphone'], 'phone')).toEqual({ shown: ['android', 'iphone'], later: [] });
   });
 });
