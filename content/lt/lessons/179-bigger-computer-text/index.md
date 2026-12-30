@@ -57,7 +57,7 @@ steps:
     text: Laikydami nuspaustą klavišą su „Windows“ ženklu (1), paspauskite raidę U (2). Atsidarys nustatymų puslapis „Pritaikymas neįgaliesiems“ – jis naudingas visiems.
     image:
       src: media/shared/textsize/keys-windows.svg
-      alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su keturiais langeliais. 2 – raidžių eilėje apibrėžta raidė U.'
+      alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su keturiais kvadratėliais. 2 – raidžių eilėje apibrėžta raidė U.'
     tip: Pirma nuspauskite ir laikykite „Windows“ klavišą, tada trumpai paspauskite U.
   - title: Atidarykite nustatymus
     kind: do
@@ -147,7 +147,7 @@ steps:
       src: media/shared/textsize/back-windows.svg
       alt: 'Nustatymų langas, teksto pavyzdys didelis. 1 – apibrėžtas slankiklio rutuliukas, rodyklė į kairę. 2 – apibrėžtas tamsus mygtukas.'
       marked: [Taikyti]
-    tip: Kurioje nors programoje raidės liko smulkios? Nustatymuose spustelėkite **Ekranas** ir prie **Mastelis** pasirinkite didesnį skaičių – padidės viskas.
+    tip: Kurioje nors programoje raidės liko smulkios? Nustatymuose spustelėkite **Ekranas** ir prie žodžio **Mastelis** pasirinkite didesnį skaičių – padidės viskas.
   - title: Patikrinkite, ar patogu
     kind: do
     only: [mac]
@@ -156,7 +156,7 @@ steps:
     image:
       src: media/shared/textsize/back-mac.svg
       alt: 'Teksto dydžio langas. 1 – apibrėžtas slankiklio rutuliukas, rodyklė į kairę. 2 – programų sąraše apibrėžtas laukelis prie pirmosios programos.'
-    tip: Meniu ekrano viršuje liko smulkus? Ten pat, kur „Text size“, prie „Menu bar size“ pasirinkite „Large“. Tada paleiskite kompiuterį iš naujo.
+    tip: Meniu ekrano viršuje liko smulkus? Ten pat, kur „Text size“, prie žodžių „Menu bar size“ pasirinkite „Large“. Tada paleiskite kompiuterį iš naujo.
   - title: Patikrinkite, ar patogu
     kind: do
     only: [chromebook]
@@ -167,6 +167,6 @@ steps:
       alt: 'Nustatymų langas su ekrano ženklu. 1 – apibrėžtas slankiklio rutuliukas arčiau didelės raidės A, rodyklė į kairę.'
     tip: Pradinį dydį grąžina klavišai – laikydami nuspaustus Ctrl ir Shift, paspauskite 0.
 ---
-Smulkus tik vienas tinklalapis? Naršyklėje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite +. Pradinį dydį grąžinsite taip pat, tik vietoj + paspauskite 0.
+Smulkus tik vienas tinklalapis? Naršyklėje, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite +. Pradinį dydį grąžinsite lygiai taip, tik vietoj + paspauskite 0.
 
-Dydį galite keisti kada panorėję. Kaip padidinti pelės žymeklį, moko [107 pamoka](lesson:107-bigger-pointer), kaip raides telefone – [27 pamoka](lesson:27-bigger-text).
+Dydį galite keisti kada panorėję. Kaip padidinti pelės žymeklį, rodo [107 pamoka](lesson:107-bigger-pointer), kaip raides telefone – [27 pamoka](lesson:27-bigger-text).

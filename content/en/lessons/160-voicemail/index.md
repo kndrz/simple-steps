@@ -4,7 +4,7 @@ status: published
 order: 400
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "4ddb8e13783b", practice: "596d4dc390d7"}
+translatedFrom: {lang: lt, source: "0e43d5f2325e", practice: "596d4dc390d7"}
 countryChecked: [short 5, step 2 tip]
 title: Listen to a voicemail
 summary: A missed call left a message? On the phone's keypad, hold 1 and you'll hear what they said.

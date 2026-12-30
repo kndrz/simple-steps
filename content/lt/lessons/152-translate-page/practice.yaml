@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 152 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys verčia tikrą puslapį.
 check:
-  - question: Vokiškoje parduotuvėje gera kaina, bet visas tekstas vokiškai. Ką darote?
+  - question: Vokiškoje internetinėje parduotuvėje gera kaina, bet visas tekstas vokiškai. Ką darote?
     answers:
       - text: Ieškau kitos, lietuviškos parduotuvės.
         why: Nebūtina. Puslapį išversite vienu paspaudimu.
@@ -14,9 +14,9 @@ check:
     answers:
       - text: Paspaudžiu kitą kalbą.
         right: true
-        why: Puslapis grįš į originalą.
+        why: Vėl matysite originalą.
       - text: Uždarau naršyklę ir ieškau puslapio iš naujo.
-        why: Nereikia. Paspaudus kitą kalbą langelyje, grįžta originalas.
+        why: Nereikia. Paspaudus kitą kalbą, grįžta originalas.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Nereikia. Užtenka paspausti kitą kalbą.
   - question: Išverstoje nuomos sutartyje vienas sakinys skamba keistai. Ką darote?

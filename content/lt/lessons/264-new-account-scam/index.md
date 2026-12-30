@@ -57,12 +57,12 @@ steps:
       - text: Skambinu numeriu, kuris parašytas laiške
         why: Tą numerį galėjo įrašyti sukčius – atsilieps jis pats.
         good: false
-    warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
+    warning: Jau pervedėte pinigus? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
     tip: Lietuvoje apie sukčius galite pranešti ir svetainėje epolicija.lt.
   - title: Paskambinkite ir paklauskite
     kind: do
     away: true
-    text: Telefone atidarykite kontaktus ir paspauskite tą žmogų (1). Paspauskite žalią ragelį (2) ir paklauskite, ar jis tikrai pakeitė banko sąskaitą.
+    text: Telefone atidarykite kontaktus ir paspauskite to žmogaus vardą (1). Paspauskite žalią ragelį (2) ir paklauskite, ar jis tikrai pakeitė banko sąskaitą.
     image:
       src: media/shared/newaccount/call.svg
       alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžtas antras žmogus. Dešinėje – jo kortelė. 2 – apibrėžtas žalias ragelis.'

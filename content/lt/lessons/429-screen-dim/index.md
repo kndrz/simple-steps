@@ -18,7 +18,7 @@ order: 698
 group: device
 reviewed: 2026-12-28
 title: Ekranas tamsus, nors šviesumas didžiausias? Išjunkite pritemdymą
-summary: Šviesumas nustatytas iki galo, o ekranas vis tiek blankus? Greičiausiai įjungtas papildomas pritemdymas. Vienas jungiklis nustatymuose grąžins įprastą šviesumą.
+summary: Šviesumas padidintas iki galo, o ekranas vis tiek blankus? Greičiausiai įjungtas papildomas pritemdymas. Vienas jungiklis nustatymuose grąžins įprastą šviesumą.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -27,9 +27,9 @@ uses: [screen-brightness]
 skills: {extra-dim-off: Išjungti papildomą ekrano pritemdymą}
 platforms: [android, iphone]
 short:
-  - Šviesumas iki galo, o ekranas vis tiek tamsus? Įjungtas papildomas pritemdymas.
-  - „Android“ – atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir išjunkite jungiklį „Itin blanku“.
-  - „iPhone“ – atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Ekranas ir teksto dydis“ ir išjunkite jungiklį „Sumažinti baltąjį tašką“.
+  - Šviesumas didžiausias, o ekranas vis tiek tamsus? Įjungtas papildomas pritemdymas.
+  - „Android“ telefone atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir išjunkite jungiklį „Itin blanku“.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Ekranas ir teksto dydis“ ir išjunkite jungiklį „Sumažinti baltąjį tašką“.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -46,7 +46,7 @@ steps:
       src: media/shared/extradim/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su žmogeliuko ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
       marked: [Pritaikomumas, Itin blanku]
-    tip: Nerandate? Nustatymų viršuje paspauskite paieškos laukelį ir parašykite „Itin blanku“.
+    tip: Nerandate? Nustatymų viršuje paspauskite paieškos laukelį ir įrašykite „Itin blanku“.
   - title: Išjunkite pritemdymą
     kind: do
     away: true

@@ -7,7 +7,7 @@ check:
       - text: Kreditorius patikrins sąrašą ir paskolos neduos.
         right: true
         why: Tam sąrašas ir skirtas.
-      - text: Jums paskambins ir paklaus leidimo.
+      - text: Jums paskambins ir paprašys leidimo.
         why: Kreditorius tiesiog paskolos neduos.
   - question: Esate sąraše, o dabar norite pirkti skalbimo mašiną išsimokėtinai. Ką darote?
     answers:

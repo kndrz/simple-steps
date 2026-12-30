@@ -16,7 +16,7 @@
 id: 279-photo-markup
 status: published
 unverified: "The iPhone and Samsung Gallery steps come from the makers' guides; nobody checked them on a real phone"
-translatedFrom: {lang: lt, source: "1e90ed315524", practice: "667d96ce8ef8"}
+translatedFrom: {lang: lt, source: "7c76efa25bea", practice: "fd6fcd53d5b0"}
 order: 548
 group: device
 reviewed: 2026-12-27

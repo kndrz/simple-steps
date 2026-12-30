@@ -42,7 +42,7 @@ steps:
     kind: do
     open: https://docs.new
     text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1).
-    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir „Gmail“. Tada rašykite.
+    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros – tos pačios kaip „Gmail“. Tada rašykite.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'Naršyklė. 1 – apibrėžtas tuščias lapas su mirksinčiu brūkšneliu.'
@@ -66,4 +66,4 @@ steps:
       marked: [Failas, Atsisiųsti, PDF dokumentas]
     tip: PDF atrodo vienodai bet kuriame kompiuteryje – jį ir siųskite įstaigai.
 ---
-PDF failą nusiųsti padės 51 pamoka, išspausdinti – 57 pamoka.
+Kaip PDF failą nusiųsti, rodo 51 pamoka, kaip išspausdinti – 57 pamoka.

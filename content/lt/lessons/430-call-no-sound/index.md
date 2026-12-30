@@ -28,7 +28,7 @@ platforms: [android, iphone]
 short:
   - Garsas nukeliavo per „Bluetooth“ į ausines, automobilį ar kolonėlę.
   - Pokalbio metu paspauskite garsiakalbio mygtuką – atsiras sąrašas.
-  - Sąraše pasirinkite eilutę su telefono ragelio ženklu („iPhone“ – eilutę „iPhone“).
+  - Sąraše pasirinkite eilutę su telefono ragelio ženklu („iPhone“ telefone – eilutę „iPhone“).
   - Greičiausias būdas – išjungti „Bluetooth“. Garsas iškart grįš į telefoną.
 steps:
   - title: Kaip tai atrodo

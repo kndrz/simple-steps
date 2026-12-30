@@ -16,7 +16,7 @@ check:
         why: Eikvos duomenis ir akumuliatorių.
       - text: Telefonas pats išsijungs po įrašo.
         why: Prasidės kitas vaizdo įrašas.
-      - text: Įrašas pradės groti iš pradžių.
+      - text: Įrašas pradės groti nuo pradžios.
         why: Bus paleistas kitas vaizdo įrašas.
   - question: Jungiklio telefone nematyti. Ką darote?
     answers:

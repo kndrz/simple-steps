@@ -4,7 +4,7 @@ status: published
 order: 372
 group: life
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "f18f8cc31a85", practice: "f1dea31cbe47"}
+translatedFrom: {lang: lt, source: "f4ec84ff45e3", practice: "f1dea31cbe47"}
 unverified: "No one has seen Edge's Save as key or the Chromebook Gallery app's save key in this language on a real screen"
 title: Fill in a PDF form on a computer
 summary: Got a form as a PDF? Fill it in right on the computer and save it; no printing needed.

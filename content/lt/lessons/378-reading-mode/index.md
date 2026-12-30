@@ -31,10 +31,10 @@ skills: {reading-mode: Atidaryti puslapį skaitymo režimu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Skaitymo režimas rodo tik puslapio tekstą – be reklamų, vaizdo įrašų ir iššokančių langų.
-  - Kompiuteryje „Chrome“ – dešiniuoju pelės mygtuku spustelėkite puslapį ir pasirinkite „Atidaryti skaitymo režimu“.
-  - „Android“ telefone „Chrome“ – trys taškai, tada „Rodyti skaitymo režimą“.
-  - „iPhone“ „Safari“ – puslapio meniu mygtukas šalia adreso, tada „Rodyti skaityklę“.
-  - Geriausiai jis veikia receptuose, naujienose ir straipsniuose.
+  - Kompiuterio naršyklėje „Chrome“ dešiniuoju pelės mygtuku spustelėkite puslapį ir pasirinkite „Atidaryti skaitymo režimu“.
+  - „Android“ telefono naršyklėje „Chrome“ paspauskite tris taškus, tada „Rodyti skaitymo režimą“.
+  - „iPhone“ telefono naršyklėje „Safari“ paspauskite puslapio meniu mygtuką šalia adreso, tada „Rodyti skaityklę“.
+  - Geriausiai skaitymo režimas tinka receptams, naujienoms ir straipsniams.
 steps:
   - title: Tik tekstas
     kind: read
@@ -64,7 +64,7 @@ steps:
       src: media/shared/reader/menu-computer.svg
       alt: 'Kompiuterio ekrane – puslapis su spalvotomis reklamomis. 1 – apibrėžtas pelės žymeklis ant teksto. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
       marked: [Atidaryti skaitymo režimu]
-    tip: Skaitymo režimo viršuje galite padidinti raides ir pakeisti fono spalvą. „Mac“ naršyklėje „Safari“ – adreso laukelyje spustelėkite puslapio meniu mygtuką ir pasirinkite „Show Reader“.
+    tip: Skaitymo režimo viršuje galite padidinti raides ir pakeisti fono spalvą. „Mac“ kompiuterio naršyklėje „Safari“ spustelėkite puslapio meniu mygtuką adreso eilutėje ir pasirinkite „Show Reader“.
   - title: „Android“ telefone – „Chrome“
     kind: do
     away: true
@@ -74,15 +74,15 @@ steps:
       src: media/shared/reader/menu-android.svg
       alt: 'Du telefonai. 1 – puslapio viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusio meniu apatinėje dalyje apibrėžta eilutė su puslapio ženklu.'
       marked: [Rodyti skaitymo režimą]
-    tip: Apačioje galite padidinti raides ir pakeisti fono spalvą. Pasirodė pranešimas, kad skaitymo režimas negalimas? Šis puslapis jo nepalaiko.
+    tip: Apačioje galite padidinti raides ir pakeisti fono spalvą. Pasirodė pranešimas, kad skaitymo režimas negalimas? Šiame puslapyje jis neveikia.
   - title: „iPhone“ – „Safari“
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite puslapį „Safari“ naršyklėje. Adreso laukelyje, šalia adreso, paspauskite puslapio meniu mygtuką (1), tada **Rodyti skaityklę** (2).
+    text: Atidarykite puslapį „Safari“ naršyklėje. Šalia adreso paspauskite puslapio meniu mygtuką (1), tada **Rodyti skaityklę** (2).
     image:
       src: media/shared/reader/reader-iphone.svg
-      alt: 'Du telefonai. 1 – apatinėje juostoje, adreso laukelio kairėje, apibrėžtas mygtukas su eilučių ženklu. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
+      alt: 'Du telefonai. 1 – apatinėje juostoje, adreso eilutės kairėje, apibrėžtas mygtukas su eilučių ženklu. 2 – atsidariusiame meniu apibrėžta eilutė su puslapio ženklu.'
       marked: [Rodyti skaityklę]
     tip: Grįšite tuo pačiu mygtuku – pasirinkite „Slėpti skaityklę“. Eilutės nėra? Šiame puslapyje skaityklė neveikia.
 ---

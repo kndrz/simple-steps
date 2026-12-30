@@ -61,28 +61,28 @@ steps:
       - text: Bilietas, kuriame parašyta „Rodykite programėlėje“
         why: Netinka. PDF failo gali nepriimti, todėl atidarykite pardavėjo programėlę.
         good: false
-  - title: Raskite „Spausdinti“
+  - title: Raskite mygtuką „Spausdinti“
     kind: do
     only: [android]
     away: none
     onPhone: true
-    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Apatinę mygtukų eilę braukite į kairę, kol pamatysite **Spausdinti** (3). Dar nespauskite – langą perbraukite žemyn.
+    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Apatinę mygtukų eilę braukite į kairę, kol pamatysite **Spausdinti** (3). Dar nespauskite – langą uždarykite, perbraukę jį žemyn.
     image:
       src: media/shared/savepdf/menu-android.svg
       alt: 'Du telefonai. 1 – naršyklės viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo lange apibrėžtas mygtukas su spausdintuvu.'
       marked: [Bendrinti, Spausdinti]
     tip: Naudojate naršyklę „Samsung Internet“? Paspauskite tris brūkšnius ir ieškokite „Spausdinti / PDF“. Spausdintuvo turėti nereikia.
-  - title: Raskite „Žymėjimas“
+  - title: Raskite eilutę „Žymėjimas“
     kind: do
     only: [iphone]
     away: none
     onPhone: true
-    text: „Safari“ adreso kairėje paspauskite brūkšnelius (1), tada **Bendrinti** (2). Slinkite iki **Žymėjimas** (3), bet dar nespauskite – langą perbraukite žemyn. Brūkšnelių nėra? Paspauskite tris taškus arba kvadratą su rodykle.
+    text: „Safari“ adreso kairėje paspauskite brūkšnelius (1), tada **Bendrinti** (2). Slinkite iki eilutės **Žymėjimas** (3), bet dar nespauskite – langą uždarykite, perbraukę jį žemyn. Brūkšnelių nėra? Paspauskite tris taškus arba kvadratą su rodykle.
     image:
       src: media/shared/savepdf/menu-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje, adreso kairėje, apibrėžti brūkšneliai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo sąraše apibrėžta eilutė su pieštuku.'
       marked: [Bendrinti, Žymėjimas]
-    tip: Kvadratas su rodykle aukštyn ir yra „Bendrinti“, todėl po jo iškart slinkite iki „Žymėjimas“.
+    tip: Kvadratas su rodykle aukštyn ir yra „Bendrinti“, todėl po jo iškart slinkite iki eilutės „Žymėjimas“.
   - title: Išsaugokite šį puslapį
     kind: do
     only: [android]
@@ -100,7 +100,7 @@ steps:
     only: [iphone]
     away: none
     onPhone: true
-    text: Perskaitykite viską, nes langas uždengs pamoką. Vėl atidarykite „Bendrinti“ ir paspauskite **Žymėjimas**. Tada – varnelę (1), **Išsaugoti failą į** (2), **Mano iPhone** (3) ir **Išsaugoti** (4). Varnelės nėra? Paspauskite tris taškus ir „Atlikta“.
+    text: Perskaitykite viską, nes langas uždengs pamoką. Vėl atidarykite bendrinimo langą ir paspauskite **Žymėjimas**. Tada spauskite varnelę (1), **Išsaugoti failą į** (2), **Mano iPhone** (3) ir **Išsaugoti** (4). Varnelės nėra? Paspauskite tris taškus ir „Atlikta“.
     image:
       src: media/shared/savepdf/save-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – viršuje kairėje apibrėžta varnelė. 2 – meniu apibrėžta eilutė su aplanku. 3 – kitame lange apibrėžta eilutė su telefonu. 4 – viršuje apibrėžtas mėlynas mygtukas.'
@@ -111,7 +111,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę „Failai“ („Samsung“ – „Mano failai“), tada **Atsisiuntimai** (1). Paspauskite naują PDF failą (2). Ar matyti visas puslapis? Jei tai bilietas, patikrinkite visus puslapius ir kodą.
+    text: Atidarykite programėlę „Failai“ („Samsung“ – „Mano failai“), tada aplanką **Atsisiuntimai** (1). Paspauskite naują PDF failą (2). Ar matyti visas puslapis? Jei tai bilietas, patikrinkite visus puslapius ir kodą.
     image:
       src: media/shared/savepdf/open-android.svg
       alt: 'Du telefonai. 1 – failų programėlėje apibrėžta plytelė su rodykle žemyn. 2 – failų sąraše apibrėžta pirmoji eilutė su PDF ženklu.'
@@ -148,4 +148,4 @@ steps:
       marked: [lėktuvą]
     tip: „Wi-Fi“ liko įjungtas? Tame pačiame lange paspauskite ir jo ženklą. Kol lėktuvo režimas įjungtas, jums niekas neprisiskambins.
 ---
-Savo bilietą išsaugosite taip pat: atidarykite jo puslapį ir pakartokite 3 ir 4 žingsnius. Failą dar kartą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
+Savo bilietą išsaugosite taip pat: atidarykite jo puslapį ir pakartokite 3 ir 4 žingsnius. Kaip vėliau rasti failą, rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).

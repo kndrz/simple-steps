@@ -30,13 +30,13 @@ skills: {resend-message: Išsiųsti neišsiųstą žinutę dar kartą}
 platforms: [android, iphone]
 short:
   - Raudonas šauktukas prie žinutės reiškia, kad ji neišsiųsta. Gavėjas jos negavo.
-  - '„Android“ – paspauskite neišsiųstą žinutę: telefonas bandys ją išsiųsti dar kartą.'
-  - „iPhone“ – paspauskite raudoną šauktuką, tada mygtuką, kuris siunčia dar kartą.
+  - '„Android“ telefone paspauskite neišsiųstą žinutę – telefonas bandys ją išsiųsti dar kartą.'
+  - „iPhone“ telefone paspauskite raudoną šauktuką, tada mygtuką, kuris siunčia dar kartą.
   - Vis tiek nepavyksta? Patikrinkite, ar yra ryšys ir ar neįjungtas lėktuvo režimas.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Prie paskutinės žinutės – raudonas šauktukas, po ja raudonas užrašas (1). Žinutė neišsiųsta, gavėjas jos negavo. Dažniausiai taip nutinka, kai ryšys prastas.
+    text: Prie paskutinės žinutės atsirado raudonas šauktukas, o po ja – raudonas užrašas (1). Žinutė neišsiųsta, gavėjas jos negavo. Dažniausiai taip nutinka, kai ryšys prastas.
     image:
       src: media/shared/smsfail/seen.svg
       alt: 'Du telefonai su pokalbiu. 1 – abiejuose apibrėžta paskutinė žinutė su raudonu šauktuku ir raudonu brūkšniu po ja.'

@@ -11,7 +11,7 @@ check:
         why: Išjungto ar kitame tinkle esančio spausdintuvo telefonas nemato.
       - text: Ar telefone pakanka vietos nuotraukoms.
         why: Vieta čia nesvarbi. Telefonas turi matyti spausdintuvą tinkle.
-      - text: Ar bilietas atsisiuntė iki galo.
+      - text: Ar bilietas atsisiųstas iki galo.
         why: Bilietas jau atsidarė. Bėda – spausdintuvas, kurio telefonas nemato.
   - question: Programėlė, kurioje matote užsakymo patvirtinimą, nespausdina. Ką darote?
     answers:

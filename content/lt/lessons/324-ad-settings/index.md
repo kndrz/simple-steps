@@ -32,7 +32,7 @@ short:
 steps:
   - title: Kodėl reklamos seka iš paskos
     kind: read
-    text: „Google“ reklamas parenka pagal tai, ko ieškojote ir ką žiūrėjote. Todėl pažiūrėjus batus, batų reklamos rodomos dar kelias dienas.
+    text: „Google“ reklamas parenka pagal tai, ko ieškojote ir ką žiūrėjote. Todėl, pažiūrėjus batus, jų reklamos rodomos dar kelias dienas.
     compare:
       - text: Kaskart ištrinti naršymo istoriją
         why: Padeda tik iš dalies. „Google“ reklamas parenka ir pagal jūsų paskyrą.
@@ -51,10 +51,10 @@ steps:
       marked: [Suasmeninti skelbimai]
   - title: Patvirtinkite
     kind: do
-    text: Atsidarys langelis. Paspauskite **Išjungti** (1). Jungiklis taps pilkas.
+    text: Atsidarys nedidelis langas. Paspauskite **Išjungti** (1). Jungiklis taps pilkas.
     image:
       src: media/shared/adcenter/confirm.svg
-      alt: 'Du telefonai. Kairėje – langelis virš puslapio, 1 – apačioje dešinėje apibrėžtas mygtukas. Dešinėje – tas pats puslapis, jungiklis pilkas.'
+      alt: 'Du telefonai. Kairėje – nedidelis langas virš puslapio, 1 – apačioje dešinėje apibrėžtas mygtukas. Dešinėje – tas pats puslapis, jungiklis pilkas.'
       marked: [Išjungti]
     tip: Persigalvojote? Tą patį jungiklį bet kada galite vėl įjungti.
 ---

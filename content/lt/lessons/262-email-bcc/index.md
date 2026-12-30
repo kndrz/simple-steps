@@ -86,4 +86,4 @@ steps:
       marked: [Siųsti]
     tip: Išsiųstame laiške „Gmail“ jums rodo visus adresus. Gavėjai jų nemato.
 ---
-Taip elkitės ir siųsdami klientams naujas kainas ar kvietimą visai bendruomenei – kiekvieno žmogaus adresas yra jo paties reikalas. Kai gavėjai turi matyti vieni kitus ir kalbėtis tarpusavyje, pavyzdžiui, darbo grupėje, rašykite juos į „Kam“.
+Taip elkitės ir siųsdami klientams naujas kainas ar kvietimą visai bendruomenei – kiekvieno žmogaus adresas yra jo paties reikalas. Kai gavėjai turi matyti vieni kitus ir kalbėtis tarpusavyje, pavyzdžiui, darbo grupėje, jų adresus rašykite į „Kam“.

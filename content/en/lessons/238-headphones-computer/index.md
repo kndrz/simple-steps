@@ -23,7 +23,7 @@ status: published
 order: 507
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "9117f4354afa", practice: "dc2f334be60d"}
+translatedFrom: {lang: lt, source: "0668fa21bff5", practice: "40b01f1d8513"}
 unverified: "The Windows, Chromebook and Mac words come from the makers' help pages; nobody has seen them on a real screen"
 title: Connect wireless headphones to a computer
 summary: Want to watch a film or make a video call without disturbing others? You pair the headphones with the computer once, and after that they connect by themselves.

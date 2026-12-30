@@ -19,16 +19,16 @@ unverified: "Vietos kortelės užrašų (skyriaus, dienos pasirinkimo ir dabarti
 order: 635
 group: life
 reviewed: 2026-12-28
-title: Nenorite stovėti eilėje? Pažiūrėkite, kada vietoje mažiausiai žmonių
+title: Nenorite stovėti eilėje? Pažiūrėkite, kada žmonių mažiausiai
 summary: Paštas, poliklinika ar parduotuvė – „Google Žemėlapiai“ parodo, kuriomis valandomis ten judriausia ir kiek žmonių yra dabar. Eikite ramesniu metu.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [busy-times]
-skills: {busy-times: "Pažiūrėti „Google Žemėlapiuose“, kada vietoje mažiausiai žmonių"}
+skills: {busy-times: "Pažiūrėti programėlėje „Google Žemėlapiai“, kada žmonių mažiausiai"}
 platforms: [android, iphone]
 short:
-  - „Google Žemėlapiuose“ suraskite vietą ir atidarykite jos kortelę.
+  - Programėlėje „Google Žemėlapiai“ suraskite vietą ir atidarykite jos kortelę.
   - Slinkite žemyn iki stulpelių. Kuo stulpelis aukštesnis, tuo tą valandą daugiau žmonių.
   - Ryškesnis stulpelis rodo, kiek žmonių yra dabar.
   - Virš stulpelių pasirinkite kitą dieną ir raskite žemą stulpelį.
@@ -46,11 +46,11 @@ steps:
   - title: Raskite vietą
     kind: do
     away: true
-    text: Atidarykite „Google Žemėlapius“. Viršuje paspauskite paieškos laukelį (1) ir parašykite vietą, pavyzdžiui, „paštas“. Sąraše paspauskite reikiamą vietą (2).
+    text: Atidarykite programėlę „Google Žemėlapiai“. Viršuje paspauskite paieškos laukelį (1) ir parašykite vietos pavadinimą, pavyzdžiui, „paštas“. Sąraše paspauskite reikiamą vietą (2).
     image:
       src: media/shared/hours/hours-search-android.svg
       alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
-    tip: Programėlės nėra? „iPhone“ telefone įdiekite „Google Žemėlapius“ iš „App Store“.
+    tip: Programėlės nėra? „iPhone“ telefone įdiekite ją iš „App Store“.
   - title: Raskite stulpelius
     kind: do
     away: true
@@ -67,4 +67,4 @@ steps:
       src: media/shared/busytimes/day.svg
       alt: 'Telefonas su vietos kortele. 1 – apibrėžtas stulpelis, kurio dalis raudona. 2 – virš stulpelių apibrėžtas mygtukas su rodykle žemyn.'
 ---
-Prieš eidami pažiūrėkite ir darbo laiką – kaip, rodo pamoka [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).
+Prieš eidami pažiūrėkite ir darbo laiką. Kaip tai padaryti, rodo pamoka [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).

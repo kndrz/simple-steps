@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kodėl visą failą
     kind: read
-    text: Darbdavys užsienyje atsiuntė sutartį – keliolika puslapių anglų kalba, PDF faile. Kaip ją perskaityti lietuviškai?
+    text: Užsienio darbdavys atsiuntė sutartį – keliolika puslapių anglų kalba, PDF faile. Kaip ją perskaityti lietuviškai?
     compare:
       - text: Kopijuoti tekstą dalimis į vertėją
         why: Galima, bet ilgai, o lentelės ir skyriai susimaišo.
@@ -75,4 +75,4 @@ steps:
 ---
 Verčiami .docx, .pdf, .pptx ir .xlsx failai iki 10 MB, o PDF – iki 300 puslapių. Tekstas nuotraukose ir skenuotuose puslapiuose lieka neišverstas.
 
-Vertime gali būti klaidų. Prieš pasirašydami svarbią sutartį, parodykite ją žmogui, kuris moka tą kalbą, arba paklauskite DI. Kaip klausti, rodo pamoka [„Prieš pasirašydami sutartį paklauskite DI“](lesson:11-explain-document). Atsisiųstą vertimą rasti padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
+Vertime gali būti klaidų. Prieš pasirašydami svarbią sutartį, parodykite ją žmogui, kuris moka tą kalbą, arba paklauskite DI. Kaip klausti, rodo pamoka [„Prieš pasirašydami sutartį paklauskite DI“](lesson:11-explain-document). Kaip rasti atsisiųstą vertimą, rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).

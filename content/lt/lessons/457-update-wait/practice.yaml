@@ -13,7 +13,7 @@ check:
     answers:
       - text: Naujinimai diegiami – laukiu toliau.
         right: true
-        why: Procentai didėja, vadinasi, viskas vyksta.
+        why: Procentai didėja, vadinasi, kompiuteris neužstrigo.
       - text: Kompiuteris užstrigo – išjungiu jį.
         why: Procentai juda – naujinimai diegiami.
       - text: Kažkas sugedo – kviečiu meistrą.

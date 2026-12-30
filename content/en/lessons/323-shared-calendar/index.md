@@ -14,7 +14,7 @@ status: published
 order: 592
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "5e1ee4aa49af", practice: "52ec586e2012"}
+translatedFrom: {lang: lt, source: "e1d9d52b15df", practice: "52ec586e2012"}
 title: 'One calendar for the whole family: share a Google Calendar'
 summary: Doctor's appointments and school events live in one person's head? Share a calendar, and the whole family sees them.
 minutes: 3

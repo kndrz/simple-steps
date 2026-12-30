@@ -15,9 +15,9 @@ check:
     answers:
       - text: Ištrinu tą sakinį ir tik tada siunčiu.
         right: true
-        why: Laiškas išeina jūsų vardu. Jame turi būti tik tiesa.
+        why: Laiškas siunčiamas jūsų vardu. Jame turi būti tik tiesa.
       - text: Siunčiu, kaip yra. Taip skundas skamba rimčiau.
-        why: Įmonė gali patikrinti, ar skambinote. Radusi netiesą, mažiau patikės ir kitais jūsų žodžiais.
+        why: Įmonė gali patikrinti, ar skambinote. Radusi netiesą, mažiau tikės ir kitais jūsų žodžiais.
       - text: Viską rašau iš naujo, be DI.
         why: Nereikia. Užtenka ištrinti vieną neteisingą sakinį.
   - question: Faktus apie neteisingą sąskaitą už internetą rašote DI. Ko nerašote?

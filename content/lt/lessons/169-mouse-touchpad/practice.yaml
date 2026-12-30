@@ -13,7 +13,7 @@ check:
         why: Vienas spustelėjimas aplanką tik pažymi. Spustelėkite du kartus.
       - text: Pasuku pelės ratuką.
         why: Sukant ratuką, puslapis slenka, bet aplankas neatsidaro. Spustelėkite du kartus.
-  - question: Nešiojamasis kompiuteris be pelės. Kaip spustelėti dešiniuoju mygtuku?
+  - question: Nešiojamasis kompiuteris be pelės. Kaip spustelite dešiniuoju mygtuku?
     answers:
       - text: Prijungiu pelę – kitaip nepavyks.
         why: Nereikia. Užtenka jutiklinio pulto ir dviejų pirštų.
@@ -22,7 +22,7 @@ check:
         why: Du pirštai vienu metu – tas pats, kas dešinysis mygtukas.
       - text: Laikau pirštą ant jutiklinio pulto.
         why: Taip meniu neatsiras. Paspauskite jutiklinį pultą dviem pirštais.
-  - question: Netyčia atsidarė meniu, kurio nereikia. Kaip jį uždaryti?
+  - question: Netyčia atsidarė meniu, kurio nereikia. Kaip jį uždarote?
     answers:
       - text: Išjungiu kompiuterį.
         why: Nereikia. Užtenka paspausti Esc arba spustelėti šalia meniu.

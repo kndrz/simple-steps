@@ -22,7 +22,7 @@ status: published
 order: 506
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c8e50a5b9edf", practice: "0d45d0eed02d"}
+translatedFrom: {lang: lt, source: "88e851b6cbbb", practice: "75f367983049"}
 unverified: "Nobody has seen on a real screen the label of the Microsoft Store's blue button, or the Mac's Install button after Get"
 title: Install a program on your computer safely
 summary: Need a new program? The safest place to get it is your computer's app store, where you can see who made it.

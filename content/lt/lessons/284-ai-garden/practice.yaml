@@ -18,7 +18,7 @@ check:
         right: true
         why: Kuo daugiau DI žino, tuo tikslesnis kalendorius.
       - text: Kad DI parinktų, kur pirkti sėklų.
-        why: Šiltnamis keičia sodinimo laiką.
+        why: Kur pirkti sėklų, nuo šiltnamio nepriklauso. Jis keičia sodinimo laiką.
   - question: Sėklų pakelyje parašyta viena data, o DI sako kitą. Kuo tikėti?
     answers:
       - text: Pakeliu.
@@ -27,4 +27,4 @@ check:
       - text: DI.
         why: DI kalba bendrai, o pakelyje rašoma apie jūsų veislę.
       - text: Tuo, kas skamba geriau.
-        why: Geriau pakeliu – jame parašyta apie jūsų veislę.
+        why: Tikėkite pakeliu – jame parašyta apie jūsų veislę.

@@ -27,7 +27,7 @@ uses: [group-chat]
 skills: {group-poll: Sukurti apklausą grupės pokalbyje}
 platforms: [android, iphone]
 short:
-  - Grupės pokalbyje „Android“ telefone paspauskite sąvaržėlę, „iPhone“ – pliusą. Tada **Apklausa**.
+  - Grupės pokalbyje „Android“ telefone paspauskite sąvaržėlę, „iPhone“ – pliusą. Tada pasirinkite **Apklausa**.
   - Parašykite klausimą ir kelis atsakymus, pavyzdžiui, „Šeštadienį“ ir „Sekmadienį“.
   - Paspauskite siuntimo mygtuką. Kiekvienas pažymės, kas jam tinka.
   - Prie atsakymų matysite, kiek žmonių kurį pasirinko.
@@ -45,7 +45,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite grupės pokalbį. Kairėje nuo laukelio paspauskite pliusą (1), tada **Apklausa** (2).
+    text: Atidarykite grupės pokalbį. Laukelio kairėje paspauskite pliusą (1), tada **Apklausa** (2).
     image:
       src: media/shared/poll/open-iphone.svg
       alt: 'Du telefonai. 1 – kairėje apačioje apibrėžtas pliusas. 2 – dešinėje, iškilusiame sąraše, apibrėžta paskutinė eilutė su stulpelių ženklu.'
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/poll/write.svg
       alt: 'Apklausos langas telefone. 1 – viršuje apibrėžtas klausimo laukelis, 2 – po juo apibrėžti trys atsakymų laukeliai, žemiau jungiklis. 3 – apačioje dešinėje apibrėžtas žalias mygtukas su rodykle.'
-    tip: Iš pradžių kiekvienas gali pažymėti kelis atsakymus. Norite, kad rinktųsi tik vieną? Prieš siųsdami išjunkite jungiklį po atsakymais.
+    tip: Jei nieko nekeisite, kiekvienas galės pažymėti kelis atsakymus. Norite, kad rinktųsi tik vieną? Prieš siųsdami išjunkite jungiklį po atsakymais.
   - title: Žiūrėkite, kas ką pasirinko
     kind: do
     away: true

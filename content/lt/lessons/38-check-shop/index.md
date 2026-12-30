@@ -122,7 +122,7 @@ steps:
     text: |
       Atidarykite parduotuvę ir perskaitykite jos adresą. Slinkite į apačią ir padarykite ekrano kopiją.
     only: [windows, mac, chromebook]
-    there: Spustelėkite laukelį. Laikydami Ctrl („Mac“ – Cmd), spauskite V. Parašykite **Ar parduotuvė tikra?** (1), spustelėkite rodyklę (2).
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V. Parašykite **Ar parduotuvė tikra?** (1), spauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
@@ -132,7 +132,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Parašykite parduotuvės pavadinimą ir „atsiliepimai“ (1). Skaitykite, ką rašo kitose svetainėse (2).
+      Parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite, ką rašo kitose svetainėse (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'

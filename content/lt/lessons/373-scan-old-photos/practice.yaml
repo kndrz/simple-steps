@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 373 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Fotografuojate seną vestuvių nuotrauką, o ant jos – lempos atspindys. Kaip jo atsikratyti?
+  - question: Fotografuojate seną vestuvių nuotrauką, o ant jos – lempos atspindys. Ką darote?
     answers:
       - text: Fotografuoju su blykste.
         why: Blykstė atspindį tik padidins.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Tik pačioje „PhotoScan“ programėlėje.
         why: Ji išsaugoma kartu su kitomis nuotraukomis.
-      - text: Elektroniniame pašte.
+      - text: El. pašte.
         why: Niekur siųsti nereikia, ji jau telefone.
       - text: Telefono galerijoje, kaip ir kitas nuotraukas.
         right: true

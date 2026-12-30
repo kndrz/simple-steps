@@ -46,7 +46,7 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: Stoties svetainę rasite „Google“ paieškoje.
-    there: Ten įrašykite stoties pavadinimą ir „tiesiogiai“ (1). Paspauskite stoties svetainę (2).
+    there: Ten įrašykite stoties pavadinimą ir „tiesiogiai“ (1). Paspauskite stoties nuorodą (2).
     image:
       src: media/shared/radio/search.svg
       alt: 'Du puslapiai. Kairėje 1 – apibrėžtas paieškos laukelis su įrašytais žodžiais. Dešinėje paieškos rezultatai: 2 – apibrėžtas pirmasis, su radijo bokšto ženklu.'

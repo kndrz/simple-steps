@@ -9,11 +9,11 @@ check:
     answers:
       - text: „Atmesti viską“.
         right: true
-        why: Liks tik būtini slapukai. Svetainė veiks, bet neleis reklamos įmonėms jūsų sekti.
+        why: Liks tik būtini slapukai. Svetainė veiks, o reklamos įmonės jūsų sekti negalės.
       - text: „Sutinku su visais“, nes jis didesnis.
         why: Didelis mygtukas nereiškia, kad jis jums naudingesnis. Jis leidžia jus sekti.
       - text: Uždarau svetainę – atsisakius ji vis tiek neveiks.
-        why: Atsisakius svetainė dažniausiai veikia taip pat.
+        why: Atsisakius svetainė dažniausiai veikia lygiai taip pat.
   - question: Lange apie slapukus yra tik „Sutinku“ ir „Nustatymai“. Ką darote?
     answers:
       - text: Nustatymuose išjungiu nebūtinus slapukus ir išsaugau.

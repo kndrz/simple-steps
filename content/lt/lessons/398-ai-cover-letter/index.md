@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Po atsakymu spustelėkite du lapelius, įklijuokite laišką į el. laišką ar dokumentą ir ten jį pataisykite.
+    tip: Po atsakymu spustelėkite du lapelius, įklijuokite tekstą į el. laišką ar dokumentą ir ten jį pataisykite.
   - title: Dabar – jūsų laiškas
     kind: do
     only: [android, iphone]
@@ -118,4 +118,4 @@ steps:
 ---
 Kiekvienam skelbimui laišką pritaikykite: po prašymu įklijuokite skelbimo reikalavimus ir paprašykite DI juos paminėti.
 
-Gyvenimo aprašymą padės parašyti pamoka [„Gyvenimo aprašymas – padės DI“](lesson:145-cv-with-ai). Kaip pasiruošti pokalbiui, rodo pamoka [„Repetuokite darbo pokalbį su DI“](lesson:244-ai-interview).
+Kaip parašyti gyvenimo aprašymą, rodo pamoka [„Gyvenimo aprašymas – padės DI“](lesson:145-cv-with-ai). Kaip pasiruošti pokalbiui, rodo pamoka [„Repetuokite darbo pokalbį su DI“](lesson:244-ai-interview).

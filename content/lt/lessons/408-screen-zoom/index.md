@@ -18,7 +18,7 @@ unverified: "„Samsung“ ir kitų telefonų eilutės gali vadintis kitaip; nus
 order: 677
 group: device
 reviewed: 2026-12-28
-title: Ekranas priartėjo ir matosi tik dalis? Grąžinkite įprastą dydį
+title: Ekranas priartėjo ir matyti tik dalis? Grąžinkite įprastą dydį
 summary: Netyčia įsijungęs didinimas padidina visą ekraną, ir nieko nepavyksta paspausti kaip įprasta. Jį išjungia tas pats judesys, kuris įjungė, o nustatymuose jį galima išjungti visam laikui.
 minutes: 3
 recipe: how-to
@@ -29,16 +29,16 @@ skills: {screen-zoom: Išjungti netyčia įsijungusį ekrano didinimą}
 platforms: [android, iphone]
 short:
   - Telefonas nesugedo – įsijungė didinimas. Jį išjungia tas pats judesys, kuris įjungė.
-  - „iPhone“ – dukart paspauskite ekraną trimis pirštais.
-  - „Android“ – paspauskite žmogaus ženklą ekrano apačioje. Jo nėra? Greitai tris kartus paspauskite ekraną.
+  - „iPhone“ telefone dukart paspauskite ekraną trimis pirštais.
+  - „Android“ telefone paspauskite žmogaus ženklą ekrano apačioje. Jo nėra? Greitai tris kartus paspauskite ekraną.
   - Kad didinimas neįsijungtų vėl, išjunkite jį nustatymuose.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Ekranas staiga priartėja – matosi tik kelios didelės programėlės, o paspaudimai neveikia kaip įprasta. Tai didinimas, skirtas tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jis įsijungia, kai keliais pirštais ar kelis kartus greitai paspaudžiate ekraną.
+    text: Ekranas staiga priartėja – matyti tik kelios didelės programėlės, o paspaudimai neveikia kaip įprasta. Tai didinimas, skirtas tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jis įsijungia, kai keliais pirštais ar kelis kartus greitai paspaudžiate ekraną.
     image:
       src: media/shared/screenzoom/zoomed.svg
-      alt: 'Du telefonai. Kairėje – pagrindinis ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matosi kelios didelės programėlės, nukirptos kraštuose.'
+      alt: 'Du telefonai. Kairėje – pradžios ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matyti kelios didelės programėlės, nukirptos kraštuose.'
   - title: Grąžinkite dydį
     kind: do
     away: true
@@ -52,7 +52,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir paspauskite **Didinimas** (1). Išjunkite **Didinimo spartusis klavišas** (2).
+    text: Atidarykite programėlę „Nustatymai“ › „Pritaikomumas“ ir paspauskite **Didinimas** (1). Išjunkite jungiklį **Didinimo spartusis klavišas** (2).
     image:
       src: media/shared/screenzoom/android-settings.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su didinamojo stiklo ženklu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'

@@ -18,7 +18,7 @@ order: 561
 group: safe
 reviewed: 2026-12-27
 unverified: "Eiga paimta iš „WhatsApp“ pagalbos anglų kalba; „Privatumas“ ir „Skambučiai“ tikrame telefone lietuviškai niekas nematė"
-title: Nepažįstami skambina per „WhatsApp“? Nutildykite juos
+title: Nepažįstamieji skambina per „WhatsApp“? Nutildykite juos
 summary: Sukčiai skambina ir per „WhatsApp“, dažnai iš užsienio numerių. Vienas jungiklis juos nutildys, o kontaktuose įrašyti žmonės skambins kaip visada.
 minutes: 2
 recipe: how-to
@@ -30,7 +30,7 @@ short:
   - „WhatsApp“ nustatymuose paspauskite **Privatumas**, tada **Skambučiai**.
   - Įjunkite jungiklį – skambučiai iš nepažįstamų numerių nebeskambės.
   - Jie liks skiltyje „Skambučiai“, tad svarbiam žmogui galėsite perskambinti.
-  - „Android“ telefone nustatymai – po trimis taškais viršuje, „iPhone“ telefone – apačioje dešinėje.
+  - „Android“ telefone nustatymus rasite paspaudę tris taškus viršuje, „iPhone“ telefone – apačioje dešinėje.
 steps:
   - title: Kas pasikeis
     kind: read
@@ -64,8 +64,8 @@ steps:
       src: media/shared/wacalls/turn-on.svg
       alt: 'Du telefonai. 1 – privatumo sąraše apibrėžta eilutė su ragelio ženklu. 2 – kitame ekrane, po perbraukto varpelio ženklu, apibrėžtas išjungtas jungiklis.'
       marked: [Skambučiai]
-    tip: Nematote eilutės **Skambučiai**? Atnaujinkite „WhatsApp“ – kaip, rodo pamoka [„Atnaujinkite programėles“](lesson:227-update-apps).
+    tip: Nematote eilutės **Skambučiai**? Atnaujinkite „WhatsApp“. Kaip tai padaryti, rodo pamoka [„Atnaujinkite programėles“](lesson:227-update-apps).
 ---
 Skambino poliklinikos registratūra ar kurjeris? Nutildytą skambutį rasite skiltyje „Skambučiai“ ir galėsite perskambinti.
 
-Paskambinote ar parašėte tokiam numeriui? Jo skambučiai vėl skambės, todėl įkyrų nepažįstamąjį geriau užblokuokite. Paprastus skambučius iš šlamšto numerių atsijoja kitas jungiklis – jį rodo pamoka [„Tegul telefonas pats atsijoja šlamšto skambučius“](lesson:192-filter-spam-calls).
+Paskambinote ar parašėte tokiam numeriui? Jo skambučiai vėl skambės, todėl įkyrų nepažįstamąjį geriau užblokuokite. Paprastus skambučius iš šlamšto numerių atsijoja kitas jungiklis – kaip jį įjungti, rodo pamoka [„Tegul telefonas pats atsijoja šlamšto skambučius“](lesson:192-filter-spam-calls).

@@ -26,7 +26,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Pirmiausia išsaugokite, ką rašote.
   - „Windows“ kompiuteryje paspauskite pradžios mygtuką, įjungimo ženklą, tada **Paleisti iš naujo**.
-  - „Mac“ kompiuteryje paspauskite obuoliuką viršuje kairėje, tada paleidimo iš naujo eilutę (**Restart**).
+  - „Mac“ kompiuteryje paspauskite obuolį viršuje kairėje, tada paleidimo iš naujo eilutę (**Restart**).
   - „Chromebook“ kompiuteryje paspauskite laiką apačioje dešinėje, įjungimo ženklą, tada **Paleisti iš naujo**.
   - Įjungimo mygtuką laikykite nuspaustą tik tada, kai niekas kita nepadeda.
 steps:
@@ -58,10 +58,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Išsaugokite, ką rašote. Viršuje kairėje paspauskite obuoliuką (1), tada **Restart** (2) ir patvirtinkite.
+    text: Išsaugokite, ką rašote. Viršuje kairėje paspauskite obuolį (1), tada **Restart** (2) ir patvirtinkite.
     image:
       src: media/shared/restart/restart-mac.svg
-      alt: 'Viršutinė meniu juosta. 1 – kairėje apibrėžtas obuoliuko ženklas. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
+      alt: 'Viršutinė meniu juosta. 1 – kairėje apibrėžtas obuolio ženklas. 2 – atsidariusiame meniu apibrėžta viena eilutė.'
       marked: [Restart]
     tip: Po kelių minučių vėl atidarykite šią svetainę – pamoką rasite ten pat.
   - title: Paleiskite iš naujo
@@ -75,4 +75,4 @@ steps:
       marked: [Paleisti iš naujo]
     tip: Po kelių minučių vėl atidarykite šią svetainę – pamoką rasite ten pat.
 ---
-Kompiuteris visai nereaguoja, net pelės žymeklis nejuda? Tada apie 10 sekundžių laikykite nuspaustą įjungimo mygtuką, kol kompiuteris užges, ir vėl jį įjunkite. Užstrigo viena programa, o visa kita veikia? Tada užteks 120 pamokos.
+Kompiuteris visai nereaguoja, net pelės žymeklis nejuda? Tada apie 10 sekundžių laikykite nuspaustą įjungimo mygtuką, kol kompiuteris užges, ir vėl jį įjunkite. Užstrigo viena programa, o visa kita veikia? Tada užteks uždaryti tą programą. Kaip tai padaryti, rodo 120 pamoka.

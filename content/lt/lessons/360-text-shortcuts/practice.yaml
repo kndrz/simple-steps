@@ -8,7 +8,7 @@ check:
         why: Parašysite kelias raides, ir klaviatūra pasiūlys visą adresą.
       - text: Banko kortelės numerį.
         why: Klaviatūra jį pasiūlytų bet kur – ir svetimoms akims.
-      - text: Slaptažodį nuo el. pašto.
+      - text: El. pašto slaptažodį.
         why: Slaptažodžio klaviatūroje nelaikykite.
   - question: Sukūrėte trumpinį „adr“. Parašote jį pokalbyje, bet viso adreso nematote. Ką tikrinate?
     image:

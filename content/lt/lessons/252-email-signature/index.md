@@ -18,7 +18,7 @@ group: talk
 reviewed: 2026-12-27
 unverified: "Programėlės ekranai nupiešti pagal „Google“ pagalbą, ne pagal tikrą lietuvišką ekraną"
 title: Vardas ir telefonas po kiekvienu laišku
-summary: Klientas perskaitė laišką, bet neturi jūsų numerio? Parašas jį pridės po kiekvienu laišku pats.
+summary: Klientas perskaitė laišką, bet neturi jūsų numerio? Nustatykite parašą – „Gmail“ jį pridės po kiekvienu laišku pats.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -35,7 +35,7 @@ steps:
     kind: read
     text: Parašas atsiras po kiekvienu laišku, kurį parašysite telefonu. Užtenka vienos ar dviejų eilučių.
     compare:
-      - text: Jonas Petraitis, santechnikas, tel. +370 600 00000
+      - text: Jonas Petraitis, santechnikas, telefonas +370 600 00000
         why: Tinka. Žmogus iškart žinos, kas rašo ir kaip paskambinti.
         good: true
       - text: Jonas Petraitis, asmens kodas ir banko sąskaita
@@ -53,7 +53,7 @@ steps:
       src: media/shared/email/gmail-menu-android.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
+    tip: Nustatymų nematote? Slinkite meniu žemyn – jie pačioje apačioje.
   - title: Atidarykite nustatymus
     kind: do
     away: true
@@ -63,7 +63,7 @@ steps:
       src: media/shared/email/gmail-menu-iphone.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
+    tip: Nustatymų nematote? Slinkite meniu žemyn – jie pačioje apačioje.
   - title: Parašykite parašą
     kind: do
     away: true
@@ -71,7 +71,7 @@ steps:
     text: Paspauskite savo adresą, tada **Parašas mobiliesiems** (1). Parašykite vardą ir telefono numerį (2). Paspauskite **Gerai** (3).
     image:
       src: media/shared/email/signature-android.svg
-      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame – langelis, 2 – apibrėžtas laukelis su dviem eilutėmis, 3 – apačioje dešinėje apibrėžtas mygtukas.'
+      alt: 'Du ekranai. Pirmame – nustatymų sąrašas, 1 – apibrėžta viena eilutė. Antrame – nedidelis langas, 2 – apibrėžtas laukelis su dviem eilutėmis, 3 – apačioje dešinėje apibrėžtas mygtukas.'
       marked: [Parašas mobiliesiems, Gerai]
     tip: Turite kelis adresus? Parašą nustatykite tam, iš kurio rašote klientams.
   - title: Parašykite parašą
@@ -87,4 +87,4 @@ steps:
 ---
 Norite pamatyti, kaip parašas atrodo? Parašykite laišką sau – jį gausite su parašu apačioje.
 
-Laiškus rašote ir kompiuteriu? Ten parašas nustatomas atskirai: paspauskite krumpliaratį viršuje dešinėje › „Visų nustatymų peržiūra“ › „Parašas“, tada apačioje – „Išsaugoti pakeitimus“.
+Laiškus rašote ir kompiuteriu? Ten parašas nustatomas atskirai: viršuje dešinėje paspauskite krumpliaratį, tada „Visų nustatymų peržiūra“. Skiltyje „Parašas“ sukurkite parašą ir puslapio apačioje paspauskite „Išsaugoti pakeitimus“.

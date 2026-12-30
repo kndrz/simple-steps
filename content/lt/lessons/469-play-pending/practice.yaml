@@ -22,7 +22,7 @@ check:
     answers:
       - text: Paleidžiu telefoną iš naujo.
         right: true
-        why: Nepadėjo? Patikrinkite, ar telefone yra laisvos vietos.
+        why: Dažniausiai to užtenka. Nepadėjo? Patikrinkite, ar telefone yra laisvos vietos.
       - text: Atsisiunčiu programėlę iš kitos svetainės.
         why: Programėlės iš kitų svetainių gali būti pavojingos.
       - text: Perku naują telefoną.

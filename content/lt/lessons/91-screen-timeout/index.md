@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/screen/timeout-pick-android.svg
       alt: 'Telefonas su laikų sąrašu: 0:15, 0:30, 1:00, 2:00, 5:00, 10:00, 30:00; šalia – padidinta sąrašo dalis. 1 – apibrėžta eilutė 5:00 su pažymėtu apskritimu.'
-    tip: „Pixel“ telefone yra ir „Žiūrėjimas į ekraną“ – kol žiūrite, ekranas neužgęsta.
+    tip: „Pixel“ telefone yra ir parinktis „Žiūrėjimas į ekraną“ – kol žiūrite, ekranas neužgęsta.
   - title: Atidarykite automatinį užrakinimą
     kind: do
     only: [iphone]

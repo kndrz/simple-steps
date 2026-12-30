@@ -16,7 +16,7 @@ check:
         why: Juos įrašysite skelbimų svetainėje patys, jei reikės.
       - text: Kokios būklės daiktas ir kiek jam metų.
         why: Būklę ir amžių parašykite – pirkėjui tai svarbiausia.
-      - text: Kiek norite už jį gauti pinigų.
+      - text: Kiek pinigų norite už jį gauti.
         why: Kainą parašykite – be jos skelbimas neaiškus.
   - question: Parduodate vaikišką vežimėlį, o skelbimui trūksta pavadinimo. Ką parašote DI?
     answers:

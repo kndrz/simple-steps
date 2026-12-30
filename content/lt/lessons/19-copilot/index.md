@@ -59,7 +59,7 @@ uses: [email-address]
 reviewed: 2026-12-24
 short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti galima nemokamai.
-  - Prisijungti tinka „Google“ arba „Microsoft“ paskyra. Mokamo plano nereikia.
+  - Prisijungti tinka „Google“ arba „Microsoft“ paskyra. Mokamos versijos nereikia.
   - DI kartais ko nors prideda pats. Ką jis parašė, perskaitykite prieš siųsdami kitiems.
   - 'Išbandykite: žemiau paspauskite **Atidaryti copilot.com**.'
 open: https://copilot.com
@@ -112,7 +112,7 @@ steps:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo pats, palikite tik tada, jei tai tiesa.'
+    tip: 'Telefone palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Ką DI pridėjo pats, palikite tik tada, jei tai tiesa.'
   - title: Dabar – jūsų skelbimas
     kind: do
     text: |
@@ -122,6 +122,6 @@ steps:
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     tip: Nieko neparduodate? Paprašykite parašyti kvietimą į gimtadienį arba skelbimą apie dingusį katiną.
 ---
-Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų planų – jų nereikia.
+Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų versijų – jų nereikia.
 
 Antrojo žingsnio paveikslėlis – tikras „Microsoft“ prisijungimo puslapis, trečiojo – „Copilot“ ekrano piešinys be užrašų. Pirmasis „Copilot“ puslapis angliškas, bet rašyti galite lietuviškai.

@@ -15,11 +15,11 @@ check:
       - text: Fn arba gaublio klavišą ir E.
         right: true
         why: Atsidarys šypsenėlių langas.
-      - text: „Command“ klavišą ir E.
+      - text: Cmd klavišą ir E.
         why: Šie klavišai šypsenėlių neatidaro.
       - text: Shift klavišą ir E.
         why: Taip parašysite didžiąją E.
-  - question: Atsidarė šypsenėlių langas. Kaip įdėti šypsenėlę į tekstą?
+  - question: Atsidarė šypsenėlių langas. Kaip įdedate šypsenėlę į tekstą?
     image:
       src: media/shared/emojipc/panel-windows.svg
       alt: 'Kompiuterio ekrane rašomas laiškas. Šalia teksto – langas su paieškos laukeliu ir šypsenėlių bei širdelių eilėmis.'

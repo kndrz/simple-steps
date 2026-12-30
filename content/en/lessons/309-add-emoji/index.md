@@ -12,7 +12,7 @@
 id: 309-add-emoji
 status: published
 unverified: "where the smiley key sits on an Android keyboard depends on the keyboard; the name of the emoji keyboard in the iPhone settings not checked"
-translatedFrom: {lang: lt, source: "ac2ee2f49d0c", practice: "e0f210ab3b6a"}
+translatedFrom: {lang: lt, source: "645e9c4d35cb", practice: "16b17048ff45"}
 order: 578
 group: device
 reviewed: 2026-12-27

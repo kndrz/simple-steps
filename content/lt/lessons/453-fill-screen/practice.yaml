@@ -20,7 +20,7 @@ check:
         why: Langas užims visą ekraną. Ankstesnį dydį grąžinsite tuo pačiu žaliu mygtuku.
       - text: Raudoną mygtuką lango viršuje kairėje.
         why: Raudonas mygtukas uždaro langą.
-      - text: Programos ženklą juostoje apačioje.
+      - text: Programos piktogramą juostoje apačioje.
         why: Taip programa tik atsidarys ar pasirodys, bet langas liks toks pat.
   - question: Išskleidėte langą per visą ekraną, bet dabar norite matyti ir darbalaukį. Ką darote?
     answers:

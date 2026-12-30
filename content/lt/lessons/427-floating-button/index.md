@@ -29,12 +29,12 @@ platforms: [android, iphone]
 short:
   - Tai pagalbos funkcija, kuri įsijungė netyčia. Telefonas nesugedo.
   - Mygtukas tik kabo ne vietoje? Paspauskite mygtuką ir neatleisdami nutempkite jį kitur.
-  - „iPhone“ – atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ › „AssistiveTouch“ ir išjunkite jungiklį.
-  - „Android“ – paspauskite mygtuką ir neatleisdami nutempkite jį ant ženklo „Pašalinti“ ekrano apačioje.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ › „AssistiveTouch“ ir išjunkite jungiklį.
+  - „Android“ telefone paspauskite mygtuką ir neatleisdami nutempkite jį ant ženklo „Pašalinti“ ekrano apačioje.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Ekrano krašte kabo apvalus mygtukas ir nedingsta net perjungus programą. „iPhone“ telefone tai pilkas „AssistiveTouch“ mygtukas, „Android“ telefone – pritaikomumo mygtukas su žmogeliuko ženklu. Jie padeda tiems, kam sunku spausti telefono mygtukus, bet dažnai įsijungia netyčia.
+    text: Ekrano krašte kabo apvalus mygtukas ir nedingsta net perjungus programėlę. „iPhone“ telefone tai pilkas „AssistiveTouch“ mygtukas, „Android“ telefone – pritaikomumo mygtukas su žmogeliuko ženklu. Jie padeda tiems, kam sunku spausti telefono mygtukus, bet dažnai įsijungia netyčia.
     image:
       src: media/shared/floatbutton/seen.svg
       alt: 'Du telefonai su programėlėmis. Kairiojo ekrano dešinėje kabo pilkas apvalus mygtukas su baltais ratais. Dešiniojo – apvalus mygtukas su žmogeliuko ženklu.'

@@ -10,7 +10,7 @@ check:
         why: Gavėjas turės ieškoti. Apkirpkite.
       - text: Fotografuoju iš naujo iš labai arti.
         why: Galima, bet dalis teksto gali nebetilpti. Apkirpti paprasčiau.
-  - question: Skaitiklio nuotrauka guli ant šono. Kaip ją ištiesinti?
+  - question: Skaitiklio nuotrauka guli ant šono. Kaip ją pasukate?
     answers:
       - text: Pasuku telefoną ir siunčiu.
         why: Gavėjui ji vis tiek bus ant šono. Pasukite nuotrauką.

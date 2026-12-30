@@ -21,7 +21,7 @@ status: published
 order: 511
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "030718b914e6", practice: "76bc68091488"}
+translatedFrom: {lang: lt, source: "81f1f10c7809", practice: "b83ed70749d5"}
 unverified: "Nobody has seen on a real device what the mirroring line in the Mac's Use as menu is called, or whether the Duplicate tile on Windows is the second one"
 title: Show your computer on the TV
 summary: Want to see a film, photos or a video call on a big screen? An HDMI cable between the computer and the TV is all it takes.

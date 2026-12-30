@@ -13,10 +13,10 @@ check:
   - question: Banko ir el. pašto slaptažodis tas pats, patikra jį rodo tarp naudojamų keliose paskyrose. Ką darote?
     answers:
       - text: Palieku – taip lengviau prisiminti.
-        why: Nutekės vienoje svetainėje – atrakins ir kitą. Sugalvokite kiekvienai savo.
+        why: Nutekėjęs vienoje svetainėje, jis atrakins ir kitą. Sugalvokite kiekvienai savo.
       - text: Abiejose paskyrose slaptažodžio gale pridedu skaičių.
         why: Abu liktų beveik vienodi ir lengvai atspėjami. Sugalvokite visai kitą.
-      - text: Vienoje pakeičiu į visai kitokį.
+      - text: Vienoje paskyroje jį pakeičiu visai kitokiu.
         right: true
         why: Tada vienas nutekėjęs slaptažodis neatrakins kitos paskyros.
   - question: 'Atėjo laiškas: „Jūsų slaptažodis nutekėjo, spauskite čia“. Kaip pasitikrinate?'

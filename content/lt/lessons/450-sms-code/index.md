@@ -54,7 +54,7 @@ steps:
   - title: Patikrinkite ryšį
     kind: do
     away: true
-    text: Telefono ekrano viršuje pažiūrėkite ryšio stulpelius (1). Jie tušti? Įjunkite ir išjunkite lėktuvo režimą.
+    text: Telefono ekrano viršuje pažiūrėkite į ryšio stulpelius (1). Jie tušti? Įjunkite ir išjunkite lėktuvo režimą.
     image:
       src: media/shared/airplane/airplane-check.svg
       alt: 'Padidinta telefono ekrano viršutinė dalis. 1 – apibrėžti ryšio stulpeliai ir „Wi-Fi“ ženklas. Šalia – žalia varnelė.'
@@ -70,7 +70,7 @@ steps:
   - title: Vis tiek neatėjo?
     kind: read
     text: |
-      Pažiūrėkite žinučių programėlėje – gal žinutė pateko tarp šlamšto ar nežinomų siuntėjų. Nėra ir ten? Paskambinkite įstaigai jos svetainėje nurodytu numeriu.
+      Pažiūrėkite žinučių programėlėje – gal žinutė pateko į šlamštą ar tarp nežinomų siuntėjų žinučių. Nėra ir ten? Paskambinkite įstaigai jos svetainėje nurodytu numeriu.
     tip: Kodo niekam nesakykite – net jei skambina „banko darbuotojas“ ar „policininkas“. Tikri darbuotojai kodo neklausia.
 ---
 Kodas turėjo ateiti el. paštu? Gal jis pateko į šlamštą – padės pamoka [„Laiškas neatėjo? Pažiūrėkite šlamšte“](lesson:147-email-spam).

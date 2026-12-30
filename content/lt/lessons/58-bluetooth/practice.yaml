@@ -17,7 +17,7 @@ check:
       - text: Kiekvieną kartą susieju iš naujo.
         why: Nereikia – susietos ausinės prisijungia pačios, kai įjungtas „Bluetooth“.
       - text: Ištrinu jas iš sąrašo ir pridedu vėl.
-        why: Taip darykite tik tada, jei jos visai nebesijungia. Paprastai užtenka atidaryti dėklą.
+        why: Taip darykite tik tada, kai jos visai nebeprisijungia. Paprastai užtenka atidaryti dėklą.
   - question: Telefonas prašo įrašyti ausinių PIN kodą, o jo nežinote. Ką bandote pirmiausia?
     answers:
       - text: 0000 arba 1234.

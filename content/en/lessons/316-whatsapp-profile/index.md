@@ -14,7 +14,7 @@
 id: 316-whatsapp-profile
 status: published
 unverified: "the WhatsApp profile buttons not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "6ce1bd1590c1", practice: "f5f24f72d493"}
+translatedFrom: {lang: lt, source: "4b044d8d9170", practice: "53ed01853b79"}
 order: 585
 group: talk
 reviewed: 2026-12-27

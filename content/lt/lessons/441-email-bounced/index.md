@@ -30,7 +30,7 @@ uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pranešimas iš siuntėjo „Mail Delivery Subsystem“ reiškia, kad jūsų laiškas gavėjo nepasiekė.
-  - Pranešime patikrinkite adresą, kuriuo siuntėte – ar nėra praleistos raidės, nereikalingo taško ar tarpo.
+  - Pranešime patikrinkite adresą, kuriuo siuntėte, – ar nėra praleistos raidės, nereikalingo taško ar tarpo.
   - Parašykite laišką dar kartą ir eilutėje „Kam“ įrašykite pataisytą adresą.
   - Adresas teisingas? Paskambinkite žmogui ir paklauskite, ar jo adresas nepasikeitė.
 steps:
@@ -68,8 +68,8 @@ steps:
       src: media/shared/bounce/send.svg
       alt: 'Telefone naujas laiškas. 1 – viršuje apibrėžta adreso eilutė. 2 – viršuje dešinėje apibrėžtas mygtukas su popieriniu lėktuvėliu.'
       marked: [Siųsti]
-    tip: Laiškas ilgas? Persiųskite išsiųstąjį laišką pataisytu adresu – kaip, rodo pamoka „Atsakykite į laišką ar persiųskite jį“.
-  - title: Vis tiek grįžta?
+    tip: Laiškas ilgas? Persiųskite išsiųstąjį laišką pataisytu adresu. Kaip tai padaryti, rodo pamoka „Atsakykite į laišką ar persiųskite jį“.
+  - title: Laiškas vis tiek grįžta?
     kind: read
     text: |
       Adresas be klaidų, o laiškas vis tiek grįžta? Gal žmogus adresą pakeitė. Paskambinkite jam ir paklauskite naujo adreso.

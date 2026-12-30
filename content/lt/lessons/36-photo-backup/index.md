@@ -56,7 +56,7 @@ steps:
       alt: 'Trys padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
       marked: [Nuotraukų nustatymai, Atsarginė kopija]
       unmarked: {Nuotraukos: earlier}
-    tip: „Google“ programėlė **Nuotraukos** – su spalvotu malūnėliu. Rasite ją tarp visų programėlių. Paprašė prisijungti? Prisijunkite prie „Google“ paskyros, kurią naudojate telefone.
+    tip: „Google“ programėlė **Nuotraukos** – su spalvotu malūnėliu. Rasite ją tarp visų programėlių. Ji prašo prisijungti? Prisijunkite prie „Google“ paskyros, kurią naudojate telefone.
   - title: Raskite atsarginės kopijos nustatymą
     kind: do
     only: [iphone]

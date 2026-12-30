@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 400 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Rašėte, kad darbai vyks iki 18 val., o DI raštelyje parašė „iki 20 val.“. Ką darote?
+  - question: Rašėte, kad darbai vyks iki 18 valandos, o DI raštelyje parašė „iki 20 valandos“. Ką darote?
     answers:
       - text: Pataisau laiką raštelyje.
         right: true
@@ -9,7 +9,7 @@ check:
         why: Kaimynai be reikalo lauks triukšmo vakare.
       - text: Ištrinu visą raštelį.
         why: Kitos eilutės geros. Užtenka pataisyti vieną.
-  - question: Ką geriau įrašyti patiems, o ne DI?
+  - question: Ką geriau įrašyti patiems, o DI nerašyti?
     answers:
       - text: Kokie bus darbai.
         why: Tai DI rašyti galite – kitaip raštelio nebus.

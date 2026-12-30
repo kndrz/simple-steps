@@ -15,7 +15,7 @@
 # Pictures: wordless drawings (media/shared/pageqr/).
 id: 496-page-qr
 status: published
-translatedFrom: {lang: lt, source: "f6124bc6739e", practice: "0601545caee4"}
+translatedFrom: {lang: lt, source: "5126334d9c49", practice: "eeb73a324e00"}
 order: 765
 group: internet
 reviewed: 2026-12-28

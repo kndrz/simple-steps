@@ -68,7 +68,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Spustelėkite obuoliuką viršuje kairėje ir atidarykite nustatymus (**System Settings**). Kairėje spustelėkite ekranų skiltį (**Displays**) (1), tada televizorių (2). Meniu „Naudoti kaip“ (**Use as**) (3) pasirinkite eilutę, kuri prasideda žodžiu „Mirror“.
+    text: Spustelėkite obuolį viršuje kairėje ir atidarykite nustatymus (**System Settings**). Kairėje spustelėkite ekranų skiltį (**Displays**) (1), tada televizorių (2). Meniu „Naudoti kaip“ (**Use as**) (3) pasirinkite eilutę, kuri prasideda žodžiu „Mirror“.
     image:
       src: media/shared/hdmi/hdmi-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su ekrano ženklu. 2 – viršuje apibrėžtas langelis su televizoriumi. 3 – po juo apibrėžtas iššokantis meniu.'
@@ -79,7 +79,7 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Skiltyje „Įrenginys“ spustelėkite **Ekranai** (1). Pažymėkite **Bendrinti įtaisytojo ekrano vaizdą** (2) – televizorius rodys tą patį, ką kompiuteris.
+    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Skiltyje „Įrenginys“ spustelėkite **Ekranai** (1). Pažymėkite langelį **Bendrinti įtaisytojo ekrano vaizdą** (2) – televizorius rodys tą patį, ką kompiuteris.
     image:
       src: media/shared/hdmi/hdmi-chromebook.svg
       alt: 'Nustatymų langas. 1 – apibrėžta eilutė su ekranų pavadinimu. 2 – priekiniame lange, po kompiuterio ir televizoriaus langeliais, apibrėžta eilutė su varnele.'

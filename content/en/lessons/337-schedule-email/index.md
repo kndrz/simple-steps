@@ -13,7 +13,7 @@
 id: 337-schedule-email
 status: published
 unverified: "the Gmail window for choosing a time and the Scheduled folder not seen on a real screen in Lithuanian"
-translatedFrom: {lang: lt, source: "97c994072888", practice: "e24a959ee243"}
+translatedFrom: {lang: lt, source: "fb3bf58f0662", practice: "e24a959ee243"}
 order: 606
 group: talk
 reviewed: 2026-12-28

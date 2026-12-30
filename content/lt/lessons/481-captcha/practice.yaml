@@ -22,8 +22,8 @@ check:
     answers:
       - text: Uždarau puslapį.
         right: true
-        why: Tikras patikrinimas to niekada neliepia – tai sukčiai.
+        why: Per tikrą patikrinimą to niekada neliepiama – tai sukčiai.
       - text: Darau, kaip liepiama.
         why: Taip paleistumėte sukčių komandą.
       - text: Paprašau artimojo, kad padarytų.
-        why: Sukčių komandos negali paleisti niekas.
+        why: Sukčių komandos neturėtų paleisti niekas.

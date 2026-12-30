@@ -177,7 +177,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Vietos reikia iš karto? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, **„iPhone“ saugykla** ir **Nuotraukos** (1). Prie „Neseniai ištrinta“ spauskite **Išvalyti** (2) ir patvirtinkite. Po to nieko iš ten nebesusigrąžinsite.
+    text: Vietos reikia iš karto? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, **„iPhone“ saugykla** ir **Nuotraukos** (1). Prie užrašo „Neseniai ištrinta“ spauskite **Išvalyti** (2) ir patvirtinkite. Po to nieko iš ten nebesusigrąžinsite.
     image:
       src: media/shared/basics/storage-trash-iphone.svg
       alt: 'Du „iPhone“ telefonai. Kairėje 1 – saugyklos sąraše apibrėžta pirmoji programėlė, su paveikslėlio ženklu. Dešinėje jos puslapis: 2 – apibrėžtas mažas mygtukas kortelės dešinėje.'

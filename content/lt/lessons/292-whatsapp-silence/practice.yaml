@@ -19,7 +19,7 @@ check:
         why: Jis nedingsta. Telefonas tik neskamba.
       - text: Paprastose SMS žinutėse.
         why: Apie „WhatsApp“ skambučius SMS žinutės neateina. Ieškokite skiltyje „Skambučiai“.
-  - question: Tas pats nepažįstamas numeris kasdien rašo ir skambina per „WhatsApp“. Ką darote?
+  - question: Iš to paties nepažįstamo numerio jums kasdien rašo ir skambina per „WhatsApp“. Ką darote?
     answers:
       - text: Užblokuoju tą numerį „WhatsApp“ programėlėje.
         right: true

@@ -32,7 +32,7 @@ skills: {printer-fix: Vėl priversti spausdintuvą spausdinti}
 uses: [print]
 platforms: [windows]
 short:
-  - Spausdintuvas tyli? „Spausdinti“ daugiau nespauskite – lapai tik kaupsis eilėje.
+  - Spausdintuvas tyli? Mygtuko „Spausdinti“ daugiau nespauskite – lapai tik kaupsis eilėje.
   - Patikrinkite, ar spausdintuvas įjungtas ir ar jame yra popieriaus.
   - Išjunkite jį, ištraukite laidą iš lizdo, palaukite 30 sekundžių ir vėl įjunkite.
   - Vis tiek tyli? Kompiuteryje atidarykite spausdinimo eilę ir atšaukite visus darbus.
@@ -43,7 +43,7 @@ steps:
       Paspaudėte „Spausdinti“, bet spausdintuvas tyli. Ką darote?
     compare:
       - text: Spaudžiu „Spausdinti“ dar kelis kartus
-        why: Ne. Visi tie lapai lauks eilėje ir vėliau gali išlįsti visi iš karto.
+        why: Ne. Tie lapai lauks eilėje ir vėliau gali išlįsti visi iš karto.
         good: false
       - text: Patikrinu spausdintuvą
         why: Tinka. Dažnai jis tiesiog išjungtas, be popieriaus ar užstrigęs.
@@ -66,10 +66,10 @@ steps:
   - title: Atidarykite spausdintuvų nustatymus
     kind: do
     away: true
-    text: Kompiuteryje apačioje spustelėkite „Windows“ ženklą (1) ir parašykite „spausdintuvai“. Viršuje spustelėkite pirmą rezultatą (2).
+    text: Kompiuteryje apačioje spustelėkite „Windows“ ženklą (1) ir įrašykite „spausdintuvai“. Viršuje spustelėkite pirmą rezultatą (2).
     image:
       src: media/shared/printfix/search.svg
-      alt: 'Kompiuterio ekranas su atidarytu meniu. 1 – apačioje apibrėžtas „Windows“ ženklas iš keturių langelių. 2 – meniu viršuje, po paieškos laukeliu, apibrėžta pirmoji eilutė su spausdintuvo ženklu.'
+      alt: 'Kompiuterio ekranas su atidarytu meniu. 1 – apačioje apibrėžtas „Windows“ ženklas iš keturių kvadratėlių. 2 – meniu viršuje, po paieškos laukeliu, apibrėžta pirmoji eilutė su spausdintuvo ženklu.'
     tip: Klaviatūroje yra „Windows“ klavišas su tuo pačiu ženklu. Paspauskite jį ir iškart rašykite.
   - title: Atidarykite spausdinimo eilę
     kind: do

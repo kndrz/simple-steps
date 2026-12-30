@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/keyboard-sounds/off-android.svg
       alt: 'Telefonas su nustatymų sąrašu. Šalia padidinta: po mėlynu pavadinimu 1 – apibrėžtas įjungtas jungiklis, 2 – žemiau apibrėžtas kitas įjungtas jungiklis.'
-    tip: „Samsung“ klaviatūroje krumpliaratis veda į jos nustatymus – ieškokite palietimo atsako, tada išjunkite garsą ir vibravimą.
+    tip: „Samsung“ klaviatūroje krumpliaratis atidaro jos nustatymus – ieškokite palietimo atsako, tada išjunkite garsą ir vibravimą.
   - title: Atidarykite klaviatūros atsaką
     kind: do
     only: [iphone]
@@ -79,7 +79,7 @@ steps:
     image:
       src: media/shared/keyboard-sounds/off-iphone.svg
       alt: 'Telefonas su dviem jungikliais. Šalia padidinta: 1 – apibrėžtas viršutinis įjungtas jungiklis, 2 – apibrėžtas apatinis įjungtas jungiklis.'
-    tip: Haptika – tai lengvas virpėjimas po pirštu, kai spaudžiate klavišą.
+    tip: Haptika – tai lengvas vibravimas po pirštu, kai spaudžiate klavišą.
   - title: Parašykite tyliai
     kind: do
     away: true

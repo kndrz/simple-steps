@@ -1,19 +1,19 @@
 # „Pasitikrinkite“ 227 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'SMS žinutė: „Jūsų banko programėlė pasenusi. Atnaujinkite čia:“ ir nuoroda. Ką darote?'
+  - question: 'Gavote SMS žinutę: „Jūsų banko programėlė pasenusi. Atnaujinkite čia:“ Po šiais žodžiais – nuoroda. Ką darote?'
     image:
       src: media/shared/update/update-fake.svg
       alt: 'Telefone – žinutė su geltonu įspėjimo trikampiu ir nuoroda apačioje.'
     answers:
       - text: Paspaudžiu nuorodą ir atnaujinu.
-        why: Per tokią nuorodą sukčiai įkiša netikrą programėlę. Nuorodos nespauskite.
+        why: Per tokią nuorodą sukčiai įbruka netikrą programėlę. Nuorodos nespauskite.
       - text: Skambinu numeriu iš žinutės.
         why: Numerį parašė siuntėjas – galite patekti pas sukčius.
       - text: Atnaujinu telefono parduotuvėje.
         right: true
         why: Tikri naujiniai ateina iš parduotuvės, ne per nuorodas žinutėse.
-  - question: 'Žinučių programėlė neatsidaro ir rašo: „Ši versija nebepalaikoma.“ Ką darote?'
+  - question: 'Žinučių programėlė neatsidaro ir praneša: „Ši versija nebepalaikoma.“ Ką darote?'
     answers:
       - text: Kelis kartus paleidžiu telefoną iš naujo.
         why: Programėlė liks ta pati, sena. Ją reikia atnaujinti.
@@ -27,7 +27,7 @@ check:
       - text: Parduotuvė sugedo.
         why: Ji tiesiog neturi ko atnaujinti.
       - text: Programėles reikia ištrinti ir įdiegti iš naujo.
-        why: Nereikia. Jos jau naujausios.
-      - text: Visos programėlės jau naujausios.
+        why: Nereikia. Jos jau atnaujintos.
+      - text: Visos programėlės jau atnaujintos.
         right: true
         why: Kai atsiras naujinių, mygtukas vėl pasirodys.

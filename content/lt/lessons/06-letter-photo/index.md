@@ -42,7 +42,7 @@ platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
   - Nufotografuokite tik neaiškią lapo dalį – be asmens kodo, banko sąskaitos numerio ir parašo.
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**) ir pasirinkite nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
   - Datą ir sumą palyginkite su lapu. DI gali suklysti.
@@ -57,7 +57,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: laiškas ir paaiškinimas'
     kind: read
-    text: Štai ką DI atsakė apie laiško nuotrauką. Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
+    text: Štai ką DI atsakė, gavęs laiško nuotrauką. Nesuprantate žodžio? Paklauskite tame pačiame pokalbyje.
     example:
       app: ChatGPT
       got:
@@ -90,7 +90,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
+    tip: „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
   - title: Parodykite „ChatGPT“ savo lapą
     kind: do
     only: [iphone]
@@ -103,7 +103,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** paspauskite **Fotografuoti**.
+    tip: „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** paspauskite **Fotografuoti**.
   - title: Paklauskite apie neaiškų žodį
     kind: do
     text: |

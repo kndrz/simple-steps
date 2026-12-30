@@ -53,7 +53,7 @@ short:
   - Žemiau paspauskite **Atidaryti youtube.com**. Langas apie slapukus? Paspauskite **Atmesti viską**.
   - 'Paieškoje parašykite darbą ir modelį, pavyzdžiui: „kaip pakeisti valytuvus Toyota Corolla“.'
   - Žiūrėkite po dalį. Telefone įrašą sustabdysite vieną kartą paspaudę vaizdą, tada pauzę, kompiuteryje – tarpo klavišu.
-  - Nespėjote pamatyti? Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje paspauskite J. Vaizdas grįš 10 sekundžių.
+  - Nespėjote pamatyti? Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje paspauskite J. Vaizdas grįš 10 sekundžių atgal.
 open: https://www.youtube.com
 steps:
   - title: Kuri paieška ras tinkamą vaizdo įrašą?
@@ -61,7 +61,7 @@ steps:
     text: Reikia pakeisti valytuvus, automobilis – „Toyota Corolla“. Ką rašote „YouTube“ paieškoje?
     compare:
       - text: valytuvai
-        why: Per platu – rasite apžvalgų ir reklamų, o ne kaip juos pakeisti.
+        why: Per platu – rasite apžvalgų ir reklamų, o ne patarimų, kaip juos pakeisti.
         good: false
       - text: kaip pakeisti valytuvus
         why: Darbas tas, bet tvirtinimai skiriasi. Įraše gali būti kitas automobilis.
@@ -95,19 +95,19 @@ steps:
       src: media/shared/howtovideo/pause-computer.svg
       alt: 'Klaviatūra ir naršyklė (youtube.com) su sustabdytu vaizdo įrašu. 1 – apibrėžtas ilgas tarpo klavišas apačioje.'
     tip: Klavišas neveikia? Pirma vieną kartą paspauskite vaizdą. Klavišas K taip pat sustabdo ir paleidžia.
-  - title: Grįžkite 10 sekundžių
+  - title: Grįžkite 10 sekundžių atgal
     kind: do
     only: [android, iphone]
     away: true
-    text: Nespėjote pamatyti judesio? Du kartus greitai paspauskite kairę vaizdo pusę (1) – vaizdas grįš 10 sekundžių.
+    text: Nespėjote pamatyti judesio? Du kartus greitai paspauskite kairę vaizdo pusę (1) – vaizdas grįš 10 sekundžių atgal.
     image:
       src: media/shared/howtovideo/back-phone.svg
       alt: 'Telefonas su vaizdo įrašu, šalia jis padidintas. 1 – apibrėžta kairė vaizdo pusė: pirštas su dviem ratais, trys rodyklės ir 10.'
     tip: Du kartus paspaudę dešinę vaizdo pusę, prasuksite 10 sekundžių pirmyn.
-  - title: Grįžkite 10 sekundžių
+  - title: Grįžkite 10 sekundžių atgal
     kind: do
     only: [windows, mac, chromebook]
-    text: Nespėjote pamatyti judesio? Paspauskite J (1) – vaizdas grįš 10 sekundžių.
+    text: Nespėjote pamatyti judesio? Paspauskite J (1) – vaizdas grįš 10 sekundžių atgal.
     image:
       src: media/shared/howtovideo/back-computer.svg
       alt: 'Klaviatūra ir naršyklė (youtube.com) su vaizdo įrašu. 1 – apibrėžtas klavišas J.'

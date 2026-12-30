@@ -17,7 +17,7 @@
 id: 378-reading-mode
 status: published
 unverified: "the Android Chrome and iPhone Safari menus are drawn from the help pages; the line may sit elsewhere in the menu"
-translatedFrom: {lang: lt, source: "1d714948c763", practice: "589ae0ad1b0c"}
+translatedFrom: {lang: lt, source: "e7fe3639ef74", practice: "589ae0ad1b0c"}
 order: 647
 group: internet
 reviewed: 2026-12-28

@@ -24,11 +24,11 @@ minutes: 3
 recipe: stay-safe
 level: everyday
 teaches: [check-fundraiser]
-skills: {check-fundraiser: Patikrinti rinkliavą prieš aukojant}
+skills: {check-fundraiser: Patikrinti aukų rinkimą prieš pervedant pinigus}
 uses: [spot-scam, picture-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Įraše prašo pervesti pinigus į asmeninę sąskaitą? Pirma patikrinkite.
+  - Įraše prašoma pervesti pinigus į asmeninę sąskaitą? Pirma patikrinkite.
   - Ieškokite pagal įrašo nuotrauką. Ta pati nuotrauka su kitu vardu – tai sukčiai.
   - Įrašu pasidalijo draugas? Paskambinkite jam ir paklauskite, ar tuos žmones pažįsta.
   - Norite padėti? Aukokite per organizacijos svetainę, kurią susirasite patys.
@@ -43,7 +43,7 @@ steps:
     kind: read
     text: Norite padėti. Ką darote?
     compare:
-      - text: Pervedu į sąskaitą iš įrašo
+      - text: Pervedu į įraše nurodytą sąskaitą
         why: Nežinote, kieno ji. Jei tai sukčiai, pinigų neatgausite.
         good: false
       - text: Paspaudžiu nuorodą įraše
@@ -56,20 +56,20 @@ steps:
   - title: Patikrinkite nuotrauką
     kind: do
     away: browser
-    text: Ieškokite pagal įrašo nuotrauką, kaip pamokoje „Ar ši nuotrauka tikra? Raskite, kur ji dar yra“. Ta pati nuotrauka kitose svetainėse, su kitu vardu ar sena data (1)? Įrašas netikras.
+    text: Ieškokite pagal įrašo nuotrauką, kaip rodo pamoka „Ar ši nuotrauka tikra? Raskite, kur ji dar yra“. Ta pati nuotrauka kitose svetainėse, su kitu vardu ar sena data (1)? Įrašas netikras.
     image:
       src: media/shared/fundraiser/search.svg
       alt: 'Paieškos pagal nuotrauką rezultatai telefone. Viršuje – ieškota nuotrauka. 1 – apibrėžti trys rezultatai iš skirtingų svetainių su ta pačia nuotrauka.'
   - title: Aukokite per organizaciją
     kind: do
     away: browser
-    text: Paieškoje įrašykite žinomos labdaros organizacijos pavadinimą ir atidarykite jos svetainę. Ten rasite jos rinkliavas (1). Pasirinkite rinkliavą ir aukokite ten pat (2).
+    text: Į paiešką įrašykite žinomos labdaros organizacijos pavadinimą ir atidarykite jos svetainę. Ten rasite, kam ji renka aukas (1). Pasirinkite, kam aukosite, ir aukokite ten pat (2).
     image:
       src: media/shared/fundraiser/site.svg
-      alt: 'Labdaros organizacijos svetainė telefone, viršuje – ženklas su širdimi. 1 – apibrėžta didelė rinkliavos kortelė su vaiko nuotrauka. 2 – po ja apibrėžtas žalias mygtukas.'
+      alt: 'Labdaros organizacijos svetainė telefone, viršuje – ženklas su širdimi. 1 – apibrėžta didelė aukų rinkimo kortelė su vaiko nuotrauka. 2 – po ja apibrėžtas žalias mygtukas.'
     tip: Organizacijos sąskaitos numerį imkite tik iš jos svetainės, ne iš įrašo.
 # Vienos šalies faktai: kitos šalies svetainė šias vietas perrašo (docs/LESSONS.md#country-facts).
 country:
   step 2 warning: the police number, 112
 ---
-Dažni sukčių ženklai: skubina („operacija jau rytoj“), prašo pervesti į asmeninę sąskaitą, o istorijos niekas kitas nepatvirtina. Daugiau apie sukčių triukus – [pamoka „Sukčiai: kaip juos atpažinti“](lesson:04-scams).
+Dažni sukčių ženklai: skubina („operacija jau rytoj“), prašo pervesti į asmeninę sąskaitą, o istorijos niekas kitas nepatvirtina. Daugiau apie sukčių gudrybes rasite pamokoje [„Sukčiai: kaip juos atpažinti“](lesson:04-scams).

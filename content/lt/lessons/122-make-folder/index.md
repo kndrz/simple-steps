@@ -25,7 +25,7 @@ skills: {make-folder: Kurti aplanką ir perkelti failus}
 platforms: [windows, mac, chromebook]
 short:
   - Atidarykite atsisiuntimų aplanką.
-  - Laikydami nuspaustus Ctrl ir Shift („Mac“ – Shift ir Command), paspauskite N. „Chromebook“ kompiuteryje, laikydami nuspaustą Ctrl, paspauskite E.
+  - Laikydami nuspaustus Ctrl ir Shift („Mac“ – Shift ir Cmd), paspauskite N. „Chromebook“ kompiuteryje, laikydami nuspaustą Ctrl, paspauskite E.
   - Įrašykite aplanko pavadinimą ir paspauskite Enter („Mac“ – Return).
   - Pele nutempkite failą ant aplanko.
 steps:
@@ -56,7 +56,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Atidarykite programą „Finder“ ir kairėje pasirinkite atsisiuntimus. Laikydami nuspaustus Shift ir Command, paspauskite N – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite Return.
+    text: Atidarykite programą „Finder“ ir kairėje pasirinkite atsisiuntimus. Laikydami nuspaustus Shift ir Cmd, paspauskite N – atsiras naujas aplankas. Įrašykite pavadinimą, pavyzdžiui, „Sveikata“ (1), ir paspauskite Return.
     image:
       src: media/shared/folder/folder-new-mac.svg
       alt: 'Failų langas, kairėje pažymėti atsisiuntimai. Tarp failų – naujas geltonas aplankas. 1 – apibrėžtas laukelis jo pavadinimui.'
@@ -77,6 +77,6 @@ steps:
     image:
       src: media/shared/folder/folder-drag.svg
       alt: 'Failų langas. Rodyklė rodo, kaip failas tempiamas į geltoną aplanką. 1 – apibrėžtas aplankas.'
-    tip: Įmetėte ne tą failą? Atidarykite aplanką ir nutempkite failą atgal. „Windows“ ir „Mac“ kompiuteryje perkėlimą galite ir atšaukti. Laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite Z.
+    tip: Įmetėte ne tą failą? Atidarykite aplanką ir nutempkite failą atgal. „Windows“ ir „Mac“ kompiuteriuose perkėlimą galite ir atšaukti. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite Z.
 ---
 Atsisiuntimuose nėra failų? Perkelkite bet kurį kitą – arba grįžkite, kai ką nors atsisiųsite. Kaip rasti atsisiųstą failą, rodo 53 pamoka.

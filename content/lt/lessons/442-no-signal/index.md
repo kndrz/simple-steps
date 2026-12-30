@@ -49,7 +49,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Palaukite 15 sekundžių ir paspauskite mygtuką dar kartą.
+      Perbraukite žemyn nuo ekrano viršaus (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Palaukite 15 sekundžių ir paspauskite mygtuką dar kartą.
     image:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'
@@ -74,7 +74,7 @@ steps:
     kind: read
     text: |
       Paskambinkite ryšio operatoriui iš kito telefono arba nueikite į jo saloną. Jis patikrins, ar tinklas veikia ir ar jūsų numeris neužblokuotas. Gali prireikti naujos SIM kortelės.
-    tip: Esate užsienyje? Patikrinkite, ar įjungtas tarptinklinis ryšys – kaip, rodo pamoka „Išvenkite didelės telefono sąskaitos užsienyje“.
+    tip: Esate užsienyje? Patikrinkite, ar įjungtas tarptinklinis ryšys. Kaip tai padaryti, rodo pamoka „Išvenkite didelės telefono sąskaitos užsienyje“.
 ---
 Kaip įjungti ir išjungti lėktuvo režimą, išsamiau rodo pamoka [„Įjunkite ir išjunkite lėktuvo režimą“](lesson:124-airplane-mode).
 

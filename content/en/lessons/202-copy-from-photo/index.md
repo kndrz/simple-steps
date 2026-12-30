@@ -21,7 +21,7 @@
 # search box with the Lens sign, the Lens page), copy-shoot-android and copy-point-iphone (a page and the phone over it),
 # copy-select-* (the number and the menu that copies), copy-check (paste and compare), copy-differ (for the test: two numbers differ).
 id: 202-copy-from-photo
-translatedFrom: {lang: lt, source: "f4f6c56defb8", practice: "439a80d7c7be"}
+translatedFrom: {lang: lt, source: "d1e6ccbd38f8", practice: "439a80d7c7be"}
 status: published
 order: 472
 group: life

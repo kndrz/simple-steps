@@ -5,7 +5,7 @@ order: 349
 group: device
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "71f84aedd6fc", practice: "5ab596e1aae2"}
+translatedFrom: {lang: lt, source: "bd1be2fe0f2d", practice: "5ab596e1aae2"}
 unverified: "Nobody has checked where the Android and iPhone keys are on a real phone"
 title: Let a guest on your Wi-Fi without the password
 summary: A guest asks for your Wi-Fi password? Show a code on your phone. They scan it and they're on.
@@ -17,7 +17,7 @@ uses: [scan-qr, connect-wifi]
 skills: {wifi-qr: Show your Wi-Fi as a code to a guest}
 platforms: [android, iphone]
 short:
-  - On your phone, open your Wi-Fi network and press the code sign.
+  - On an Android phone, open your Wi-Fi network and press the code sign.
   - "iPhone: in the **Passwords** app, choose the network, then **Show Network QR Code**."
   - The guest points their camera at the code and joins.
   - No need to say or write the password.

@@ -30,16 +30,16 @@ short:
   - Pokalbyje pasirinkite nuotrauką kaip visada.
   - Viršuje paspauskite mygtuką **HD**, tada pasirinkite **HD kokybė**.
   - Išsiųskite. Gavėjas gaus ryškią nuotrauką su ženklu HD kampe.
-  - Kad būtų HD visada, tai galima nustatyti vieną kartą nustatymuose.
+  - Kad HD būtų visada, užtenka vieną kartą tai pasirinkti nustatymuose.
 steps:
   - title: Kodėl nuotrauka neryški
     kind: read
-    text: Kad nuotrauka keliautų greičiau, „WhatsApp“ ją suspaudžia, ir smulkios raidės susilieja. Išsiųsta su HD, ji ateina ryški, su ženklu **HD** kampe (1).
+    text: Kad nuotrauka keliautų greičiau, „WhatsApp“ ją suspaudžia, ir smulkios raidės susilieja. Išsiųsta HD kokybe, ji ateina ryški, su ženklu **HD** kampe (1).
     image:
       src: media/shared/hdphoto/compare.svg
       alt: 'Du telefonai su ta pačia nuotrauka pokalbyje. Kairėje nuotrauka neryški, lyg iš kvadratėlių. Dešinėje ji ryški; 1 – apatiniame kampe apibrėžtas mažas ženklas HD.'
       marked: [HD]
-  - title: Išsiųskite su HD
+  - title: Išsiųskite HD kokybe
     kind: do
     away: true
     text: Pokalbyje pasirinkite nuotrauką kaip visada. Viršuje paspauskite mygtuką **HD** (1), pasirinkite **HD kokybė** (2) ir išsiųskite.
@@ -47,14 +47,14 @@ steps:
       src: media/shared/hdphoto/send.svg
       alt: 'Du telefonai. 1 – kairėje, virš nuotraukos, juostoje apibrėžtas mygtukas HD. 2 – dešinėje, iškilusiame lange, apibrėžtas antrasis, pažymėtas pasirinkimas; po juo – žalias mygtukas.'
       marked: [HD, HD kokybė]
-    tip: HD nuotrauka užima daugiau mobiliųjų duomenų. Dokumentui ar čekiui verta, kasdienei nuotraukai – nebūtina.
+    tip: HD nuotraukai išsiųsti reikia daugiau mobiliųjų duomenų. Dokumentui ar čekiui verta, kasdienei nuotraukai – nebūtina.
   - title: HD kiekvieną kartą
     kind: do
     away: true
-    text: Kad nereikėtų rinktis kas kartą, nustatymuose paspauskite eilutę apie saugyklą ir duomenis (1). Tada – apie nuotraukų kokybę (2) ir pasirinkite HD.
+    text: Kad nereikėtų rinktis kas kartą, „WhatsApp“ nustatymuose paspauskite eilutę apie saugyklą ir duomenis (1). Tada paspauskite eilutę apie nuotraukų kokybę (2) ir pasirinkite HD.
     image:
       src: media/shared/hdphoto/setting.svg
       alt: 'Du telefonai. 1 – kairėje, nustatymų sąraše, apibrėžta eilutė su skritulio ženklu. 2 – dešinėje, kitame sąraše, apibrėžta ketvirta eilutė.'
-    tip: Nustatymai „Android“ telefone – trys taškai viršuje dešinėje, „iPhone“ – krumpliaratis apačioje dešinėje.
+    tip: Nustatymus „Android“ telefone rasite paspaudę tris taškus viršuje dešinėje, „iPhone“ – krumpliaratį apačioje dešinėje.
 ---
-Gavėjo ryšys silpnas? Jis pirma gaus įprastą nuotrauką, o HD galės parsisiųsti vėliau. Vaizdo įrašą su HD siųskite taip pat. Labai ilgą įrašą patogiau siųsti nuoroda – kaip, rodo [149 pamoka](lesson:149-send-big-file). Kaip gautą nuotrauką išsaugoti telefone, rodo [102 pamoka](lesson:102-save-chat-photo).
+Gavėjo ryšys silpnas? Jis pirma gaus įprastą nuotrauką, o HD galės parsisiųsti vėliau. Vaizdo įrašą HD kokybe išsiųsite lygiai taip. Labai ilgo įrašo patogiau nusiųsti nuorodą. Kaip tai padaryti, rodo [149 pamoka](lesson:149-send-big-file). Kaip gautą nuotrauką išsaugoti telefone, rodo [102 pamoka](lesson:102-save-chat-photo).

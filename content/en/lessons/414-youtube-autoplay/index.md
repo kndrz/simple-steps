@@ -17,7 +17,7 @@ unverified: "Nobody has seen the switch on a real screen: its place comes from Y
 order: 683
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "64a1b69b46bd", practice: "36424e7a9b25"}
+translatedFrom: {lang: lt, source: "34bfc6a1305c", practice: "187e6bff8db1"}
 title: YouTube starts the next video by itself? Turn autoplay off
 summary: When a video ends, YouTube starts another, then one more. One switch stops it.
 minutes: 2

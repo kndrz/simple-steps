@@ -40,7 +40,7 @@ status: published
 order: 503
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "e9c034bbacf0", practice: "10b281a288ca"}
+translatedFrom: {lang: lt, source: "e9c034bbacf0", practice: "f27e33b9c9c4"}
 unverified: "The words World Clock and Add come from the help pages (2026-12-27), Samsung's from its English page only; nobody has seen them, or how the hours between a city and you are shown, on a real phone in this language"
 title: Add another city to your phone's clock
 summary: A son in Dublin, a daughter in Oslo, a colleague in Chicago? Your phone's clock shows what time it is there, so your call wakes nobody.

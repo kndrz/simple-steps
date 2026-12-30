@@ -12,7 +12,7 @@ status: published
 order: 331
 group: internet
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "57ae309334bc", practice: "2cb172529f4e"}
+translatedFrom: {lang: lt, source: "42c6250f5507", practice: "2cb172529f4e"}
 unverified: "Nobody has checked the bookmark bubble's Done key in this language on a real screen"
 title: Save a website so you can find it fast
 summary: A good website, but will you find it next time? Mark it with the star and you'll find it in a new tab.

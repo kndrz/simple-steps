@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 411 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Darbe norite klausytis mėgstamos stoties. Kur geriausia ją rasti?
+  - question: Darbe norite klausytis mėgstamos stoties. Kur geriausia jos ieškoti?
     answers:
       - text: Pačios stoties svetainėje.
         right: true

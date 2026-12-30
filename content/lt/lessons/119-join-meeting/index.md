@@ -34,7 +34,7 @@ steps:
   - title: Mokykla atsiuntė nuorodą į susirinkimą
     kind: read
     text: |
-      Laiške – nuoroda į tėvų susirinkimą internetu, pradžia – 18 valandą.
+      Laiške yra nuoroda į tėvų susirinkimą internetu. Pradžia – 18 valandą.
     compare:
       - text: Įsidiegti programą ir susikurti paskyrą
         why: Nebūtina. Susitikimas atsidaro ir naršyklėje.
@@ -58,7 +58,7 @@ steps:
     image:
       src: media/shared/meeting/meet-allow.svg
       alt: 'Naršyklės langas su iššokusiu klausimu: mikrofono ir kameros ženklai. 1 – apibrėžtas mėlynas leidimo mygtukas.'
-    tip: Kol neprisijungėte, savo vaizdą matote tik jūs. Kitame žingsnyje kamerą galėsite išjungti. Du leidimo mygtukai? Tinka bet kuris.
+    tip: Kol neprisijungėte, savo vaizdą matote tik jūs. Kitame žingsnyje kamerą galėsite išjungti. Matote du leidimo mygtukus? Tinka bet kuris.
   - title: Vardas, mikrofonas ir prisijungimas
     kind: read
     text: Įrašykite savo vardą (1), jei jo prašoma. Apačioje po savo vaizdu išjunkite mikrofoną ar kamerą (2), jei nenorite, kad jus iškart girdėtų ar matytų. Paspauskite prisijungimo mygtuką (3).
@@ -69,4 +69,4 @@ steps:
 ---
 Nuorodos naršyklei nėra? Įsidiekite programą, kuri siūloma puslapyje. Ji nemokama, o prisijungti galima ir be paskyros.
 
-Prisijunkite keliomis minutėmis anksčiau – liks laiko, jei naršyklė ko nors paklaus. Telefone šiose svetainėse dažniausiai prašoma įsidiegti programą, todėl kompiuteryje prisijungti paprasčiau.
+Prisijunkite keliomis minutėmis anksčiau – liks laiko, jei naršyklė ko nors paklaus. Telefone šiose svetainėse dažniausiai prašoma įsidiegti programėlę, todėl kompiuteryje prisijungti paprasčiau.

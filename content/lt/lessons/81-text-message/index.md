@@ -63,6 +63,6 @@ steps:
     image:
       src: media/shared/sms/sms-reply.svg
       alt: 'Telefonas su pokalbiu. 1 – kairėje apibrėžtas baltas atsakymo burbulas. 2 – apačioje apibrėžtas tuščias laukelis.'
-    warning: Žinutė iš nežinomo numerio su nuoroda ar prašymu sumokėti? Nespauskite ir neatsakykite.
+    warning: Gavote žinutę iš nežinomo numerio su nuoroda ar prašymu sumokėti? Nuorodos nespauskite ir neatsakykite.
 ---
 Žinutė nueina per kelias sekundes. Žmogus ją perskaitys, kai pažiūrės į telefoną.

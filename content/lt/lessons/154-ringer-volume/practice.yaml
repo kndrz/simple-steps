@@ -28,4 +28,4 @@ check:
       - text: Išjungiu telefoną.
         why: Tada nesulauksite ir svarbių skambučių. Užtenka patildyti.
       - text: Nieko – garsumas pasikeis pats.
-        why: Pats jis nesikeičia. Patraukite skambėjimo juostą žemyn.
+        why: Pats jis nesikeičia. Skambėjimą patildykite ta pačia juosta.

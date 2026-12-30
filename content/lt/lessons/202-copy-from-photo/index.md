@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/lens/copy-point-iphone.svg
       alt: 'Popieriaus lapas su numeriu 20805 1172 ir „iPhone“ telefonas, kurio ekrane numeris apvestas geltonu rėmeliu. 1 – dešinėje apačioje apibrėžtas apvalus ženklas su trimis eilutėmis.'
-    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite jungiklį „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškiems žodžiams išbandykite „Google Lens“ „Google“ programėlėje.
+    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite jungiklį „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškus žodžius kopijuokite per „Google Lens“ „Google“ programėlėje.
   - title: Nukopijuokite numerį
     kind: do
     only: [iphone]

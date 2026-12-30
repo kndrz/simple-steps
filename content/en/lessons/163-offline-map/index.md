@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/maps/map-*.svg).
 id: 163-offline-map
 status: published
-translatedFrom: {lang: lt, source: "1f652070c074", practice: "99f8fc7ff3d3"}
+translatedFrom: {lang: lt, source: "3da654c8613e", practice: "99f8fc7ff3d3"}
 order: 403
 group: device
 reviewed: 2026-12-26

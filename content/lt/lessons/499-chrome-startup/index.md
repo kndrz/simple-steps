@@ -68,4 +68,4 @@ steps:
 ---
 Kaip pašalinti nepažįstamą plėtinį, rodo [plėtinių pamoka](lesson:20-browser-extensions). Ieškant atsidaro keista svetainė, o ne „Google“? [Grąžinkite paiešką](lesson:413-search-engine).
 
-Keistas puslapis gąsdina virusais ir liepia skambinti? Padės [netikro virusų puslapio pamoka](lesson:141-fake-virus-page).
+Keistame puslapyje gąsdinama virusais ir liepiama skambinti? Padės [netikro virusų puslapio pamoka](lesson:141-fake-virus-page).

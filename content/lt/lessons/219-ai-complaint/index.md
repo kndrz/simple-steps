@@ -62,7 +62,7 @@ explain:
   diagram: compare
   left: {parts: [you, message-square], mark: cross}
   right: {parts: [you, {show: list-checks, look: amber}], mark: tick}
-  alt: 'Kairėje – jūs ir tuščias kalbos burbulas, raudonas kryžiukas. Dešinėje – jūs ir geltonas sąrašas su varnelėmis, žalia varnelė.'
+  alt: 'Kairėje – jūs ir tuščias kalbos burbulas, raudonas kryželis. Dešinėje – jūs ir geltonas sąrašas su varnelėmis, žalia varnelė.'
   lines:
     - Skundas – tarsi gedimo aprašymas meistrui.
     - „Kažkas negerai“ – meistras nežino, nuo ko pradėti.

@@ -28,9 +28,9 @@ skills: {which-computer: Sužinoti kompiuterio modelį ir sistemos versiją}
 platforms: [windows, mac, chromebook]
 short:
   - Taisyklose, parduotuvėse ir pagalbos puslapiuose klausiama kompiuterio modelio ir sistemos versijos.
-  - „Windows“ – spustelėkite „Pradžia“, „Parametrai“, „Sistema“, tada „Apie“.
-  - „Mac“ – spustelėkite obuolį, tada „About This Mac“.
-  - „Chromebook“ – spustelėkite laiką, **Nustatymai**, tada **Apie „ChromeOS“**. Modelis – lipduke apačioje.
+  - „Windows“ kompiuteryje spustelėkite „Pradžia“, „Parametrai“, „Sistema“, tada „Apie“.
+  - „Mac“ kompiuteryje spustelėkite obuolį, tada „About This Mac“.
+  - „Chromebook“ kompiuteryje spustelėkite laiką, **Nustatymai**, tada **Apie „ChromeOS“**. Modelis – lipduke apačioje.
   - Nufotografuokite tą langą telefonu – nereikės nieko perrašinėti.
 steps:
   - title: Ko klausia meistras?
@@ -69,11 +69,11 @@ steps:
     kind: do
     only: [chromebook]
     away: true
-    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Kairėje apačioje spustelėkite **Apie „ChromeOS“** (1). Versija parašyta po „Google ChromeOS“ (2).
+    text: Apačioje dešinėje spustelėkite laiką, tada „Nustatymai“. Kairėje apačioje spustelėkite **Apie „ChromeOS“** (1). Versija parašyta po užrašu „Google ChromeOS“ (2).
     image:
       src: media/shared/computer-about/about-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – dešinėje viršuje apibrėžta pilka eilutė po pavadinimu.'
       marked: ['Apie „ChromeOS“']
     tip: Modelio pavadinimas parašytas lipduke kompiuterio apačioje. Spustelėję „Papildoma išsami informacija“, pamatysite, iki kada kompiuteris gaus naujinius.
 ---
-Meistrui užtenka modelio ir sistemos versijos, slaptažodžio jam sakyti nereikia. Telefono modelį rasti padeda pamoka [Sužinokite savo telefono modelį](lesson:189-phone-model).
+Meistrui užtenka modelio ir sistemos versijos, slaptažodžio jam sakyti nereikia. Kaip rasti telefono modelį, rodo pamoka [„Sužinokite savo telefono modelį“](lesson:189-phone-model).

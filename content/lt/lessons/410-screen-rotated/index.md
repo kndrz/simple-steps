@@ -18,7 +18,7 @@ order: 679
 group: device
 reviewed: 2026-12-28
 title: Kompiuterio vaizdas pasisuko ant šono? Atsukite jį atgal
-summary: Vaizdas atsigulė ant šono ar apsivertė, o pelė juda ne ten? Ekranas sveikas, tik pasikeitė vaizdo padėtis – grąžinsite ją per minutę.
+summary: Vaizdas atsigulė ant šono ar apsivertė, o pelės žymeklis juda ne ten? Ekranas sveikas, tik pasikeitė vaizdo padėtis – grąžinsite ją per minutę.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -28,12 +28,12 @@ skills: {screen-rotated: Grąžinti pasisukusį kompiuterio vaizdą}
 platforms: [windows, chromebook]
 short:
   - Kompiuteris nesugedo – pasikeitė vaizdo padėtis, dažniausiai netyčia paspaudus klavišų derinį.
-  - „Windows“ – „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Prie „Ekrano padėtis“ pasirinkite „Gulsčias“ ir sutikite palikti pakeitimus.
-  - „Chromebook“ – laikydami nuspaustus Ctrl ir Shift, spauskite atnaujinimo klavišą, kol vaizdas atsistos tiesiai.
+  - „Windows“ kompiuteryje spustelėkite „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Prie užrašo „Ekrano padėtis“ pasirinkite „Gulsčias“ ir sutikite palikti pakeitimus.
+  - „Chromebook“ kompiuteryje, laikydami nuspaustus Ctrl ir Shift, spauskite atnaujinimo klavišą, kol vaizdas atsistos tiesiai.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Vaizdas staiga atsigula ant šono ar apsiverčia aukštyn kojomis, o pelė juda ne ta kryptimi. Ekranas sveikas – tik pasikeitė vaizdo padėtis. Dažniausiai tai nutinka netyčia paspaudus klavišų derinį.
+    text: Vaizdas staiga atsigula ant šono ar apsiverčia aukštyn kojomis, o pelės žymeklis juda ne ta kryptimi. Ekranas sveikas – tik pasikeitė vaizdo padėtis. Dažniausiai tai nutinka netyčia paspaudus klavišų derinį.
     image:
       src: media/shared/rotated/sideways.svg
       alt: 'Nešiojamasis kompiuteris, kurio vaizdas pasuktas ant šono: užduočių juosta – kairiajame krašte, langas guli skersai.'
@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Spustelėkite „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Spustelėkite laukelį prie **Ekrano padėtis** (1) ir pasirinkite pirmąją eilutę – „Gulsčias“ (2). Kompiuteris paklaus, ar palikti pakeitimus. Sutikite, kitaip po kelių sekundžių vaizdas vėl pasisuks ant šono.
+    text: Spustelėkite „Pradžia“ › „Parametrai“ › „Sistema“ › „Ekranas“. Spustelėkite laukelį prie užrašo **Ekrano padėtis** (1) ir pasirinkite pirmąją eilutę – „Gulsčias“ (2). Kompiuteris paklaus, ar palikti pakeitimus. Sutikite, kitaip po kelių sekundžių vaizdas vėl pasisuks ant šono.
     image:
       src: media/shared/rotated/windows.svg
       alt: 'Nešiojamasis kompiuteris su ekrano parametrais. 1 – trečioje eilutėje apibrėžtas laukelis su rodykle žemyn. 2 – po juo atsidariusiame sąraše apibrėžta pirmoji eilutė.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [chromebook]
-    text: Laikykite nuspaudę Ctrl (1) ir Shift (2) ir paspauskite atnaujinimo klavišą – apskritą rodyklę viršutinėje eilėje (3). Vaizdas pasisuks ketvirtį rato. Spauskite, kol jis atsistos tiesiai.
+    text: Laikydami nuspaustus Ctrl (1) ir Shift (2), paspauskite atnaujinimo klavišą – apskritą rodyklę viršutinėje eilėje (3). Vaizdas pasisuks ketvirtį rato. Spauskite, kol jis atsistos tiesiai.
     image:
       src: media/shared/rotated/chromebook.svg
       alt: 'Klaviatūra. 1 – apibrėžtas klavišas Ctrl apačioje kairėje. 2 – apibrėžtas klavišas Shift virš jo. 3 – viršutinėje eilėje apibrėžtas klavišas su apskrita rodykle.'

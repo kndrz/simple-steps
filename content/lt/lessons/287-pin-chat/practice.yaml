@@ -1,13 +1,13 @@
 # „Pasitikrinkite“ 287 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kasdien rašote meistrui, bet jo pokalbis vis nuslysta žemyn. Kaip padaryti, kad jis visada būtų viršuje?
+  - question: Kasdien rašote meistrui, bet pokalbis su juo vis nuslysta žemyn. Norite, kad jis visada būtų viršuje. Ką darote?
     answers:
       - text: Prisegu pokalbį.
         right: true
         why: Prisegtas pokalbis lieka viršuje, kad ir kiek naujų žinučių ateitų.
-      - text: Kaskart ieškau jo vardo paieškoje.
-        why: Veiks, bet ilgiau. Prisegtas pokalbis visada viršuje.
+      - text: Kaskart jo vardą įrašau į paiešką.
+        why: Rasite, bet užtruksite ilgiau. Prisegtas pokalbis visada viršuje.
       - text: Paprašau meistro rašyti dažniau.
         why: Pokalbis vis tiek nuslys, kai parašys kiti. Prisekite jį.
   - question: Prie trijų viršutinių pokalbių matote smeigtuką. Ką jis reiškia?
@@ -22,12 +22,12 @@ check:
         why: Neperskaitytas žinutes rodo skaičius žaliame apskritime, ne smeigtukas.
       - text: Šie žmonės užblokuoti.
         why: Užblokuotų žmonių smeigtukas nežymi. Jis rodo prisegtą pokalbį.
-  - question: Prisegėte sūnaus pokalbį. Ar sūnus apie tai sužinos?
+  - question: Prisegėte pokalbį su sūnumi. Ar sūnus apie tai sužinos?
     answers:
       - text: Ne, tai matau tik aš.
         right: true
-        why: Prisegimas tvarko tik jūsų sąrašą. Sūnui niekas nepasikeičia.
+        why: Prisegę pakeičiate tik savo sąrašą. Sūnui niekas nepasikeičia.
       - text: Taip, jam ateis pranešimas.
-        why: Pranešimas neateina. Prisegtą pokalbį matote tik jūs.
+        why: Pranešimas neateina. Kad pokalbis prisegtas, matote tik jūs.
       - text: Taip, jo sąraše aš irgi būsiu viršuje.
         why: Jo sąrašas nepasikeičia. Tai tik jūsų telefono tvarka.

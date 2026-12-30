@@ -22,7 +22,7 @@ check:
     answers:
       - text: I restart the phone.
         right: true
-        why: No luck? Check that the phone has free space.
+        why: That is usually enough. No luck? Check that the phone has free space.
       - text: I download the app from another website.
         why: Apps from other websites can be dangerous.
       - text: I buy a new phone.

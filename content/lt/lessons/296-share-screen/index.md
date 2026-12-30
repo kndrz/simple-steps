@@ -21,7 +21,7 @@ order: 565
 group: talk
 reviewed: 2026-12-27
 title: Parodykite savo ekraną per vaizdo skambutį
-summary: Kas nors iš toli padeda susitvarkyti telefone? Per „WhatsApp“ vaizdo skambutį jis gali matyti jūsų ekraną. Tik niekada – nepažįstamajam.
+summary: Kas nors iš toli padeda jums tvarkytis su telefonu? Per „WhatsApp“ vaizdo skambutį jis gali matyti jūsų ekraną. Tik niekada jo nerodykite nepažįstamajam.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -40,8 +40,8 @@ steps:
     text: Kol rodote ekraną, žmogus mato viską – programėles, nuotraukas, pranešimus. Net banko kodą (1), jei jis tuo metu ateis.
     image:
       src: media/shared/screenshare/see.svg
-      alt: 'Du telefonai. Kairėje – jūsų ekranas su pranešimu, kuriame kodas. Dešinėje – kito žmogaus vaizdo skambutis: jame matosi jūsų ekranas, 1 – apibrėžtas tas pats pranešimas su kodu.'
-    warning: Rodyti ekraną prašo „bankas“, „policija“ ar nepažįstamasis? Tai sukčiai. Padėkite ragelį ir paskambinkite į banką numeriu, nurodytu kortelės nugarėlėje.
+      alt: 'Du telefonai. Kairėje – jūsų ekranas su pranešimu, kuriame kodas. Dešinėje – kito žmogaus vaizdo skambutis: jame matyti jūsų ekranas, 1 – apibrėžtas tas pats pranešimas su kodu.'
+    warning: Rodyti ekraną prašo „bankas“, „policija“ ar nepažįstamasis? Tai sukčiai. Padėkite ragelį ir paskambinkite į banką kitoje kortelės pusėje nurodytu numeriu.
   - title: Pradėkite rodyti
     kind: do
     away: true
@@ -57,22 +57,22 @@ steps:
     text: Telefonas paklaus, ar tikrai rodyti ekraną. Paspauskite mygtuką dešinėje apačioje (1). Dabar žmogus mato jūsų ekraną.
     image:
       src: media/shared/screenshare/confirm-android.svg
-      alt: 'Du telefonai. Kairėje – langelis su klausimu, 1 – apibrėžtas mygtukas dešinėje apačioje. Rodyklė į dešinę: telefone pagrindinis ekranas, apačioje – vaizdo skambučio eilutė.'
+      alt: 'Du telefonai. Kairėje – nedidelis langas su klausimu, 1 – apibrėžtas mygtukas dešinėje apačioje. Rodyklė į dešinę: telefone pradžios ekranas, apačioje – vaizdo skambučio eilutė.'
     tip: Telefonas klausia, ką rodyti – visą ekraną ar vieną programėlę? Pasirinkite, ką norite parodyti.
   - title: Patvirtinkite
     kind: do
     only: [iphone]
     away: true
-    text: Apačioje atsidarys langelis su „WhatsApp“ pavadinimu. Paspauskite platų mygtuką (1). Dabar žmogus mato jūsų ekraną.
+    text: Apačioje atsidarys nedidelis langas su „WhatsApp“ pavadinimu. Paspauskite platų mygtuką (1). Dabar žmogus mato jūsų ekraną.
     image:
       src: media/shared/screenshare/confirm-iphone.svg
-      alt: 'Du telefonai. Kairėje – apačioje iškilęs langelis, 1 – apibrėžtas platus mėlynas mygtukas. Rodyklė į dešinę: telefone pagrindinis ekranas, apačioje – vaizdo skambučio eilutė.'
+      alt: 'Du telefonai. Kairėje – apačioje iškilęs nedidelis langas, 1 – apibrėžtas platus mėlynas mygtukas. Rodyklė į dešinę: telefone pradžios ekranas, apačioje – vaizdo skambučio eilutė.'
   - title: Baikite rodyti
     kind: do
     away: true
-    text: Grįžkite į „WhatsApp“ pokalbį ir paspauskite rodymo sustabdymo mygtuką (1). Arba baikite pokalbį raudonu mygtuku (2) – rodymas sustos kartu.
+    text: Grįžkite į „WhatsApp“ pokalbį ir paspauskite mygtuką, kuris sustabdo rodymą (1). Arba baikite pokalbį raudonu mygtuku (2) – rodymas sustos kartu.
     image:
       src: media/shared/screenshare/stop.svg
       alt: 'Vaizdo skambutis telefone, rodomas jūsų ekranas. 1 – virš apatinės eilutės apibrėžtas baltas mygtukas su raudonu brūkšniu, 2 – apibrėžtas raudonas mygtukas su rageliu.'
 ---
-Rodyti ekraną patogu, kai kas nors iš toli padeda: mato, ką spaudžiate, ir pasako, kur toliau. Prieš pradėdami uždarykite tai, ko nenorite rodyti. Pirmą kartą skambinate su vaizdu? Pradėkite nuo [35 pamokos](lesson:35-video-call). Apie sukčius, kurie prašo įsidiegti programėlę ir valdyti jūsų įrenginį, rašo [197 pamoka](lesson:197-remote-access-scam).
+Rodyti ekraną patogu, kai kas nors iš toli padeda: mato, ką spaudžiate, ir pasako, kur spausti toliau. Prieš pradėdami uždarykite tai, ko nenorite rodyti. Pirmą kartą skambinate su vaizdu? Pradėkite nuo [35 pamokos](lesson:35-video-call). Kaip elgtis, kai sukčiai prašo įsidiegti programėlę, kad galėtų valdyti jūsų įrenginį, rodo [197 pamoka](lesson:197-remote-access-scam).

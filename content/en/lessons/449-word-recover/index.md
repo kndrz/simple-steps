@@ -18,7 +18,7 @@ unverified: "Nobody has seen Word's Save, Don't Save, File, Info, Manage Documen
 order: 718
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6d0bf99fc85e", practice: "35680646b9b4"}
+translatedFrom: {lang: lt, source: "5cfd5a1dfc88", practice: "9b0cdc17e26e"}
 title: Word closed before you saved? Open Word again
 summary: Word suddenly closed or the computer turned off, and the document wasn't saved? Word saves a copy by itself every few minutes. Open it again and save that copy.
 minutes: 2

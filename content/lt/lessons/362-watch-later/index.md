@@ -30,10 +30,10 @@ platforms: [android, iphone]
 short:
   - Prie vaizdo įrašo pavadinimo paspauskite tris taškus.
   - Paspauskite **Išsaugoti grojaraštyje „Žiūrėti vėliau“**.
-  - Norėdami rasti, apačioje dešinėje paspauskite **Jūs**, tada **Žiūrėti vėliau**.
+  - Norėdami jį rasti, apačioje dešinėje paspauskite **Jūs**, tada **Žiūrėti vėliau**.
   - Turite būti prisijungę prie „Google“ paskyros.
 steps:
-  - title: Kaip vėliau rasti?
+  - title: Kaip vėliau rasti įrašą?
     kind: read
     text: Per pertrauką radote vaizdo įrašą, kaip pakeisti dviračio grandinę. Žiūrėsite vakare. Ką darote?
     compare:

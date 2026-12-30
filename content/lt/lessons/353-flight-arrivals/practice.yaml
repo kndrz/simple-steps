@@ -22,7 +22,7 @@ check:
   - question: Sąraše parašyta, kad skrydis vėluoja 40 minučių. Ką darote?
     answers:
       - text: Važiuoju namo – skrydis atšauktas.
-        why: Vėluoja dar nereiškia, kad atšauktas.
+        why: „Vėluoja“ dar nereiškia „atšauktas“.
       - text: Išvažiuoju vėliau ir dar kartą patikrinu.
         right: true
         why: Laikas gali keistis, todėl patikrinkite prieš pat kelionę.

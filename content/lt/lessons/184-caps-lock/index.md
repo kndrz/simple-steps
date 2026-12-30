@@ -36,7 +36,7 @@ short:
   - Slaptažodis netinka? Pirmiausia patikrinkite Caps Lock.
   - Skaičių blokas dešinėje nerašo skaičių? Paspauskite Num Lock.
 steps:
-  - title: Kodėl viskas didžiosiomis?
+  - title: Kodėl viskas rašoma didžiosiomis?
     kind: read
     text: Rašote laišką, o visos raidės – DIDŽIOSIOS. Kas greičiausiai nutiko?
     compare:
@@ -54,7 +54,7 @@ steps:
     only: [windows, mac]
     away: none
     field: Parašykite čia
-    text: Paspauskite Caps Lock (1) ir parašykite vardą – jis bus didžiosiomis. Paspauskite dar kartą ir parašykite vėl.
+    text: Paspauskite Caps Lock (1) ir parašykite vardą – raidės bus didžiosios. Paspauskite dar kartą ir parašykite vėl.
     image:
       src: media/shared/keyboard/caps-lock.svg
       alt: 'Kairė klaviatūros dalis. 1 – apibrėžtas platus klavišas virš Shift, su rodykle aukštyn ir lemputės tašku.'
@@ -64,7 +64,7 @@ steps:
     only: [chromebook]
     away: none
     field: Parašykite čia
-    text: Laikydami nuspaustą Alt (1), paspauskite paieškos klavišą (2) ir parašykite vardą – jis bus didžiosiomis. Paspauskite abu dar kartą ir parašykite vėl.
+    text: Laikydami nuspaustą Alt (1), paspauskite paieškos klavišą (2) ir parašykite vardą – raidės bus didžiosios. Paspauskite abu dar kartą ir parašykite vėl.
     image:
       src: media/shared/keyboard/caps-lock-chromebook.svg
       alt: 'Kairė klaviatūros dalis. 1 – apatinėje eilėje apibrėžtas antras klavišas. 2 – virš Shift apibrėžtas klavišas su didinamuoju stiklu.'
@@ -80,4 +80,4 @@ steps:
       alt: 'Skaičių blokas. 1 – viršuje kairėje apibrėžtas klavišas su spynos ženklu ir skaitmeniu 1; virš bloko – lemputės taškas.'
     tip: Nešiojamajame kompiuteryje šio bloko dažnai nėra – tada skaičius rašykite viršutinės eilės klavišais.
 ---
-Slaptažodis vis tiek netinka? Gal įjungta kita klaviatūros kalba – tada klavišai vietoj skaičių rašo raides. Kaip ją perjungti, rodo pamoka [Rašykite raidėmis ą, č, š kompiuteryje](lesson:181-own-letters-computer).
+Slaptažodis vis tiek netinka? Gal įjungta kita klaviatūros kalba – tada klavišai vietoj skaičių rašo raides. Kaip ją perjungti, rodo pamoka [„Rašykite raidėmis ą, č, š kompiuteryje“](lesson:181-own-letters-computer).

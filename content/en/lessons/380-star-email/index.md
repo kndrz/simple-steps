@@ -12,7 +12,7 @@
 id: 380-star-email
 status: published
 unverified: "the iPhone Gmail screens are drawn from the Android drawing"
-translatedFrom: {lang: lt, source: "8cce45331967", practice: "d93a343e7ec2"}
+translatedFrom: {lang: lt, source: "6fe30839db5c", practice: "ee3a59821246"}
 order: 649
 group: talk
 reviewed: 2026-12-28
@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: At the top left, press the three lines (1), then **Starred** (2).
+    text: Go back to the list of emails with the arrow at the top left. In the same place, press the three lines (1), then **Starred** (2).
     image:
       src: media/shared/star/starred-phone.svg
       alt: 'Two phones. 1, at the top left, three lines, outlined. 2, in the menu that opened, the second line with a star sign, outlined.'

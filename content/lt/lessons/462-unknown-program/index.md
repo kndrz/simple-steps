@@ -26,7 +26,7 @@ recipe: stay-safe
 level: everyday
 teaches: [unknown-program]
 uses: [download-warning]
-skills: {unknown-program: Nepaleisti kompiuteriui nepažįstamos programos}
+skills: {unknown-program: 'Nepaleisti programos, kurios kompiuteris nepažįsta'}
 platforms: [windows, mac]
 short:
   - Atsisiuntėte programą, o kompiuteris ją sustabdė ir įspėja? Jis tokios programos nepažįsta ir neleidžia jos paleisti.
@@ -37,17 +37,17 @@ steps:
   - title: Kaip tai atrodo
     kind: read
     only: [windows]
-    text: Paleidote atsisiųstą programą, o vietoj jos – mėlynas langas (1). Jame parašyta, kad „Windows“ apsaugojo kompiuterį, nes programos neatpažįsta.
+    text: Paleidote atsisiųstą programą, o vietoj jos atsidarė mėlynas langas (1). Jame parašyta, kad „Windows“ apsaugojo kompiuterį, nes programos neatpažįsta.
     image:
       src: media/shared/unsafeapp/windows-seen.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas didelis mėlynas langas su antrašte, keliomis eilutėmis, pabraukta nuoroda ir vienu mygtuku apačioje dešinėje.'
   - title: Kaip tai atrodo
     kind: read
     only: [mac]
-    text: Paleidote atsisiųstą programą, o vietoj jos – langelis su įspėjimo ženklu (1). Jame parašyta, kad „Apple“ negali patikrinti, ar programa nekenkėjiška.
+    text: Paleidote atsisiųstą programą, o vietoj jos atsidarė nedidelis langas su įspėjimo ženklu (1). Jame parašyta, kad „Apple“ negali patikrinti, ar programa nekenkėjiška.
     image:
       src: media/shared/unsafeapp/mac-seen.svg
-      alt: '„Mac“ kompiuterio ekranas. 1 – apibrėžtas langelis su programos ženklu ir geltonu trikampiu, keliomis eilutėmis ir dviem mygtukais apačioje.'
+      alt: '„Mac“ kompiuterio ekranas. 1 – apibrėžtas nedidelis langas su programos ženklu ir geltonu trikampiu, keliomis eilutėmis ir dviem mygtukais apačioje.'
   - title: Ką daryti?
     kind: read
     text: Atsisiuntėte nemokamą programą iš nežinomo puslapio, o kompiuteris jos nepaleidžia.
@@ -74,7 +74,7 @@ steps:
     text: Spustelėkite **Move to Trash** (1). Programa atsidurs šiukšliadėžėje ir nebus paleista.
     image:
       src: media/shared/unsafeapp/mac-trash.svg
-      alt: 'Tas pats langelis. 1 – apačioje kairėje apibrėžtas pilkas mygtukas.'
+      alt: 'Tas pats nedidelis langas. 1 – apačioje kairėje apibrėžtas pilkas mygtukas.'
       marked: [Move to Trash]
     tip: Programos tikrai reikia? Atsisiųskite ją iš „App Store“ ar programos kūrėjo svetainės.
 ---

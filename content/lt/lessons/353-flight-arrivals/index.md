@@ -13,7 +13,7 @@ order: 622
 group: life
 reviewed: 2026-12-28
 title: Pasitinkate artimąjį oro uoste? Patikrinkite, ar lėktuvas nevėluoja
-summary: Lėktuvai vėluoja dažnai, o oro uoste laukti ilgai nemalonu. Oro uosto svetainėje per minutę pamatysite, kada skrydis tikrai atvyks.
+summary: Lėktuvai vėluoja dažnai, o oro uoste laukti ilgai nemalonu. Oro uosto svetainėje per minutę pamatysite, kada lėktuvas iš tikrųjų atskris.
 minutes: 3
 recipe: how-to
 level: everyday

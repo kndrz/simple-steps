@@ -3,13 +3,13 @@
 check:
   - question: Telefonas skamba, o ekranas užrakintas. Mygtuko paspausti nepavyksta. Ką darote?
     answers:
-      - text: Nubraukiu žalią ragelį pirštu.
+      - text: Perbraukiu žalią ragelį pirštu.
         right: true
-        why: Užrakintame ekrane ragelį dažnai reikia nubraukti.
+        why: Užrakintame ekrane ragelį dažnai reikia perbraukti.
       - text: Laukiu, kol nustos skambėti.
-        why: Tada praleisite skambutį. Nubraukite žalią ragelį.
+        why: Tada praleisite skambutį. Perbraukite žalią ragelį.
       - text: Spaudžiu šoninį mygtuką.
-        why: Jis dažnai tik nutildo skambutį. Nubraukite žalią ragelį.
+        why: Jis dažnai tik nutildo skambutį. Perbraukite žalią ragelį.
   - question: Grįžote namo ir matote raudoną įrašą su sesers vardu. Ką tai reiškia?
     answers:
       - text: Ji skambino, bet neatsiliepėte.

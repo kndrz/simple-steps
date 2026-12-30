@@ -14,7 +14,7 @@ status: published
 order: 600
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "4e7a8c0baf8b", practice: "8ca44e413622"}
+translatedFrom: {lang: lt, source: "d9eed15879dc", practice: "8ca44e413622"}
 unverified: "“Create a passkey” comes from Google's passkeys page; nobody has seen the account page or the phone's confirm window on a real screen"
 title: 'No password: sign in to your Google account with your fingerprint'
 summary: You forget your password, or worry scammers will phish it? Create a passkey, and sign in with your fingerprint, face or phone PIN.

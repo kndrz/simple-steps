@@ -47,7 +47,7 @@ short:
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Numeriai, išsaugoti tik telefone ar SIM kortelėje, dingsta kartu su juo. O saugomi paskyroje jie atsiras ir naujame telefone.
+    text: Numeriai, išsaugoti tik telefone ar SIM kortelėje, dingsta kartu su juo. O paskyroje saugomi numeriai atsiras ir naujame telefone.
     image:
       src: media/shared/contacts/idea.svg
       alt: 'Iš kairės į dešinę: sudužęs telefonas su adresatų sąrašu, debesis su žmogaus ženklu ir naujas telefonas su tuo pačiu sąrašu.'
@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/contacts/android-check.svg
       alt: 'Telefono naršyklėje atidarytas contacts.google.com. 1 – apibrėžtas adresatų sąrašas; dešinėje jis padidintas.'
-    tip: Paprašė prisijungti? Prisijunkite prie tos pačios „Google“ paskyros. Ką tik įjungėte? Palaukite kelias minutes ir atnaujinkite puslapį.
+    tip: Prašoma prisijungti? Prisijunkite prie tos pačios „Google“ paskyros. Ką tik įjungėte? Palaukite kelias minutes ir atnaujinkite puslapį.
 ---
 Telefone ištrintas adresatas dingsta ir iš paskyros.
 

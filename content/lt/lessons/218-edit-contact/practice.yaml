@@ -5,7 +5,7 @@ check:
   - question: Kaimynas Petras pakeitė numerį. Jo senasis numeris jūsų telefone išsaugotas. Ką darote?
     answers:
       - text: Išsaugau naują kontaktą „Petras“.
-        why: Turėsite du „Petrus“ ir nežinosite, kuris numeris veikia. Geriau pakeiskite numerį esamame kontakte.
+        why: Turėsite du kontaktus „Petras“ ir nežinosite, kuris numeris veikia. Geriau pakeiskite numerį esamame kontakte.
       - text: Atidarau Petro kontaktą ir pakeičiu numerį.
         right: true
         why: Vardas liks, o skambinsite naujuoju numeriu.
@@ -17,9 +17,9 @@ check:
       alt: Telefonas su žinutėmis iš numerio be vardo. Viršuje – numeris, žemiau – du pilki žinučių debesėliai.
     answers:
       - text: Pakeičiu dukros numerį kontakte ir pervedu pinigus.
-        why: Taip dirba sukčiai – pirma naujas numeris, paskui pinigų prašymas. Patikrinkite prieš mokėdami.
+        why: Taip veikia sukčiai – pirma naujas numeris, paskui pinigų prašymas. Patikrinkite prieš mokėdami.
       - text: Atsakau į žinutę ir paklausiu, ar tikrai čia ji.
-        why: Sukčius atsakys „taip“. Patikrinkite kitu keliu.
+        why: Sukčius atsakys „taip“. Patikrinkite kitu būdu.
       - text: Paskambinu dukrai senuoju numeriu.
         right: true
         why: Taip sužinosite, ar žinutę tikrai parašė ji. Neatsiliepia? Paklauskite artimųjų arba susitikite.

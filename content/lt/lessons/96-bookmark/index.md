@@ -23,7 +23,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Atidarykite svetainę, kurią norite rasti vėliau.
   - „Chrome“ naršyklėje žvaigždutė yra adreso eilutės dešinėje. Paspauskite ją, tada **Atlikta**.
-  - Kitą kartą atidarykite naują skirtuką ir paspauskite svetainę žymių juostoje.
+  - Kitą kartą atidarykite naują skirtuką ir paspauskite svetainės žymę žymių juostoje.
   - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite D.
 steps:
   - title: Kam to reikia

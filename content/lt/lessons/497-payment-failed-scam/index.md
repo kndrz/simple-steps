@@ -18,7 +18,7 @@ status: published
 order: 766
 group: safe
 reviewed: 2026-12-28
-title: Žinutė, kad mokėjimas nepavyko? Tikrinkite pačioje programėlėje
+title: Gavote žinutę, kad mokėjimas nepavyko? Tikrinkite pačioje programėlėje
 summary: Sukčiai rašo filmų, muzikos ar ryšio bendrovių vardu, kad mokėjimas nepavyko ir reikia atnaujinti kortelę, kitaip paslauga bus sustabdyta. Nuoroda veda į netikrą puslapį.
 minutes: 3
 sensitive: true
@@ -29,7 +29,7 @@ skills: {payment-failed-scam: Atpažinti netikrą žinutę apie nepavykusį mok�
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žinutė ar laiškas, kad mokėjimas už prenumeratą nepavyko ir paslauga bus sustabdyta? Nuorodos nespauskite.
+  - Gavote žinutę ar laišką, kad mokėjimas už prenumeratą nepavyko ir paslauga bus sustabdyta? Nuorodos nespauskite.
   - Atidarykite tos paslaugos programėlę ar svetainę patys ir patikrinkite savo paskyrą.
   - Ten viskas gerai? Žinutę ištrinkite.
   - Jau įrašėte kortelės duomenis? Iškart skambinkite savo bankui.
@@ -41,11 +41,11 @@ steps:
     example:
       got:
         from: Filmai
-        text: 'Jūsų mokėjimas nepavyko. Per 24 val. atnaujinkite kortelės duomenis, kitaip paskyra bus sustabdyta: **filmai-paskyra.example**'
-  - title: Ką darote?
+        text: 'Jūsų mokėjimas nepavyko. Per 24 valandas atnaujinkite kortelės duomenis, kitaip paskyra bus sustabdyta: **filmai-paskyra.example**'
+  - title: Ką daryti?
     kind: read
     text: |
-      Filmus per šią paslaugą žiūrite kiekvieną vakarą. Ar spausite nuorodą?
+      Filmus per šią paslaugą žiūrite kiekvieną vakarą. Spausti nuorodą ar ne?
     compare:
       - text: Paspausti nuorodą ir įrašyti kortelės duomenis, kad filmai nedingtų
         why: Puslapis netikras – kortelės duomenys atitektų sukčiams.

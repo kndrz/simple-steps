@@ -3,23 +3,23 @@
 check:
   - question: Įrašinėdami suklydote ir nenorite to siųsti. Ką darote?
     answers:
-      - text: Nepakeliu piršto ir nuslenku juo į kairę.
+      - text: Nepakeliu piršto ir nuvedu jį į kairę.
         right: true
         why: Taip įrašas ištrinamas ir niekur neiškeliauja.
       - text: Pakeliu pirštą ir tikiuosi, kad neišsiųs.
-        why: Pakėlus pirštą, žinutė išsiunčiama. Pirma nuslinkite pirštu į kairę.
+        why: Pakėlus pirštą, žinutė išsiunčiama. Pirma nuveskite pirštą į kairę.
       - text: Išjungiu telefono ekraną mygtuku.
-        why: Taip žinutė vis tiek gali būti išsiųsta. Nuslinkite pirštu į kairę, kol dar laikote mygtuką.
+        why: Taip žinutė vis tiek gali būti išsiųsta. Nuveskite pirštą į kairę, kol dar laikote mygtuką.
   - question: Norite papasakoti ilgą istoriją, o pirštas pavargsta laikyti. Ką darote?
     answers:
       - text: Įrašau kelias trumpas žinutes iš eilės.
-        why: 'Galima, bet patogiau užrakinti įrašą: nuslinkite aukštyn iki spynos.'
-      - text: Nuslenku aukštyn iki spynos ir kalbu.
+        why: 'Galima, bet patogiau užrakinti įrašą: nuveskite pirštą aukštyn iki spynos.'
+      - text: Nuvedu pirštą aukštyn iki spynos ir kalbu.
         right: true
         why: Spyna laiko įrašą už jus. Baigę paspauskite siuntimo rodyklę.
       - text: Laikau mikrofoną kita ranka.
-        why: Nereikia. Nuslinkite aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
-  - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausyti?
+        why: Nereikia. Nuveskite pirštą aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
+  - question: Vaikas atsiuntė žinutę su garso bangelėmis. Kaip ją išklausote?
     answers:
       - text: Paskambinu ir paprašau papasakoti.
         why: Nereikia skambinti. Paspauskite trikampį ant žinutės.

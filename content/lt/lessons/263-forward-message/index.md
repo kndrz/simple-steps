@@ -21,7 +21,7 @@ order: 532
 group: talk
 reviewed: 2026-12-27
 title: Persiųskite žinutę ar nuotrauką kitam žmogui
-summary: Nuotrauką iš šeimos grupės – sesei, adresą iš kliento – kolegai. Persiųsti užtenka kelių palietimų, nieko kopijuoti nereikia.
+summary: Nuotrauką iš šeimos grupės – sesei, kliento atsiųstą adresą – kolegai. Persiųsti užtenka kelių paspaudimų, nieko kopijuoti nereikia.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -49,15 +49,15 @@ steps:
       src: media/shared/forward/menu.svg
       alt: 'Du telefonai su skirtingais meniu. 1 – kairėje, viršutinėje juostoje, apibrėžta į dešinę rodanti rodyklė. 2 – dešinėje, meniu po nuotrauka, apibrėžta antra eilutė su tokia pat rodykle.'
       marked: [Persiųsti]
-    tip: Po **Persiųsti** programėlė leidžia pažymėti daugiau žinučių? Pažymėkite, kurių reikia, ir paspauskite rodyklę ekrano apačioje.
+    tip: Paspaudus **Persiųsti**, programėlė leidžia pažymėti daugiau žinučių? Pažymėkite, kurių reikia, ir paspauskite rodyklę ekrano apačioje.
   - title: Pasirinkite, kam siųsti
     kind: do
     away: true
-    text: Paspauskite žmogų ar grupę (1) – galite pažymėti ir kelis. Tada paspauskite siuntimo mygtuką (2).
+    text: Paspauskite žmogaus vardą ar grupės pavadinimą (1) – galite pažymėti ir kelis. Tada paspauskite siuntimo mygtuką (2).
     image:
       src: media/shared/forward/choose.svg
       alt: 'Telefone – pokalbių sąrašas. 1 – apibrėžtas pirmas žmogus, prie jo nuotraukos – žalia varnelė. Varnele pažymėtas ir trečias. 2 – apačioje dešinėje apibrėžtas žalias siuntimo mygtukas.'
-    tip: Žmogaus sąraše nėra? Viršuje paspauskite didinamąjį stiklą ir parašykite jo vardą.
+    tip: Žmogaus sąraše nėra? Viršuje paspauskite didinamąjį stiklą ir įrašykite jo vardą.
   - title: Dvi rodyklės – persiųsta daug kartų
     kind: read
     text: Persiųstą žinutę programėlė pažymi maža rodykle. „WhatsApp“ dviem rodyklėmis (1) pažymi žinutę, kurią persiuntė daug žmonių. Prieš siųsdami tokią toliau, patikrinkite ją, kaip [248 pamokoje](lesson:248-check-story).

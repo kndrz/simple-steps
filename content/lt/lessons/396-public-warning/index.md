@@ -43,15 +43,15 @@ country:
 steps:
   - title: Kas tai?
     kind: read
-    text: Valstybė gali įspėti visus telefonus vienoje vietovėje apie audrą, potvynį, gaisrą ar kitą pavojų. Telefonas suskamba ypatingu, į sireną panašiu garsu (1), o ekrane atsiranda langas su įspėjimu (2).
+    text: Valstybė gali išsiųsti įspėjimą apie audrą, potvynį, gaisrą ar kitą pavojų į visus vienos vietovės telefonus. Telefonas suskamba ypatingu, į sireną panašiu garsu (1), o ekrane atsiranda langas su įspėjimu (2).
     image:
       src: media/shared/publicwarn/what.svg
       alt: 'Telefonas, dešinėje nuo jo – garso bangos. 1 – apibrėžtos garso bangos. 2 – ekrane apibrėžtas langas su įspėjimo ženklu ir teksto eilutėmis.'
-    tip: Lietuvoje įspėjimus siunčia Priešgaisrinės apsaugos ir gelbėjimo departamentas. Sistema tikrinama bent du kartus per metus, 11.52 val., ir apie tai pranešama iš anksto.
-  - title: Ką darote?
+    tip: Lietuvoje įspėjimus siunčia Priešgaisrinės apsaugos ir gelbėjimo departamentas. Sistema tikrinama bent du kartus per metus, 11.52, ir apie tai pranešama iš anksto.
+  - title: Ką daryti?
     kind: read
     text: |
-      Vakare telefonas garsiai suskamba. Ekrane – įspėjimas apie audrą ir patarimas likti namuose.
+      Vakare telefonas garsiai suskamba. Ekrane matote įspėjimą apie audrą ir patarimą likti namuose.
     compare:
       - text: Uždaryti langą neskaičius – gal tai reklama
         good: false

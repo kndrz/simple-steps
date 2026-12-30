@@ -47,6 +47,6 @@ steps:
       alt: 'Du telefonai. Kairiajame: 1 – apibrėžtas laukelyje parašytas tekstas, virš jo – žinutė; 2 – apibrėžtas žalias mygtukas su rodykle. Dešiniajame – išsiųstas atsakymas, virš jo – ta žinutė.'
     tip: Persigalvojote? Paspauskite kryželį virš laukelio – žinutė iš ten dings.
 ---
-Kito žmogaus atsakyme paspauskite žinutę virš jo – pokalbis nušoks prie tos žinutės, net jei ji parašyta seniai.
+Paspauskite žinutę virš kito žmogaus atsakymo – pokalbis nušoks prie tos žinutės, net jei ji parašyta seniai.
 
 Kitose pokalbių programėlėse į konkrečią žinutę atsakoma panašiai.

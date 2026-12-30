@@ -18,7 +18,7 @@ check:
         why: Per anksti. Pirmiausia paspauskite klavišą.
       - text: Perku atskirą kamerą.
         why: Nereikia. Pirmiausia paspauskite klavišą.
-  - question: Naujo kompiuterio kamera rodo neryškų vaizdą. Kas gali būti?
+  - question: Naujo kompiuterio kamera rodo neryškų vaizdą. Kokia gali būti priežastis?
     answers:
       - text: Ant kameros liko apsauginė plėvelė.
         right: true

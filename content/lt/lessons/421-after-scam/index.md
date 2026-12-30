@@ -33,11 +33,11 @@ skills: {after-scam: Sumažinti žalą po apgaulės}
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Iškart skambinkite savo bankui numeriu, parašytu ant kortelės. Paprašykite sustabdyti mokėjimą ir užblokuoti kortelę.
+  - Iškart skambinkite savo bankui kortelėje nurodytu numeriu. Paprašykite sustabdyti mokėjimą ir užblokuoti kortelę.
   - Pasakėte slaptažodį? Tuoj pat jį pakeiskite – ir visur, kur naudojate tą patį.
   - Žinučių netrinkite – padarykite jų ekrano kopijas.
   - Lietuvoje policijai praneškite svetainėje epolicija.lt arba skambinkite 112.
-  - Kas nors siūlo atgauti pinigus už mokestį? Tai antri sukčiai.
+  - Kas nors siūlo atgauti pinigus už mokestį? Tai dar vieni sukčiai.
 country:
   short 4: 'where to report a scam to the police in Lithuania: epolicija.lt, or call 112'
   step 4 tip: 'where to report a scam to the police in Lithuania: epolicija.lt, or call 112'
@@ -56,12 +56,12 @@ steps:
   - title: Skambinkite bankui
     kind: do
     away: true
-    text: Kortelės nugarėlėje raskite banko numerį (1) ir paskambinkite (2). Pasakykite, kada, kiek ir kam pervedėte. Paprašykite užblokuoti kortelę.
+    text: Kitoje kortelės pusėje raskite banko numerį (1) ir paskambinkite (2). Pasakykite, kada, kiek ir kam pervedėte. Paprašykite sustabdyti mokėjimą ir užblokuoti kortelę.
     image:
       src: media/shared/afterscam/call.svg
-      alt: 'Banko kortelės nugarėlė ir telefonas. 1 – kortelėje apibrėžta skaitmenų eilutė. 2 – telefone apibrėžtas žalias skambinimo mygtukas.'
+      alt: 'Banko kortelės kita pusė ir telefonas. 1 – kortelėje apibrėžta skaitmenų eilutė. 2 – telefone apibrėžtas žalias skambinimo mygtukas.'
     tip: Banko programėlėje kortelę galite užrakinti ir patys – iškart.
-    warning: Banko numerio neieškokite sukčių žinutėse. Skambinkite tik numeriu, parašytu ant kortelės ar banko svetainėje.
+    warning: Banko numerio neieškokite sukčių žinutėse. Skambinkite tik kortelėje ar banko svetainėje nurodytu numeriu.
   - title: Pakeiskite slaptažodį
     kind: read
     text: |
@@ -72,10 +72,10 @@ steps:
     text: |
       Žinučių netrinkite – padarykite jų ekrano kopijas. Tada praneškite policijai, kada, kiek ir kam pervedėte. Nurodykite sukčiaus telefono numerį ar svetainės adresą.
     tip: Lietuvoje policijai praneškite svetainėje epolicija.lt arba skambinkite 112.
-    warning: Paskui skambina „advokatas“ ir žada grąžinti pinigus už mokestį? Tai antri sukčiai – padėkite ragelį.
+    warning: Paskui skambina „advokatas“ ir žada grąžinti pinigus už mokestį? Tai dar vieni sukčiai – padėkite ragelį.
 ---
 Kaip padaryti ekrano kopiją, rodo pamoka [„Padarykite ekrano kopiją“](lesson:31-take-screenshot). Kaip užrakinti kortelę, rodo pamoka [„Pametėte kortelę? Užrakinkite ją programėlėje“](lesson:148-lock-card).
 
-Slaptažodį pakeitėte? Apsaugokite paskyrą ir antru žingsniu – kaip, rodo pamoka [„Apsaugokite el. paštą telefonu“](lesson:80-two-step).
+Slaptažodį pakeitėte? Apsaugokite paskyrą ir antru žingsniu. Kaip tai padaryti, rodo pamoka [„Apsaugokite el. paštą telefonu“](lesson:80-two-step).
 
 Kodėl „pinigų grąžintojai“ – irgi sukčiai, paaiškinta pamokoje [„Žada grąžinti prarastus pinigus, jei sumokėsite? Tai antra apgaulė“](lesson:278-recovery-scam).

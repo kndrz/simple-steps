@@ -41,8 +41,8 @@ steps:
       - text: Išsaugoti tik puslapio nuorodą
         why: Puslapis gali dingti, o kartu su juo – ir paveikslėlis.
         good: false
-      - text: Padaryti ekrano nuotrauką
-        why: Pateks ir viskas aplink, o paveikslėlis gali būti mažesnis.
+      - text: Padaryti ekrano kopiją
+        why: Į ją pateks ir viskas, kas aplink, o paveikslėlis gali būti mažesnis.
         good: false
       - text: Išsaugoti patį paveikslėlį
         why: Tinka. Jis liks jūsų įrenginyje visas ir ryškus.
@@ -59,7 +59,7 @@ steps:
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [iphone]
-    text: Palaikykite pirštą ant paveikslėlio (1), kol atsiras meniu. Jame paspauskite eilutę, kuri išsaugo vaizdą „Nuotraukose“ (2).
+    text: Palaikykite pirštą ant paveikslėlio (1), kol atsiras meniu. Jame paspauskite eilutę, kuri išsaugo vaizdą programėlėje „Nuotraukos“ (2).
     image:
       src: media/shared/savepic/iphone.svg
       alt: 'Interneto puslapis „iPhone“ telefone su torto nuotrauka. Dešinėje padidinta: 1 – pirštas ant nuotraukos, 2 – meniu apibrėžta eilutė su rodykle žemyn.'

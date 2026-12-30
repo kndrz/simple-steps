@@ -10,7 +10,7 @@ check:
         why: Po to palaukite – atsilieps konsultantas.
       - text: Baigiu skambutį ir surenku 0.
         why: 0 reikia paspausti nebaigus skambučio.
-  - question: Laikote telefoną prie ausies, o ekranas užgeso. Kaip pamatyti klaviatūrą?
+  - question: Laikote telefoną prie ausies, o ekranas užgeso. Norite pamatyti klaviatūrą. Ką darote?
     answers:
       - text: Paspaudžiu šoninį mygtuką.
         why: Šoninis mygtukas gali užrakinti telefoną ar net baigti skambutį.

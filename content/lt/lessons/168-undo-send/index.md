@@ -24,13 +24,13 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Išsiuntę laišką, iškart žiūrėkite į apačią.
   - Paspauskite „Anuliuoti“ – laiškas vėl atsidarys ir galėsite jį taisyti.
-  - Tam yra vos kelios sekundės.
+  - Tam turite vos kelias sekundes.
   - Kompiuteryje laiką galite pailginti iki 30 sekundžių.
 steps:
   - title: Kelios sekundės pasitaisyti
     kind: read
     text: |
-      Laišką „Gmail“ išsiunčia ne iš karto, o po kelių sekundžių. Tuo metu apačioje rodo „Anuliuoti“.
+      Laišką „Gmail“ išsiunčia ne iš karto, o po kelių sekundžių. Tuo metu apačioje rodo žodį „Anuliuoti“.
     compare:
       - text: Pamiršau priedą ir iškart spaudžiu „Anuliuoti“
         why: Tinka. Laiškas grįš, pridėsite priedą.
@@ -52,17 +52,17 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Išsiuntę laišką, iškart pažiūrėkite į apačią kairėje. Tamsiame langelyje paspauskite **Anuliuoti** (1) – laiškas vėl atsidarys ir galėsite jį taisyti.
+    text: Išsiuntę laišką, iškart pažiūrėkite į apačią kairėje. Tamsioje juostoje paspauskite **Anuliuoti** (1) – laiškas vėl atsidarys ir galėsite jį taisyti.
     image:
       src: media/shared/email/undo-computer.svg
-      alt: 'Kompiuterio ekranas su laiškų sąrašu. 1 – apačioje kairėje, tamsiame langelyje, apibrėžtas pirmasis mėlynas žodis.'
+      alt: 'Kompiuterio ekranas su laiškų sąrašu. 1 – apačioje kairėje, tamsioje juostoje, apibrėžtas pirmasis mėlynas žodis.'
       marked: [Anuliuoti]
-    tip: Langelis jau dingo? Laiškas išsiųstas. Parašykite antrą, trumpą laišką su pataisymu.
+    tip: Juosta jau dingo? Laiškas išsiųstas. Parašykite antrą, trumpą laišką su pataisymu.
   - title: Pailginkite laiką
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Viršuje dešinėje paspauskite krumpliaratį, tada „Visų nustatymų peržiūra“. Prie „Anuliuoti siuntimą“ pasirinkite 30 (1). Apačioje paspauskite **Išsaugoti pakeitimus** (2).
+    text: Viršuje dešinėje paspauskite krumpliaratį, tada „Visų nustatymų peržiūra“. Eilutėje „Anuliuoti siuntimą“ pasirinkite 30 (1). Apačioje paspauskite **Išsaugoti pakeitimus** (2).
     image:
       src: media/shared/email/undo-settings.svg
       alt: 'Kompiuterio ekranas su nustatymais. 1 – apibrėžtas laukelis su skaičiumi 30. 2 – apačioje apibrėžtas mėlynas mygtukas.'

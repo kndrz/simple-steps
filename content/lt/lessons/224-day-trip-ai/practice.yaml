@@ -13,13 +13,13 @@ check:
         why: Idėjų DI turi daug. Naują vietą taip pat patikrinkite žemėlapyje.
       - text: Dar kartą klausiu DI, ar muziejus tikrai dirba.
         why: DI gali suklysti ir antrą kartą, net jei kalba užtikrintai. Remkitės muziejaus svetaine.
-  - question: DI plane – pietūs „Kavinėje prie malūno“. Žemėlapis tame mieste tokios neranda. Ką darote?
+  - question: DI plane – pietūs kavinėje „Prie malūno“. Žemėlapis tame mieste tokios neranda. Ką darote?
     answers:
       - text: Žemėlapyje susirandu kitą kavinę tame mieste.
         right: true
         why: Kavinę žemėlapyje galėsite iškart patikrinti – ir darbo laiką, ir kelią.
       - text: Važiuoju ir kavinės paieškau vietoje.
-        why: DI gali parašyti vietą, kurios nėra. Galite likti be pietų.
+        why: DI gali pasiūlyti vietą, kurios nėra. Galite likti be pietų.
       - text: Visą planą ištrinu, nes DI meluoja.
         why: Viena klaida nesugadina visko. Pakeiskite tą vietą, kitas patikrinkite.
   - question: DI rašo, kad nuo ežero iki dvaro – 15 minučių automobiliu. Žemėlapis rodo 50 minučių. Ką darote?

@@ -71,6 +71,6 @@ steps:
     image:
       src: media/shared/airplane/airplane-check.svg
       alt: 'Padidintas telefono ekrano viršus. 1 – apibrėžti ryšio stulpeliai ir „Wi-Fi“ ženklas, lėktuvo nėra. Šalia – žalia varnelė.'
-    tip: Matote lėktuvą, perbrauktą varpelį ar mėnulį, nors jų nereikia? Perbraukite žemyn nuo ekrano viršaus („iPhone“ – nuo dešiniojo kampo) ir paspauskite šviečiantį mygtuką su tuo pačiu ženklu.
+    tip: Matote lėktuvą, perbrauktą varpelį ar mėnulį, nors jų nereikia? Perbraukite žemyn nuo ekrano viršaus („iPhone“ – nuo viršutinio dešiniojo kampo) ir paspauskite šviečiantį mygtuką su tuo pačiu ženklu.
 ---
-Kaip įjungti ir išjungti lėktuvo režimą, rodo pamoka [„Įjunkite ir išjunkite lėktuvo režimą“](lesson:124-airplane-mode). Kaip nutildyti telefoną ir grąžinti garsą – pamoka [„Nutildykite telefoną“](lesson:50-silent-mode).
+Kaip įjungti ir išjungti lėktuvo režimą, rodo pamoka [„Įjunkite ir išjunkite lėktuvo režimą“](lesson:124-airplane-mode). Kaip nutildyti telefoną ir grąžinti garsą, rodo pamoka [„Nutildykite telefoną“](lesson:50-silent-mode).

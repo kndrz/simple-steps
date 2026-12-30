@@ -41,14 +41,14 @@ uses: [take-photo, ask-ai]
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 short:
   - Nufotografuokite iš arti klaidos kodą ekranėlyje arba lipduką su modeliu ir numeriais.
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** ir pasirinkite nuotrauką.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Ten paspauskite **+**, **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**) ir pasirinkite nuotrauką.
   - 'Paklauskite: „Kas tai ir ką tai reiškia? Ką galiu patikrinti be meistro?“ Prirašykite gamintojo pavadinimą.'
   - Prieš užsakydami detalę, jos numerį palyginkite su numeriu ant senosios.
   - Dujų ir elektros patys netaisykite. Kvieskite meistrą.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/parts-counter.svg
-  alt: Žmogus padėjo ant prekystalio nudilusį krumpliaratį ir klausia, kas tai. Pagalbininkas prie detalių lentynų rodo dvi panašias detales. Viena pažymėta žalia varnele, kita – raudonu kryžiuku.
+  alt: Žmogus padėjo ant prekystalio nudilusį krumpliaratį ir klausia, kas tai. Pagalbininkas prie detalių lentynų rodo dvi panašias detales. Viena pažymėta žalia varnele, kita – raudonu kryželiu.
   lines:
     - Tai tarsi nunešti detalę į parduotuvę ir padėti ant prekystalio.
     - Pardavėjas matė tūkstančius detalių, todėl dažniausiai iškart pasako, kas tai.
@@ -87,7 +87,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
+    tip: „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukos** paspauskite **Kamera**.
   - title: Paklauskite apie savo prietaisą ar detalę
     kind: do
     only: [iphone]
@@ -100,6 +100,6 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** paspauskite **Fotografuoti**.
+    tip: „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dar nenufotografavote? Vietoj eilutės **Nuotraukų biblioteka** paspauskite **Fotografuoti**.
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.

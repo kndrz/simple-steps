@@ -21,18 +21,18 @@ unverified: "„iPhone“ programėlės mygtukų (Išmatuoti atstumą, Pridėti 
 order: 636
 group: life
 reviewed: 2026-12-28
-title: Kiek tai toli? Išmatuokite atstumą žemėlapyje
+title: Ar toli? Išmatuokite atstumą žemėlapyje
 summary: Kiek kilometrų aplink ežerą, kiek metrų tvoros reikės? „Google Žemėlapiai“ išmatuos atstumą tarp kelių vietų – be ruletės ir be spėliojimo.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [measure-distance]
-skills: {measure-distance: Išmatuoti atstumą „Google Žemėlapiuose“}
+skills: {measure-distance: Išmatuoti atstumą „Google“ žemėlapiuose}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone palaikykite pirštą ant tuščios vietos žemėlapyje ir paspauskite **Išmatuoti atstumą**.
   - Pastumkite žemėlapį iki kito taško ir paspauskite **Pridėti tašką**.
-  - Kompiuteryje dešiniuoju pelės mygtuku spustelėkite pradžią, pasirinkite **Išmatuoti atstumą** ir spustelėkite kitus taškus.
+  - Kompiuteryje dešiniuoju pelės mygtuku spustelėkite pradžios tašką, pasirinkite **Išmatuoti atstumą** ir spustelėkite kitus taškus.
   - Visas atstumas parašytas apačioje.
 steps:
   - title: Spėti ar išmatuoti?
@@ -49,12 +49,12 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite „Google Žemėlapius“. Palaikykite pirštą ant tuščios vietos (1), kol atsiras raudonas smeigtukas. Kortelėje apačioje paspauskite **Išmatuoti atstumą** (2).
+    text: Atidarykite programėlę „Google Žemėlapiai“. Palaikykite pirštą ant tuščios vietos (1), kol atsiras raudonas smeigtukas. Kortelėje apačioje paspauskite **Išmatuoti atstumą** (2).
     image:
       src: media/shared/measure/phone-start.svg
       alt: 'Du telefonai su žemėlapiu. 1 – apibrėžtas raudonas smeigtukas. 2 – apačioje atsiradusioje kortelėje apibrėžta eilutė su liniuote.'
       marked: [Išmatuoti atstumą]
-    tip: Programėlės nėra? „iPhone“ telefone įdiekite „Google Žemėlapius“ iš „App Store“.
+    tip: Programėlės nėra? „iPhone“ telefone įdiekite ją iš „App Store“.
   - title: Pridėkite kitą tašką
     kind: do
     only: [android, iphone]
@@ -71,7 +71,7 @@ steps:
     open: {url: https://www.google.com/maps, name: Google Žemėlapiai}
     text: |
       „Google Žemėlapiai“ atsidarys naujame skirtuke.
-    there: Ten dešiniuoju pelės mygtuku spustelėkite pradžią (1). Pasirinkite **Išmatuoti atstumą** (2).
+    there: Ten dešiniuoju pelės mygtuku spustelėkite pradžios tašką (1). Pasirinkite **Išmatuoti atstumą** (2).
     image:
       src: media/shared/measure/computer-start.svg
       alt: 'Naršyklės langas su žemėlapiu. 1 – apibrėžtas taškas ant žemėlapio. 2 – šalia atsidariusiame meniu apibrėžta apatinė eilutė.'
@@ -86,4 +86,4 @@ steps:
       alt: 'Naršyklės langas su žemėlapiu. Linija jungia tris taškus, 1 – apibrėžtas paskutinis. 2 – apačioje, kortelėje, apibrėžtas atstumas.'
     tip: Taškas ne ten? Spustelėkite jį – jis dings. Baigę kortelėje apačioje spustelėkite **Uždaryti**.
 ---
-Matuojama tiesiomis linijomis. Kiek užtruks kelionė keliais ar takais, parodys pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
+Matuojama tiesiomis linijomis. Kaip sužinoti, kiek užtruks kelionė keliais ar takais, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).

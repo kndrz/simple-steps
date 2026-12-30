@@ -18,7 +18,7 @@
 id: 340-one-handed-keyboard
 status: published
 unverified: "the keyboard menus not seen on a real phone in Lithuanian; the Gboard comma menu is drawn from articles in English"
-translatedFrom: {lang: lt, source: "7169aa7c5f69", practice: "b4c92e3932ce"}
+translatedFrom: {lang: lt, source: "bb80747ac3d6", practice: "6e37c3cd25b1"}
 order: 609
 group: device
 reviewed: 2026-12-28

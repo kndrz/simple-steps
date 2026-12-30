@@ -16,7 +16,7 @@ unverified: "The Lithuanian YouTube Help is partly machine-translated, and nobod
 order: 631
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ca48e5f78fd8", practice: "ad81422ccf89"}
+translatedFrom: {lang: lt, source: "168da45eb836", practice: "b993cda9f21a"}
 title: A video you'll need later? Save it to Watch later
 summary: Found a video, but no time to watch it now? Save it in the YouTube app, and in the evening you'll find it in seconds.
 minutes: 3

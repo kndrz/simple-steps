@@ -3,12 +3,12 @@
 check:
   - question: Su moterimi iš pažinčių programėlės susirašinėjate du mėnesius. Ji prašo 300 € bilietui, kad atvyktų pas jus. Ką darote?
     answers:
-      - text: Bilietą nupirksiu aš, kai susitarsime per vaizdo skambutį.
-        why: Ir taip pinigai gali dingti. Pinigų ir bilietų nesiųskite nematytam žmogui.
+      - text: Bilietą nuperku aš, kai susitariame per vaizdo skambutį.
+        why: Ir taip pinigai gali dingti. Nematytam žmogui nesiųskite nei pinigų, nei bilietų.
       - text: Pinigų nesiunčiu ir viską papasakoju artimam žmogui.
         right: true
         why: Kai pinigų prašo nematytas žmogus, tai sukčių ženklas.
-      - text: Pervedu – per du mėnesius jau susipažinome.
+      - text: Pervedu pinigus – per du mėnesius jau susipažinome.
         why: Sukčiai tam ir rašo mėnesiais, kad jais pasitikėtumėte.
   - question: Naujas draugas sako, kad jo kamera neveikia, todėl vaizdo skambučio nebus. Ką tai rodo?
     answers:

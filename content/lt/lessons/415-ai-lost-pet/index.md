@@ -24,7 +24,7 @@ order: 684
 group: life
 reviewed: 2026-12-28
 title: Dingo šuo ar katė? DI greitai parašys skelbimą
-summary: Parašykite DI, kur ir kada dingo augintinis ir kaip jis atrodo. DI sudės aiškų skelbimą. Vieną ženklą pasilikite sau – pagal jį atpažinsite tikrąjį radėją.
+summary: Parašykite DI, kur ir kada dingo augintinis ir kaip jis atrodo. DI parašys aiškų skelbimą. Vieną žymę pasilikite sau – pagal ją atpažinsite tikrąjį radėją.
 minutes: 3
 recipe: how-to
 level: confident
@@ -36,7 +36,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Parašyk trumpą skelbimą apie dingusį augintinį.“ Pridėkite, kur ir kada jis dingo ir kaip atrodo.'
-  - Vieno ženklo nerašykite – pagal jį atpažinsite tikrąjį radėją.
+  - Vienos augintinio žymės nerašykite – pagal ją atpažinsite tikrąjį radėją.
   - „Radėjas“ prašo pinigų iš anksto ar kodo iš SMS? Tai sukčius.
 open: https://chatgpt.com
 steps:
@@ -58,7 +58,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą šunį. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą šunį. Pažiūrėkite, ką gausite.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Parašyk trumpą skelbimą apie dingusį šunį. Vardas Reksas, rudas, vidutinio dydžio, su raudonu antkakliu. Dingo šeštadienio vakarą prie ežero. Jis bijo nepažįstamų, todėl jo nevaikykite. Skambinti [telefono numeris].'
     image:
@@ -71,7 +71,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą šunį. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą šunį. Pažiūrėkite, ką gausite.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Parašyk trumpą skelbimą apie dingusį šunį. Vardas Reksas, rudas, vidutinio dydžio, su raudonu antkakliu. Dingo šeštadienio vakarą prie ežero. Jis bijo nepažįstamų, todėl jo nevaikykite. Skambinti [telefono numeris].'
     image:
@@ -83,7 +83,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal jį atpažinsite tikrąjį radėją.
+      Vienos žymės, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal ją atpažinsite tikrąjį radėją.
     there: Ten įklijuokite prašymą, po juo parašykite, kas ir kur dingo, ir paspauskite rodyklę.
     prompt: 'Parašyk trumpą skelbimą apie dingusį augintinį. Kas, kur ir kada dingo, kaip atrodo:'
     image:
@@ -95,7 +95,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Vieno ženklo, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal jį atpažinsite tikrąjį radėją.
+      Vienos žymės, pavyzdžiui, dėmės ar randelio, nerašykite. Pagal ją atpažinsite tikrąjį radėją.
     there: Ten įklijuokite prašymą, po juo parašykite, kas ir kur dingo, ir paspauskite Enter.
     prompt: 'Parašyk trumpą skelbimą apie dingusį augintinį. Kas, kur ir kada dingo, kaip atrodo:'
     image:
@@ -104,7 +104,7 @@ steps:
     tip: Namų adreso nereikia – užteks telefono numerio. Po atsakymu paspauskite du lapelius ir įklijuokite skelbimą ten, kur jį skelbsite.
   - title: Atsiliepė „radėjas“?
     kind: read
-    text: Paprašykite naujos nuotraukos ir paklauskite apie ženklą, kurio nerašėte. Kuris „radėjas“ tikras?
+    text: Paprašykite naujos nuotraukos ir paklauskite apie žymę, kurios nerašėte. Kuris „radėjas“ tikras?
     compare:
       - text: Prašo pinigų „veterinarui“ – tik tada grąžins šunį
         why: Sukčiaus ženklas. Iš anksto nemokėkite.
@@ -112,7 +112,7 @@ steps:
       - text: Prašo pasakyti kodą iš SMS, „kad įsitikintų, jog šuo jūsų“
         why: Šitaip vagiamos paskyros. Kodo niekam nesakykite.
         good: false
-      - text: Atsiunčia naują nuotrauką ir žino ženklą, kurio nerašėte
+      - text: Atsiunčia naują nuotrauką ir žino žymę, kurios nerašėte
         why: Panašu į tikrą radėją. Susitikite viešoje vietoje.
         good: true
 ---

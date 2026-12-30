@@ -12,7 +12,7 @@ status: published
 order: 572
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "59f8b4c9afc2", practice: "2c20f6e37605"}
+translatedFrom: {lang: lt, source: "0890c7352dbf", practice: "3c0e7ce0d324"}
 title: Won a prize? If it asks for your card, it's a scam
 summary: A page with a well-known shop's name gives away vouchers for a share and a form? A real giveaway never asks for card details or a fee.
 minutes: 3

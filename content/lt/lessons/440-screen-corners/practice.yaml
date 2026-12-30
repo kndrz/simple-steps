@@ -15,7 +15,7 @@ check:
         why: Kampas nieko netrina – tik paslepia langus.
   - question: Kuriais klavišais dar galima grąžinti pasislėpusius „Windows“ langus?
     answers:
-      - text: „Windows“ klavišą ir D.
+      - text: „Windows“ klavišu ir D.
         right: true
         why: Vieną kartą paspaudus langai pasislepia, antrą kartą grįžta.
       - text: Ctrl ir P, kaip spausdinant.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: To kampo meniu pasirenku brūkšnį.
         right: true
-        why: Tai daroma „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Kampas nieko nebeatidarys.
+        why: Tai daroma nustatymuose „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Kampas nieko nebeatidarys.
       - text: Ištrinu programą „Notes“ iš kompiuterio.
         why: Užrašai praverčia – užtenka išjungti kampą.
       - text: Laikau pelės žymeklį ekrano viduryje.

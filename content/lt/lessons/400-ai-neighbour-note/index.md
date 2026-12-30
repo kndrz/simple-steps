@@ -40,7 +40,7 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, 9–18 val. Triukšmingiausia bus antradienį.'
+        - me: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, nuo 9 iki 18 valandos. Triukšmingiausia bus antradienį.'
         - ai: |
             **Mieli kaimynai,**
 
@@ -52,9 +52,9 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys raštelį mūsų sugalvotam remontui. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys raštelį mūsų sugalvotam remontui. Pažiūrėkite, ką gausite.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
-    prompt: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, 9–18 val. Triukšmingiausia bus antradienį.'
+    prompt: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, nuo 9 iki 18 valandos. Triukšmingiausia bus antradienį.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -65,9 +65,9 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys raštelį mūsų sugalvotam remontui. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys raštelį mūsų sugalvotam remontui. Pažiūrėkite, ką gausite.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, 9–18 val. Triukšmingiausia bus antradienį.'
+    prompt: 'Parašyk trumpą mandagų raštelį kaimynams. Bute keisime grindis. Darbai vyks kitą savaitę, nuo pirmadienio iki penktadienio, nuo 9 iki 18 valandos. Triukšmingiausia bus antradienį.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -117,4 +117,4 @@ steps:
 ---
 Raštelį pakabinkite kelias dienas prieš darbus, kad kaimynai spėtų pasiruošti.
 
-Taip pat DI padės pakviesti kaimynus į namo susirinkimą ar paprašyti nestatyti automobilio prie vartų. Kada DI galima tikėti, rodo pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+DI padės ir pakviesti kaimynus į namo susirinkimą ar paprašyti nestatyti automobilio prie vartų. Kada DI galima tikėti, rodo pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).

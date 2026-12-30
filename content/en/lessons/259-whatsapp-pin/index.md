@@ -26,7 +26,7 @@ status: published
 order: 528
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "8c241513b9d5", practice: "656d1db894f0"}
+translatedFrom: {lang: lt, source: "366e700f5a22", practice: "cbfb8854e4f1"}
 unverified: "The steps come from WhatsApp's English help pages; nobody has checked the in-app words on a real phone"
 title: Lock WhatsApp with a PIN so nobody can take it over
 summary: “I sent you a code by mistake, pass it on” – that's how scammers take over WhatsApp. With a PIN, they can't.

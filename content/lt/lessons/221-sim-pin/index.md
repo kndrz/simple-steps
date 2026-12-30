@@ -34,7 +34,7 @@ order: 490
 group: device
 reviewed: 2026-12-26
 title: Telefonas prašo SIM PIN arba PUK kodo
-summary: Po paleidimo iš naujo telefonas gali paprašyti kodo, kurio neatsimenate. Nespėliokite – sužinokite, kur jis užrašytas.
+summary: Paleistas iš naujo telefonas gali paprašyti kodo, kurio neatsimenate. Nespėliokite – sužinokite, kur jis užrašytas.
 minutes: 4
 recipe: stay-safe
 level: everyday
@@ -44,9 +44,9 @@ platforms: [android, iphone]
 sensitive: true
 short:
   - Telefonas jau užrakintas? Skaitykite šią pamoką kitame įrenginyje.
-  - SIM PIN nėra ekrano kodas. Telefonas jo prašo tik įjungtas ar paleistas iš naujo.
-  - Nespėliokite. Po trijų klaidų paprastai reikia PUK kodo, o spėliojant ir jį kortelę galima prarasti visam laikui.
-  - Abu kodai būna ant plastikinės kortelės, iš kurios išimta SIM. Jos neturite? Kodus rasite operatoriaus savitarnoje arba paskambinę jam.
+  - SIM PIN nėra ekrano kodas. Telefonas jo prašo tik tada, kai jį įjungiate ar paleidžiate iš naujo.
+  - Nespėliokite. Po trijų klaidų paprastai reikia PUK kodo, o spėliodami ir jį, kortelę galite prarasti visam laikui.
+  - Abu kodai būna ant plastikinės kortelės, iš kurios išimta SIM. Jos neturite? Kodus rasite operatoriaus savitarnoje arba sužinosite jam paskambinę.
   - Raskite tą kortelę šiandien ir laikykite namuose. Skambinančiam nepažįstamajam kodų nesakykite.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -54,7 +54,7 @@ country:
 steps:
   - title: Kurio kodo prašo telefonas?
     kind: spot
-    text: Po paleidimo iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį. Jį atpažinsite iš žodžio „SIM“. Ekrano kodą (2) naudojate kasdien. Vienas kito jie nepakeičia.
+    text: Paleistas iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį. Jį atpažinsite iš žodžio „SIM“. Ekrano kodą (2) naudojate kasdien. Vienas kito jie nepakeičia.
     image:
       src: media/shared/sim/which-code.svg
       alt: 'Du telefonai. 1 – pirmojo viršuje apibrėžtas SIM kortelės ženklas su spyna, po juo vieta keturiems skaitmenims. 2 – antrojo viršuje vien spyna, apibrėžta vieta ekrano kodui.'
@@ -85,7 +85,7 @@ steps:
   - title: Užsirašykite ir laikykite namuose
     kind: do
     away: none
-    text: Užsirašykite SIM PIN ir PUK (1). Lapelį ir plastikinę kortelę laikykite namuose (2), ne prie telefono. Skambina nepažįstamas ir prašo šių kodų? Nesakykite – padėkite ragelį.
+    text: Užsirašykite SIM PIN ir PUK (1). Lapelį ir plastikinę kortelę laikykite namuose (2), ne prie telefono. Skambina nepažįstamas žmogus ir prašo šių kodų? Nesakykite – padėkite ragelį.
     image:
       src: media/shared/sim/at-home.svg
       alt: '1 – ant lapelio su SIM kortelės ženklu apibrėžti du kodai. Rodyklė į namą: 2 – apibrėžta spintelė, į kurios stalčių įdėtas lapelis.'

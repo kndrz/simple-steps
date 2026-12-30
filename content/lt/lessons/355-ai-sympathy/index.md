@@ -25,7 +25,7 @@ level: confident
 ai-stage: create
 teaches: [ai-sympathy]
 uses: [copy-paste, ask-ai]
-skills: {ai-sympathy: Su DI parašyti užuojautos žinutę}
+skills: {ai-sympathy: Parašyti užuojautos žinutę padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 replaces: [412-ai-condolence]
 short:
@@ -43,14 +43,14 @@ steps:
         why: Paprasta, su tikru prisiminimu ir aiškiu pasiūlymu padėti.
         good: true
       - text: Laikas užgydys žaizdas. Žinau, ką jauti. Būk stipri.
-        why: Tokie žodžiai skuba paguosti, bet liūdinčiam žmogui dažnai skamba tuščiai.
+        why: Tokiais žodžiais skubama paguosti, bet gedinčiam žmogui jie dažnai skamba tuščiai.
         good: false
   - title: Išbandykite mūsų pavyzdį
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, ką parašys.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Parašyk, kad šią savaitę perimsiu jos darbus.'
     image:
@@ -63,14 +63,14 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys užuojautą mūsų sugalvotai kolegei. Pažiūrėkite, ką parašys.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Padėk parašyti trumpą užuojautos žinutę kolegei. Mirė jos tėtis. Jis buvo bitininkas ir kartą atvežė visam skyriui savo medaus. Rašyk paprastai, 3–4 sakiniais, be „laikas gydo“ ir be „žinau, ką jauti“. Parašyk, kad šią savaitę perimsiu jos darbus.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
     tip: Nieko neatsirado? Pirmiausia paspauskite **1. Kopijuoti**, tada vėl spustelėkite laukelį ir įklijuokite. Prašoma prisijungti? Užteks nemokamos paskyros.
-  - title: Paprašykite paprasčiau
+  - title: Paprašykite rašyti paprasčiau
     kind: do
     only: [android, iphone]
     text: |
@@ -79,7 +79,7 @@ steps:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas prašymas, 2 – apvalus mygtukas su rodykle.'
     tip: 'DI įrašė smulkmenų, kurių nebuvo? Parašykite: „Išbrauk tai, ko neminėjau.“'
-  - title: Paprašykite paprasčiau
+  - title: Paprašykite rašyti paprasčiau
     kind: do
     only: [windows, mac, chromebook]
     text: |
@@ -115,6 +115,6 @@ steps:
 ---
 Trumpa žinutė geriau už tylą. Artimam žmogui galite ir paskambinti – užteks pasakyti, kad jums labai gaila ir kad esate šalia.
 
-DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Kodėl DI prisigalvoja, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+DI nežino, koks buvo tas žmogus, ir kartais prisigalvoja smulkmenų. Siųskite tik tai, kas tikra. Kodėl DI prisigalvoja, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
 
-Taip pat su DI galite parašyti sveikinimą ar padėką.
+Lygiai taip DI padės parašyti sveikinimą ar padėką.

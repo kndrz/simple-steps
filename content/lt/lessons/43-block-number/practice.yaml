@@ -26,6 +26,6 @@ check:
         why: Žinutė neateina. Bet jis negalės jums prisiskambinti.
       - text: Ne, bet jis nebeprisiskambins.
         right: true
-        why: Suklydote? Numerį atblokuosite toje pačioje vietoje, kur užblokavote.
+        why: Jam apie tai niekas nepraneša. Suklydote? Numerį atblokuosite ten pat, kur užblokavote.
       - text: Jo telefonas nustos veikti.
         why: Jo telefonas veikia. Tik jūsų telefonas nepriima jo skambučių.

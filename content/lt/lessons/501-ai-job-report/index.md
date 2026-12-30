@@ -23,7 +23,7 @@ skills: {ai-job-report: Parašyti klientui ataskaitą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Iš mano užrašų parašyk trumpą ataskaitą klientui.“ Po prašymu – ką padarėte ir ką klientui stebėti.'
+  - 'Parašykite: „Iš mano užrašų parašyk trumpą ataskaitą klientui.“ Po prašymu parašykite, ką padarėte ir ką klientui stebėti.'
   - Palyginkite su užrašais. Ko nedarėte – ištrinkite.
   - Kliento vardą ir adresą įrašykite patys – DI jų nereikia.
 open: https://chatgpt.com
@@ -111,6 +111,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Ataskaitą nukopijuokite ir įklijuokite į laišką klientui.
 ---
-Kainos pasiūlymą prieš darbą DI taip pat parašys iš užrašų – tai rodo pamoka [„Kainos pasiūlymas iš jūsų užrašų“](lesson:09-quote-invoice).
+Kainos pasiūlymą prieš darbą DI taip pat parašys iš užrašų. Kaip to paprašyti, rodo pamoka [„Kainos pasiūlymas iš jūsų užrašų“](lesson:09-quote-invoice).
 
 Klientas vis dar nesumokėjo? Mandagų priminimą parašyti padės pamoka [„Klientas nesumokėjo? DI parašys mandagų priminimą“](lesson:270-payment-reminder).

@@ -1,16 +1,16 @@
 # „Pasitikrinkite“ 328 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Istorijoje ieškojote žodžio „blynai“, bet nieko neradote, nors puslapį tikrai matėte. Ką darote?
+  - question: Istorijoje ieškojote pagal žodį „blynai“, bet nieko neradote, nors puslapį tikrai matėte. Ką darote?
     image:
       src: media/shared/findhistory/none.svg
       alt: 'Naršyklės istorija telefone. Viršuje įrašytas žodis, o po juo – tuščia, tik didelis pilkas didinamasis stiklas.'
     answers:
-      - text: Ieškau kitu žodžiu, pavyzdžiui, „receptas“.
+      - text: Ieškau pagal kitą žodį, pavyzdžiui, „receptas“.
         right: true
-        why: Istorija ieško puslapių pavadinimuose ir adresuose. Gal ten buvo kitas žodis.
+        why: Istorijoje ieškoma puslapių pavadinimuose ir adresuose. Gal ten buvo kitas žodis.
       - text: Nusprendžiu, kad puslapis dingo.
-        why: Per anksti. Pabandykite kitą žodį arba slinkite iki tos dienos.
+        why: Per anksti. Pabandykite ieškoti pagal kitą žodį arba slinkite iki tos dienos.
       - text: Paleidžiu telefoną iš naujo.
         why: Nepadės – istorija liks ta pati.
   - question: Puslapį žiūrėjote inkognito lange. Ar rasite jį istorijoje?

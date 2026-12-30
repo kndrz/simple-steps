@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kodėl verta registruotis internetu
     kind: read
-    text: Kai kurios oro bendrovės už registraciją oro uoste ima nemažą mokestį. Internetu ji nemokama. Registracija prasideda likus kelioms dienoms ar valandoms iki skrydžio – kada, rašoma bendrovės laiške ar svetainėje.
+    text: Kai kurios oro bendrovės už registraciją oro uoste ima nemažą mokestį. Internetu ji nemokama. Registracija prasideda likus kelioms dienoms ar valandoms iki skrydžio. Kada tiksliai, rašoma bendrovės laiške ar svetainėje.
     image:
       src: media/shared/checkin/why.svg
       alt: 'Kairėje – oro uosto registracijos stalas su monetų stulpeliu, pažymėtas raudonu kryželiu. Dešinėje – telefonas su įlaipinimo kortele ir žalia varnele.'
@@ -73,6 +73,6 @@ steps:
       alt: 'Telefonas su įlaipinimo kortele. 1 – apibrėžtas atsisiuntimo mygtukas. 2 – apibrėžtas kvadratinis kodas.'
     tip: Kodą parodysite prie saugumo patikros ir prie įlaipinimo vartų. Pasiruoškite ir asmens dokumentą.
 ---
-Bilietą ar kortelę išsaugoti PDF failu padės pamoka [„Išsaugokite bilietą ar puslapį PDF failu“](lesson:214-save-as-pdf).
+Kaip bilietą ar kortelę išsaugoti PDF failu, rodo pamoka [„Išsaugokite bilietą ar puslapį PDF failu“](lesson:214-save-as-pdf).
 
-Lėktuve įjunkite lėktuvo režimą – kaip, rodo pamoka [„Įjunkite ir išjunkite lėktuvo režimą“](lesson:124-airplane-mode).
+Lėktuve įjunkite lėktuvo režimą. Kaip tai padaryti, rodo pamoka [„Įjunkite ir išjunkite lėktuvo režimą“](lesson:124-airplane-mode).

@@ -8,17 +8,17 @@ check:
         why: Taip greičiausiai rasite įrenginį, kol jis dar šalia.
       - text: Išjungiu įspėjimus.
         why: Įspėjimai – jūsų apsauga. Be jų nesužinosite, kad kas nors jus seka.
-      - text: Palauksiu, ar įspėjimas pasikartos.
+      - text: Palaukiu, ar įspėjimas pasikartos.
         why: Geriau patikrinkite iš karto, kol įrenginys dar šalia.
   - question: Savaitgaliui pasiskolinote brolio automobilį. Telefonas įspėja apie sekimo įrenginį. Ką darote?
     answers:
       - text: Paklausiu brolio, ar įrenginys jo.
         right: true
-        why: Įspėjimas ateina ir važiuojant su svetimu daiktu. Gal įrenginys tiesiog jo.
+        why: Įspėjimas ateina ir tada, kai keliaujate su svetimu daiktu. Gal įrenginys tiesiog jo.
       - text: Nieko – automobilis juk ne mano.
         why: Bet sekti gali ir jus. Paklausti užtenka vieno skambučio.
       - text: Iškart važiuoju į policiją.
-        why: Pirma paklauskite brolio. Jei įrenginys ne jo ir jaučiatės nesaugiai – tada policija.
+        why: Pirma paklauskite brolio. Jei įrenginys ne jo ir jaučiatės nesaugiai, tada kreipkitės į policiją.
   - question: Striukės kišenėje radote mažą apvalų įrenginį. Jis ne jūsų, ir jaučiatės nesaugiai. Ką darote?
     image:
       src: media/shared/tracker/found.svg

@@ -22,7 +22,7 @@ check:
     answers:
       - text: Save the document as soon as you start writing.
         right: true
-        why: Then save it again now and then.
+        why: What is saved stays. Then save the document again now and then.
       - text: Write only short documents, a page at most.
         why: A short one can close too.
       - text: Never turn the computer off at all.

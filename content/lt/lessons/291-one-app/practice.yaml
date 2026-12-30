@@ -10,20 +10,20 @@ check:
         why: Netyčia paspausti lengva. Prisegta programėlė saugo patikimiau.
       - text: Atiduodu telefoną ir išeinu į kitą kambarį.
         why: Be prisegimo vaikas pateks ir į žinutes, ir į nuotraukas.
-  - question: Vaikas baigė žiūrėti filmukus „Android“ telefone. Kaip padaryti, kad telefonas vėl veiktų kaip visada?
+  - question: Vaikas baigė žiūrėti filmukus „Android“ telefone. Ką darote, kad telefonas vėl veiktų kaip visada?
     answers:
       - text: Perbraukiu aukštyn ir įrašau PIN kodą.
         right: true
-        why: Perbraukite ir palaikykite – atsiras užrakinimo ekranas. Įrašius PIN kodą, telefonas vėl veiks kaip visada.
+        why: Perbraukite ir palaikykite pirštą – atsiras užrakinimo ekranas. Įrašius PIN kodą, telefonas vėl veiks kaip visada.
       - text: Išjungiu telefoną ir vėl įjungiu.
         why: Nereikia. Užtenka perbraukti aukštyn ir įrašyti PIN kodą.
       - text: Paprašau vaiko paspausti „Atgal“.
         why: Prisegta programėlė vaiko neišleis. Atsegti galite tik jūs.
-  - question: „iPhone“ telefone įjungėte ribotąją prieigą. Kaip ją pradėti, kai programėlė jau atidaryta?
+  - question: „iPhone“ telefone įjungėte ribotąją prieigą. Kaip ją pradedate, kai programėlė jau atidaryta?
     answers:
       - text: Tris kartus paspaudžiu šoninį mygtuką, tada „Pradėti“.
         right: true
-        why: Taip pradedama ribotoji prieiga. Baigsite lygiai taip – trimis spustelėjimais ir kodu.
+        why: Taip pradedama ribotoji prieiga. Baigsite lygiai taip – tris kartus spustelėję mygtuką ir įrašę kodą.
       - text: Laikau nuspaustą šoninį mygtuką, kol telefonas išsijungs.
         why: Taip telefonas tik išsijungs. Reikia trijų greitų spustelėjimų.
       - text: Programėlę uždarau ir atidarau iš naujo.

@@ -72,7 +72,7 @@ steps:
     tip: Telefone kodą skaitykite pranešime, žinutės neatidarę. Numeris jau įrašytas? Patikrinkite, ar jis tikrai jūsų dabartinis.
   - title: Pridėkite el. pašto adresą
     kind: do
-    text: Grįžkite ir paspauskite **Atkūrimo el. pašto adresas** (1). Įrašykite kitą savo adresą (2) ir paspauskite mėlyną mygtuką.
+    text: Grįžkite į saugos puslapį ir paspauskite **Atkūrimo el. pašto adresas** (1). Įrašykite kitą savo adresą (2) ir paspauskite mėlyną mygtuką.
     image:
       src: media/shared/recovery/email.svg
       alt: 'Du puslapiai. 1 – sąraše apibrėžta eilutė su voko ženklu. 2 – kitame puslapyje apibrėžtas el. pašto laukelis.'

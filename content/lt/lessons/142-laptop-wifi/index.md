@@ -34,7 +34,7 @@ steps:
   - title: Raskite tinklą ir slaptažodį
     kind: read
     text: |
-      Namuose ieškokite modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas „SSID“ ar „WLAN“, slaptažodis (2) – „Password“ ar „Key“. Viešbutyje paklauskite darbuotojų. Kompiuteris be interneto? Pamoką skaitykite telefone.
+      Namuose ieškokite modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas žodžiu „SSID“ ar „WLAN“, slaptažodis (2) – „Password“ ar „Key“. Viešbutyje paklauskite darbuotojų. Kompiuteris be interneto? Pamoką skaitykite telefone.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'

@@ -8,9 +8,9 @@ check:
         why: Suprasite be garso ir niekam netrukdysite.
       - text: Paleidžiu garsiai – kelionė trumpa.
         why: Trukdys kitiems. Įjunkite subtitrus.
-      - text: Atidedu, kol grįšiu namo – ten tylu.
+      - text: Atidedu, kol grįšiu namo, – ten tylu.
         why: Nebūtina. Subtitrai tinka ir dabar.
-  - question: Vaizdo įrašas japoniškai, subtitrai irgi japoniški. Kaip juos perskaityti?
+  - question: Vaizdo įrašas japoniškai, subtitrai irgi japoniški. Ką darote?
     answers:
       - text: Įjungiu automatinį vertimą.
         right: true

@@ -58,7 +58,7 @@ explain:
 steps:
   - title: 'Pažiūrėkite: sveikinimas sesei'
     kind: read
-    text: Aldona paprašė „ChatGPT“ sveikinimo sesei. Ji parašė, kam, kokia proga ir ką sesuo mėgsta. Prieš siųsdama pabaigoje pridės „Iki šeštadienio!“ ir savo vardą.
+    text: Aldona pokalbyje su „ChatGPT“ paprašė sveikinimo sesei. Ji parašė, kam jis skirtas, kokia proga ir ką sesuo mėgsta. Prieš siųsdama pabaigoje pridės „Iki šeštadienio!“ ir savo vardą.
     example:
       app: ChatGPT
       turns:
@@ -108,7 +108,7 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu spauskite du lapelius. Tada atidarykite el. laišką ar pokalbį su tuo žmogumi, pavyzdžiui, „Messenger“. Įklijuokite žinutę, pridėkite savo vardą ir išsiųskite.
+      Po atsakymu spauskite du lapelius. Tada atidarykite el. laišką ar pokalbį su tuo žmogumi, pavyzdžiui, programėlėje „Messenger“. Įklijuokite žinutę, pridėkite savo vardą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'

@@ -108,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
-    tip: Po atsakymu paspauskite du lapelius – planas nukopijuotas. Įklijuokite jį į dokumentą ar laišką šeimai.
+    tip: Po atsakymu paspauskite du lapelius – planas bus nukopijuotas. Įklijuokite jį į dokumentą ar laišką šeimai.
 ---
 DI nežino jūsų kainų, terminų ir to, kas jums padės. Planą perskaitykite ir pataisykite pagal save.
 

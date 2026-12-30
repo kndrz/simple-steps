@@ -30,8 +30,8 @@ skills: {make-zip: Supakuoti kelis failus į vieną ZIP}
 platforms: [windows, mac, chromebook]
 short:
   - Pažymėkite failus – laikykite nuspaustą Ctrl („Mac“ – Cmd) ir spustelėkite kiekvieną.
-  - „Windows“ – dešiniuoju pelės mygtuku spustelėkite vieną iš jų, tada **Rodyti daugiau parinkčių**, **Siųsti į** ir **Suglaudintas (zip) aplankas**.
-  - „Mac“ – spustelėkite laikydami Control ir pasirinkite **Compress**. „Chromebook“ – dešiniuoju mygtuku, tada **Supakuoti**.
+  - „Windows“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite vieną iš jų, tada pasirinkite **Rodyti daugiau parinkčių**, **Siųsti į** ir **Suglaudintas (zip) aplankas**.
+  - „Mac“ kompiuteryje spustelėkite laikydami nuspaustą Control ir pasirinkite suglaudinimą (**Compress**). „Chromebook“ kompiuteryje spustelėkite dešiniuoju mygtuku ir pasirinkite **Supakuoti**.
   - Šalia atsiras vienas ZIP failas. Jį pridėkite prie laiško kaip bet kurį kitą failą.
 steps:
   - title: Pažymėkite failus
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/makezip/select.svg
       alt: 'Failų langas su failų sąrašu. 1 – apibrėžti trys pažymėti failai sąrašo viršuje, ant trečio – pelės žymeklis.'
-    tip: Reikia visų aplanko failų? Paspauskite Ctrl + A („Mac“ – Cmd + A).
+    tip: Reikia visų aplanko failų? Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite A.
   - title: Atidarykite visą meniu
     kind: do
     only: [windows]
@@ -51,7 +51,7 @@ steps:
       src: media/shared/makezip/win-more.svg
       alt: 'Failų langas, pažymėti trys failai. Ant pirmo – žymeklis, šalia – meniu su piktogramų eilute viršuje. 1 – apibrėžta paskutinė meniu eilutė.'
       marked: [Rodyti daugiau parinkčių]
-    tip: Jei iš karto atsirado ilgas meniu su **Siųsti į**, šį žingsnį praleiskite – taip būna „Windows 10“.
+    tip: Jei iš karto atsirado ilgas meniu su eilute **Siųsti į**, šį žingsnį praleiskite – taip būna sistemoje „Windows 10“.
   - title: Supakuokite į ZIP
     kind: do
     only: [windows]
@@ -71,7 +71,7 @@ steps:
       src: media/shared/makezip/mac.svg
       alt: 'Failų langas, pažymėti trys failai. Ant pirmo – žymeklis, šalia – meniu. 1 – apibrėžta septinta meniu eilutė.'
       marked: [Compress]
-    tip: Jutikliniame kilimėlyje galite spustelėti dviem pirštais – tai tas pats.
+    tip: Jutikliniame pulte galite spustelėti dviem pirštais – veiks taip pat.
   - title: Supakuokite į ZIP
     kind: do
     only: [chromebook]
@@ -91,4 +91,4 @@ steps:
       alt: 'Kairėje – failų sąrašas, 1 – apačioje apibrėžtas naujas failas su geltonu aplanku ir užtrauktuku. Dešinėje – naujas laiškas, 2 – apibrėžtas pridėtas tas pats failas.'
     tip: Kaip pridėti failą prie laiško, rodo [51 pamoka](lesson:51-send-attachment).
 ---
-Gavėjas ZIP išskleis ir matys visus failus – kaip, rodo [131 pamoka](lesson:131-open-zip). Nuotraukos ZIP faile beveik nesumažėja. Laiškas vis tiek per didelis? Išsiųskite failus per kelis laiškus.
+Gavėjas ZIP išskleis ir matys visus failus. Kaip tai padaryti, rodo [131 pamoka](lesson:131-open-zip). Nuotraukos ZIP faile beveik nesumažėja. Laiškas vis tiek per didelis? Išsiųskite failus keliais laiškais.

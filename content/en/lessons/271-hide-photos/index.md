@@ -16,7 +16,7 @@ unverified: "The steps come from Google's and Apple's help pages; nobody has see
 order: 540
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "3bf3afcbe858", practice: "a5ca4a933c0b"}
+translatedFrom: {lang: lt, source: "4a6f5617a2f3", practice: "e71fc054714f"}
 title: Hide private photos on your phone
 summary: Photos on your phone you'd rather not show anyone? Hide them, and only you can open them.
 minutes: 4
@@ -86,7 +86,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      It's gone from the others. At the bottom, press **Collections** and scroll down to **Hidden**, the crossed-out eye (1). Press it, then **View Album**, and unlock the phone (2).
+      It's gone from the others. At the bottom, press **Collections** and scroll down to **Hidden**, the crossed-out eye (1). Press it, then **View Album** (2), and unlock the phone.
     image:
       src: media/shared/hidephoto/find-iphone.svg
       alt: 'Two iPhones. 1: in the list of collections, the line with a crossed-out eye is outlined. 2: in the middle of the locked album, blue words are outlined.'

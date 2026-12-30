@@ -27,8 +27,8 @@ platforms: [android, iphone]
 short:
   - Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje.
   - Laukelio gale palaikykite pirštą ant mikrofono ir kalbėkite.
-  - Pakelkite pirštą – žinutė išsiųsta. Persigalvojote? Nepakeldami piršto nuslinkite juo į kairę.
-  - Ilga žinutė? Nuslinkite pirštu aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
+  - Pakelkite pirštą – žinutė išsiųsta. Persigalvojote? Nepakeldami piršto nuveskite jį į kairę.
+  - Žinutė bus ilga? Nuveskite pirštą aukštyn iki spynos ir kalbėkite nelaikydami mygtuko.
 steps:
   - title: Raskite mikrofoną
     kind: do
@@ -37,7 +37,7 @@ steps:
     image:
       src: media/shared/basics/voice-mic.svg
       alt: 'Pokalbis telefone, šalia padidinta ekrano apačia. 1 – laukelio gale apibrėžtas mėlynas mygtukas su mikrofonu.'
-    tip: Vietoj mikrofono matote kamerą? Vieną kartą paspauskite ją – ženklas pasikeis į mikrofoną.
+    tip: Vietoj mikrofono matote kamerą? Vieną kartą paspauskite ją – vietoj jos atsiras mikrofonas.
   - title: Palaikykite ir kalbėkite
     kind: do
     away: true
@@ -45,11 +45,11 @@ steps:
     image:
       src: media/shared/basics/voice-hold.svg
       alt: 'Telefonas, šalia padidinta ekrano apačia. 1 – pirštas laiko raudoną mikrofono mygtuką, kairėje – raudonas taškas ir rodyklė į kairę. Toliau pokalbis: 2 – apibrėžta mėlyna žinutė su garso bangelėmis.'
-    tip: Telefonas klausia, ar leisti įrašyti garsą? Paspauskite „Leisti“ ir vėl palaikykite pirštą ant mikrofono. Persigalvojote? Nepakeldami piršto nuslinkite juo į kairę. Programėlėje „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Norite ištrinti? Paspauskite šiukšliadėžę.
-  - title: Ilga žinutė – nelaikant mygtuko
+    tip: Telefonas klausia, ar leisti įrašyti garsą? Paspauskite „Leisti“ ir vėl palaikykite pirštą ant mikrofono. Persigalvojote? Nepakeldami piršto nuveskite jį į kairę. Programėlėje „Messenger“ įrašas prasideda vos paspaudus? Kalbėkite, tada paspauskite siuntimo rodyklę. Norite ištrinti? Paspauskite šiukšliadėžę.
+  - title: Ilgą žinutę įrašykite nelaikydami mygtuko
     kind: do
     away: true
-    text: Palaikykite pirštą ant mikrofono ir nuslinkite juo aukštyn iki spynos (1). Dabar kalbėkite – mygtuko laikyti nebereikia. Baigę paspauskite siuntimo rodyklę (2).
+    text: Palaikykite pirštą ant mikrofono ir nuveskite jį aukštyn iki spynos (1). Dabar kalbėkite – mygtuko laikyti nebereikia. Baigę paspauskite siuntimo rodyklę (2).
     image:
       src: media/shared/basics/voice-lock.svg
       alt: 'Telefonas, šalia padidinta vieta virš mikrofono. 1 – virš raudono mikrofono apibrėžta spyna, rodyklė aukštyn. Toliau ekrano apačia: 2 – apibrėžta mėlyna siuntimo rodyklė, kairėje – šiukšliadėžė.'

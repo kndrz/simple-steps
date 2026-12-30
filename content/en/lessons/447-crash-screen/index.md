@@ -17,7 +17,7 @@ status: published
 order: 716
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "dee3500a385b", practice: "3be2c222aab9"}
+translatedFrom: {lang: lt, source: "71f6ec31136e", practice: "ad485ff431d9"}
 title: The whole screen turned blue or black? Wait; the computer will restart
 summary: The screen suddenly turns blue or black, with white text about a problem? Windows has stopped because of an error. Don't press anything; the computer will restart by itself.
 minutes: 2

@@ -72,4 +72,4 @@ steps:
 ---
 Failas atsidaro ne ta programa? Padės pamoka [„Failas atsidaro ne ta programa? Pasirinkite tinkamą“](lesson:321-open-with).
 
-Svarbias svetaines išsaugokite „Chrome“ žymėse – kaip, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).
+Svarbias svetaines išsaugokite „Chrome“ žymėse. Kaip tai padaryti, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).

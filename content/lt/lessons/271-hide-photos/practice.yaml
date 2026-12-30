@@ -16,7 +16,7 @@ check:
         why: Ji neištrinta. Ieškokite skiltyje „Kolekcijos“.
       - text: Tarp visų kitų nuotraukų, tik pilkesnę.
         why: Tarp kitų jos nebėra. Ieškokite skiltyje „Kolekcijos“.
-      - text: Skiltyje „Kolekcijos“, kai atrakinu telefoną.
+      - text: Skiltyje „Kolekcijos“, kai atrakinsiu telefoną.
         right: true
         why: Paslėptos nuotraukos yra ten ir atsidaro tik atrakinus telefoną.
   - question: Kas gali atidaryti jūsų paslėptas nuotraukas?

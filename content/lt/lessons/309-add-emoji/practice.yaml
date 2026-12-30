@@ -6,7 +6,7 @@ check:
       src: media/shared/emoji/chat.svg
       alt: 'Pokalbis telefone. Jūsų žalioje žinutėje – trys šypsenėlės, atsakyme – dvi širdelės ir šypsenėlė.'
     answers:
-      - text: Klaviatūroje, po šypsenėle.
+      - text: Klaviatūroje, paspaudus šypsenėlę.
         right: true
         why: Šypsenėlės mygtukas atidaro visus paveikslėlius.
       - text: Telefono nuotraukose.
@@ -21,13 +21,13 @@ check:
       - text: Ištrinti širdelę.
         why: Nereikia – ABC grąžina raides ir palieka širdelę.
       - text: Išeiti iš pokalbio.
-        why: Ilgai. ABC grąžina raides iš karto.
+        why: Užtruksite. ABC grąžina raides iš karto.
   - question: Atsakote trumpai „Gerai“. Kaip parodyti, kad nepykstate?
     answers:
       - text: Pridėti šypsenėlę.
         right: true
         why: Viena šypsenėlė parodo, kad rašote draugiškai.
-      - text: Rašyti didžiosiomis.
+      - text: Rašyti didžiosiomis raidėmis.
         why: DIDŽIOSIOS RAIDĖS atrodo kaip šauksmas.
       - text: Padėti tris taškus.
-        why: „Gerai...“ gali pasirodyti dar piktesnis.
+        why: „Gerai...“ gali nuskambėti dar pikčiau.

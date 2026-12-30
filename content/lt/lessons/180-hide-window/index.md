@@ -36,8 +36,8 @@ teaches: [hide-window]
 skills: {hide-window: Paslėpti langą ir jį susigrąžinti}
 platforms: [windows, mac, chromebook]
 short:
-  - "„Windows“ ir „Chromebook“ – langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Į kitą langą pereisite laikydami nuspaustą Alt ir paspaudę Tab."
-  - "„Mac“ – langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Į kitą programą pereisite laikydami nuspaustą Command ir paspaudę Tab."
+  - "„Windows“ ir „Chromebook“ kompiuteriuose langą paslepia brūkšnelis jo viršuje dešinėje, uždaro kryželis. Į kitą langą pereisite laikydami nuspaustą Alt ir paspaudę Tab."
+  - "„Mac“ kompiuteryje langą paslepia geltonas taškas jo viršuje kairėje, uždaro raudonas. Į kitą programą pereisite laikydami nuspaustą Cmd ir paspaudę Tab."
   - Paslėptas langas lieka apatinėje juostoje. Spustelėkite jo piktogramą, ir jis grįš.
 steps:
   - title: Paslėpti ar uždaryti?
@@ -84,10 +84,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Apatinėje juostoje, pačioje kairėje, spustelėkite šypsenėlę – „Finder“ (1). Atsidarys aplankų langas. Laikydami nuspaustą Command (2), paspauskite Tab (3) – grįšite į pamoką. Aplankų langą vėliau uždarykite raudonu tašku.
+    text: Apatinėje juostoje, pačioje kairėje, spustelėkite šypsenėlę – „Finder“ (1). Atsidarys aplankų langas. Laikydami nuspaustą Cmd (2), paspauskite Tab (3) – grįšite į pamoką. Aplankų langą vėliau uždarykite raudonu tašku.
     image:
       src: media/shared/window/window-switch-mac.svg
       alt: 'Klaviatūra ir ekranas. 1 – ekrano juostoje apibrėžta pirmoji piktograma, šypsenėlė. 2 – apibrėžtas klavišas su kilpų ženklu apatinėje eilėje. 3 – klavišas su rodykle į brūkšnį antroje eilėje.'
-    tip: Programų daugiau nei dvi? Laikydami nuspaustą Command, spauskite Tab, kol bus pažymėta reikiama, tada atleiskite Command.
+    tip: Programų daugiau nei dvi? Laikydami nuspaustą Cmd, spauskite Tab, kol bus pažymėta reikiama, tada atleiskite Cmd.
 ---
-Langas vis tiek dingo? Laikydami nuspaustą Alt, spauskite Tab, kol jį rasite („Mac“ – Command ir Tab). Netyčia uždarėte naršyklės skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).
+Langas vis tiek dingo? Laikydami nuspaustą Alt, spauskite Tab, kol jį rasite („Mac“ – Cmd ir Tab). Netyčia uždarėte naršyklės skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

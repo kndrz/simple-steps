@@ -19,7 +19,7 @@ check:
         why: Ten – jūsų sąrašai.
       - text: Telefono nustatymuose, skiltyje „Vieta“.
         why: Ieškokite žemėlapių programėlėje, skiltyje „Jūs“.
-  - question: Išsaugojote vietą „Android“ telefone, bet ji neatsirado sąraše. Ką galėjote praleisti?
+  - question: Išsaugojote vietą „Android“ telefone, bet ji neatsirado sąraše. Kodėl taip galėjo nutikti?
     answers:
       - text: Nepaspaudžiau „Atlikta“.
         right: true

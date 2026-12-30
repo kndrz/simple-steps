@@ -28,8 +28,8 @@ uses: [mouse-touchpad]
 skills: {fill-screen: Išskleisti langą per visą ekraną}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ ir „Chromebook“ – lango viršuje dešinėje, šalia kryželio, spustelėkite kvadratėlį. Langas užims visą ekraną.
-  - „Mac“ – lango viršuje kairėje spustelėkite žalią mygtuką.
+  - „Windows“ ir „Chromebook“ kompiuteriuose lango viršuje dešinėje, šalia kryželio, spustelėkite kvadratėlį. Langas užims visą ekraną.
+  - „Mac“ kompiuteryje lango viršuje kairėje spustelėkite žalią mygtuką.
   - Norite, kad langas vėl būtų mažesnis? Spustelėkite tą patį mygtuką dar kartą.
 steps:
   - title: Kaip padidinti langą?
@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/winmax/windows-fill.svg
       alt: 'Nešiojamasis kompiuteris, darbalaukyje nedidelis langas. 1 – lango viršuje dešinėje apibrėžtas kvadratėlis tarp brūkšnelio ir kryželio.'
-    tip: Tą patį padarysite klaviatūra – laikykite nuspaudę „Windows“ klavišą ir paspauskite rodyklę aukštyn.
+    tip: Tą patį padarysite klavišais – laikykite nuspaudę „Windows“ klavišą ir paspauskite rodyklę aukštyn.
   - title: Grąžinkite ankstesnį dydį
     kind: do
     away: none

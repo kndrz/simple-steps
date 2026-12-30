@@ -9,7 +9,7 @@ check:
       - text: Ji atsiųsta ryški, HD kokybe.
         right: true
         why: HD ženklas rodo, kad nuotrauka nesuspausta.
-      - text: Ji dar neatsisiuntė.
+      - text: Ji dar neatsisiųsta.
         why: Ne – ženklas rodo kokybę, ne siuntimą.
       - text: Ją atsiuntė nepažįstamasis.
         why: Ne – ženklas nieko nesako apie siuntėją.
@@ -17,12 +17,12 @@ check:
     answers:
       - text: HD – prieš išsiųsdami.
         right: true
-        why: Su HD nuotrauka ateina nesuspausta, ryški.
+        why: HD kokybe išsiųsta nuotrauka ateina nesuspausta, ryški.
       - text: Siuntimo mygtuką du kartus.
         why: Antra nuotrauka bus tokia pat neryški.
       - text: Nieko – ji visada ryški.
         why: Paprastai „WhatsApp“ nuotrauką suspaudžia.
-  - question: Norite, kad visos nuotraukos eitų HD kokybe. Ką daryti?
+  - question: Norite, kad visos nuotraukos būtų siunčiamos HD kokybe. Ką daryti?
     answers:
       - text: Pakeisti kokybę nustatymuose.
         right: true

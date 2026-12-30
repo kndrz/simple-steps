@@ -55,7 +55,7 @@ steps:
       - text: Atrakinti telefoną, rasti kamerą ir ją atidaryti
         why: Užtrunka kelias sekundes – paukštis jau bus nuskridęs.
         good: false
-      - text: Atidaryti kamerą tiesiai užrakintame ekrane
+      - text: Atidaryti kamerą tiesiai iš užrakinto ekrano
         why: Užtenka vieno judesio, o telefonas lieka užrakintas.
         good: true
   - title: Atidarykite kamerą

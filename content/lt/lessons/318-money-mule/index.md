@@ -38,7 +38,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Žinutė ar skelbimas siūlo lengvą darbą. Į jūsų sąskaitą ateis pinigai, jūs juos persiųsite toliau ir pasiliksite dalį (1). Kartais prašo tik „paskolinti“ kortelę ar banko prisijungimą.
+    text: Žinutėje ar skelbime siūlomas lengvas darbas. Į jūsų sąskaitą ateis pinigai, jūs juos persiųsite toliau ir pasiliksite dalį (1). Kartais prašo tik „paskolinti“ kortelę ar banko prisijungimo duomenis.
     image:
       src: media/shared/moneymule/offer.svg
       alt: 'Pokalbis telefone. 1 – apibrėžta žinutė: kupiūra su žalia rodykle žemyn, rodyklė, kita kupiūra su raudona rodykle aukštyn, po jomis – ženklelis su procentu.'
@@ -54,7 +54,7 @@ steps:
     away: true
     onPhone: true
     sensitive: true
-    text: Į sąskaitą atėjo svetimi pinigai? Nieko nesiųskite toliau. Paskambinkite į banką (1) numeriu, parašytu ant kortelės ar banko programėlėje.
+    text: Į sąskaitą atėjo svetimi pinigai? Nieko nesiųskite toliau. Paskambinkite į banką (1) kortelėje ar banko programėlėje nurodytu numeriu.
     image:
       src: media/shared/moneymule/bank.svg
       alt: 'Skambučio ekranas telefone, viršuje – banko pastato ženklas. 1 – apačioje apibrėžtas žalias skambinimo mygtukas.'
@@ -63,4 +63,4 @@ steps:
 country:
   step 2 warning: the police number, 112
 ---
-Tokie „darbdaviai“ ieško žmonių socialiniuose tinkluose, susirašinėjimo programėlėse, net pažinčių svetainėse. Taisyklė visada ta pati: kas moka už tai, kad per jūsų sąskaitą keliautų pinigai, tas darbo nesiūlo. Daugiau apie sukčių gudrybes – [4 pamokoje](lesson:04-scams).
+Tokie „darbdaviai“ ieško žmonių socialiniuose tinkluose, susirašinėjimo programėlėse, net pažinčių svetainėse. Taisyklė visada ta pati: kas moka už tai, kad per jūsų sąskaitą keliautų pinigai, tas darbo nesiūlo. Daugiau apie sukčių gudrybes rasite [4 pamokoje](lesson:04-scams).

@@ -15,7 +15,7 @@ order: 406
 group: device
 reviewed: 2026-12-26
 unverified: "Eiga paimta iš „WhatsApp“ pagalbos puslapio anglų kalba; lietuviškų žodžių („Pokalbiai“, „Pokalbių atsarginė kopija“, „Kasdien“, „Atkurti“) tikrame telefone niekas nematė"
-title: Išsaugokite „WhatsApp“ pokalbius, jei telefonas suges
+title: Išsaugokite „WhatsApp“ pokalbius, jei telefonas sugestų
 summary: Telefonas sudužo – o su juo dingo ir visi pokalbiai bei nuotraukos? Ne, jei „WhatsApp“ kas naktį pasidaro kopiją.
 minutes: 3
 recipe: how-to
@@ -61,6 +61,6 @@ steps:
       src: media/shared/chat/wa-backup-now.svg
       alt: 'Du telefonai. 1 – apibrėžtas žalias mygtukas po debesėliu. 2 – lange su pasirinkimais apibrėžta eilutė „Kasdien“.'
       marked: [Kasdien]
-    tip: Norite išsaugoti ir vaizdo įrašus? Įjunkite vaizdo įrašų jungiklį – kopija bus didesnė. „iPhone“ sako, kad reikia „iCloud“? Telefono nustatymuose įjunkite „iCloud Drive“. Jei įjungsite šifruotą kopiją, užsirašykite slaptažodį ar 64 skaitmenų raktą ant popieriaus. Jį pametus, kopijos atidaryti nepavyks niekam. Jei pritrūks vietos, telefonas apie tai praneš.
+    tip: Norite išsaugoti ir vaizdo įrašus? Įjunkite vaizdo įrašų jungiklį – kopija bus didesnė. „iPhone“ praneša, kad reikia „iCloud“? Telefono nustatymuose įjunkite „iCloud Drive“. Jei įjungsite šifruotą kopiją, užsirašykite slaptažodį ar 64 skaitmenų raktą ant popieriaus. Jį pametus, kopijos atidaryti nepavyks niekam. Jei pritrūks vietos, telefonas apie tai praneš.
 ---
 Telefonas sugedo ar jį pakeitėte? Naujame telefone prisijunkite prie tos pačios „Google“ paskyros („iPhone“ – to paties „Apple ID“). Tada įdiekite „WhatsApp“, prisijunkite tuo pačiu numeriu ir, kai programėlė pasiūlys, paspauskite **Atkurti**. Jei kopija užrakinta slaptažodžiu, programėlė jo paklaus.

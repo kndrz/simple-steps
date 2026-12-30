@@ -31,7 +31,7 @@ platforms: [android, iphone]
 short:
   - Žalias taškelis ekrano viršuje reiškia, kad kuri nors programėlė dabar naudoja kamerą ar mikrofoną. „iPhone“ telefone oranžinis taškelis rodo, kad naudojamas tik mikrofonas.
   - Fotografuojate, kalbate vaizdo skambučiu ar ieškote balsu? Tada taip ir turi būti.
-  - 'Kuri programėlė? „Android“ – perbraukite žemyn nuo ekrano viršaus ir paspauskite žalią ženklą. „iPhone“ – atidarykite valdymo centrą: programėlės pavadinimas bus viršuje.'
+  - 'Kuri programėlė? „Android“ telefone perbraukite žemyn nuo ekrano viršaus ir paspauskite žalią ženklą. „iPhone“ telefone atidarykite valdymo centrą: programėlės pavadinimas bus viršuje.'
   - Programėlės neatpažįstate? Atimkite iš jos leidimą naudoti kamerą ir mikrofoną.
 steps:
   - title: Kaip tai atrodo
@@ -62,11 +62,11 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Perbraukite žemyn nuo pat ekrano viršaus ir paspauskite žalią ženklą su kamera ar mikrofonu (1). Atsidarys langelis – jame matysite, kuri programėlė naudoja kamerą ar mikrofoną (2).
+    text: Perbraukite žemyn nuo pat ekrano viršaus ir paspauskite žalią ženklą su kamera ar mikrofonu (1). Atsidarys nedidelis langas – jame matysite, kuri programėlė naudoja kamerą ar mikrofoną (2).
     image:
       src: media/shared/camdot/which-android.svg
-      alt: 'Du telefonai. 1 – atitrauktoje viršutinėje juostoje apibrėžtas žalias ženklas su kamera, šalia – rodyklė žemyn. 2 – kitame ekrane apibrėžta langelio eilutė su kameros ženklu ir programėlės pavadinimu.'
-    tip: Paspaudę programėlės eilutę, atidarysite jos leidimus – ten galėsite uždrausti kamerą ar mikrofoną.
+      alt: 'Du telefonai. 1 – atitrauktoje viršutinėje juostoje apibrėžtas žalias ženklas su kamera, šalia – rodyklė žemyn. 2 – kitame ekrane apibrėžta nedidelio lango eilutė su kameros ženklu ir programėlės pavadinimu.'
+    tip: Paspaudę programėlės eilutę, atidarysite jos leidimus – ten galėsite uždrausti jai naudoti kamerą ar mikrofoną.
   - title: Pažiūrėkite, kuri programėlė
     kind: do
     away: true

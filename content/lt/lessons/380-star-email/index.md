@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: Viršuje kairėje paspauskite tris brūkšnelius (1), tada **Pažymėta žvaigždute** (2).
+    text: Rodykle viršuje kairėje grįžkite į laiškų sąrašą. Ten pat paspauskite tris brūkšnelius (1), tada **Pažymėta žvaigždute** (2).
     image:
       src: media/shared/star/starred-phone.svg
       alt: 'Du telefonai. 1 – viršuje kairėje apibrėžti trys brūkšneliai. 2 – atsidariusiame meniu apibrėžta antroji eilutė su žvaigždutės ženklu.'
@@ -80,4 +80,4 @@ steps:
       marked: [Pažymėta žvaigždute]
     tip: Eilutės nematote? Pirmiausia spustelėkite „Daugiau“.
 ---
-Nuimta žvaigždutė laiško neištrina – jis lieka pašte. Kaip rasti bet kurį seną laišką, rodo pamoka [Raskite seną el. laišką](lesson:114-search-email).
+Nuėmus žvaigždutę, laiškas neištrinamas – jis lieka pašte. Kaip rasti bet kurį seną laišką, rodo pamoka [Raskite seną el. laišką](lesson:114-search-email).

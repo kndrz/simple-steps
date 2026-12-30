@@ -16,7 +16,7 @@ group: device
 reviewed: 2026-12-27
 unverified: "„Windows“ žodžiai – iš lietuviško „Microsoft“ pagalbos puslapio, „Mac“ – iš „Apple“ vadovo; ekranų tikrame kompiuteryje niekas nematė"
 title: Kompiuteris ilgai įsijungia? Išjunkite programas, kurios pasileidžia pačios
-summary: Įjungus kompiuterį, kartu pasileidžia pokalbių, muzikos ir atnaujinimų programos, ir viskas stringa. Išjunkite nereikalingas – niekas neišsitrins.
+summary: Įjungus kompiuterį, kartu pasileidžia pokalbių, muzikos ir atnaujinimų programos, ir viskas stringa. Išjunkite nereikalingas – jos neišsitrins.
 minutes: 4
 recipe: how-to
 level: confident
@@ -26,7 +26,7 @@ platforms: [windows, mac]
 short:
   - „Windows“ kompiuteryje atidarykite nustatymus **Parametrai**, tada **Programėlės** ir **Paleistis**. Nereikalingų programų jungiklius išjunkite.
   - „Mac“ kompiuteryje atidarykite „System Settings“, tada bendruosius nustatymus (**General**) ir prisijungimo elementus (**Login Items & Extensions**). Pažymėkite programą ir spustelėkite minusą.
-  - Programos neišsitrins, tik nebesileis pačios.
+  - Programos neišsitrins, tik nebepasileis pačios.
   - Nežinote, kam programa reikalinga? Palikite ją.
 steps:
   - title: Kodėl kompiuteris stringa
@@ -38,7 +38,7 @@ steps:
         why: Ne visada reikia. Dažnai užtenka išjungti kelias programas.
         good: false
       - text: Išjungti programas, kurios pasileidžia pačios
-        why: Tinka. Jos neišsitrins, tik nebesileis įjungus kompiuterį.
+        why: Tinka. Jos neišsitrins, tik nebepasileis įjungus kompiuterį.
         good: true
   - title: Atidarykite nustatymus
     kind: do
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Prie programos, kurios nereikia vos įjungus kompiuterį, spustelėkite jungiklį (1), kad jis išsijungtų. Taip padarykite su visomis nereikalingomis.
+    text: Prie programos, kurios nereikia vos įjungus kompiuterį, spustelėkite jungiklį (1), kad jis išsijungtų. Taip išjunkite visas nereikalingas.
     image:
       src: media/shared/startup/switch-windows.svg
       alt: 'Programų sąrašas, prie kiekvienos – įjungtas mėlynas jungiklis. 1 – apibrėžtas antrosios eilutės jungiklis.'
@@ -78,12 +78,12 @@ steps:
       src: media/shared/startup/items-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta eilutė su ekrano ženklu, penkta iš viršaus.'
       marked: [General, Login Items & Extensions]
-    tip: Eilutės nematote? Slinkite sąrašą žemyn. Senesniame „Mac“ ji vadinasi „Login Items“.
+    tip: Eilutės nematote? Slinkite sąrašą žemyn. Senesniame „Mac“ kompiuteryje ji vadinasi „Login Items“.
   - title: Išimkite nereikalingas
     kind: do
     only: [mac]
     away: true
-    text: Sąraše spustelėkite programą, kurios nereikia vos įjungus kompiuterį (1). Po sąrašu spustelėkite minusą (2). Taip padarykite su visomis nereikalingomis.
+    text: Sąraše spustelėkite programą, kurios nereikia vos įjungus kompiuterį (1). Po sąrašu spustelėkite minusą (2). Taip išimkite visas nereikalingas.
     image:
       src: media/shared/startup/remove-mac.svg
       alt: 'Nustatymų langas. 1 – programų sąraše apibrėžta pažymėta antroji eilutė. 2 – po sąrašu apibrėžtas mygtukas su minusu.'

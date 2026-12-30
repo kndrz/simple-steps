@@ -56,7 +56,7 @@ open: https://chatgpt.com
 steps:
   - title: Pažiūrėkite, koks prašymas tinka
     kind: read
-    text: „ChatGPT“ gali paprašyti prisijungti. Užteks nemokamos paskyros, ją padės susikurti [16 pamoka](lesson:16-chatgpt). Žodžius paveikslėlyje DI kartais parašo su klaidomis, todėl sveikinimą rašysite patys.
+    text: „ChatGPT“ gali paprašyti prisijungti. Užteks nemokamos paskyros – kaip ją susikurti, rodo [16 pamoka](lesson:16-chatgpt). Žodžius paveikslėlyje DI kartais parašo su klaidomis, todėl sveikinimą rašysite patys.
     compare:
       - text: Nupiešk atviruką.
         why: DI nežino nei progos, nei ką piešti, todėl spėlios.
@@ -79,7 +79,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
+    tip: Paveikslėlio gali tekti palaukti kelias minutes. „ChatGPT“ praneša, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai būna parašyta, kada. Mokėti nereikia.
   - title: Paprašykite paveikslėlio
     kind: do
     only: [windows, mac, chromebook]
@@ -91,7 +91,7 @@ steps:
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas.'
-    tip: Paveikslėlio gali tekti palaukti kelias minutes. Rašo, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai „ChatGPT“ parašo, kada. Mokėti nereikia.
+    tip: Paveikslėlio gali tekti palaukti kelias minutes. „ChatGPT“ praneša, kad pasiekėte ribą? Nemokamų paveikslėlių skaičius ribotas. Bandykite vėliau – dažnai būna parašyta, kada. Mokėti nereikia.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [android]
@@ -118,11 +118,11 @@ steps:
       alt: '„ChatGPT“ puslapis kompiuteryje, pokalbyje – nupieštos gėlės. 1 – pelės žymeklis ant paveikslėlio, 2 – šalia atsiradusiame meniu apibrėžta eilutė.'
       marked: [Išsaugoti vaizdą kaip]
       unmarked: {Įrašyti: later, Išsaugoti: later}
-    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
+    tip: Neturite pelės? Jutiklinį pultą paspauskite dviem pirštais. Norite kitokio paveikslėlio? Tame pačiame pokalbyje parašykite, ką pakeisti.
   - title: Išsaugokite paveikslėlį
     kind: do
     only: [mac]
-    text: Laikydami nuspaustą klavišą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite Išsaugoti vaizdą kaip (**Save Image As**) (3), tada Išsaugoti (**Save**).
+    text: Laikydami nuspaustą klavišą Control (1), spustelėkite paveikslėlį (2). Meniu pasirinkite vaizdo išsaugojimo eilutę (**Save Image As**) (3), tada paspauskite išsaugojimo mygtuką (**Save**).
     image:
       src: media/shared/chatgpt/image-save-mac.svg
       alt: '„ChatGPT“ puslapis „Mac“ kompiuteryje, pokalbyje – nupieštos gėlės. 1 – klavišas su kampeliu, 2 – pelės žymeklis ant paveikslėlio, 3 – šalia atsiradusiame meniu apibrėžta eilutė.'

@@ -37,7 +37,7 @@ short:
 steps:
   - title: Kodėl telefonas neprisijungia?
     kind: read
-    text: Telefonas atsimena senąjį slaptažodį ir vis jį bando. Kai slaptažodis pakeistas, prisijungti nepavyksta. Ką darote?
+    text: Telefonas atsimena senąjį slaptažodį ir vis jį bando. Kai slaptažodis pakeistas, prisijungti nepavyksta. Ką daryti?
     compare:
       - text: Kelis kartus paleisti modemą iš naujo
         why: Nepadės – telefonas vis tiek bandys senąjį slaptažodį.
@@ -105,4 +105,4 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas žodis viršuje dešinėje.'
     tip: Vėl nepavyksta? Patikrinkite slaptažodį lipduke ant modemo arba paklauskite to, kas jį keitė. Didžiosios ir mažosios raidės skiriasi.
 ---
-Naujojo slaptažodžio nežinote? Padės pamoka [„Sužinokite savo „Wi-Fi“ slaptažodį“](lesson:140-wifi-password). Neprisijungia nė vienas įrenginys? Tada bėda greičiausiai modeme. Kaip ją rasti, rodo pamoka [„Neveikia internetas? Raskite, kur bėda“](lesson:210-internet-down).
+Naujojo slaptažodžio nežinote? Perskaitykite pamoką [„Sužinokite savo „Wi-Fi“ slaptažodį“](lesson:140-wifi-password). Neprisijungia nė vienas įrenginys? Tada bėda greičiausiai modeme. Kaip ją rasti, rodo pamoka [„Neveikia internetas? Raskite, kur bėda“](lesson:210-internet-down).

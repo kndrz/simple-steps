@@ -24,10 +24,10 @@ check:
         why: Susietas kompiuteris veikia ir be telefono. Jį reikia atjungti.
   - question: Susietuose įrenginiuose matote kompiuterį, kurio nepažįstate. Ką darote?
     answers:
-      - text: Paspaudžiu jį ir atjungiu.
+      - text: Paspaudžiu jo pavadinimą ir atjungiu.
         right: true
         why: Kažkas gali skaityti jūsų pokalbius. Atjungtas kompiuteris jų nebematys.
       - text: Palieku – gal tai mano senas kompiuteris.
-        why: Nežinote, kieno jis. Jei tai jūsų, vėl susieti užtruks minutę.
+        why: Nežinote, kieno jis. Jei jis jūsų, vėl susiesite per minutę.
       - text: Ištrinu „WhatsApp“ iš telefono.
         why: Susietas kompiuteris liktų prisijungęs. Atjunkite jį susietuose įrenginiuose.

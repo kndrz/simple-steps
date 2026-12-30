@@ -16,7 +16,7 @@
 # Pictures: drawings without words (media/shared/chat/wadl-*.svg).
 id: 170-whatsapp-autodownload
 status: published
-translatedFrom: {lang: lt, source: "d59cd56c1a2f", practice: "63921d142520"}
+translatedFrom: {lang: lt, source: "243c32386313", practice: "60644ab35721"}
 order: 410
 group: device
 reviewed: 2026-12-26

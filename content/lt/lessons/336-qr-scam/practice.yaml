@@ -8,7 +8,7 @@ check:
     answers:
       - text: Moku automate ar programėlėje.
         right: true
-        why: Taip pinigai pateks tikram savininkui, ne sukčiams.
+        why: Taip pinigai atiteks tikrajam savininkui, ne sukčiams.
       - text: Nuskaitau – gal kodą pakeitė.
         why: Tikras kodas nebūna kreivai užklijuotas ant kito.
       - text: Nuplėšiu lipduką ir nuskaitau apatinį.
@@ -22,12 +22,12 @@ check:
         why: Sukčiai prašo nedaug, kad nesuabejotumėte. Jiems svarbiausia – kortelės duomenys.
       - text: Paskambinu laiške nurodytu numeriu.
         why: Numeris irgi gali būti sukčių. Kurjerio numerį susiraskite patys.
-  - question: Nuskaitėte kodą ant kavinės staliuko. Puslapis iškart prašo kortelės duomenų. Ką darote?
+  - question: Nuskaitėte kodą ant kavinės staliuko. Puslapyje iškart prašoma kortelės duomenų. Ką darote?
     answers:
       - text: Uždarau ir klausiu padavėjo.
         right: true
         why: Valgiaraščiui kortelės nereikia. Padavėjas pasakys, kaip čia mokama.
-      - text: Įvedu – kavinė juk tikra.
+      - text: Įrašau – kavinė juk tikra.
         why: Kavinė tikra, bet kodą užklijuoti galėjo bet kas.
-      - text: Įvedu, bet tik šį kartą.
+      - text: Įrašau, bet tik šį kartą.
         why: Sukčiams užtenka ir vieno karto.

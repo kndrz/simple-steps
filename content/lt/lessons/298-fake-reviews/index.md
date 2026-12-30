@@ -17,7 +17,7 @@ order: 567
 group: safe
 reviewed: 2026-12-27
 title: Atpažinkite netikrus atsiliepimus
-summary: Penkios žvaigždutės dar nereiškia, kad prekė gera. Dalį atsiliepimų parašo ne pirkėjai. Štai kaip atskirti.
+summary: Penkios žvaigždutės dar nereiškia, kad prekė gera. Dalį atsiliepimų parašo ne pirkėjai. Štai kaip juos atskirti.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -37,7 +37,7 @@ steps:
     image:
       src: media/shared/reviews/list.svg
       alt: 'Atsiliepimų puslapis telefone. Viršuje – penkios žvaigždutės ir juostelės. 1 – apibrėžti trys trumpi penkių žvaigždučių atsiliepimai su šauktukais. 2 – apibrėžtas ilgas trijų žvaigždučių atsiliepimas.'
-    tip: Žmogus prekę gavo nemokamai ar už nuolaidą? Toks atsiliepimas dažnai palankesnis – skaitykite atsargiai.
+    tip: Žmogus prekę gavo nemokamai ar su nuolaida? Toks atsiliepimas dažnai palankesnis – skaitykite atsargiai.
   - title: Kuris atsiliepimas naudingesnis?
     kind: read
     text: Iš vieno atsiliepimo ką nors sužinosite, iš kito – nieko.
@@ -52,7 +52,7 @@ steps:
   - title: Patikrinkite kitose svetainėse
     kind: do
     away: true
-    text: Naujame skirtuke parašykite parduotuvės ar prekės pavadinimą ir žodį „atsiliepimai“. Palyginkite, ką rašo keliose svetainėse (1).
+    text: Naujame skirtuke parašykite parduotuvės ar prekės pavadinimą ir žodį „atsiliepimai“. Palyginkite, kas rašoma keliose svetainėse (1).
     image:
       src: media/shared/reviews/sites.svg
       alt: 'Paieškos rezultatai telefone. 1 – apibrėžti trys rezultatai iš skirtingų svetainių: prie vieno penkios žvaigždutės, prie kito trys, prie trečio dvi.'

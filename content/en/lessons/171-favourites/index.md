@@ -5,7 +5,7 @@ status: published
 order: 411
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "7bc852069991", practice: "40316ce1b3b6"}
+translatedFrom: {lang: lt, source: "682593f11392", practice: "42237e7957ec"}
 title: Call the people closest to you with one press
 summary: You call the same people every day? Mark them with a star; they'll come first, with no searching through the list.
 minutes: 2

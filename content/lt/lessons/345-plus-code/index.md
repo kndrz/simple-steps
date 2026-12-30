@@ -35,7 +35,7 @@ short:
 steps:
   - title: Kodėl +370
     kind: read
-    text: Nuo 2025 m. kovo 1 d. numeriai su 8 pradžioje nebeveikia. Su +370 numeris veiks ir Lietuvoje, ir užsienyje.
+    text: Nuo 2025 metų kovo 1 dienos numeriai su 8 pradžioje nebeveikia. Su +370 numeris veiks ir Lietuvoje, ir užsienyje.
     compare:
       - text: 8 600 00000
         why: Nebeveikia – 8 numerio pradžioje panaikintas.

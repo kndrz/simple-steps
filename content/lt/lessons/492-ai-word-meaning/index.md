@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite pavyzdžio? Parašykite „Paaiškink su pavyzdžiu“.
+    tip: Norite pavyzdžio? Parašykite „Pateik pavyzdį“.
   - title: Ar dabar aišku?
     kind: do
     only: [windows, mac, chromebook]
@@ -81,14 +81,14 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: Norite pavyzdžio? Parašykite „Paaiškink su pavyzdžiu“.
+    tip: Norite pavyzdžio? Parašykite „Pateik pavyzdį“.
   - title: Dabar – jūsų sakinys
     kind: do
     sensitive: true
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Įklijavę, bet dar nesiuntę, ištrinkite vardus, asmens kodus ir sąskaitų numerius.
+      Įklijavę sakinį, prieš siųsdami ištrinkite vardus, asmens kodus ir sąskaitų numerius.
     there: Ten įklijuokite prašymą, po juo – visą savo sakinį, ir paspauskite rodyklę.
     prompt: 'Paaiškink paprastai šį sakinį ir visas jo santrumpas:'
     image:
@@ -101,7 +101,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Įklijavę, bet dar nesiuntę, ištrinkite vardus, asmens kodus ir sąskaitų numerius.
+      Įklijavę sakinį, prieš siųsdami ištrinkite vardus, asmens kodus ir sąskaitų numerius.
     there: Ten įklijuokite prašymą, po juo – visą savo sakinį, ir paspauskite Enter.
     prompt: 'Paaiškink paprastai šį sakinį ir visas jo santrumpas:'
     image:
@@ -109,6 +109,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
     tip: Sakinys laiške ar kitame lange? Ten jį nukopijuokite, grįžkite į „ChatGPT“ ir įklijuokite po prašymu.
 ---
-Neaiškus visas ilgas laiškas? DI jį sutrumpins iki kelių punktų – tai rodo pamoka [„Ilgas tekstas? DI pasakys, kas svarbiausia“](lesson:255-ai-summary).
+Neaiškus visas ilgas laiškas? DI jį sutrumpins iki kelių punktų. Kaip to paprašyti, rodo pamoka [„Ilgas tekstas? DI pasakys, kas svarbiausia“](lesson:255-ai-summary).
 
-Laiškas apie sveikatą, pinigus ar sutartį? DI paaiškinimą pasitikslinkite ir pas laiško siuntėją.
+Laiškas apie sveikatą, pinigus ar sutartį? Ar DI paaiškino teisingai, paklauskite ir laiško siuntėjo.

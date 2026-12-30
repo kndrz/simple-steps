@@ -9,11 +9,11 @@ check:
         why: Caps Lock turns on capitals, but they don't delete anything.
       - text: Another language.
         why: A language changes letters but doesn't delete them.
-  - question: Which key do you press?
+  - question: Which key do you press so that the letters on the right stop disappearing?
     answers:
       - text: Insert.
         right: true
-        why: It's often marked Ins.
+        why: Insert turns overtype off. It's often marked Ins.
       - text: Enter.
         why: Enter starts a new line.
       - text: The space bar.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Hold down Ctrl and press Z.
         right: true
-        why: Press it as many times as you need.
+        why: That undoes the last action. Press it as many times as you need.
       - text: Close the document without saving.
         why: You'd lose your other changes too.
       - text: Press Insert again.

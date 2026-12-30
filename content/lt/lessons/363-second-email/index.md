@@ -18,7 +18,7 @@ order: 632
 group: internet
 reviewed: 2026-12-28
 title: Turite du el. pašto adresus? Pridėkite abu į „Gmail“ programėlę
-summary: Darbo ir asmeninis adresas, o gal senas „Outlook“? Antrame adrese laiškai lieka neperskaityti. Pridėkite jį į „Gmail“ – abu bus vienoje vietoje.
+summary: Darbo ir asmeninis adresas, o gal senas „Outlook“? Antro adreso laiškai lieka neperskaityti. Pridėkite jį į „Gmail“ – abu bus vienoje vietoje.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,18 +29,18 @@ platforms: [android, iphone]
 short:
   - „Gmail“ programėlėje viršuje dešinėje paspauskite savo nuotrauką.
   - Paspauskite **Pridėti kitą paskyrą**, tada „Google“ arba savo paštą.
-  - Prisijunkite antru adresu.
-  - Norėdami perjungti, vėl paspauskite nuotrauką ir pasirinkite kitą adresą.
+  - Įrašykite antrą adresą ir jo slaptažodį.
+  - Norėdami perjungti adresą, vėl paspauskite nuotrauką ir pasirinkite kitą.
 steps:
   - title: Kodėl abu vienoje vietoje?
     kind: read
     text: Laiškai ateina į du adresus – darbo ir asmeninį. Antrą atsidarote retai. Kaip nepraleisti svarbaus laiško?
     compare:
       - text: Kartą per savaitę atsidaryti antrą adresą naršyklėje
-        why: Vis pamiršite – laiškas iš gydytojo ar darbdavio lauks savaitę.
+        why: Vis pamiršite – gydytojo ar darbdavio laiškas savaitę liks neperskaitytas.
         good: false
       - text: Pridėti abu adresus į „Gmail“ programėlę
-        why: Tinka. Naujus laiškus abiejuose adresuose matysite iškart.
+        why: Tinka. Naujus abiejų adresų laiškus matysite iškart.
         good: true
   - title: Pridėkite antrą adresą
     kind: do
@@ -67,6 +67,6 @@ steps:
     image:
       src: media/shared/gmailadd/switch.svg
       alt: 'Telefonas su atidarytu paskyrų langu. Viršuje – dabartinė paskyra, po ja 1 – apibrėžta antroji paskyra.'
-    tip: Norite matyti visus laiškus kartu? Viršuje kairėje paspauskite meniu, tada **Visi gautieji**.
+    tip: Norite matyti visus laiškus kartu? Viršuje kairėje paspauskite tris brūkšnelius, tada **Visi gautieji**.
 ---
 Laiškai lieka ten, kur ir buvo, – programėlė tik parodo abu adresus vienoje vietoje. Dar neturite el. pašto? Pradėkite nuo pamokos [„Susikurkite el. pašto dėžutę“](lesson:01-email).

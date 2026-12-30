@@ -10,7 +10,7 @@ check:
         why: Ilgai. Paieška jau rado vietas – tik pereikite prie kitos.
       - text: Parašau tą patį žodį dar kartą.
         why: Tas pats žodis duos tą patį radinį. Rodyklė žemyn nuves toliau.
-  - question: Recepte ieškote „morkos“, o paieška rodo 0/0, nors žinote, kad morkų ten yra. Kodėl?
+  - question: Recepte ieškote žodžio „morkos“, o paieška rodo 0/0, nors žinote, kad morkų ten yra. Kodėl?
     image:
       src: media/shared/findpage/find-none-android.svg
       alt: '„Android“ telefonas su puslapiu. Viršuje – paieškos juosta su įrašytu žodžiu ir 0/0, tekste nieko neparyškinta.'

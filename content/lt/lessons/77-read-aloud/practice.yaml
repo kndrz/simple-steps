@@ -9,7 +9,7 @@ check:
       - text: Atidedu laišką savaitei.
         why: Laiške gali būti terminas. Paklausykite jo dabar.
       - text: Padidinu ekrano šviesumą iki galo.
-        why: Ryškus ekranas akis vargina dar labiau. Paleiskite garsinį skaitymą.
+        why: Šviesesnis ekranas akis vargina dar labiau. Paleiskite garsinį skaitymą.
   - question: Telefonas skaito per greitai, nespėjate suprasti. Ką darote?
     answers:
       - text: Klausausi kelis kartus iš eilės.

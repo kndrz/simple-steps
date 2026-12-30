@@ -37,9 +37,9 @@ short:
   - Atsidariusiame puslapyje raskite tą patį sakinį ar skaičių.
 open: https://chatgpt.com
 steps:
-  - title: Kodėl verta klausti šaltinių
+  - title: Kodėl verta prašyti šaltinių
     kind: read
-    text: DI kartais suklysta ar net sugalvoja, bet kalba vis tiek užtikrintai. Nuoroda į šaltinį leidžia patikrinti pačiam.
+    text: DI kartais suklysta ar net ką nors išsigalvoja, bet vis tiek kalba užtikrintai. Pagal nuorodą į šaltinį galite pasitikrinti patys.
     compare:
       - text: „Kaip dažnai reikia keisti dantų šepetėlį?“
         why: Atsakymą gausite, bet nežinosite, iš kur jis.
@@ -94,30 +94,30 @@ steps:
     image:
       src: media/shared/aisources/page.svg
       alt: 'Interneto puslapis: viršuje raudonas ženklas ir pavadinimas, žemiau pilkos teksto eilutės. 1 – apibrėžta viena eilutė, pažymėta geltonai.'
-    tip: Puslapis ilgas? Žodį jame greitai rasite paieška – ją rodo pamoka „Raskite žodį ilgame puslapyje“.
+    tip: Puslapis ilgas? Žodį jame greitai rasite per paiešką. Kaip ieškoti, rodo pamoka „Raskite žodį ilgame puslapyje“.
   - title: Dabar – jūsų klausimas
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, kur jums svarbu tikslumas.
+      Paklauskite to, ką jums svarbu žinoti tiksliai.
     there: Ten įklijuokite prašymą, po juo parašykite savo klausimą ir paspauskite rodyklę.
     prompt: 'Atsakyk trumpai ir pridėk nuorodas į šaltinius, kur tai parašyta. Mano klausimas:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Ypač verta klausti šaltinių, kai kalba eina apie sveikatą, pinigus ar dokumentus.
+    tip: Šaltinių ypač verta prašyti, kai kalbama apie sveikatą, pinigus ar dokumentus.
   - title: Dabar – jūsų klausimas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, kur jums svarbu tikslumas.
+      Paklauskite to, ką jums svarbu žinoti tiksliai.
     there: Ten įklijuokite prašymą, po juo parašykite savo klausimą ir paspauskite Enter.
     prompt: 'Atsakyk trumpai ir pridėk nuorodas į šaltinius, kur tai parašyta. Mano klausimas:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Ypač verta klausti šaltinių, kai kalba eina apie sveikatą, pinigus ar dokumentus.
+    tip: Šaltinių ypač verta prašyti, kai kalbama apie sveikatą, pinigus ar dokumentus.
 ---
-Nuoroda dar negarantuoja tiesos: pažiūrėkite, kieno tai puslapis. Gydytojų, bankų ar valstybės įstaigų puslapiais paprastai galima pasikliauti labiau nei atsitiktiniu tinklaraščiu. Kodėl DI klysta, paaiškina pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai). Kaip iš karto pasakyti, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form).
+Nuoroda dar negarantuoja tiesos: pažiūrėkite, kieno tai puslapis. Gydytojų, bankų ar valstybės įstaigų puslapiais paprastai galima pasikliauti labiau nei atsitiktiniu tinklaraščiu. Kodėl DI klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai). Kaip iš karto pasakyti, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form).

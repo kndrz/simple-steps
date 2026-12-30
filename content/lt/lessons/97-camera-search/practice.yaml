@@ -10,7 +10,7 @@ check:
         why: Galima, bet sunku. Nuotrauka pasako daugiau.
       - text: Nuskinu ir nešu į parduotuvę paklausti.
         why: Galima, bet ilgai užtruksite. Paieška fotoaparatu atsakys iš karto.
-  - question: Miške radote grybą. Paieška fotoaparatu sako, kad jis valgomas. Ką darote?
+  - question: Miške radote grybą. Paieška fotoaparatu rodo, kad jis valgomas. Ką darote?
     answers:
       - text: Kepu vakarienei.
         why: Paieška spėja ir gali suklysti. Grybai gali būti nuodingi.

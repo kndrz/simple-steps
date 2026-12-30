@@ -39,15 +39,15 @@ skills: {update-apps: Atnaujinti telefono programėles}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - Programėlė rašo, kad ją reikia atnaujinti? Atnaujinkite ją ten, kur gavote, – telefono parduotuvėje.
+  - Programėlė praneša, kad ją reikia atnaujinti? Atnaujinkite ją ten, kur gavote, – telefono parduotuvėje.
   - „Android“ telefone atidarykite „Play“ parduotuvę, viršuje dešinėje paspauskite savo nuotrauką, tada „Tvarkyti programas ir įrenginį“ ir „Atnaujinti viską“.
   - „iPhone“ telefone atidarykite „App Store“, viršuje dešinėje paspauskite savo nuotrauką, tada „Programų naujiniai“ ir „Atnaujinti viską“.
-  - Mygtuko nėra? Visos programėlės jau naujausios.
-  - Naujinius imkite tik iš parduotuvės, ne iš nuorodos žinutėje.
+  - Mygtuko nėra? Visos programėlės jau atnaujintos.
+  - Programėles atnaujinkite tik parduotuvėje, ne per nuorodą žinutėje.
 steps:
   - title: Kur atnaujinti?
     kind: read
-    text: 'Banko programėlė rašo: „Atnaujinkite programėlę, kad galėtumėte ja naudotis toliau.“ Kur tai padaryti?'
+    text: 'Banko programėlė praneša: „Atnaujinkite programėlę, kad galėtumėte ja naudotis toliau.“ Kur tai padaryti?'
     compare:
       - text: Paspausti nuorodą SMS žinutėje
         why: Taip sukčiai platina netikras programėles. Nuorodos nespauskite.
@@ -67,7 +67,7 @@ steps:
       src: media/shared/appupdate/path-android.svg
       alt: '„Android“ telefone – parduotuvė. 1 – paieškos juostos dešinėje apibrėžtas apskritas profilio ženklas. Šalia – atsidaręs meniu, 2 – apibrėžta pirmoji eilutė su keturių kvadratėlių ženklu.'
       marked: [Tvarkyti programas ir įrenginį]
-    tip: Parduotuvės nerandate? Pradžios ekrane perbraukite aukštyn – atsidarys visos programėlės.
+    tip: Parduotuvės nerandate? Pradžios ekrane perbraukite aukštyn – pamatysite visas programėles.
   - title: Atidarykite naujinius
     kind: do
     only: [iphone]
@@ -87,7 +87,7 @@ steps:
       src: media/shared/appupdate/all-android.svg
       alt: 'Puslapis „Tvarkyti programas ir įrenginį“. Dešinėje padidinta naujinių kortelė: apibrėžtas tamsus mygtukas dešinėje (1).'
       marked: [Atnaujinti viską]
-    tip: Mygtuko nematote? Paspauskite **Žr. išsamią informaciją**. Naujinių skilties nėra? Visos programėlės jau naujausios. Kad atsinaujintų pačios, profilio meniu paspauskite **Nustatymai**, **Tinklo nuostatos** ir **Automatiškai atnaujinti programas**.
+    tip: Mygtuko nematote? Paspauskite **Žr. išsamią informaciją**. Naujinių skilties nėra? Visos programėlės jau atnaujintos. Kad atsinaujintų pačios, profilio meniu paspauskite **Nustatymai**, **Tinklo nuostatos** ir **Automatiškai atnaujinti programas**.
   - title: Atnaujinkite viską
     kind: do
     only: [iphone]
@@ -97,6 +97,6 @@ steps:
       src: media/shared/appupdate/all-iphone.svg
       alt: 'Naujinių puslapis su programėlių sąrašu. Dešinėje padidinta: viršuje dešinėje apibrėžtas mėlynas mygtukas (1).'
       marked: [Atnaujinti viską]
-    tip: Mygtuko nėra? Visos programėlės jau naujausios. Kad atsinaujintų pačios, „Nustatymų“ paieškoje parašykite „Programų naujiniai“ ir įjunkite jungiklį.
+    tip: Mygtuko nėra? Visos programėlės jau atnaujintos. Kad atsinaujintų pačios, programėlės „Nustatymai“ paieškoje parašykite „Programų naujiniai“ ir įjunkite jungiklį.
 ---
 Kai programėlė vėl paprašys naujinio, žinosite, kur jį rasti.

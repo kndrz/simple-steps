@@ -34,7 +34,7 @@ short:
 steps:
   - title: Ką reiškia raudona linija
     kind: read
-    text: Rašant laišką ar pildant formą, naršyklė tikrina rašybą. Žodį, kurio ji nežino, pabraukia raudona banguota linija. Gavėjas linijos nematys – ją matote tik jūs.
+    text: Kai rašote laišką ar pildote formą, naršyklė tikrina rašybą. Žodį, kurio ji nežino, pabraukia raudona banguota linija. Gavėjas linijos nematys – ją matote tik jūs.
     image:
       src: media/shared/spell/underline.svg
       alt: 'Kompiuterio ekrane rašomas laiškas. Po pirmuoju teksto eilutės žodžiu – raudona banguota linija.'
@@ -65,4 +65,4 @@ steps:
       alt: 'Kompiuterio ekrane naršyklės nustatymai. 1 – kairiajame sąraše apibrėžta eilutė su gaublio ženklu. 2 – dešinėje apibrėžta eilutė su išjungtu jungikliu.'
       marked: [Kalbos]
 ---
-Rašybos tikrinimas nepastebi žodžio, kuris parašytas teisingai, bet yra ne tas. Prieš siųsdami svarbų laišką, perskaitykite jį patys. Telefone žodžius taiso klaviatūra – apie tai [atskira pamoka](lesson:208-autocorrect).
+Rašybos tikrinimas nepastebi žodžio, kuris parašytas teisingai, bet yra ne tas, kurio reikėjo. Prieš siųsdami svarbų laišką, perskaitykite jį patys. Telefone žodžius taiso klaviatūra – apie tai [atskira pamoka](lesson:208-autocorrect).

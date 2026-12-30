@@ -29,7 +29,7 @@ skills: {kitchen-timer: Nustatyti laikmatį telefone}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Laikrodis** ir paspauskite laikmačio skirtuką.
-  - „Android“ telefone surinkite laiką skaičiais arba pasukite minutes. Paspauskite mygtuką apačioje.
+  - „Android“ telefone surinkite laiką skaitmenimis arba pasukite minutes. Paspauskite mygtuką apačioje.
   - „iPhone“ telefone pasukite minutes ir paspauskite žalią mygtuką.
   - Kai laikas baigsis, telefonas suskambės. Paspauskite **Sustabdyti**.
 steps:
@@ -45,13 +45,13 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę „Laikrodis“. Apačioje paspauskite smėlio laikrodžio ženklą (1). Skaičiais surinkite laiką (2): 10 minučių – 1, 0, 0, 0. Paspauskite mygtuką apačioje (3).
+      Atidarykite programėlę „Laikrodis“. Apačioje paspauskite smėlio laikrodžio ženklą (1). Skaitmenimis surinkite laiką (2): 10 minučių – 1, 0, 0, 0. Paspauskite mygtuką apačioje (3).
 
       „Samsung“ telefone paspauskite skirtuką „Laikmatis“, pirštu pasukite minutes ir paspauskite „Pradėti“.
     image:
       src: media/shared/basics/timer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apačioje apibrėžtas smėlio laikrodžio ženklas. 2 – kitame ekrane apibrėžtas laikas 10:00 virš skaičių klaviatūros. 3 – apačioje apibrėžtas mėlynas mygtukas su trikampiu.'
-    tip: Surinkote tik 1 ir 0? Tai 10 sekundžių. Skaičiai rašomi iš dešinės, todėl minutėms reikia dar dviejų nulių.
+    tip: Surinkote tik 1 ir 0? Tai 10 sekundžių. Skaitmenys rašomi iš dešinės, todėl minutėms reikia dar dviejų nulių.
   - title: Nustatykite laikmatį
     kind: do
     only: [iphone]
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/basics/timer-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžtas paskutinis skirtukas dešinėje. 2 – apibrėžti trys ratukai, viduryje pasirinkta 10. 3 – apibrėžtas žalias apvalus mygtukas.'
-    tip: Programėlės nerandate? Pradiniame ekrane braukite žemyn ir parašykite „Laikrodis“.
+    tip: Programėlės nerandate? Pradžios ekrane braukite žemyn ir parašykite „Laikrodis“.
   - title: Kai laikas baigsis
     kind: do
     away: true

@@ -9,7 +9,7 @@ check:
         why: Reklamos tokioje paieškoje gali vesti į sukčių svetaines.
       - text: Paleidžiu kompiuterį iš naujo ir ieškau toliau.
         why: Nepadės. Pakeista paieška liks ir po paleidimo iš naujo.
-  - question: „Google“ grąžinote, o po dienos paieška vėl pasikeitė. Kas greičiausiai kaltas?
+  - question: „Google“ paiešką grąžinote, o po dienos paieška vėl pasikeitė. Kas greičiausiai kaltas?
     answers:
       - text: Nepažįstamas plėtinys naršyklėje.
         right: true
@@ -17,7 +17,7 @@ check:
       - text: Per lėtas internetas namuose.
         why: Lėtas internetas paieškos nepakeičia.
       - text: Per mažai vietos kompiuteryje.
-        why: Vieta paieškos nekeičia.
+        why: Vietos trūkumas paieškos nekeičia.
   - question: Draugo namų kompiuteryje paieška pakeista, o nustatymuose parašyta „Jūsų naršyklę tvarko jūsų organizacija“. Ką patariate?
     answers:
       - text: Paprašyti meistro patikrinti kompiuterį.

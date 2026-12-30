@@ -1,17 +1,17 @@
 # „Pasitikrinkite“ 319 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kur spausite, kad pamatytumėte, iš kurios svetainės paimtas sakinys?
+  - question: Ką paspausite, kad pamatytumėte, iš kurios svetainės paimtas sakinys?
     image:
       src: media/shared/aisources/answer.svg
       alt: '„ChatGPT“ puslapis kompiuteryje. Atsakymo eilučių gale – mažos nuorodos su spalvotais taškais, po atsakymu – mygtukas su trimis apskritimais.'
     answers:
-      - text: Ant mažos nuorodos sakinio gale.
+      - text: Mažą nuorodą sakinio gale.
         right: true
         why: Ji atidarys svetainę, iš kurios paimtas tas sakinys.
-      - text: Ant užrašo „ChatGPT“ viršuje.
+      - text: Užrašą „ChatGPT“ viršuje.
         why: Taip šaltinio nepamatysite.
-      - text: Ant rodyklės laukelyje.
+      - text: Rodyklę laukelyje.
         why: Ji tik išsiunčia jūsų žinutę.
   - question: DI atsakyme parašyta viena data, o atidarytame puslapyje – kita. Ką darote?
     answers:

@@ -29,11 +29,11 @@ steps:
   - title: Atidarykite skaičiuotuvą
     kind: do
     away: true
-    text: Paspauskite programėlę su ženklais + − × = (1). Didžiausias skaičius viršuje – atsakymas (2).
+    text: Paspauskite piktogramą su ženklais + − × = (1). Didžiausias skaičius viršuje – atsakymas (2).
     image:
       src: media/shared/calculator/calc-open.svg
-      alt: 'Du telefonai. 1 – pradžios ekrane apibrėžta tamsi programėlė su ženklais + − × =. 2 – skaičiuotuve apibrėžtas didelis skaičius viršuje.'
-    tip: Nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“.
+      alt: 'Du telefonai. 1 – pradžios ekrane apibrėžta tamsi piktograma su ženklais + − × =. 2 – skaičiuotuve apibrėžtas didelis skaičius viršuje.'
+    tip: Nerandate? Pradžios ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“.
   - title: Procentai
     kind: do
     away: true
@@ -41,7 +41,7 @@ steps:
     image:
       src: media/shared/calculator/calc-percent.svg
       alt: 'Skaičiuotuvas. 1 – viršuje apibrėžta eilutė 200×15%=. 2 – po ja apibrėžtas atsakymas 30.'
-    tip: 'Kainą su 15 % nuolaida suskaičiuosite taip: 200 − 15 % = 170.'
+    tip: 'Kainą su 15 % nuolaida apskaičiuosite taip: 200 − 15 % = 170.'
   - title: Padalinkite sąskaitą
     kind: do
     away: true

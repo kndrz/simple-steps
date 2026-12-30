@@ -15,7 +15,7 @@
 id: 395-screen-colours
 status: published
 unverified: "lines on Samsung and other phones may have other names; the settings screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "d811d54664e6", practice: "9f550884ad25"}
+translatedFrom: {lang: lt, source: "562674f7ddfc", practice: "f66185b1a554"}
 order: 664
 group: device
 reviewed: 2026-12-28

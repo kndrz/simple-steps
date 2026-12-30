@@ -49,7 +49,7 @@ steps:
   - title: Atsirado Č, o ne @
     kind: read
     text: |
-      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikydami nuspaustus dešinįjį Alt (1) ir Shift (2), paspauskite 2 (3). „Mac“ kompiuteryje vietoj Alt – antras klavišas į dešinę nuo tarpo, Option.
+      Č vietoj @ reiškia, kad kompiuteris rašo lietuviškai: skaičių eilėje – ą, č, ę. Laikydami nuspaustus dešinįjį Alt (1) ir Shift (2), paspauskite 2 (3). „Mac“ kompiuteryje vietoj Alt yra Option – antras klavišas į dešinę nuo tarpo.
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'
@@ -58,7 +58,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite programą „Užrašinė“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @: laikykite nuspaudę Shift (2) ir paspauskite 2 (3), lietuviškoje klaviatūroje – dar ir dešinįjį Alt (1) („Mac“ – Option).
+      Atidarykite programą „Užrašinė“ („Windows“), „Notes“ („Mac“) arba naują el. laišką („Chromebook“). Parašykite savo el. pašto adresą su @: laikydami nuspaustą Shift (2), paspauskite 2 (3). Lietuviškoje klaviatūroje laikykite nuspaudę dar ir dešinįjį Alt (1) („Mac“ – Option).
     image:
       src: media/shared/keyboard/at-altgr.svg
       alt: 'Klaviatūra. 1 – dešinėje nuo tarpo apibrėžtas klavišas. 2 – kairėje apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje apibrėžtas klavišas su @ ir 2.'

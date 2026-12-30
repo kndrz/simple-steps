@@ -25,7 +25,7 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Tame pačiame pokalbyje paklausiu, ką jis reiškia.
+      - text: Tame pačiame pokalbyje klausiu, ką jis reiškia.
         right: true
         why: DI prisimena pokalbį ir jūsų lapą. Paaiškins paprastais žodžiais.
       - text: Pradedu naują pokalbį ir siunčiu nuotrauką iš naujo.

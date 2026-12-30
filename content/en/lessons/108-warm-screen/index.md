@@ -4,7 +4,7 @@ status: published
 order: 348
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "70e54ceea62b", practice: "0b4a09591db0"}
+translatedFrom: {lang: lt, source: "8c8a3511361c", practice: "a684865979ae"}
 unverified: "Nobody has checked where each device keeps its night screen setting on a real device"
 title: Make your screen warmer in the evening
 summary: Screen too bright in the evening? Turn on warmer colours, and they come on by themselves at a set time.

@@ -71,4 +71,4 @@ steps:
 ---
 Jungiklis telefone ir kompiuteryje atskiras, todėl išjunkite jį abiejuose.
 
-Kaip paslėpti suaugusiesiems skirtus vaizdo įrašus, rodo pamoka [„Vaikas žiūri „YouTube“ vaizdo įrašus? Įjunkite ribotą režimą“](lesson:325-youtube-restricted).
+Kaip paslėpti suaugusiesiems skirtus vaizdo įrašus, rodo pamoka [Vaikas žiūri „YouTube“ vaizdo įrašus? Įjunkite ribotą režimą](lesson:325-youtube-restricted).

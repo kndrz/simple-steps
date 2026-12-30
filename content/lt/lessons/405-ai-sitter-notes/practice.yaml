@@ -18,7 +18,7 @@ check:
       - text: Durų kodo.
         right: true
         why: Kodą pasakykite kaimynui patys.
-  - question: Kur geriausia palikti atmintinę?
+  - question: Kur paliekate atmintinę?
     answers:
       - text: Ant šaldytuvo, o kopiją nusiunčiu žinute.
         right: true

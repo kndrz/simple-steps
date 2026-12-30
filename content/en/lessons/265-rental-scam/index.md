@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/rental/).
 id: 265-rental-scam
 status: published
-translatedFrom: {lang: lt, source: "c003f6453eeb", practice: "dcc63314c9bc"}
+translatedFrom: {lang: lt, source: "e3bdced8752a", practice: "6681b2f376b8"}
 countryChecked: [step 2 warning, step 2 tip]
 order: 534
 group: safe

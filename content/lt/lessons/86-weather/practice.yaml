@@ -10,7 +10,7 @@ check:
         why: Taip rasite ne orus. Parašykite „orai“ ir miestą.
       - text: „Orai Lietuvoje“.
         why: Taip matysite visą šalį, ne savo vietovę. Parašykite „orai“ ir miestą.
-  - question: Rytojaus 9 valandą po lietaus ženklu parašyta 80 %. Ką tai reiškia?
+  - question: Rytojaus prognozėje prie 9 valandos, po lietaus ženklu, parašyta 80 %. Ką tai reiškia?
     answers:
       - text: 80 % dangaus bus debesuota.
         why: Skaičius po lietaus ženklu – lietaus tikimybė.

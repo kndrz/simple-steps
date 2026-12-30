@@ -38,7 +38,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ ir „Chromebook“ žodžiai – iš „Microsoft“ ir „Google“ pagalbos bei sistemos eilučių, tikrame ekrane jų niekas nematė; kad laikinųjų failų sąraše būna „Atsisiuntimai“ ir „Šiukšlinė“, oficiali pagalba nemini; nematyta ir mygtuko „Ištuštinti šiukšliadėžę dabar“ vieta"
 title: Atlaisvinkite vietos kompiuteryje
-summary: Kompiuteris rašo, kad diskas pilnas? Pažiūrėkite, kas užima vietą, ištrinkite didelius nereikalingus failus ir ištuštinkite šiukšlinę.
+summary: Kompiuteris praneša, kad diskas pilnas? Pažiūrėkite, kas užima vietą, ištrinkite didelius nereikalingus failus ir ištuštinkite šiukšlinę.
 minutes: 5
 recipe: how-to
 level: everyday
@@ -47,7 +47,7 @@ uses: [find-download]
 skills: {computer-space: Atlaisvinti vietos kompiuteryje}
 platforms: [windows, mac, chromebook]
 short:
-  - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada skiltis **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles prie „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
+  - '„Windows“ kompiuteryje atidarykite programą **Parametrai**, tada skiltis **Sistema**, **Saugykla**, **Laikinieji failai**. Nuimkite varneles prie eilučių „Atsisiuntimai“ ir „Šiukšlinė“, tada spustelėkite **Pašalinti failus**.'
   - 'Laikinuosius failus „Mac“ išvalo pats. Kas užima vietą, rodo sistemos nustatymai (**System Settings**): bendrieji (**General**), tada saugykla (**Storage**).'
   - „Chromebook“ kompiuteryje atidarykite programą **Nustatymai**, tada skiltis **Sistemos nuostatos**, **Saugyklos tvarkymas**.
   - Atsisiuntimų aplanke ištrinkite didelius failus, kuriuos atpažįstate ir kurių nebereikia.
@@ -62,7 +62,7 @@ explain:
   lines:
     - Ištrintas failas – kaip daiktas, įmestas į šiukšlių dėžę namuose.
     - Kol dėžės neišnešate, daiktas tebėra namuose ir užima vietą.
-    - Todėl jį dar galite išsiimti. Išnešus dėžę – nebe.
+    - Todėl jį dar galite išsiimti. Išnešę dėžę – nebe.
 steps:
   - title: Ką galima trinti?
     kind: read
@@ -92,7 +92,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Spustelėkite **Laikinieji failai** (1). Jei prie „Atsisiuntimai“ ar „Šiukšlinė“ yra varnelė (2), nuimkite ją, nes ten gali būti jūsų failų. Kitų varnelių nedėkite. Spustelėkite **Pašalinti failus** (3).
+    text: Spustelėkite **Laikinieji failai** (1). Jei prie eilutės „Atsisiuntimai“ ar „Šiukšlinė“ yra varnelė (2), nuimkite ją, nes ten gali būti jūsų failų. Kitų varnelių nedėkite. Spustelėkite **Pašalinti failus** (3).
     image:
       src: media/shared/space/temp-windows.svg
       alt: 'Du langai. 1 – kairiajame apibrėžta eilutė su laikrodžiu. 2 – dešiniajame apibrėžtos dvi eilutės su varnelėmis: su rodykle žemyn ir su šiukšliadėže. 3 – virš jų apibrėžtas mėlynas mygtukas.'
@@ -122,12 +122,12 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Ekrano viršuje kairėje spustelėkite obuoliuką (1), tada – sistemos nustatymus (**System Settings**) (2).
+    text: Ekrano viršuje kairėje spustelėkite obuolį (1), tada – sistemos nustatymus (**System Settings**) (2).
     image:
       src: media/shared/space/settings-mac.svg
-      alt: 'Ekrano viršus. 1 – kairėje apibrėžtas obuoliukas. 2 – po juo atsidariusiame meniu apibrėžta eilutė.'
+      alt: 'Ekrano viršus. 1 – kairėje apibrėžtas obuolys. 2 – po juo atsidariusiame meniu apibrėžta eilutė.'
       marked: [System Settings]
-    tip: Obuoliuko nematote? Nuveskite pelę į patį ekrano viršų.
+    tip: Obuolio nematote? Nuveskite pelės žymeklį į patį ekrano viršų.
   - title: Pažiūrėkite, kas užima vietą
     kind: do
     only: [mac]

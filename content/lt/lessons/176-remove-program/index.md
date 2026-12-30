@@ -68,7 +68,7 @@ steps:
       src: media/shared/programs/settings-windows.svg
       alt: 'Kompiuterio ekranas. 1 – apačioje apibrėžtas ženklas iš keturių mėlynų kvadratėlių. 2 – atsidariusiame lange apibrėžtas krumpliaratis.'
       marked: [Parametrai]
-    tip: Krumpliaračio nematote? Tame pačiame lange parašykite „Parametrai“ ir paspauskite Enter.
+    tip: Krumpliaračio nematote? Tame pačiame lange įrašykite „Parametrai“ ir paspauskite Enter.
   - title: Atidarykite programų sąrašą
     kind: do
     only: [windows]
@@ -84,18 +84,18 @@ steps:
     only: [windows]
     sensitive: true
     away: true
-    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Klausia, ar leisti atlikti pakeitimus? Spustelėkite **Taip**. Atsidarė programos langas? Vykdykite jo nurodymus.
+    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Kompiuteris klausia, ar leisti atlikti pakeitimus? Spustelėkite **Taip**. Atsidarė programos langas? Vykdykite jo nurodymus.
     image:
       src: media/shared/programs/remove-windows.svg
       alt: 'Programų sąrašas. 1 – vienos eilutės gale apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
       marked: [Pašalinti]
       unmarked: {Taip: later}
-    tip: Prašo slaptažodžio ar PIN kodo? Įrašykite tą, kuriuo prisijungiate prie kompiuterio. Pašalinti neleidžia? Tai gali būti pačios „Windows“ programa, palikite ją.
+    tip: Prašoma slaptažodžio ar PIN kodo? Įrašykite tą, kuriuo prisijungiate prie kompiuterio. Pašalinti neleidžiama? Tai gali būti pačios „Windows“ programa, palikite ją.
   - title: Atidarykite programų aplanką
     kind: do
     only: [mac]
     away: true
-    text: Programa, kurios nereikia, atidaryta? Pirma ją uždarykite. Apatinėje juostoje spustelėkite dviejų spalvų veidą (1). Atsidariusio lango kairėje spustelėkite programas (**Applications**) (2).
+    text: Programa, kurios nereikia, atidaryta? Pirma ją uždarykite. Apatinėje juostoje spustelėkite dviejų spalvų veidą (1). Atsidariusio lango kairėje spustelėkite programų aplanką (**Applications**) (2).
     image:
       src: media/shared/programs/list-mac.svg
       alt: 'Kompiuterio ekranas. 1 – apatinės juostos kairėje apibrėžtas dviejų spalvų veidas. 2 – atsidariusio lango kairėje apibrėžta eilutė su keturiais kvadratėliais.'
@@ -106,17 +106,17 @@ steps:
     only: [mac]
     away: true
     sensitive: true
-    text: Spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Ekrano viršuje spustelėkite failo meniu (**File**) (2), tada – perkelti į šiukšlinę (**Move to Trash**) (3). Jei prašys slaptažodžio, įrašykite tą, kuriuo prisijungiate prie „Mac“.
+    text: Spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Ekrano viršuje spustelėkite failo meniu (**File**) (2), tada – perkėlimo į šiukšlinę eilutę (**Move to Trash**) (3). Prašoma slaptažodžio? Įrašykite tą, kuriuo prisijungiate prie „Mac“.
     image:
       src: media/shared/programs/remove-mac.svg
-      alt: 'Programų aplankas. 1 – apibrėžta viena programa. 2 – ekrano viršuje apibrėžtas antras meniu žodis. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšliadėže.'
+      alt: 'Programų aplankas. 1 – apibrėžta viena programa. 2 – ekrano viršuje apibrėžtas antras meniu žodis. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšline.'
       marked: [File, Move to Trash]
     tip: Šalia programos yra kita, su žodžiu „Uninstall“? Du kartus spustelėkite ją – ji viską pašalins pati.
   - title: Ištuštinkite šiukšlinę
     kind: do
     only: [mac]
     away: true
-    text: Vieta atsilaisvins tik dabar. Apatinės juostos gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę nebegrąžinsite. Spustelėkite ištuštinti (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
+    text: Vieta atsilaisvins tik dabar. Apatinės juostos gale spustelėkite šiukšlinę (1). Ar joje nėra nieko reikalingo? Ištuštinę nieko nebegrąžinsite. Spustelėkite ištuštinimo mygtuką (**Empty**) (2) ir patvirtinkite (**Empty Trash**) (3).
     image:
       src: media/shared/programs/empty-mac.svg
       alt: 'Šiukšlinės langas. 1 – apatinės juostos gale apibrėžta šiukšlinė. 2 – lango viršuje dešinėje apibrėžtas mygtukas. 3 – mažame lange apibrėžtas raudonas mygtukas.'
@@ -130,7 +130,7 @@ steps:
     image:
       src: media/shared/programs/list-chromebook.svg
       alt: 'Kompiuterio ekranas. 1 – apačioje kairėje apibrėžtas apskritimas. Virš jo – atsidaręs programų sąrašas.'
-    tip: Programų daug? Pavadinimą parašykite sąrašo viršuje esančiame paieškos laukelyje.
+    tip: Programų daug? Pavadinimą įrašykite į paieškos laukelį sąrašo viršuje.
   - title: Pašalinkite programą
     kind: do
     only: [chromebook]
@@ -140,6 +140,6 @@ steps:
       src: media/shared/programs/remove-chromebook.svg
       alt: 'Programų sąrašas. 1 – apibrėžta viena programa. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
       marked: [Pašalinti, Pašalinti iš „Chrome“]
-    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais.
+    tip: Neturite pelės? Jutiklinį pultą paspauskite dviem pirštais.
 ---
 Nežinote, kam programa skirta? Palikite ją ir pirma paklauskite žmogaus, kuris išmano kompiuterius.

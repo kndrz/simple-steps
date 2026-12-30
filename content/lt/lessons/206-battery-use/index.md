@@ -86,4 +86,4 @@ steps:
       alt: 'Telefonas su programėlių sąrašu: prie kiekvienos – procentai, 38, 21, 14, 9, 5. 1 – apibrėžta viršutinė eilutė su žaidimo pulteliu ir 38 procentais.'
     tip: Skaičius šalia programėlės rodo, kiek procentų energijos ji sunaudojo. Sąrašo nematote? Paslinkite žemyn.
 ---
-Kaip pašalinti programėlę, moko pamoka [„Atlaisvinkite vietos telefono atmintyje“](lesson:33-free-space). Telefono reikia dar ilgai, o jis senka? Įjunkite [tausojimo režimą](lesson:46-battery-saver).
+Kaip pašalinti programėlę, rodo pamoka [„Atlaisvinkite vietos telefono atmintyje“](lesson:33-free-space). Telefono reikia dar ilgai, o jis senka? Įjunkite [tausojimo režimą](lesson:46-battery-saver).

@@ -19,12 +19,12 @@ check:
       - text: Padedu ragelį ir skambinu policijai.
         right: true
         why: Tikra policija pasakys, ar kas nors jums gresia.
-  - question: Skambinantysis prašo patvirtinti užklausą telefone – esą taip atšauksite įtartiną mokėjimą. Ką darote?
+  - question: Skambinantysis liepia patvirtinti telefone pasirodžiusį prašymą – esą taip atšauksite įtartiną mokėjimą. Ką darote?
     answers:
       - text: Patvirtinu, jei jis gerai paaiškina, kam to reikia.
         why: Paaiškinimas – sukčių plano dalis. Netvirtinkite to, ko patys nepradėjote.
       - text: Nieko netvirtinu ir padedu ragelį.
         right: true
-        why: Patvirtinę įleistumėte sukčius į savo banką.
+        why: Patvirtinę įleistumėte sukčius į savo banko paskyrą.
       - text: Patvirtinu, o paskui paskambinu bankui.
         why: Per vėlu – patvirtinę jau įleidote sukčius. Pirma padėkite ragelį.

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 314 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Su kaimynais ruošiate šventės planą. Kaip visiems rašyti viename dokumente?
+  - question: Su kaimynais ruošiate šventės planą ir norite visi rašyti viename dokumente. Ką darote?
     answers:
       - text: Kiekvienam siunčiu failą el. paštu.
         why: Atsiras kelios versijos. Geriau bendrinkite vieną dokumentą.
@@ -17,7 +17,7 @@ check:
       - text: Kad galėtų tik komentuoti.
         right: true
         why: Pastabas jis parašys, bet teksto nepakeis.
-      - text: Nebendrinu visai.
+      - text: Visai nebendrinu.
         why: Tada jis pasiūlymo nepamatys.
   - question: Ką galima rašyti į dokumentą, kurį bendrinate su kitais?
     answers:

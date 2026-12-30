@@ -41,7 +41,7 @@ short:
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Užrakintame ekrane yra mygtukas „Pagalba“ arba „Pagalbos skambutis“ (1). Jį paspaudęs bet kas pamatys jūsų artimąjį (2) ir galės jam paskambinti – be jūsų kodo. Kodas lieka paslaptis.
+    text: Užrakintame ekrane yra mygtukas „Pagalba“ arba „Pagalbos skambutis“ (1). Jį paspaudęs bet kas pamatys jūsų artimojo vardą (2) ir galės jam paskambinti – be jūsų kodo. Kodas lieka paslaptis.
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
@@ -55,7 +55,7 @@ steps:
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu skydo ženklu.'
       marked: [Saugumas ir pavojus]
       unmarked: {Nustatymai: earlier}
-    tip: 'Tokios eilutės nėra? Kituose telefonuose atidarykite programėlę „Saugumas“, tada „Jūsų informacija“.'
+    tip: 'Tokios eilutės nėra? Kituose telefonuose atidarykite programėlę „Saugumas“ ir paspauskite „Jūsų informacija“.'
   - title: Atidarykite medicininę kortelę
     kind: do
     only: [iphone]
@@ -89,7 +89,7 @@ steps:
       marked: [Įtraukti adresatą nelaimės atveju]
       unmarked: {Redaguoti: earlier}
     tip: Telefonas paklaus, kas jums tas žmogus. Pasirinkite, pavyzdžiui, „Sutuoktinis“ ar „Draugas“. Kitų laukelių pildyti nebūtina.
-  - title: Rodykite užrakintame ekrane
+  - title: Rodykite numerį užrakintame ekrane
     kind: do
     only: [android]
     away: true
@@ -99,7 +99,7 @@ steps:
       alt: 'Telefone kontaktų puslapis. 1 – viršuje apibrėžtas jungiklis.'
       marked: [Rodyti užrakintame ekrane]
     tip: Programėlėje „Saugumas“ paspauskite „Kritinės padėties informacijos prieiga“, tada įjunkite „Rodyti, kai užrakinta“.
-  - title: Rodykite užrakintame ekrane
+  - title: Rodykite numerį užrakintame ekrane
     kind: do
     only: [iphone]
     away: true
@@ -113,7 +113,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Nerinkite jokio numerio. Užrakintame ekrane perbraukite aukštyn. Paspauskite „Pagalbos skambutis“ (1), tada žalią rinktuvo ženklą. Matote artimąjį (2)?
+    text: Nerinkite jokio numerio. Užrakintame ekrane perbraukite aukštyn. Paspauskite „Pagalbos skambutis“ (1), tada žalią rinktuvo ženklą. Matote artimojo vardą (2)?
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'
@@ -123,7 +123,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Nerinkite jokio numerio. Užrakintame ekrane perbraukite aukštyn. Apačioje paspauskite „Pagalba“ (1), tada „Medicininė kortelė“. Matote artimąjį (2)?
+    text: Nerinkite jokio numerio. Užrakintame ekrane perbraukite aukštyn. Apačioje paspauskite „Pagalba“ (1), tada „Medicininė kortelė“. Matote artimojo vardą (2)?
     image:
       src: media/shared/emergency/lock-emergency.svg
       alt: 'Du telefonai. Kairėje užrakintas ekranas su klaviatūra kodui, 1 – apačioje apibrėžtas mygtukas. Dešinėje pagalbos informacija, 2 – viršuje apibrėžta eilutė su žmogaus ženklu ir širdele.'

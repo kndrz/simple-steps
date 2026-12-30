@@ -14,7 +14,7 @@ check:
   - question: Nusipirkote bilietą su nuolaida. Ką pasiimate į kelionę?
     image:
       src: media/shared/ticket/ticket-idea.svg
-      alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis brūkšninis kodas, šalia autobusas.'
+      alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis kodas, šalia autobusas.'
     answers:
       - text: Telefoną su bilietu ir nuolaidos pažymėjimą.
         right: true

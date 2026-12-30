@@ -161,37 +161,37 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
+    text: Naujausi failai dažniausiai būna viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
     tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
-    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite. Spustelėkite jį ir paspauskite klavišą Delete – ypač jei prie jo parašyta „Programa“.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite, ypač jei prie jo parašyta „Programa“. Spustelėkite jį ir paspauskite klavišą Delete.
   - title: Atidarykite failą
     kind: do
     only: [mac]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
+    text: Naujausi failai dažniausiai būna viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
     tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
-    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite. Spustelėkite jį ir, laikydami nuspaustą Command, paspauskite Delete.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite. Spustelėkite jį ir, laikydami nuspaustą Cmd, paspauskite Delete.
   - title: Atidarykite failą
     kind: do
     only: [chromebook]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
+    text: Naujausi failai dažniausiai būna viršuje. Dukart spustelėkite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-computer.svg
       alt: 'Kompiuterio failų langas. 1 – dešinėje apibrėžta pirmoji sąrašo eilutė.'
     tip: Failų daug? Viršuje dešinėje paieškos laukelyje parašykite dalį pavadinimo.
-    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite. Spustelėkite jį, tada viršuje – šiukšliadėžę.
+    warning: Failo nesisiuntėte ir nežinote, kas tai? Neatidarykite. Spustelėkite jį, tada viršuje spustelėkite šiukšliadėžę.
   - title: Atidarykite failą
     kind: do
     only: [android]
     away: true
-    text: Naujausi failai dažniausiai viršuje. Paspauskite failą (1) – jis atsidarys.
+    text: Naujausi failai dažniausiai būna viršuje. Paspauskite failą (1) – jis atsidarys.
     image:
       src: media/shared/files/open-file-phone.svg
       alt: 'Telefone failų sąrašas. 1 – apibrėžta pirmoji eilutė. Dešinėje ji padidinta.'

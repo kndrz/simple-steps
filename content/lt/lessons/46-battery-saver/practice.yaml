@@ -20,7 +20,7 @@ check:
         why: Niekas nesugedo, taip telefonas taupo energiją. Įkrovę telefoną, režimą galite išjungti.
       - text: Taip, reikia ištrinti programėles.
         why: Ištrinti nereikia. Tai tausojimo režimo darbas.
-  - question: Telefonas jau įkrautas iki galo. Ką daryti su tausojimo režimu?
+  - question: Telefonas jau įkrautas iki galo. Ką darote su tausojimo režimu?
     answers:
       - text: Nieko, jo išjungti negalima.
         why: Galima. Išjunkite tą patį jungiklį.

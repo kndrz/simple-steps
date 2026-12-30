@@ -58,4 +58,4 @@ steps:
       alt: 'Du telefonai su pokalbiu. Pirmame 1 – pirštas laikomas ant širdelės prie nuotraukos, virš jo eilutė su penkiais veidukais; 2 – apibrėžtas besijuokiantis veidukas. Antrame jis šalia nuotraukos.'
     tip: Rašote kompiuteriu? Užveskite pelės žymeklį ant širdelės ir pasirinkite ženklą.
 ---
-„WhatsApp“ ir „Messenger“ programėlėse – panašiai: palaikykite pirštą ant žinutės ir pasirinkite ženklą.
+„WhatsApp“ ir „Messenger“ programėlėse daroma panašiai: palaikykite pirštą ant žinutės ir pasirinkite ženklą.

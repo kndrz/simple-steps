@@ -14,7 +14,7 @@
 id: 308-hd-photo
 status: published
 unverified: "the WhatsApp words HD quality and the settings lines not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "4f9e3484202a", practice: "b3c170f5919f"}
+translatedFrom: {lang: lt, source: "66716e0ebf0c", practice: "8b23b525e5d7"}
 order: 577
 group: talk
 reviewed: 2026-12-27
@@ -52,7 +52,7 @@ steps:
   - title: HD every time
     kind: do
     away: true
-    text: To skip choosing each time, press the line about storage and data in the settings (1). Then the line about photo quality (2), and choose HD.
+    text: To skip choosing each time, press the line about storage and data in the WhatsApp settings (1). Then the line about photo quality (2), and choose HD.
     image:
       src: media/shared/hdphoto/setting.svg
       alt: 'Two phones. 1 marks the line with a circle sign in the settings list on the left. 2 marks the fourth line of the next list on the right.'

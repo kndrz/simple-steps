@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 106 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Norite palyginti dviejų parduotuvių kainas. Kaip patogiausia?
+  - question: Norite palyginti dviejų parduotuvių kainas. Ką darote?
     answers:
       - text: Padedu abi svetaines greta.
         right: true

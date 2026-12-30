@@ -8,7 +8,7 @@ check:
         right: true
         why: Visi trys ženklai iš karto. Pirkite kitur.
       - text: Puikus pasiūlymas, reikia skubėti.
-        why: Sukčiai ir tikisi, kad susigundysite per gera kaina ir paskubėsite.
+        why: Sukčiai ir tikisi, kad susigundysite pernelyg gera kaina ir paskubėsite.
       - text: Tikra, nes puslapis gražus.
         why: Gražų puslapį sukurti lengva. Žiūrėkite į kontaktus ir mokėjimo būdą.
   - question: 'Svetainės adresas tikslus, raidė į raidę. Parduotuvė nurodo telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keliuose skundžiamasi vėlavimu. Kas tai?'

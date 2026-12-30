@@ -37,13 +37,13 @@ open: https://chatgpt.com
 steps:
   - title: Tas pats klausimas – kitas atsakymas
     kind: read
-    text: Kai nepasakote, kokio atsakymo reikia, DI sprendžia pats. Dažnai išeina ilgas tekstas su sunkiais žodžiais.
+    text: Kai nepasakote, kokio atsakymo reikia, DI sprendžia pats. Dažnai parašo ilgą tekstą sudėtingais žodžiais.
     compare:
       - text: „Kaip nuorinti radiatorių?“
-        why: DI pats nuspręs, kiek ir kaip rašyti. Gali išeiti ilgas tekstas.
+        why: DI pats nuspręs, kiek ir kaip rašyti. Gali parašyti ilgą tekstą.
         good: false
       - text: „Kaip nuorinti radiatorių? Atsakyk 5 trumpais sunumeruotais žingsniais, paprastais žodžiais.“
-        why: Tinka. Gausite trumpus žingsnius, kuriuos lengva sekti darant.
+        why: Tinka. Gausite trumpus žingsnius, pagal kuriuos patogu dirbti.
         good: true
   - title: Išbandykite mūsų pavyzdį
     kind: do
@@ -93,7 +93,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, ką norite padaryti ar suprasti. Prašymo žodžius keiskite, kaip patogu.
+      Paklauskite apie tai, ką norite padaryti ar suprasti. Prašymo žodžius keiskite, kaip patogu.
     there: Ten įklijuokite prašymą, po juo parašykite klausimą ir paspauskite rodyklę.
     prompt: 'Atsakyk trumpai, sunumeruotais žingsniais, paprastais žodžiais, be angliškų terminų. Mano klausimas:'
     image:
@@ -105,7 +105,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, ką norite padaryti ar suprasti. Prašymo žodžius keiskite, kaip patogu.
+      Paklauskite apie tai, ką norite padaryti ar suprasti. Prašymo žodžius keiskite, kaip patogu.
     there: Ten įklijuokite prašymą, po juo parašykite klausimą ir paspauskite Enter.
     prompt: 'Atsakyk trumpai, sunumeruotais žingsniais, paprastais žodžiais, be angliškų terminų. Mano klausimas:'
     image:

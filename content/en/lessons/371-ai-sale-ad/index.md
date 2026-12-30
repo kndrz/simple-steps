@@ -17,7 +17,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 640
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ae4818dc5453", practice: "f010c9d8cff3"}
+translatedFrom: {lang: lt, source: "4486278a550d", practice: "fe5189de1669"}
 title: Selling something you no longer need? AI can help write the ad
 summary: A bike, a pram or tools? Tell AI what it is, what condition it's in and the price. Then check it hasn't made anything up.
 minutes: 4

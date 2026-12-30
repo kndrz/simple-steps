@@ -32,9 +32,9 @@ uses: [mouse-touchpad]
 skills: {battery-percent-computer: Pažiūrėti kompiuterio akumuliatoriaus įkrovą procentais}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – užveskite pelės žymeklį ant akumuliatoriaus ženklo dešinėje apačioje. Pasirodys skaičius procentais.
-  - „Mac“ – „System Settings“ › „Menu Bar“ › „Battery“ › „Battery Options“. Įjunkite „Show Percentage“.
-  - „Chromebook“ – spustelėkite laikrodį dešinėje apačioje. Skydelyje matysite procentus.
+  - „Windows“ kompiuteryje užveskite pelės žymeklį ant akumuliatoriaus ženklo dešinėje apačioje. Pasirodys skaičius procentais.
+  - „Mac“ kompiuteryje atidarykite nustatymus „System Settings“ › „Menu Bar“ › „Battery“ › „Battery Options“ ir įjunkite jungiklį „Show Percentage“.
+  - „Chromebook“ kompiuteryje spustelėkite laikrodį dešinėje apačioje. Skydelyje matysite procentus.
   - Liko mažiau nei 20 procentų? Prijunkite įkroviklį.
 steps:
   - title: Užteks ar ne?
@@ -55,7 +55,7 @@ steps:
     image:
       src: media/shared/laptoppct/windows.svg
       alt: 'Nešiojamasis kompiuteris. 1 – užduočių juostos dešinėje apibrėžtas akumuliatoriaus ženklas, virš jo – langelis su skaičiumi 76 %.'
-  - title: Arba spustelėkite jį
+  - title: Arba spustelėkite ženklą
     kind: do
     away: none
     only: [windows]
@@ -77,10 +77,10 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Įjunkite **Show Percentage** (1) ir spustelėkite **Done** (2). Skaičius atsiras ekrano viršuje, šalia akumuliatoriaus ženklo.
+    text: Įjunkite jungiklį **Show Percentage** (1) ir spustelėkite **Done** (2). Skaičius atsiras ekrano viršuje, šalia akumuliatoriaus ženklo.
     image:
       src: media/shared/laptoppct/mac-switch.svg
-      alt: 'Akumuliatoriaus parinkčių langelis. 1 – apibrėžta pirma eilutė su išjungtu jungikliu. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Akumuliatoriaus parinkčių langas. 1 – apibrėžta pirma eilutė su išjungtu jungikliu. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Show Percentage, Done]
   - title: Spustelėkite laikrodį
     kind: do

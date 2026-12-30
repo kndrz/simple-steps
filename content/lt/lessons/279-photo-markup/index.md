@@ -23,7 +23,7 @@ order: 548
 group: device
 reviewed: 2026-12-27
 title: Apveskite nuotraukoje tai, ką norite parodyti
-summary: Plyšį sienoje – meistrui, mygtuką ekrano nuotraukoje – draugui. Nuotraukų programėlėje yra rašiklis – apveskite, ir viskas aišku be ilgų paaiškinimų.
+summary: Meistrui parodykite plyšį sienoje, draugui – mygtuką ekrano kopijoje. Nuotraukų programėlėje yra rašiklis – apveskite, ir viskas aišku be ilgų paaiškinimų.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -35,11 +35,11 @@ short:
   - Atidarykite nuotrauką ir paspauskite **Redaguoti** (slankiklius).
   - Paspauskite **Žymėjimas**, pasirinkite rašiklį ir spalvą.
   - Pirštu apveskite tai, ką norite parodyti.
-  - „Android“ – paspauskite varnelę ir išsaugokite kaip kopiją. „iPhone“ – du kartus **Atlikta**.
+  - „Android“ telefone paspauskite varnelę ir išsaugokite kaip kopiją. „iPhone“ telefone du kartus paspauskite **Atlikta**.
 steps:
   - title: Parodykite, o ne aiškinkite
     kind: read
-    text: Siunčiate meistrui sienos nuotrauką. Jei plyšį apvesite raudonai, jis iškart supras, kur žiūrėti.
+    text: Siunčiate meistrui sienos nuotrauką. Jei plyšį apvesite raudonai, meistras iškart supras, kur žiūrėti.
     compare:
       - text: Nuotrauka, kurioje plyšys apvestas
         why: Meistras iš karto mato, apie ką kalbate.
@@ -105,4 +105,4 @@ steps:
       marked: [Atlikta]
     tip: Pasikeičia pati nuotrauka. Norėsite originalo? Vėl paspauskite **Redaguoti**, tada **Grąžinti**.
 ---
-Taip pat galite pabraukti eilutę laiške, apvesti susitikimo vietą žemėlapio ekrano nuotraukoje ar parašyti žodį ant nuotraukos. Paskui nuotrauką nusiųskite kaip įprastai.
+Lygiai taip galite pabraukti eilutę laiške, apvesti susitikimo vietą žemėlapio ekrano kopijoje ar užrašyti žodį ant nuotraukos. Paskui nuotrauką nusiųskite kaip įprastai.

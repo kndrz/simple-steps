@@ -36,8 +36,8 @@ skills: {pair-headphones-computer: Prijungti belaides ausines prie kompiuterio}
 platforms: [windows, mac, chromebook]
 short:
   - Įjunkite susiejimą ausinėse. Atidarykite dėklą ir palaikykite nuspaudę jo mygtuką, kol lemputė ims mirksėti.
-  - „Windows“ kompiuteryje apačioje dešinėje spustelėkite interneto ženklą, tada rodyklę prie „Bluetooth“.
-  - „Mac“ kompiuteryje atidarykite nustatymus (**System Settings**), tada „Bluetooth“.
+  - „Windows“ kompiuteryje apačioje dešinėje spustelėkite interneto ženklą, tada rodyklę prie „Bluetooth“ plytelės.
+  - „Mac“ kompiuteryje atidarykite nustatymus (**System Settings**), tada skiltį „Bluetooth“.
   - „Chromebook“ kompiuteryje apačioje dešinėje spustelėkite laiką, tada „Bluetooth“ ir **Susieti naują įrenginį**.
   - Sąraše spustelėkite ausinių pavadinimą. Kitą kartą užteks atidaryti dėklą.
 steps:
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
-    tip: Ausinės be dėklo, dedamos ant galvos? Palaikykite nuspaudę jų įjungimo mygtuką, kol lemputė ims mirksėti. Kaip tiksliai, parašyta ausinių instrukcijoje.
+    tip: Ausinės be dėklo, dedamos ant galvos? Palaikykite nuspaudę jų įjungimo mygtuką, kol lemputė ims mirksėti. Kaip tiksliai tai padaryti, parašyta ausinių instrukcijoje.
   - title: Atidarykite „Bluetooth“
     kind: do
     only: [windows]

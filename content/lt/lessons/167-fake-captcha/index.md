@@ -16,7 +16,7 @@ order: 407
 group: safe
 reviewed: 2026-12-26
 title: Puslapyje liepiama spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė
-summary: Tikras patikrinimas „Aš ne robotas“ viską atlieka pačiame puslapyje. Liepiama paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
+summary: Tikras patikrinimas „Aš ne robotas“ visas vyksta pačiame puslapyje. Liepiama paspausti klavišų derinį ar ką nors įklijuoti? Uždarykite puslapį.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -25,7 +25,7 @@ skills: {fake-captcha: Atpažinti netikrą „Aš ne robotas“ patikrinimą}
 platforms: [windows, mac]
 sensitive: true
 short:
-  - Tikras patikrinimas prašo pažymėti langelį, pasirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
+  - Per tikrą patikrinimą prašoma pažymėti langelį, pasirinkti paveikslėlius ar sudėti dėlionę – visa tai pačiame puslapyje.
   - Puslapyje liepiama paspausti klavišų derinį (pavyzdžiui, „Windows“ ir R), ką nors įklijuoti ar atidaryti „Terminal“? Tai apgaulė.
   - Nieko nespauskite – uždarykite skirtuką.
   - Jau paspaudėte? Atjunkite internetą ir tame kompiuteryje neberašykite slaptažodžių. Skambinkite į banką.
@@ -46,7 +46,7 @@ steps:
         why: Kompiuteryje įsidiegs programa, kuri vagia slaptažodžius ir banko duomenis.
         good: false
       - text: Nieko nespausti ir uždaryti skirtuką
-        why: Tinka. Tikras patikrinimas klavišų derinių ir įklijavimo niekada neprašo.
+        why: Tinka. Per tikrą patikrinimą niekada neprašoma spausti klavišų ar ką nors įklijuoti.
         good: true
   - title: Pamatėte tokį puslapį? Uždarykite skirtuką
     kind: read
@@ -58,6 +58,6 @@ steps:
   - title: Jau paspaudėte?
     kind: read
     text: |
-      Atjunkite internetą: ištraukite laidą arba išjunkite „Wi‑Fi“. Tame kompiuteryje neberašykite slaptažodžių. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti meistrui.
+      Atjunkite internetą: ištraukite laidą arba išjunkite „Wi-Fi“. Tame kompiuteryje neberašykite slaptažodžių. Paskambinkite į banką. Telefonu pasikeiskite el. pašto ir banko slaptažodžius. Kompiuterį duokite patikrinti meistrui.
 ---
-Tikras patikrinimas viską atlieka pačiame puslapyje ir klavišų derinių neprašo. Kaip atpažinti kitus sukčius, rodo 4 pamoka.
+Tikras patikrinimas visas vyksta pačiame puslapyje, ir klavišų derinių per jį neprašoma. Kaip atpažinti kitus sukčius, rodo 4 pamoka.

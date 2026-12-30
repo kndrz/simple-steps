@@ -12,7 +12,7 @@
 id: 307-find-old-message
 status: published
 unverified: "nobody has tried search in WhatsApp on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "f181d30b1a46", practice: "865f16b66bba"}
+translatedFrom: {lang: lt, source: "605be61283a1", practice: "af9a7aab7c36"}
 order: 576
 group: talk
 reviewed: 2026-12-27

@@ -25,7 +25,7 @@ skills: {phone-call: "Paskambinti, atsiliepti ir perskambinti"}
 platforms: [android, iphone]
 short:
   - Norėdami paskambinti, atidarykite programėlę „Telefonas“, raskite žmogų ir paspauskite ragelį.
-  - Skambina jums? Paspauskite ar nubraukite žalią ragelį.
+  - Skambina jums? Paspauskite ar perbraukite žalią ragelį.
   - Pokalbį baigsite paspaudę raudoną, žemyn nuleistą ragelį.
   - Praleistas skambutis – sąrašo viršuje. Paspauskite jį ir perskambinkite.
 steps:
@@ -40,11 +40,11 @@ steps:
   - title: Atsiliepkite
     kind: do
     away: true
-    text: Kai skambina jums, paspauskite arba nubraukite žalią ragelį (1). Negalite kalbėti? Paspauskite raudoną, nuleistą ragelį (2).
+    text: Kai skambina jums, paspauskite arba perbraukite žalią ragelį (1). Negalite kalbėti? Paspauskite raudoną, nuleistą ragelį (2).
     image:
       src: media/shared/call/call-answer.svg
       alt: 'Telefonas su gaunamu skambučiu. 1 – dešinėje apibrėžtas žalias ragelis. 2 – kairėje apibrėžtas raudonas ragelis.'
-    tip: Skambutis rodomas juostele viršuje? Paspauskite žalią mygtuką joje. Nepavyksta? Nubraukite ragelį aukštyn ar į šoną.
+    tip: Skambutis rodomas juostele viršuje? Paspauskite žalią mygtuką joje. Nepavyksta? Perbraukite ragelį aukštyn ar į šoną.
   - title: Perskambinkite
     kind: do
     away: true
@@ -53,6 +53,6 @@ steps:
       src: media/shared/call/call-missed.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su skambučių sąrašu. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'
     tip: Skiltis gali vadintis „Naujausi“, „Pagrindinis“ ar „Skambučiai“.
-    warning: Praleistas skambutis iš nežinomo užsienio numerio? Neperskambinkite – tai gali būti sukčių triukas, kuris brangiai kainuos.
+    warning: Praleidote skambutį iš nežinomo užsienio numerio? Neperskambinkite – tai gali būti sukčių triukas, kuris brangiai kainuos.
 ---
 Raudonas nuleistas ragelis visada baigia pokalbį. Paspaudėte ne tą? Paskambinkite dar kartą.

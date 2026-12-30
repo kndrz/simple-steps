@@ -26,8 +26,8 @@ skills: {app-permissions: Patikrinti programėlių leidimus}
 uses: [install-app]
 platforms: [android, iphone]
 short:
-  - „Android“ – nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
-  - „iPhone“ – nustatymuose paspauskite „Privatumas ir sauga“.
+  - „Android“ telefono nustatymų paieškoje įrašykite „leidim“ ir paspauskite „Leidimų tvarkytuvė“.
+  - „iPhone“ telefono nustatymuose paspauskite „Privatumas ir sauga“.
   - Pasirinkite mikrofoną, kamerą ar vietą ir peržiūrėkite programėles.
   - Programėlei, kuriai to nereikia, leidimą išjunkite.
 steps:

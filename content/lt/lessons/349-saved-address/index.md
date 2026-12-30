@@ -29,7 +29,7 @@ teaches: [saved-address]
 skills: {saved-address: Išsaugoti adresą naršyklėje}
 platforms: [windows, mac, chromebook]
 short:
-  - „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada **Nustatymai**.
+  - „Chrome“ naršyklės viršuje dešinėje spustelėkite tris taškus, tada **Nustatymai**.
   - Kairėje spustelėkite **Automatinis pildymas ir slaptažodžiai**, tada **Kontaktinė informacija**.
   - Spustelėkite **Pridėti**, įrašykite vardą, adresą ir telefoną, tada spustelėkite **Išsaugoti**.
   - Formoje spustelėkite pirmą laukelį ir pasirinkite savo adresą.
@@ -47,7 +47,7 @@ steps:
   - title: Atidarykite nustatymus
     kind: do
     away: true
-    text: „Chrome“ viršuje dešinėje spustelėkite tris taškus (1), tada **Nustatymai** (2). Nustatymai atsidarys naujame skirtuke.
+    text: „Chrome“ naršyklės viršuje dešinėje spustelėkite tris taškus (1), tada **Nustatymai** (2). Nustatymai atsidarys naujame skirtuke.
     image:
       src: media/shared/savedaddress/menu.svg
       alt: 'Naršyklės langas su atidarytu meniu. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apačioje apibrėžta eilutė su krumpliaračiu.'

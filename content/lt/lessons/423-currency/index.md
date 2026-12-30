@@ -52,7 +52,7 @@ steps:
     kind: do
     open: {url: https://www.google.com, name: Google}
     text: „Google“ paieška parodys kainą jūsų valiuta.
-    there: Įrašykite kainą ir kodą, pavyzdžiui, 79 USD (1). Viršuje matysite sumą jūsų valiuta (2).
+    there: Įrašykite kainą ir kodą, pavyzdžiui, 79 USD (1). Viršuje matysite sumą savo valiuta (2).
     image:
       src: media/shared/currency/search.svg
       alt: 'Paieškos puslapis. 1 – viršuje apibrėžtas paieškos laukelis su įrašyta kaina. 2 – po juo, kortelėje su dviem eilutėmis, apibrėžta apatinė suma.'

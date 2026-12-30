@@ -4,7 +4,7 @@ check:
   - question: Telefono ekranas staiga atrodo kaip dešiniajame telefone. Kas nutiko?
     image:
       src: media/shared/screenzoom/zoomed.svg
-      alt: 'Du telefonai. Kairėje – pagrindinis ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matosi kelios didelės programėlės, nukirptos kraštuose.'
+      alt: 'Du telefonai. Kairėje – pradžios ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matyti kelios didelės programėlės, nukirptos kraštuose.'
     answers:
       - text: Įsijungė didinimas.
         right: true
@@ -18,7 +18,7 @@ check:
       - text: Dukart paspaudžiu ekraną trimis pirštais.
         right: true
         why: Tas pats judesys grąžina įprastą dydį.
-      - text: Laikau šoninį mygtuką, kol telefonas išsijungs.
+      - text: Laikau nuspaustą šoninį mygtuką, kol telefonas išsijungs.
         why: Išjungti nereikia – užtenka judesio trimis pirštais.
       - text: Paspaudžiu ekraną vienu pirštu dešimt kartų.
         why: Vienas pirštas didinimo neišjungia.

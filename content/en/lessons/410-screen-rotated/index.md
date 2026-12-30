@@ -12,7 +12,7 @@
 id: 410-screen-rotated
 status: published
 unverified: "the Windows orientation options and the question whether to keep the changes weren't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "c30310e3f112", practice: "e77b6dd9e64a"}
+translatedFrom: {lang: lt, source: "19bf9589dc2b", practice: "e77b6dd9e64a"}
 order: 679
 group: device
 reviewed: 2026-12-28

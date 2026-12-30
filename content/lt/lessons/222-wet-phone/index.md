@@ -55,10 +55,10 @@ teaches: [wet-phone]
 skills: {wet-phone: 'Pasirūpinti sušlapusiu telefonu'}
 platforms: [android, iphone]
 short:
-  - Perskaitykite iš anksto, o prireikus atidarykite kitame telefone ar kompiuteryje.
+  - Perskaitykite pamoką iš anksto, o prireikus atidarykite ją kitame telefone ar kompiuteryje.
   - Jei telefonas prijungtas prie kroviklio, pirma sausomis rankomis ištraukite kištuką iš lizdo ir tik tada imkite telefoną.
-  - „Android“ telefoną iškart išjunkite. Nuimkite dėklą, nušluostykite ir, laikydami jungtimi žemyn, pastuksenkite į delną.
-  - Palikite sausoje, vėdinamoje vietoje. Ryžiai, plaukų džiovintuvas ir krapštukai gali pakenkti.
+  - „Android“ telefoną iškart išjunkite. Nuimkite dėklą, nušluostykite telefoną ir, laikydami jungtimi žemyn, pastuksenkite juo į delną.
+  - Palikite jį sausoje, vėdinamoje vietoje. Ryžiai, plaukų džiovintuvas ir krapštukai gali pakenkti.
   - Laidu nekraukite, kol visiškai išdžius. Jei telefonas kaista ar išsipūtė, neškite į taisyklą.
 steps:
   - title: Pirma kištukas, tada telefonas
@@ -86,7 +86,7 @@ steps:
     text: Atjunkite ausines ar kitus laidus ir nuimkite dėklą (1). Nušluostykite telefoną minkšta sausa šluoste (2). Jei ant jo pateko gėrimo ar jūros vandens, telefoną dar ir išjunkite.
     image:
       src: media/shared/wet/wet-wipe-iphone.svg
-      alt: 'Du „iPhone“ su vandens lašais. 1 – apibrėžtas dėklas, iš kurio telefonas traukiamas aukštyn. 2 – apibrėžta šluostė ant telefono.'
+      alt: 'Du „iPhone“ telefonai su vandens lašais. 1 – apibrėžtas dėklas, iš kurio telefonas traukiamas aukštyn. 2 – apibrėžta šluostė ant telefono.'
     tip: Kaip išjungti? Palaikykite nuspaudę šoninį ir bet kurį garsumo mygtuką, tada perbraukite viršutinį slankiklį. Jei apačioje yra apvalus mygtukas, palaikykite nuspaudę vien šoninį. „Apple“ pataria išjungtą telefoną valyti vos drėgna šluoste.
   - title: Iškratykite vandenį ir džiovinkite
     kind: do
@@ -94,7 +94,7 @@ steps:
     text: Laikykite telefoną krovimo jungtimi žemyn ir švelniai pastuksenkite juo į delną (1). Palikite sausoje, vėdinamoje vietoje (2). Į jungtį nieko nekiškite. Netinka nei ryžiai, nei plaukų džiovintuvas, nei radiatorius, nei suslėgtas oras.
     image:
       src: media/shared/wet/wet-dry.svg
-      alt: '1 – virš delno apibrėžtas telefono apatinis kraštas, laša vanduo. 2 – ant stalo apibrėžtas telefonas ant šluostės. Dešinėje raudonais kryžiukais pažymėti ryžiai, plaukų džiovintuvas ir krapštukas.'
+      alt: '1 – virš delno apibrėžtas telefono apatinis kraštas, laša vanduo. 2 – ant stalo apibrėžtas telefonas ant šluostės. Dešinėje raudonais kryželiais pažymėti ryžiai, plaukų džiovintuvas ir krapštukas.'
     tip: Kodėl? Ryžių dalelės ir karštis gali telefoną sugadinti, o įkištas daiktas – pažeisti jungtį. „Samsung“ lietuviškame puslapyje krapštukai leidžiami, „Apple“ jų neleidžia. Saugiau jų nekišti. Vėsus ventiliatorius tinka.
   - title: Kraukite tik sausą
     kind: do
@@ -116,10 +116,10 @@ steps:
     tip: Kraunant drėgną, jungtis gali surūdyti. Turite belaidį kroviklį? Jis tinka, kai telefono nugarėlė sausa. Senesni nei „iPhone XS“ telefonai apie skystį neįspėja, todėl tiesiog palaukite.
   - title: Kada nešti į taisyklą
     kind: spot
-    text: 'Neškite, jei pateko jūros vandens ar saldaus gėrimo (1), išdžiūvęs telefonas nesikrauna (2), kaista (3) arba išsipūtė (4). Karšto ar išsipūtusio nekraukite, nespauskite ir nebenaudokite.'
+    text: 'Neškite, jei ant telefono pateko jūros vandens ar saldaus gėrimo (1), išdžiūvęs jis nesikrauna (2), kaista (3) arba išsipūtė (4). Karšto ar išsipūtusio nekraukite, nespauskite ir nebenaudokite.'
     image:
       src: media/shared/wet/wet-repair.svg
-      alt: 'Keturi paveikslėliai. 1 – telefonas bangose ir stiklinė gėrimo. 2 – telefonas su krovikliu ir kryžiukas. 3 – telefonas ir termometras. 4 – iš šono matomas telefonas išsipūtusia nugarėle.'
-    tip: Druska ir nešvarumai spartina rūdijimą, todėl parodykite telefoną, net jei jis veikia. Vandeniui atsparų „Samsung“ po jūros vandens gamintojas pataria 1–3 minutes skalauti švariame vandenyje. Kitų telefonų taip neskalaukite.
+      alt: 'Keturi paveikslėliai. 1 – telefonas bangose ir stiklinė gėrimo. 2 – telefonas su krovikliu ir kryželis. 3 – telefonas ir termometras. 4 – iš šono matomas telefonas išsipūtusia nugarėle.'
+    tip: Druska ir nešvarumai spartina rūdijimą, todėl parodykite telefoną meistrui, net jei veikia. Vandeniui atsparų „Samsung“ telefoną po jūros vandens gamintojas pataria 1–3 minutes skalauti švariame vandenyje. Kitų telefonų taip neskalaukite.
 ---
 Telefonas vėl veikia? Rūdys viduje gali atsirasti ir vėliau. Šiandien patikrinkite, ar nuotraukos turi atsarginę kopiją: [Išsaugokite nuotraukas, jei telefonas sugestų](lesson:36-photo-backup).

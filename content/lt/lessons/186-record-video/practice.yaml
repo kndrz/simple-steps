@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys filmuoja ir siunčia tikru telefonu (2–4 žingsniai).
 check:
-  - question: Automobilis užvedamas su keistu barškesiu. Meistras nori jį išgirsti. Ką siunčiate?
+  - question: Užvedamas automobilis keistai barška. Meistras nori išgirsti tą garsą. Ką siunčiate?
     answers:
       - text: Variklio nuotrauką iš arti.
         why: Nuotraukoje garso nėra, o meistrui reikia išgirsti barškesį.

@@ -33,7 +33,7 @@ short:
   - Atidarykite nustatymus – jų ženklas yra krumpliaratis.
   - „Android“ telefone paieškoje įrašykite „lang“ ir paspauskite pirmą rezultatą.
   - „iPhone“ telefone paspauskite eilutę su krumpliaračiu, tada eilutę su gaubliu.
-  - Pridėkite kalbą – sąraše ji parašyta lietuviškai, „Lietuvių“ – ir padarykite ją pagrindine.
+  - Pridėkite lietuvių kalbą (sąraše ji parašyta lietuviškai – „Lietuvių“) ir padarykite ją pagrindine.
 steps:
   - title: Ko ieškoti, kai meniu neperskaitote
     kind: read
@@ -42,18 +42,18 @@ steps:
       alt: 'Trys ženklai vienas šalia kito: krumpliaratis, gaublys ir pliusas.'
     text: |
       Ženklai visomis kalbomis tie patys: nustatymai – krumpliaratis, kalbos – gaublys, pridėti – pliusas.
-      Kalbų sąraše kiekvienos kalbos pavadinimas parašytas ta kalba, todėl „Lietuvių“ rasite. Paspaudėte ne tą? Rodyklė ‹ viršuje kairėje grąžina atgal. Nieko neištrinsite.
+      Kalbų sąraše kiekvienos kalbos pavadinimas parašytas ta kalba, todėl žodį „Lietuvių“ rasite. Paspaudėte ne tą? Rodyklė ‹ viršuje kairėje grąžina atgal. Nieko neištrinsite.
   - title: Raskite kalbas
     kind: do
     only: [android]
     away: true
-    text: Programėlėje **Nustatymai** paspauskite didinamąjį stiklą (1). Įrašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra arba paieška nieko neranda? Paspauskite „Įstrigote?“ viršuje.
+    text: Programėlėje **Nustatymai** paspauskite didinamąjį stiklą (1). Įrašykite „lang“ ir paspauskite pirmą rezultatą (2). Tokių raidžių nėra arba paieška nieko neranda? Šios pamokos viršuje paspauskite mygtuką „Įstrigote?“.
     image:
       src: media/shared/language/lang-find-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su gaublio ženklu.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Nustatymų apačioje paspauskite eilutę su raide „i“ apskritime, tada eilutę su gaubliu. „Samsung“ telefone – eilutę su slankikliais, tada pačią pirmą eilutę.
+    tip: Galima ir be paieškos. Nustatymų apačioje paspauskite eilutę su raide „i“ apskritime, tada eilutę su gaubliu. „Samsung“ telefone paspauskite eilutę su slankikliais, tada pačią pirmą eilutę.
   - title: Pridėkite lietuvių kalbą
     kind: do
     only: [android]
@@ -62,12 +62,12 @@ steps:
     image:
       src: media/shared/language/lang-add-android.svg
       alt: 'Du telefonai. 1 – po vienos kalbos eilute apibrėžta eilutė su pliuso ženklu. 2 – kitame ekrane, kalbų sąraše, apibrėžta viena eilutė.'
-    tip: Paklaus šalies? Pasirinkite „Lietuva“. „Lietuvių“ nėra? Paspauskite tris taškus viršuje dešinėje ir eilutę, kuri atsiras.
+    tip: Telefonas klausia šalies? Pasirinkite „Lietuva“. „Lietuvių“ nėra? Paspauskite tris taškus viršuje dešinėje ir eilutę, kuri atsiras.
   - title: Padarykite ją pagrindine
     kind: do
     only: [android]
     away: true
-    text: Telefonas paklaus, ar keisti kalbą – paspauskite dešinįjį mygtuką (1). Neklausia? Paspauskite tris taškus prie lietuvių kalbos ir pirmą eilutę (2), tada vėl dešinįjį mygtuką.
+    text: Telefonas paklaus, ar keisti kalbą, – paspauskite dešinįjį mygtuką (1). Neklausia? Paspauskite tris taškus prie lietuvių kalbos ir pirmą eilutę (2), tada vėl dešinįjį mygtuką.
     image:
       src: media/shared/language/lang-top-android.svg
       alt: 'Du telefonai. 1 – lange su dviem mygtukais apibrėžtas dešinysis. 2 – kitame ekrane prie antros kalbos apibrėžti trys taškai, šalia atsidariusiame sąraše – pirma eilutė.'

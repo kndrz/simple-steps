@@ -24,7 +24,7 @@ unverified: "Nobody has sent these requests to ChatGPT: it is not seen on a real
 order: 684
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "2fb658624777", practice: "8597f28f3232"}
+translatedFrom: {lang: lt, source: "1e05e74f41fd", practice: "a8f75b55d932"}
 title: Your dog or cat is missing? AI writes the notice fast
 summary: Tell AI where and when your pet went missing and what it looks like. It puts together a clear notice. Keep one mark to yourself; it shows you the real finder.
 minutes: 3

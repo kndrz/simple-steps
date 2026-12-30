@@ -46,7 +46,7 @@ short:
   - 'Jau paspaudėte ar sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 explain:
   image: media/shared/explain/stranger-at-door.svg
-  alt: Žmogus stovi prie atvirų savo namų durų ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
+  alt: Žmogus stovi prie atvirų savo namų durų ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryželis.
   lines:
     - Sukčius – tai nepažįstamasis prie jūsų durų su siuntiniu, kurio neužsisakėte.
     - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'

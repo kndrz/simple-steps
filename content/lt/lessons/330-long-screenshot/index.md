@@ -32,7 +32,7 @@ platforms: [android, iphone]
 short:
   - Padarykite ekrano kopiją, kaip įprastai.
   - „Android“ telefone apačioje paspauskite **Fiksuoti daugiau**, patempkite rėmelį iki galo ir išsaugokite.
-  - „iPhone“ telefone paspauskite kopiją, viršuje pasirinkite visą puslapį, tada varnelę ir išsaugojimą „Nuotraukose“.
+  - „iPhone“ telefone paspauskite kopiją, viršuje pasirinkite visą puslapį, tada paspauskite varnelę ir išsaugokite programoje „Nuotraukos“.
   - Ilga kopija atsiras tarp nuotraukų, kaip ir paprasta.
 steps:
   - title: Netelpa į vieną ekraną
@@ -78,7 +78,7 @@ steps:
     kind: do
     only: [iphone]
     away: browser
-    text: „Safari“ naršyklėje atidarykite ilgą puslapį, pavyzdžiui, receptą. Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija liko maža kampe? Paspauskite ją.
+    text: „Safari“ naršyklėje atidarykite ilgą puslapį, pavyzdžiui, receptą. Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Maža kopija liko kampe? Paspauskite ją.
     image:
       src: media/shared/basics/screenshot-iphone.svg
       alt: „iPhone“ viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
@@ -95,4 +95,4 @@ steps:
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
     tip: Skirtukų nėra? Visą puslapį galima išsaugoti „Safari“ naršyklėje, bet ne kiekvienoje programėlėje.
 ---
-Ilga kopija atsiras tarp nuotraukų, kaip ir paprasta. Prieš siųsdami ją kitiems, peržiūrėkite: joje matyti viskas, kas buvo puslapyje, ir adresas, ir užsakymo numeris. Ilgos kopijos mygtukas atsiranda tik ten, kur puslapį galima slinkti. Kaip padaryti paprastą kopiją, parodo [31 pamoka](lesson:31-take-screenshot). Reikia dokumento, o ne paveikslėlio? [Išsaugokite puslapį PDF failu](lesson:214-save-as-pdf).
+Ilga kopija atsiras tarp nuotraukų, kaip ir paprasta. Prieš siųsdami ją kitiems, peržiūrėkite – joje matyti viskas, kas buvo puslapyje: ir adresas, ir užsakymo numeris. Ilgos kopijos mygtukas atsiranda tik ten, kur puslapį galima slinkti. Kaip padaryti paprastą kopiją, rodo [31 pamoka](lesson:31-take-screenshot). Reikia dokumento, o ne paveikslėlio? [Išsaugokite puslapį PDF failu](lesson:214-save-as-pdf).

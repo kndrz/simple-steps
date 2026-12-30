@@ -10,7 +10,7 @@ check:
         why: Gal ir pakartos, bet svetainėje ją pažiūrėsite dabar.
       - text: Ieškau laidos nemokamų filmų svetainėse.
         why: Tokios svetainės dažnai pilnos apgaulingų reklamų. Žiūrėkite transliuotojo svetainėje.
-  - question: Telefone vaizdas mažas, ekrano viduryje. Kaip jį padidinti?
+  - question: Telefone vaizdas mažas, ekrano viduryje. Kaip jį padidinate?
     answers:
       - text: Priartinu ekraną dviem pirštais.
         why: Taip padidinsite visą puslapį, ne vaizdą. Paspauskite keturis kampus.

@@ -34,14 +34,14 @@ steps:
     kind: do
     open: {url: https://sheets.new, name: Google Skaičiuoklės}
     text: Paspauskite **Atidaryti sheets.new**. Atsidarys „Google Skaičiuoklės“ su tuščia lentele (1).
-    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir „Gmail“.
+    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip prisijungiate prie „Gmail“.
     image:
       src: media/shared/sheets/sheets-open.svg
       alt: 'Naršyklėje – tuščia lentelė. 1 – apibrėžti tušti langeliai, pirmasis viršuje kairėje pažymėtas mėlynai.'
       marked: [Atidaryti sheets.new]
   - title: Surašykite pirkinius ir kainas
     kind: do
-    text: 'Pirmame stulpelyje (1) surašykite pirkinius: plytelės, klijai, glaistas. Po kiekvieno žodžio paspauskite Enter. Tada spustelėkite langelį šalia „plytelės“ ir tokiu pat būdu surašykite kainas: 120, 35, 18 (2).'
+    text: 'Pirmame stulpelyje (1) surašykite pirkinius: plytelės, klijai, glaistas. Po kiekvieno žodžio paspauskite Enter. Tada spustelėkite langelį šalia žodžio „plytelės“ ir lygiai taip surašykite kainas: 120, 35, 18 (2).'
     image:
       src: media/shared/sheets/sheets-type.svg
       alt: 'Lentelė. 1 – pirmame stulpelyje apibrėžti trys žodžiai. 2 – antrame stulpelyje apibrėžti skaičiai 120, 35 ir 18.'

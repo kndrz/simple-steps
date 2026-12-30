@@ -26,5 +26,5 @@ check:
       - text: Įdiegti „WhatsApp“ ir paspausti „Atkurti“.
         right: true
         why: Prisijungus tuo pačiu numeriu ir prie tos pačios paskyros, „WhatsApp“ pats pasiūlys atkurti pokalbius.
-      - text: Nieko – pokalbiai atsiras patys.
+      - text: Nieko nedaryti – pokalbiai atsiras patys.
         why: Ne patys – reikia paspausti „Atkurti“, kai programėlė pasiūlys.

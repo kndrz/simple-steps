@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys įrašo šį pamokos puslapį savo telefonu (2–5 žingsniai).
 check:
-  - question: Siuntų programėlėje spaudžiate „Toliau“, bet niekas neįvyksta. Dukra telefonu klausia, ką tiksliai matote. Ką darote?
+  - question: Siuntų programėlėje spaudžiate „Toliau“, bet nieko neįvyksta. Dukra telefonu klausia, ką tiksliai matote. Ką darote?
     answers:
       - text: Žodžiais pasakoju, kas rodoma ekrane.
         why: Tai užtrunka, o dukrai tenka spėlioti. Įraše ji viską pamatys pati.
@@ -27,7 +27,7 @@ check:
     answers:
       - text: Telefone, tarp nuotraukų ir vaizdo įrašų.
         right: true
-        why: Ten jį peržiūrėsite ir bendrinimo ženklu nusiųsite į pokalbį.
+        why: Ten jį peržiūrėsite ir, paspaudę bendrinimo ženklą, nusiųsite į pokalbį.
       - text: Jis jau nusiųstas tam, kas man padeda.
         why: Telefonas pats nieko nesiunčia. Įrašas lieka telefone, kol jo nenusiunčiate.
       - text: Jis dingo, kai sustabdžiau įrašymą.

@@ -14,7 +14,7 @@
 id: 286-edit-message
 status: published
 unverified: "the WhatsApp words Edit and Edited not seen on a real phone; the steps come from the WhatsApp blog and articles"
-translatedFrom: {lang: lt, source: "c3ec6107fb74", practice: "a0463d69ac83"}
+translatedFrom: {lang: lt, source: "ac608409970c", practice: "20454f13b3e4"}
 order: 555
 group: talk
 reviewed: 2026-12-27
@@ -27,7 +27,7 @@ teaches: [edit-message]
 skills: {edit-message: Fix a message you have sent}
 platforms: [android, iphone]
 short:
-  - In the chat, hold your finger on your message.
+  - In a WhatsApp chat, hold your finger on your message.
   - On an Android phone, press the three dots at the top, then **Edit**. On an iPhone, press **Edit** straight away.
   - Fix the text and press the tick.
   - You can do this for 15 minutes after sending. The message gets the label “Edited”.
@@ -36,7 +36,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the chat and hold your finger on your message (1). At the top right, press the three dots (2), then **Edit** (3).
+    text: Open the WhatsApp chat and hold your finger on your message (1). At the top right, press the three dots (2), then **Edit** (3).
     image:
       src: media/shared/editmsg/hold-android.svg
       alt: 'Two phones. 1 – on the left, your selected message is ringed, 2 – the three dots at the right of the top bar are ringed. 3 – on the right, in the menu that opened, the third line is ringed.'
@@ -46,7 +46,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open the chat and hold your finger on your message (1). In the menu that opens, press **Edit** (2).
+    text: Open the WhatsApp chat and hold your finger on your message (1). In the menu that opens, press **Edit** (2).
     image:
       src: media/shared/editmsg/hold-iphone.svg
       alt: 'Two phones. 1 – on the left, your message is ringed. 2 – on the right, in the menu under the raised message, the fifth line, with a pencil, is ringed.'

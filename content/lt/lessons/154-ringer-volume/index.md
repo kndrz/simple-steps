@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/ringer/ringer-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas šone. 2 – po juosta apibrėžtas mygtukas su trimis taškais. Kitame – keturios juostos; 3 – apibrėžta juosta su varpeliu ir rodykle aukštyn.'
-    tip: Vietoj trijų taškų – rodyklė žemyn? Spauskite ją. Juosta su varpeliu pilka ir nejuda? Gal telefonas nutildytas – pirmiau grąžinkite garsą. Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą arba atidarykite skiltį „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
+    tip: Vietoj trijų taškų – rodyklė žemyn? Paspauskite ją. Juosta su varpeliu pilka ir nejuda? Gal telefonas nutildytas – pirmiau grąžinkite garsą. Juosta dingo, kol skaitėte? Paspauskite mygtuką dar kartą arba atidarykite skiltį „Nustatymai“ › „Garsas ir vibravimas“ („Samsung“ – „Garsai ir vibracija“ › „Garsumas“).
   - title: Pagarsinkite skambėjimą
     kind: do
     only: [iphone]

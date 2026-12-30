@@ -5,7 +5,7 @@ check:
     answers:
       - text: Užrakinu ją programėlėje.
         right: true
-        why: Radę namie ją atrakinsite, o pametus ja niekas nesumokės.
+        why: Radę namie, ją atrakinsite, o jei pametėte – ja niekas nesumokės.
       - text: Laukiu iki vakaro, gal atsiras.
         why: Per tą laiką kortele gali kas nors mokėti. Užrakinkite dabar.
       - text: Iš karto užblokuoju visam laikui.

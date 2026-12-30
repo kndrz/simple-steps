@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 384 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Visos telefono nuotraukos išeina lyg per rūką. Ką darote pirmiausia?
+  - question: Visos telefonu darytos nuotraukos atrodo lyg per rūką. Ką darote pirmiausia?
     answers:
       - text: Nuvalau objektyvą minkšta šluoste.
         right: true
@@ -9,7 +9,7 @@ check:
       - text: Įdiegiu kitą kameros programėlę.
         why: Pirma nuvalykite objektyvą – programėlė dėmės nenuvalys.
       - text: Fotografuoju su blykste.
-        why: Pro dėmę ir su blykste išeis neryšku.
+        why: Pro dėmę ir su blykste nuotrauka bus neryški.
   - question: Fotografuojate sąskaitą, bet ryškus tik stalo kraštas, o raidės – ne. Ką darote?
     answers:
       - text: Pasuku telefoną šonu.
@@ -18,8 +18,8 @@ check:
         right: true
         why: Kamera išryškins tą vietą, kurią paspaudėte.
       - text: Prieinu dar arčiau sąskaitos.
-        why: Iš per arti raidės gali likti neryškios.
-  - question: Nuotrauka padaryta. Kaip greitai patikrinti, ar ji ryški?
+        why: Fotografuojant iš per arti, raidės gali likti neryškios.
+  - question: Nuotrauka padaryta. Kaip patikrinate, ar ji ryški?
     answers:
       - text: Atidarau ją ir padidinu dviem pirštais.
         right: true

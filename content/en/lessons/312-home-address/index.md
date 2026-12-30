@@ -14,7 +14,7 @@ status: published
 order: 581
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "18d4c068a8c8", practice: "f1897bc7dd14"}
+translatedFrom: {lang: lt, source: "2a90febfda2e", practice: "e5f1916f7ade"}
 unverified: "“Home address”, “Save” and “Directions” come from Google's help; nobody has seen on a real phone how Home shows in the map's search"
 title: Save your home address and find the way home fast
 summary: In a strange town or tired, you won't need to type the whole address. Save your home address in your Google account, and the map finds the way home from the word “home”.

@@ -50,7 +50,7 @@ steps:
     text: |
       Taisote žodį laiške, o raidės už jo dingsta. Ką darote?
     compare:
-      - text: Perrašau visą laišką iš naujo
+      - text: Rašau visą laišką iš naujo
         why: Ne. Užtenka paspausti vieną klavišą.
         good: false
       - text: Paspaudžiu klavišą Insert
@@ -63,7 +63,7 @@ steps:
     image:
       src: media/shared/overtype/insert-key.svg
       alt: 'Dešinysis viršutinis klaviatūros kampas. 1 – apibrėžtas klavišas Ins šalia klavišo Del.'
-    tip: Nešiojamajame kompiuteryje Insert kartais būna ant to paties klavišo su kitu ženklu. Tada, laikydami nuspaustą Fn, paspauskite Insert.
+    tip: Nešiojamajame kompiuteryje Insert kartais būna ant vieno klavišo su kitu ženklu. Tada, laikydami nuspaustą Fn, paspauskite Insert.
   - title: Grąžinkite raides
     kind: do
     away: true

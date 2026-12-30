@@ -20,7 +20,7 @@ order: 712
 group: device
 reviewed: 2026-12-28
 title: Belaidė pelė nustojo veikti? Patikrinkite jungiklį, baterijas ir imtuvą
-summary: Žymeklis ekrane nebejuda, nors pelę stumdote? Dažniausiai išsikrovė baterijos, išjungtas jungiklis pelės apačioje arba imtuvas blogai įkištas. Patikrinkite visus tris – naujos pelės dažnai nereikia.
+summary: Žymeklis ekrane nebejuda, nors pelę stumdote? Dažniausiai išsikrovė baterijos, išjungtas jungiklis pelės apačioje arba imtuvas blogai įkištas. Patikrinkite visus tris dalykus – naujos pelės dažnai nereikia.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -69,12 +69,12 @@ steps:
       src: media/shared/mouse/receiver.svg
       alt: 'Nešiojamojo kompiuterio šonas su dviem USB lizdais. 1 – apibrėžtas ištraukiamas mažas imtuvas. 2 – apibrėžtas kitas lizdas, į jį rodo rodyklė.'
     tip: Imtuvas įkištas į klaviatūrą ar monitorių? Įkiškite jį tiesiai į kompiuterį.
-  - title: Vis tiek neveikia?
+  - title: Pelė vis tiek neveikia?
     kind: read
     text: |
-      Pelė be imtuvo, su „Bluetooth“? Susiekite ją su kompiuteriu iš naujo, kaip ausines. Nepadėjo? Išbandykite pelę su kitu kompiuteriu – gal ji sugedo.
+      Pelė be imtuvo, su „Bluetooth“? Susiekite ją su kompiuteriu iš naujo, kaip ausines. Nepadėjo? Pabandykite prijungti pelę prie kito kompiuterio – gal ji sugedo.
     tip: Žymeklis trūkčioja? Nuvalykite pelės apačią ir padėkite pelę ant kilimėlio ar popieriaus lapo.
 ---
-Kaip naudotis pele ir jutikliniu pultu, rodo pamoka [„Naudokitės pele ir jutikliniu pultu“](lesson:169-mouse-touchpad). „Bluetooth“ pelė susiejama taip pat kaip ausinės – kaip, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).
+Kaip naudotis pele ir jutikliniu pultu, rodo pamoka [„Naudokitės pele ir jutikliniu pultu“](lesson:169-mouse-touchpad). „Bluetooth“ pelė susiejama taip pat kaip ausinės. Kaip tai padaryti, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).
 
 Neveikia visas kompiuteris, ne tik pelė? Padės pamoka [„Kompiuteris neįsijungia? Patikrinkite kroviklį ir palaikykite mygtuką“](lesson:444-computer-wont-start).

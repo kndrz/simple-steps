@@ -41,7 +41,7 @@ short:
   - Atidarykite programėlę **Nustatymai** ir paspauskite paieškos laukelį su didinamuoju stiklu.
   - „Android“ telefone jis viršuje, „iPhone“ – apačioje arba viršuje. Nematote? Perbraukite sąrašą žemyn.
   - Parašykite kelias pirmas žodžio raides, pvz., „šviesum“, ir paspauskite rastą eilutę.
-  - Nieko nerado? Parašykite kitą žodį – šviesumą „Samsung“ vadina ryškumu.
+  - Paieška nieko nerado? Parašykite kitą žodį – šviesumą „Samsung“ vadina ryškumu.
 steps:
   - title: Kur ta eilutė?
     kind: read
@@ -67,7 +67,7 @@ steps:
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: „Samsung“ telefone didinamasis stiklas – viršuje dešinėje. Nieko nerado? Parašykite „ryškum“ – taip šviesumą vadina „Samsung“.
+    tip: „Samsung“ telefone didinamasis stiklas – viršuje dešinėje. Paieška nieko nerado? Parašykite „ryškum“ – taip šviesumą vadina „Samsung“.
   - title: Raskite šviesumą
     kind: do
     only: [iphone]
@@ -78,7 +78,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų apačioje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, virš laukelio apibrėžta pirmoji rasta eilutė.'
       marked: [paieškos laukelį]
       unmarked: {Nustatymai: earlier}
-    tip: Rezultatai rodomi jau rašant, tad užtenka kelių pirmų raidžių. Nieko nerado? Parašykite trumpiau arba kitą žodį.
+    tip: Rezultatai rodomi jau rašant, tad užtenka kelių pirmų raidžių. Paieška nieko nerado? Parašykite trumpiau arba kitą žodį.
   - title: Ieškokite savo žodžio
     kind: do
     away: true
@@ -89,4 +89,4 @@ steps:
       marked: [kryželį]
     tip: Rašykite žodžio pradžią – „šrift“, ne „šriftas“. Pavadinimuose žodžių galūnės būna kitokios, pvz., „Šrifto dydis“.
 ---
-Paieška praverčia ir kitose pamokose: jei kelias į nustatymą jūsų telefone kitoks, ieškokite paskutinio jo žodžio. Pavyzdžiui, „Nustatymai › Ekranas › Šrifto dydis“ – parašykite „šrift“.
+Paieška praverčia ir kitose pamokose: jei kelias į nustatymą jūsų telefone kitoks, ieškokite pagal paskutinį jo žodį. Pavyzdžiui, „Nustatymai › Ekranas › Šrifto dydis“ – parašykite „šrift“.

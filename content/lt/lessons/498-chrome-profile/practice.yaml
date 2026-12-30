@@ -4,7 +4,7 @@ check:
   - question: Jūs ir sūnus naudojatės vienu kompiuteriu, o „Chrome“ vis atidaro jo paštą. Ką darote?
     answers:
       - text: Kaskart prisijungiame iš naujo, kai sėdame prie kompiuterio.
-        why: Ilgai, ir lengva pamiršti atsijungti. Su profiliu to nereikia.
+        why: Užtrunka, ir lengva pamiršti atsijungti. Kai profiliai atskiri, to nereikia.
       - text: Sukuriu jam atskirą „Chrome“ profilį.
         right: true
         why: Jo paštas ir slaptažodžiai liks jo lange.

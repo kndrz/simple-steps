@@ -22,7 +22,7 @@ unverified: "Nobody has sent this request to ChatGPT: it hasn't been seen on a r
 order: 619
 group: ai
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "95f2c124fb07", practice: "afc77ea1e6c8"}
+translatedFrom: {lang: lt, source: "7b9d67a0deba", practice: "afc77ea1e6c8"}
 title: Cooking for more people? AI recalculates the recipe, and you check it
 summary: A recipe for four, and ten guests are coming? AI recalculates every amount in seconds. You check one amount on the calculator.
 minutes: 4
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The box is enlarged on the right: grey lines of the request at the top, and under them your own text, ringed.'
-    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson “Copy and paste” shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
+    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson [“Copy and paste”](lesson:25-copy-paste) shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
   - title: Now your own recipe
     kind: do
     only: [windows, mac, chromebook]
@@ -108,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: 'The ChatGPT page, chatgpt.com in the address bar. In the text box, grey lines of the request at the top, and under them your own text, ringed.'
-    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson “Copy and paste” shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
+    tip: 'The recipe is on a website? Paste the request first. Then copy the recipe on the website and paste it under the request. The lesson [“Copy and paste”](lesson:25-copy-paste) shows how. The recipe uses cups? Ask: “Turn the cups into grams.”'
 ---
 When you cook a bigger amount, baking or boiling may take longer; check whether it's done. Add spices a little at a time and taste.
 

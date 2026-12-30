@@ -21,7 +21,7 @@ check:
         why: Išsiųsto laiško „Google“ nesugrąžina.
   - question: Dažnai susizgrimbate per vėlai. Ką galite padaryti kompiuteryje?
     answers:
-      - text: Nustatyti „Anuliuoti siuntimą“ – 30.
+      - text: Eilutėje „Anuliuoti siuntimą“ pasirinkti 30.
         right: true
         why: Turėsite 30 sekundžių vietoj kelių.
       - text: Siųsti laiškus tik iš telefono.

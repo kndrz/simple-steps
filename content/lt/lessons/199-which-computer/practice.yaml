@@ -8,7 +8,7 @@ check:
         why: Ten parašytas tikslus modelio pavadinimas.
       - text: Naršyklės istorijoje.
         why: Istorija rodo tik aplankytus puslapius.
-      - text: Paklausiu DI, koks mano kompiuteris.
+      - text: Niekur – paklausiu DI, koks mano kompiuteris.
         why: DI jūsų kompiuterio nemato. Pažiūrėkite nustatymuose.
   - question: Pagalbos puslapyje klausiama, kokia jūsų sistemos versija. Kur ją rasti?
     answers:

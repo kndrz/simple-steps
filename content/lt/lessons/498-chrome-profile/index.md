@@ -29,7 +29,7 @@ skills: {chrome-profile: Sukurti atskirą „Chrome“ profilį kitam žmogui}
 platforms: [windows, mac]
 short:
   - „Chrome“ naršyklės viršuje dešinėje spustelėkite savo profilio paveikslėlį, tada **Pridėti „Chrome“ profilį**.
-  - Kitas žmogus prisijungia savo „Google“ paskyra arba tęsia be jos.
+  - Kitas žmogus prisijungia prie savo „Google“ paskyros arba tęsia be jos.
   - Įrašykite vardą, pasirinkite spalvą ir spustelėkite **Atlikta**.
   - Atsidaro atskiras langas – jame tik to žmogaus laiškai, slaptažodžiai ir istorija.
 steps:
@@ -45,7 +45,7 @@ steps:
   - title: Prisijunkite
     kind: do
     away: true
-    text: Atsidarys naujas langas. Tegul kitas žmogus spusteli **Prisijungti** (1) ir prisijungia savo „Google“ paskyra. Žmogus paskyros neturi? Spustelėkite mygtuką šalia (2).
+    text: Atsidarys naujas langas. Tegul kitas žmogus spusteli **Prisijungti** (1) ir prisijungia prie savo „Google“ paskyros. Žmogus paskyros neturi? Spustelėkite mygtuką šalia (2).
     image:
       src: media/shared/chromeprofile/signin.svg
       alt: 'Kompiuteryje – naujo profilio langas. 1 – apačioje dešinėje apibrėžtas mėlynas mygtukas. 2 – šalia jo apibrėžtas baltas mygtukas.'
@@ -70,4 +70,4 @@ steps:
 ---
 Svečiui kompiuterio reikia tik vieną kartą? Profilio nekurkite – užtenka [inkognito lango](lesson:89-private-window).
 
-Profilio nebereikia? Jį ištrinsite per **Tvarkyti „Chrome“ profilius** tame pačiame meniu.
+Profilio nebereikia? Jį ištrinsite tame pačiame meniu pasirinkę **Tvarkyti „Chrome“ profilius**.

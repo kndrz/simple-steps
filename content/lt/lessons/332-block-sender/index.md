@@ -59,4 +59,4 @@ steps:
 ---
 Užblokuoto žmogaus laiškai keliaus į aplanką „Šlamštas“. Persigalvojote? Atidarykite jo laišką ir tame pačiame meniu pasirinkite „Panaikinti … blokavimą“.
 
-Parduotuvių laiškų atsisakyti padės pamoka [„Atsikratykite nereikalingų laiškų“](lesson:78-unsubscribe). Įkyrų telefono numerį užblokuoti padės pamoka [„Užblokuokite įkyrų numerį“](lesson:43-block-number).
+Kaip atsisakyti parduotuvių laiškų, rodo pamoka [„Atsikratykite nereikalingų laiškų“](lesson:78-unsubscribe). Kaip užblokuoti įkyrų telefono numerį, rodo pamoka [„Užblokuokite įkyrų numerį“](lesson:43-block-number).

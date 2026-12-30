@@ -31,9 +31,9 @@ skills: {taskbar-back: Grąžinti dingusią apatinę ekrano juostą}
 platforms: [windows, mac, chromebook]
 short:
   - Juosta nedingo – ji tik slepiasi. Nuveskite pelės žymeklį į pačią ekrano apačią – juosta pasirodys.
-  - „Windows“ – dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Užduočių juostos parametrai“. Ten nuimkite varnelę nuo „Automatiškai slėpti užduočių juostą“.
-  - „Mac“ – laikydami nuspaustus Option ir Command, paspauskite D.
-  - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Visada rodyti lentyną“.
+  - „Windows“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Užduočių juostos parametrai“. Ten nuimkite varnelę nuo langelio „Automatiškai slėpti užduočių juostą“.
+  - „Mac“ kompiuteryje, laikydami nuspaustus Option ir Cmd, paspauskite D.
+  - „Chromebook“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite juostą ir pasirinkite „Visada rodyti lentyną“.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -55,7 +55,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Spustelėkite **Užduočių juostos veikimas** (1) ir nuimkite varnelę nuo **Automatiškai slėpti užduočių juostą** (2). Juosta liks matoma visada.
+    text: Spustelėkite **Užduočių juostos veikimas** (1) ir nuimkite varnelę nuo langelio **Automatiškai slėpti užduočių juostą** (2). Juosta liks matoma visada.
     image:
       src: media/shared/taskbar/windows-settings.svg
       alt: 'Parametrų langas. 1 – dešinėje apibrėžta išskleista skiltis. 2 – po ja apibrėžta pirmoji eilutė su pažymėtu langeliu.'
@@ -64,11 +64,11 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Laikykite nuspaudę Option (1) ir Command (2), tada paspauskite D (3). Juosta liks matoma visada. Option pažymėtas ženklu ⌥, Command – ženklu ⌘.
+    text: Laikydami nuspaustus Option (1) ir Cmd (2), paspauskite D (3). Juosta liks matoma visada. Option pažymėtas ženklu ⌥, Cmd – ženklu ⌘.
     image:
       src: media/shared/taskbar/mac-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su ženklu ⌥. 2 – šalia jo apibrėžtas klavišas su ženklu ⌘. 3 – dviem eilėmis aukščiau apibrėžtas klavišas D.'
-    tip: Tas pats derinys juostą vėl paslepia. Galima ir per meniu – „System Settings“ › „Desktop & Dock“, ten išjunkite jungiklį „Automatically hide and show the Dock“.
+    tip: Tas pats derinys juostą vėl paslepia. Galima ir kitaip – atidarykite nustatymus „System Settings“ › „Desktop & Dock“ ir išjunkite jungiklį „Automatically hide and show the Dock“.
   - title: Grąžinkite lentyną
     kind: do
     away: true
@@ -80,4 +80,4 @@ steps:
       marked: [Visada rodyti lentyną]
     tip: Lentyna atsidūrė ekrano šone? Spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Lentynos pozicija“ › „Apačia“.
 ---
-Norite, kad juostoje lauktų jūsų programos? [Prisekite jas](lesson:183-pin-program).
+Norite, kad jūsų programos visada būtų juostoje? [Prisekite jas](lesson:183-pin-program).

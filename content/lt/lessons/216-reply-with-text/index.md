@@ -65,7 +65,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Telefonui skambant, paspauskite **Pranešimas** – burbulą (1). „Samsung“ telefone braukite aukštyn nuo apačios. Pasirinkite atsakymą (2).
+    text: Telefonui skambant, paspauskite **Pranešimas** – burbulo ženklą (1). „Samsung“ telefone braukite aukštyn nuo apačios. Pasirinkite atsakymą (2).
     image:
       src: media/shared/callreply/reply-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambančio telefono ekrane, virš raudono ir žalio ragelių, apibrėžtas apvalus mygtukas su burbulu. 2 – kitame ekrane apibrėžtas trečias paruoštas atsakymas.'

@@ -19,7 +19,7 @@ check:
       - text: Perjungiu klaviatūrą dviem klavišais.
         right: true
         why: Pavyzdžiui, „Windows“ klavišu ir tarpu. Įsijungs lietuvių klaviatūra.
-  - question: Reikia parašyti „Šilutė“. Kaip parašyti didžiąją Š?
+  - question: Reikia parašyti „Šilutė“. Kaip parašote didžiąją Š?
     answers:
       - text: Paspaudžiu š du kartus.
         why: Taip parašysite dvi mažąsias š.

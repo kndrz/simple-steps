@@ -17,16 +17,16 @@ unverified: "„WhatsApp“ profilio mygtukų lietuviškai tikrame telefone nema
 order: 585
 group: talk
 reviewed: 2026-12-27
-title: Įrašykite savo vardą ir nuotrauką
-summary: Be vardo ir nuotraukos „WhatsApp“ grupėje esate tik numeris. Įrašykite juos – ir visi iškart matys, kas rašo.
+title: Pridėkite savo vardą ir nuotrauką
+summary: Be vardo ir nuotraukos „WhatsApp“ grupėje esate tik numeris. Pridėkite juos – ir visi iškart matys, kas rašo.
 minutes: 3
 recipe: how-to
 level: everyday
 teaches: [wa-profile]
-skills: {wa-profile: Įrašyti savo vardą ir nuotrauką „WhatsApp“}
+skills: {wa-profile: Pridėti savo vardą ir nuotrauką „WhatsApp“ profilyje}
 platforms: [android, iphone]
 short:
-  - Atidarykite „WhatsApp“ nustatymus. „Android“ telefone viršuje paspauskite tris taškus, tada **Nustatymai**. „iPhone“ – apačioje dešinėje krumpliaratį.
+  - Atidarykite „WhatsApp“ nustatymus. „Android“ telefone viršuje paspauskite tris taškus, tada **Nustatymai**. „iPhone“ telefone apačioje dešinėje paspauskite krumpliaratį.
   - Viršuje paspauskite savo vardą, tada nuotraukos vietą.
   - Pasirinkite nuotrauką iš galerijos ir patvirtinkite.
   - Paspauskite eilutę su vardu, įrašykite vardą ir išsaugokite.
@@ -36,7 +36,7 @@ steps:
     text: Be vardo ir nuotraukos grupėje esate tik numeris su pilku siluetu (1). Kiti nežino, kas rašo, ir gali palaikyti jus nepažįstamuoju.
     image:
       src: media/shared/waprofile/number.svg
-      alt: 'Grupės pokalbis telefone. Pirmoji žinutė – nuo žmogaus su nuotrauka ir spalvotu vardu. 1 – apibrėžta antroji žinutė: pilkas siluetas, o vietoj vardo – tik telefono numeris.'
+      alt: 'Grupės pokalbis telefone. Pirmąją žinutę parašė žmogus su nuotrauka ir spalvotu vardu. 1 – apibrėžta antroji žinutė: pilkas siluetas, o vietoj vardo – tik telefono numeris.'
   - title: Atidarykite nustatymus
     kind: do
     only: [android]

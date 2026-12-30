@@ -56,10 +56,10 @@ steps:
       marked: [Ribotas režimas]
   - title: Įjunkite
     kind: do
-    text: Atsidarys langelis. Įjunkite jungiklį **Aktyvinti Ribotą režimą** (1).
+    text: Atsidarys nedidelis langas. Įjunkite jungiklį **Aktyvinti Ribotą režimą** (1).
     image:
       src: media/shared/ytrestricted/switch.svg
-      alt: 'Tas pats langas, viršuje dešinėje – langelis. 1 – apibrėžtas pilkas, dar neįjungtas jungiklis.'
+      alt: 'Tas pats naršyklės langas, jo viršuje dešinėje – nedidelis langas. 1 – apibrėžtas pilkas, dar neįjungtas jungiklis.'
       marked: [Aktyvinti Ribotą režimą]
     tip: Įjungus ribotą režimą, komentarai po vaizdo įrašais nerodomi.
 ---

@@ -25,15 +25,15 @@ unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematy
 order: 598
 group: ai
 reviewed: 2026-12-27
-title: Kas kam kiek skolingas? Paskaičiuokite su DI
-summary: Po kelionės mokėjo keli žmonės? DI paskaičiuos, kas kam kiek turi pervesti. Skaičiuotuvu patikrinsite, ar nesuklydo.
+title: Kas kam kiek skolingas? Apskaičiuos DI
+summary: Kelionėje mokėjo keli žmonės? DI apskaičiuos, kas kam kiek turi pervesti. Skaičiuotuvu patikrinsite, ar jis nesuklydo.
 minutes: 4
 recipe: how-to
 level: confident
 ai-stage: check
 teaches: [ai-split-costs]
 uses: [ask-ai, calculator]
-skills: {ai-split-costs: Pasidalyti bendras išlaidas su DI ir patikrinti skaičiavimą}
+skills: {ai-split-costs: Padalyti bendras išlaidas padedant DI ir patikrinti skaičiavimą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -57,10 +57,10 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Mūsų pavyzdys – kelionė prie ežero. „ChatGPT“ paskaičiuos per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
+      Mūsų pavyzdys – kelionė prie ežero. „ChatGPT“ apskaičiuos per kelias sekundes.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Padėk pasidalyti išlaidas po lygiai. Keturiese važiavome prie ežero. Jonas sumokėjo 240 už nakvynę, Rūta – 120 už maistą, Tomas – 80 už kurą, Eglė – nieko. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį.
+      Padėk pasidalyti išlaidas po lygiai. Keturiese važiavome prie ežero. Jonas sumokėjo 240 už nakvynę, Rūta – 120 už maistą, Tomas – 80 už kurą, Eglė – nieko. Apskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -71,10 +71,10 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Mūsų pavyzdys – kelionė prie ežero. „ChatGPT“ paskaičiuos per kelias sekundes.
-    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada Enter.
+      Mūsų pavyzdys – kelionė prie ežero. „ChatGPT“ apskaičiuos per kelias sekundes.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
-      Padėk pasidalyti išlaidas po lygiai. Keturiese važiavome prie ežero. Jonas sumokėjo 240 už nakvynę, Rūta – 120 už maistą, Tomas – 80 už kurą, Eglė – nieko. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį.
+      Padėk pasidalyti išlaidas po lygiai. Keturiese važiavome prie ežero. Jonas sumokėjo 240 už nakvynę, Rūta – 120 už maistą, Tomas – 80 už kurą, Eglė – nieko. Apskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -87,15 +87,15 @@ steps:
     image:
       src: media/shared/materials/calc.svg
       alt: 'Telefono skaičiuotuvas. Viršuje – pilka surinkto skaičiavimo eilutė. 2 – po ja apibrėžtas atsakymas. 1 – apačioje dešinėje apibrėžtas lygybės klavišas.'
-    tip: 'Skaičiuotuvo nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. Patikrinkite ir pervedimus: kas sumokėjo daugiau nei 110, tas atgauna skirtumą. Jonui grąžinama 240 − 110 = 130.'
+    tip: 'Skaičiuotuvo nerandate? Pradžios ekrane perbraukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. Patikrinkite ir pervedimus: kas sumokėjo daugiau nei 110, tas atgauna skirtumą. Jonui grąžinama 240 − 110 = 130.'
   - title: Dabar – jūsų išlaidos
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Prisiminkite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
-    there: Ten įklijuokite prašymą, po juo parašykite, kas kiek sumokėjo, ir spauskite rodyklę.
-    prompt: 'Padėk pasidalyti išlaidas po lygiai. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
+    there: Ten įklijuokite prašymą, po juo parašykite, kas kiek sumokėjo, ir paspauskite rodyklę.
+    prompt: 'Padėk pasidalyti išlaidas po lygiai. Apskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
@@ -107,7 +107,7 @@ steps:
     text: |
       Prisiminkite, kas kiek sumokėjo: už kelionę, dovaną ar bendrą vakarienę.
     there: Ten įklijuokite prašymą, po juo parašykite, kas kiek sumokėjo, ir paspauskite Enter.
-    prompt: 'Padėk pasidalyti išlaidas po lygiai. Paskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
+    prompt: 'Padėk pasidalyti išlaidas po lygiai. Apskaičiuok, kiek tenka kiekvienam, ir parašyk, kas kam kiek turi pervesti, kad pervedimų būtų kuo mažiau. Parodyk kiekvieną skaičiavimo žingsnį. Kas kiek sumokėjo:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'

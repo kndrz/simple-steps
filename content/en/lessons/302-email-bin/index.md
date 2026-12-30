@@ -11,7 +11,7 @@ status: published
 order: 571
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "d9908b586ea9", practice: "4d61fa72530f"}
+translatedFrom: {lang: lt, source: "5119f9eb1627", practice: "c7f08f99575b"}
 unverified: "The words come from Gmail's help page; nobody has seen the screens on a real phone or computer"
 title: Deleted an email by mistake? Get it back from the Bin
 summary: A ticket, a bill or a letter from an office gone with one press? Gmail keeps it in the Bin for 30 days; move it back to your inbox.

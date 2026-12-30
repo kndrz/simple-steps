@@ -48,7 +48,7 @@ steps:
       got:
         from: Tomas
         text: 'Ar čia tu vaizdo įraše? **video-perziura.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Smalsu, kas tame įraše. Spausite nuorodą?
@@ -72,7 +72,7 @@ steps:
     kind: read
     text: |
       Iškart pasikeiskite „Facebook“ slaptažodį. Tą patį slaptažodį naudojate ir kitur? Pakeiskite ir ten.
-    tip: Paskyros nebeatidarote? Atidarykite [facebook.com/hacked](https://www.facebook.com/hacked) ir vykdykite nurodymus.
+    tip: Nebepavyksta prisijungti prie paskyros? Atidarykite [facebook.com/hacked](https://www.facebook.com/hacked) ir vykdykite nurodymus.
     warning: Sukčiai jau rašo jūsų draugams? Įspėkite juos kitu būdu, kad nespaustų nuorodų ir nesiųstų pinigų.
 ---
 Tokios žinutės būna įvairios: „Žiūrėk, ką radau“, „Ar tai tavo nuotrauka?“, „Liūdna žinia…“. Ženklas tas pats: netikėta nuoroda, o atsidariusiame puslapyje prašoma prisijungti.

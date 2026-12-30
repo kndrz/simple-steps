@@ -24,10 +24,10 @@ uses: [email-address]
 skills: {email-bin: Grąžinti ištrintą laišką iš šiukšliadėžės}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Ištrinti „Gmail“ laiškai 30 dienų laukia aplanke **Šiukšliadėžė**.
+  - Ištrinti „Gmail“ laiškai 30 dienų laikomi aplanke **Šiukšliadėžė**.
   - Telefone paspauskite „Gmail“ meniu viršuje kairėje, tada **Šiukšliadėžė**.
   - Kompiuteryje kairėje spustelėkite **Daugiau**, tada **Šiukšliadėžė**.
-  - Palaikykite pirštą ant laiško (kompiuteryje – pažymėkite laukelį) ir perkelkite jį į gautuosius.
+  - Palaikykite pirštą ant laiško (kompiuteryje – pažymėkite langelį) ir perkelkite jį į gautuosius.
 steps:
   - title: Laiškas dingo
     kind: read
@@ -38,13 +38,13 @@ steps:
         why: Galima, bet ilgai. Laiškas greičiausiai dar šiukšliadėžėje.
         good: false
       - text: Pažiūrėti šiukšliadėžėje
-        why: Tinka. Ištrinti laiškai ten laukia 30 dienų.
+        why: Tinka. Ištrinti laiškai ten laikomi 30 dienų.
         good: true
   - title: Atidarykite šiukšliadėžę
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite programėlę „Gmail“. Viršuje kairėje paspauskite meniu (1), tada **Šiukšliadėžė** (2).
+    text: Atidarykite programėlę „Gmail“. Viršuje kairėje paspauskite meniu ženklą (1), tada **Šiukšliadėžė** (2).
     image:
       src: media/shared/mailbin/bin-phone.svg
       alt: 'Du telefonai. 1 – kairiajame apibrėžtas meniu ženklas viršuje kairėje. 2 – dešiniajame atsidariusio meniu sąraše apibrėžta eilutė su šiukšliadėže.'
@@ -69,7 +69,7 @@ steps:
       src: media/shared/mailbin/move-android.svg
       alt: 'Du telefonai. 1 – kairiajame apibrėžtas pažymėtas laiškas, ant jo – piršto ženklas. 2 – viršuje dešinėje apibrėžti trys taškai. 3 – dešiniajame atsidariusio meniu apibrėžta pirmoji eilutė.'
       marked: [Perkelti į]
-    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo prieš ištrinant.
+    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo, kol jo neištrynėte.
   - title: Grąžinkite laišką
     kind: do
     only: [iphone]
@@ -79,18 +79,18 @@ steps:
       src: media/shared/mailbin/move-iphone.svg
       alt: 'Du telefonai. 1 – kairiajame apibrėžtas pažymėtas laiškas, ant jo – piršto ženklas. 2 – viršuje dešinėje apibrėžti trys taškai. 3 – dešiniajame atsidariusio meniu apibrėžta pirmoji eilutė.'
       marked: [Perkelti]
-    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo prieš ištrinant.
+    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo, kol jo neištrynėte.
   - title: Grąžinkite laišką
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Pažymėkite laukelį reikiamo laiško kairėje (1). Viršuje spustelėkite **Perkelti į** (2) ir pasirinkite gautuosius (3).
+    text: Pažymėkite langelį reikiamo laiško kairėje (1). Viršuje spustelėkite **Perkelti į** (2) ir pasirinkite gautuosius (3).
     image:
       src: media/shared/mailbin/move-computer.svg
-      alt: 'Pašto puslapis. 1 – pirmojo laiško kairėje apibrėžtas pažymėtas laukelis. 2 – virš sąrašo apibrėžtas aplanko su rodykle ženklas. 3 – atsidariusiame meniu apibrėžta pirmoji eilutė.'
+      alt: 'Pašto puslapis. 1 – pirmojo laiško kairėje apibrėžtas pažymėtas langelis. 2 – virš sąrašo apibrėžtas aplanko su rodykle ženklas. 3 – atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Perkelti į]
-    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo prieš ištrinant.
+    tip: Laiškas vėl bus tarp gautųjų – ten, kur buvo, kol jo neištrynėte.
 ---
 Po 30 dienų laiškas iš šiukšliadėžės ištrinamas visam laikui, todėl ilgai nelaukite. Ištrinto juodraščio grąžinti nepavyks.
 
-Laiško nėra ir šiukšliadėžėje? Pažiūrėkite šlamšte – kaip, rodo pamoka [„Laiškas neatėjo? Pažiūrėkite šlamšte“](lesson:147-email-spam). Dar galite jo ieškoti per paiešką, kaip rodo pamoka [„Raskite seną el. laišką“](lesson:114-search-email). Naudojatės ne „Gmail“? Aplankas gali vadintis „Ištrinti elementai“ arba „Trash“.
+Laiško nėra ir šiukšliadėžėje? Pažiūrėkite šlamšte. Kaip tai padaryti, rodo pamoka [„Laiškas neatėjo? Pažiūrėkite šlamšte“](lesson:147-email-spam). Dar galite jo ieškoti per paiešką, kaip rodo pamoka [„Raskite seną el. laišką“](lesson:114-search-email). Naudojatės ne „Gmail“? Aplankas gali vadintis „Ištrinti elementai“ arba „Trash“.

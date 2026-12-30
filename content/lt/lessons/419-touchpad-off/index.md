@@ -25,9 +25,9 @@ uses: [mouse-touchpad]
 skills: {touchpad-on: Vėl įjungti išjungtą jutiklinį pultą}
 platforms: [windows]
 short:
-  - Rodyklė nejuda, nors braukiate pirštu? Dažniausiai jutiklinis pultas tik išjungtas.
+  - Pelės žymeklis nejuda, nors braukiate pirštu? Dažniausiai jutiklinis pultas tik išjungtas.
   - Viršutinėje klavišų eilėje paspauskite klavišą su jutiklinio pulto ženklu. Nepadėjo? Laikydami nuspaustą Fn, paspauskite tą klavišą dar kartą.
-  - Arba, laikydami nuspaustą „Windows“ klavišą, paspauskite I. Tada atidarykite „Bluetooth ir įrenginiai“ › „Jutiklinė dalis“ ir įjunkite viršutinį jungiklį.
+  - Arba, laikydami nuspaustą „Windows“ klavišą, paspauskite I. Tada pasirinkite „Bluetooth ir įrenginiai“ › „Jutiklinė dalis“ ir įjunkite viršutinį jungiklį.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -53,4 +53,4 @@ steps:
       marked: [Bluetooth ir įrenginiai]
     tip: Turite USB pelę? Prijunkite ją – ji veiks iš karto. Neturite? Tarp eilučių judėkite Tab ir rodyklių klavišais, eilutę atidarykite klavišu Enter, o jungiklį perjunkite tarpo klavišu.
 ---
-Pultas išsijungia tik prijungus pelę? Toje pačioje skiltyje „Jutiklinė dalis“, po jungikliu, pažymėkite langelį, kuris palieka pultą įjungtą ir su pele. Pelę ir jutiklinį pultą valdyti dar nedrąsu? [Pradėkite nuo pagrindų](lesson:169-mouse-touchpad).
+Pultas išsijungia tik prijungus pelę? Toje pačioje skiltyje „Jutiklinė dalis“, po jungikliu, pažymėkite langelį, kuris palieka pultą įjungtą ir prijungus pelę. Pelę ir jutiklinį pultą valdyti dar nedrąsu? [Pradėkite nuo pagrindų](lesson:169-mouse-touchpad).

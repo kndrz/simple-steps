@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 429 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Šviesumas iki galo, o ekranas tamsus, kaip dešinėje. Kas greičiausiai kaltas?
+  - question: Šviesumas didžiausias, o ekranas tamsus, kaip dešinėje. Kas greičiausiai kaltas?
     image:
       src: media/shared/extradim/dark.svg
       alt: 'Du telefonai, tarp jų rodyklė. Abiejuose šviesumo slankiklis patrauktas iki galo. Kairysis ekranas šviesus, dešinysis – gerokai tamsesnis.'
@@ -22,12 +22,12 @@ check:
         why: „Wi-Fi“ jungia prie interneto, ekrano šviesumas su juo nesusijęs.
       - text: „Lėktuvo režimas“.
         why: Jis išjungtų ryšį, o ekranas liktų tamsus.
-  - question: „iPhone“ ekranas blankus, nors slankiklis iki galo. Kur ieškote jungiklio „Sumažinti baltąjį tašką“?
+  - question: „iPhone“ ekranas blankus, nors slankiklis patrauktas iki galo. Kur ieškote jungiklio „Sumažinti baltąjį tašką“?
     answers:
       - text: Prieinamumo nustatymuose.
         right: true
-        why: Kelias – „Prieinamumas“ › „Ekranas ir teksto dydis“. Jungiklis beveik sąrašo apačioje.
+        why: Kelias – „Prieinamumas“ › „Ekranas ir teksto dydis“. Jungiklis yra beveik sąrašo apačioje.
       - text: Ten, kur prisijungiate prie „Wi-Fi“.
-        why: Ten interneto ryšys, ekrano šviesumas su juo nesusijęs.
+        why: Ten tvarkomas interneto ryšys, ekrano šviesumas su juo nesusijęs.
       - text: Akumuliatoriaus ir krovimo nustatymuose.
         why: Ten rasite energijos taupymą, bet ne šį jungiklį.

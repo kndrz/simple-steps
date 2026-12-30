@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 386 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: 'Gaunate SMS: „Nesumokėtas kelių mokestis. Sumokėkite 7,80 € šiandien“ su nuoroda. Ką darote?'
+  - question: 'Gaunate SMS su nuoroda: „Nesumokėtas kelių mokestis. Sumokėkite 7,80 € šiandien.“ Ką darote?'
     answers:
       - text: Sumoku – suma juk nedidelė.
         why: Sukčiams reikia kortelės duomenų, o ne kelių eurų.
@@ -26,4 +26,4 @@ check:
         why: Sukčiai perskambins ir vėl prašys kodo.
       - text: Padedu ragelį ir skambinu į banką.
         right: true
-        why: Bankas kodo neprašo. Skambinkite numeriu, parašytu ant kortelės.
+        why: Bankas kodo neprašo. Skambinkite kortelėje nurodytu numeriu.

@@ -10,7 +10,7 @@ check:
         why: It isn't about the amount; the sentence shows what it's about.
       - text: AI doesn't explain single words.
         why: It does, but it may pick the wrong meaning.
-  - question: The sentence has your name and account number in it. What do you do before you paste it?
+  - question: The sentence has your name and account number in it. What do you do before you send it?
     answers:
       - text: Nothing; AI will forget them.
         why: You don't know where the text will be kept. Delete them.

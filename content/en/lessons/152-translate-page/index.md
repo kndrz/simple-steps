@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/translate/translate-*.svg).
 id: 152-translate-page
 status: published
-translatedFrom: {lang: lt, source: "00866c6130bd", practice: "7b5798b6e942"}
+translatedFrom: {lang: lt, source: "97bbe86f4e32", practice: "7609c9f4c5eb"}
 order: 392
 group: internet
 reviewed: 2026-12-26
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: At the top right, press the three dots (1), then “Translate…” (2). Do this in Chrome, on a page in another language.
+    text: In Chrome, open a page in another language. At the top right, press the three dots (1), then “Translate…” (2).
     image:
       src: media/shared/translate/translate-android-menu.svg
       alt: 'Two phones with text in another language. 1, the three dots at the top right are outlined. 2, in the menu, a line with the translate sign is outlined.'

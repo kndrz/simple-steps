@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 407 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Rašėte ir penkis kartus iš eilės paspaudėte Shift. Iššoko langas, klausiantis, ar įjungti klavišų fiksavimą. Ką darote?
+  - question: Rašėte ir penkis kartus iš eilės paspaudėte Shift. Iššoko langas su klausimu, ar įjungti klavišų fiksavimą. Ką darote?
     answers:
       - text: Spusteliu „Ne“.
         right: true

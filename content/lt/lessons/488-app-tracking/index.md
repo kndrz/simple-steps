@@ -55,7 +55,7 @@ steps:
       src: media/shared/apptrack/settings.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su mėlynu delno ženklu. 2 – kitame sąraše apibrėžta antroji eilutė su oranžiniu ženklu.'
       marked: [Privatumas ir saugumas, Sekimas]
-    tip: Neradote? Nustatymuose paieškokite žodžio „Sekimas“.
+    tip: Neradote? Nustatymuose ieškokite pagal žodį „Sekimas“.
   - title: Išjunkite klausimus
     kind: do
     away: true

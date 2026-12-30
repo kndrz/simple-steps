@@ -42,7 +42,7 @@ steps:
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Kažkas bando išimti pinigus iš jūsų sąskaitos. Kad jų neprarastumėte, perkelkite pinigus į saugią sąskaitą – numerį tuoj padiktuosiu.
-        - me: Ačiū. Padėsiu ragelį ir paskambinsiu bankui ant kortelės parašytu numeriu.
+        - me: Ačiū. Padėsiu ragelį ir paskambinsiu bankui kortelėje nurodytu numeriu.
   - title: Ką darote?
     kind: read
     text: |

@@ -41,10 +41,10 @@ steps:
       alt: 'Stovėjimo automatas su ženklu P. Apačioje – įrėmintas QR kodas, ant jo kreivai užklijuotas kitas. 1 – iš po lipduko kyšo tikrojo kodo kampas. 2 – apibrėžtas atsilupęs lipduko kampas.'
   - title: Kodas netikėtame laiške
     kind: spot
-    text: 'Laiško nelaukėte, o jis rašo: „Siunta sulaikyta. Sumokėkite per 24 valandas.“ Du ženklai: skubinimas (1) ir kodas, kurį reikia nuskaityti (2).'
+    text: 'Laiško nelaukėte, o jame rašoma: „Siunta sulaikyta. Sumokėkite per 24 valandas.“ Du ženklai: skubinimas (1) ir kodas, kurį reikia nuskaityti (2).'
     image:
       src: media/shared/qrscam/email.svg
-      alt: 'Telefone atidarytas el. laiškas nuo nežinomo siuntėjo. 1 – apibrėžta raudona eilutė su įspėjimo ženklu ir laikrodžiu. 2 – po tekstu apibrėžtas didelis QR kodas.'
+      alt: 'Telefone atidarytas nežinomo siuntėjo el. laiškas. 1 – apibrėžta raudona eilutė su įspėjimo ženklu ir laikrodžiu. 2 – po tekstu apibrėžtas didelis QR kodas.'
   - title: Kaip sumokėti saugiai?
     kind: read
     text: Kodas atrodo įtartinai arba laiškas atėjo netikėtai. Ką darote?
@@ -52,13 +52,13 @@ steps:
       - text: Mokėti pačiame automate arba oficialioje programėlėje
         why: Tinka. Pinigai pateks ten, kur turi.
         good: true
-      - text: Nuskaityti kodą ir greitai įvesti kortelės duomenis
+      - text: Nuskaityti kodą ir greitai įrašyti kortelės duomenis
         why: To sukčiai ir laukia. Kortelės duomenys atitektų jiems.
         good: false
       - text: Įmonės svetainę susirasti patiems ir mokėti ten
         why: Tinka. Jei skola ar siunta tikra, ją ten rasite ir be kodo.
         good: true
-    warning: Jau įvedėte kortelės duomenis? Iškart skambinkite bankui ir užblokuokite kortelę.
+    warning: Jau įrašėte kortelės duomenis? Iškart skambinkite bankui ir užblokuokite kortelę.
   - title: Perskaitykite adresą
     kind: do
     away: true

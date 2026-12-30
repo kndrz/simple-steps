@@ -58,7 +58,7 @@ reviewed: 2026-12-24
 short:
   - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti galima nemokamai.
   - Su nemokama paskyra pokalbiai išsaugomi, rytoj galėsite tęsti. Be paskyros rytoj pokalbio neberasite.
-  - Paprasčiausia prisijungti ta pačia „Google“ paskyra kaip prie „Gmail“.
+  - Paprasčiausia prisijungti naudojant „Google“ paskyrą – tą pačią kaip „Gmail“ pašte.
   - Nenorite rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
   - 'Išbandykite: žemiau paspauskite **Atidaryti chatgpt.com**.'
 open: https://chatgpt.com
@@ -86,13 +86,13 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
-      „Google“ paskyra tinka ir „ChatGPT“: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
+      „Google“ paskyra tinka ir programėlei „ChatGPT“: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: „ChatGPT“ puslapis. 1 – tamsus mygtukas viršuje, dešinėje. 2 – atsidariusiame lange pirmasis iš trijų prisijungimo būdų.
       marked: [Prisijungti, Tęsti su „Google“]
-    tip: Turite „iPhone“? Tinka ir **Tęsti su „Apple“**. „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** ir įrašykite kodą iš laiško. El. pašto dar neturite? Kol kas klauskite be paskyros. Siūlomas mokamas planas? Jo nereikia.
+    tip: Turite „iPhone“? Tinka ir **Tęsti su „Apple“**. „Google“ paskyros neturite? Lange įrašykite el. pašto adresą, spauskite **Tęsti** ir įrašykite kodą iš laiško. El. pašto dar neturite? Kol kas klauskite be paskyros. Siūloma mokama versija? Jos nereikia.
   - title: Paklauskite balsu
     kind: do
     text: |
@@ -108,14 +108,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Šis pokalbis liko sąraše. Telefone sąrašą atidaro dvi linijos viršuje kairėje (1).
-    there: Ten atidarykite pokalbį apie pyragą (2), parašykite „O be kiaušinių?“ (3), spauskite rodyklę (4).
+      Šis pokalbis liko sąraše. Telefone sąrašą atidarysite paspaudę dvi linijas viršuje kairėje (1).
+    there: Ten atidarykite pokalbį apie pyragą (2), parašykite „O be kiaušinių?“ (3) ir paspauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje padidintas telefono kampas, 1 žymi dvi linijas.
       marked: [dvi linijas, rodyklę]
     tip: Kompiuteryje sąrašas matyti kairėje iš karto. Klausimo kartoti nereikia – DI prisimena pokalbį.
 ---
-Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų – jų nereikia.
+Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų versijų – jų nereikia.
 
 Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Mygtukas jūsų ekrane vadinasi kitaip? Ieškokite to, kuris daro tą patį.

@@ -5,7 +5,7 @@ check:
     answers:
       - text: Visas tris vietas sudėsiu į vieną maršrutą.
         right: true
-        why: Žemėlapis parodys visą kelią ir kiek jis truks.
+        why: Žemėlapis parodys visą kelią ir kiek truks kelionė.
       - text: Kiekvienos vietos ieškosiu atskirai, jau pakeliui.
         why: Taip sugaišite laiko ir lengviau pasiklysite. Vienas maršrutas paprastesnis.
       - text: Kelio paklausiu kiekvienoje vietoje.
@@ -21,10 +21,10 @@ check:
         why: Sudėlioję vietas iš eilės sutaupysite laiko.
   - question: Per tris vietas norite važiuoti autobusu. Ar tiks maršrutas su keliomis vietomis?
     answers:
-      - text: Ne, autobusui jis neveikia.
+      - text: Ne, važiuojant autobusu jis neveikia.
         right: true
         why: Jis tinka važiuojant automobiliu ar dviračiu ir einant pėsčiomis, bet ne viešuoju transportu. Kelio į kiekvieną vietą ieškokite atskirai.
       - text: Taip, bet tik iki trijų vietų.
-        why: Autobusui jis neveikia visai, o keliaujant kitaip telpa iki devynių vietų.
-      - text: Taip, jei pasirinksite traukinį.
-        why: Nei autobusui, nei traukiniui jis neveikia.
+        why: Važiuojant autobusu jis neveikia visai, o keliaujant kitaip telpa iki devynių vietų.
+      - text: Taip, jei pasirinksiu traukinį.
+        why: Jis neveikia nei važiuojant autobusu, nei traukiniu.

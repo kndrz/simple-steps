@@ -14,7 +14,7 @@
 # keyboard-add-*.svg). The letters are drawn as shapes.
 id: 69-own-letters
 status: published
-translatedFrom: {lang: lt, source: "541192a93e8a", practice: "7ddab0603617"}
+translatedFrom: {lang: lt, source: "2bd4f618f2b2", practice: "0dd3868d4d92"}
 order: 298
 group: device
 reviewed: 2026-12-25

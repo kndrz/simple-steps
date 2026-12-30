@@ -33,10 +33,10 @@ short:
 steps:
   - title: Kaip atrodo klausimas
     kind: read
-    text: Po adreso eilute atsiranda langelis. Jame svetainės adresas, žodis „nori:“ ir „Žinoti jūsų vietovę“ (1). Žemiau – trys mygtukai (2).
+    text: Po adreso eilute atsiranda nedidelis langas. Jame matyti svetainės adresas, žodis „nori:“ ir „Žinoti jūsų vietovę“ (1). Žemiau – trys mygtukai (2).
     image:
       src: media/shared/sitelocation/ask.svg
-      alt: 'Kompiuteris su parduotuvės puslapiu ir langeliu po adreso eilute. 1 – apibrėžta eilutė su vietos ženklu. 2 – apibrėžti trys mygtukai vienas po kito.'
+      alt: 'Kompiuteris su parduotuvės puslapiu ir nedideliu langu po adreso eilute. 1 – apibrėžta eilutė su vietos ženklu. 2 – apibrėžti trys mygtukai vienas po kito.'
   - title: Kurį mygtuką rinktis
     kind: read
     text: Naujienų svetainė nori žinoti, kur esate. Kurį mygtuką spustelite?
@@ -55,17 +55,17 @@ steps:
     there: Spustelėkite taikinio ženklą apačioje dešinėje (1), tada **Leisti šį kartą** (2).
     image:
       src: media/shared/sitelocation/maps.svg
-      alt: 'Kompiuteryje – žemėlapis ir langelis su trimis mygtukais. 1 – apačioje dešinėje apibrėžtas taikinio ženklas. 2 – apibrėžtas vidurinis mygtukas.'
+      alt: 'Kompiuteryje – žemėlapis ir nedidelis langas su trimis mygtukais. 1 – apačioje dešinėje apibrėžtas taikinio ženklas. 2 – apibrėžtas vidurinis mygtukas.'
       marked: [Leisti šį kartą]
-    tip: Langelis neatsirado? Šiai svetainei jau atsakėte anksčiau. Kaip tai pakeisti, rodo kitas žingsnis.
+    tip: Langas neatsirado? Šiai svetainei jau atsakėte anksčiau. Kaip tai pakeisti, rodo kitas žingsnis.
   - title: Persigalvojote?
     kind: do
     away: browser
-    text: Spustelėkite ženklą adreso eilutės kairėje (1). Atsidariusiame langelyje išjunkite jungiklį **Vietovė** (2).
+    text: Spustelėkite ženklą adreso eilutės kairėje (1). Atsidariusiame nedideliame lange išjunkite jungiklį **Vietovė** (2).
     image:
       src: media/shared/sitelocation/change.svg
-      alt: 'Kompiuteryje – žemėlapis ir langelis po adreso eilute. 1 – apibrėžtas ženklas adreso eilutės kairėje. 2 – apibrėžtas jungiklis eilutėje su vietos ženklu.'
+      alt: 'Kompiuteryje – žemėlapis ir nedidelis langas po adreso eilute. 1 – apibrėžtas ženklas adreso eilutės kairėje. 2 – apibrėžtas jungiklis eilutėje su vietos ženklu.'
       marked: [Vietovė]
     tip: Kurioms svetainėms jau leidote? Meniu su trimis taškais pasirinkite **Nustatymai**, tada **Privatumas ir sauga**, **Svetainės nustatymai** ir **Vietovė**.
 ---
-Panašiai svetainės klausia, ar galima siųsti pranešimus – [kaip juos sustabdyti](lesson:88-site-notifications). Telefone tą patį lemia [programėlių leidimai](lesson:156-app-permissions).
+Panašiai svetainės klausia, ar galima siųsti pranešimus. Juos irgi galite [sustabdyti](lesson:88-site-notifications). Telefone tą patį lemia [programėlių leidimai](lesson:156-app-permissions).

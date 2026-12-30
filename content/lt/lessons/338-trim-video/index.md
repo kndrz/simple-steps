@@ -35,7 +35,7 @@ short:
 steps:
   - title: Palikite tik svarbiausia
     kind: read
-    text: Ilgą vaizdo įrašą siųsti lėta, o žiūrėti nuobodu. Nukirpkite pradžią ir pabaigą – liks tik tai, kas svarbu.
+    text: Ilgas vaizdo įrašas siunčiamas lėtai, o žiūrėti jį nuobodu. Nukirpkite pradžią ir pabaigą – liks tik tai, kas svarbu.
     image:
       src: media/shared/trimvideo/strip.svg
       alt: 'Telefone – vaizdo įrašo redagavimas. Po vaizdu – kadrų juosta: jos pradžia ir pabaiga patamsintos, vidurys tarp dviejų baltų rankenėlių šviesus.'
@@ -48,7 +48,7 @@ steps:
       src: media/shared/trimvideo/edit-android.svg
       alt: 'Telefone atidarytas vaizdo įrašas su paleidimo mygtuku. 1 – apačioje, tarp kitų ženklų, apibrėžti slankikliai.'
       marked: [Redaguoti]
-    tip: „Samsung Galerijoje“ paspauskite pieštuką – kadrų juosta atsiras apačioje.
+    tip: „Samsung“ programėlėje „Galerija“ paspauskite pieštuką – kadrų juosta atsiras apačioje.
   - title: Nukirpkite ir išsaugokite
     kind: do
     away: true
@@ -86,4 +86,4 @@ steps:
       alt: 'Telefone apačioje iškilęs langas su dviem mėlynomis eilutėmis ir atskiru mygtuku po jomis. 1 – apibrėžta antroji eilutė.'
     tip: Pasirinkote pirmąją eilutę? Vėl atidarykite redagavimą ir paspauskite „Atkurti“ – grįš visas vaizdo įrašas.
 ---
-Nukirptą vaizdo įrašą siųskite kaip įprasta. Nuotrauką apkirpti galima panašiai – rodo pamoka [Apkirpkite ir pasukite nuotrauką prieš siųsdami](lesson:172-crop-photo).
+Nukirptą vaizdo įrašą siųskite kaip įprasta. Panašiai apkirpsite ir nuotrauką – kaip, rodo pamoka [Apkirpkite ir pasukite nuotrauką prieš siųsdami](lesson:172-crop-photo).

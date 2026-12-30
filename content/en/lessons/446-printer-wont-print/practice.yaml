@@ -13,7 +13,7 @@ check:
     answers:
       - text: About 30 seconds.
         right: true
-        why: Then turn the printer on.
+        why: That is long enough for the printer to turn off fully. Then turn it on.
       - text: A whole day, so it cools down well.
         why: Half a minute is enough.
       - text: Not at all; I plug it in at once.

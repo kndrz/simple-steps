@@ -22,11 +22,11 @@ check:
       - text: Apatinėje juostoje.
         right: true
         why: Spustelėkite jo piktogramą, ir langas grįš su visu tekstu.
-  - question: Atidaryti du langai – laiškas ir naršyklė. Kaip greitai pereiti į kitą?
+  - question: Atidaryti du langai – laiškas ir naršyklė. Kaip greitai pereinate į kitą?
     answers:
       - text: Laikau nuspaustą Alt ir paspaudžiu Tab.
         right: true
-        why: Taip langai keičiasi vietomis. „Mac“ – Command ir Tab.
+        why: Taip pereisite į kitą langą. „Mac“ kompiuteryje spauskite Cmd ir Tab.
       - text: Uždarau vieną ir atidarau kitą.
         why: Lėta, ir neišsaugotas tekstas gali dingti.
       - text: Paleidžiu kompiuterį iš naujo.

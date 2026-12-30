@@ -25,8 +25,8 @@ teaches: [shared-album]
 skills: {shared-album: Sukurti bendrą nuotraukų albumą}
 platforms: [android, iphone]
 short:
-  - „Android“ – programėlėje „Google“ nuotraukos pažymėkite nuotraukas, paspauskite pliusą ir sukurkite albumą.
-  - „iPhone“ – programėlėje „Nuotraukos“ raskite bendrus albumus ir paspauskite pliusą.
+  - „Android“ telefone, programėlėje „Google“ nuotraukos, pažymėkite nuotraukas, paspauskite pliusą ir sukurkite albumą.
+  - „iPhone“ telefone, programėlėje „Nuotraukos“, raskite bendrus albumus ir paspauskite pliusą.
   - Pakvieskite artimuosius iš kontaktų arba nusiųskite albumo nuorodą.
   - Nuorodą turintis žmogus albumą mato, todėl siųskite ją tik saviems.
 steps:

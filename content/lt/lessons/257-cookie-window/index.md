@@ -26,7 +26,7 @@ order: 526
 group: internet
 reviewed: 2026-12-27
 title: Svetainė klausia apie slapukus? Ką spausti
-summary: Beveik kiekviena svetainė pirmiausia rodo langą apie slapukus. Galite atsisakyti – svetainė veiks, bet neleis reklamos įmonėms jūsų sekti.
+summary: Beveik kiekviena svetainė pirmiausia rodo langą apie slapukus. Galite atsisakyti – svetainė veiks, o reklamos įmonės jūsų sekti negalės.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -36,9 +36,9 @@ platforms: [android, iphone, windows, mac, chromebook]
 country:
   step 2 tip: the rule on taking consent back (in the EU, GDPR art. 7(3))
 short:
-  - Svetainė pirmiausia rodo langą apie slapukus? Galite sutikti, bet galite ir atsisakyti. Svetainė dažniausiai veiks taip pat.
+  - Svetainė pirmiausia rodo langą apie slapukus? Galite sutikti, bet galite ir atsisakyti. Svetainė dažniausiai veiks lygiai taip pat.
   - Ieškokite mygtuko **Atmesti viską**, **Atmesti** ar **Tik būtini**.
-  - Tokio mygtuko nėra? Spauskite **Nustatymai**, išjunkite įjungtus jungiklius ir spauskite **Išsaugoti**.
+  - Tokio mygtuko nėra? Paspauskite **Nustatymai**, išjunkite įjungtus jungiklius ir paspauskite **Išsaugoti**.
   - Sutikę su visais, leidžiate svetainei ir reklamos įmonėms sekti, ką žiūrite.
 steps:
   - title: Langas apie slapukus
@@ -63,7 +63,7 @@ steps:
       src: media/shared/cookies/reject.svg
       alt: 'Dvi svetainės. 1 – kairėje, lange apie slapukus, apibrėžtas baltas mygtukas mėlynu rėmeliu. Dešinėje – ta pati svetainė be lango.'
       marked: [Atmesti viską, Atmesti, Tik būtini]
-    tip: Langas neiššoko? Ši svetainė jūsų pasirinkimą jau atsimena arba apie slapukus neklausia. Atidarykite kitą svetainę.
+    tip: Langas nepasirodė? Ši svetainė jūsų pasirinkimą jau atsimena arba apie slapukus neklausia. Atidarykite kitą svetainę.
   - title: Atsisakymo mygtuko nėra?
     kind: do
     away: browser
@@ -74,4 +74,4 @@ steps:
       marked: [Nustatymai, Išsaugoti]
     tip: Pirmojo jungiklio išjungti negalima – tai būtini slapukai, be jų svetainė neveiktų. Mygtukas gali vadintis ir „Patvirtinti pasirinkimą“.
 ---
-Persigalvojote? Daug svetainių apačioje turi nuorodą apie slapukus, kur pasirinkimą galite pakeisti. Arba išvalykite naršyklės slapukus ([130 pamoka](lesson:130-delete-history)) – kitą kartą svetainė vėl paklaus.
+Persigalvojote? Daugelio svetainių apačioje yra nuoroda apie slapukus – per ją pasirinkimą galite pakeisti. Arba išvalykite naršyklės slapukus ([130 pamoka](lesson:130-delete-history)) – kitą kartą svetainė vėl paklaus.

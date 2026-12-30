@@ -24,7 +24,7 @@ check:
         why: Nebūtina. Paslauga veikia, o žinutė – sukčių.
   - question: Puslapyje įrašėte kortelės numerį, o bankas atsiuntė kodą mokėjimui patvirtinti. Ką darote?
     answers:
-      - text: Įrašau kodą – to prašo puslapis.
+      - text: Įrašau kodą – to prašoma puslapyje.
         why: Kodu patvirtintumėte sukčių mokėjimą.
       - text: Kodo neįrašau ir skambinu bankui.
         right: true

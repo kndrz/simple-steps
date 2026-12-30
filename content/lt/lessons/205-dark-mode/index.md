@@ -47,10 +47,10 @@ steps:
     text: |
       Vakare tamsiame kambaryje paimate telefoną, o baltas ekranas akina.
     compare:
-      - text: Baltas fonas, ryškumas didžiausias
+      - text: Baltas fonas, šviesumas didžiausias
         why: Tamsoje akina dar labiau.
         good: false
-      - text: Ryškumas sumažintas iki galo
+      - text: Šviesumas sumažintas iki galo
         why: Raides bus sunku įskaityti.
         good: false
       - text: Tamsus fonas, šviesios raidės
@@ -76,7 +76,7 @@ steps:
       src: media/shared/dark/dark-on-android.svg
       alt: '„Android“ ekrano nustatymai, šalia padidinta jų dalis. 1 – apibrėžta eilutė su mėnulio ženklu ir jungikliu.'
       marked: [Tamsioji tema]
-    tip: „Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greitesnis kelias – perbraukite žemyn nuo ekrano viršaus ir paspauskite tamsiosios temos plytelę. Norite tamsaus ekrano tik vakare? Paspauskite pačius žodžius ir nustatykite laiką.
+    tip: „Samsung“ telefone ekrano nustatymų viršuje pasirinkite tamsų paveikslėlį. Greitesnis kelias – perbraukite žemyn nuo ekrano viršaus ir paspauskite tamsiosios temos plytelę. Norite tamsaus ekrano tik vakare? Paspauskite ne jungiklį, o žodžius „Tamsioji tema“ ir nustatykite laiką.
   - title: Atidarykite ekrano nustatymus
     kind: do
     only: [iphone]
@@ -98,4 +98,4 @@ steps:
       alt: '„iPhone“ ekrano ir šviesumo nustatymai: du telefono paveikslėliai, šviesus ir tamsus. 1 – apibrėžtas tamsusis.'
     tip: Norite tamsaus ekrano tik vakare? Po paveikslėliais įjunkite jungiklį. Greitesnis kelias – perbraukite žemyn nuo viršutinio dešiniojo kampo, palaikykite pirštą ant šviesumo slankiklio ir paspauskite mygtuką po juo.
 ---
-Norite vėl šviesaus ekrano? Grįžkite į tą pačią vietą ir pasirinkite šviesų. Ekrano spalvas dar galite pašiltinti – kaip, rodo pamoka [„Vakare įjunkite šiltesnes ekrano spalvas“](lesson:108-warm-screen).
+Norite vėl šviesaus ekrano? Grįžkite į tą pačią vietą ir pasirinkite šviesų. Ekrano spalvas dar galite pašiltinti. Kaip tai padaryti, rodo pamoka [„Vakare įjunkite šiltesnes ekrano spalvas“](lesson:108-warm-screen).

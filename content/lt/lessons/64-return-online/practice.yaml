@@ -20,7 +20,7 @@ check:
         right: true
         why: Persigalvoti galima. Užtenka pasirinkti artimiausią priežastį.
       - text: Parašau, kad prekė sugedusi, nors ji gera.
-        why: Meluoti nereikia. Parduotuvė gali patikrinti prekę ir atsakyti kitaip.
+        why: Meluoti nereikia. Parduotuvė gali patikrinti prekę ir grąžinimo nepriimti.
       - text: Formos nepildau, nes rimtos priežasties neturiu.
         why: Priežastis gali būti paprasta. Persigalvoti galima.
   - question: Prekę išsiuntėte atgal. Ką pasiliekate, kol grįš pinigai?

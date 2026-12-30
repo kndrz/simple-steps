@@ -5,7 +5,7 @@ check:
     answers:
       - text: Į lipduką ant modemo.
         right: true
-        why: Ten prie „Password“ ar „Key“ dažniausiai jis ir yra.
+        why: Ten prie žodžio „Password“ ar „Key“ dažniausiai jis ir yra.
       - text: Į telefono žinutes.
         why: Ten jo paprastai nėra. Pažiūrėkite į modemo lipduką.
       - text: Į paštu gautą sąskaitą už internetą.

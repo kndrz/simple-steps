@@ -14,7 +14,7 @@
 id: 338-trim-video
 status: published
 unverified: "video editing in Google Photos and on the iPhone not seen on a real phone in Lithuanian; the Lithuanian words of the iPhone's save line not found"
-translatedFrom: {lang: lt, source: "4928cfdedf4b", practice: "40ab30e82aaa"}
+translatedFrom: {lang: lt, source: "b44b5d036376", practice: "1e6f4d337c90"}
 order: 607
 group: device
 reviewed: 2026-12-28

@@ -48,12 +48,12 @@ steps:
   - title: Išeikite iš grupės
     kind: do
     away: true
-    text: Atidarykite grupę ir paspauskite jos pavadinimą viršuje (1). Slinkite žemyn, paspauskite raudoną **Išeiti iš grupės** (2) ir patvirtinkite.
+    text: Atidarykite grupę ir paspauskite jos pavadinimą viršuje (1). Slinkite žemyn, paspauskite raudoną užrašą **Išeiti iš grupės** (2) ir patvirtinkite.
     image:
       src: media/shared/group/exit.svg
       alt: 'Du telefonai. 1 – grupės pokalbio viršuje apibrėžtas grupės pavadinimas. 2 – grupės informacijos apačioje apibrėžta raudona eilutė su išėjimo ženklu.'
       marked: [Išeiti iš grupės]
-    tip: Grupė siūlo uždarbį ar investicijas? Pirma paspauskite **Pranešti apie grupę** – „WhatsApp“ galės ją uždaryti.
+    tip: Grupėje siūlo uždarbį ar investicijas? Pirma paspauskite **Pranešti apie grupę** – „WhatsApp“ galės ją uždaryti.
   - title: Atidarykite privatumo nustatymus
     kind: do
     only: [android]

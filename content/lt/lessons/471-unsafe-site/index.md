@@ -26,9 +26,9 @@ uses: [spot-scam]
 skills: {unsafe-site-warning: Paklausyti naršyklės įspėjimo apie pavojingą svetainę}
 platforms: [windows, mac, chromebook]
 short:
-  - Raudonas puslapis „Pavojinga svetainė“ – ši svetainė gali pavogti slaptažodžius ar kortelės duomenis.
+  - Raudonas puslapis „Pavojinga svetainė“ reiškia, kad svetainė gali pavogti slaptažodžius ar kortelės duomenis.
   - Spustelėkite didelį mygtuką dešinėje – naršyklė grįš atgal. Tada uždarykite skirtuką.
-  - „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite.
+  - Užrašų „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite.
 steps:
   - title: Kodėl naršyklė jus sustabdo
     kind: read
@@ -53,9 +53,9 @@ steps:
     image:
       src: media/shared/unsafesite/back.svg
       alt: 'Tas pats raudonas puslapis. 1 – apačioje dešinėje apibrėžtas baltas mygtukas.'
-    warning: „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite – pati „Google“ to nerekomenduoja.
+    warning: Užrašų „Išsami informacija“ ir „Apsilankyti šioje nesaugioje svetainėje“ nespustelėkite – pati „Google“ to nerekomenduoja.
     tip: Įspėjimą matote vietoj svetainės, kuria pasitikite, pavyzdžiui, banko? Neikite toliau. Įrašykite jos adresą patys arba paskambinkite į tą įstaigą.
 ---
 Naršyklė užblokavo atsisiunčiamą failą? [Taip ir palikite](lesson:452-dangerous-download). Nežinote, ar žinutė tikra? [Štai kaip atpažinti sukčius](lesson:04-scams).
 
-Naršyklė rašo „Jūsų ryšys nėra privatus“? [Ir čia neikite toliau](lesson:432-not-private).
+Naršyklė rodo įspėjimą „Jūsų ryšys nėra privatus“? [Ir čia neikite toliau](lesson:432-not-private).

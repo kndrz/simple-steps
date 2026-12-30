@@ -65,7 +65,7 @@ steps:
     only: [android]
     away: none
     field: Parašykite čia
-    text: Paspauskite laukelį. Kai atsiras klaviatūra, apačioje vieną kartą paspauskite rodyklę žemyn (1).
+    text: Paspauskite laukelį žemiau. Kai atsiras klaviatūra, apačioje vieną kartą paspauskite rodyklę žemyn (1).
     image:
       src: media/shared/hidekb/android.svg
       alt: 'Du telefonai, tarp jų rodyklė. Kairėje – atidaryta klaviatūra, po ja trys ženklai, 1 – apibrėžta rodyklė žemyn. Dešinėje klaviatūros nebėra, matyti mėlynas mygtukas.'

@@ -16,7 +16,7 @@ order: 611
 group: life
 reviewed: 2026-12-27
 title: Kur susitinkame? Nusiųskite vietą iš žemėlapio
-summary: Draugas ieško kavinės, svečias – sodybos, kurjeris – dirbtuvių? Nusiųskite vietą iš „Google“ žemėlapių – užteks paspausti nuorodą.
+summary: Draugas ieško kavinės, svečias – sodybos, kurjeris – dirbtuvių? Nusiųskite vietą iš „Google“ žemėlapių – gavėjui užteks paspausti nuorodą.
 minutes: 2
 recipe: how-to
 level: everyday

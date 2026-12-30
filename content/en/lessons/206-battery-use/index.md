@@ -17,7 +17,7 @@
 # the page with a bar chart and a blue line under it; the list of apps with percentages, the top line outlined
 # (shared by both phones); for question 1, the same list without a mark, maps on top.
 id: 206-battery-use
-translatedFrom: {lang: lt, source: "7a652485813f", practice: "f8fb9a33a0c1"}
+translatedFrom: {lang: lt, source: "3564bef189f4", practice: "f8fb9a33a0c1"}
 status: published
 order: 476
 group: device

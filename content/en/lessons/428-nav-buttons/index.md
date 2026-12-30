@@ -14,7 +14,7 @@
 id: 428-nav-buttons
 status: published
 unverified: "the order of the Settings search results and the Samsung names weren't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "d1b16537d967", practice: "cb6b6faf5d05"}
+translatedFrom: {lang: lt, source: "fa29a5213a48", practice: "1483efd0f955"}
 order: 697
 group: device
 reviewed: 2026-12-28

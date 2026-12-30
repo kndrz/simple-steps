@@ -89,7 +89,7 @@ steps:
     text: Atidarykite pokalbį. Prie laukelio paspauskite paveikslėlio ženklą, pliusą ar sąvaržėlę (1). Pasirinkite vaizdo įrašą (2) ir jį išsiųskite.
     image:
       src: media/shared/video/send.svg
-      alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžtas pirmasis vaizdo įrašas su skalbimo mašina ir trukme 0:20.'
+      alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas paveikslėlio ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžtas pirmasis vaizdo įrašas su skalbimo mašina ir trukme 0:20.'
     tip: „WhatsApp“ programėlėje paspaudę kameros ženklą filmuotumėte iš naujo. Vietoj jo paspauskite sąvaržėlę ar pliusą ir pasirinkite galeriją.
 ---
 Vaizdo įrašas išsaugomas tarp nuotraukų, todėl jį galite nusiųsti ir vėliau. Ilgi įrašai užima daug vietos – nereikalingus ištrinkite.

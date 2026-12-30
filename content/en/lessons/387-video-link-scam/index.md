@@ -21,7 +21,7 @@ status: published
 order: 656
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ba6d57e6fc47", practice: "4a67c1b5898d"}
+translatedFrom: {lang: lt, source: "df1a0b44886a", practice: "490b4eb29c34"}
 title: A message saying “Is this you in the video?” with a link? Don't press it
 summary: A taken-over friend's account often sends this message. The link leads to a fake sign-in page that steals the password. First ask your friend another way.
 minutes: 3

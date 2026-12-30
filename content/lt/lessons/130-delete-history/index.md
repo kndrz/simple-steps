@@ -60,7 +60,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
-    tip: Greičiau – laikydami nuspaustus Ctrl ir Shift („Mac“ – Command ir Shift), paspauskite Delete. Naudojatės kita naršykle? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio naršyklėje „Safari“ paspauskite **[History]**, tada **[Clear History…]**.
+    tip: Greičiau – laikydami nuspaustus Ctrl ir Shift („Mac“ – Cmd ir Shift), paspauskite Delete. Naudojatės kita naršykle? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio naršyklėje „Safari“ paspauskite **[History]**, tada **[Clear History…]**.
   - title: Ištrinkite
     kind: do
     only: [windows, mac, chromebook]

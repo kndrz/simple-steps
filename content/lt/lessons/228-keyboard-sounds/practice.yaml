@@ -16,18 +16,18 @@ check:
   - question: Garsą išjungėte, bet telefonas vis dar virpa kaskart paspaudus klavišą. Kas padės?
     answers:
       - text: Paleisti telefoną iš naujo.
-        why: Virpėjimas liks. Jį išjungia atskiras jungiklis.
+        why: Vibravimas liks. Jį išjungia atskiras jungiklis.
       - text: Išjungti ir antrą jungiklį – vibravimą.
         right: true
-        why: Garsas ir virpėjimas išjungiami atskirai.
+        why: Garsas ir vibravimas išjungiami atskirai.
       - text: Sumažinti skambučio garsumą.
-        why: Tai nekeičia klaviatūros virpėjimo.
+        why: Tai nekeičia klaviatūros vibravimo.
   - question: Išjungėte klaviatūros garsą ir vibravimą. Kas bus, kai jums paskambins?
     answers:
       - text: Telefonas nebeskambės.
         why: Skambės. Nutilo tik klaviatūra.
       - text: Skambės kaip anksčiau.
         right: true
-        why: Šie jungikliai keičia tik klavišų garsą ir virpėjimą.
+        why: Šie jungikliai keičia tik klavišų garsą ir vibravimą.
       - text: Skambučio nebus girdėti tik naktį.
         why: Klaviatūros nustatymai skambučių neliečia.

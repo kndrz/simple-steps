@@ -5,9 +5,9 @@ check:
     answers:
       - text: „Išspręsk šią užduotį.“
         why: DI parašys atsakymą, o vaikas nieko neišmoks.
-      - text: „Neduok atsakymo. Paaiškink po žingsnį.“
+      - text: „Nesakyk atsakymo. Paaiškink po žingsnį.“
         right: true
-        why: DI ves vaiką po žingsnį, o atsakymą jis ras pats.
+        why: DI ves vaiką po žingsnį, o atsakymą vaikas ras pats.
       - text: „Parašyk tik atsakymą, be paaiškinimo.“
         why: Taip vaikas nesupras, kaip spręsti.
   - question: DI atsakymas nesutampa su atsakymu vadovėlio gale. Ką darote?

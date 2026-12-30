@@ -21,7 +21,7 @@ status: published
 order: 440
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a3024ce0798c", practice: "ee6b74e0af4f"}
+translatedFrom: {lang: lt, source: "2b502dad6592", practice: "ee6b74e0af4f"}
 unverified: "Samsung's words Hide content while locked and Hide when locked (One UI 8) come from a help page; nobody saw them on a real screen"
 title: Hide your messages and codes on the lock screen
 summary: A bank code or a doctor's message shows on your locked phone? One setting hides the text until you unlock it.
@@ -94,4 +94,4 @@ steps:
       src: media/shared/lockprev/lockprev-after.svg
       alt: 'Two phones. On the left, locked: a message without text. On the right, unlocked: the same message with the code 482 913.'
 ---
-No screen lock on the phone yet? Turn it on first: the lesson “Lock your phone with a PIN”. An iPhone with Face ID shows the text when you look at the screen. And never tell anyone a code from an SMS, not even a “bank employee” on the phone.
+No screen lock on the phone yet? Turn it on first: the lesson [“Lock your phone with a PIN”](lesson:49-screen-lock). An iPhone with Face ID shows the text when you look at the screen. And never tell anyone a code from an SMS, not even a “bank employee” on the phone.

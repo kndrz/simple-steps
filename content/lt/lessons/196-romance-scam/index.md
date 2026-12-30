@@ -27,7 +27,7 @@ short:
   - Pažįstate žmogų tik iš pokalbių, o jis prašo pinigų? Nesiųskite.
   - Sukčiai rašo savaitėmis, kol imate jais pasitikėti. Paskui atsiranda bėda, kuriai išspręsti reikia pinigų.
   - Vengia vaizdo skambučio ir vis neatvažiuoja? Tai blogas ženklas. Bet ir vaizdo skambutis nieko neįrodo.
-  - Pasitarkite su artimu žmogumi. Jau pervedėte? Iškart skambinkite bankui.
+  - Pasitarkite su artimu žmogumi. Jau pervedėte pinigus? Iškart skambinkite bankui.
 steps:
   - title: Graži pažintis
     kind: read
@@ -42,7 +42,7 @@ steps:
     text: |
       Jums jo gaila, ir suma atrodo nedidelė.
     compare:
-      - text: Pervesti – juk jis grąžins
+      - text: Pervesti pinigus – juk jis grąžins
         why: Negrąžins. Po pirmo karto atsiras nauja bėda ir nauja suma.
         good: false
       - text: Nesiųsti ir pasitarti su artimu žmogumi
@@ -52,7 +52,7 @@ steps:
     kind: read
     text: |
       „Niekam nesakyk“ – sukčiaus žodžiai. Papasakokite artimam žmogui. Iš šalies apgaulę pamatyti lengviau.
-    warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
+    warning: Jau pervedėte pinigus? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
     tip: Intymių nuotraukų nesiųskite – sukčiai jomis šantažuoja. Jau išsiuntėte ir jums grasina? Nemokėkite – praneškite policijai. Lietuvoje tai galite padaryti ir svetainėje epolicija.lt.
   - title: Parašykite artimam žmogui
     kind: do
@@ -64,7 +64,7 @@ steps:
       src: media/shared/phone/paste.svg
       alt: 'Telefone pirštas laikomas ant tuščio teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir spauskite **Įklijuoti**. Skaitote kompiuteryje? Žinutę parašykite savais žodžiais.
+    tip: Telefone nukopijuokite žinutę, palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Skaitote kompiuteryje? Žinutę parašykite savais žodžiais.
 country:
   step 3 warning: the police number, 112
   step 3 tip: 'where to report a scam in Lithuania: epolicija.lt'

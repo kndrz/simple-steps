@@ -36,7 +36,7 @@ skills: {fix-app: Sutvarkyti užstringančią programėlę}
 platforms: [android, iphone]
 short:
   - Uždarykite programėlę iki galo ir atidarykite ją iš naujo.
-  - Nepadėjo? Atnaujinkite ją „Play“ parduotuvėje ar „App Store“.
+  - Nepadėjo? Atnaujinkite ją „Play“ parduotuvėje ar programėlėje „App Store“.
   - Vis dar stringa? Paleiskite telefoną iš naujo.
   - Tik tada ištrinkite programėlę ir įdiekite ją iš naujo – joje laikomi duomenys gali dingti.
 steps:

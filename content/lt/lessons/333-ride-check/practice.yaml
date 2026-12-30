@@ -8,8 +8,8 @@ check:
       - text: Nesėdu ir laukiu savo automobilio.
         right: true
         why: Programėlė rodo, kur dabar jūsų automobilis.
-      - text: Paklausiu vairuotojo, ar jis mane veža.
-        why: Jis gali sutikti. Patikimiausia – numeris programėlėje.
+      - text: Klausiu vairuotojo, ar jis mane veža.
+        why: Jis gali atsakyti „taip“. Patikimiausia – numeris programėlėje.
   - question: Numeris sutampa. Ko dar paklausti vairuotojo?
     answers:
       - text: „Ar jūs mane vežate?“

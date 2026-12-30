@@ -26,7 +26,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Įkiškite atmintinę ir atidarykite failų programą – atmintinė bus kairėje.
   - Nutempkite failą ant atmintinės.
-  - Prieš ištraukdami spustelėkite išstūmimo ženklą prie atmintinės („Windows“ – spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Išstumti“).
+  - Prieš ištraukdami spustelėkite išstūmimo ženklą prie atmintinės („Windows“ kompiuteryje spustelėkite ją dešiniuoju pelės mygtuku ir pasirinkite „Išstumti“).
   - Radote svetimą atmintinę? Nekiškite jos į savo kompiuterį.
 steps:
   - title: Atmintinė – ne kaip laidas
@@ -76,7 +76,7 @@ steps:
       src: media/shared/usb/usb-eject-windows.svg
       alt: 'Failų langas. 1 – kairėje apibrėžta atmintinės eilutė. 2 – iššokusiame meniu apibrėžta eilutė „Išstumti“.'
       marked: [Išstumti]
-    tip: Nespauskite „Formatuoti“ – taip ištrintumėte viską, kas yra atmintinėje. Kompiuteris praneša, kad įrenginys naudojamas? Uždarykite iš atmintinės atidarytą failą ir bandykite dar kartą.
+    tip: Eilutės „Formatuoti“ nespauskite – taip ištrintumėte viską, kas yra atmintinėje. Kompiuteris praneša, kad įrenginys naudojamas? Uždarykite iš atmintinės atidarytą failą ir bandykite dar kartą.
   - title: Išstumkite ir ištraukite
     kind: do
     only: [mac]

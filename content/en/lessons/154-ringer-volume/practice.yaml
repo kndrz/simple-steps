@@ -28,4 +28,4 @@ check:
       - text: I turn the phone off.
         why: Then important calls won't reach you either. Turning it down is enough.
       - text: Nothing. The volume will change by itself.
-        why: It doesn't change by itself. Drag the ringer slider down.
+        why: It doesn't change by itself. Turn the ringer down with the same slider.

@@ -26,9 +26,9 @@ skills: {search-computer: Rasti failą ar programą per paiešką}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – paspauskite „Windows“ klavišą ir rašykite.
-  - „Mac“ – laikydami nuspaustą Cmd, paspauskite tarpą ir rašykite.
-  - „Chromebook“ – paspauskite paieškos klavišą kairėje, kur kitur būna Caps Lock, ir rašykite.
+  - „Windows“ kompiuteryje paspauskite „Windows“ klavišą ir rašykite.
+  - „Mac“ kompiuteryje, laikydami nuspaustą Cmd, paspauskite tarpą ir rašykite.
+  - „Chromebook“ kompiuteryje paspauskite paieškos klavišą kairėje, kur kitur būna Caps Lock, ir rašykite.
   - Užtenka vieno žodžio iš pavadinimo. Atsidarys tai, ką pasirinksite sąraše.
 steps:
   - title: Kur dingo sąskaita?

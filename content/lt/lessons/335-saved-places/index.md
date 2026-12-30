@@ -49,7 +49,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite **Išsaugoti** (1), pasirinkite **Norimos aplankyti vietos** (2), tada **Atlikta** (3).
+    text: Paspauskite **Išsaugoti** (1), pasirinkite **Norimos aplankyti vietos** (2), tada paspauskite **Atlikta** (3).
     image:
       src: media/shared/savedplaces/save-android.svg
       alt: 'Du telefonai. Kairėje – vietos kortelė, 1 – apibrėžtas mygtukas su žymelės ženklu. Dešinėje – sąrašai, 2 – apibrėžta antra eilutė, 3 – viršuje dešinėje apibrėžtas mygtukas.'

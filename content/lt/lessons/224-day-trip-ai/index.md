@@ -39,7 +39,7 @@ unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematy
 order: 493
 group: talk
 reviewed: 2026-12-26
-title: Suplanuokite dienos išvyką su DI
+title: Dienos išvyką suplanuoti padės DI
 summary: DI pasiūlys dienos planą su trimis sustojimais. Žemėlapyje patikrinsite, ar vietos dirba ir kiek truks kelias.
 minutes: 5
 recipe: how-to
@@ -47,7 +47,7 @@ level: confident
 ai-stage: ask
 teaches: [plan-trip]
 uses: [copy-paste, ask-ai, opening-hours, find-way]
-skills: {plan-trip: Suplanuoti išvyką su DI ir patikrinti planą}
+skills: {plan-trip: Suplanuoti išvyką padedant DI ir patikrinti planą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -119,7 +119,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-place-android.svg
       alt: 'Du priartinti „Android“ telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – vietos kortelėje po pavadinimu apibrėžta darbo laiko eilutė.'
-    tip: 'Vietos svetainę rasite toje pačioje kortelėje, slinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
+    tip: 'Vietos svetainę rasite toje pačioje kortelėje, paslinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kiekvieną vietą'
     kind: do
     only: [iphone]
@@ -131,7 +131,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-place-iphone.svg
       alt: 'Du priartinti „iPhone“ telefonai. 1 – žemėlapio apačioje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – vietos kortelėje po pavadinimu apibrėžta darbo laiko eilutė.'
-    tip: 'Vietos svetainę rasite toje pačioje kortelėje, slinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
+    tip: 'Vietos svetainę rasite toje pačioje kortelėje, paslinkę ją žemyn. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kiekvieną vietą'
     kind: do
     only: [windows, mac, chromebook]
@@ -142,7 +142,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-place-computer.svg
       alt: 'Žemėlapis naršyklėje, adreso eilutėje – google.com/maps. 1 – viršuje kairėje apibrėžtas paieškos laukelis su įrašytais žodžiais. 2 – po vietos pavadinimu apibrėžta darbo laiko eilutė.'
-    tip: 'Laiką patikrinkite ir vietos svetainėje: jos ieškokite po darbo laiku. Darbo laiko nėra? Paskambinkite.'
+    tip: 'Laiką patikrinkite ir vietos svetainėje: jos ieškokite žemiau darbo laiko. Darbo laiko nėra? Paskambinkite.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do
     only: [android]
@@ -155,7 +155,7 @@ steps:
       src: media/shared/chatgpt/trip-way-android.svg
       alt: 'Du priartinti „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – po žemėlapiu su maršrutu apibrėžtas kelionės laikas prie laikrodžio ženklo.'
       marked: [Nuorodos]
-    tip: 'Kelias rodomas nuo ten, kur esate. Norite kelio tarp dviejų plano vietų? Viršuje paspauskite „Jūsų vieta“ ir įrašykite pirmąją.'
+    tip: 'Kelias rodomas nuo ten, kur esate. Reikia kelio tarp dviejų plano vietų? Viršuje paspauskite „Jūsų vieta“ ir įrašykite pirmąją.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do
     only: [iphone]
@@ -167,7 +167,7 @@ steps:
     image:
       src: media/shared/chatgpt/trip-way-iphone.svg
       alt: 'Du priartinti „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – prie pirmo maršruto apibrėžtas kelionės laikas prie laikrodžio ženklo.'
-    tip: 'Kelias rodomas nuo ten, kur esate. Norite kelio tarp dviejų plano vietų? Paspauskite maršruto pradžią ir įrašykite pirmąją.'
+    tip: 'Kelias rodomas nuo ten, kur esate. Reikia kelio tarp dviejų plano vietų? Paspauskite maršruto pradžią ir įrašykite pirmąją.'
   - title: 'Patikrinkite kelią ir užsirašykite'
     kind: do
     only: [windows, mac, chromebook]

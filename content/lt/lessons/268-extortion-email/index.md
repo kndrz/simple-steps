@@ -38,14 +38,14 @@ steps:
     image:
       src: media/shared/mail/extortion-email.svg
       alt: 'Telefone atidarytas laiškas. 1 – viršuje, temos eilutėje, apibrėžtas raktas ir paslėptas slaptažodis. 2 – apibrėžtas laikrodis ir raudonas skaičius 48. 3 – apibrėžta moneta ir ilgas adresas.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: Laiškas gąsdina, bet sukčiai nieko neturi. Jie tikisi, kad išsigąsite ir sumokėsite.
     compare:
       - text: Sumokėti, kad paliktų ramybėje
         why: Neatstos. Kas sumoka, sulaukia dar daugiau tokių laiškų.
         good: false
-      - text: Atsakyti, kad nieko neturi
+      - text: Atsakyti, kad jie nieko neturi
         why: Atsakymas parodo, kad adresas tikras, – laiškų tik daugės.
         good: false
       - text: Pažymėti kaip šlamštą

@@ -34,7 +34,7 @@ platforms: [android, iphone]
 short:
   - Parsinešę brangesnį pirkinį, nufotografuokite visą čekį, kad būtų matyti data ir suma.
   - „Android“ telefone programėlėje „Google“ nuotraukos palaikykite pirštą ant nuotraukos ir paspauskite **Pridėti prie albumo**.
-  - „iPhone“ programėlėje „Nuotraukos“ paspauskite **Kolekcijos**, **Albumai**, pliusą ir **Naujas albumas**.
+  - „iPhone“ telefone programėlėje „Nuotraukos“ paspauskite **Kolekcijos**, **Albumai**, pliusą ir **Naujas albumas**.
   - Pavadinkite albumą, pavyzdžiui, „Čekiai ir garantijos“, ir dėkite į jį visus čekius.
 steps:
   - title: Kodėl verta
@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/receipts/name-android.svg
       alt: 'Du telefonai. 1 – kairėje, albumų sąraše, apibrėžta eilutė su pliusu. 2 – dešinėje, virš pavadinimo laukelio, apibrėžta varnelė.'
-    tip: Kitą čekį pridėsite taip pat, tik sąraše pasirinkite jau sukurtą albumą.
+    tip: Kitą čekį pridėsite lygiai taip, tik sąraše pasirinkite jau sukurtą albumą.
   - title: Sukurkite albumą
     kind: do
     only: [iphone]

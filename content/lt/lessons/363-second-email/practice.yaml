@@ -10,7 +10,7 @@ check:
         why: Trečias adresas tik padidins painiavą.
       - text: Darbo laiškus po vieną persiunčiu sau.
         why: Nebūtina. Užtenka pridėti adresą į programėlę.
-  - question: Pridėjote antrą adresą. Kaip pamatyti jo laiškus?
+  - question: Pridėjote antrą adresą ir norite pamatyti jo laiškus. Ką darote?
     answers:
       - text: Įsidiegiu dar vieną „Gmail“ programėlę.
         why: Viena programėlė rodo abu adresus.

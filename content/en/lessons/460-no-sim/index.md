@@ -20,7 +20,7 @@ unverified: "nobody has seen Android phones' message about the SIM card; the wor
 order: 729
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "e8eb925bba6b", practice: "3d18501f8bac"}
+translatedFrom: {lang: lt, source: "fd9d3b9d248f", practice: "2b68640603be"}
 title: The phone says “No SIM”? Restart it and check the card
 summary: Instead of the signal bars, the top of the screen says “No SIM”? The phone can't see the card, so you can't make calls. Restart it, then take the card out and put it back.
 minutes: 3

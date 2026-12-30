@@ -10,7 +10,7 @@ check:
         why: DI pataisys tekstą, ir skelbime liks tik tai, kas tiesa.
       - text: Skelbimą išmetu ir daugiau DI neklausiu.
         why: Išmesti nereikia – užtenka paprašyti DI pataisyti.
-  - question: DI atsakė skelbimu. Ką darote prieš jį paskelbdami?
+  - question: DI parašė skelbimą. Ką darote prieš jį paskelbdami?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.'

@@ -95,4 +95,4 @@ steps:
       src: media/shared/lockprev/lockprev-after.svg
       alt: 'Du telefonai. Kairėje užrakintas: žinutė be teksto. Dešinėje atrakintas: ta pati žinutė su kodu 482 913.'
 ---
-Telefonas dar neturi ekrano užrakto? Pirmiausia jį įjunkite – kaip tai padaryti, rodo pamoka „Užrakinkite telefoną PIN kodu“. „iPhone“ su veido atpažinimu („Face ID“) tekstą parodo, kai į ekraną pažiūrite jūs. O kodo iš SMS niekam nesakykite, net „banko darbuotojui“ telefonu.
+Telefonas dar neturi ekrano užrakto? Pirmiausia jį įjunkite – kaip tai padaryti, rodo pamoka [„Užrakinkite telefoną PIN kodu“](lesson:49-screen-lock). „iPhone“ su veido atpažinimu („Face ID“) tekstą parodo, kai į ekraną pažiūrite jūs. O kodo iš SMS niekam nesakykite, net „banko darbuotojui“ telefonu.

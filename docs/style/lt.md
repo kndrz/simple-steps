@@ -73,6 +73,47 @@ finds the same mistake twice.
 | Gavote? / Atsiuntė X (a title with no subject) | Gavote X | say who |
 | matosi / nesimato | matyti / nematyti | |
 | kažkas, kažko (in a question) | kas nors, ko nors | |
+| Ką darysite? (answers: Spaudžiu, Skambinu) / Ką darote? (answers: Paspausti, Skambinti) | Ką darote? / Ką daryti? | a practice question and its answers share one form and tense |
+| „Windows“ – spustelėkite… (in `short` too) | „Windows“ kompiuteryje spustelėkite… | a device name and a dash is the English "On Windows:" |
+| Programėlė rašo / langas klausia / patikrinimas prašo / nepažįstamas numeris rašo | Programėlė praneša / lange klausiama / per patikrinimą prašoma / iš nepažįstamo numerio rašo | the same as a letter: a thing does not speak |
+| Išsiųsti padės 51 pamoka; – kaip, rodo pamoka X | Kaip išsiųsti, rodo 51 pamoka; Kaip tai padaryti, rodo pamoka X | a lesson does not act; finish the clause |
+| grįžti 10 sekundžių | grįžti 10 sekundžių atgal | without *atgal* it reads "for 10 seconds" |
+| paleisti iš pradžių | paleisti nuo pradžios | *iš pradžių* means "at first" |
+| nubraukite žemyn / ragelį | perbraukite žemyn / ragelį | *nubraukti* means wipe off |
+| Paieškokite kelių žodžių; ieškokite žodžiu | Ieškokite pagal kelis žodžius / pagal žodį | *paieškoti ko* is to look for that thing |
+| Naudok tik jų tekstą (to AI) | Remkis tik jų tekstu | "use only" calque |
+| Turi išeiti 186 €; pažiūrėkite, kas išeis | Turi būti 186 €; pažiūrėkite, ką parašys DI | *išeiti* for a result |
+| kortelės gale / nugarėlėje | kitoje kortelės pusėje | *galas* is an end |
+| programa nebesileis pati | programa nebepasileis pati | *leistis* is to go down |
+| apsauga įmontuota | apsauga jau įdiegta | *įmontuoti* is for hardware |
+| paskaičiuoti, paskaičiuok (work out) | apskaičiuoti, apskaičiuok | *paskaičiuoti* is to count for a while |
+| meistro pokalbis | pokalbis su meistru | "X's chat" calque |
+| viskas tvarkoje; kai kalba eina apie | viskas gerai; kai kalbama apie | calques |
+| slaptažodis nuo el. pašto | el. pašto slaptažodis | calque |
+| rinkliava (a fundraiser) | aukų rinkimas | *rinkliava* reads as a fee |
+| įrašykite nuotrauką | pridėkite nuotrauką | you write a name, not a photo |
+| Su ja sukčiai gali paimti paskolą | Turėdami ją, sukčiai gali… | "with it" calque |
+| kokias ligas turite | kokiomis ligomis sergate | "have a condition" calque |
+| darote pervedimą | pervedate pinigus | "make a transfer" calque |
+| „Nustatymai“ nespauskite | Mygtuko „Nustatymai“ nespauskite | the negation needs a plain noun in the genitive before the name |
+| Ar jis teisingas? Tada paspauskite… | Jis teisingas? Tada paspauskite… | a condition said as a question takes no *Ar* |
+| pakeičiu į kitokį | pakeičiu kitokiu | *keisti ką kuo* |
+| kas bebūtų, kurią bepasirinktumėte | kad ir kas būtų, kad ir kurią pasirinktumėte | |
+| užveskite pelę ant… | užveskite pelės žymeklį ant… | you move the pointer, not the mouse |
+| Kaip jį grąžinti? / Kaip greičiausiai paskambinti? (answers: Randu, Paspaudžiu) | Kaip jį grąžinate? / Norite paskambinti kuo greičiau. Ką darote? | the same rule: an infinitive question cannot take first-person answers |
+| Pažiūrėkite, kas išeis (an AI example) | Pažiūrėkite, ką parašys DI | one wording for every "try our example" step |
+| prie „Puslapiai“; grįš prie „Tik adresatai“ | prie žodžio „Puslapiai“; grįš prie nustatymo „Tik adresatai“ | a preposition, like a verb, needs a plain noun before a screen name |
+| „Samsung Galerijoje“; pietūs „Kavinėje prie malūno“; „ChatGPT“ nerašykite vardo | „Samsung“ programėlėje „Galerija“; pietūs kavinėje „Prie malūno“; pokalbyje su „ChatGPT“ nerašykite vardo | a name in quotes is not declined and cannot show a case: put a plain noun before it |
+| Naršyklė / televizorius / telefonas rašo „…“; „Windows“ sako | Naršyklė rodo užrašą „…“; ekrane parašyta „…“; „Windows“ praneša | a device does not write or say. It may *klausti* and *prašyti* (Telefonas prašo PIN kodo): that is how people speak of a device that waits for an answer |
+| Pasiūlyme: pirmus 2 mėnesius… | Pasiūlyme rašoma: … | a place and a colon is not a sentence |
+| Neduok atsakymo (to AI) | Nesakyk atsakymo | an answer is told |
+| Su PIN jie…; su kodu sukčius perims | Įjungus PIN, jie…; gavęs kodą, sukčius perims | "with X" calque |
+| Jau pervedėte? | Jau pervedėte pinigus? | *pervesti* needs its object |
+| Kas bus su senomis nuotraukomis? | Kas nutiks senoms nuotraukoms? | calque |
+| žinutė nuo žmogaus; suma nuo nepažįstamojo | žinutę parašė žmogus; nepažįstamasis pervedė sumą | *nuo* does not name a sender |
+| leiskite visiems jums siųsti | leiskite visiems siųsti jums | *visiems jums* reads as "all of you" |
+| slinkite iki galo (a finger selecting text) | veskite pirštą iki teksto galo | *slinkti* is the site's word for scrolling |
+| po 17 val., 11.52 val., tel. | po 17 valandos, 11.52, telefonas | only the short forms listed below |
 
 Commas: before *kad, kuris, kai, nes, o, bet, jei*; around a participle clause that has its own
 subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between two clauses joined by
@@ -135,6 +176,14 @@ subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between tw
 | money taken from an account | nurašyti | nuskaityti, nuimti |
 | key release | atleisti klavišą | paleisti |
 | it worked / it did not | pavyko / nepavyko | išėjo / neišėjo |
+| checkbox | langelis (pažymėkite langelį) | laukelis (that is for typing) |
+| the X that closes a tab or window, and a red X mark | kryželis | kryžiukas |
+| screen brightness (our own words; a screen label stays as shown) | šviesumas | ryškumas |
+| home screen (our own words; Android's own key **Pagrindinis** stays as shown) | pradžios ekranas | pradinis ekranas, pagrindinis ekranas |
+| the Apple menu sign | obuolys | obuoliukas |
+| free / paid plan (of an AI app) | nemokama / mokama versija | nemokamas / mokamas planas |
+| the Mac key ⌘ | Cmd | Command |
+| a small dialog window | nedidelis langas | langelis (that is a checkbox) |
 
 Brand and app names go in Lithuanian quotes: „ChatGPT“, „Google“, „iPhone“, „Smart-ID“. A label of
 another company's screen in another language goes in bold in brackets after your words:
@@ -167,6 +216,7 @@ spustelėja, spustelėjate*. The past and the participles keep *-ėj-*: *spustel
 The banned words of these tables that a machine can find are in `locales/lt.json` › `meta.avoidWords`:
 `npm run lessons:check` fails a lesson that uses one (rule `glossary`). Add a word there when a review
 finds it twice.
+*Padės pamoka [„…“]* after a question (*Visos raidės didžiosios? Padės pamoka …*) is natural and stays; *Ši pamoka paaiškina* is the calque.
 A negative form starts with „ne“, so it is listed as its own stem („neatverk*“, „nebakstel*“).
 
 ## Numbers and placeholders

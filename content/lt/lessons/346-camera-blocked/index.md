@@ -37,17 +37,17 @@ short:
 steps:
   - title: Kodėl jūsų nemato
     kind: read
-    text: Kai svetainė pirmą kartą prašo kameros ir mikrofono, naršyklė klausia jūsų. Uždraudus ji nebeklausia. Adreso eilutės dešinėje tada matyti perbraukta kamera (1).
+    text: Kai svetainė pirmą kartą prašo kameros ir mikrofono, naršyklė klausia jūsų. Jei uždraudėte, ji nebeklausia. Adreso eilutės dešinėje tada matyti perbraukta kamera (1).
     image:
       src: media/shared/camblock/blocked.svg
       alt: 'Naršyklės langas su vaizdo pokalbiu: kitų žmonių vaizdai matyti, jūsų langelis tamsus. 1 – adreso eilutės dešinėje apibrėžta perbraukta kamera.'
   - title: Atidarykite svetainės nustatymus
     kind: do
     away: true
-    text: Pokalbio skirtuke, adreso eilutės kairėje, spustelėkite ženklą su dviem slankikliais (1). Atsidariusio langelio apačioje spustelėkite **Svetainės nustatymai** (2).
+    text: Pokalbio skirtuke, adreso eilutės kairėje, spustelėkite ženklą su dviem slankikliais (1). Atsidariusio nedidelio lango apačioje spustelėkite **Svetainės nustatymai** (2).
     image:
       src: media/shared/camblock/open.svg
-      alt: 'Naršyklės langas. 1 – adreso eilutės kairėje apibrėžtas ženklas su dviem slankikliais. 2 – po juo atsidariusio langelio apačioje apibrėžta eilutė.'
+      alt: 'Naršyklės langas. 1 – adreso eilutės kairėje apibrėžtas ženklas su dviem slankikliais. 2 – po juo atsidariusio nedidelio lango apačioje apibrėžta eilutė.'
       marked: [Svetainės nustatymai]
     tip: Pokalbis atidarytas programoje, ne naršyklėje? Tada leidimą duoda kompiuteris – skaitykite tekstą pamokos pabaigoje.
   - title: Leiskite kamerą ir mikrofoną

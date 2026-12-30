@@ -21,7 +21,7 @@ unverified: "All the words come from Apple, Samsung and Google help pages and ha
 order: 659
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "39c234512073", practice: "f5562385ce7b"}
+translatedFrom: {lang: lt, source: "f7abb4410264", practice: "01b0ef5ac2c2"}
 title: Allergic to a medicine? Put it in your phone's emergency info
 summary: In an emergency, medics can see even on a locked phone what you're allergic to, which illnesses you have and which medicines you take.
 minutes: 4

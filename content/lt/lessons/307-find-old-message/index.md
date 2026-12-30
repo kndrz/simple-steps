@@ -16,7 +16,7 @@ order: 576
 group: talk
 reviewed: 2026-12-27
 title: Raskite seną žinutę pokalbyje
-summary: Adresas ar laikas, atsiųstas prieš kelias savaites? Slinkti aukštyn nereikia – „WhatsApp“ žinutę ras pagal vieną žodį.
+summary: Ieškote adreso ar laiko, atsiųsto prieš kelias savaites? Slinkti aukštyn nereikia – „WhatsApp“ žinutę ras pagal vieną žodį.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -26,7 +26,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite pokalbį ir viršuje paspauskite žmogaus vardą.
   - Paspauskite paieškos mygtuką su didinamuoju stiklu.
-  - Parašykite žodį, pavyzdžiui, „adresas“. Rodyklėmis pereikite prie kitų radinių.
+  - Parašykite žodį, pavyzdžiui, „adresas“. Rodyklėmis pereikite prie kitų vietų, kur jis rastas.
   - Nežinote, kuriame pokalbyje? Ieškokite laukelyje virš pokalbių sąrašo.
 steps:
   - title: Atidarykite paiešką
@@ -53,4 +53,4 @@ steps:
       src: media/shared/chatsearch/all.svg
       alt: 'Pokalbių sąrašas telefone. 1 – viršuje, po pavadinimu, apibrėžtas paieškos laukelis.'
 ---
-Ieškokite retu žodžiu – gatvės, vietos ar žmogaus vardu. Dažnas žodis, pavyzdžiui, „labas“, ras šimtus žinučių. Svarbų pokalbį lengviau rasti, kai jis sąrašo viršuje – kaip jį ten prisegti, rodo [287 pamoka](lesson:287-pin-chat).
+Ieškokite pagal retą žodį – gatvės ar vietos pavadinimą, žmogaus vardą. Pagal dažną žodį, pavyzdžiui, „labas“, bus rasti šimtai žinučių. Svarbų pokalbį lengviau rasti, kai jis sąrašo viršuje – kaip jį ten prisegti, rodo [287 pamoka](lesson:287-pin-chat).

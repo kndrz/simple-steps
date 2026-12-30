@@ -8,12 +8,12 @@ check:
       - text: Buhalterės el. paštas sugedo.
         why: Kartais taip būna, bet dažniausiai priedas tiesiog nebuvo pridėtas. Pirmiausia patikrinkite savo išsiųstą laišką.
       - text: Nuotraukų el. paštu siųsti negalima.
-        why: Galima – sąvaržėle „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
+        why: Galima – paspauskite sąvaržėlę „Pridėti“. Labai didelius failus „Gmail“ pats nusiųs kaip nuorodą.
   - question: Laiške iš nežinomo adreso prašoma atsiųsti paso nuotrauką, „kad nebūtų užblokuota sąskaita“. Ką darote?
     answers:
       - text: Nesiunčiu. Skambinu įstaigos oficialiu numeriu.
         right: true
-        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar ant savo kortelės.
+        why: Asmens dokumento kopija – brangus grobis sukčiams. Tikra įstaiga neskubins grasindama. Numerį susiraskite patys – oficialioje svetainėje ar savo kortelėje.
       - text: Nusiunčiu, bet tik paso nuotrauką, be kitų dokumentų.
         why: Ir vienos paso nuotraukos užtenka, kad kas nors bandytų apsimesti jumis.
       - text: Atsakau į laišką ir paklausiu, ar tai tikrai jie.

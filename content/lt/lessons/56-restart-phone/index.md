@@ -53,7 +53,7 @@ steps:
       src: media/shared/restart/restart-hold-android.svg
       alt: 'Du telefonai. 1 – dešiniajame šone apibrėžti mygtukai. 2 – patamsėjusiame ekrane du apvalūs mygtukai, apibrėžtas apatinis su rodykle ratu.'
       marked: [Paleisti iš naujo]
-    tip: Kitoks telefonas? Pabandykite su vienu garsumo mygtuku, paskui su kitu. Nieko neatsiranda? Palaikykite nuspaudę vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges („Pixel“ – vien šoninį, iki minutės, kol atsiras raidė G).
+    tip: Kitoks telefonas? Šoninį mygtuką palaikykite su vienu garsumo mygtuku, paskui su kitu. Nieko neatsiranda? Palaikykite nuspaudę vien šoninį. Ekranas visai nereaguoja? Laikykite mygtukus toliau, kol ekranas užges („Pixel“ – vien šoninį, iki minutės, kol atsiras raidė G).
   - title: Įrašykite kodą
     kind: do
     only: [android]

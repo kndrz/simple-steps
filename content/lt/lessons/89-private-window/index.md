@@ -14,7 +14,7 @@ order: 321
 group: internet
 reviewed: 2026-12-25
 title: Svetimame kompiuteryje naršykite inkognito lange
-summary: Bibliotekos ar draugo kompiuteris? Prisijunkite inkognito lange, o jį uždarius, kompiuteris jūsų neprisimins.
+summary: Naudojatės bibliotekos ar draugo kompiuteriu? Prisijunkite inkognito lange, o jį uždarius, kompiuteris jūsų neprisimins.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -48,7 +48,7 @@ steps:
       src: media/shared/private/private-open.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – jų meniu apibrėžta trečioji eilutė su kepurės ir akinių ženklu.'
       marked: [tris taškus, Naujas inkognito langas]
-    tip: Norite greičiau? Laikydami nuspaustus Ctrl ir Shift („Mac“ – Cmd ir Shift), paspauskite N. Kita naršyklė? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
+    tip: Norite greičiau? Laikydami nuspaustus Ctrl ir Shift („Mac“ – Cmd ir Shift), paspauskite N. Naudojatės kita naršykle? Jos meniu ieškokite žodžio „InPrivate“ arba „privatus“.
   - title: Prisijunkite tamsiame lange
     kind: do
     away: true

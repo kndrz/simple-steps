@@ -55,4 +55,4 @@ steps:
 ---
 Kur vėliau rasti atsisiųstą failą, rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
 
-Instrukcija tik užsienio kalba? Padės pamoka [„Dokumentas kita kalba? Išverskite visą failą“](lesson:315-translate-file).
+Instrukcija tik užsienio kalba? Kaip ją išversti, rodo pamoka [„Dokumentas kita kalba? Išverskite visą failą“](lesson:315-translate-file).

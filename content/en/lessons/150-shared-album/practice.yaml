@@ -23,7 +23,7 @@ check:
     answers:
       - text: No, only people with an iPhone.
         why: She sees it through the link.
-      - text: Yes, if you send her the link.
+      - text: Yes, if I send her the link.
         right: true
         why: The link works on any phone.
       - text: Yes, but only once she buys an iPhone.

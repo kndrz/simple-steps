@@ -16,7 +16,7 @@ order: 568
 group: ai
 reviewed: 2026-12-27
 title: Leiskite DI pirma jūsų paklausti
-summary: Patarimas per bendras? Paprašykite, kad DI prieš atsakydamas užduotų jums kelis klausimus. Tada jis patars pagal jus.
+summary: Patarimas per bendras? Paprašykite, kad DI prieš atsakydamas užduotų jums kelis klausimus. Tada jis patars būtent jums, o ne bet kam.
 minutes: 4
 recipe: how-to
 level: confident
@@ -90,7 +90,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, kam reikia patarimo pagal jus: pirkinio, kelionės ar dovanos.
+      Paklauskite apie tai, kas priklauso nuo jūsų poreikių: apie pirkinį, kelionę ar dovaną.
     there: Ten įklijuokite prašymą, po juo parašykite, ko norite, ir paspauskite rodyklę.
     prompt: 'Prieš patardamas užduok man 3 klausimus, po vieną, ir lauk mano atsakymų. Mano klausimas:'
     image:
@@ -102,7 +102,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paklauskite to, kam reikia patarimo pagal jus: pirkinio, kelionės ar dovanos.
+      Paklauskite apie tai, kas priklauso nuo jūsų poreikių: apie pirkinį, kelionę ar dovaną.
     there: Ten įklijuokite prašymą, po juo parašykite, ko norite, ir paspauskite Enter.
     prompt: 'Prieš patardamas užduok man 3 klausimus, po vieną, ir lauk mano atsakymų. Mano klausimas:'
     image:

@@ -19,7 +19,7 @@ status: published
 order: 701
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "474420dfc4ed", practice: "9b6e79be9159"}
+translatedFrom: {lang: lt, source: "95ba3231aa3f", practice: "64833787e248"}
 title: The browser says “Your connection is not private”? Don't go on
 summary: The browser is warning you that it can't check the website. Go back and open the website yourself. Every website shows it? Check the device's clock.
 minutes: 3

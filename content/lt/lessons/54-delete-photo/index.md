@@ -55,7 +55,7 @@ steps:
     text: Apačioje paspauskite **Kolekcijos** (1), tada **Šiukšliadėžė** (2). Palaikykite pirštą ant nuotraukos ir apačioje paspauskite **Atkurti** (3).
     image:
       src: media/shared/deletephoto/deletephoto-restore-android.svg
-      alt: 'Telefone kolekcijos. 2 – apibrėžtas langelis su šiukšliadėžės ženklu. 1 – apačioje apibrėžtas antras skirtukas, dešinėje padidintas. Rodyklė į šiukšliadėžę: 3 – padidintas grąžinimo ženklas.'
+      alt: 'Telefone kolekcijos. 2 – apibrėžta plytelė su šiukšliadėžės ženklu. 1 – apačioje apibrėžtas antras skirtukas, dešinėje padidintas. Rodyklė į šiukšliadėžę: 3 – padidintas grąžinimo ženklas.'
       marked: [Kolekcijos, Šiukšliadėžė, Atkurti]
     tip: Ištrynėte „Samsung“ programėlėje **Galerija**? Ten paspauskite **Meniu** (trys brūkšniai), tada **Šiukšlinė**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.
   - title: Ištrinkite nuotrauką
@@ -79,6 +79,6 @@ steps:
       alt: '„iPhone“ ekranas su aplankų sąrašu. Dešinėje padidinta: 1 – apibrėžta eilutė su šiukšliadėžės ženklu. Rodyklė veda į atidarytą nuotrauką: 2 – padidintas ir apibrėžtas mėlynas mygtukas apačioje.'
       marked: [Neseniai ištrinta, Atkurti]
       unmarked: {Kolekcijos: earlier}
-    tip: Apačioje nėra **Kolekcijos**? Paslinkite nuotraukas aukštyn iki galo – ten rasite **Neseniai ištrinta**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.
+    tip: Apačioje nėra mygtuko **Kolekcijos**? Paslinkite nuotraukas aukštyn iki galo – ten rasite **Neseniai ištrinta**. Grąžintos nuotraukos nereikia? Galite ją vėl ištrinti.
 ---
 Po 30 dienų nuotrauka iš šiukšliadėžės dingsta visam laikui. [Atsarginė kopija](lesson:36-photo-backup) nuo ištrynimo neapsaugo: nuotrauka dingsta ir iš jos, ir iš kitų jūsų įrenginių.

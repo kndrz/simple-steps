@@ -31,12 +31,12 @@ short:
 steps:
   - title: Kuris automobilis jūsų?
     kind: read
-    text: 'Prie stoties laukia keli automobiliai, o vienas vairuotojas moja: „Taksi?“ Jūsų automobilis tas, kurį rodo programėlė.'
+    text: 'Prie stoties laukia keli automobiliai, o vienas vairuotojas moja ir klausia: „Taksi?“ Jūsų automobilis – tas, kurį rodo programėlė.'
     compare:
       - text: Važiuoti su vairuotoju, kuris pasisiūlė pats
         why: Tai ne jūsų užsakymas. Programėlė nematys nei kelionės, nei kainos.
         good: false
-      - text: Palyginti numerį su programėle
+      - text: Palyginti numerį su numeriu programėlėje
         why: Tinka. Sėdate būtent į tą automobilį, kurį užsakėte.
         good: true
   - title: Pažiūrėkite programėlėje

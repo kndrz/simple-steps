@@ -70,7 +70,7 @@ steps:
   - title: Spustelėkite dešiniuoju mygtuku
     kind: do
     away: none
-    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais vienu metu. Atsiras meniu (2). Nieko jame nerinkite – paspauskite Esc (3), ir meniu užsidarys.
+    text: Dešiniuoju pelės mygtuku (1) spustelėkite šį sakinį arba paspauskite jutiklinį pultą dviem pirštais vienu metu. Atsiras meniu (2). Nieko jame nesirinkite – paspauskite Esc (3), ir meniu užsidarys.
     image:
       src: media/shared/mouse/mouse-right.svg
       alt: 'Pelė, langas ir klaviatūra. 1 – apibrėžtas dešinysis pelės mygtukas. 2 – lange apibrėžtas iššokęs meniu, jo kampe pelės žymeklis. 3 – apibrėžtas kairysis viršutinis klaviatūros klavišas.'

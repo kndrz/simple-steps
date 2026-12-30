@@ -9,7 +9,7 @@ check:
     answers:
       - text: Atrakinsiu telefoną ir ieškosiu kameros tarp programėlių.
         why: Tai užtruks kelias sekundes – paukštis gali nuskristi. Kamera atsidaro ir neatrakinus.
-      - text: Atidarysiu kamerą tiesiai užrakintame ekrane.
+      - text: Atidarysiu kamerą tiesiai iš užrakinto ekrano.
         right: true
         why: Kamera atsidaro per sekundę, o telefonas lieka užrakintas.
       - text: Kelis kartus iš eilės paspausiu šoninį mygtuką.

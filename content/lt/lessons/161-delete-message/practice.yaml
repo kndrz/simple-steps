@@ -16,7 +16,7 @@ check:
         why: Tiesiog praėjo per daug laiko.
       - text: Praėjo per daug laiko.
         right: true
-        why: Po maždaug dviejų dienų žinutės visiems nebeištrinsite. Parašykite gavėjams, kad ji skirta ne jiems.
+        why: Maždaug po dviejų dienų žinutės visiems nebeištrinsite. Parašykite gavėjams, kad ji skirta ne jiems.
       - text: Žmogus jus užblokavo.
         why: Ištrinti visiems galima tik kurį laiką po išsiuntimo.
   - question: Ištrynėte žinutę visiems. Ar draugas jos tikrai nematė?

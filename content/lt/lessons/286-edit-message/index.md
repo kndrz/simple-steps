@@ -26,8 +26,8 @@ teaches: [edit-message]
 skills: {edit-message: Pataisyti išsiųstą žinutę}
 platforms: [android, iphone]
 short:
-  - Pokalbyje palaikykite pirštą ant savo žinutės.
-  - „Android“ telefone viršuje paspauskite tris taškus, tada **Redaguoti**. „iPhone“ – iš karto **Redaguoti**.
+  - „WhatsApp“ pokalbyje palaikykite pirštą ant savo žinutės.
+  - „Android“ telefone viršuje paspauskite tris taškus, tada **Redaguoti**. „iPhone“ telefone iš karto paspauskite **Redaguoti**.
   - Pataisykite tekstą ir paspauskite varnelę.
   - Taisyti galima 15 minučių nuo išsiuntimo. Prie žinutės atsiras užrašas „Redaguota“.
 steps:
@@ -35,22 +35,22 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite pokalbį ir palaikykite pirštą ant savo žinutės (1). Viršuje dešinėje paspauskite tris taškus (2), tada **Redaguoti** (3).
+    text: Atidarykite „WhatsApp“ pokalbį ir palaikykite pirštą ant savo žinutės (1). Viršuje dešinėje paspauskite tris taškus (2), tada **Redaguoti** (3).
     image:
       src: media/shared/editmsg/hold-android.svg
       alt: 'Du telefonai. 1 – kairėje apibrėžta pažymėta jūsų žinutė, 2 – viršutinės juostos dešinėje apibrėžti trys taškai. 3 – dešinėje, atsidariusiame meniu, apibrėžta trečia eilutė.'
       marked: [Redaguoti]
-    tip: Meniu nėra **Redaguoti**? Vadinasi, nuo išsiuntimo praėjo daugiau nei 15 minučių.
+    tip: Meniu nėra eilutės **Redaguoti**? Vadinasi, nuo išsiuntimo praėjo daugiau nei 15 minučių.
   - title: Palaikykite pirštą ant žinutės
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite pokalbį ir palaikykite pirštą ant savo žinutės (1). Atsidariusiame meniu paspauskite **Redaguoti** (2).
+    text: Atidarykite „WhatsApp“ pokalbį ir palaikykite pirštą ant savo žinutės (1). Atsidariusiame meniu paspauskite **Redaguoti** (2).
     image:
       src: media/shared/editmsg/hold-iphone.svg
       alt: 'Du telefonai. 1 – kairėje apibrėžta jūsų žinutė. 2 – dešinėje, po iškelta žinute atsidariusiame meniu, apibrėžta penkta eilutė su pieštuku.'
       marked: [Redaguoti]
-    tip: Meniu nėra **Redaguoti**? Vadinasi, nuo išsiuntimo praėjo daugiau nei 15 minučių.
+    tip: Meniu nėra eilutės **Redaguoti**? Vadinasi, nuo išsiuntimo praėjo daugiau nei 15 minučių.
   - title: Pataisykite ir patvirtinkite
     kind: do
     away: true
@@ -63,12 +63,12 @@ steps:
     kind: read
     text: Taisyti nebegalima. Parašykite naują žinutę ir aiškiai pasakykite, kas pasikeitė.
     compare:
-      - text: „18 val.“
-        why: Neaišku, kas tai – naujas laikas ar kažkas kita.
+      - text: „18 valandą.“
+        why: Neaišku, kas tai – naujas laikas ar kas nors kita.
         good: false
-      - text: '„Pataisau: susitinkame ne 17, o 18 val.“'
+      - text: '„Pataisau: susitinkame ne 17, o 18 valandą.“'
         why: Tinka. Iš karto aišku, kas pasikeitė.
         good: true
     tip: „Messenger“ žinutę taip pat leidžia pataisyti per 15 minučių.
 ---
-Taisyti galima tik savo žinutes. Suklydote dėl sumos, adreso ar laiko? Pataisę dar trumpai parašykite, kas pasikeitė: žmogus galėjo jau perskaityti pirmąjį tekstą. Žinutę galima ir ištrinti – kaip, rodo [161 pamoka](lesson:161-delete-message).
+Taisyti galima tik savo žinutes. Suklydote dėl sumos, adreso ar laiko? Pataisę dar trumpai parašykite, kas pasikeitė: žmogus galėjo jau perskaityti pirmąjį tekstą. Žinutę galima ir ištrinti. Kaip tai padaryti, rodo [161 pamoka](lesson:161-delete-message).

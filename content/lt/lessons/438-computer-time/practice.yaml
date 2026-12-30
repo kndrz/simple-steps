@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 438 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Naršyklė vietoj banko svetainės parodė tai, kas paveikslėlyje, ir rašo, kad laikrodis atsilieka. Ką darote?
+  - question: Naršyklė vietoj banko svetainės parodė tai, kas paveikslėlyje, ir praneša, kad laikrodis atsilieka. Ką darote?
     image:
       src: media/shared/clocktime/error.svg
       alt: 'Nešiojamasis kompiuteris su naršykle. Vietoj svetainės – didelis raudonas laikrodžio ženklas, kelios teksto eilutės ir mėlynas mygtukas.'

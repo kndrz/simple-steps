@@ -51,7 +51,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys sąrašą mūsų sugalvotai kelionei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ sudarys sąrašą mūsų sugalvotai kelionei. Pažiūrėkite, ką jis parašys.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Sudaryk trumpą sąrašą, ką pasiimti į kelionę. Suskirstyk jį į grupes: dokumentai, drabužiai, vaistai, kita. Kelionė: dvi dienos prie jūros liepą, važiuojame dviese automobiliu.'
     image:
@@ -64,7 +64,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ sudarys sąrašą mūsų sugalvotai kelionei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ sudarys sąrašą mūsų sugalvotai kelionei. Pažiūrėkite, ką jis parašys.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Sudaryk trumpą sąrašą, ką pasiimti į kelionę. Suskirstyk jį į grupes: dokumentai, drabužiai, vaistai, kita. Kelionė: dvi dienos prie jūros liepą, važiuojame dviese automobiliu.'
     image:
@@ -116,4 +116,4 @@ steps:
 ---
 Sąrašo prireiks ne tik atostogoms: paprašykite jo ruošdamiesi į komandiruotę, žygį ar ligoninę.
 
-Skrendate? Ką galima vežtis rankiniame bagaže, tikrinkite oro linijų svetainėje – DI gali suklysti. Kada DI galima tikėti, rodo pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+Skrendate? Ką galima vežtis rankiniame bagaže, tikrinkite oro bendrovės svetainėje – DI gali suklysti. Kada DI galima tikėti, rodo pamoka [„Kiek galima tikėti DI“](lesson:13-what-is-ai).

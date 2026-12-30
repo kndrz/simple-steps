@@ -1,13 +1,13 @@
 # „Pasitikrinkite“ 167 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Svetainėje rodoma „Aš ne robotas“ ir liepiama paspausti „Windows“ ir R, tada Ctrl ir V. Ką darote?
+  - question: Svetainėje rodomas užrašas „Aš ne robotas“ ir liepiama paspausti „Windows“ ir R, tada Ctrl ir V. Ką darote?
     answers:
       - text: Darau, ką liepia – tai tik patikrinimas.
         why: Taip paleistumėte sukčių komandą.
       - text: Uždarau skirtuką ir nieko nespaudžiu.
         right: true
-        why: Tikras patikrinimas klavišų derinių neprašo.
+        why: Per tikrą patikrinimą klavišų derinių neprašoma.
       - text: Paspaudžiu, bet tik vieną kartą.
         why: Užtenka ir vieno karto. Uždarykite puslapį.
   - question: Kuris patikrinimas tikras?

@@ -26,8 +26,8 @@ check:
     answers:
       - text: Pirma uždengiu adresą ir numerį.
         right: true
-        why: DI jų nereikia. Užtepkite juos nuotraukos redagavimo pieštuku, kaip 279 pamokoje.
+        why: DI jų nereikia. Užbraukite juos nuotraukos redagavimo rašikliu, kaip 279 pamokoje.
       - text: Siunčiu kaip yra.
         why: Tada DI gaus ir jūsų adresą, ir numerį.
       - text: Visai nesiunčiu – vis tiek niekas neperskaitys.
-        why: Padės, tik asmeninius duomenis pirma uždenkite.
+        why: DI perskaitys, tik pirma uždenkite asmens duomenis.

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 211 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kompiuteris rašo, kad diskas pilnas. Atsisiuntimų aplanke – jau matytas filmas ir trys sąskaitos. Nuo ko pradedate?
+  - question: Kompiuteris praneša, kad diskas pilnas. Atsisiuntimų aplanke – jau matytas filmas ir trys sąskaitos. Nuo ko pradedate?
     image:
       src: media/shared/space/downloads-full.svg
       alt: 'Failų langas su keturiais failais. Trijų dokumentų dydžio brūkšniai trumpi, failo su kino juosta – daug ilgesnis.'

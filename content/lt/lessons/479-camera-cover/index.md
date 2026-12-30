@@ -70,4 +70,4 @@ steps:
       alt: 'Klaviatūros kairioji pusė. 1 – viršutinėje eilėje apibrėžtas klavišas su perbraukta kamera. Apatinėje eilėje matyti klavišas Fn.'
     tip: Neveikia? Laikydami nuspaustą Fn, paspauskite tą klavišą dar kartą.
 ---
-Kamera rodo vaizdą, bet naršyklė jos neleidžia naudoti? Padės pamoka [„Vaizdo skambutyje jūsų nemato ar negirdi? Atblokuokite kamerą ir mikrofoną“](lesson:346-camera-blocked).
+Kamera veikia, bet naršyklė neleidžia jos naudoti? Padės pamoka [„Vaizdo skambutyje jūsų nemato ar negirdi? Atblokuokite kamerą ir mikrofoną“](lesson:346-camera-blocked).

@@ -20,7 +20,7 @@ order: 682
 group: internet
 reviewed: 2026-12-28
 title: Ieškant atsidaro keista svetainė, o ne „Google“? Grąžinkite paiešką
-summary: Programa ar plėtinys gali pakeisti paiešką naršyklėje. „Chrome“ nustatymuose „Google“ grąžinsite per minutę.
+summary: Programa ar plėtinys gali pakeisti paiešką naršyklėje. Naršyklės „Chrome“ nustatymuose „Google“ paiešką grąžinsite per minutę.
 minutes: 3
 recipe: how-to
 level: confident
@@ -28,7 +28,7 @@ teaches: [search-engine]
 skills: {search-engine: Grąžinti „Google“ paiešką naršyklėje}
 platforms: [windows, mac, chromebook]
 short:
-  - „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada **Nustatymai**.
+  - Naršyklės „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada **Nustatymai**.
   - Kairėje pasirinkite **Paieškos variklis**, tada **Keisti**.
   - Pažymėkite „Google“ ir spustelėkite **Nustatyti kaip numatytąjį**.
   - Paieška vėl pasikeitė? Pašalinkite nepažįstamą plėtinį.

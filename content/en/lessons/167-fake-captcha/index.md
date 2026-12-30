@@ -4,7 +4,7 @@ status: published
 order: 407
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "1cae56c3fed5", practice: "f41b57d52c0a"}
+translatedFrom: {lang: lt, source: "0d5fc37702d5", practice: "ece29deaa694"}
 title: A page tells you to press keys to prove you're not a robot? It's a scam
 summary: A real “I'm not a robot” check happens on the page itself. Told to press a key combination or paste something? Close the page.
 minutes: 3

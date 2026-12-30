@@ -32,7 +32,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-cook]
 uses: [copy-paste, ask-ai]
-skills: {ai-cook: 'Paprašyti DI patiekalų iš to, kas yra namie'}
+skills: {ai-cook: 'Paklausti DI, ką pagaminti iš to, kas yra namie'}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -42,7 +42,7 @@ short:
   - Ko nevalgote, pasakykite iš karto. Mėsą ir žuvį iškepkite iki galo, net jei DI parašė trumpesnį laiką.
 open: https://chatgpt.com
 steps:
-  - title: 'Pažiūrėkite: kas išeina iš kelių produktų'
+  - title: 'Pažiūrėkite: ką pagaminti iš kelių produktų'
     kind: read
     text: Patiko kuris nors patiekalas? Paprašykite jo recepto.
     example:

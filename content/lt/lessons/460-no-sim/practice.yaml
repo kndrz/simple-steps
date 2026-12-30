@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 460 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Telefonas rašo „Nėra SIM kortelės“. Kas dar veikia?
+  - question: Telefonas rodo „Nėra SIM kortelės“. Kas dar veikia?
     answers:
       - text: „Wi-Fi“ ryšys.
         right: true
@@ -13,12 +13,12 @@ check:
     answers:
       - text: Išimu kortelę ir įdedu ją atgal.
         right: true
-        why: Tada laikiklį įstumkite iki galo.
+        why: Taip telefonas kortelę nuskaitys iš naujo. Laikiklį įstumkite iki galo.
       - text: Perku naują telefoną.
         why: Pirmiausia patikrinkite kortelę.
       - text: Laukiu, kol užrašas dings.
         why: Pats jis nedings – patikrinkite kortelę.
-  - question: Operatorius sako, kad kortelė sugedusi. Kas bus su numeriu?
+  - question: Operatorius sako, kad kortelė sugedusi. Kas nutiks numeriui?
     answers:
       - text: Liks tas pats – gausiu naują kortelę.
         right: true

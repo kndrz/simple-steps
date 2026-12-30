@@ -31,7 +31,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Nepažįstamasis siūlo mokėti už „patinka“ paspaudimus, vaizdo įrašų žiūrėjimą ar atsiliepimus? Tai apgaulė.
   - Pirma jums sumoka kelis eurus. Paskui liepia įmokėti, kad atsiimtumėte „uždarbį“. Įmokėtų pinigų nebeatgausite.
-  - Tikras darbas iš jūsų pinigų neprašo. Neatsakinėkite ir užblokuokite numerį.
+  - Tikras darbdavys iš jūsų pinigų neprašo. Neatsakinėkite ir užblokuokite numerį.
   - Jau sumokėjote? Tuoj pat skambinkite savo bankui, tada – policijai.
 steps:
   - title: Lengvas darbas iš namų?
@@ -48,7 +48,7 @@ steps:
       got:
         from: Užduočių grupė
         text: Jūsų sąskaitoje – 186 €. Kad juos atsiimtumėte, įmokėkite 100 € už VIP užduotį.
-  - title: Tikras darbas pinigų neprašo
+  - title: Tikras darbdavys pinigų neprašo
     kind: read
     text: Darbas, už kurį pirma turite sumokėti, visada yra apgaulė. Neatsakinėkite, nieko nemokėkite ir neduokite savo duomenų.
     compare:
@@ -58,7 +58,7 @@ steps:
       - text: Moka už atliktą darbą ir nieko neprašo įmokėti
         why: Taip atrodo tikras darbas.
         good: true
-    warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
+    warning: Jau pervedėte pinigus? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
     tip: Lietuvoje apie sukčius galite pranešti ir svetainėje epolicija.lt.
   - title: Užblokuokite numerį
     kind: do

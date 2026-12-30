@@ -82,7 +82,7 @@ steps:
       src: media/shared/tv/cast-open-android.svg
       alt: 'Du „Android“ telefonai su nupieštu šunimi pievoje. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsiradusiame meniu apibrėžta eilutė su ekrano ir bangelių ženklu.'
       marked: [tris taškus, Perduoti]
-    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite ekraną žemyn, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Bet tada visi matys visą ekraną, net žinutes ir kodus.
+    tip: Neveikia, o telefonas ir televizorius – „Samsung“? Perbraukite žemyn nuo ekrano viršaus, spauskite „Smart View“, pasirinkite televizorių ir „Pradėti dabar“. Bet tada visi matys visą ekraną, net žinutes ir kodus.
   - title: Atidarykite nuotrauką
     kind: do
     only: [iphone]
@@ -98,7 +98,7 @@ steps:
     kind: do
     away: true
     sensitive: true
-    text: Sąraše paspauskite savo televizoriaus pavadinimą (1), ne kaimyno. Jei televizorius parodo kodą, įrašykite jį telefone (2). Jei televizorius klausia leidimo, pulteliu pasirinkite „Leisti“.
+    text: Sąraše paspauskite savo televizoriaus pavadinimą (1), ne kaimyno. Jei televizorius parodo kodą, įrašykite jį telefone (2). Jei televizoriuje prašoma leidimo, pulteliu pasirinkite „Leisti“.
     image:
       src: media/shared/tv/cast-choose.svg
       alt: '1 – telefono sąraše su dviem televizoriais apibrėžtas pirmasis, pažymėtas skaičiumi 55. Dešinėje televizorius rodo kodą 4821. 2 – telefone apibrėžti kodo laukeliai, juose jau įrašyta 4, 8 ir 2.'

@@ -22,8 +22,8 @@ status: published
 order: 653
 group: device
 reviewed: 2026-12-28
-title: Nuotraukos išeina neryškios? Nuvalykite kameros objektyvą
-summary: Pirštų atspaudas ant objektyvo ar drebanti ranka sugadina daug nuotraukų. Nuvalykite objektyvą, paspauskite ekrane, kas turi būti ryšku, ir laikykite telefoną tvirtai.
+title: Nuotraukos neryškios? Nuvalykite kameros objektyvą
+summary: Pirštų atspaudas ant objektyvo ar drebanti ranka sugadina daug nuotraukų. Nuvalykite objektyvą, ekrane paspauskite tai, kas turi būti ryšku, ir laikykite telefoną tvirtai.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -38,7 +38,7 @@ short:
 steps:
   - title: Kodėl nuotrauka neryški
     kind: read
-    text: Nuotrauka išeina neryški dėl pirštų atspaudų ant objektyvo, drebančios rankos ar šviesos trūkumo. Visa tai lengva pataisyti.
+    text: Nuotrauka būna neryški dėl pirštų atspaudų ant objektyvo, drebančios rankos ar šviesos trūkumo. Visa tai galite pataisyti patys.
     image:
       src: media/shared/blurry/why.svg
       alt: 'Dvi tos pačios sąskaitos nuotraukos telefone. Kairėje – neryški, pažymėta raudonu kryželiu. Dešinėje – ryški, su žalia varnele.'
@@ -50,14 +50,14 @@ steps:
       src: media/shared/blurry/wipe.svg
       alt: 'Telefono nugarėlė su kameromis. 1 – apibrėžtas objektyvas su riebia dėme, šalia jo – šluostė.'
     tip: Dėklas užstoja objektyvą? Nuimkite dėklą.
-  - title: Paspauskite, kas turi būti ryšku
+  - title: Paspauskite tai, kas turi būti ryšku
     kind: do
     away: true
     text: Atidarykite kamerą. Ekrane paspauskite tai, kas turi būti ryšku (1). Ten atsiras apskritimas ar kvadratas.
     image:
       src: media/shared/blurry/tap.svg
       alt: 'Telefonas su kamera, nukreipta į sąskaitą ant stalo. 1 – apibrėžtas pirštas ant teksto ir apskritimas aplink jį.'
-    tip: Dokumentą fotografuojate iš labai arti, o raidės lieka neryškios? Atsitraukite 10–15 cm.
+    tip: Dokumentą fotografuojate iš labai arti, o raidės lieka neryškios? Atsitraukite per 10–15 centimetrų.
   - title: Laikykite tvirtai
     kind: do
     away: true
@@ -76,4 +76,4 @@ steps:
 ---
 Kaip padidinti nuotrauką dviem pirštais, išsamiau rodo pamoka [„Padidinkite nuotrauką dviem pirštais“](lesson:100-pinch-zoom).
 
-Nuotraukoje per daug fono? Padės pamoka [„Apkirpkite ir pasukite nuotrauką prieš siųsdami“](lesson:172-crop-photo).
+Nuotraukoje per daug fono? Kaip jį nukirpti, rodo pamoka [„Apkirpkite ir pasukite nuotrauką prieš siųsdami“](lesson:172-crop-photo).

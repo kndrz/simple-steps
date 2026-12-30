@@ -33,7 +33,7 @@ short:
 steps:
   - title: Apsauga jau telefone
     kind: read
-    text: „Android“ telefone jau yra „Google Play Protect“. Ji tikrina programėles ir įspėja, radusi pavojingą. Reklama siūlo „išvalyti virusus“? Dažniausiai tai apgaulė.
+    text: „Android“ telefone jau yra apsauga „Google Play Protect“. Ji tikrina programėles ir įspėja, radusi pavojingą. Reklama siūlo „išvalyti virusus“? Dažniausiai tai apgaulė.
     compare:
       - text: Įdiegti „valymo“ programėlę iš reklamos
         why: Dažnai pati tokia programėlė rodo reklamas ar renka duomenis.

@@ -25,6 +25,6 @@ check:
         why: Tada jau būsite ten. Pirma perskaitykite adresą.
       - text: Užvesti pelės žymeklį ir pažiūrėti apačioje.
         right: true
-        why: Ten matysite adresą jo nepaspaudę.
+        why: Adresą ten matysite mygtuko nepaspaudę.
       - text: Patikėti – mygtukas atrodo tvarkingai.
         why: Išvaizdą lengva nukopijuoti. Žiūrėkite adresą.

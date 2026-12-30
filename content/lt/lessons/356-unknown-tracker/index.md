@@ -53,7 +53,7 @@ steps:
         why: Ne. Įspėjimas ateina, kai svetimas įrenginys kurį laiką keliauja kartu su jumis.
         good: false
       - text: Paklausiu draugo, kurio automobilį pasiskolinau
-        why: Tinka. Gal įrenginys jo – tada viskas tvarkoje.
+        why: Tinka. Gal įrenginys jo – tada viskas gerai.
         good: true
     warning: Jaučiatės nesaugiai? Eikite ten, kur daug žmonių, ir skambinkite policijai – 112.
   - title: Atidarykite įspėjimą
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/tracker/sound-iphone.svg
       alt: 'Telefone – žemėlapis su mėlyna taškine linija. Apačioje – eilutė su sekimo įrenginio ženklu ir du mygtukai. 1 – apibrėžtas mėlynas mygtukas su garsiakalbio ženklu.'
-    tip: 'Telefonas siūlo ieškoti netoliese? Paspauskite: rodyklė ekrane nuves iki įrenginio. Bijote žmogaus, kuris jus seka? Prieš išjungdami įrenginį pasitarkite su policija.'
+    tip: 'Telefonas siūlo ieškoti netoliese? Paspauskite tą mygtuką: rodyklė ekrane nuves iki įrenginio. Bijote žmogaus, kuris jus seka? Prieš išjungdami įrenginį pasitarkite su policija.'
   - title: Apžiūrėkite daiktus
     kind: do
     away: none
@@ -102,7 +102,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite **Nustatymai**, paspauskite **Sauga ir kritinė padėtis**, tada **Įspėjimai apie nepageidaujamą sekimo įrenginį**. Jungiklis **Leisti įspėjimus** (1) turi būti įjungtas. Norite patikrinti dabar? Paspauskite **Nuskaityti dabar** (2).
+    text: Atidarykite programėlę **Nustatymai**, paspauskite **Sauga ir kritinė padėtis**, tada **Įspėjimai apie nepageidaujamą sekimo įrenginį**. Jungiklis **Leisti įspėjimus** (1) turi būti įjungtas. Norite patikrinti dabar? Paspauskite **Nuskaityti dabar** (2).
     image:
       src: media/shared/tracker/settings-android.svg
       alt: 'Telefone – nustatymų puslapis su pavadinimu dviem eilutėmis. 1 – apibrėžtas įjungtas mėlynas jungiklis. 2 – žemiau apibrėžtas mėlynas mygtukas.'
@@ -113,7 +113,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite **Nustatymai** ir paspauskite **Pranešimai**. Slinkite žemyn ir paspauskite sekimo pranešimų eilutę (1). Įjunkite **Leisti pranešimus** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **Pranešimai**. Slinkite žemyn ir paspauskite sekimo pranešimų eilutę (1). Įjunkite jungiklį **Leisti pranešimus** (2).
     image:
       src: media/shared/tracker/settings-iphone.svg
       alt: 'Du telefonai. Pirmame – pranešimų nustatymai su programėlių sąrašu, 1 – apačioje apibrėžta atskira eilutė. Antrame 2 – apibrėžtas įjungtas žalias jungiklis viršuje.'
@@ -121,4 +121,4 @@ steps:
       unmarked: {Nustatymai: earlier, Pranešimai: earlier}
     tip: Įspėjimai ateina tik tada, kai įjungti „Bluetooth“ ir vietos nustatymas, o lėktuvo režimas išjungtas.
 ---
-Sekimo įrenginiai patys savaime nepavojingi – jie padeda rasti pamestus raktus ar lagaminą. Pavojinga, kai jais seka žmogų be jo žinios. Kaip pasiruošti rasti savo telefoną, rodo pamoka [Pasiruoškite rasti pamestą telefoną](lesson:41-find-phone).
+Sekimo įrenginiai patys savaime nepavojingi – jie padeda rasti pamestus raktus ar lagaminą. Pavojinga, kai jais seka žmogų be jo žinios. Kaip pasiruošti rasti savo telefoną, rodo pamoka [„Pasiruoškite rasti pamestą telefoną“](lesson:41-find-phone).

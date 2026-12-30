@@ -29,10 +29,10 @@ uses: [take-photo]
 skills: {photo-location: Išjungti vietos įrašymą nuotraukose}
 platforms: [android, iphone]
 short:
-  - Telefonas prie nuotraukos gali įrašyti vietą, kur ją darėte. Nusiuntus el. paštu ar kaip failą, vieta keliauja kartu su nuotrauka.
-  - Patikrinkite – atidarykite nuotrauką ir perbraukite ją aukštyn. Matote žemėlapį? Vieta įrašyta.
-  - „Android“ telefone kameros nustatymuose išjunkite „Išsaugoti vietovę“.
-  - „iPhone“ – „Nustatymai“ › „Privatumas ir saugumas“ › „Vietos nustatymo paslaugos“ › „Kamera“ › „Niekada“.
+  - Telefonas prie nuotraukos gali įrašyti vietą, kur ją darėte. Siunčiant nuotrauką el. paštu ar kaip failą, vieta nusiunčiama kartu.
+  - Norėdami patikrinti, atidarykite nuotrauką ir perbraukite ją aukštyn. Matote žemėlapį? Vieta įrašyta.
+  - „Android“ telefone kameros nustatymuose išjunkite jungiklį „Išsaugoti vietovę“.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Privatumas ir saugumas“ › „Vietos nustatymo paslaugos“ › „Kamera“ ir pasirinkite „Niekada“.
 steps:
   - title: Nuotrauka žino, kur ją darėte
     kind: read
@@ -49,11 +49,11 @@ steps:
       src: media/shared/photoloc/check-android.svg
       alt: 'Du telefonai. 1 – ant atidarytos nuotraukos apibrėžta rodyklė aukštyn. 2 – po nuotrauka atsiradusiame lange apibrėžtas žemėlapis su raudona žyma.'
     tip: Žemėlapio nėra? Šios nuotraukos vieta neįrašyta.
-  - title: Išjunkite kameroje
+  - title: Išjunkite vietos įrašymą kameroje
     kind: do
     away: true
     only: [android]
-    text: Atidarykite kamerą ir paspauskite nustatymų ženklą – dažniausiai krumpliaratį (1). Išjunkite **Išsaugoti vietovę** (2).
+    text: Atidarykite kamerą ir paspauskite nustatymų ženklą – dažniausiai krumpliaratį (1). Išjunkite jungiklį **Išsaugoti vietovę** (2).
     image:
       src: media/shared/photoloc/camera-android.svg
       alt: 'Du telefonai. 1 – kameros ekrano viršuje kairėje apibrėžtas krumpliaratis. 2 – nustatymų sąraše apibrėžta eilutė su žymos ženklu ir įjungtu jungikliu.'

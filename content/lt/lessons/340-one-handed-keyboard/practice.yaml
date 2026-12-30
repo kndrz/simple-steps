@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 340 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Dešine ranka laikote telefoną, kaire – maišelį. Nykštys nesiekia kairiųjų raidžių. Prie kurio krašto glausti klaviatūrą?
+  - question: Dešine ranka laikote telefoną, kaire – maišelį. Nykštys nesiekia raidžių kairėje. Prie kurio krašto glausti klaviatūrą?
     answers:
       - text: Prie dešinio.
         right: true

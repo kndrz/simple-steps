@@ -32,7 +32,7 @@ platforms: [android, iphone]
 short:
   - „Android“ telefono nustatymuose ieškokite žodžių „Duomenų naudojimas“, „iPhone“ nustatymuose atidarykite eilutę „Mobilusis ryšys“.
   - Viršuje matysite, kiek išnaudota; žemiau – kurios programėlės naudoja daugiausia.
-  - „Android“ telefone nusistatykite įspėjimą, „iPhone“ – išjunkite duomenis godžiai programėlei.
+  - „Android“ telefone nusistatykite įspėjimą, „iPhone“ telefone išjunkite duomenis godžiai programėlei.
   - Namie prisijunkite prie „Wi-Fi“ – jis paprastai plano nenaudoja.
 steps:
   - title: Atidarykite duomenų naudojimą

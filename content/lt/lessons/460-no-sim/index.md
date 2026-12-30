@@ -20,7 +20,7 @@ unverified: "„Android“ telefonų užrašo apie SIM kortelę niekas nematė �
 order: 729
 group: device
 reviewed: 2026-12-28
-title: Telefonas rašo „Nėra SIM kortelės“? Paleiskite jį iš naujo ir patikrinkite kortelę
+title: Telefonas rodo „Nėra SIM kortelės“? Paleiskite jį iš naujo ir patikrinkite kortelę
 summary: Viršuje vietoj ryšio stulpelių užrašas „Nėra SIM kortelės“? Telefonas nemato kortelės, todėl skambinti negalite. Paleiskite jį iš naujo, o kortelę išimkite ir įdėkite atgal.
 minutes: 3
 recipe: how-to
@@ -45,7 +45,7 @@ steps:
   - title: Ką darote?
     kind: read
     text: |
-      Rytą telefonas parašė „Nėra SIM kortelės“. Ką darote?
+      Rytą telefone pasirodė užrašas „Nėra SIM kortelės“. Ką darote?
     compare:
       - text: Perku naują telefoną
         why: Ne. Dažnai užtenka paleisti telefoną iš naujo.

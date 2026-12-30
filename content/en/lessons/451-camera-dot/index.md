@@ -16,7 +16,7 @@
 id: 451-camera-dot
 status: published
 unverified: "older Android phones may not show the dot; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "6e024cf9c2b8", practice: "b523857ce994"}
+translatedFrom: {lang: lt, source: "df2116e492b9", practice: "b523857ce994"}
 order: 720
 group: safe
 reviewed: 2026-12-28

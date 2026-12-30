@@ -35,7 +35,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Siunta paštomate laukia jūsų bet kuriuo paros metu. Kai ji atkeliaus, gausite žinutę su kodu. Tuo kodu atidarysite dureles.
+    text: Siuntą iš paštomato galite atsiimti bet kuriuo paros metu. Kai ji atkeliaus, gausite žinutę su kodu. Tuo kodu atidarysite dureles.
     image:
       src: media/shared/parcel/parcel-idea.svg
       alt: 'Kairėje – telefonas su žinute, joje – šešių ženklų kodas. Rodyklė veda į paštomatą dešinėje: vienos jo durelės atidarytos, viduje – dėžė.'
@@ -59,7 +59,7 @@ steps:
       marked: [kodą]
       alt: 'Telefonas su žinutėmis. Apatinėje žinutėje – šešių ženklų kodas. Dešinėje ta žinutė padidinta, kodas apibrėžtas (1).'
     tip: Siunta paštomate laukia tik kelias dienas. Kiek dienų – parašyta žinutėje.
-    warning: 'Žinutėje su nuoroda prašoma sumokėti ar įrašyti kortelės duomenis? Nespauskite – tai sukčiai.'
+    warning: 'Žinutėje su nuoroda prašoma sumokėti ar įrašyti kortelės duomenis? Nuorodos nespauskite – tai sukčiai.'
   - title: Atidarykite dureles
     kind: do
     away: none

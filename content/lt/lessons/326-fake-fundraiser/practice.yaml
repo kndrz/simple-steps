@@ -8,7 +8,7 @@ check:
     answers:
       - text: Paskambinu draugui ir paklausiu, ar jis tuos žmones pažįsta.
         right: true
-        why: Draugas galėjo pasidalyti nepatikrinęs. Be to, jo paskyrą galėjo užvaldyti sukčiai.
+        why: Draugas galėjo pasidalyti nepatikrinęs. Be to, jo paskyrą galėjo perimti sukčiai.
       - text: Pervedu – draugas juk neapgaus.
         why: Draugas gal ir neapgaus, bet įrašą galėjo sukurti kas nors kitas.
       - text: Parašau sąskaitos savininkui ir paprašau įrodymų.
@@ -19,7 +19,7 @@ check:
         right: true
         why: Sukčiai skubina, kad nespėtumėte patikrinti.
       - text: Reikia pervesti kuo greičiau.
-        why: Kaip tik ne. Pirma patikrinkite – tikra rinkliava dviejų valandų nelauks.
+        why: Kaip tik ne. Pirma patikrinkite – tikras aukų rinkimas dvi valandas palauks.
       - text: Įrašas tikrai iš ligoninės.
         why: Ligoninės pinigų į asmenines sąskaitas nerenka.
   - question: Ieškojote pagal įrašo nuotrauką ir radote ją trijose svetainėse su skirtingais vardais. Ką tai reiškia?

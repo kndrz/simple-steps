@@ -4,7 +4,7 @@ check:
   - question: Draugas pataria įjungti tamsųjį režimą, bet nežinote, kur jis. Ką darote?
     answers:
       - text: Atsisiunčiu atskirą programėlę tamsiam režimui.
-        why: Nereikia. Jis jau yra nustatymuose, o svetimai programėlei nereikia duoti leidimų.
+        why: Nereikia. Jis jau yra nustatymuose, tad nereikės duoti leidimų svetimai programėlei.
       - text: Atidarau nustatymus ir paieškoje parašau „tams“.
         right: true
         why: Paieška parodys eilutes su šiuo žodžiu.
@@ -18,15 +18,15 @@ check:
       - text: Nusprendžiu, kad mano telefone to nėra.
         why: Per anksti. Šviesumas yra kiekviename telefone, tik vadinasi kitaip.
       - text: Paleidžiu telefoną iš naujo ir rašau tą patį žodį.
-        why: Tas pats žodis ir vėl nieko neras. Pabandykite kitą.
+        why: Pagal tą patį žodį paieška ir vėl nieko neras. Pabandykite kitą.
       - text: Parašau kitą žodį, pavyzdžiui, „šviesum“.
         right: true
-        why: Gamintojai tą patį vadina skirtingai, tad su kitu žodžiu paieška dažnai pavyksta.
+        why: Gamintojai tą patį vadina skirtingai, tad pagal kitą žodį paieška dažnai randa, ko reikia.
   - question: Pamokoje parašyta „Nustatymai › Prieinamumas › Ekranas ir teksto dydis“, o jūsų telefone tokių eilučių nėra. Ką rašote paieškoje?
     answers:
       - text: „tekst“
         right: true
-        why: Paskutinė kelio eilutė – pats nustatymas, tad ieškokite jos žodžio.
+        why: Paskutinė kelio eilutė – pats nustatymas, tad ieškokite pagal jos žodį.
       - text: „prieinam“
         why: Rasite tik kelio pradžią, o toliau vėl reikės ieškoti.
       - text: „nustatym“

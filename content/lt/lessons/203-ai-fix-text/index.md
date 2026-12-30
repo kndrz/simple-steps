@@ -143,6 +143,6 @@ steps:
       alt: 'Du langai kompiuteryje. Pirmame – „ChatGPT“ atsakymas, 1 – du lapeliai po juo, padidinti ir apibrėžti. Antrame – laiškas su įklijuotu tekstu, 2 – apibrėžtas pakeitimų sąrašas, kurį reikia ištrinti.'
     tip: 'Nepatinka pakeistas žodis? Įrašykite savo. Norėdami įklijuoti, spustelėkite rašymo laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
 ---
-Laišką įstaigai, skelbimą ar žinutę mokytojai rašote patys, savais žodžiais, o DI ištaiso tik klaidas.
+Laišką įstaigai, skelbimą ar žinutę mokytojui rašote patys, savais žodžiais, o DI ištaiso tik klaidas.
 
 DI gali klaidą praleisti arba pakeisti tai, ko neprašėte. Todėl prieš siųsdami tekstą dar kartą perskaitykite patys.

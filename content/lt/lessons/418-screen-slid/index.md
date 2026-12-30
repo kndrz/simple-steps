@@ -33,14 +33,14 @@ short:
   - Telefonas nesugedo – įsijungė vienos rankos režimas. Jis nuleidžia vaizdą, kad nykščiu pasiektumėte viršų.
   - Paspauskite tuščią ekrano viršų – vaizdas grįš į vietą.
   - Kad neįsijungtų vėl, „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Prieinamumas“ › „Lietimas“ ir išjunkite jungiklį „Pasiekiamumas“.
-  - „Android“ telefone nustatymų paieškoje parašykite „Vienos rankos režimas“ ir išjunkite jungiklį.
+  - „Android“ telefone nustatymų paieškoje įrašykite „Vienos rankos režimas“ ir išjunkite jungiklį.
 steps:
   - title: Kaip tai atrodo
     kind: read
     text: Viršutinė ekrano pusė staiga tuščia, o programėlės nusileido žemyn. Tai vienos rankos režimas – jis nuleidžia vaizdą, kad nykščiu pasiektumėte viršų. Dažniausiai jis įsijungia, kai netyčia braukiate žemyn ties apatiniu ekrano kraštu.
     image:
       src: media/shared/reach/slid.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje – įprastas pagrindinis ekranas. Dešinėje – tas pats ekranas nusileidęs: viršutinė pusė tuščia, programėlės apačioje.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje – įprastas pradžios ekranas. Dešinėje – tas pats ekranas nusileidęs: viršutinė pusė tuščia, programėlės apačioje.'
   - title: Grąžinkite vaizdą
     kind: do
     away: true
@@ -72,7 +72,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite programėlę „Nustatymai“. Viršuje paspauskite paieškos laukelį, parašykite „Vienos rankos režimas“ ir atidarykite pirmąją rastą eilutę (1). Išjunkite jungiklį **Naudoti vienos rankos režimą** (2).
+    text: Atidarykite programėlę „Nustatymai“. Viršuje paspauskite paieškos laukelį, įrašykite „Vienos rankos režimas“ ir atidarykite pirmąją rastą eilutę (1). Išjunkite jungiklį **Naudoti vienos rankos režimą** (2).
     image:
       src: media/shared/reach/settings-android.svg
       alt: 'Du telefonai. 1 – nustatymų paieškos rezultatuose apibrėžta pirmoji eilutė. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'

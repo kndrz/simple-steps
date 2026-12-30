@@ -28,7 +28,7 @@ short:
 steps:
   - title: Ta pati prekė, skirtinga kaina
     kind: read
-    text: Tas pats virdulys trijose parduotuvėse kainuoja skirtingai – 62, 39 ir 49 (1). Palyginti užtrunka kelias minutes, o sutaupyti galima nemažai.
+    text: Tas pats virdulys trijose parduotuvėse kainuoja skirtingai – 62, 39 ir 49 (1). Palyginsite per kelias minutes, o sutaupyti galima nemažai.
     image:
       src: media/shared/prices/shops.svg
       alt: 'Trys parduotuvių kortelės su tuo pačiu raudonu virduliu. 1 – apibrėžtos trys kainos: 62, 39 ir 49.'
@@ -55,6 +55,6 @@ steps:
     image:
       src: media/shared/prices/delivery.svg
       alt: 'Pirkinių krepšelis: virdulys už 39. 1 – apibrėžta eilutė su sunkvežimiu ir +9. 2 – apibrėžta galutinė suma, 48.'
-    tip: Daug pigiau nei visur kitur? Taip dažnai vilioja netikros parduotuvės. Pirma patikrinkite parduotuvę – kaip, rodo pamoka „Ar ši internetinė parduotuvė tikra?“.
+    tip: Daug pigiau nei visur kitur? Taip dažnai vilioja netikros parduotuvės. Pirma patikrinkite parduotuvę. Kaip tai padaryti, rodo pamoka „Ar ši internetinė parduotuvė tikra?“.
 ---
-Lyginkite tą patį modelį, ne panašų: net to paties gamintojo prekės su kitu kodu gali skirtis. Atsiliepimais irgi ne visada galima tikėti – kaip atpažinti netikrus, rodo [298 pamoka](lesson:298-fake-reviews). Ar parduotuvė tikra, padės patikrinti [38 pamoka](lesson:38-check-shop).
+Lyginkite tą patį modelį, ne panašų: net to paties gamintojo prekės su kitu kodu gali skirtis. Atsiliepimais irgi ne visada galima tikėti – kaip atpažinti netikrus, rodo [298 pamoka](lesson:298-fake-reviews). Kaip patikrinti, ar parduotuvė tikra, rodo [38 pamoka](lesson:38-check-shop).

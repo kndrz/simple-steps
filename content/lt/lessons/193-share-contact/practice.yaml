@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys kontaktą siunčia savo telefone (2–5 žingsniai).
 check:
-  - question: Kaimynė prašo jūsų elektriko numerio. Kaip greičiausiai jį perduoti be klaidų?
+  - question: Kaimynė prašo jūsų elektriko numerio. Kaip jį perduodate greičiausiai ir be klaidų?
     answers:
       - text: Nusiunčiu jį kaip kontaktą.
         right: true

@@ -58,14 +58,14 @@ steps:
       src: media/shared/folders/drag-iphone.svg
       alt: '„iPhone“ pradžios ekranas, prie programėlių – minuso ženklai. 1 – apibrėžta pakelta programėlė, nuo jos rodyklė eina į kitą. 2 – apibrėžta programėlė, ant kurios ji nuvelkama.'
     tip: Minuso ženklo prie programėlės nespauskite – jis siūlo programėlę pašalinti.
-  - title: Pridėkite daugiau
+  - title: Pridėkite daugiau programėlių
     kind: do
     away: true
     text: Kitas panašias programėles vilkite ant aplanko (1) – jos atsidurs viduje.
     image:
       src: media/shared/folders/add.svg
       alt: 'Pradžios ekranas su aplanku, kuriame dvi mažos programėlės. Nuo pakeltos programėlės rodyklė eina į aplanką. 1 – apibrėžtas aplankas.'
-    tip: Programėlę iš aplanko išimsite taip pat – palaikykite ant jos pirštą ir ištraukite į pradžios ekraną.
+    tip: Programėlę iš aplanko išimsite lygiai taip – palaikykite ant jos pirštą ir ištraukite į pradžios ekraną.
   - title: Pavadinkite aplanką
     kind: do
     only: [android]

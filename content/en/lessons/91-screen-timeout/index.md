@@ -17,7 +17,7 @@
 # and the display page with the line under the brightness slider; a list of times with a tick beside 5; for
 # question 2, the same display page with a grey line and 30, and a yellow battery.
 id: 91-screen-timeout
-translatedFrom: {lang: lt, source: "604ac42152ca", practice: "5b22590662b2"}
+translatedFrom: {lang: lt, source: "a14e26e81ed6", practice: "5b22590662b2"}
 status: published
 order: 323
 group: device

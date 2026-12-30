@@ -1,21 +1,21 @@
 # „Pasitikrinkite“ 362 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kaimynas atsiuntė vaizdo įrašą apie pomidorų skiepijimą, bet dabar dirbate. Kaip jo nepamesti?
+  - question: Kaimynas atsiuntė vaizdo įrašą apie pomidorų skiepijimą, bet dabar dirbate. Ką darote, kad jo nepamestumėte?
     answers:
       - text: Bandau atsiminti pavadinimą.
         why: Galima, bet iki vakaro pavadinimą lengva pamiršti.
       - text: Išsaugau sąraše „Žiūrėti vėliau“.
         right: true
-        why: Vakare jį rasite skirtuke „Jūs“.
+        why: Vakare jį rasite paspaudę „Jūs“.
       - text: Paprašau atsiųsti dar kartą vakare.
         why: Nebūtina. Išsaugotas įrašas liks sąraše.
-  - question: Kaip vakare rasti išsaugotus vaizdo įrašus?
+  - question: Vakare norite pažiūrėti išsaugotus vaizdo įrašus. Ką darote?
     answers:
       - text: Atidarau telefono nuotraukas.
         why: Įrašai lieka „YouTube“ programėlėje, ne nuotraukose.
       - text: Paieškoje parašau „vėliau“.
-        why: Paieška ras svetimų įrašų, o jūsų sąrašas – skirtuke „Jūs“.
+        why: Paieška ras svetimų įrašų, o savo sąrašą rasite paspaudę „Jūs“.
       - text: Paspaudžiu „Jūs“, tada „Žiūrėti vėliau“.
         right: true
         why: Ten rasite visus išsaugotus vaizdo įrašus.

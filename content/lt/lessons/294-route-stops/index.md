@@ -30,14 +30,14 @@ uses: [type-text, find-way]
 skills: {route-stops: Sudėti kelias vietas į vieną maršrutą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - „Google Žemėlapiuose“ raskite pirmą vietą ir paspauskite **Nuorodos**.
+  - „Google“ žemėlapiuose raskite pirmą vietą ir paspauskite **Nuorodos**.
   - Telefone viršuje dešinėje paspauskite tris taškus, tada **Redaguoti stoteles**, ir pridėkite kitas vietas.
   - Kompiuteryje spustelėkite **Pridėti kelionės tikslą**.
   - Vietas sudėliokite eilės tvarka. Iš viso telpa iki devynių vietų.
 steps:
   - title: Vienas maršrutas vietoj trijų
     kind: read
-    text: Užuot ieškoję kiekvienos vietos atskirai, sudėkite jas į vieną maršrutą. Žemėlapis parodys visą kelią ir kiek jis truks. Tinka važiuojant automobiliu ar dviračiu ir einant pėsčiomis, bet ne viešuoju transportu.
+    text: Užuot ieškoję kiekvienos vietos atskirai, sudėkite jas į vieną maršrutą. Žemėlapis parodys visą kelią ir kiek truks kelionė. Tinka važiuojant automobiliu ar dviračiu ir einant pėsčiomis, bet ne viešuoju transportu.
     image:
       src: media/shared/stops/idea.svg
       alt: 'Žemėlapis, kuriame viena linija jungia mėlyną tašką ir tris raudonus smeigtukus – kelias per kelias vietas iš eilės.'
@@ -45,12 +45,12 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite „Google Žemėlapius“ ir raskite pirmą vietą. Paspauskite **Nuorodos** (1), tada viršuje dešinėje tris taškus (2).
+    text: Atidarykite programėlę „Google Žemėlapiai“ ir raskite pirmą vietą. Paspauskite **Nuorodos** (1), tada viršuje dešinėje tris taškus (2).
     image:
       src: media/shared/stops/directions-phone.svg
       alt: 'Du telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas. 2 – kitame ekrane, virš dviejų laukelių, apibrėžti trys taškai viršuje dešinėje.'
       marked: [Nuorodos]
-    tip: Programėlės nėra? „iPhone“ telefone įdiekite „Google Žemėlapius“ iš „App Store“.
+    tip: Programėlės nėra? „iPhone“ telefone įdiekite programėlę „Google Žemėlapiai“ iš „App Store“.
   - title: Pridėkite kitą vietą
     kind: do
     only: [android, iphone]
@@ -99,4 +99,4 @@ steps:
 ---
 Telefone paspauskite **Pradėti** – žemėlapis ves nuo vienos vietos prie kitos. Kaip keliauti pagal nurodymus, rodo pamoka [„Raskite kelią telefonu“](lesson:39-find-way).
 
-Prieš išvažiuodami patikrinkite, ar visos vietos tuo metu dirba – [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).
+Prieš išvažiuodami patikrinkite, ar visos vietos tuo metu bus atidarytos – [„Pažiūrėkite darbo laiką prieš eidami“](lesson:117-opening-hours).

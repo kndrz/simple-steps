@@ -79,7 +79,7 @@ short:
   - 'Nenorite lyginti? [Pradėkite nuo „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, be to, jį galima išbandyti be paskyros.'
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Turite „Microsoft“ paskyrą („Outlook“ paštą)? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
-  - Kurią bepasirinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
+  - Kad ir kurią pasirinktumėte, nustatymuose išjunkite jungiklius, kurie leidžia jai mokytis iš jūsų pokalbių ir juos įsiminti.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'Salė su keturiais langeliais greta. Už kiekvieno – toks pat pagalbininkas, virš jo – ženklas su paprasta figūra: apskritimu, kvadratu, trikampiu, rombu. Žmogus žiūri į juos.'
@@ -124,7 +124,7 @@ steps:
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
-    tip: 'Su jau turima paskyra iš naujo registruotis nereikia. Darbo paskyra priklauso darbdaviui: asmeniniams klausimams jos nenaudokite.'
+    tip: 'Jei paskyrą jau turite, iš naujo registruotis nereikia. Darbo paskyra priklauso darbdaviui: asmeniniams klausimams jos nenaudokite.'
   - title: Ko kiekviena prašo iš jūsų
     kind: read
     text: |
@@ -137,11 +137,11 @@ steps:
     image:
       src: media/shared/ai-basics/trade-off.svg
       alt: Svarstyklės. Vienoje lėkštėje – žalias pliuso ženklas, kitoje – raudonas minuso ženklas.
-    tip: „Claude“ galima naudotis tik nuo 18 metų. „Gemini“ Lietuvoje – nuo 14 metų, kaip ir „Google“ paskyra.
+    tip: Programėle „Claude“ galima naudotis tik nuo 18 metų. „Gemini“ Lietuvoje – nuo 14 metų, kaip ir „Google“ paskyra.
   - title: Nemokamos versijos užtenka
     kind: read
     text: |
-      Kiekviena siūlys mokamą planą. Mokytis ir kasdien klausinėti užtenka nemokamos versijos.
+      Kiekviena siūlys mokamą versiją. Mokytis ir kasdien klausinėti užtenka nemokamos.
 
       Pasiūlymą mokėti uždarykite: spauskite mažą kryželį arba žodžius „Ne dabar“, „Ne, ačiū“.
     image:

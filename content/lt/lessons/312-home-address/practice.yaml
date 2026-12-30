@@ -19,7 +19,7 @@ check:
         why: Taip rašoma „Google“ pagalboje.
       - text: Visi, kurie ieško jūsų vardo.
         why: Jo nemato niekas, išskyrus jus.
-  - question: Persikraustėte. Kaip pakeisti namų adresą?
+  - question: Persikraustėte. Kaip pakeičiate namų adresą?
     answers:
       - text: Ištrinu žemėlapių programėlę.
         why: Adresas liks paskyroje. Pakeiskite jį skiltyje „Namų adresas“.

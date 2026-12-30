@@ -23,7 +23,7 @@ unverified: "Nobody has seen the setup screens' words in this language"
 order: 652
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6ea35d7950d2", practice: "8fc2cc4bf2f1"}
+translatedFrom: {lang: lt, source: "02e81915bfce", practice: "8fc2cc4bf2f1"}
 title: Buying a used phone? Before you pay, check that it has been erased
 summary: A phone still tied to the previous owner's account may not work at all. Meet the seller, turn the phone on and check it there.
 minutes: 4

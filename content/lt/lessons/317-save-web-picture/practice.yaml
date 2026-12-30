@@ -13,18 +13,18 @@ check:
         why: Ji tik nukopijuoja – paveikslėlis neišsisaugos.
       - text: Eilutė su rodykle iš dėžutės.
         why: Ji siunčia paveikslėlį kitam, bet pas jus jis neliks.
-  - question: Prieš savaitę išsaugojote recepto nuotrauką. Šiandien puslapio nebėra. Kas su nuotrauka?
+  - question: Prieš savaitę išsaugojote recepto nuotrauką. Šiandien puslapio nebėra. Kas nutiko nuotraukai?
     answers:
       - text: Ji tebėra jūsų įrenginyje.
         right: true
         why: Išsaugotai nuotraukai puslapio nebereikia.
       - text: Dingo kartu su puslapiu.
         why: Ne – ji jau jūsų įrenginyje.
-      - text: Atsidarys tik su internetu.
+      - text: Atsidarys tik tada, kai yra internetas.
         why: Ne – ją matysite ir be interneto.
   - question: Draugės puslapyje radote gražią jos padarytą nuotrauką. Norite ją paskelbti savo paskyroje. Ką darote?
     answers:
-      - text: Pirma paklausiu jos leidimo.
+      - text: Pirma paprašau jos leidimo.
         right: true
         why: Nuotrauka priklauso tam, kas ją padarė.
       - text: Paskelbiu – nuotrauka juk internete.

@@ -15,7 +15,7 @@ check:
         why: Pirmiausia patikrinkite, ar jis neišjungtas – dažniausiai taip ir būna.
   - question: Paspaudėte klavišą su jutiklinio pulto ženklu, bet niekas nepasikeitė. Ką darote toliau?
     answers:
-      - text: Laikau Fn ir spaudžiu tą klavišą dar kartą.
+      - text: Laikau nuspaustą Fn ir spaudžiu tą klavišą dar kartą.
         right: true
         why: Kai kuriuose kompiuteriuose viršutinės eilės klavišai veikia tik kartu su Fn.
       - text: Dešimt kartų paleidžiu kompiuterį iš naujo.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: „Windows“ parametruose.
         right: true
-        why: Skiltyje „Jutiklinė dalis“, po jungikliu, yra langelis, kuris palieka pultą įjungtą ir su pele.
+        why: Skiltyje „Jutiklinė dalis“, po jungikliu, yra langelis, kuris palieka pultą įjungtą ir prijungus pelę.
       - text: Naršyklės nustatymuose.
         why: Naršyklė pulto nevaldo – tai „Windows“ parametrai.
       - text: Niekur – taip turi būti.

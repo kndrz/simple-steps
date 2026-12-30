@@ -51,7 +51,7 @@ steps:
       src: media/shared/voicetype/voice-android.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta klaviatūros viršutinė juosta: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: Baigę paspauskite mikrofoną dar kartą. Mikrofono nėra? „Samsung“ klaviatūroje jis gali būti įrankių juostoje arba po kablelio klavišu – palaikykite jį. Pirmą kartą leiskite naudotis mikrofonu. Žodžiai atsiranda ne lietuviškai? Klaviatūros nustatymuose, prie balso įvesties, pasirinkite „Google“ balso įvestį.
+    tip: Baigę paspauskite mikrofoną dar kartą. Mikrofono nėra? „Samsung“ klaviatūroje jis gali būti įrankių juostoje arba po kablelio klavišu – palaikykite jį. Pirmą kartą telefonas paklaus, ar leisti naudotis mikrofonu. Leiskite. Žodžiai atsiranda ne lietuviškai? Klaviatūros nustatymuose, prie balso įvesties, pasirinkite „Google“ balso įvestį.
   - title: Pasakykite žinutę balsu
     kind: do
     only: [iphone]
@@ -64,7 +64,7 @@ steps:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: 'Kaip kalbėti „ChatGPT“ programėlei (reikės paskyros), rasite pamokoje apie „ChatGPT“ paskyrą ir klausimą balsu, kaip kopijuoti – pamokoje „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**.'
+    tip: 'Kaip kalbėti „ChatGPT“ programėlei (reikės paskyros), rodo pamoka apie „ChatGPT“ paskyrą ir klausimą balsu, o kaip kopijuoti – pamoka „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true

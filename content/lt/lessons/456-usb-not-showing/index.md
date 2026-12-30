@@ -38,7 +38,7 @@ short:
   - Ištraukite atmintinę ir įkiškite ją į kitą lizdą – tiesiai į kompiuterį, ne į klaviatūrą.
   - Pažiūrėkite failų lange – atmintinė bus kairėje.
   - „Windows“ siūlo atmintinę formatuoti? Spustelėkite **Atšaukti** – formatuojant ištrinami visi failai.
-  - Vis tiek nėra? Įkiškite ją į kitą kompiuterį.
+  - Atmintinės vis tiek nėra? Įkiškite ją į kitą kompiuterį.
 steps:
   - title: Ką darote?
     kind: read

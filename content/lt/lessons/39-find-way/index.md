@@ -88,7 +88,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Paspauskite **Pradėti** (1). Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada navigacijos ekrane paspauskite ✕ apačioje kairėje (2) ir grįžkite čia.
+      Paspauskite **Pradėti** (1). Viršuje, juostoje, matysite pirmą nurodymą. Jis teisingas? Tada navigacijos ekrane paspauskite ✕ apačioje kairėje (2) ir grįžkite čia.
     image:
       src: media/shared/maps/start-android.svg
       alt: 'Du „Android“ telefonai. 1 – maršruto ekrane apibrėžtas mėlynas mygtukas su rodykle apačioje. 2 – navigacijos ekrane padidintas ir apibrėžtas mygtukas su ✕ apačioje kairėje.'
@@ -99,7 +99,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Prie maršruto paspauskite žalią mygtuką. Viršuje, juostoje, matysite pirmą nurodymą. Ar jis teisingas? Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
+      Prie maršruto paspauskite žalią mygtuką. Viršuje, juostoje, matysite pirmą nurodymą. Jis teisingas? Tada apačioje paspauskite kortelę, baikite maršrutą ir grįžkite čia.
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Maršrutai „iPhone“ telefone. Žalias mygtukas su rodykle prie pirmo maršruto padidintas šalia ir apibrėžtas.'

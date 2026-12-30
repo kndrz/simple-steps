@@ -23,7 +23,7 @@ unverified: "lietuviškos „Word“ juostos niekas nematė – žodžiai iš �
 order: 746
 group: internet
 reviewed: 2026-12-28
-title: Dokumente iš laiško negalite rašyti? Pažįstamo siuntėjo failui įgalinkite redagavimą
+title: Dokumente iš laiško negalite rašyti? Pažįstamo siuntėjo faile įgalinkite redagavimą
 summary: Programa „Word“ dokumentą iš laiško atidaro tik skaityti, o viršuje – geltona juosta? Taip programa saugo kompiuterį nuo virusų. Siuntėją pažįstate ir failo laukėte – spustelėkite „Įgalinti redagavimą“. Nepažįstamo siuntėjo failą tik perskaitykite.
 minutes: 2
 recipe: how-to
@@ -68,7 +68,7 @@ steps:
   - title: Juosta raudona?
     kind: do
     away: true
-    text: Raudona juosta reiškia, kad „Word“ rado faile problemą. Nespustelėkite „Vis tiek redaguoti“ – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
+    text: Raudona juosta reiškia, kad „Word“ rado faile problemą. Mygtuko „Vis tiek redaguoti“ nespustelėkite – uždarykite failą (1) ir paprašykite siuntėjo atsiųsti jį dar kartą.
     image:
       src: media/shared/protview/red.svg
       alt: '„Word“ langas su raudona juosta, kurioje – apskritimas su kryželiu ir teksto eilutės. 1 – lango viršuje dešinėje apibrėžtas uždarymo kryželis.'

@@ -119,4 +119,4 @@ steps:
 ---
 Tikrame pokalbyje klausimai bus kitokie, bet repetavę kalbėsite drąsiau. Atsakymus pasakykite ir garsiai – taip lengviau rasti žodžius.
 
-DI patarimai – ne taisyklės, o DI gali ir suklysti. Sakykite tik tai, kas tiesa. Gyvenimo aprašymą parašyti padės pamoka [„Gyvenimo aprašymas – padės DI“](lesson:145-cv-with-ai).
+DI patarimai – ne taisyklės, o DI gali ir suklysti. Sakykite tik tai, kas tiesa. Kaip parašyti gyvenimo aprašymą, rodo pamoka [„Gyvenimo aprašymas – padės DI“](lesson:145-cv-with-ai).

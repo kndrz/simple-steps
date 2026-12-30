@@ -47,7 +47,7 @@ steps:
     image:
       src: media/shared/waweb/code.svg
       alt: 'Nešiojamasis kompiuteris su „WhatsApp“ puslapiu. Kairėje – trys eilutės. 1 – dešinėje apibrėžtas kvadratinis kodas.'
-    tip: Šią pamoką skaitote telefone? Kompiuterio naršyklėje įrašykite **web.whatsapp.com**. Kompiuteryje turite „WhatsApp“ programą? Galite atidaryti ją – kodą ji rodo taip pat.
+    tip: Šią pamoką skaitote telefone? Kompiuterio naršyklėje įrašykite **web.whatsapp.com**. Kompiuteryje turite „WhatsApp“ programą? Galite atidaryti ją – kodą rodo ir ji.
   - title: Telefone susiekite įrenginį
     kind: do
     only: [android]
@@ -85,4 +85,4 @@ steps:
       alt: 'Nešiojamasis kompiuteris su „WhatsApp“ pokalbiais. 1 – kairėje apibrėžtas pirmas pokalbis. 2 – apačioje apibrėžtas laukelis žinutei.'
     tip: Kitą kartą kodo nebereikės – šis kompiuteris jus atsimins, kol neatsijungsite.
 ---
-Rašėte svetimu kompiuteriu? Baigę atsijunkite: telefone atidarykite skiltį **Susieti įrenginiai**, paspauskite tą kompiuterį ir **Atsijungti**. Ten matysite visus susietus įrenginius – nepažįstamą atjunkite tuoj pat.
+Rašėte svetimu kompiuteriu? Baigę atsijunkite: telefone atidarykite skiltį **Susieti įrenginiai**, paspauskite to kompiuterio pavadinimą, tada **Atsijungti**. Ten matysite visus susietus įrenginius – nepažįstamą atjunkite tuoj pat.

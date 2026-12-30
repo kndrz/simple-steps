@@ -31,7 +31,7 @@ uses: [install-app]
 skills: {pay-phone: Mokėti telefonu parduotuvėje}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite „Google Wallet“, „iPhone“ – „Wallet“.
+  - „Android“ telefone atidarykite programėlę „Google Wallet“, „iPhone“ telefone – „Wallet“.
   - Pridėkite banko kortelę ir patvirtinkite kodu iš banko.
   - Mokėdami atrakinkite telefoną ir priglauskite prie terminalo.
   - Pasigirsta signalas ar matote varnelę – sumokėta.
@@ -53,7 +53,7 @@ steps:
     image:
       src: media/shared/pay/pay-add-iphone.svg
       alt: 'Du telefonai. 1 – viršuje dešinėje apibrėžtas pliusas. 2 – kameros vaizde apibrėžta banko kortelė.'
-    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visų bankų kortelės tam tinka. Planšete „iPad“ parduotuvėje nesusimokėsite – mokėkite telefonu.
+    tip: Bankas neleidžia pridėti kortelės? Paklauskite jo – ne visų bankų kortelės tam tinka. Planšete „iPad“ parduotuvėje nesumokėsite – mokėkite telefonu.
   - title: Sumokėkite
     kind: do
     only: [android]
@@ -79,7 +79,7 @@ steps:
     image:
       src: media/shared/pay/pay-check.svg
       alt: 'Telefonas su kortele ir mokėjimų sąrašu po ja. 1 – apibrėžtas viršutinis mokėjimas.'
-    tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio nedarėte? Iškart paskambinkite į banką.
+    tip: Mokėjimų sąrašo nėra? Patikrinkite banko programėlėje. Matote mokėjimą, kurio neatlikote? Iškart paskambinkite į banką.
     warning: Kortelės numerio ir banko kodo niekam nesakykite – net jei rašo ar skambina neva iš banko.
 ---
 Pardavėjas nemato kortelės numerio, o telefonu parduotuvėje nesumokėsite, kol jo neatrakinsite.

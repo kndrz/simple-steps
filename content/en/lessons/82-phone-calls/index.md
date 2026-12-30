@@ -11,7 +11,7 @@
 # handset beside it and the tab at the bottom. No words, every text is a bar.
 id: 82-phone-calls
 status: published
-translatedFrom: {lang: lt, source: "cdecd979de4f", practice: "c7d1fd3c87ad"}
+translatedFrom: {lang: lt, source: "584af0216827", practice: "b379e687664a"}
 order: 310
 group: talk
 reviewed: 2026-12-25

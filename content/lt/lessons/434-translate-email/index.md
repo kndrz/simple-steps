@@ -59,6 +59,6 @@ steps:
       Vertimas atsiras tame pačiame laiške. Jis padeda suprasti esmę, bet nebūna tobulas. Sąskaitoje ar sutartyje sumas ir datas palyginkite su originalu.
     warning: Nepažįstamas siuntėjas prašo pinigų ar slaptažodžio? Vertimas laiško nepadaro tikru – tai gali būti sukčiai.
 ---
-Svetainė kita kalba? Ją išversti padės pamoka [„Skaitykite tinklalapį savo kalba“](lesson:152-translate-page).
+Svetainė kita kalba? Kaip ją išversti, rodo pamoka [„Skaitykite tinklalapį savo kalba“](lesson:152-translate-page).
 
-Visą dokumentą išversti padės pamoka [„Dokumentas kita kalba? Išverskite visą failą“](lesson:315-translate-file).
+Kaip išversti visą dokumentą, rodo pamoka [„Dokumentas kita kalba? Išverskite visą failą“](lesson:315-translate-file).

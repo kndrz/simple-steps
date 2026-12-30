@@ -4,7 +4,7 @@ check:
   - question: Telefonas atrodo taip, kaip paveikslėlyje. Kas įsijungė?
     image:
       src: media/shared/assistant/side-key.svg
-      alt: 'Telefonas su pagrindiniu ekranu, apačioje – baltas langelis su spalvota juostele ir mikrofonu. Pirštas laiko nuspaustą mygtuką telefono šone.'
+      alt: 'Telefonas su pradžios ekranu, apačioje – nedidelis baltas langas su spalvota juostele ir mikrofonu. Pirštas laiko nuspaustą mygtuką telefono šone.'
     answers:
       - text: Balso padėjėjas.
         right: true
@@ -24,7 +24,7 @@ check:
         why: Trinti nereikia – užtenka vieno nustatymo.
   - question: „Siri“ atsiliepia, kai pokalbyje kas nors ištaria jos vardą. Ką darote?
     answers:
-      - text: Prie „Siri“ pasirenku „Išjungta“.
+      - text: Prie užrašo „Siri“ pasirenku „Išjungta“.
         right: true
         why: Tada „Siri“ nebeatsilieps į vardą.
       - text: Užklijuoju telefono mikrofoną.

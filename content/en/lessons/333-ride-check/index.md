@@ -14,7 +14,7 @@ status: published
 order: 602
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "9fdb2441a4ba", practice: "dba27613ee6d"}
+translatedFrom: {lang: lt, source: "1d14fd1fb585", practice: "3812cc9574c3"}
 title: Ordered a ride in an app? Check the plate first
 summary: Several cars wait at the station, and one driver offers you a ride? The app shows which car is yours; get into that one only.
 minutes: 2

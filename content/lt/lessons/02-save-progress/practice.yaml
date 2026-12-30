@@ -2,7 +2,7 @@
 # Verčiant: verčiami žodžiai; atsakymų tvarka, right: ir paveikslėlio failas lieka. Paryškinti žodžiai –
 # šios svetainės mygtukai: rašykite juos taip, kaip jūsų pamokos žingsniai (iš locales/<lang>.json).
 check:
-  - question: Kažkas skambina. Sako, kad yra iš šios svetainės, ir prašo 6 skaitmenų kodo iš jūsų laiško. Ką darote?
+  - question: Kažkas skambina. Sako, kad skambina iš šios svetainės, ir prašo 6 skaitmenų kodo iš jūsų laiško. Ką darote?
     answers:
       - text: Kodo nesakau. Padedu ragelį.
         right: true

@@ -18,7 +18,7 @@ unverified: "Nobody has seen the PhotoScan app's words in Lithuanian; the steps 
 order: 642
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "6231e1b22ea2", practice: "d1decb1d84c1"}
+translatedFrom: {lang: lt, source: "609334a46dc3", practice: "7e794fefb01d"}
 title: Old paper photos? Scan them with your phone, without glare
 summary: Family photos in an album fade, and there's only one of each. The PhotoScan app scans them straight and without the lamp's glare.
 minutes: 4

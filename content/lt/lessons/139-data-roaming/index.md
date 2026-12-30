@@ -49,7 +49,7 @@ country:
 short:
   - ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje telefono internetas kainuoja kaip namie.
   - Kitur, pvz., Šveicarijoje, Didžiojoje Britanijoje ar Turkijoje, taip pat laive ir lėktuve jis gali brangiai kainuoti.
-  - Prieš tokią kelionę „Android“ telefono nustatymų paieškoje parašykite „tarptinkl“, o „iPhone“ nustatymuose atidarykite skiltį „Mobilusis ryšys“ › „Mobiliojo ryšio duomenų parinktys“.
+  - Prieš tokią kelionę „Android“ telefono nustatymų paieškoje įrašykite „tarptinkl“, o „iPhone“ nustatymuose atidarykite skiltį „Mobilusis ryšys“ › „Mobiliojo ryšio duomenų parinktys“.
   - Išjunkite tarptinklinio duomenų ryšio jungiklį. Internetas veiks per „Wi-Fi“.
   - ES šalyse jungiklį laikykite įjungtą – kitaip telefono internetas ten neveiks.
 steps:
@@ -67,15 +67,15 @@ steps:
       - text: Išimti SIM kortelę
         why: Negausite nei skambučių, nei SMS.
         good: false
-    tip: Kaip namie internetas kainuoja ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje. Šveicarija ir Didžioji Britanija į šį sąrašą nepatenka. Kitur ir laive kainas sužinosite iš operatoriaus – jums atvykus, jis paprastai atsiunčia SMS.
+    tip: ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje internetas kainuoja kaip namie. Šveicarija ir Didžioji Britanija į šį sąrašą nepatenka. Kitur ir laive kainas sužinosite iš operatoriaus – jums atvykus, jis paprastai atsiunčia SMS.
   - title: Raskite jungiklį
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „tarptinkl“ ir paspauskite rastą eilutę (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Įrašykite „tarptinkl“ ir paspauskite rastą eilutę (2).
     image:
       src: media/shared/basics/settings-search.svg
-      alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
+      alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – įrašius žodį, apibrėžta pirmoji rasta eilutė.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
     tip: Eilutė vadinasi „Tarptinklinis duomenų ryšys“, „Samsung“ – „Tarptinklinis duomenų siuntimas“. Paieška nieko nerado? Ieškokite čia – „Tinklas ir internetas“ › „SIM kortelės“ › jūsų SIM („Samsung“ – „Ryšiai“ › „Mobilieji tinklai“).
@@ -99,4 +99,4 @@ steps:
       alt: 'Padidinta eilutė su jungikliu. 1 – apibrėžtas žalias įjungtas jungiklis. Rodyklė žemyn į tą pačią eilutę, kurioje jungiklis pilkas, rutuliukas kairėje; šalia – žalia varnelė.'
     tip: Jungiklis jau pilkas? Tarptinklinis ryšys jau išjungtas – nieko daryti nereikia. Išjungus jungiklį, telefono internetas užsienyje neveiks, o „Wi-Fi“ veiks. Nenorite ir skambučių? Įjunkite lėktuvo režimą.
 ---
-Grįžę ar atvykę ten, kur telefono internetas kainuoja kaip namie, jungiklį vėl įjunkite – kitaip telefono internetas ten neveiks. Lėktuvo režimas išjungia ir skambučius; „Wi-Fi“ jame galima įjungti atskirai.
+Grįžę ar atvykę ten, kur telefono internetas kainuoja kaip namie, jungiklį vėl įjunkite – kitaip telefono internetas ten neveiks. Lėktuvo režimas išjungia ir skambučius; jam veikiant, „Wi-Fi“ galima įjungti atskirai.

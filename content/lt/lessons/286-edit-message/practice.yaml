@@ -1,12 +1,12 @@
 # „Pasitikrinkite“ 286 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Prieš penkias minutes parašėte kaimynei, kad ateisite 17 val., nors turėjote rašyti 18. Ką darote?
+  - question: Prieš penkias minutes parašėte kaimynei, kad ateisite 17 valandą, nors turėjote rašyti 18. Ką darote?
     answers:
       - text: Palaikau pirštą ant žinutės ir ją pataisau.
         right: true
         why: Dar nepraėjo 15 minučių, todėl žinutę galima pataisyti.
-      - text: Parašau tą pačią žinutę dar kartą, jau su 18 val.
+      - text: Parašau tą pačią žinutę dar kartą, tik su teisingu laiku.
         why: Galima, bet pokalbyje liks du skirtingi laikai. Pataisyti aiškiau.
       - text: Nieko – gal nepastebės.
         why: Tada kaimynė lauks ne tuo laiku. Pataisyti užtrunka kelias sekundes.

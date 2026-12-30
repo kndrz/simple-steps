@@ -12,13 +12,13 @@ check:
         right: true
         why: Visos programėlės iš karto netelpa – perbraukite, ir pamatysite kitas.
       - text: Įsidiegiu iš parduotuvės dar vieną programėlę.
-        why: Ta, kurioje susirašinėjate, jau telefone – tik toliau.
+        why: Ta, kurioje susirašinėjate, jau yra telefone – lange ji tiesiog toliau.
   - question: 'Sesė prašo: „Atsiųsk tą buto skelbimą.“ Ką siunčiate?'
     answers:
       - text: Ekrano kopiją su kaina.
         why: Ji matys tik kainą ir nuotrauką, ne visą skelbimą su telefono numeriu.
       - text: Skelbimo adresą, perrašytą į žinutę.
-        why: Adresas ilgas, nesunku suklysti. „Bendrinti“ nusiųs jį be klaidų.
+        why: Adresas ilgas, nesunku suklysti. Paspaudę „Bendrinti“, nusiųsite jį be klaidų.
       - text: Nuorodą per „Bendrinti“.
         right: true
         why: Ji atidarys visą skelbimą.

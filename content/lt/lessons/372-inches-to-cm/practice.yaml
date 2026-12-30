@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 372 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Parduotuvėje parašyta, kad televizorius 65 colių. Kaip greitai sužinoti, kiek tai centimetrų?
+  - question: Parduotuvėje parašyta, kad televizorius 65 colių. Norite greitai sužinoti, kiek tai centimetrų. Ką darote?
     answers:
       - text: Paieškoje parašau „65 inches in cm“.
         right: true

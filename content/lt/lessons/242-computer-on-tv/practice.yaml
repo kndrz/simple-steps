@@ -3,13 +3,13 @@
 check:
   - question: Kompiuterį sujungėte su televizoriumi HDMI laidu, bet televizorius vis dar rodo įprastą kanalą. Ką darote?
     answers:
-      - text: Pultelyje renkuosi HDMI.
+      - text: Pulteliu pasirenku HDMI.
         right: true
         why: Televizorius parodys tai, kas ateina laidu.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Nepadės. Televizoriuje reikia pasirinkti HDMI.
       - text: Perku naują laidą.
-        why: Nereikia. Pirmiausia pultelyje pasirinkite HDMI.
+        why: Nereikia. Pirmiausia pulteliu pasirinkite HDMI.
   - question: Televizorius rodo tik kompiuterio darbalaukio foną, be atidaryto filmo. Ką darote?
     image:
       src: media/shared/hdmi/hdmi-windows.svg

@@ -41,7 +41,7 @@ steps:
     text: Bilietą galite nusipirkti iš anksto telefonu ar kompiuteriu, nestovėdami eilėje prie kasos. Kelionėje jį parodysite telefono ekrane.
     image:
       src: media/shared/ticket/ticket-idea.svg
-      alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis brūkšninis kodas. Rodyklė veda į autobusą.'
+      alt: 'Telefonas su bilietu: kelionės kryptis ir kvadratinis kodas. Rodyklė veda į autobusą.'
   - title: Raskite kelionę
     kind: do
     away: true
@@ -68,7 +68,7 @@ steps:
       Įrašykite el. pašto adresą, pasirinkite, kaip mokėsite, ir paspauskite mokėjimo mygtuką (1). Gali atsidaryti banko puslapis: patvirtinkite mokėjimą – tada grįšite į bilietų puslapį. Bilietas ateis laišku.
     image:
       src: media/shared/ticket/ticket-pay.svg
-      alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu brūkšniniu kodu.'
+      alt: 'Du telefonai. 1 – mokėjimo ekrane apibrėžtas mėlynas mygtukas apačioje. Paskui – bilietas su kvadratiniu kodu.'
     warning: Kortelės numerio ir banko kodų nesiųskite niekam, net DI, – nei žinute, nei ekrano kopija.
   - title: Parodykite bilietą
     kind: do
@@ -78,7 +78,7 @@ steps:
       Kelionėje atidarykite laišką ar programėlę ir parodykite bilieto kodą (1).
     image:
       src: media/shared/ticket/ticket-show.svg
-      alt: 'Telefonas su bilietu. 1 – apibrėžtas kvadratinis brūkšninis kodas.'
+      alt: 'Telefonas su bilietu. 1 – apibrėžtas kvadratinis kodas.'
     tip: Pirkote kompiuteriu ar bijote, kad telefonas išsikraus? Laišką su bilietu atsidarykite telefone arba bilietą atsispausdinkite.
 ---
 Laiško su bilietu nėra? Pažiūrėkite aplanke „Šlamštas“. Pakeisti ar grąžinti bilietą dažniausiai galima ten, kur jį pirkote.

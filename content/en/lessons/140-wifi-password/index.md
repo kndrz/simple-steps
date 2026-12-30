@@ -13,7 +13,7 @@ order: 380
 group: device
 reviewed: 2026-12-26
 unverified: "The steps come from Apple's and Google's phone help; nobody saw the screens on a real phone"
-translatedFrom: {lang: lt, source: "aeaffeee0dff", practice: "6fec6e93d180"}
+translatedFrom: {lang: lt, source: "aeaffeee0dff", practice: "38fc1bfad428"}
 title: Find your Wi-Fi password
 summary: A new phone or a guest needs the password and nobody remembers it? It's on the router, or on a phone that's already connected.
 minutes: 3

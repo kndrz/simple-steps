@@ -10,7 +10,7 @@ check:
         why: Svarbu ne kiekis – iš sakinio aišku, apie ką kalbama.
       - text: Vieno žodžio DI neaiškina.
         why: Aiškina, bet gali pasirinkti ne tą reikšmę.
-  - question: Sakinyje yra jūsų vardas ir sąskaitos numeris. Ką darote prieš įklijuodami?
+  - question: Sakinyje yra jūsų vardas ir sąskaitos numeris. Ką darote prieš siųsdami?
     answers:
       - text: Nieko, DI juos pamirš.
         why: Nežinote, kur tekstas bus saugomas. Ištrinkite juos.
@@ -25,6 +25,6 @@ check:
         why: Paprašykite paaiškinti paprasčiau – DI paaiškins kitaip.
       - text: Klausiu to paties tais pačiais žodžiais.
         why: Gausite panašų atsakymą. Paprašykite paaiškinti paprasčiau.
-      - text: Prašau paaiškinti paprasčiau, su pavyzdžiu.
+      - text: Prašau paaiškinti paprasčiau ir pateikti pavyzdį.
         right: true
         why: DI paaiškins kitais žodžiais.

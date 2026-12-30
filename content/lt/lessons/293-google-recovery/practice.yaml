@@ -12,14 +12,14 @@ check:
         why: Nereikia – užtenka atnaujinti numerį.
   - question: Pamiršote „Gmail“ slaptažodį, bet atkūrimo telefonas pridėtas. Kas toliau?
     answers:
-      - text: Gausiu kodą telefonu ir susikursiu naują slaptažodį.
+      - text: Gausiu kodą į telefoną ir susikursiu naują slaptažodį.
         right: true
         why: Tam telefoną ir pridėjote. Kaip tai padaryti, rodo 76 pamoka.
       - text: Paskyros nebeatgausiu, teks kurti naują.
         why: Atgausite – kodą „Google“ atsiųs į jūsų telefoną.
       - text: Turėsiu nueiti į banką ir parodyti asmens dokumentą.
         why: Bankas čia nepadės. Kodą atsiųs „Google“.
-  - question: 'Kažkas rašo: „Esu iš „Google“. Padiktuokite kodą, kurį ką tik gavote.“ Ką darote?'
+  - question: Kažkas rašo, kad yra iš „Google“, ir prašo padiktuoti ką tik gautą kodą. Ką darote?
     answers:
       - text: Nieko nesakau. Kodas skirtas tik man.
         right: true

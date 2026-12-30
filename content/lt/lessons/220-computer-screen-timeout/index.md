@@ -31,9 +31,9 @@ skills: {screen-timeout-computer: 'Pailginti laiką, po kurio kompiuterio ekrana
 platforms: [windows, mac, chromebook]
 short:
   - Ekranas užgęsta, kai kelias minutes nieko nespaudžiate. Tą laiką galima pailginti.
-  - „Windows“ – spustelėkite „Pradžia“, „Parametrai“, „Sistema“, „Maitinimas“, tada skiltyje su ekrano ženklu pasirinkite ilgesnį laiką.
-  - „Mac“ – spustelėkite obuolį, „System Settings“, „Lock Screen“ ir pirmajame meniu pasirinkite ilgesnį laiką.
-  - „Chromebook“ – spustelėkite laiką, „Nustatymai“, „Sistemos nuostatos“, „Maitinimas“, tada pasirinkite „Palikti ekraną įjungtą“.
+  - „Windows“ kompiuteryje spustelėkite „Pradžia“, „Parametrai“, „Sistema“, „Maitinimas“, tada skiltyje su ekrano ženklu pasirinkite ilgesnį laiką.
+  - „Mac“ kompiuteryje spustelėkite obuolį, „System Settings“, „Lock Screen“ ir pirmajame meniu pasirinkite ilgesnį laiką.
+  - „Chromebook“ kompiuteryje spustelėkite laiką, „Nustatymai“, „Sistemos nuostatos“, „Maitinimas“, tada pasirinkite „Palikti ekraną įjungtą“.
   - Pasitraukdami nuo kompiuterio, vis tiek jį užrakinkite.
 steps:
   - title: Kodėl ekranas užgęsta?

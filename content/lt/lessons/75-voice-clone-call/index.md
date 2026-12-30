@@ -39,7 +39,7 @@ explain:
   diagram: compare
   left: {parts: [stranger, door-closed], mark: cross}
   right: {parts: [someone, {show: key-round, look: amber}, door-open], mark: tick}
-  alt: Kairėje – nepažįstamasis prie uždarų durų ir raudonas kryžiukas. Dešinėje – artimas žmogus su geltonu raktu prie atvirų durų ir žalia varnelė.
+  alt: Kairėje – nepažįstamasis prie uždarų durų ir raudonas kryželis. Dešinėje – artimas žmogus su geltonu raktu prie atvirų durų ir žalia varnelė.
   lines:
     - Balsas telefone – kaip pažįstamas beldimas į duris.
     - Tokį beldimą gali išmokti ir svetimas.

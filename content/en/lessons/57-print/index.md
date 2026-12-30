@@ -11,7 +11,7 @@
 # Pictures: drawings shared by every language (media/shared/print/*.svg); the key labels are as on a keyboard.
 id: 57-print
 status: published
-translatedFrom: {lang: lt, source: "f3849d5b096b", practice: "69a2c766dce0"}
+translatedFrom: {lang: lt, source: "14a7e784f2f0", practice: "8100dfd8db30"}
 unverified: the print window's names come from help pages, not from a real screen
 order: 279
 group: device

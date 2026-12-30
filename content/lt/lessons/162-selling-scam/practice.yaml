@@ -8,7 +8,7 @@ check:
       - text: Nieko neįrašau ir nutraukiu pokalbį.
         right: true
         why: Tikras pirkėjas moka svetainėje, grynais ar pavedimu.
-      - text: Įrašau tik kortelės numerį, be kodo iš nugarėlės.
+      - text: Įrašau tik kortelės numerį, be kodo iš kitos pusės.
         why: Nieko neįrašykite. Tikram pirkėjui jūsų kortelės nereikia.
   - question: Pirkėjas sako, kad pavedimu sumokėti negali, ir siunčia nuorodą. Ką darote?
     answers:

@@ -4,7 +4,7 @@ status: published
 order: 378
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "f074c2d4c7c3", practice: "21b9e50700d0"}
+translatedFrom: {lang: lt, source: "3ffdef9b6fa9", practice: "ce6c82c38d74"}
 title: Find a file or a program by searching
 summary: Can't find a file or a program? One word from its name is enough; the computer finds it for you.
 minutes: 3

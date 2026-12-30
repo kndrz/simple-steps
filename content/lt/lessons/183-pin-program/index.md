@@ -26,7 +26,7 @@ group: device
 reviewed: 2026-12-26
 unverified: "„Windows“ ir „Chromebook“ meniu žodžiai – iš lietuviškų pagalbos puslapių, „Mac“ – iš angliškų; meniu tikrame kompiuteryje niekas nematė"
 title: Prisekite programą prie apatinės juostos
-summary: Uždarėte programą ir nebežinote, kur ją rasti? Prisekite ją prie apatinės juostos – ji ten lauks visada.
+summary: Uždarėte programą ir nebežinote, kur ją rasti? Prisekite ją prie apatinės juostos – ji visada bus ten.
 minutes: 3
 recipe: how-to
 level: start
@@ -35,9 +35,9 @@ skills: {pin-program: Prisegti programą prie apatinės juostos}
 uses: [type-text]
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – atidarykite programą. Apatinėje juostoje dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie užduočių juostos**.
-  - „Mac“ – atidarykite programą. Laikydami nuspaustą Control, spustelėkite jos piktogramą apatinėje juostoje ir pasirinkite Parinktys (**Options**) › Palikti juostoje (**Keep in Dock**).
-  - „Chromebook“ – paspauskite klavišą kairėje, virš Shift, ir parašykite programos pavadinimą. Dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie lentynos**.
+  - „Windows“ kompiuteryje atidarykite programą. Apatinėje juostoje dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie užduočių juostos**.
+  - „Mac“ kompiuteryje atidarykite programą. Laikydami nuspaustą Control, spustelėkite jos piktogramą apatinėje juostoje ir pasirinkite Parinktys (**Options**) › Palikti juostoje (**Keep in Dock**).
+  - „Chromebook“ kompiuteryje paspauskite klavišą kairėje, virš Shift, ir parašykite programos pavadinimą. Dešiniuoju pelės mygtuku spustelėkite jos piktogramą ir pasirinkite **Prisegti prie lentynos**.
   - Piktograma liks juostoje ir uždarius programą. Spustelėsite ją – programa atsidarys.
 steps:
   - title: Kaip programą rasti greičiausiai?
@@ -67,10 +67,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustą Command, paspauskite tarpą, parašykite „calculator“ ir paspauskite Enter. Laikydami nuspaustą Control, spustelėkite skaičiuotuvo piktogramą apatinėje juostoje (1). Pasirinkite Parinktys (**Options**) (2) › Palikti juostoje (**Keep in Dock**) (3).
+    text: Laikydami nuspaustą Cmd, paspauskite tarpą, parašykite „calculator“ ir paspauskite Enter. Laikydami nuspaustą Control, spustelėkite skaičiuotuvo piktogramą apatinėje juostoje (1). Pasirinkite Parinktys (**Options**) (2) › Palikti juostoje (**Keep in Dock**) (3).
     image:
       src: media/shared/window/pin-mac.svg
-      alt: 'Ekranas su skaičiuotuvu ir du meniu. 1 – juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su rodykle. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
+      alt: 'Ekranas su skaičiuotuvu ir dviem meniu. 1 – juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su rodykle. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Options, Keep in Dock]
     tip: Prie Palikti juostoje (**Keep in Dock**) jau yra varnelė? Programa jau prisegta.
   - title: Prisekite skaičiuotuvą
@@ -96,10 +96,10 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustą Command, paspauskite Q – skaičiuotuvas užsidarys. Jo piktograma liko apatinėje juostoje (1)? Spustelėkite ją – skaičiuotuvas vėl atsidarys.
+    text: Laikydami nuspaustą Cmd, paspauskite Q – skaičiuotuvas užsidarys. Jo piktograma liko apatinėje juostoje (1)? Spustelėkite ją – skaičiuotuvas vėl atsidarys.
     image:
       src: media/shared/window/pin-check-mac.svg
       alt: 'Ekranas be langų. 1 – apatinėje juostoje apibrėžta skaičiuotuvo piktograma.'
-    tip: Raudonas taškas uždaro tik langą, programa lieka veikti. Piktogramos nebereikia? Nutempkite ją iš juostos aukštyn, kol pasirodys užrašas Pašalinti (**Remove**), ir paleiskite.
+    tip: Raudonas taškas uždaro tik langą, programa lieka veikti. Piktogramos nebereikia? Nutempkite ją iš juostos aukštyn, kol pasirodys užrašas Pašalinti (**Remove**), ir atleiskite pelės mygtuką.
 ---
 Programa atidaryta, bet jos langas dingo? [Susigrąžinkite jį](lesson:180-hide-window).

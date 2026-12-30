@@ -34,7 +34,7 @@
 # outlines, its signs numbered 1 to 4, for the test (group-signs).
 id: 185-group-call
 status: published
-translatedFrom: {lang: lt, source: "a715067b21b6", practice: "4e1ead76c0c6"}
+translatedFrom: {lang: lt, source: "56d1c5afc07f", practice: "8fe968cb37b7"}
 order: 425
 group: talk
 reviewed: 2026-12-26

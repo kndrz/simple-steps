@@ -5,7 +5,7 @@ check:
     answers:
       - text: Patempiu jį kairėn.
         right: true
-        why: Kairėn – lėčiau. Žymeklis judės ramiau ir lengviau pataikysite.
+        why: Kairėn – lėčiau. Žymeklis judės ramiau, ir lengviau pataikysite.
       - text: Patempiu jį dešinėn.
         why: Dešinėn – greičiau. Žymeklis lėktų dar greičiau.
       - text: Nieko – kalta pelė.
@@ -19,7 +19,7 @@ check:
         right: true
         why: Ten yra pelės greičio slankiklis.
       - text: „Sistema“ › „Ekranas“.
-        why: Ten keičiamas ekrano šviesumas ir dydis, ne pelė.
+        why: Ten keičiamas ekrano šviesumas ir dydis, ne pelės greitis.
       - text: „Programos“ › „Numatytosios programos“.
         why: Ten pasirenkama, kuri programa ką atidaro.
   - question: Patempėte slankiklį, bet žymeklis vis dar kiek per lėtas. Ką darote?

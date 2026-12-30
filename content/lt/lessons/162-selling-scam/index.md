@@ -27,7 +27,7 @@ short:
   - Pinigams gauti kortelės numerio ar kodų įrašyti nereikia – niekada.
   - „Pirkėjas“ siunčia nuorodą pinigams gauti ar kurjerio puslapį? Tai sukčiai.
   - Svetainėje galima atsiskaityti? Pinigus priimkite tik ten. Jei ne – grynais arba pavedimu. Pavedimui užtenka jūsų sąskaitos numerio.
-  - Jau įrašėte kortelės duomenis? Skambinkite į banką numeriu, nurodytu ant kortelės.
+  - Jau įrašėte kortelės duomenis? Skambinkite į banką kortelėje nurodytu numeriu.
 steps:
   - title: Kaip atrodo apgaulė
     kind: read
@@ -50,11 +50,11 @@ steps:
   - title: Turėkite banko numerį čia pat
     kind: do
     away: true
-    text: Apverskite kortelę – banko numeris dažniausiai nugarėlėje (1). Išsaugokite jį telefono kontaktuose.
+    text: Apverskite kortelę – banko numeris dažniausiai būna kitoje jos pusėje (1). Išsaugokite jį telefono kontaktuose.
     image:
       src: media/shared/sell-scam/card-back.svg
-      alt: 'Kortelės nugarėlė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
-    tip: Numerio ant kortelės nėra? Jis yra banko svetainėje ir programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
+      alt: 'Kita kortelės pusė. 1 – apibrėžta eilutė su telefono ženklu ir numeriu.'
+    tip: Kortelėje numerio nėra? Jis yra banko svetainėje ir programėlėje. Skambina „bankas“, ir ekrane rodomas išsaugotas vardas? Vis tiek padėkite ragelį ir paskambinkite šiuo numeriu patys.
   - title: Jau įrašėte kortelės duomenis?
     kind: read
     text: |

@@ -44,7 +44,7 @@ steps:
         why: Ekranas vėl apsivers, vos pajudinsite ranką.
         good: false
       - text: Užrakinti ekrano padėtį
-        why: Tinka. Ekranas liks stačias, kaip telefoną belaikytumėte.
+        why: Tinka. Ekranas liks stačias, kad ir kaip laikytumėte telefoną.
         good: true
   - title: Užrakinkite padėtį
     kind: do
@@ -58,7 +58,7 @@ steps:
       src: media/shared/rotate/rotate-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas spalvotas mygtukas su rodykle ratu.'
       marked: [Automatinis pasukimas]
-    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite per „Daugiau parinkčių“ › „Redaguoti mygtukus“. Išjungus pasukimą, ant mygtuko parašyta „Portreto režimas“ – taip ir turi būti.
+    tip: Mygtuko nematote? Perbraukite žemyn dar kartą – atsidarys visi mygtukai. „Samsung“ telefone jį pridėsite paspaudę „Daugiau parinkčių“, tada „Redaguoti mygtukus“. Išjungus pasukimą, ant mygtuko parašyta „Portreto režimas“ – taip ir turi būti.
   - title: Užrakinkite padėtį
     kind: do
     only: [iphone]

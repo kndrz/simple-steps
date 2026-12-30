@@ -19,7 +19,7 @@ check:
         why: Nereikia. Užtenka paspausti kryželį virš laukelio.
       - text: Vis tiek siunčiu – nieko baisaus.
         why: Kiti supras klaidingai. Paspauskite kryželį ir perbraukite reikiamą žinutę.
-  - question: Kas nors grupėje atsakė į seną žinutę, kurios nebematote. Kaip ją pamatyti?
+  - question: Kas nors grupėje atsakė į seną žinutę, kurios nebematote. Ką darote, kad ją pamatytumėte?
     answers:
       - text: Klausiu, ką turėjo omenyje.
         why: Nebūtina. Žinutė, į kurią atsakyta, matyti virš atsakymo.

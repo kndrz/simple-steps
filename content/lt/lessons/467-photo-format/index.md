@@ -63,7 +63,7 @@ steps:
   - title: Kopijuojate laidu?
     kind: do
     away: true
-    text: Grįžkite į nustatymų pradžią, paspauskite **Programos**, tada **Nuotraukos** (1). Perbraukite iki apačios ir skiltyje „Perkelti į „Mac“ ar kitą kompiuterį“ pasirinkite **Automatinis** (2).
+    text: Grįžkite į nustatymų pradžią, paspauskite **Programos**, tada **Nuotraukos** (1). Slinkite iki apačios ir skiltyje apie perkėlimą į „Mac“ ar kitą kompiuterį pasirinkite **Automatinis** (2).
     image:
       src: media/shared/heic/transfer.svg
       alt: 'Du „iPhone“ ekranai. 1 – programų sąraše apibrėžta eilutė su gėlės ženklu. 2 – nuotraukų nustatymų apačioje iš dviejų parinkčių apibrėžta viršutinė su varnele.'

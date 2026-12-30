@@ -96,6 +96,6 @@ steps:
       src: media/shared/contacts/share-send-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – pažymėta tik pirmoji eilutė. 2 – viršuje dešinėje apibrėžtas mėlynas mygtukas. 3 – apačioje iškilusiame lange apibrėžtas žalias žinučių ženklas.'
       marked: [Atlikta, Žinutės]
-    tip: Laukelių pasirinkti nepasiūlė? Telefonas iškart parodė programėles – tada išsiųsite visą kortelę, tinka ir taip.
+    tip: Telefonas nepasiūlė pasirinkti laukelių ir iškart parodė programėles? Tada išsiųsite visą kortelę – tinka ir taip.
 ---
 Gavėjas paspaus atsiųstą kontaktą ir jį [išsaugos](lesson:42-save-contact). Svetimą numerį perduokite tik paklausę to žmogaus: ne kiekvienas nori, kad jam skambintų nepažįstami.

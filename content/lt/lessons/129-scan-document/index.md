@@ -29,7 +29,7 @@ short:
   - „iPhone“ telefone atidarykite programėlę „Užrašai“, sukurkite naują užrašą, paspauskite sąvaržėlę, tada **Nuskaityti dokumentą**.
   - „Android“ telefone atidarykite „Google“ disko programėlę ir apačioje dešinėje paspauskite fotoaparato ženklą.
   - Laikykite telefoną virš lapo, kol mėlynas rėmelis apibrėš puslapį. Baigę paspauskite **Atlikta**, „Android“ telefone – dar ir „Išsaugoti“.
-  - Išsiųsti padės 51 pamoka.
+  - Kaip išsiųsti, rodo 51 pamoka.
 steps:
   - title: Įstaiga prašo dokumento PDF formatu
     kind: read
@@ -37,7 +37,7 @@ steps:
       Reikia nusiųsti pasirašytą prašymą. Skenerio namuose nėra.
     compare:
       - text: Nufotografuoti fotoaparatu
-        why: Artimiesiems tiktų, bet lapas išeina kreivas, su šešėliu, ir tai ne PDF. Įstaiga gali nepriimti.
+        why: Artimiesiems tiktų, bet lapas būna kreivas, su šešėliu, ir tai ne PDF. Įstaiga gali nepriimti.
         good: false
       - text: Nuskenuoti telefonu
         why: Tinka. Telefonas ištiesina lapą ir išsaugo PDF.

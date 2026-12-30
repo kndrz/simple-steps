@@ -29,14 +29,14 @@ skills: {recovery-scam: Atpažinti netikrą pasiūlymą susigrąžinti prarastus
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Praradote pinigų dėl sukčių, o dabar kažkas žada juos grąžinti? Tai gali būti tie patys sukčiai.
+  - Praradote pinigų dėl sukčių, o dabar kas nors žada juos grąžinti? Tai gali būti tie patys sukčiai.
   - Jie apsimeta advokatais, įmone ar pareigūnais ir prašo mokesčio iš anksto. Nemokėkite.
-  - Nesakykite jiems banko duomenų ir kodų, nediekite jokių programų.
+  - Nesakykite jiems banko duomenų ar kodų, nediekite jokių programų.
   - Kalbėkite tik su savo banku ir policija. Jų numerius susiraskite patys.
 steps:
   - title: Pagalba, kurios neprašėte
     kind: read
-    text: Prieš mėnesį praradote pinigų dėl sukčių. Dabar rašo „pagalba“ – žino, kiek praradote, ir žada viską grąžinti. Tik pirma reikia sumokėti.
+    text: Prieš mėnesį praradote pinigų dėl sukčių. Dabar rašo „pagalbininkai“ – žino, kiek praradote, ir žada viską grąžinti. Tik pirma reikia sumokėti.
     example:
       got:
         from: Pinigų grąžinimo tarnyba
@@ -67,4 +67,4 @@ country:
   step 2 warning: the police number, 112
   step 2 tip: 'where to report a scam in Lithuania: epolicija.lt'
 ---
-Skambina „policininkas“ ar „banko darbuotojas“ ir prašo kodų arba įdiegti programą? Padėkite ragelį ir paskambinkite patys – numeriu iš banko kortelės ar oficialios svetainės.
+Skambina „policininkas“ ar „banko darbuotojas“ ir prašo kodų arba įdiegti programą? Padėkite ragelį ir paskambinkite patys – banko kortelėje ar oficialioje svetainėje nurodytu numeriu.

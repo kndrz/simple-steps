@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 150 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys albumą kuria tikroje programėlėje.
 check:
-  - question: Po vestuvių visi turi savo nuotraukų. Kaip jas surinkti?
+  - question: Po vestuvių visi turi savo nuotraukų. Kaip jas surenkate?
     answers:
       - text: Kiekvienas man siunčia po vieną nuotrauką žinute.
         why: Taip jos išsibarsto ir praranda kokybę. Sukurkite bendrą albumą.
@@ -10,7 +10,7 @@ check:
         why: Kiekvienas prideda savo, ir visos nuotraukos – vienoje vietoje.
       - text: Paprašau visų įkelti nuotraukas į socialinį tinklą viešai.
         why: Tada jas matys ir nepažįstami žmonės. Bendras albumas – tik saviems.
-  - question: Norite nusiųsti albumo nuorodą. Kur ją dedate?
+  - question: Norite nusiųsti albumo nuorodą. Kur ją įklijuojate?
     answers:
       - text: Viešame socialinio tinklo įraše.
         why: Nuorodą turintis žmogus albumą mato. Siųskite tik saviems.
@@ -23,7 +23,7 @@ check:
     answers:
       - text: Ne, albumą mato tik turintys „iPhone“.
         why: Ji pamatys per nuorodą.
-      - text: Taip, jei nusiųsite nuorodą.
+      - text: Taip, jei nusiųsiu jai nuorodą.
         right: true
         why: Nuoroda veikia bet kuriame telefone.
       - text: Taip, bet tik nusipirkusi „iPhone“.

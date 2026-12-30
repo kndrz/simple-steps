@@ -59,7 +59,7 @@ steps:
         why: Ta pati nuotrauka – kito žmogaus puslapyje, kitu vardu.
         good: false
       - text: Renginio nuotrauka
-        why: Ją rodo ir rengėjo svetainė, ta pati diena ir vieta. Geras ženklas.
+        why: Ji yra ir rengėjo svetainėje, diena ir vieta ta pati. Geras ženklas.
         good: true
   - title: Ieškokite pagal paveikslą
     kind: do
@@ -76,7 +76,7 @@ steps:
     only: [iphone]
     open: {url: https://lt.wikipedia.org/wiki/Mona_Liza, label: lt.wikipedia.org, name: Mona Liza}
     text: Paspauskite **Atidaryti lt.wikipedia.org**. Slinkite iki paveikslo „Mona Liza“.
-    there: Ten palaikykite pirštą ant paveikslo (1) ir spauskite išsaugojimo eilutę (2).
+    there: Ten palaikykite pirštą ant paveikslo (1) ir paspauskite išsaugojimo eilutę (2).
     image:
       src: media/shared/lens/lens-save-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – puslapyje apibrėžtas paveikslas. 2 – atsidariusiame meniu apibrėžta eilutė su rodykle žemyn.'
@@ -90,17 +90,17 @@ steps:
     image:
       src: media/shared/lens/lens-pick-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – „Google“ paieškos laukelio dešinėje apibrėžtas fotoaparato ženklas. 2 – tarp nuotraukų apibrėžtas išsaugotas paveikslas.'
-    tip: Atsidarė fotoaparatas? Nuotraukų ženklas – apačioje. Klausia, ar leisti pasiekti nuotraukas? Leiskite. Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
+    tip: Atsidarė fotoaparatas? Nuotraukų ženklas – apačioje. Telefonas klausia, ar leisti pasiekti nuotraukas? Leiskite. Turite „Chrome“? Joje užtenka palaikyti pirštą ant paveikslo ir pasirinkti „Google“ vaizdo paiešką.
   - title: Ieškokite pagal paveikslą
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://lt.wikipedia.org/wiki/Mona_Liza, label: lt.wikipedia.org, name: Mona Liza}
     text: „Chrome“ naršyklėje paspauskite **Atidaryti lt.wikipedia.org**. Dešinėje – paveikslas „Mona Liza“.
-    there: Ten dešiniuoju mygtuku spustelėkite paveikslą (1), tada eilutę su „Google Lens“ (2).
+    there: Ten dešiniuoju pelės mygtuku spustelėkite paveikslą (1), tada pasirinkite eilutę su „Google Lens“ (2).
     image:
       src: media/shared/lens/lens-hold-computer.svg
       alt: 'Naršyklės langas. 1 – puslapyje apibrėžtas paveikslas. 2 – šalia atsidariusiame meniu apibrėžta eilutė su spalvotu fotoaparato ženklu.'
-    tip: Be pelės? Jutikliniu pultu spustelėkite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Vizualinė paieška“.
+    tip: Neturite pelės? Jutiklinį pultą paspauskite dviem pirštais. Naršyklėje „Edge“ ta pati paieška vadinasi „Vizualinė paieška“.
   - title: Pažiūrėkite, kur jis dar yra
     kind: do
     only: [android]

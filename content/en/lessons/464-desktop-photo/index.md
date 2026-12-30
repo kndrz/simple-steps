@@ -14,7 +14,7 @@
 id: 464-desktop-photo
 status: published
 unverified: "the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "9e3db62a1ef4", practice: "c362a25ea962"}
+translatedFrom: {lang: lt, source: "498ad03c0d96", practice: "a53a968a6fb8"}
 order: 733
 group: device
 reviewed: 2026-12-28

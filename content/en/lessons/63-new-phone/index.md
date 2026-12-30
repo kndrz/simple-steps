@@ -15,7 +15,7 @@
 id: 63-new-phone
 status: published
 countryChecked: [step 7 warning]
-translatedFrom: {lang: lt, source: "6a6fee3bbd6b", practice: "caaa6d39a53d"}
+translatedFrom: {lang: lt, source: "8cd26cf1d57f", practice: "caaa6d39a53d"}
 unverified: the phone words come from help pages, not from a real screen
 order: 290
 group: device
@@ -102,4 +102,4 @@ steps:
     warning: Bank and ID apps often need setting up again, with the old phone’s help. Keep the old one until they work, and a few weeks more.
     tip: Pair headphones and a watch again.
 ---
-Before you give away or sell the old phone, wipe it. A separate lesson will cover that.
+Before you give away or sell the old phone, wipe it: [Erase your phone before you sell it or give it away](lesson:200-erase-phone) shows how.

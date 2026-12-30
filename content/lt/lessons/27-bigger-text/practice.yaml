@@ -17,7 +17,7 @@ check:
         why: Galima. Tas pats slankiklis traukiamas į abi puses.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Tai nieko nepakeis. Raidžių dydį nustato slankiklis nustatymuose.
-  - question: Kaimyno telefone nustatymai atrodo visai kitaip. Kaip rasite raidžių dydį?
+  - question: Kaimyno telefone nustatymai atrodo visai kitaip. Kaip ieškote raidžių dydžio?
     answers:
       - text: Nustatymuose paspaudžiu paiešką ir parašau „dydis“.
         right: true

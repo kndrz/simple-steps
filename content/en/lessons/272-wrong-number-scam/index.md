@@ -20,7 +20,7 @@ unverified: "The iPhone contact card in Messages and the Google Messages box are
 order: 541
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1b04d4cf7c00", practice: "baf7d446cd2d"}
+translatedFrom: {lang: lt, source: "09965e7329a0", practice: "e7f879ea03af"}
 title: A stranger texted you by mistake? Don't reply
 summary: An unknown number writes to you like an old friend? Often it's no mistake but a scammer's bait.
 minutes: 3

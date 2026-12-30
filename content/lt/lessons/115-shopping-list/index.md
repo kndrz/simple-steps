@@ -51,7 +51,7 @@ steps:
       src: media/shared/shoplist/list-android.svg
       alt: 'Du telefono ekranai. 1 – kairiajame, užrašų sąraše, apačioje apibrėžtas pliuso mygtukas. 2 – dešiniajame atsidariusiame meniu apibrėžta eilutė su langelio ženklu.'
       marked: [Kurti, Sąrašas]
-    tip: „Samsung“ telefone galite atidaryti „Samsung Notes“ – langelį rasite įrankių juostoje. Neradote programėlės? Ieškokite žodžio „užrašai“.
+    tip: „Samsung“ telefone galite atidaryti „Samsung Notes“ – langelį rasite įrankių juostoje. Neradote programėlės? Ieškokite pagal žodį „užrašai“.
   - title: Sukurkite sąrašą
     kind: do
     only: [iphone]
@@ -66,7 +66,7 @@ steps:
   - title: Pažymėkite nupirktą
     kind: do
     away: true
-    text: Paspauskite langelį prie pirmo pirkinio (1). Jis bus pažymėtas – tarsi jau krepšelyje.
+    text: Paspauskite langelį prie pirmo pirkinio (1). Pirkinys bus pažymėtas – tarsi jau krepšelyje.
     image:
       src: media/shared/shoplist/list-tick.svg
       alt: 'Du telefono ekranai su trijų eilučių sąrašu. 1 – kairiajame apibrėžtas pirmos eilutės langelis. Dešiniajame tas langelis pažymėtas varnele, eilutė perbraukta.'

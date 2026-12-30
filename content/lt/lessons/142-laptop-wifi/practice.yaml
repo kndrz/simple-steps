@@ -19,7 +19,7 @@ check:
         why: Tai jūsų tinklas.
       - text: Prie visų iš eilės, kol prie kurio nors prisijungsiu.
         why: Be slaptažodžio neprisijungsite. Ieškokite savo tinklo.
-  - question: Prisijungus viešbutyje atsidarė puslapis su taisyklėmis ir mygtuku. Kas tai?
+  - question: Prisijungus viešbutyje, atsidarė puslapis su taisyklėmis ir mygtuku. Kas tai?
     answers:
       - text: Viešbučio tinklo prisijungimo puslapis.
         right: true
@@ -27,4 +27,4 @@ check:
       - text: Virusas – reikia išjungti kompiuterį.
         why: Viešbučių tinklai dažnai taip prašo sutikti su taisyklėmis.
       - text: Reklama, kurią reikia uždaryti.
-        why: Uždarius internetas gali neveikti. Tai viešbučio tinklo puslapis.
+        why: Uždarius puslapį, internetas gali neveikti. Tai viešbučio tinklo puslapis.

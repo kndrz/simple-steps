@@ -12,7 +12,7 @@
 id: 430-call-no-sound
 status: published
 unverified: "the names and order of the lines in the Android sound list weren't checked; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "2cdc1d643d53", practice: "433b4d148fd0"}
+translatedFrom: {lang: lt, source: "0e23f8c23723", practice: "433b4d148fd0"}
 order: 699
 group: device
 reviewed: 2026-12-28

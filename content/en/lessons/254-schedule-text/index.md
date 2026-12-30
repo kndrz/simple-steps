@@ -17,7 +17,7 @@ status: published
 order: 523
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "915f7b45ce3c", practice: "d93720e95858"}
+translatedFrom: {lang: lt, source: "47b7def0fa99", practice: "a692380508b2"}
 title: Write a message now, send it later
 summary: A birthday message at exactly midnight, or a morning reminder for a client? Write it now, and the phone will send it for you.
 minutes: 3

@@ -44,7 +44,7 @@ steps:
       got:
         from: Pardavėjas
         text: 'Šuniukas jūsų! Sumokėkite **150 €** už pristatymą, ir rytoj jį atvešime. Kitaip jį paims kitas pirkėjas.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Pardavėjas atsiuntė gražių nuotraukų, bet susitikti negali – gyvena toli. Siūlo šuniuką atvežti, jei sumokėsite už pristatymą.
@@ -65,10 +65,10 @@ steps:
   - title: Jau sumokėjote?
     kind: read
     text: |
-      Iškart skambinkite savo bankui numeriu, parašytu ant kortelės. Susirašinėjimo netrinkite ir praneškite policijai.
+      Iškart skambinkite savo bankui kortelėje nurodytu numeriu. Susirašinėjimo netrinkite ir praneškite policijai.
     tip: Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
     warning: Pardavėjas grasina bauda ar teismu, jei nesumokėsite? Tai spaudimas – daugiau nemokėkite.
 ---
 Gyvūno ieškote? Pažiūrėkite ir gyvūnų prieglaudoje – ten jį pamatysite gyvai.
 
-Kaip patikrinti, ar nuotrauka nepaimta iš kitur, rodo pamoka [„Ar ši nuotrauka tikra? Raskite, kur ji dar yra“](lesson:175-real-picture). Panašiai sukčiai elgiasi ir su butais: padės pamoka [„Pigus butas, o savininkas užsienyje? Nemokėkite, kol nepamatysite“](lesson:265-rental-scam).
+Kaip patikrinti, ar nuotrauka nepaimta iš kitur, rodo pamoka [„Ar ši nuotrauka tikra? Raskite, kur ji dar yra“](lesson:175-real-picture). Panašiai sukčiai apgaudinėja ir ieškančius buto – tai aprašyta pamokoje [„Pigus butas, o savininkas užsienyje? Nemokėkite, kol nepamatysite“](lesson:265-rental-scam).

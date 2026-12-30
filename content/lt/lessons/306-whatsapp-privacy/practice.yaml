@@ -8,26 +8,26 @@ check:
     answers:
       - text: Pilką siluetą vietoj nuotraukos.
         right: true
-        why: Nuotrauką, laiką ir prisistatymą dabar mato tik jūsų kontaktai.
+        why: Nuotrauką, prisijungimo laiką ir prisistatymą dabar mato tik jūsų kontaktai.
       - text: Viską, kaip anksčiau.
-        why: Nustatymas paslėpė nuotrauką, laiką ir prisistatymą nuo nepažįstamųjų.
+        why: Nustatymas paslėpė nuotrauką, prisijungimo laiką ir prisistatymą nuo nepažįstamųjų.
       - text: Jūsų žinutes ir nuotraukas.
         why: Žinučių jis nemato ir taip. Dabar paslėpta ir nuotrauka.
   - question: Paslėpėte, kada buvote prisijungę. Ar matysite, kada prisijungė kiti?
     answers:
       - text: Ne – taip veikia „WhatsApp“.
         right: true
-        why: Kas neparodo savo laiko, nemato ir kitų.
+        why: Kas nerodo savo prisijungimo laiko, nemato ir kitų.
       - text: Taip, kaip ir anksčiau.
-        why: Paslėpę savo laiką, nematysite ir kitų.
+        why: Paslėpę savo prisijungimo laiką, nematysite ir kitų.
       - text: Tik grupėse.
         why: Nematysite niekur.
-  - question: Ar „Mano kontaktai“ paslepia nuotrauką ir nuo draugų?
+  - question: Ar nustatymas „Mano kontaktai“ paslepia nuotrauką ir nuo draugų?
     answers:
       - text: Ne – jei jų numeriai įrašyti, jie mato.
         right: true
         why: „Mano kontaktai“ – žmonės, kurių numeriai įrašyti jūsų telefone.
       - text: Taip – nematys niekas.
-        why: Tai būtų „Niekas“. Kontaktai nuotrauką mato.
+        why: Taip būtų pasirinkus „Niekas“. Kontaktai nuotrauką mato.
       - text: Mato tik tie, kurie turi „iPhone“.
         why: Telefonas neturi reikšmės. Mato visi jūsų kontaktai.

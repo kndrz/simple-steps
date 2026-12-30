@@ -31,15 +31,15 @@ skills: {assistant-button: Atjungti balso padėjėją nuo šoninio mygtuko}
 platforms: [android, iphone]
 short:
   - Telefonas nesugedo – ilgiau palaikius šoninį mygtuką, įsijungia balso padėjėjas.
-  - „Android“ – „Nustatymai“ › „Sistema“ › „Gestai“ › „Paspauskite ir palaikykite maitinimo mygtuką“. Vietoj skaitmeninio pagelbiklio pasirinkite išjungimo meniu.
-  - „iPhone“ – „Nustatymai“ › „Siri“ › „Užklausos“. Išjunkite „Siri“ iškvietimą šoniniu mygtuku.
+  - „Android“ telefone atidarykite programėlę „Nustatymai“ › „Sistema“ › „Gestai“ › „Paspauskite ir palaikykite maitinimo mygtuką“. Vietoj skaitmeninio pagelbiklio pasirinkite išjungimo meniu.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Siri“ › „Užklausos“. Išjunkite „Siri“ iškvietimą šoniniu mygtuku.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Ilgiau palaikius šoninį mygtuką, ekrano apačioje iššoka langelis, ir telefonas ima jūsų klausytis. Tai balso padėjėjas – „Gemini“ ar „Siri“. Dažniausiai jis įsijungia netyčia, kai mygtuką prispaudžiate kišenėje ar laikydami telefoną.
+    text: Ilgiau palaikius šoninį mygtuką, ekrano apačioje iššoka nedidelis langas, ir telefonas ima jūsų klausytis. Tai balso padėjėjas – „Gemini“ ar „Siri“. Dažniausiai jis įsijungia netyčia, kai mygtuką prispaudžiate kišenėje ar laikydami telefoną.
     image:
       src: media/shared/assistant/side-key.svg
-      alt: 'Telefonas su pagrindiniu ekranu, apačioje – baltas langelis su spalvota juostele ir mikrofonu. Pirštas laiko nuspaustą mygtuką telefono šone.'
+      alt: 'Telefonas su pradžios ekranu, apačioje – nedidelis baltas langas su spalvota juostele ir mikrofonu. Pirštas laiko nuspaustą mygtuką telefono šone.'
   - title: Atjunkite nuo mygtuko
     kind: do
     away: true
@@ -54,11 +54,11 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite programėlę „Nustatymai“, paspauskite **Siri** (1), tada „Užklausos“. Išjunkite **Suaktyvinti „Siri“ šoniniu mygtuku** (2).
+    text: Atidarykite programėlę „Nustatymai“, paspauskite **Siri** (1), tada „Užklausos“. Išjunkite jungiklį **Suaktyvinti „Siri“ šoniniu mygtuku** (2).
     image:
       src: media/shared/assistant/iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su spalvotu apskritimu. 2 – kitame ekrane apibrėžta eilutė su įjungtu jungikliu.'
       marked: [Siri, Suaktyvinti „Siri“ šoniniu mygtuku]
-    tip: „Siri“ atsiliepia, nors mygtuko nespaudėte? Toje pačioje vietoje prie „Siri“ arba „Hey Siri“ pasirinkite „Išjungta“.
+    tip: „Siri“ atsiliepia, nors mygtuko nespaudėte? Toje pačioje vietoje prie užrašo „Siri“ arba „Hey Siri“ pasirinkite „Išjungta“.
 ---
 Telefonas pradėjo skaityti balsu viską, kas ekrane? Tai kitas nustatymas – [ekrano skaitytuvas](lesson:235-screen-reader-off).

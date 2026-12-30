@@ -26,7 +26,7 @@ uses: [connect-wifi]
 skills: {public-wifi: Prisijungti prie viešo „Wi-Fi“}
 platforms: [android, iphone]
 short:
-  - Paklauskite darbuotojų tinklo pavadinimo.
+  - Tinklo pavadinimo paklauskite darbuotojų.
   - „Wi-Fi“ sąraše paspauskite to tinklo pavadinimą.
   - Atsidarys tinklo puslapis – pažymėkite, kad sutinkate, ir paspauskite mygtuką.
   - Nemokamam tinklui kortelės nereikia. Jos prašoma? Uždarykite puslapį.
@@ -34,7 +34,7 @@ steps:
   - title: Kurį tinklą rinktis
     kind: read
     text: |
-      Sąraše gali būti keli panašūs tinklai. Paklauskite darbuotojų pavadinimo arba raskite jį ant lentelės. Viešas tinklas dažnai be spynelės (1).
+      Sąraše gali būti keli panašūs tinklai. Tinklo pavadinimo paklauskite darbuotojų arba raskite jį ant lentelės. Viešas tinklas dažnai be spynelės (1).
     image:
       src: media/shared/public-wifi/public-list.svg
       alt: 'Telefono „Wi-Fi“ sąrašas: keturi tinklai, trys su spynele. 1 – apibrėžtas tinklas be spynelės.'
@@ -45,7 +45,7 @@ steps:
     image:
       src: media/shared/public-wifi/public-list.svg
       alt: 'Telefono „Wi-Fi“ sąrašas: keturi tinklai, trys su spynele. 1 – apibrėžtas tinklas be spynelės.'
-    tip: Tinklas su spynele? Paklauskite darbuotojų slaptažodžio.
+    tip: Tinklas su spynele? Slaptažodžio paklauskite darbuotojų.
   - title: Sutikite su taisyklėmis
     kind: do
     away: true
@@ -67,4 +67,4 @@ steps:
         why: Tinka. Jie pasakys, ar tinklas tikras.
         good: true
 ---
-Prisijungę naudokitės internetu kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Išeidami galite tinklą pamiršti – tada telefonas pats prie jo nebeprisijungs.
+Prisijungę naudokitės internetu kaip įprastai: beveik visos svetainės ir programėlės duomenis šifruoja, todėl toks tinklas paprastai saugus. Išeidami galite liepti telefonui tinklą pamiršti – tada jis pats prie jo nebeprisijungs.

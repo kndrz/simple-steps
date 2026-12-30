@@ -35,12 +35,12 @@ platforms: [android, iphone]
 short:
   - Atidarykite žemėlapių programėlę ir paieškoje parašykite, ko ieškote, pavyzdžiui, „vaistinė“.
   - Sąraše paspauskite vietą, kuri jums tinka.
-  - Po pavadinimu žalias žodis reiškia, kad vieta dabar dirba, raudonas – kad ne. Šalia parašyta, kada užsidarys ar atsidarys.
+  - Žalias žodis po pavadinimu reiškia, kad vieta dabar dirba, raudonas – kad ne. Šalia parašyta, kada užsidarys ar atsidarys.
   - Paspauskite tą eilutę – pamatysite visos savaitės darbo laiką. Abejojate? Paspauskite ragelį ir paskambinkite.
 steps:
   - title: Sekmadienį prireikė vaistinės
     kind: read
-    text: Šalia namų jų kelios, o kuri dirba sekmadienį?
+    text: Šalia namų yra kelios vaistinės. Kuri iš jų dirba sekmadienį?
     compare:
       - text: Eiti ir pažiūrėti
         why: Galite rasti užrakintas duris, ir teks eiti toliau.
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/hours/hours-search-android.svg
       alt: 'Du telefonai. 1 – žemėlapio viršuje apibrėžtas paieškos laukelis. 2 – rezultatų sąraše apibrėžta pirma vieta su raudonu smeigtuku.'
-    tip: Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
+    tip: Žemėlapis vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
   - title: Raskite vietą
     kind: do
     only: [iphone]
@@ -68,7 +68,7 @@ steps:
     image:
       src: media/shared/hours/hours-search-iphone.svg
       alt: 'Du telefonai. 1 – žemėlapio apačioje, ištraukiamoje juostoje, apibrėžtas paieškos laukelis. 2 – juostai pakilus, virš žemėlapio – rezultatų sąrašas, jame apibrėžta pirma vieta su raudonu ženklu.'
-    tip: Vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
+    tip: Žemėlapis vaistinių nerado? Parašykite kitą vietą, pavyzdžiui, „parduotuvė“.
   - title: Pažiūrėkite darbo laiką
     kind: do
     away: true

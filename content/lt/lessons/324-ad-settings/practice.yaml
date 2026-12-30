@@ -19,7 +19,7 @@ check:
         why: Greičiausiai ne. Taip veikia suasmeninti skelbimai.
       - text: Dviračių parduotuvė gavo jūsų telefono numerį.
         why: Reklamos parenkamos pagal jūsų paieškas, o ne pagal numerį.
-  - question: Persigalvojote ir norite, kad reklamos vėl būtų pagal jūsų pomėgius. Ką darote?
+  - question: Persigalvojote ir norite, kad reklamos vėl būtų parenkamos pagal jūsų pomėgius. Ką darote?
     answers:
       - text: Kuriu naują „Google“ paskyrą.
         why: To nereikia. Užtenka vėl įjungti jungiklį.

@@ -18,7 +18,7 @@
 id: 328-browser-history
 status: published
 unverified: "the iPhone history search field not seen on an iOS 26 screen; the steps come from articles"
-translatedFrom: {lang: lt, source: "af5b319376c5", practice: "3ddee8e88a10"}
+translatedFrom: {lang: lt, source: "754a5f5517db", practice: "3c2e73f77e1c"}
 order: 597
 group: internet
 reviewed: 2026-12-27

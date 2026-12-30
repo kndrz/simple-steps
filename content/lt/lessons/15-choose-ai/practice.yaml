@@ -11,11 +11,11 @@ check:
         why: Pradedančiajam jos daro tą patį. Pakeitę prarasite tik senus pokalbius.
       - text: Pirmiausia savaitę skaitau apie visas keturias.
         why: Tarp jų daugiau panašumų nei skirtumų. Pasirinkite vieną arba paklauskite dviejų to paties.
-      - text: Moku už geriausios programėlės planą.
+      - text: Perku geriausios programėlės mokamą versiją.
         why: Mokytis ir kasdien klausti užtenka nemokamos versijos.
       - text: Laukiu, kol paaiškės, kuri geriausia.
         why: Pradėti galite šiandien. Tiks bet kuri, o pakeisti galėsite vėliau.
-  - question: DI programėlė siūlo mokamą planą ir prašo banko kortelės. Norite tik mokytis. Ką darote?
+  - question: DI programėlė siūlo mokamą versiją ir prašo banko kortelės. Norite tik mokytis. Ką darote?
     answers:
       - text: 'Uždarau pasiūlymą: spaudžiu mažą kryželį arba „Ne dabar“.'
         right: true

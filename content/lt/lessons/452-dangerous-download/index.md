@@ -19,7 +19,7 @@ order: 721
 group: safe
 reviewed: 2026-12-28
 title: „Chrome“ užblokavo pavojingą failą? Palikite, kaip yra
-summary: Atsisiunčiant failą, „Chrome“ parašė, kad jis pavojingas, ir jį užblokavo? Naršyklė jus apsaugojo – nieko daryti nereikia. Tik įspėjimo neapeikite.
+summary: Atsisiunčiant failą, „Chrome“ pranešė, kad jis pavojingas, ir jį užblokavo? Naršyklė jus apsaugojo – nieko daryti nereikia. Tik įspėjimo neapeikite.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -27,14 +27,14 @@ teaches: [download-warning]
 skills: {download-warning: Suprasti naršyklės įspėjimą apie pavojingą failą}
 platforms: [windows, mac, chromebook]
 short:
-  - „Chrome“ užblokavo failą ir parašė, kad jis pavojingas? Failas neatsisiųstas – kompiuteris saugus.
+  - „Chrome“ užblokavo failą ir pranešė, kad jis pavojingas? Failas neatsisiųstas – kompiuteris saugus.
   - Nieko daryti nereikia. Įspėjimas po valandos dings pats, o spustelėję „Ištrinti iš istorijos“ jį pašalinsite iš karto.
-  - Nespustelėkite „Vis tiek atsisiųsti“, net jei laiške ar puslapyje to prašoma.
+  - Mygtuko „Vis tiek atsisiųsti“ nespustelėkite, net jei laiške ar puslapyje to prašoma.
   - Laukėte šio failo? Atsisiųskite jį iš įmonės ar įstaigos svetainės, kurios adresą įrašysite patys.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Norėjote atsisiųsti failą, bet viršuje dešinėje užsidegė raudonas atsisiuntimo ženklas. Sąraše – raudonas trikampis ir užrašas „Užblokuotas pavojingas atsisiuntimas“ arba „Užblokuotas įtartinas atsisiuntimas“ (1). „Chrome“ failo neatsisiuntė.
+    text: Norėjote atsisiųsti failą, bet viršuje dešinėje užsidegė raudonas atsisiuntimo ženklas. Sąraše matyti raudonas trikampis ir užrašas „Užblokuotas pavojingas atsisiuntimas“ arba „Užblokuotas įtartinas atsisiuntimas“ (1). „Chrome“ failo neatsisiuntė.
     image:
       src: media/shared/chromedl/blocked.svg
       alt: 'Naršyklė nešiojamajame kompiuteryje. Viršuje dešinėje – raudonas atsisiuntimo ženklas, po juo atidarytas sąrašas. 1 – apibrėžta eilutė su raudonu trikampiu ir raudonu brūkšniu.'
@@ -58,6 +58,6 @@ steps:
       marked: [Privatumas ir sauga, Įprasta apsauga]
     tip: Pažymėta „Apsaugos nėra“? Pasirinkite „Įprasta apsauga“ – kitaip „Chrome“ apie pavojingus failus neįspės.
 ---
-Laukėte šio failo? Įspėjimo vis tiek neapeikite. Įrašykite įmonės ar įstaigos adresą patys ir atsisiųskite failą iš jų svetainės. „Chrome“ vėl blokuoja? Paskambinkite jiems numeriu iš sutarties ar jų svetainės.
+Laukėte šio failo? Įspėjimo vis tiek neapeikite. Įrašykite įmonės ar įstaigos adresą patys ir atsisiųskite failą iš jų svetainės. „Chrome“ vėl blokuoja? Paskambinkite jiems sutartyje ar jų svetainėje nurodytu numeriu.
 
 „Windows“ kompiuteryje dar [patikrinkite, ar jis apsaugotas nuo virusų](lesson:300-windows-security). Kaip atpažinti sukčių laiškus ir skambučius, rodo [pamoka apie sukčius](lesson:04-scams).

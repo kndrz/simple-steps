@@ -55,9 +55,9 @@ steps:
     text: Paspauskite **Žr. išsamią informaciją** (1), tada **Nebenaudoti prisijungimo naudojant „Google“ funkcijos** (2) ir **Patvirtinti** (3).
     image:
       src: media/shared/gconnections/remove.svg
-      alt: 'Du puslapiai. Kairėje – svetainės puslapis, 1 – apibrėžta nuoroda, 2 – apačioje apibrėžtas mygtukas. Dešinėje – patvirtinimo langelis, 3 – apibrėžtas mėlynas mygtukas.'
+      alt: 'Du puslapiai. Kairėje – svetainės puslapis, 1 – apibrėžta nuoroda, 2 – apačioje apibrėžtas mygtukas. Dešinėje – patvirtinimo langas, 3 – apibrėžtas mėlynas mygtukas.'
       marked: [Žr. išsamią informaciją, Nebenaudoti prisijungimo naudojant „Google“ funkcijos, Patvirtinti]
 ---
 Atjungus svetainę, „Google“ nebeprijungs jūsų prie jos automatiškai, bet jūsų duomenys joje liks. Norite ištrinti ir juos? Tai daroma pačioje svetainėje, jos nustatymuose.
 
-Svetainės vėl prireikė? Prie jos galėsite vėl prisijungti per „Google“. Kaip atjungti seną telefoną nuo „Google“ paskyros, rodo pamoka [„Atjunkite seną ar pamestą telefoną nuo „Google“ paskyros“](lesson:157-sign-out-device).
+Svetainės vėl prireikė? Prie jos galėsite vėl prisijungti per „Google“. Kaip atjungti seną telefoną nuo „Google“ paskyros, rodo pamoka [Atjunkite seną ar pamestą telefoną nuo „Google“ paskyros](lesson:157-sign-out-device).

@@ -86,7 +86,7 @@ steps:
       alt: 'Du „Android“ telefono ekranai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – kitame ekrane apibrėžta eilutė su skydo ženklu.'
       marked: [Akumuliatorius, Akumuliatoriaus apsauga]
       unmarked: {Nustatymai: earlier}
-    tip: Ne „Samsung“ telefonas? Nustatymų paieškoje parašykite „įkrov“ ir atidarykite rastą eilutę.
+    tip: Telefonas ne „Samsung“? Nustatymų paieškoje įrašykite „įkrov“ ir atidarykite rastą eilutę.
   - title: Įkraukite iki galo
     kind: do
     only: [android]
@@ -99,4 +99,4 @@ steps:
 ---
 Telefonas visai nesikrauna? Padės pamoka [„Telefonas nesikrauna? Ką patikrinti pirmiausia“](lesson:215-phone-charging).
 
-Akumuliatorius greitai išsikrauna? Pamoka [„Pažiūrėkite, kas naudoja akumuliatorių“](lesson:206-battery-use) parodo, kurios programėlės jį naudoja daugiausia.
+Akumuliatorius greitai išsikrauna? Kurios programėlės jį naudoja daugiausia, rodo pamoka [„Pažiūrėkite, kas naudoja akumuliatorių“](lesson:206-battery-use).

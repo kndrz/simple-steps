@@ -10,7 +10,7 @@ check:
         why: Mokestis už prizą – sukčių ženklas.
       - text: Moku, bet kita kortele.
         why: Bet kurios kortelės duomenis sukčiai panaudos.
-  - question: Kaip patikrinti, ar parduotuvė tikrai dovanoja čekius?
+  - question: Kaip patikrinate, ar parduotuvė tikrai dovanoja čekius?
     answers:
       - text: Paspaudžiu nuorodą įraše.
         why: Ji gali vesti į netikrą puslapį. Svetainę susiraskite patys.

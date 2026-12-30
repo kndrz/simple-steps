@@ -17,7 +17,7 @@ check:
         why: No need. One press of Caps Lock brings back small letters.
       - text: I press Caps Lock once.
         right: true
-        why: Fix what you've typed already, if you need to.
+        why: That turns the capitals off. Fix what you've typed already, if you need to.
       - text: I restart the computer.
         why: No need. One key is enough.
   - question: The number block on the right of the keyboard types no digits. What do you press?

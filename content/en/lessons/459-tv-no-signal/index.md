@@ -24,7 +24,7 @@ unverified: "the TV's message is not quoted; remote buttons and the list of sour
 order: 728
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "3fb11139089f", practice: "7a4db1a603f5"}
+translatedFrom: {lang: lt, source: "5712d0745753", practice: "bc0776da392f"}
 title: The TV says there's no signal? Choose the right source with the remote
 summary: The TV is on, but it shows only a message that there's no signal? Usually it's looking at the wrong port, or the set-top box is off. You can fix it with the remote.
 minutes: 2

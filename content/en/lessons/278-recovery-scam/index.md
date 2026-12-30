@@ -18,7 +18,7 @@
 # Pictures: wordless drawings (media/shared/recovery/).
 id: 278-recovery-scam
 status: published
-translatedFrom: {lang: lt, source: "712a7eb84383", practice: "a867e0590f13"}
+translatedFrom: {lang: lt, source: "1e59d9490609", practice: "e611042e3c91"}
 countryChecked: [step 2 warning, step 2 tip]
 order: 547
 group: safe

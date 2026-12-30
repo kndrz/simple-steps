@@ -24,9 +24,9 @@ teaches: [lock-computer]
 skills: {lock-computer: Užrakinti kompiuterį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – laikydami nuspaustą „Windows“ klavišą, paspauskite L.
-  - „Mac“ – laikydami nuspaustus Control ir Command, paspauskite Q.
-  - „Chromebook“ – laikydami nuspaustą paieškos klavišą, paspauskite L.
+  - „Windows“ kompiuteryje, laikydami nuspaustą „Windows“ klavišą, paspauskite L.
+  - „Mac“ kompiuteryje, laikydami nuspaustus Control ir Cmd, paspauskite Q.
+  - „Chromebook“ kompiuteryje, laikydami nuspaustą paieškos klavišą, paspauskite L.
   - Grįžę įrašykite savo slaptažodį ar PIN kodą – viskas bus taip, kaip palikote.
 steps:
   - title: Pasitraukiate penkioms minutėms?
@@ -56,11 +56,11 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Laikydami nuspaustus Control ir Command, paspauskite Q (1). Ekranas užsirakins. Įrašykite savo slaptažodį (2) – grįšite į šią pamoką.
+    text: Laikydami nuspaustus Control ir Cmd, paspauskite Q (1). Ekranas užsirakins. Įrašykite savo slaptažodį (2) – grįšite į šią pamoką.
     image:
       src: media/shared/lockpc/lock-mac.svg
       alt: 'Klaviatūra ir užrakintas ekranas. 1 – apibrėžti trys klavišai: du apačioje kairėje ir su raide Q. 2 – užrakintame ekrane apibrėžtas slaptažodžio laukelis.'
-    tip: Neveikia? Neatleiskite Control ir Command, kol nepaspausite Q.
+    tip: Neveikia? Neatleiskite Control ir Cmd, kol nepaspausite Q.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [chromebook]

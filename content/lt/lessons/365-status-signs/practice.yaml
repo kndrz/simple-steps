@@ -26,4 +26,4 @@ check:
         why: 5G rodo, kad internetas veikia per mobilųjį ryšį.
       - text: Per mobilųjį ryšį.
         right: true
-        why: Internetas ateina per mobilųjį ryšį, ne per namų tinklą.
+        why: Internetas veikia per mobilųjį ryšį, ne per namų tinklą.

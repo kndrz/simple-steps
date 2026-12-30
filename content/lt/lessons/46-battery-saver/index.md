@@ -37,7 +37,7 @@ steps:
     example:
       call:
         - them: Paskambinkite, kai atvažiuosite į stotį. Pasitiksiu.
-        - me: Gerai, tik telefone liko mažai baterijos.
+        - me: Gerai, tik mano telefonas baigia išsikrauti.
   - title: Raskite tausojimo režimą
     kind: do
     only: [android]

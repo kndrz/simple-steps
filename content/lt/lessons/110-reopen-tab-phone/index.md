@@ -26,8 +26,8 @@ teaches: [reopen-tab-phone]
 skills: {reopen-tab-phone: Grąžinti uždarytą skirtuką telefone}
 platforms: [android, iphone]
 short:
-  - „Android“ („Chrome“) – paspauskite tris taškus viršuje dešinėje, tada „Istorija“, ir pasirinkite svetainę.
-  - „iPhone“ („Safari“) – atidarykite skirtukus, palaikykite pirštą ant pliuso ir pasirinkite svetainę.
+  - „Android“ telefone „Chrome“ naršyklėje paspauskite tris taškus viršuje dešinėje, tada „Istorija“, ir pasirinkite svetainę.
+  - „iPhone“ telefone „Safari“ naršyklėje atidarykite skirtukus, palaikykite pirštą ant pliuso ir pasirinkite svetainę.
   - Svetainė vėl atsidarys.
 steps:
   - title: Uždarėte ne tą skirtuką?
@@ -48,10 +48,10 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: Naujame skirtuke atidarykite bet kurią svetainę. Paspauskite kvadratėlį su skaičiumi (1), tada kryžiuką ant tos svetainės (2).
+    text: Naujame skirtuke atidarykite bet kurią svetainę. Paspauskite kvadratėlį su skaičiumi (1), tada kryželį ant tos svetainės (2).
     image:
       src: media/shared/tabback/tabback-close-android.svg
-      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
+      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje apibrėžtas kvadratėlis su skaičiumi. 2 – padidintame pirmame skirtuke apibrėžtas kryželis.'
     tip: Neuždarykite šios pamokos skirtuko – uždarykite tą, kurį ką tik atidarėte. Vos uždarius, apačioje trumpam atsiras mygtukas, kuris skirtuką grąžina.
   - title: Grąžinkite jį
     kind: do
@@ -66,10 +66,10 @@ steps:
     kind: do
     only: [iphone]
     away: browser
-    text: Naujame skirtuke atidarykite bet kurią svetainę. Apačioje dešinėje paspauskite du kvadratėlius (1), tada kryžiuką ant tos svetainės (2).
+    text: Naujame skirtuke atidarykite bet kurią svetainę. Apačioje dešinėje paspauskite du kvadratėlius (1), tada kryželį ant tos svetainės (2).
     image:
       src: media/shared/tabback/tabback-close-iphone.svg
-      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje apatinėje juostoje dešinėje apibrėžti du kvadratėliai. 2 – padidintame pirmame skirtuke apibrėžtas kryžiukas.'
+      alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje apatinėje juostoje dešinėje apibrėžti du kvadratėliai. 2 – padidintame pirmame skirtuke apibrėžtas kryželis.'
     tip: Apačioje tik adreso eilutė? Paspauskite tris taškus, tada **Visi skirtukai**. Neuždarykite šios pamokos skirtuko.
   - title: Grąžinkite jį
     kind: do

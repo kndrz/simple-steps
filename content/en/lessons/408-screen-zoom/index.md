@@ -14,7 +14,7 @@
 id: 408-screen-zoom
 status: published
 unverified: "lines on Samsung and other phones may have other names; the settings screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "572c90e237be", practice: "82b503cce1a0"}
+translatedFrom: {lang: lt, source: "11f5b1aa3ef2", practice: "a108e6f59bb3"}
 order: 677
 group: device
 reviewed: 2026-12-28

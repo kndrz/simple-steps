@@ -66,4 +66,4 @@ steps:
       alt: 'Devyni paveikslėliai po mėlyna juosta, keliuose – šviesoforai. Apačioje kairėje – apskrita rodyklė. 1 – apibrėžti paveikslėliai su šviesoforais. 2 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
     tip: Atsirado naujų paveikslėlių? Taip būna – rinkitės dar kartą. Jei sunku įžiūrėti, paspauskite apskritą rodyklę apačioje – gausite kitų.
 ---
-Puslapyje liepiama spausti klavišus ar ką nors įklijuoti? Padės pamoka [„Puslapyje liepiama spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė“](lesson:167-fake-captcha).
+Kaip atpažinti netikrą patikrinimą, rodo pamoka [„Puslapyje liepiama spausti klavišus, kad įrodytumėte, jog nesate robotas? Tai apgaulė“](lesson:167-fake-captcha).

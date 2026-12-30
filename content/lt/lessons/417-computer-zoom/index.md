@@ -29,9 +29,9 @@ skills: {computer-zoom-off: Išjungti netyčia įsijungusį kompiuterio ekrano d
 platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris nesugedo – įsijungė didinimas, pagalba tiems, kam sunku įžiūrėti smulkų tekstą.
-  - „Windows“ – laikykite nuspaudę „Windows“ klavišą ir paspauskite Esc.
-  - „Mac“ – laikydami nuspaustus Option (⌥) ir Command (⌘), paspauskite 8.
-  - „Chromebook“ – laikydami nuspaustus Ctrl ir paieškos klavišą, paspauskite M.
+  - „Windows“ kompiuteryje laikykite nuspaudę „Windows“ klavišą ir paspauskite Esc.
+  - „Mac“ kompiuteryje, laikydami nuspaustus Option (⌥) ir Cmd (⌘), paspauskite 8.
+  - „Chromebook“ kompiuteryje, laikydami nuspaustus Ctrl ir paieškos klavišą, paspauskite M.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -52,7 +52,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Laikykite nuspaudę Option (1) ir Command (2), tada paspauskite 8 (3). Ekranas grįš į įprastą dydį. Option pažymėtas ženklu ⌥, Command – ženklu ⌘.
+    text: Laikykite nuspaudę Option (1) ir Cmd (2), tada paspauskite 8 (3). Ekranas grįš į įprastą dydį. Option pažymėtas ženklu ⌥, Cmd – ženklu ⌘.
     image:
       src: media/shared/pczoom/mac-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas su ženklu ⌥. 2 – šalia jo apibrėžtas klavišas su ženklu ⌘. 3 – skaičių eilėje apibrėžtas klavišas 8.'
@@ -65,6 +65,6 @@ steps:
     image:
       src: media/shared/pczoom/chromebook-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje apibrėžtas klavišas Ctrl. 2 – kairiajame krašte apibrėžtas klavišas su didinamuoju stiklu. 3 – apibrėžtas klavišas M.'
-    tip: Padidinta tik viršutinė ekrano dalis? Tada spauskite Ctrl, paieškos klavišą ir D.
+    tip: Padidinta tik viršutinė ekrano dalis? Tada, laikydami nuspaustus Ctrl ir paieškos klavišą, paspauskite D.
 ---
 Padidėjo tik svetainė, o užduočių juosta tokia pati? Tai puslapio dydis – [kaip jį grąžinti](lesson:94-zoom-page). Priartėjo telefono ekranas? [Grąžinkite įprastą dydį](lesson:408-screen-zoom).

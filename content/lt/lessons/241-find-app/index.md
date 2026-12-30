@@ -93,7 +93,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Kad kitą kartą rastumėte iš karto, vėl atidarykite programėlių sąrašą. Palaikykite pirštą ant programėlės piktogramos (1) ir vilkite, kol atsiras pradžios ekranas. Padėkite piktogramą laisvoje vietoje (2).
+    text: Kad kitą kartą programėlę rastumėte iš karto, vėl atidarykite programėlių sąrašą. Palaikykite pirštą ant jos piktogramos (1) ir vilkite, kol atsiras pradžios ekranas. Padėkite piktogramą laisvoje vietoje (2).
     image:
       src: media/shared/findapp/find-app-drag-android.svg
       alt: 'Du „Android“ telefonai. 1 – programėlių sąraše apibrėžta laikrodžio piktograma, ant jos pirštas, nuo jos – taškuota rodyklė. 2 – pradžios ekrane laisvoje vietoje apibrėžta laikrodžio piktograma.'
@@ -102,7 +102,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Kad kitą kartą rastumėte iš karto, vėl suraskite programėlę paieškoje. Palaikykite pirštą ant jos piktogramos (1) ir vilkite – paieška užsidarys. Padėkite piktogramą laisvoje pradžios ekrano vietoje (2).
+    text: Kad kitą kartą programėlę rastumėte iš karto, vėl suraskite ją per paiešką. Palaikykite pirštą ant jos piktogramos (1) ir vilkite – paieška užsidarys. Padėkite piktogramą laisvoje pradžios ekrano vietoje (2).
     image:
       src: media/shared/findapp/find-app-drag-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – paieškos ekrano viršuje apibrėžta laikrodžio piktograma, ant jos pirštas, nuo jos – taškuota rodyklė. 2 – pradžios ekrane laisvoje vietoje apibrėžta laikrodžio piktograma.'

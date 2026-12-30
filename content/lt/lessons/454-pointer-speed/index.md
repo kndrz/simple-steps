@@ -28,9 +28,9 @@ uses: [mouse-touchpad]
 skills: {pointer-speed: Pakeisti pelės žymeklio greitį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – „Parametrai“ › „Bluetooth ir įrenginiai“ › „Pelė“. Patempkite pelės greičio slankiklį.
-  - „Mac“ – „System Settings“ › „Mouse“ arba „Trackpad“. Patempkite slankiklį „Tracking speed“.
-  - „Chromebook“ – „Nustatymai“ › „Įrenginys“ › „Pelė“ arba „Jutiklinė dalis“. Patempkite greičio slankiklį.
+  - „Windows“ kompiuteryje atidarykite programą „Parametrai“, spustelėkite „Bluetooth ir įrenginiai“, tada „Pelė“. Patempkite pelės greičio slankiklį.
+  - „Mac“ kompiuteryje atidarykite nustatymus („System Settings“) ir spustelėkite „Mouse“ arba „Trackpad“. Patempkite slankiklį „Tracking speed“.
+  - „Chromebook“ kompiuteryje atidarykite nustatymus, spustelėkite „Įrenginys“, tada „Pelė“ arba „Jutiklinė dalis“. Patempkite greičio slankiklį.
   - Kairėn – lėčiau, dešinėn – greičiau.
 steps:
   - title: Kas kaltas?
@@ -52,7 +52,7 @@ steps:
       src: media/shared/pointerspeed/windows.svg
       alt: 'Parametrų langas. 1 – kairėje apibrėžta antra sąrašo eilutė. 2 – dešinėje apibrėžta eilutė su slankikliu.'
       marked: [Bluetooth ir įrenginiai, Pelės žymiklio greitis]
-    tip: Nešiojamajame kompiuteryje jutiklinio pulto greitį rasite „Bluetooth ir įrenginiai“ › „Jutiklinė dalis“.
+    tip: Nešiojamajame kompiuteryje jutiklinio pulto greitį rasite spustelėję „Bluetooth ir įrenginiai“, tada „Jutiklinė dalis“.
   - title: Pakeiskite greitį
     kind: do
     away: true

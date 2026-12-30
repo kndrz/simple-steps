@@ -22,7 +22,7 @@ check:
     answers:
       - text: The wait gets longer each time.
         right: true
-        why: So type the code slowly.
+        why: Every mistake makes the wait longer, so type the code slowly.
       - text: The phone changes the code itself.
         why: The code stays the same.
       - text: The phone unlocks by itself.

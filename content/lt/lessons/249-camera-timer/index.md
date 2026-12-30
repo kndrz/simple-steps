@@ -52,13 +52,13 @@ steps:
       Atidarykite kamerą. Paspauskite mygtuką su šešiais taškeliais (1), tada laikrodžio ženklą (2) ir pasirinkite 10 s (3).
     image:
       src: media/shared/timer/timer-iphone.svg
-      alt: 'Du „iPhone“ su kamera, ekrane žmonės ant sofos. 1 – viršuje dešinėje apibrėžtas mygtukas su šešiais taškeliais. 2 – atsidariusiame skydelyje apibrėžtas laikrodžio ženklas. 3 – apačioje apibrėžtas skaičius 10.'
+      alt: 'Du „iPhone“ telefonai su kamera, ekrane žmonės ant sofos. 1 – viršuje dešinėje apibrėžtas mygtukas su šešiais taškeliais. 2 – atsidariusiame skydelyje apibrėžtas laikrodžio ženklas. 3 – apačioje apibrėžtas skaičius 10.'
     tip: Šešių taškelių viršuje nėra? Ieškokite jų apačioje dešinėje. Senesniame „iPhone“ pirmiausia paspauskite rodyklę ekrano viršuje.
   - title: Pastatykite telefoną
     kind: do
     away: none
     text: |
-      Pastatykite telefoną ant lentynos ar knygų krūvelės (1). Ekrane turi būti matyti visi. Atremkite telefoną, kad nenuvirstų.
+      Pastatykite telefoną ant lentynos ar knygų krūvelės (1). Ekrane turite matyti visus. Atremkite telefoną, kad nenuvirstų.
     image:
       src: media/shared/timer/timer-place.svg
       alt: 'Ant žemo stalelio – trijų knygų krūvelė, ant jos stovi telefonas, nugarėle į mus. 1 – telefonas ir knygos apibrėžti. Toliau ant sofos sėdi trys žmonės.'
@@ -76,7 +76,7 @@ steps:
     kind: do
     away: true
     text: |
-      Paspauskite mažą paveikslėlį (1). Išskėskite du pirštus ant nuotraukos (2) ir pažiūrėkite veidus. Kas nors užsimerkė? Fotografuokite dar kartą.
+      Paspauskite mažą paveikslėlį (1). Išskėskite du pirštus ant nuotraukos (2) ir apžiūrėkite veidus. Kas nors užsimerkė? Fotografuokite dar kartą.
     image:
       src: media/shared/timer/timer-check.svg
       alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atidarytoje nuotraukoje su keturiais žmonėmis ant sofos du pirštai skečiami į šonus.'
@@ -84,4 +84,4 @@ steps:
 ---
 Nėra kur pastatyti telefono? Paprašykite, kad kas nors jus nufotografuotų, arba nusifotografuokite visi kartu priekine kamera, ištiesę ranką.
 
-Nepavykusias nuotraukas ištrinti padės pamoka [„Ištrinkite nuotrauką ir ją susigrąžinkite“](lesson:54-delete-photo).
+Kaip ištrinti nepavykusias nuotraukas, rodo pamoka [„Ištrinkite nuotrauką ir ją susigrąžinkite“](lesson:54-delete-photo).

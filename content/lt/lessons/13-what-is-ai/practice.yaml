@@ -11,14 +11,14 @@ check:
         why: Dozė turi būti tiksli. Pasitikrinkite vaistinėje ar pas gydytoją.
       - text: „Gimtadienio proga sesei palinkėkite žydinčio sodo.“
         why: Sveikinimą perskaitote ir pataisote patys. Tikrinti nėra ko.
-  - question: DI parašė jūsų banko telefono numerį. Ką darysite?
+  - question: DI parašė jūsų banko telefono numerį. Ką darote?
     answers:
       - text: Numerį pasižiūriu ant savo banko kortelės.
         right: true
         why: DI gali numerį išgalvoti. Išgalvotas atrodo taip pat tikroviškai kaip tikras.
       - text: Skambinu. Numeris atrodo tikras.
         why: Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Numerį pasižiūrėkite ant kortelės.
-      - text: 'Paklausiu DI: „Ar tikrai?“'
+      - text: 'Klausiu DI: „Ar tikrai?“'
         why: DI dažnai tiesiog sutinka. Numerį pasižiūrėkite ant kortelės.
   - question: Klausiate DI, kodėl nepavyko sumokėti kortele. Ko klausime nerašytumėte?
     answers:

@@ -12,9 +12,9 @@ check:
         why: It can. A Google account holds 15 GB free; that's room for several long videos.
   - question: You sent a link, and your friend writes “Need access”. What happened?
     answers:
-      - text: Your friend's phone is broken.
+      - text: My friend's phone is broken.
         why: The file is still closed to others.
-      - text: You didn't pick “Anyone with the link”.
+      - text: I didn't pick “Anyone with the link”.
         right: true
         why: Change the access and the link opens.
       - text: Drive deleted the file after sending; upload it again.

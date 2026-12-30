@@ -21,7 +21,7 @@ status: published
 order: 525
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "95e88138a2d6", practice: "f323a669fcff"}
+translatedFrom: {lang: lt, source: "9a92855afd9d", practice: "9c1247f84c6a"}
 unverified: "Nobody has seen the second-call screens on a real phone: the iPhone words come from Apple's guide, the Android words from Google's help and carriers' guides; the screens are drawn in general"
 title: Another call while you're talking? Keep both
 summary: On a call, and a second call beeps in? You can put the first call on hold, answer the second, and go back.

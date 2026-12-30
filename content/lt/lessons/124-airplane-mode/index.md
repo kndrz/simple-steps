@@ -40,7 +40,7 @@ teaches: [airplane-mode]
 skills: {airplane-mode: Įjungti ir išjungti lėktuvo režimą}
 platforms: [android, iphone]
 short:
-  - '„Android“ telefone perbraukite iš ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo) ir paspauskite **Lėktuvo režimas**.'
+  - '„Android“ telefone perbraukite nuo ekrano viršaus žemyn („Samsung“ – nuo viršutinio dešiniojo kampo) ir paspauskite **Lėktuvo režimas**.'
   - '„iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite mygtuką su lėktuvu. Jei telefonas su apvaliu mygtuku apačioje, braukite aukštyn nuo ekrano apačios.'
   - Kol režimas įjungtas, ekrano viršuje matyti lėktuvas – skambučiai ir mobilusis internetas neveikia.
   - Nusileidę paspauskite tą patį mygtuką dar kartą – ryšys grįš.
@@ -64,7 +64,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Perbraukite iš ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, paspauskite „Toliau“.
+      Perbraukite nuo ekrano viršaus žemyn (1) ir paspauskite **Lėktuvo režimas** (2) – viršuje atsiras lėktuvas (3). Paspauskite mygtuką dar kartą ir perbraukite aukštyn – mygtukai pasislėps. Kai vėl matysite ryšio stulpelius, paspauskite „Toliau“.
 
       „Samsung“ telefone braukite nuo viršutinio dešiniojo kampo.
     image:

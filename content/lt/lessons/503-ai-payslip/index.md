@@ -29,7 +29,7 @@ skills: {ai-payslip: Suprasti algalapį padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Paaiškink paprastai šias algalapio eilutes.“ Po prašymu – eilučių pavadinimai, pavyzdžiui, GPM, VSD, PSD.'
+  - 'Parašykite: „Paaiškink paprastai šias algalapio eilutes.“ Po prašymu surašykite eilučių pavadinimus, pavyzdžiui, GPM, VSD, PSD.'
   - Vardo, asmens kodo ir sąskaitos numerio DI neduokite.
   - Suma atrodo neteisinga? Darbe paklauskite buhalterijos – DI gali klysti.
 open: https://chatgpt.com

@@ -35,7 +35,7 @@ short:
 steps:
   - title: Ką reiškia šis klausimas
     kind: read
-    text: Kai kas nors prisijungia prie jūsų „Google“ paskyros, telefonas parodo užrašą „Bandote prisijungti?“ (1). Po juo matyti, koks įrenginys, kur ir kada.
+    text: Kai kas nors prisijungia prie jūsų „Google“ paskyros, telefonas parodo užrašą „Bandote prisijungti?“ (1). Po juo matyti, iš kokio įrenginio, kur ir kada jungiamasi.
     image:
       src: media/shared/signprompt/prompt.svg
       alt: 'Telefonas su klausimu. 1 – apibrėžta didelė antraštė po keturių spalvų ženklu. Žemiau – kompiuterio, vietos ir laikrodžio ženklai, apačioje du mygtukai.'

@@ -26,7 +26,7 @@ check:
     answers:
       - text: Atjungiu laidą ir palieku džiūti toliau.
         right: true
-        why: Jungtyje ar laide dar yra drėgmės, o kraunama jungtis gali surūdyti.
+        why: Jungtyje ar laide dar yra drėgmės, o taip kraunant jungtis gali surūdyti.
       - text: Išvalau jungtį vatos krapštuku ir kraunu.
         why: Nekiškite nieko – galite pažeisti jungtį. Geriau palaukite.
       - text: Kraunu toliau, juk išorė jau sausa.

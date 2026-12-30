@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 122 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Atsisiuntėte elektros sąskaitą. Kur ją dėsite, kad rastumėte po metų?
+  - question: Atsisiuntėte elektros sąskaitą. Kur ją dedate, kad rastumėte po metų?
     answers:
       - text: Į aplanką „Sąskaitos“.
         right: true
@@ -25,6 +25,6 @@ check:
         right: true
         why: Perkeliant failas iš senos vietos dingsta.
       - text: Abiejose vietose.
-        why: Tempiamas kompiuteryje failas perkeliamas, o ne kopijuojamas.
+        why: Kompiuteryje tempiamas failas perkeliamas, o ne kopijuojamas.
       - text: Ji ištrinta.
         why: Atidarykite aplanką – ji ten.

@@ -1,27 +1,27 @@
 # „Pasitikrinkite“ 290 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Draudimo bendrovei reikia 15 nuotraukų ir dviejų dokumentų. Kaip paprasčiausia juos išsiųsti?
+  - question: Draudimo bendrovei reikia 15 nuotraukų ir dviejų dokumentų. Kaip juos siunčiate?
     image:
       src: media/shared/makezip/one-file.svg
       alt: 'Kairėje – daug nuotraukų ir dokumentų. Rodyklė į geltoną aplanką su užtrauktuku, nuo jo – rodyklė į voką su sąvaržėle.'
     answers:
       - text: Supakuoju viską į vieną ZIP ir pridedu prie laiško.
         right: true
-        why: Vienas priedas vietoj septyniolikos, ir niekas nepasimes.
+        why: Vienas priedas vietoj septyniolikos, ir nė vienas failas nepasimes.
       - text: Siunčiu 17 laiškų, kiekviename po vieną failą.
         why: Gavėjas gali kurį nors praleisti. Vienas ZIP – tvarkingiau.
       - text: Prie vieno laiško pridedu kiekvieną failą atskirai.
         why: Galima, bet ilgai, ir lengva kurį nors praleisti. ZIP greičiau.
-  - question: Kaip „Windows“ kompiuteryje pažymėti kelis failus?
+  - question: Kaip „Windows“ kompiuteryje pažymite kelis failus?
     answers:
       - text: Laikau nuspaustą Ctrl ir spusteliu kiekvieną.
         right: true
         why: Taip pažymėsite tik tuos failus, kurių reikia.
       - text: Dukart spusteliu kiekvieną failą.
-        why: Taip failai atsidarys, o ne pasižymės.
+        why: Taip failus atidarysite, o ne pažymėsite.
       - text: Spusteliu kiekvieną dešiniuoju pelės mygtuku.
-        why: Taip atsiras meniu, bet failai nepasižymės. Laikykite Ctrl.
+        why: Taip atsiras meniu, bet failų nepažymėsite. Laikykite nuspaustą Ctrl.
   - question: Draugas gavo jūsų ZIP failą. Ką jis turi padaryti?
     answers:
       - text: Jį išskleisti.

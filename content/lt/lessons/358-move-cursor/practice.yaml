@@ -6,7 +6,7 @@ check:
       src: media/shared/cursor/miss.svg
       alt: 'Telefone – pokalbis ir klaviatūra, laukelyje parašyti žodžiai. Dešinėje laukelis padidintas: pirštas uždengė kelias raides.'
     answers:
-      - text: Pastumiu brūkšnelį už „o“ ir ją pakeičiu.
+      - text: Pastumiu brūkšnelį už raidės „o“ ir ją pakeičiu.
         right: true
         why: Pataisote vieną raidę, visa kita lieka.
       - text: Ištrinu visą sakinį ir rašau iš naujo.
@@ -19,15 +19,15 @@ check:
         right: true
         why: Ji ištrina raidę prieš brūkšnelį.
       - text: Tarpo klavišą.
-        why: Tarpas pridės tarpą, o klaidinga raidė liks.
+        why: Jis įterps tarpą, o klaidinga raidė liks.
       - text: Rodyklę aukštyn.
         why: Ji – didžiajai raidei. Trina rodyklė su kryželiu.
-  - question: „iPhone“ telefone slenkate pirštu per tarpo klavišą, bet brūkšnelis nejuda. Ką darote?
+  - question: „iPhone“ telefone vedate pirštą per tarpo klavišą, bet brūkšnelis nejuda. Ką darote?
     answers:
-      - text: Palaikau tarpą, kol raidės išnyks.
+      - text: Palaikau pirštą ant tarpo klavišo, kol raidės išnyks.
         right: true
-        why: „iPhone“ pirma reikia palaikyti – tada klaviatūra pasidaro pilka ir brūkšnelį galima stumti.
+        why: „iPhone“ telefone pirštą pirma reikia palaikyti – tada klaviatūra pasidaro pilka ir brūkšnelį galima stumti.
       - text: Kelis kartus spaudžiu tarpą.
         why: Taip tik pridėsite tarpų.
       - text: Paleidžiu telefoną iš naujo.
-        why: Nereikia – užtenka palaikyti tarpo klavišą.
+        why: Nereikia – užtenka palaikyti pirštą ant tarpo klavišo.

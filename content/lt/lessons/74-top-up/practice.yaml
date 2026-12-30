@@ -23,7 +23,7 @@ check:
     answers:
       - text: Spaudžiu reklamą – pigiau geriau.
         why: Reklama gali vesti į netikrą svetainę. Įrašykite operatoriaus adresą patys.
-      - text: Operatoriaus adresą įrašau ranka.
+      - text: Operatoriaus adresą įrašau adreso eilutėje.
         right: true
         why: Taip pateksite į tikrą operatoriaus svetainę.
       - text: Spaudžiu, bet kortelės duomenų neįrašau.

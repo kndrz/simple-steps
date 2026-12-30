@@ -4,7 +4,7 @@ status: published
 order: 371
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "624de8d013dc", practice: "c7c671f3aef2"}
+translatedFrom: {lang: lt, source: "cab7aabc3843", practice: "c7c671f3aef2"}
 title: Open a ZIP file on a computer
 summary: Downloaded a ZIP file? Extract it into a folder, and then you can open, fill in and save the files.
 minutes: 3
