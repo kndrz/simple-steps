@@ -235,7 +235,9 @@ test('a device question between steps knows the steps to do, so the steps to rea
     .map((p) => ({ p, html: readFileSync(`dist/${p}index.html`, 'utf8') }))
     .filter(({ html }) => html.includes('data-device-question'));
   test.skip(!questions.length, 'no lesson of this site asks the device between steps');
-  const without = questions.filter(({ html }) => (html.match(/<div [^>]*data-stones[^>]*>/g) ?? []).some((row) => !row.includes('data-ticks=')));
+  const without = questions.filter(({ html }) =>
+    (html.match(/<div [^>]*data-stones[^>]*>/g) ?? []).some((row) => !row.includes('data-ticks=')),
+  );
   expect(without.map(({ p }) => p)).toEqual([]);
 });
 
