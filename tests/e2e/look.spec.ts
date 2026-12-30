@@ -217,6 +217,8 @@ test("the site's own pages on a laptop: the text left, the other pages beside it
 test('My progress: the lessons not started on one plain sheet of rows, not key-shaped cards', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
+  // One step opened: with nothing begun the page shows the way in instead of the lists (design council).
+  await page.goto('lessons/00-how-to-use/1/');
   await page.goto('progress/');
   // Folded under "Show the lessons not started yet" (live review 2026-12-28, finding 7).
   await page.locator('[data-group="new"] summary').click();
