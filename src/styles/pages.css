@@ -376,7 +376,7 @@
 .start-other {
   margin-top: var(--s-5);
 }
-/* "Which device do you have?": one key per device, one under the other, the long name in words. */
+/* "Which device do you have?": one key per device, the long name in words; one under the other until there is room for two. */
 /* A lesson for computers only, read on a phone (DevicePicker.astro): its note under the devices,
    its links one under the other, each 48px tall to press. */
 .computer-only .computer-only-links {
@@ -405,6 +405,18 @@
 }
 .device-choices li:last-child {
   grid-column: auto;
+}
+/* Room for two (45.6rem, a laptop's step and lesson page): two by two, as "What do you want to do?",
+   an odd last one across both (one shape for every list of answers: design council 2026-12-30,
+   visual 5; five stacked keys pushed a lesson's short version to 1,200px). */
+@container (min-width: 45.6rem) {
+  .device-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 44rem;
+  }
+  .device-choices li:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
 }
 .device-choice {
   min-height: 5rem;

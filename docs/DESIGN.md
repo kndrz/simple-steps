@@ -633,7 +633,9 @@ so Back still leads where they came from, and the question waits out of sight me
 too: a learner who walked the iPhone's own steps is not asked again. Without JavaScript every lesson asks.
 - **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
   (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
-  device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
+  device, each a big card with the device's full name ("iPhone or iPad"): stacked in one column on a
+  phone, two by two where there is room (45.6rem: a laptop), an odd last one across both, as "What do
+  you want to do?" in Start (one shape for every list of answers, design council 2026-12-30).
   Words only, no logos; no amber key, the learner picks. Under the devices, with JavaScript, one
   line: "We'll remember your answer on this device, so the next lessons won't ask again. To change
   it, press "Not your device? Choose another" at the start of a lesson that asks this." Then a fold, "Not sure which one you have?": how to tell the phones
@@ -977,7 +979,7 @@ Without JavaScript the practice is not shown and Next is amber.
 
 **Check yourself** (`/lessons/<id>/check/`, the lesson's last stone: its last step's key opens it):
 two or three questions, each with "Question 1 of 3", most with a picture, and the answers as
-full-width plain keys in a mixed order (the same in every language, so the right one is not
+plain keys no wider than the reading column (on a laptop too) in a mixed order (the same in every language, so the right one is not
 always first). It stands in the player's frame: the top bar (Lessons, "Stuck?", no site menu),
 the lesson's name, its stones with one more for the test, last and "now", the intro "Press an
 answer." and **Back** to the lesson's last step, on the learner's device (live review 2026-12-24:

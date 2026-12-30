@@ -854,6 +854,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  /* No wider than the reading column, as the other lists of answers (design council 2026-12-30,
+     visual 5: 1,160px wide on a laptop). */
+  max-width: var(--measure);
   /* Text twice as big on a 360px phone leaves an open key about 160px for a word beside its icon:
      a longer word (Perskambinu) breaks instead of pushing the page sideways. At normal sizes every
      word fits its line, so nothing changes there (tests/e2e/check.spec.ts). */
