@@ -2,16 +2,17 @@
 /**
  * One level: what it is about and who it is for, then its lessons in suggested order (the same
  * cards and progress as the lists), then the way to the level before and after it and to
- * "Where do I start?". Nothing is locked: every lesson opens whatever the learner did before.
+ * "Where to start?" (the start flow, as on home). Nothing is locked: every lesson opens whatever
+ * the learner did before.
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
-import Signpost from '@lucide/astro/icons/signpost';
+import Compass from '@lucide/astro/icons/compass';
 import Base from '../../../layouts/Base.astro';
 import LessonFold from '../../../components/LessonFold.astro';
 import { cardIcons } from '../../../lib/icons';
-import { groupsFor, type LessonLevel, whereFor } from '../../../lib/content';
+import { groupsFor, type LessonLevel } from '../../../lib/content';
 import { lessonDataHref } from '../../../lib/lesson-data';
 import { makeT } from '../../../lib/i18n';
 import { levelPaths } from '../../../lib/paths';
@@ -32,7 +33,6 @@ const trackOf = (id: string) => {
   const g = tracks.groups.find((x) => x.id === id);
   return g && { title: g.title, icon: g.icon, lang: tracks.lang };
 };
-const where = (await whereFor(lang)).questions.length > 0;
 const otherLang = (l: string) => (l !== lang ? l : undefined);
 /** "Level: <title>" (and the other labels), with the title marked when it is in another language. */
 const around = (key: string) => t(key, { level: '\u0000' }).split('\u0000');
@@ -76,16 +76,12 @@ const [nextBefore, nextAfter] = around('levels.after');
         </li>
       )
     }
-    {
-      where && (
-        <li>
-          <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
-            <Signpost class="icon" />
-            {t('where.title')}
-          </a>
-        </li>
-      )
-    }
+    <li>
+      <a class="icon-link" href={localeHref(lang, 'start')} data-start-link>
+        <Compass class="icon" />
+        {t('start.title')}
+      </a>
+    </li>
   </ul>
 </Base>
 <script>

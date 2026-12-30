@@ -7,12 +7,11 @@
  */
 import BookOpen from '@lucide/astro/icons/book-open';
 import House from '@lucide/astro/icons/house';
-import Signpost from '@lucide/astro/icons/signpost';
+import Compass from '@lucide/astro/icons/compass';
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { loadConfig } from '../lib/config';
-import { whereFor } from '../lib/content';
 import { localeFiles, makeT } from '../lib/i18n';
 import { localeHref } from '../lib/urls';
 
@@ -28,7 +27,6 @@ const alternates = config.locales.map((l) => ({ lang: l, name: langName(l), path
 const others = config.locales.filter((l) => l !== lang);
 const siteName = (l: string) => config.siteName[l] ?? config.siteName[config.defaultLocale];
 // Besides home, the two ways into the lessons (as on home): nobody has to start over from the top.
-const hasWhere = Object.fromEntries(await Promise.all(config.locales.map(async (l) => [l, (await whereFor(l)).questions.length > 0])));
 ---
 <Base lang={lang} title={t('notFound.title')} outsideLocales noindex>
   <div
@@ -43,7 +41,7 @@ const hasWhere = Object.fromEntries(await Promise.all(config.locales.map(async (
     <p><a class="button" href={localeHref(lang)}><House class="icon" />{t('notFound.home')}</a></p>
     <ul class="link-list not-found-ways">
       <li><a class="icon-link" href={localeHref(lang, 'lessons')}><BookOpen class="icon" />{t('home.allLessons')}</a></li>
-      {hasWhere[lang] && <li><a class="icon-link" href={localeHref(lang, 'where')}><Signpost class="icon" />{t('where.title')}</a></li>}
+      <li><a class="icon-link" href={localeHref(lang, 'start')}><Compass class="icon" />{t('start.title')}</a></li>
     </ul>
   </div>
   {
@@ -73,14 +71,12 @@ const hasWhere = Object.fromEntries(await Promise.all(config.locales.map(async (
                   {tl('home.allLessons')}
                 </a>
               </li>
-              {hasWhere[l] && (
-                <li>
-                  <a class="icon-link" href={localeHref(l, 'where')}>
-                    <Signpost class="icon" />
-                    {tl('where.title')}
-                  </a>
-                </li>
-              )}
+              <li>
+                <a class="icon-link" href={localeHref(l, 'start')}>
+                  <Compass class="icon" />
+                  {tl('start.title')}
+                </a>
+              </li>
             </ul>
           </div>
           <Footer lang={l} alternates={alternates} />

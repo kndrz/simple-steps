@@ -3,7 +3,7 @@
 # Keep the ids the same in every language; translate the words.
 #   canAlready  who the level is for: what a learner can do before it
 #   ladder      an everyday word for someone at this level (shown on the levels page)
-#   questions   the yes/no questions of "Where do I start?". "Yes" to all of them: this level fits.
+#   questions   the yes/no questions of "Which level fits me?". "Yes" to all of them: this level fits.
 #               "No" to one: the level before it. The first level has none.
 levels:
   - id: start

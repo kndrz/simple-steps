@@ -1,14 +1,14 @@
 ---
 /**
- * The row on top of the lists of lessons: by level, by topic, "Where do I start?" and "Practise"
+ * The row on top of the lists of lessons: by level, by topic, "Where to start?" (the start flow,
+ * /start/, the same as home's: one name, one flow) and "Practise"
  * (src/pages/[...lang]/practice.astro). Plain links; the list on screen is marked like the menu
  * marks its page ("you are here").
  */
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import LayoutGrid from '@lucide/astro/icons/layout-grid';
 import Pointer from '@lucide/astro/icons/pointer';
-import Signpost from '@lucide/astro/icons/signpost';
-import { whereFor } from '../lib/content';
+import Compass from '@lucide/astro/icons/compass';
 import { makeT } from '../lib/i18n';
 import { practiceLevelsFor } from '../lib/practice-page';
 import { localeHref } from '../lib/urls';
@@ -19,7 +19,6 @@ interface Props {
 }
 const { lang, current } = Astro.props;
 const t = makeT(lang);
-const where = (await whereFor(lang)).questions.length > 0;
 // The Practise page, when this site has one (src/lib/paths.ts › practicePaths).
 const practise = (await practiceLevelsFor(lang)).length > 0;
 ---
@@ -35,16 +34,12 @@ const practise = (await practiceLevelsFor(lang)).length > 0;
         <LayoutGrid class="icon" />{t('lessons.byTopic')}
       </a>
     </li>
-    {
-      where && (
-        <li>
-          <a href={localeHref(lang, 'where')} data-where-link>
-            <Signpost class="icon" />
-            {t('where.title')}
-          </a>
-        </li>
-      )
-    }
+    <li>
+      <a href={localeHref(lang, 'start')} data-start-link>
+        <Compass class="icon" />
+        {t('start.title')}
+      </a>
+    </li>
     {
       practise && (
         <li>

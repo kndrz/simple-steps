@@ -221,7 +221,7 @@ Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rot
 `hourglass` (steps still being written), `info` (home: how this site works), `users` (home: a
 shared device), `shapes` ("Explain it simply": a few plain shapes, like
 its drawings), `chart-no-axes-column-increasing` (a level: bars that grow), `layout-grid` (the
-list by topic), `signpost` ("Where do I start?"), `search` ("Find a lesson" on the lessons list), `monitor-smartphone` (the devices a lesson is
+list by topic), `compass` ("Where to start?", the start flow), `signpost` ("Which level fits me?"), `search` ("Find a lesson" on the lessons list), `monitor-smartphone` (the devices a lesson is
 for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
 (work), `shield-check` (safety), `pointer` ("Try it": a hand that presses), `list-checks` ("Check
 yourself"). Inside a "Try it" look-alike screen, apps and settings rows get plain pictures from a
@@ -770,7 +770,7 @@ at 360px. **A browser that saves nothing** (storage switched off, or full): My p
 a lesson and the page a card opens say so in one plain line (`progress.notKept`, `restore.notKept`),
 nothing there says "saved", and the lessons work all the same. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
-as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
+as on home ("See all lessons", "Where to start?", the start flow), so nobody has to start over from the top.
 
 **Footer** (every page; under the player a key's height and more below Back / Next, so a finger
 that slips off Next never lands on the language): a band of its own in `--sunken` under a thin line, so the
@@ -831,16 +831,24 @@ already finished; home's giant key ("Continue" or "Start the next lesson") and "
 name the same lesson.
 
 **Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
-one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Practise" (`pointer`, the
-Practise page below). Under it "Find a lesson" (`search`): a box, with one line of example
-under its label, that keeps only the cards whose title, summary or short version hold the words
+one, marked as current) · "By topic" · "Where to start?" (`compass`, the start flow `/start/`, the
+same as home's: one name, one flow) · "Practise" (`pointer`, the Practise page below, shown once a
+lesson is finished: before that there is nothing to practise). Under it "Find a lesson" (`search`): a box, with one line of example
+under its label, that shows only the cards whose title, summary or short version hold the words
 typed, accents and word endings aside (`src/lib/search.ts`; a word on many cards, "how", weighs
-little; a word under 5 letters must start a word, so "art" never finds "start"), hides a level left
-empty and the jump keys, and says "Lessons found: n" or that nothing was found (one status line,
-always in the page, read out). Nothing found: also a link to the lessons by topic. The words never leave the
-page; without JavaScript the box is not shown and the list is whole. Small keys jump to a
-level. Each level is a heading that links to its page, with one line on who it is for, then its
-cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
+little; a word under 5 letters must start a word, so "art" never finds "start"; everyday words find
+the lesson's own word, `lessons.searchSame`; nothing found as typed, a word of six letters or more may
+have one letter wrong), in one list of their own under the box, best first (a word in the title
+counts twice), the levels and the jump keys out of the way, and says "Lessons found: n" or that
+nothing was found (one status line, always in the page, read out). Enter (a phone keyboard's Search
+key) closes the keyboard and brings that line to the top of the screen. Nothing found: also a link
+to the lessons by topic. The words never leave the page: they stay in the address after `#q=` (never
+sent to the server), so Back from a lesson finds the search again; without JavaScript the box is not
+shown and the list is whole. Small keys jump to a level. Each level is a heading that links to its
+page, with one line on who it is for, then its first six cards; the rest under "Show all (n)", a
+plain fold as on home (`src/components/LessonFold.astro`; 499 lessons were over 250 phone screens),
+opened by an address at one of its cards (`#lesson-…`), and under a fold "Back to the top". The same
+fold on the list by topic and a level's page. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
 it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked), and
@@ -857,8 +865,8 @@ named in `content/<lang>/groups.yaml` ("Your device", "Get to know AI", "Stay sa
 heading with its picture, small keys to jump to one, and the same cards; here each card says its
 level ("Level: Start") instead of its topic.
 
-**Lessons by level** (`/levels/`): the ladder. One sentence (nothing is locked), a link to "Where
-do I start?", then one card per level in order: its name (the whole card opens the level), the
+**Lessons by level** (`/levels/`): the ladder. One sentence (nothing is locked), a link to "Which
+level fits me?" (the yes/no walk below, the only link to it), then one card per level in order: its name (the whole card opens the level), the
 step it stands for in bold ("Complete beginner"), who it is for, what one can
 already do, and how many lessons it has. Under the ladder **"AI has its own ladder"**: the stages
 of using AI (understand, ask, check, create, delegate) as a list with a thin line down its side,
@@ -866,10 +874,11 @@ each with one line and links to its lessons. A level or a stage without lessons 
 
 **One level** (`/levels/<id>/`): a small link back to "Lessons by level", "Level: Everyday" as the
 title, who it is for, what one can already do, its lessons as the same cards, in the suggested
-order. Then plain links with arrows to the level before and the next level, and "Where do I
-start?".
+order. Then plain links with arrows to the level before and the next level, and "Where to start?" (the
+start flow).
 
-**"Where do I start?"** (`/where/`, then `/where/2/` …): one yes/no question per page, from the
+**"Which level fits me?"** (`/where/`, then `/where/2/` …; it was "Where do I start?", the start
+flow's name, so it got a name of its own, design council 2026-12-30): one yes/no question per page, from the
 level questions in `levels.yaml`, in level order. Above the question the name of the walk and
 "Question 2 of 6"; the first page adds one line (a few questions, nothing is saved or sent). On a
 phone that line comes after the answers and the question is a little smaller, so every question's

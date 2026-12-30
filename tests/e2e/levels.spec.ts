@@ -35,10 +35,9 @@ test('lessons list: level by level, the guide first, each level leads to its own
   await expect(page).toHaveURL(new RegExp(`${root}lessons/topics/$`));
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('lessons.byTopicTitle'));
   await expect(views.getByRole('link', { name: t('lessons.byTopic') })).toHaveAttribute('aria-current', 'page');
-  if (questions) {
-    await views.getByRole('link', { name: t('where.title') }).click();
-    await expect(page).toHaveURL(new RegExp(`${root}where/$`));
-  }
+  // "Where to start?" is the start flow, the same as home's (one name, one flow).
+  await views.getByRole('link', { name: t('start.title') }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
 });
 
 /**
