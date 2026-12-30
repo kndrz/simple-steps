@@ -28,7 +28,10 @@ export function initCheckFit() {
   // Top to bottom: a block that moves takes the ones under it along.
   const player = nav.closest<HTMLElement>('.player');
   const blocks = [...document.querySelectorAll<HTMLElement>('.check-question, .check-question > .step-figure, .check-answers > li')];
-  const first = document.querySelector<HTMLElement>('.check-answers > li');
+  // The first answer's key, not its item: opened, its verdict makes the item taller, and measured by
+  // the item the first answer pressed shrank the whole page under the finger (design council: player 5).
+  const firstItem = document.querySelector<HTMLElement>('.check-answers > li');
+  const first = firstItem?.querySelector<HTMLElement>(':scope > details > summary') ?? firstItem;
   const stuck = () => getComputedStyle(nav).position === 'sticky' && Number.parseFloat(getComputedStyle(nav).bottom) === 0;
 
   /**
