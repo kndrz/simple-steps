@@ -142,7 +142,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur parašyta „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
+      Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur parašyta „nenurodyta“ (2), to paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
       DI tik sudėlioja pasiūlymus greta. Kurį rinktis, sprendžiate jūs.
     image:
@@ -153,7 +153,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur parašyta „nenurodyta“ (2), paklauskite pardavėjo ir paprašykite atsakyti raštu.
+      Kiekvieną skaičių (1) suraskite savo pasiūlymuose. Kur parašyta „nenurodyta“ (2), to paklauskite pardavėjo ir paprašykite atsakyti raštu.
 
       DI tik sudėlioja pasiūlymus greta. Kurį rinktis, sprendžiate jūs.
     image:

@@ -30,6 +30,7 @@ short:
   - Paspauskite **Prisijungimas naudojant „Google“** ir svetainę, kurios nebenaudojate.
   - Paspauskite **Žr. išsamią informaciją**, tada **Nebenaudoti prisijungimo naudojant „Google“ funkcijos** ir **Patvirtinti**.
   - Jūsų duomenys toje svetainėje neištrinami – tai daroma pačioje svetainėje.
+open: {url: https://myaccount.google.com/connections, label: myaccount.google.com, name: Google}
 steps:
   - title: Kas lieka susieta
     kind: read

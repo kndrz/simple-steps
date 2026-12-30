@@ -30,6 +30,7 @@ short:
   - Paspauskite **Sukurti prieigos raktą**.
   - Patvirtinkite telefono užraktu – piršto atspaudu, veidu ar PIN kodu.
   - Kitą kartą „Google“ paprašys ne slaptažodžio, o atrakinti telefoną.
+open: {url: https://myaccount.google.com/signinoptions/passkeys, label: myaccount.google.com, name: Google}
 steps:
   - title: Kuo prieigos raktas geresnis
     kind: read

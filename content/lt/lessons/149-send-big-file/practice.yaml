@@ -14,7 +14,7 @@ check:
     answers:
       - text: Draugo telefonas sugedo.
         why: Kitiems failas dar neprieinamas.
-      - text: Nepasirinkau „Visi nuorodą turintys asmenys“.
+      - text: Nepasirinkau prieigos „Visi nuorodą turintys asmenys“.
         right: true
         why: Pakeiskite prieigą – nuoroda atsidarys.
       - text: Diskas ištrynė failą po siuntimo, reikia įkelti iš naujo.

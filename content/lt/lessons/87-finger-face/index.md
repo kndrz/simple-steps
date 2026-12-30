@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Du telefonai. 1 – ekrano apačioje apibrėžtas pilkas piršto atspaudo ženklas. 2 – kitame ekrane apibrėžtas tas pats ženklas, aplink jį – pilnas žalias ratas.'
-    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Piršto atspaudas telefone gali vadintis „kontrolinis kodas“ – tai tas pats. Kodo dar nėra? Telefonas pirma paprašys jį sukurti. Atspaudas jau pridėtas? Pereikite prie kito žingsnio.
+    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Piršto atspaudas telefone gali vadintis „kontrolinis kodas“ – tai tas pats. PIN kodo dar nėra? Telefonas pirma paprašys jį sukurti. Atspaudas jau pridėtas? Pereikite prie kito žingsnio.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [android]

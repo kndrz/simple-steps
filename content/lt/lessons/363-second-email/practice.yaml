@@ -19,7 +19,7 @@ check:
         why: Taip perjungsite adresą bet kada.
       - text: Ištrinu pirmą adresą.
         why: Abu adresai gali būti kartu – tik perjunkite.
-  - question: Antras adresas – ne „Gmail“, o kito pašto. Ką darote pridėdami?
+  - question: Antras adresas – ne „Gmail“, o kito pašto. Ką darote jį pridėdami?
     answers:
       - text: Nieko – kitų paštų pridėti negalima.
         why: Galima – rinkitės savo paštą sąraše arba „Kita“.

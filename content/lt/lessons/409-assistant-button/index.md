@@ -47,7 +47,7 @@ steps:
     text: Atidarykite programėlę „Nustatymai“ › „Sistema“ › **Gestai** (1) › „Paspauskite ir palaikykite maitinimo mygtuką“. Vietoj eilutės „Skaitmeninis pagelbiklis“ pasirinkite kitą – išjungimo meniu (2).
     image:
       src: media/shared/assistant/android.svg
-      alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame ekrane, po telefono su pažymėtu šoniniu mygtuku piešiniu, dvi pasirinkimo eilutės: pažymėta pirmoji, apibrėžta antroji.'
+      alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su rankos ženklu. 2 – kitame ekrane, po telefono piešiniu su pažymėtu šoniniu mygtuku, dvi pasirinkimo eilutės: pažymėta pirmoji, apibrėžta antroji.'
       marked: [Gestai]
     tip: Nerandate? Nustatymų paieškoje įrašykite „šoninis mygtukas“ arba „maitinimas“.
   - title: Atjunkite nuo mygtuko

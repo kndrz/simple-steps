@@ -14,7 +14,7 @@ status: published
 order: 592
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "e1d9d52b15df", practice: "52ec586e2012"}
+translatedFrom: {lang: lt, source: "01670cbd6528", practice: "52ec586e2012"}
 title: 'One calendar for the whole family: share a Google Calendar'
 summary: Doctor's appointments and school events live in one person's head? Share a calendar, and the whole family sees them.
 minutes: 3
@@ -29,6 +29,7 @@ short:
   - On the left, point at your calendar, click the three dots, then **Settings and sharing**.
   - Click **Add people and groups**, type the email address and choose whether the person can change events.
   - Click **Send**. The person gets an email with a link.
+open: {url: https://calendar.google.com/, label: calendar.google.com, name: Google}
 steps:
   - title: Why a shared calendar
     kind: read

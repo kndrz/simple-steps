@@ -30,6 +30,7 @@ short:
   - Pasirinkite kalbas, spustelėkite **Naršyti failus** ir pasirinkite failą.
   - Spustelėkite **Versti**, tada **Atsisiųsti vertimą**.
   - Vertime gali būti klaidų. Svarbų dokumentą parodykite žmogui, kuris moka tą kalbą.
+open: {url: https://translate.google.com, label: translate.google.com, name: Google}
 steps:
   - title: Kodėl visą failą
     kind: read

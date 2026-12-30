@@ -8,7 +8,7 @@ check:
     answers:
       - text: „Sukurti šio puslapio QR kodą“.
         right: true
-        why: Telefonu nuskaitysite kodą, ir receptas atsidarys jame.
+        why: Telefonu nuskaitysite kodą, ir receptas atsidarys telefone.
       - text: „Spausdinti“.
         why: Popierius tiks, bet telefone recepto neturėsite.
       - text: Nieko – perrašysiu adresą telefone.

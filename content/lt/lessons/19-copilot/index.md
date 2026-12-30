@@ -67,7 +67,7 @@ explain:
   image: media/shared/explain/counter-fourth.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Ketvirtasis, po rombu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Copilot“ – vienas iš keturių langelių. Šis priklauso „Microsoft“.
+    - „Copilot“ – vienas iš keturių langelių. Šis priklauso bendrovei „Microsoft“.
     - Čia paprastai pirma paklausia, kas esate. Tinka „Google“ arba „Microsoft“ paskyra.
     - Darbe – darbdavio langelis. Ko ten klausiate, gali peržiūrėti įmonė.
 steps:

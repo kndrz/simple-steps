@@ -98,7 +98,7 @@ steps:
       src: media/shared/emergency/android-show-locked.svg
       alt: 'Telefone kontaktų puslapis. 1 – viršuje apibrėžtas jungiklis.'
       marked: [Rodyti užrakintame ekrane]
-    tip: Programėlėje „Saugumas“ paspauskite „Kritinės padėties informacijos prieiga“, tada įjunkite „Rodyti, kai užrakinta“.
+    tip: Programėlėje „Saugumas“ paspauskite „Kritinės padėties informacijos prieiga“, tada įjunkite jungiklį „Rodyti, kai užrakinta“.
   - title: Rodykite numerį užrakintame ekrane
     kind: do
     only: [iphone]

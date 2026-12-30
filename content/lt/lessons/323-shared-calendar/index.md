@@ -29,6 +29,7 @@ short:
   - Kairėje užveskite pelės žymeklį ant savo kalendoriaus, spustelėkite tris taškus, tada **Nustatymai ir bendrinimas**.
   - Spustelėkite **Pridėti žmonių ir grupių**, įrašykite el. pašto adresą ir pasirinkite, ar žmogus galės keisti įvykius.
   - Spustelėkite **Siųsti**. Žmogus gaus laišką su nuoroda.
+open: {url: https://calendar.google.com/, label: calendar.google.com, name: Google}
 steps:
   - title: Kodėl bendras kalendorius
     kind: read

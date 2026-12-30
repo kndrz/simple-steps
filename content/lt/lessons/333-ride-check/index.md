@@ -16,7 +16,7 @@ order: 602
 group: life
 reviewed: 2026-12-27
 title: Užsisakėte automobilį programėlėje? Pirma patikrinkite numerį
-summary: Prie stoties laukia keli automobiliai, o vienas vairuotojas siūlosi pats? Programėlė rodo, kuris jūsų – sėskite tik į tą.
+summary: Prie stoties laukia keli automobiliai, o vienas vairuotojas siūlosi pats? Programėlė rodo, kuris jūsų, – sėskite tik į tą.
 minutes: 2
 recipe: stay-safe
 level: everyday

@@ -39,7 +39,7 @@ steps:
       - text: '`https://bank.example.vartai.example/`'
         why: Ne – baigiasi „vartai.example“.
         good: false
-  - title: Telefone – palaikykite pirštą
+  - title: Telefone palaikykite pirštą
     kind: do
     away: true
     only: [android]
@@ -48,7 +48,7 @@ steps:
       src: media/shared/safety/link-phone.svg
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio lango viršuje apibrėžta eilutė su gaublio ženklu.'
     tip: Žinučių programėlė lango nerodo? Nuorodos nespauskite – jei abejojate, ištrinkite žinutę.
-  - title: Telefone – palaikykite pirštą
+  - title: Telefone palaikykite pirštą
     kind: do
     away: true
     only: [iphone]
@@ -58,7 +58,7 @@ steps:
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio puslapio vaizdo viršuje dešinėje apibrėžtas mėlynas žodis.'
       marked: [Slėpti peržiūrą]
     tip: Kai atsiranda puslapio vaizdas, svetainė jau kraunama, todėl peržiūrą slėpkite iškart. Paspauskite šalia, ir langas užsidarys.
-  - title: Kompiuteryje – užveskite pelės žymeklį
+  - title: Kompiuteryje užveskite pelės žymeklį
     kind: do
     away: true
     only: [windows, mac, chromebook]

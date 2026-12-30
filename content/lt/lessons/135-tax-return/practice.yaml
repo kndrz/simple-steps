@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 135 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: deklaruoti galima tik savo vardu.
 check:
-  - question: Gavote SMS „iš mokesčių inspekcijos“ – jums priklauso permoka, paspauskite nuorodą. Ką darote?
+  - question: SMS žinutėje „iš mokesčių inspekcijos“ rašoma, kad jums priklauso permoka, ir prašoma paspausti nuorodą. Ką darote?
     image:
       src: media/shared/tax/tax-fake.svg
       alt: 'Žinutė su suma 145,00 ir mėlynu mygtuku nuorodai.'

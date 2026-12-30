@@ -29,6 +29,7 @@ short:
   - Viršuje dešinėje spustelėkite **Bendrinti** ir įrašykite žmogaus el. pašto adresą.
   - Pasirinkite, ar jis galės redaguoti, ar tik komentuoti, ir išsiųskite kvietimą.
   - Visi rašys tame pačiame dokumente, o pakeitimai išsisaugos patys.
+open: {url: https://docs.google.com/document/, label: docs.google.com, name: Google}
 steps:
   - title: Kodėl vienas dokumentas
     kind: read

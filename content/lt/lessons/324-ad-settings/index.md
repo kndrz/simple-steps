@@ -29,6 +29,7 @@ short:
   - Viršuje išjunkite jungiklį **Suasmeninti skelbimai**.
   - Patvirtinkite – paspauskite **Išjungti**.
   - Reklamų liks, bet jos nebebus parenkamos pagal tai, ko ieškojote ir ką žiūrėjote.
+open: {url: https://myadcenter.google.com/, label: myadcenter.google.com, name: Google}
 steps:
   - title: Kodėl reklamos seka iš paskos
     kind: read
@@ -43,7 +44,7 @@ steps:
   - title: Atidarykite skelbimų nustatymus
     kind: do
     open: {url: https://myadcenter.google.com/, label: myadcenter.google.com, name: Google}
-    text: Atsidarys puslapis „Mano skelbimų centras“. Prašoma prisijungti? Prisijunkite prie „Google“ paskyros.
+    text: Atsidarys „Google“ puslapis „Mano skelbimų centras“. Prašoma prisijungti? Prisijunkite.
     there: Ten viršuje išjunkite jungiklį **Suasmeninti skelbimai** (1).
     image:
       src: media/shared/adcenter/page.svg

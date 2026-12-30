@@ -13,7 +13,7 @@ status: published
 order: 583
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "3cf277b6bae3", practice: "e78414eb9312"}
+translatedFrom: {lang: lt, source: "de149c209494", practice: "e78414eb9312"}
 unverified: "“Share” comes from Google's help; nobody has seen the sharing window's words on a real screen"
 title: 'Write together: share a Google Doc'
 summary: Sending a plan, a list or a quote back and forth by email and losing track of versions? Share one document, and everyone writes in the same one.
@@ -29,6 +29,7 @@ short:
   - At the top right, click **Share** and type the person's email address.
   - Choose whether they can edit or only comment, and send the invitation.
   - Everyone writes in the same document, and the changes save by themselves.
+open: {url: https://docs.google.com/document/, label: docs.google.com, name: Google}
 steps:
   - title: Why one document
     kind: read

@@ -67,7 +67,7 @@ steps:
     tip: Pasakykite ir draugui – jis įspės kitus savo draugus.
   - title: Jau patvirtinote?
     kind: read
-    text: „Draugas“ prašo pinigų, kodo iš SMS ar paspausti nuorodą? Nieko nesiųskite ir nespauskite. Pašalinkite tą paskyrą iš draugų ir praneškite apie ją.
+    text: „Draugas“ prašo pinigų, kodo iš SMS ar ragina paspausti nuorodą? Nieko nesiųskite ir nespauskite. Pašalinkite tą paskyrą iš draugų ir praneškite apie ją.
     image:
       src: media/shared/fakeprofile/remove.svg
       alt: 'Pokalbis su netikra paskyra. Žinutės su monetomis ir kodo langeliais perbrauktos raudonu kryžiumi.'

@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 223 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują atvejį. Užrašai ir DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Draugas pokalbyje su „ChatGPT“ nori parašyti: „Esu Tomas Pavyzdys, gimiau gegužės 3 d. Nuo pirmadienio skauda petį. Geriu vaistus nuo alergijos.“ Ką jam patartumėte ištrinti?'
+  - question: 'Draugas pokalbyje su „ChatGPT“ nori parašyti: „Esu Tomas Pavyzdys, gimiau gegužės 3 dieną. Nuo pirmadienio skauda petį. Geriu vaistus nuo alergijos.“ Ką jam patartumėte ištrinti?'
     answers:
       - text: Kad geria vaistus nuo alergijos.
         why: Gydytojui svarbu žinoti visus vaistus, todėl raštelyje jie reikalingi.

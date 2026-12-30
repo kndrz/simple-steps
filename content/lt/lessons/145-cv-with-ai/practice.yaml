@@ -9,7 +9,7 @@ check:
         why: Gyvenimo aprašyme – tik tiesa. Darbdavys gali paklausti vokiškai jau per darbo pokalbį.
       - text: Palieku – skamba gerai.
         why: Per darbo pokalbį paaiškės, kad tai netiesa. Ištrinkite eilutę.
-      - text: Pradedu viską iš naujo kitame DI.
+      - text: Pradedu viską iš naujo kitoje DI programėlėje.
         why: Nereikia. Užtenka ištrinti vieną eilutę.
   - question: 'Po gyvenimo aprašymu DI siūlo: „Parašykite savo vardą, telefoną ir adresą – įrašysiu juos.“ Ką darote?'
     answers:

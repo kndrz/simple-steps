@@ -19,7 +19,7 @@ check:
         why: Ji matys tik kainą ir nuotrauką, ne visą skelbimą su telefono numeriu.
       - text: Skelbimo adresą, perrašytą į žinutę.
         why: Adresas ilgas, nesunku suklysti. Paspaudę „Bendrinti“, nusiųsite jį be klaidų.
-      - text: Nuorodą per „Bendrinti“.
+      - text: Nuorodą mygtuku „Bendrinti“.
         right: true
         why: Ji atidarys visą skelbimą.
   - question: 'Draugas per „Messenger“ netikėtai atsiuntė: „Žiūrėk, čia tu!“ – ir nuorodą. Ką darote?'

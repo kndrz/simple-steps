@@ -34,7 +34,7 @@
 #   your language does. Write Paste and Copy in bold as your phone and this website show them.
 id: 219-ai-complaint
 status: published
-translatedFrom: {lang: lt, source: "603a3190a8f5", practice: "d5b18a7531f8"}
+translatedFrom: {lang: lt, source: "444c95fcbbb8", practice: "d5b18a7531f8"}
 order: 489
 group: life
 reviewed: 2026-12-26

@@ -39,7 +39,7 @@ steps:
     kind: read
     text: Kurjeris atsiuntė pristatymo laiką, o jūs pranešimą perbraukėte jo neperskaitę. Kur jo ieškoti?
     compare:
-      - text: „Android“ pranešimų istorijoje
+      - text: „Android“ telefono pranešimų istorijoje
         why: Taip, jei istorija įjungta. Ji saugo paskutinės paros pranešimus.
         good: true
       - text: Programėlėje, iš kurios jis atėjo

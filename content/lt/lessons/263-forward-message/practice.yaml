@@ -10,7 +10,7 @@ check:
         why: Ekrano kopijoje matyti ir pokalbis, o pati nuotrauka prastesnė. Persiųsti greičiau.
       - text: Išsaugau nuotrauką ir siunčiu ją iš galerijos.
         why: Taip irgi pavyks, bet užtruksite ilgiau. Persiųsti galima iš karto.
-  - question: 'Šeimos grupėje – žinutė su dviem rodyklėmis: „Mieste užnuodytas vanduo, perduokite visiems!“ Ką darote?'
+  - question: 'Šeimos grupėje gavote žinutę su dviem rodyklėmis: „Mieste užnuodytas vanduo, perduokite visiems!“ Ką darote?'
     image:
       src: media/shared/forward/rumor.svg
       alt: 'Telefone – grupės pokalbis. Virš ilgos žinutės – dvi rodyklės, žinutės pradžioje – raudonas įspėjimo trikampis ir raudonos eilutės.'

@@ -40,7 +40,7 @@ short:
 steps:
   - title: Grupė, į kurią nesiprašėte
     kind: read
-    text: Jus pridėjo į grupę, apie kurią nieko nežinote. Nariai giriasi pelnu, o administratorius ragina parašyti „patarėjai“. Taip dažnai prasideda investavimo ir darbo apgaulės.
+    text: Jus pridėjo į grupę, apie kurią nieko nežinote. Nariai giriasi pelnu, o administratorius ragina kreiptis į „patarėją“. Taip dažnai prasideda investavimo ir darbo apgaulės.
     example:
       got:
         from: VIP investuotojų klubas

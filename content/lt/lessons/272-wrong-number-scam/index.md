@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/wrongnumber/wrong-chat.svg
       alt: 'Telefone pokalbis su nežinomu numeriu. 1 – viršuje apibrėžtas numeris vietoje vardo. 2 – apibrėžta antroji jo žinutė su besišypsančiu veiduku. 3 – apibrėžta maža šviesi nuotrauka šalia numerio.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: Tikrai suklydęs žmogus teisingą numerį susiras pats. Jums atsakyti nereikia.
     compare:

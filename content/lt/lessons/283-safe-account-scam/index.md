@@ -43,7 +43,7 @@ steps:
       call:
         - them: Laba diena, banko saugumo skyrius. Kažkas bando išimti pinigus iš jūsų sąskaitos. Kad jų neprarastumėte, perkelkite pinigus į saugią sąskaitą – numerį tuoj padiktuosiu.
         - me: Ačiū. Padėsiu ragelį ir paskambinsiu bankui kortelėje nurodytu numeriu.
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Po kelių minučių skambina „policija“: banke esą dirba vagys, todėl pinigus reikia perkelti skubiai.

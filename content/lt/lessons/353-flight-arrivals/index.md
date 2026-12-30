@@ -21,7 +21,7 @@ teaches: [flight-status]
 skills: {flight-status: Patikrinti atvykstančio skrydžio laiką}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Paklauskite skrydžio numerio – jis yra bilieto patvirtinime, pavyzdžiui, AB 1234.
+  - Paklauskite skrydžio numerio, pavyzdžiui, AB 1234. Jis yra bilieto patvirtinime.
   - Paieškoje parašykite oro uosto pavadinimą ir atidarykite paties oro uosto svetainę.
   - Atvykstančių skrydžių sąraše raskite tą numerį – šalia matysite laiką ir ar lėktuvas vėluoja.
   - Prieš išvažiuodami patikrinkite dar kartą.

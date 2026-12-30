@@ -57,7 +57,7 @@ explain:
   image: media/shared/explain/counter-third.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Trečiasis, po trikampiu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Claude“ – vienas iš keturių langelių. Šis priklauso „Anthropic“.
+    - „Claude“ – vienas iš keturių langelių. Šis priklauso bendrovei „Anthropic“.
     - Čia aptarnaujami tik užsiregistravusieji – su el. pašto adresu ir mobiliuoju telefonu.
     - Langelis jūsų pokalbius deda į aplanką, kad vėliau galėtumėte tęsti.
 steps:

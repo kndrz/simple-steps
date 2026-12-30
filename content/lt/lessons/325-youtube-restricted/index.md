@@ -28,6 +28,7 @@ short:
   - Viršuje dešinėje spustelėkite savo nuotrauką, o meniu apačioje – **Ribotas režimas**.
   - Įjunkite jungiklį **Aktyvinti Ribotą režimą**.
   - Režimas veikia tik toje naršyklėje, kurioje jį įjungėte.
+open: {url: https://www.youtube.com/, label: youtube.com, name: YouTube}
 steps:
   - title: Ką daro ribotas režimas
     kind: read

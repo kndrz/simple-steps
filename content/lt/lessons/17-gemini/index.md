@@ -55,7 +55,7 @@ explain:
   image: media/shared/explain/counter-second.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Antrasis, po kvadratu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Gemini“ – vienas iš keturių langelių. Šis priklauso „Google“.
+    - „Gemini“ – vienas iš keturių langelių. Šis priklauso bendrovei „Google“.
     - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, čia jau esate klientas.
     - Dalį pokalbių skaito darbuotojai. Nesakykite to, ko neturėtų girdėti nepažįstamasis.
 steps:

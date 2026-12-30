@@ -20,7 +20,7 @@
 id: 276-group-stranger
 status: published
 unverified: "The steps come from the WhatsApp blog and articles in English; nobody has checked the in-app words on a real phone"
-translatedFrom: {lang: lt, source: "12d4e6a4f648", practice: "a8dce6ba23be"}
+translatedFrom: {lang: lt, source: "794bcb076682", practice: "a8dce6ba23be"}
 order: 545
 group: safe
 reviewed: 2026-12-27

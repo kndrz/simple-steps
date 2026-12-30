@@ -146,4 +146,4 @@ steps:
       alt: 'Naršyklės langas su puslapiu, trys žodžiai tekste paryškinti, viršuje dešinėje – paieškos laukelis su 1/3. 1 – apibrėžta rodyklė žemyn. 2 – apibrėžtas kryželis.'
     tip: Rodo 0/0? Tokio žodžio puslapyje nėra – patikrinkite raides arba parašykite tik žodžio pradžią. Klavišas Enter irgi nuves prie kito radinio. „Mac“ kompiuterio naršyklėje „Safari“ rodyklės rodo į kairę ir dešinę, o paiešką uždaro mygtukas „Done“.
 ---
-Ieškote kelių žodžių? Parašykite retesnį – pavyzdžiui, stotelės pavadinimą, ne žodį „autobusas“.
+Ieškote kelių žodžių? Parašykite rečiausią – pavyzdžiui, stotelės pavadinimą, ne žodį „autobusas“.

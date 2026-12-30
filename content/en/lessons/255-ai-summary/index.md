@@ -16,7 +16,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 524
 group: ai
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "62b4127ea72d", practice: "84a48245f688"}
+translatedFrom: {lang: lt, source: "62b4127ea72d", practice: "a3e1bdf34d8d"}
 title: A long text? AI will tell you what matters
 summary: A long letter or notice? AI will cut it down to a few lines, and you check the dates and amounts yourself.
 minutes: 5

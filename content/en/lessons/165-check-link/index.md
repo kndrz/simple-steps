@@ -9,7 +9,7 @@
 # The example addresses are made up. Pictures: drawings without words (media/shared/safety/link-*.svg).
 id: 165-check-link
 status: published
-translatedFrom: {lang: lt, source: "4635669932d3", practice: "a824566db652"}
+translatedFrom: {lang: lt, source: "9380b4bd6f39", practice: "a824566db652"}
 order: 405
 group: safe
 reviewed: 2026-12-26

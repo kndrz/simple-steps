@@ -19,7 +19,7 @@ order: 607
 group: device
 reviewed: 2026-12-28
 title: Nukirpkite vaizdo įrašo pradžią ir pabaigą
-summary: Vaizdo įrašas per ilgas siųsti? Palikite tik tai, kas svarbu – nukirpti užtruks pusę minutės.
+summary: Vaizdo įrašas per ilgas siųsti? Palikite tik tai, kas svarbu, – nukirpti užtruks pusę minutės.
 minutes: 3
 recipe: how-to
 level: everyday

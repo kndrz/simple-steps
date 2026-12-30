@@ -8,7 +8,7 @@ check:
     answers:
       - text: Atidarau nuotrauką ir leidžiu telefonui perskaityti kodą.
         right: true
-        why: „Android“ telefone padės „Lens“, „iPhone“ – pirštas, palaikytas ant kodo.
+        why: „Android“ telefone padės „Lens“, „iPhone“ telefone – pirštas, palaikytas ant kodo.
       - text: Nukreipiu kamerą į savo ekraną.
         why: Kamera to paties telefono ekrano nemato.
       - text: Perrašau kodą ranka į paieškos laukelį.

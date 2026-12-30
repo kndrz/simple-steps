@@ -92,7 +92,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Spauskite rodyklę atgal, kol pamatysite savo nuotraukas. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
+    text: Spauskite rodyklę atgal, kol pamatysite savo nuotraukas. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta arba kiek liko? Kopija veikia.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Dvi padidintos „Google“ nuotraukų ekranų dalys. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsidariusiame lange apibrėžta eilutė su debesėliu ir varnele.'
@@ -102,7 +102,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Atidarykite programėlę **Nuotraukos**, paspauskite **Kolekcijos** (1), tada apskritimą su savo nuotrauka ar raidėmis viršuje dešinėje (2). Po vardu parašyta, kad baigta, ar kiek dar liko? Abiem atvejais pavyko: kopija veikia.'
+    text: 'Atidarykite programėlę **Nuotraukos**, paspauskite **Kolekcijos** (1), tada apskritimą su savo nuotrauka ar raidėmis viršuje dešinėje (2). Po vardu parašyta, kad baigta arba kiek liko? Abiem atvejais pavyko: kopija veikia.'
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Dvi padidintos „iPhone“ nuotraukų ekranų dalys. 1 – apačioje apibrėžtas antrasis skirtukas. 2 – kitame ekrane apibrėžta jūsų nuotrauka viršuje dešinėje.'
@@ -115,6 +115,6 @@ Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą iš
 
 Naujame telefone prisijunkite prie tos pačios „Google“ ar „Apple“ paskyros: nuotraukos atsiras pačios.
 
-Nemokama vieta paskyroje ribota, o „Google“ paskyroje ją užima ir laiškai. Kai vieta baigiasi, kopijos nebedaromos, o laiškai gali nebeateiti. Už daugiau vietos reikia mokėti.
+Nemokama vieta paskyroje ribota, o „Google“ paskyroje ją užima ir laiškai. Kai vieta baigiasi, kopijos nebedaromos, o laiškai gali nebeateiti. Už papildomą vietą reikia mokėti.
 
 Paskyros el. pašto adresą ir slaptažodį užsirašykite į sąsiuvinį namie. Be jų naujame telefone nuotraukų galite nebeatgauti.

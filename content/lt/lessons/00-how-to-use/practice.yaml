@@ -125,7 +125,7 @@ try:
           right: Vėl Vikipedija. Taip pereisite iš vieno skirtuko į bet kurį kitą.
           again: Vikipedijos skirtukas – su gaubliu.
           hint: Tai antrasis skirtukas viršuje.
-    done: { text: 'Tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite paspaudę pamokos skirtuką.', show: lesson }
+    done: { text: 'Dabar – tikroje naršyklėje: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite paspaudę pamokos skirtuką.', show: lesson }
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:

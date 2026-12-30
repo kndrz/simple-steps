@@ -42,7 +42,7 @@ steps:
       - text: Atidaryti naują skirtuką
         why: Tinka. Orai atsidarys greta, o pamoka liks savo skirtuke.
         good: true
-      - text: Išjungti naršyklę ir atidaryti iš naujo
+      - text: Uždaryti naršyklę ir atidaryti iš naujo
         why: Pamoka užsidarys, o orų taip ir nerasite.
         good: false
   - title: Atidarykite naują skirtuką ir grįžkite

@@ -24,7 +24,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite to žmogaus laišką.
   - Šalia atsakymo rodyklės paspauskite tris taškus.
-  - Pasirinkite **Blokuoti** su siuntėjo vardu.
+  - Pasirinkite eilutę **Blokuoti** su siuntėjo vardu.
   - Būsimi jo laiškai keliaus į aplanką „Šlamštas“.
 steps:
   - title: Kai prenumeratos atsisakyti negalima

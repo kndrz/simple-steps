@@ -122,6 +122,14 @@ finds the same mistake twice.
 | Paklauskite darbuotojų slaptažodžio | Slaptažodžio paklauskite darbuotojų | two genitives side by side read as "the staff's password" |
 | Šiuos dalykus darykite patys: 1. Įrašykite… (a list of rules) | …darote patys: 1. Įrašote… | an imperative in a list of rules reads as "do it now" |
 | 2025 m. kovo 1 d. (our own words, a prompt) | 2025 metų kovo 1 dienos | spell out; a quoted sample letter or invoice may keep the short forms real ones use |
+| priklauso „Google“ | priklauso bendrovei „Google“ | a quoted company name cannot show the dative either |
+| parašyta, kad baigta, ar kiek liko? | parašyta, kad baigta arba kiek liko? | in a question, *ar* after a comma reads as a second question |
+| DI patarimai – ne taisyklės, o DI gali suklysti | DI patarimai – ne taisyklės: DI gali suklysti | after *ne X*, an *o* promises "but Y" |
+| išjungti naršyklę / programą | uždaryti naršyklę / programą | a program is closed; *išjungti* is for a device or a switch |
+| tai, kas svarbu – nukirpti… | tai, kas svarbu, – nukirpti… | a subordinate clause before a dash still closes with its comma |
+| Ką darote? (a compare step; answers: Pervesti, Padėti ragelį) | Ką daryti? | a compare step's title is its question: the same rule as for practice |
+| prašo pinigų, kodo ar paspausti nuorodą | prašo pinigų, kodo ar ragina paspausti nuorodą | nouns and an infinitive cannot share one verb as one list |
+| po telefono su pažymėtu mygtuku piešiniu | po telefono piešiniu su pažymėtu mygtuku | keep a noun next to its genitive |
 
 Commas: before *kad, kuris, kai, nes, o, bet, jei*; around a participle clause that has its own
 subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between two clauses joined by

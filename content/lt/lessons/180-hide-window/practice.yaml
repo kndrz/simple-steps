@@ -26,7 +26,7 @@ check:
     answers:
       - text: Laikau nuspaustą Alt ir paspaudžiu Tab.
         right: true
-        why: Taip pereisite į kitą langą. „Mac“ kompiuteryje spauskite Cmd ir Tab.
+        why: Taip pereisite į kitą langą. „Mac“ kompiuteryje vietoj Alt laikykite nuspaustą Cmd.
       - text: Uždarau vieną ir atidarau kitą.
         why: Lėta, ir neišsaugotas tekstas gali dingti.
       - text: Paleidžiu kompiuterį iš naujo.

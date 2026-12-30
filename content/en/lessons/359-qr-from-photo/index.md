@@ -12,7 +12,7 @@
 id: 359-qr-from-photo
 status: published
 unverified: "the Lens sign in Google Photos and the iPhone menu not seen on a real phone"
-translatedFrom: {lang: lt, source: "6ea2ec1f4156", practice: "4e18936ee17e"}
+translatedFrom: {lang: lt, source: "6ea2ec1f4156", practice: "bfe56bc19cc5"}
 order: 628
 group: device
 reviewed: 2026-12-28

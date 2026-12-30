@@ -62,7 +62,7 @@ steps:
     text: Atidarykite programėlę „Telefonas“ ir skaičių klaviatūrą. Surinkite *#06# (1) – IMEI pasirodys iš karto (2).
     image:
       src: media/shared/imei/imei-dial.svg
-      alt: 'Telefonas su skaičių klaviatūra. 1 – viršuje apibrėžta surinkta *#06#. 2 – šalia padidintame lange apibrėžtas 15 skaitmenų numeris.'
+      alt: 'Telefonas su skaičių klaviatūra. 1 – viršuje apibrėžtas surinktas kodas *#06#. 2 – šalia padidintame lange apibrėžtas 15 skaitmenų numeris.'
     tip: Klaviatūrą atidaro ženklas iš devynių taškelių. Kodas neveikia? „Android“ telefono nustatymuose paspauskite „Apie telefoną“, o „iPhone“ – „Bendrieji“ ir viršutinę eilutę. Du numeriai? Išsaugokite abu.
   - title: Išsaugokite numerį
     kind: do

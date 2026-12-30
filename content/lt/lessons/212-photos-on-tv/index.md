@@ -60,7 +60,7 @@ steps:
         why: Greičiausiai tiks. Nustatymuose ieškokite „Google Cast“ („Android“) arba „AirPlay“ („iPhone“). Tikrai žinosite, kai telefonas ras televizorių.
         good: true
       - text: Paprastas televizorius su „Chromecast“ arba „Apple TV“ priedėliu
-        why: Tiks. „Chromecast“ priima nuotraukas iš „Android“, „Apple TV“ – iš „iPhone“ telefono.
+        why: Tiks. „Chromecast“ priima nuotraukas iš „Android“ telefono, „Apple TV“ – iš „iPhone“ telefono.
         good: true
       - text: Paprastas televizorius be interneto ir be priedėlio
         why: Be laido nepavyks. Reikia priedėlio arba HDMI adapterio su laidu. Adapteris tinka ne kiekvienam telefonui, todėl parduotuvėje pasakykite telefono modelį.

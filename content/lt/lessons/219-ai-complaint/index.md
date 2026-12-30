@@ -75,7 +75,7 @@ steps:
     example:
       app: DI programėlė
       turns:
-        - me: 'Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.'
+        - me: 'Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 dieną pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.'
         - ai: |
             Laba diena!
 
@@ -93,7 +93,7 @@ steps:
       „ChatGPT“ parašys skundą. Palyginkite jį su faktais: ar nieko nepridėjo?
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada paspauskite rodyklę.
     prompt: |
-      Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
+      Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 dieną pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -107,7 +107,7 @@ steps:
       „ChatGPT“ parašys skundą. Palyginkite jį su faktais: ar nieko nepridėjo?
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada rodyklę.
     prompt: |
-      Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 d. pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
+      Parašyk trumpą, mandagų skundą parduotuvei. Nieko neišgalvok. Faktai: lapkričio 3 dieną pirkau virdulį, užsakymo Nr. 4821. Po dviejų savaičių jis nebeįsijungia. Noriu naujo virdulio arba pinigų atgal.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.

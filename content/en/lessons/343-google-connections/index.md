@@ -14,7 +14,7 @@ status: published
 order: 612
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "17c3d29b41ee", practice: "75e86a195256"}
+translatedFrom: {lang: lt, source: "e74bfa7ece2e", practice: "75e86a195256"}
 title: Signed in with Google to a site you no longer use? Disconnect it
 summary: Games, shops and apps you once signed in to with Google are still linked to your account. Look through the list and disconnect the ones you don't need.
 minutes: 3
@@ -28,6 +28,7 @@ short:
   - Press **Sign in with Google** and a site you no longer use.
   - Press **See details**, then **Stop using Sign in with Google** and **Confirm**.
   - Your data on that site isn't deleted; you do that on the site itself.
+open: {url: https://myaccount.google.com/connections, label: myaccount.google.com, name: Google}
 steps:
   - title: What stays linked
     kind: read

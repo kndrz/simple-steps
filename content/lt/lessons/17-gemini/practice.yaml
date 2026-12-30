@@ -13,7 +13,7 @@ check:
         right: true
         why: „Gmail“, „Android“ ir „Gemini“ – visi bendrovės „Google“. Užtenka vienos paskyros.
       - text: Taip, kiekvienai programėlei reikia naujos.
-        why: „Gemini“ priklauso „Google“, todėl tinka jūsų „Gmail“ paskyra.
+        why: „Gemini“ priklauso bendrovei „Google“, todėl tinka jūsų „Gmail“ paskyra.
       - text: Taip, ir dar mokamos.
         why: Mokėti nereikia. Tinka jūsų nemokama „Google“ paskyra.
   - question: Viena DI programėlė pataria česnaką sodinti spalį, kita – kovą. Ką darote?

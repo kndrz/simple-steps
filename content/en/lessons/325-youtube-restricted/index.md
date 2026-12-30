@@ -14,7 +14,7 @@ status: published
 order: 594
 group: services
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "5f4eeaaa79c9", practice: "a5ffb56af76b"}
+translatedFrom: {lang: lt, source: "32525932668d", practice: "a5ffb56af76b"}
 title: A child watching YouTube? Turn on Restricted Mode
 summary: From cartoons to videos meant for adults is only a few clicks. Restricted Mode hides most of them.
 minutes: 2
@@ -28,6 +28,7 @@ short:
   - At the top right, click your photo, and at the bottom of the menu, **Restricted Mode**.
   - Turn on the **Activate Restricted Mode** switch.
   - It works only in the browser where you turned it on.
+open: {url: https://www.youtube.com/, label: youtube.com, name: YouTube}
 steps:
   - title: What Restricted Mode does
     kind: read
