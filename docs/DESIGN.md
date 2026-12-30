@@ -736,7 +736,11 @@ takes the text's size, so the name keeps one line, and the tabs stand two and on
 **My progress** (`/progress/`): right under the title, the
 key "Continue from step n" and under it the lesson's name, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
-one plain link (below, after "Check yourself"). Then the lessons in three lists: started (the
+one plain link (below, after "Check yourself"). No score: "Lessons finished: 2", never "2 of 499" (a
+number nobody reaches reads as a shortfall, as decision 010 said of a weekly goal), and no line at
+all before the first; the card prints only the lessons begun, no count of the rest. Nothing begun
+yet: one line and a plain "Start here" key to the start flow instead of the lists (design council
+2026-12-30). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
 (`progressGroups` in `src/lib/progress/state.ts`). A started or finished lesson is a card like a
 key with its state, and the whole card is its link; the lessons not started yet stand on one plain

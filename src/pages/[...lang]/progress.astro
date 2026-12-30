@@ -3,6 +3,9 @@
  * "My progress": what is done, print the card, save with email, download or delete my data.
  * On top, "Continue where you stopped" (the lesson changed last, as on home). Then the lessons in
  * three lists: under way, finished, not started (short rows, the list says it); src/lib/progress/state.ts.
+ * No score: "Lessons finished: 2", never "2 of 499" (a number nobody reaches; design council
+ * 2026-12-30), and nothing at all before the first. Nothing begun yet: one line and "Start here"
+ * (the start flow) instead of the lists.
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
  * "Tasks done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
@@ -10,6 +13,7 @@
  * "Updated" beside it, and one line under the summary says how many there are.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Compass from '@lucide/astro/icons/compass';
 import Download from '@lucide/astro/icons/download';
 import Mail from '@lucide/astro/icons/mail';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
@@ -67,7 +71,14 @@ const lists = [
   <p class="note" data-needs-js>{t('progress.needsJs')}</p>
 
   <div data-progress-page hidden>
-    <p class="progress-summary" data-summary></p>
+    <!-- Nothing begun yet: no lists, no count; the way in instead (tests/e2e/progress.spec.ts). -->
+    <div class="progress-empty" data-progress-empty hidden>
+      <p class="measure">{t('progress.empty')}</p>
+      <p>
+        <a class="button button-secondary" href={localeHref(lang, 'start')} data-progress-start><Compass class="icon" />{t('home.start')}</a>
+      </p>
+    </div>
+    <p class="progress-summary" data-summary hidden></p>
     <!-- Finished lessons that we changed since: how many, and that they stay finished. -->
     <p class="measure" data-updated-count hidden></p>
     {
@@ -78,7 +89,7 @@ const lists = [
           {group !== 'new' && <ul class="progress-list" />}
           {group === 'new' && (
           <details class="progress-more">
-            <summary data-text={t('progress.showNew', { n: '{n}' })}>{t('progress.showNew', { n: lessons.length })}</summary>
+            <summary>{t('progress.showNew')}</summary>
             <ul class="progress-list progress-list-short">
               {
                 lessons.map((l) => (
@@ -243,9 +254,11 @@ const lists = [
       count.hidden = !line;
       count.textContent = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
     }
-    // Steps done, the questions left: said under the count, so a lesson all but finished is not a plain 0.
-    const summary = fmt(s.progress.summary, { done, total: items.length });
-    $('[data-summary]').textContent = questions ? `${summary} ${fmt(s.progress.checkCount, { n: questions })}` : summary;
+    // How many finished, never "of all" (no score); none yet, no line. Steps done, the questions left:
+    // said after it, so a lesson all but finished is not a plain 0.
+    const said = [done ? fmt(s.progress.summary, { done }) : '', questions ? fmt(s.progress.checkCount, { n: questions }) : ''].filter(Boolean);
+    $('[data-summary]').textContent = said.join(' ');
+    $('[data-summary]').hidden = said.length === 0;
     const since = $('[data-updated-count]');
     since.hidden = updated === 0;
     since.textContent = updated ? fmt(s.progress.updatedCount, { n: updated }) : '';
@@ -253,14 +266,14 @@ const lists = [
       const section = $(`[data-group="${group}"]`, page);
       $('ul', section).append(...list.map((r) => r.el));
       section.hidden = list.length === 0;
-      // "Show the list (n)": how many are left not started.
-      const more = section.querySelector<HTMLElement>('summary[data-text]');
-      if (more) more.textContent = fmt(more.dataset.text ?? '', { n: list.length });
     }
     offerContinue(rows, progress.lessons);
     // Nothing begun yet: nothing to print; "I have a card" stays (a new device). Nothing finished yet:
     // nothing to practise again (walk 2026-12-26: "Practise what you learned" with nothing learned).
     const begunAny = rows.some((r) => r.state !== 'new');
+    // Nothing begun: one line and the way in, not a fold of every lesson (design council 2026-12-30).
+    $('[data-progress-empty]', page).hidden = begunAny;
+    if (!begunAny) $('[data-group="new"]', page).hidden = true;
     const practice = page.querySelector<HTMLElement>('[data-practice-link]');
     if (practice) practice.closest('p')!.hidden = !rows.some((r) => r.state === 'finished');
     $('[data-print-link]', page).hidden = !begunAny;

@@ -20,7 +20,6 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   const toDo = stepsToDo();
   test.skip(toDo.length < 3, 'the guide lesson has fewer than three steps to do');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
-  const lessons = async () => page.locator('[data-lesson-id]').count();
   // Two ticked with the main key at the bottom, "Continue".
   for (const path of toDo.slice(0, 2)) {
     await page.goto(path);
@@ -37,7 +36,9 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   await expect(row).toHaveAttribute('data-state', 'end');
   await expect(row.locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
   await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 2, total: toDo.length }));
-  await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: await lessons() }));
+  // None finished: no count at all (no "0 of 499" score), and the lists stay (a lesson is begun).
+  await expect(page.locator('[data-summary]')).toBeHidden();
+  await expect(page.locator('[data-progress-empty]')).toBeHidden();
 
   // The rest ticked: finished.
   for (const path of toDo.slice(2)) {
@@ -48,7 +49,7 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   await expect(row).toHaveAttribute('data-state', 'done');
   await expect(row.locator('[data-state-text]')).toHaveText(t('progress.done'));
   await expect(row.locator('[data-count-text]')).toBeHidden();
-  await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 1, total: await lessons() }));
+  await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 1 }));
 });
 
 /**
@@ -448,7 +449,6 @@ test('two tabs: an end page and a step left open bring nothing back after Delete
 
   const other = await context.newPage();
   await other.goto('progress/');
-  const lessons = await other.locator('[data-lesson-id]').count();
   let reloaded = await watch();
   await other.getByRole('button', { name: t('progress.deleteDevice') }).click();
   await other.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
@@ -464,7 +464,10 @@ test('two tabs: an end page and a step left open bring nothing back after Delete
   await expect(other).toHaveURL(new RegExp(`${root}$`));
   await reloaded();
   await other.goto('progress/');
-  await expect(other.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: lessons }));
+  // Nothing begun: no count, no list of every lesson, one line and the way in (the start flow).
+  await expect(other.locator('[data-summary]')).toBeHidden();
+  await expect(other.locator('[data-group="new"]')).toBeHidden();
+  await expect(other.getByRole('link', { name: t('home.start') })).toHaveAttribute('href', /\/start\/$/);
   expect(await deviceProgress(other)).toEqual({});
   const data = await downloadMyData(other);
   expect(data.device.learner.label).toBe('Ona');
@@ -519,16 +522,14 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await page.goto(`${lesson}2/`);
   await page.goto(`${lesson}done/`);
   await page.goto(`progress/`);
-  const lessons = await page.locator('[data-lesson-id]').count();
   await page.getByRole('link', { name: t('progress.print') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('card.title'));
   await expect(page.locator('[data-qr] svg[role="img"]')).toHaveAttribute('aria-label', t('card.qrLabel'));
-  // Only the lessons started or finished, and one line for the rest (one sheet with any number of lessons).
+  // Only the lessons started or finished (one sheet with any number of lessons), no count of the rest.
   await expect(page.locator('[data-card-lessons] li')).toHaveCount(1);
   // Its end reached with no task ticked: "Reached the end" on the card too, not finished (src/lib/progress/state.ts).
   await expect(page.locator('[data-card-lessons] li[data-state="end"]')).toHaveCount(1);
   await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(0);
-  await expect(page.locator('[data-not-started]')).toHaveText(t('card.notStarted', { n: lessons - 1 }));
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
   const link = await page.locator('[data-card]').getAttribute('data-restore');

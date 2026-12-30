@@ -63,7 +63,6 @@ const words = config.features.progressSync;
       <section class="card-lessons">
         <h3>{t('card.lessons')}</h3>
         <ul data-card-lessons></ul>
-        <p data-not-started hidden></p>
         <p data-empty hidden>{t('card.empty')} <a href={localeHref(lang, 'lessons')}>{t('home.allLessons')}</a></p>
       </section>
       <section class="card-qr" data-card-qr>
@@ -162,10 +161,10 @@ const words = config.features.progressSync;
    */
   function draw() {
     const progress = progressStore().get();
-    // Only the lessons begun, then one line for the rest: one sheet however many lessons the site
-    // has. A lesson with steps per device counts the learner's device's steps; "Finished" means
+    // Only the lessons begun: one sheet however many lessons the site has, and no count of the rest
+    // (no score, design council 2026-12-30). A lesson with steps per device counts the learner's device's steps; "Finished" means
     // every task done, as everywhere (src/lib/progress/state.ts).
-    const { rows, notStarted } = cardRows(data.lessons, progress);
+    const { rows } = cardRows(data.lessons, progress);
     // The square code holds the progress, ticks included; past what a code holds, it says how many
     // lessons are left out (their progress stays on this device).
     const complete = new Set(rows.filter((r) => r.done).map((r) => r.id));
@@ -203,9 +202,6 @@ const words = config.features.progressSync;
     $('[data-card-qr]').hidden = !any;
     $('[data-print-row]').hidden = !any;
     $('[data-send-row]').hidden = !any || !canSend;
-    const rest = $('[data-not-started]');
-    rest.textContent = fmt(s.card.notStarted, { n: notStarted });
-    rest.hidden = !any || notStarted === 0;
 
     $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
     const left = $('[data-left-out]');
