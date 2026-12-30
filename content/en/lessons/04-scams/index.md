@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "c04f3d3ff2d7", practice: "211f9d8a73e8"}
+translatedFrom: {lang: lt, source: "c04f3d3ff2d7", practice: "2ca3941aad0b"}
 countryChecked: [short 5, step 4 tip]
 order: 33
 group: safe
