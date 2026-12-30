@@ -363,7 +363,9 @@ test('a lesson for some devices only says which, on its cover and its card', asy
   await expect(page.locator(`[data-lesson-id="${id}"] .meta`)).toContainText(before!);
 });
 
-test('find a lesson: the search box shows the cards that match, best first, says how many, and points to the topics when none do', async ({ page }) => {
+test('find a lesson: the search box shows the cards that match, best first, says how many, and points to the topics when none do', async ({
+  page,
+}) => {
   await page.goto(`lessons/`);
   const box = page.getByRole('searchbox', { name: t('lessons.search') });
   const cards = page.locator('[data-lesson-list] [data-lesson-id]');
@@ -375,11 +377,7 @@ test('find a lesson: the search box shows the cards that match, best first, says
   const id = await last.getAttribute('data-lesson-id');
   // textContent, not innerText: a card far down is not drawn yet (content-visibility), and innerText of
   // an undrawn card is empty.
-  const title = ((await last.locator('h3').textContent()) ?? '')
-    .trim()
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase();
+  const title = ((await last.locator('h3').textContent()) ?? '').trim().normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   await box.fill(title);
   await expect(page.locator(`#lesson-${id}`)).toBeVisible();
   await expect(page.locator('[data-search-results] [data-lesson-id]').first()).toHaveAttribute('data-lesson-id', id!);
@@ -467,7 +465,10 @@ test('lessons list: a card reached with Tab shows its ring, also a card drawn on
 
 test('lessons list: each group shows its first six cards, the rest under "Show all (n)", then a way back to the top', async ({ page }) => {
   await page.goto('lessons/');
-  const group = page.locator('.lesson-group').filter({ has: page.locator('[data-list-more]') }).first();
+  const group = page
+    .locator('.lesson-group')
+    .filter({ has: page.locator('[data-list-more]') })
+    .first();
   const cards = group.locator('.lesson-card');
   const total = await cards.count();
   await expect(cards.locator('visible=true')).toHaveCount(6);

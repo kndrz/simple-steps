@@ -90,7 +90,9 @@ const NEAR_FROM = 6;
  */
 function scores(cards: readonly string[], query: string, same: readonly string[][], titles: readonly string[], near: boolean) {
   const all = cards.map((_, i) => i);
-  const typedRaw = fold(query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const typedRaw = fold(query)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
   const typed = searchWords(query);
   const inGroup = (w: string) => same.find((group) => group.some((g) => sameWord(g, w)));
   // A word of a group counts as any word of it; "dirbtinis intelektas" is then one word, not two.

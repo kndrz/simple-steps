@@ -58,7 +58,9 @@ for (const code of locales) {
   });
 }
 
-test('linked from the lists of lessons and from My progress once a lesson is finished, as a plain link and a plain key', async ({ page }) => {
+test('linked from the lists of lessons and from My progress once a lesson is finished, as a plain link and a plain key', async ({
+  page,
+}) => {
   // Nothing finished: nothing to practise, so no link on the lists or on My progress (a lesson only
   // begun has nothing to practise again yet; walk 2026-12-26, design council 2026-12-30).
   // (one browser for every language: the lesson finished in the first one counts in the others)

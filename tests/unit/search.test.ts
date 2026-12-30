@@ -52,7 +52,11 @@ describe('lesson search (src/lib/search.ts)', () => {
 
   it('ranks the best match first, a word in the title counting twice (design council 2026-12-30)', () => {
     const titles = ['How far to trust AI', 'Stuck on a screen?', 'Safe passwords'];
-    const bodies = ['How far to trust AI: never give it a password', 'Stuck? Your password may be wrong', 'Safe passwords: long and your own'];
+    const bodies = [
+      'How far to trust AI: never give it a password',
+      'Stuck? Your password may be wrong',
+      'Safe passwords: long and your own',
+    ];
     const cards = bodies.map(haystack);
     expect(matching(cards, 'password')).toEqual([0, 1, 2]);
     expect(ranked(cards, 'password', [], titles.map(haystack))).toEqual([2, 0, 1]);
