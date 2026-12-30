@@ -1074,6 +1074,20 @@ html[data-js] main .help:not(:target) {
     border-radius: 0;
   }
 }
+/* A taller phone (700px and up) has the room the squeeze was made without: the top keys get a gap
+   over "Step 3 of 8", and "More below" a little air above and under it (visual review 4: about 3px
+   to the letters, the amber stone touching "Stuck?", the line 2px under its edge). */
+@media (max-width: 61.99em) and (min-height: 43.76em) {
+  .player-bar {
+    padding-bottom: var(--s-2);
+  }
+  .player-nav[data-more-below] {
+    padding-top: var(--s-1);
+  }
+  .player-nav[data-more-below]::before {
+    margin-bottom: calc(var(--s-1) - var(--s-3));
+  }
+}
 /* A short phone (iPhone SE: 667px, the first SE: 568px): the parts above the picture closer still,
    smaller stones; the picture may go down to 140px (src/scripts/fit.ts). The stones say where the
    learner is ("2" on the stone of now, one stone per step), so "Step 2 of 8" is there for screen
