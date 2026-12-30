@@ -268,6 +268,8 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       }
     };
     paint();
+    // What comes next shows now, in its place (pages.css: it waits for this).
+    main.querySelector('.done')?.setAttribute('data-painted', '');
     initDetour();
     // A tick in another tab, or the page shown again from the browser's memory.
     onProgressChange(paint);
