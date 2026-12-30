@@ -54,17 +54,23 @@ describe('the lessons the start flow suggests', () => {
     expect(ids(startPath(walk, levels, { device: 'computer', level: 'start', topic: '23-type' }))).not.toContain('24-photo');
   });
 
-  it('further on: no first lesson, nothing below the level, then other groups so the list is full', () => {
+  it('further on: no first lesson, the topic\'s own lesson first even below the level, then nothing below the level', () => {
+    // "Confident with the phone, AI still new" (first-visit review 1): the first AI lesson is never skipped.
     expect(ids(startPath(walk, levels, { device: 'computer', level: 'confident', topic: '05-ai-first' }))).toEqual([
-      '13-trust-ai',
-      '16-chatgpt',
-      '14-agents',
-    ]);
-    expect(ids(startPath(walk, levels, { device: 'phone', level: 'advanced', topic: '05-ai-first' }))).toEqual([
-      '14-agents',
       '05-ai-first',
       '13-trust-ai',
+      '16-chatgpt',
     ]);
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'advanced', topic: '05-ai-first' }))).toEqual([
+      '05-ai-first',
+      '14-agents',
+      '13-trust-ai',
+    ]);
+    expect(ids(startPath(walk, levels, { device: 'phone', level: 'everyday', topic: '04-scams' }))[1]).toBe('04-scams');
+  });
+
+  it("the topic's lesson for other devices only is still left out", () => {
+    expect(ids(startPath(walk, levels, { device: 'computer', level: 'confident', topic: '24-photo' }))).not.toContain('24-photo');
   });
 
   it('not sure yet: the walking order from the level', () => {

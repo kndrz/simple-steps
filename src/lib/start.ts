@@ -62,7 +62,8 @@ export const PATH_LENGTH = 3;
  * start.choices task: its group; ANY_TOPIC for none):
  * - a learner on one of the first two levels starts with the walking order's first lesson ("How
  *   this website works" upstream);
- * - then the topic's lesson, if it is for that device and not below the level;
+ * - then the topic's lesson, if it is for that device, whatever the level: "new to AI" on any level
+ *   reaches the first AI lesson (the level question asks about the device as much as about AI);
  * - then the next lessons of its group in the walking order, for that device, not below the level;
  * - too few: lessons of the group below the level, then of any group, so the list is never short.
  * Only lessons with steps, not switched off. `lessons`: the walking order; `levels`: level ids in order.
@@ -85,7 +86,7 @@ export function startPath<L extends StartLesson>(
     if (l && path.length < PATH_LENGTH && !path.includes(l) && usable.includes(l)) path.push(l);
   };
   if (from <= 1) add(usable[0]);
-  if (anchor && at(anchor) >= from) add(anchor);
+  add(anchor);
   for (const l of usable) if (inTopic(l) && at(l) >= from) add(l);
   for (const l of usable) if (inTopic(l)) add(l);
   for (const l of usable) if (at(l) >= from) add(l);
