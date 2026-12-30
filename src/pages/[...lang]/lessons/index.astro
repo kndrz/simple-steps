@@ -14,7 +14,8 @@ import LessonSearch from '../../../components/LessonSearch.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
 import { cardIcons } from '../../../lib/icons';
-import { groupsFor, lessonLevelsFor, walkFor } from '../../../lib/content';
+import { groupsFor, lessonLevelsFor } from '../../../lib/content';
+import { lessonDataHref } from '../../../lib/lesson-data';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
 import { langOf, localeHref } from '../../../lib/urls';
@@ -24,8 +25,6 @@ export const getStaticPaths = localePaths;
 const lang = langOf(Astro.params.lang);
 const t = makeT(lang);
 const levels = await lessonLevelsFor(lang);
-// The walking order of the whole site, each lesson with its steps and tasks (src/scripts/lessons.ts).
-const walk = await walkFor(lang);
 const tracks = await groupsFor(lang);
 const trackOf = (id: string) => {
   const g = tracks.groups.find((x) => x.id === id);
@@ -54,7 +53,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
       </nav>
     )
   }
-  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-to-check={t('lessons.toCheck')} data-walk={walk}>
+  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-to-check={t('lessons.toCheck')} data-walk-src={lessonDataHref(lang, 'walk')}>
     {
       levels.map((level) => (
         <section class="lesson-group" id={`level-${level.id}`} aria-labelledby={`level-${level.id}-title`}>

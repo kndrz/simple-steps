@@ -3,6 +3,7 @@
  * and turn the giant key into "Continue where you stopped" or "Start the next lesson" once there is
  * progress, by the one "next lesson" rule (src/lib/progress/state.ts › nextLessonId).
  */
+import { anyLessonProgress, lessonDataText } from '../lib/client/lesson-data';
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { myDevices, onProgressChange, progressStore } from '../lib/progress';
 import type { Variants } from '../lib/progress/devices';
@@ -37,7 +38,9 @@ if (root) {
   const promises = $<HTMLElement>('[data-home-promises]', root);
   // The featured lesson's link above the title (site.config.yaml › featured:), when there is one.
   const featured = root.querySelector<HTMLElement>('[data-home-featured]');
-  const lessons = JSON.parse(document.querySelector('script[data-lessons]')?.textContent || '[]') as LessonInfo[];
+  // Every lesson's facts (src/lib/lesson-data.ts): fetched only once the device holds progress, so a
+  // first visit downloads no list and "Start here" stays as built.
+  let lessons: LessonInfo[] | undefined;
   const fillText = (text: string | undefined, vars: Record<string, string | number>) =>
     (text ?? '').replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key]) : whole));
 
@@ -61,11 +64,28 @@ if (root) {
     const start = $<HTMLAnchorElement>('[data-start]', hero);
     const hint = $<HTMLElement>('[data-start-hint]', hero);
     const progress = store.get().lessons;
+    if (!lessons) {
+      if (!anyLessonProgress(progress)) return;
+      // The featured link goes at once, before the list arrives, so nothing above the key moves later.
+      if (featured) featured.hidden = Object.values(progress).some((p) => begun(p));
+      void lessonDataText(root.dataset.lessonsData).then((text) => {
+        if (lessons || text === undefined) return;
+        try {
+          const list: unknown = JSON.parse(text);
+          lessons = Array.isArray(list) ? (list as LessonInfo[]) : [];
+        } catch {
+          return;
+        }
+        if (!hero.hidden) offerNext();
+      });
+      return;
+    }
+    const all = lessons;
     const mine = myDevices().get(store.activeProfile().id);
     // One definition of done (src/lib/progress/state.ts): a lesson with a task skipped is not finished.
     // The device they said they have counts as known, so "Continue" opens the step itself.
     const said = saidDevice(mine);
-    const shown = lessons.map((l) => ({
+    const shown = all.map((l) => ({
       ...l,
       ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks, check: l.check }, undefined, said),
     }));
@@ -104,7 +124,7 @@ if (root) {
     // Every lesson that has steps is finished: the big key opens the list (and its twin below goes).
     start.textContent = start.dataset.all ?? '';
     start.href = root.dataset.lessonsUrl ?? start.href;
-    hint.textContent = (lessons.some((l) => l.draft) ? start.dataset.moreHint : start.dataset.allHint) ?? '';
+    hint.textContent = (all.some((l) => l.draft) ? start.dataset.moreHint : start.dataset.allHint) ?? '';
     $<HTMLElement>('[data-all-row]', more).hidden = true;
   };
 

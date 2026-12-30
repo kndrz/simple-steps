@@ -7,6 +7,7 @@
  * that still shows the link cannot count it twice and a change in another tab cannot bring it back);
  * a page that never loads counts nothing. Another tab's change draws the link again.
  */
+import { anyLessonProgress, lessonDataText } from '../lib/client/lesson-data';
 import { onProgressChange, progressStore } from '../lib/progress';
 import { dueLookBack, parseLookBackLessons } from '../lib/progress/look-back';
 
@@ -38,12 +39,24 @@ function shownOf(text: string | undefined): Map<string, Shown> {
 export function initLookBack(box: HTMLElement, allowed: () => boolean = () => true): () => void {
   const link = box.querySelector<HTMLAnchorElement>('[data-look-back-link]');
   const title = box.querySelector<HTMLElement>('[data-look-back-title]');
-  const text = box.querySelector('script[data-look-back-lessons]')?.textContent ?? undefined;
-  const lessons = parseLookBackLessons(text);
-  const shown = shownOf(text);
+  // The lessons with questions (src/lib/lesson-data.ts): fetched once the device holds progress.
+  let lessons: ReturnType<typeof parseLookBackLessons> | undefined;
+  let shown = new Map<string, Shown>();
 
   const render = () => {
-    const due = link && title && allowed() ? dueLookBack(progressStore().get(), Date.now(), lessons) : undefined;
+    const data = progressStore().get();
+    if (!lessons) {
+      box.hidden = true;
+      if (!anyLessonProgress(data.lessons)) return;
+      void lessonDataText(box.dataset.lookBackSrc).then((text) => {
+        if (lessons || text === undefined) return;
+        lessons = parseLookBackLessons(text);
+        shown = shownOf(text);
+        render();
+      });
+      return;
+    }
+    const due = link && title && allowed() ? dueLookBack(data, Date.now(), lessons) : undefined;
     const lesson = due && shown.get(due.id);
     box.hidden = !lesson;
     if (!lesson || !link || !title) return;
