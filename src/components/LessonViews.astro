@@ -2,8 +2,9 @@
 /**
  * The row on top of the lists of lessons: by level, by topic, "Where to start?" (the start flow,
  * /start/, the same as home's: one name, one flow) and "Practise"
- * (src/pages/[...lang]/practice.astro). Plain links; the list on screen is marked like the menu
- * marks its page ("you are here").
+ * (src/pages/[...lang]/practice.astro), that one only once a lesson is finished (before that there is
+ * nothing to practise; src/scripts/lessons.ts shows it, as My progress does). Plain links; the list on
+ * screen is marked like the menu marks its page ("you are here").
  */
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import LayoutGrid from '@lucide/astro/icons/layout-grid';
@@ -42,7 +43,7 @@ const practise = (await practiceLevelsFor(lang)).length > 0;
     </li>
     {
       practise && (
-        <li>
+        <li data-practice-item hidden>
           <a href={localeHref(lang, 'practice')} data-practice-link>
             <Pointer class="icon" />
             {t('practicePage.link')}

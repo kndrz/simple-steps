@@ -59,6 +59,10 @@ function render(data: ProgressData) {
   // Not for the learner's devices (a phone-only lesson on a laptop): passed over (my-device.ts).
   const mine = myDevices().get(progressStore().activeProfile().id);
   const next = nextLessonId(walk, progress, finished, undefined, (id) => notForMine(facts.get(id)?.platforms, mine));
+  // "Practise" in the row on top, once a lesson is finished: before that there is nothing to practise
+  // (src/components/LessonViews.astro; as My progress).
+  const practise = document.querySelector<HTMLElement>('[data-practice-item]');
+  if (practise) practise.hidden = !walk.some((l) => finished(l.id));
   // At the top: a link down to that lesson's card, when this list holds it (src/components/ListNext.astro).
   const jump = document.querySelector<HTMLElement>('[data-list-next]');
   const target = next === undefined ? null : list.querySelector<HTMLElement>(`[data-lesson-id="${next}"]`);

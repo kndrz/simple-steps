@@ -58,7 +58,21 @@ for (const code of locales) {
   });
 }
 
-test('linked from the lists of lessons and from My progress, as a plain link and a plain key', async ({ page }) => {
+test('linked from the lists of lessons and from My progress once a lesson is finished, as a plain link and a plain key', async ({ page }) => {
+  // Nothing finished: nothing to practise, so no link on the lists or on My progress (a lesson only
+  // begun has nothing to practise again yet; walk 2026-12-26, design council 2026-12-30).
+  // (one browser for every language: the lesson finished in the first one counts in the others)
+  await page.goto(at(locales[0]!, 'lessons/'));
+  await expect(page.locator('.lesson-views [data-practice-link]')).toBeHidden();
+  await page.goto(at(locales[0]!, 'progress/'));
+  await expect(page.locator('[data-practice-link]')).toBeHidden();
+  await page.goto(at(locales[0]!, `${guideUrl}1/`));
+  await page.goto(at(locales[0]!, 'lessons/'));
+  await expect(page.locator('[data-lesson-id]').first()).toBeAttached();
+  await expect(page.locator('.lesson-views [data-practice-link]')).toBeHidden();
+  await page.goto(at(locales[0]!, 'progress/'));
+  await expect(page.locator('[data-practice-link]')).toBeHidden();
+  await finishGuide(page);
   for (const code of locales) {
     const t = tIn(code);
     for (const path of ['lessons/', 'lessons/topics/']) {
@@ -67,17 +81,6 @@ test('linked from the lists of lessons and from My progress, as a plain link and
       await expect(link).toHaveText(t('practicePage.link'));
       await link.click();
       await expect(page).toHaveURL(new RegExp(`${at(code, 'practice/')}$`));
-    }
-    // On My progress once a lesson is finished: a lesson only begun has nothing to practise again yet
-    // (walk 2026-12-26: "Practise what you learned" with nothing finished).
-    // (one browser for every language: the lesson finished in the first one counts in the others)
-    if (code === locales[0]) {
-      await page.goto(at(code, 'progress/'));
-      await expect(page.locator('[data-practice-link]')).toBeHidden();
-      await page.goto(at(code, `${guideUrl}1/`));
-      await page.goto(at(code, 'progress/'));
-      await expect(page.locator('[data-practice-link]')).toBeHidden();
-      await finishGuide(page);
     }
     await page.goto(at(code, 'progress/'));
     const key = page.locator('[data-practice-link]');
