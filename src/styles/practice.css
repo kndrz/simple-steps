@@ -1055,8 +1055,10 @@
 .try-part.try-seat {
   justify-content: center;
   min-height: 3rem;
-  background: var(--marker);
-  color: var(--on-marker);
+  /* The drawn site's own keys: the info blue, never the marker (amber marks only the lesson's next key). */
+  border: var(--bw) solid var(--info-ink);
+  background: var(--info-soft);
+  color: var(--info-ink);
   font-weight: 750;
 }
 .try-part.try-time {
@@ -1111,15 +1113,16 @@
 .try-ai-answer + .try-shot-key {
   margin: var(--s-3) 0 0;
 }
-/* The order's Pay key: under its lines, as wide as the page, yellow as every key of the site. */
+/* The order's Pay key: under its lines, as wide as the page, in ink as the drawn sites' other keys
+   (amber marks only the lesson's next key, outside the drawing). */
 .try-part.try-page-key {
   justify-content: center;
   width: 100%;
   min-height: 3.2rem;
   margin: var(--s-3) 0 0;
   border-radius: var(--r-full);
-  background: var(--marker);
-  color: var(--on-marker);
+  background: var(--ink);
+  color: var(--card);
   font-weight: 750;
 }
 .try-part.try-ai-send {
