@@ -547,7 +547,10 @@ main {
     display: block;
     padding-inline: 0.4rem;
   }
-  :is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) > .icon {
+  /* :where(): no weight, so a rule that hides a state's icon (a quiz answer's tick or cross before
+     it is opened, Copy's "copied" tick, the video's pause) still wins (access review 1: at larger
+     text every answer showed its tick, and the right one was plain to see). */
+  :where(:is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) > .icon) {
     display: inline-block;
     vertical-align: -0.2em;
   }
