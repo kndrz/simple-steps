@@ -314,7 +314,7 @@ word next to them is the name.
   their icon, then "Stuck?" (a bare icon is guessed wrong: words before icons); their words stay for
   screen readers. With very big text the keys get their words back and take two rows instead.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
-  bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
+  bottom right of the frame on a wide screen, whatever the step holds. Next is amber and wider. They are plain links, so
   they work without JavaScript and with the browser's own Back button. **A step that has just
   opened takes no press on them for half a second** (a clear sheet over the bar, `nav-arm` in
   `player.css`; the same on the test's page and on the device question): the second press of a
@@ -493,10 +493,14 @@ until the practice ends again. Pressed before the practice ended, it leaves Next
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60
   letters a line), so a step fits without scrolling. A Try it step has its title across the top,
-  the practice screen under it on the left, in the wider column (1.1 : 1: it is pressed and typed in). Beside a picture the lesson's name and "Step 3 of 8"
-  share one row (name left, count right), the stones stand in the top bar between its two keys,
-  and the two top keys sit closer to the step; on a Try it step the same row stands over the
-  practice screen, the count ending where it ends. The title beside the picture is 36px, not a
+  the practice screen under it on the left, in the wider column (1.1 : 1: it is pressed and typed in). "Step 3 of 8" stands under the lesson's
+  name, left, on every kind of step (design council 2026-12-30: beside a picture it stood far right,
+  over a practice in the middle), the stones stand in the top bar between its two keys, and the two
+  top keys sit closer to the step. Back / Next stand in one place on every kind of step: at the
+  right end of the frame, as wide as the words' column beside a picture. A step with no picture
+  keeps its words in the middle at the reading width, its bar running on to the frame's right
+  edge; a Try it step's bar reaches a little into the gap; Check yourself's Back / Finish stand
+  there too (`tests/e2e/look.spec.ts`). The title beside the picture is 36px, not a
   page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2

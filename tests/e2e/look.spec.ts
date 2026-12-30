@@ -233,23 +233,32 @@ test("not found: besides home, the lessons' list one press away", async ({ page 
   await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
 });
 
-/** The first built step with a "Try it" practice (found in dist/, so a fork's lessons count), or undefined. */
-function tryItStep(): string | undefined {
+/** Every built step of every lesson (found in dist/, so a fork's lessons count), with its page. */
+function builtSteps(): { path: string; page: string }[] {
   const lessons = existsSync('dist/lessons')
     ? readdirSync('dist/lessons', { withFileTypes: true })
         .filter((d) => d.isDirectory())
         .map((d) => d.name)
     : [];
-  return lessons
-    .flatMap((id) =>
-      readdirSync(`dist/lessons/${id}`)
-        .filter((n) => /^\d+$/.test(n))
-        .map((n) => `lessons/${id}/${n}/`),
-    )
-    .find((p) => /class="player has-media has-try/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  return lessons.flatMap((id) =>
+    readdirSync(`dist/lessons/${id}`)
+      .filter((n) => /^\d+$/.test(n))
+      .map((n) => ({ path: `lessons/${id}/${n}/`, page: readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8') })),
+  );
 }
 
-test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a row over the practice', async ({ page }, info) => {
+/** The first built step whose player has just these classes (`has-media has-try`; `` for none), or undefined. */
+function stepOfKind(classes: string): string | undefined {
+  const mark = `class="${['player', classes].filter(Boolean).join(' ')}"`;
+  return builtSteps().find((s) => s.page.includes(mark))?.path;
+}
+
+/** The first built step with a "Try it" practice, or undefined. */
+function tryItStep(): string | undefined {
+  return builtSteps().find((s) => s.page.includes('class="player has-media has-try'))?.path;
+}
+
+test('a Try it step on a laptop: "Step 1 of n" under the lesson\'s name, left, as on every step', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const path = tryItStep();
   test.skip(!path, 'no Try it step');
@@ -257,11 +266,31 @@ test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a ro
   await page.goto(path!);
   const name = await box(page, '.player-head .lesson-name');
   const count = await box(page, '.player-head .step-count');
-  const screen = await box(page, '.player-try');
-  // A long name wraps in its column (lesson 21's, since lesson 20 lost its practice): the row is its first line.
-  const firstLine = Math.min(name.height, count.height);
-  expect(Math.abs(name.y + firstLine - (count.y + count.height)), 'on one row').toBeLessThan(8);
-  expect(count.x + count.width, 'the count ends where the practice ends').toBeLessThanOrEqual(screen.x + screen.width + 2);
+  expect(Math.abs(count.x - name.x), 'left, with the name').toBeLessThan(2);
+  expect(count.y, 'under the name').toBeGreaterThanOrEqual(name.y + name.height - 1);
+});
+
+test('a laptop: Back and Next stand in one place on a step with a picture, a Try it, no picture and Check yourself', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const kinds = {
+    picture: stepOfKind('has-media'),
+    tryIt: tryItStep(),
+    text: stepOfKind(''),
+    check: existsSync(`dist/${guideUrl}check/index.html`) ? `${guideUrl}check/` : undefined,
+  };
+  await page.setViewportSize(LAPTOP);
+  const places: Record<string, string> = {};
+  for (const [kind, path] of Object.entries(kinds)) {
+    if (!path) continue;
+    await page.goto(path);
+    const next = await box(page, '.player-nav [rel="next"]');
+    const back = await box(page, '.player-nav [rel="prev"]');
+    places[kind] = [back.x, next.x, next.width].map(Math.round).join(' ');
+  }
+  test.skip(Object.keys(places).length < 2, 'one kind of step only');
+  expect(new Set(Object.values(places)).size, JSON.stringify(places)).toBe(1);
 });
 
 test("a Try it step on a phone: its heading is smaller than the step's title", async ({ page }, info) => {

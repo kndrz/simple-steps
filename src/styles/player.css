@@ -1369,57 +1369,10 @@ main:has(> .player) {
     max-width: none;
     padding-top: var(--s-2);
   }
-  /* Beside a picture the lesson's name and "Step 3 of 8" share one row, the name left and the
-     count right, the stones under them across the column, like a stepper's head. "Step 3 of 8"
-     still stands above the stones. A Try it step keeps them stacked over its practice screen. */
-  .player.has-media:not(.has-try) .player-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--s-4);
-    align-items: baseline;
-  }
-  .player.has-media:not(.has-try) .player-head > * {
-    grid-column: 1 / -1;
-  }
-  .player.has-media:not(.has-try) .player-head > .lesson-name {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .player.has-media:not(.has-try) .step-progress {
-    display: contents;
-  }
-  .player.has-media:not(.has-try) .step-count {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .player.has-media:not(.has-try) .player-head > .lesson-name,
-  .player.has-media:not(.has-try) .step-count {
-    margin-bottom: var(--s-3);
-  }
-  /* A Try it step: the same row over the practice screen's column (the count ends where the screen
-     ends: the third track is the words' column, 1 of 2.1 parts after the gap); the title across. */
-  .player.has-try .player-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto calc((100% - var(--s-6)) / 2.1);
-    align-items: baseline;
-  }
-  .player.has-try .player-head > * {
-    grid-column: 1 / -1;
-  }
-  .player.has-try .player-head > .lesson-name {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .player.has-try .step-progress {
-    display: contents;
-  }
-  .player.has-try .step-count {
-    grid-column: 2;
-    grid-row: 1;
-    margin-inline: var(--s-4) var(--s-6);
-  }
-  .player.has-try .player-head > .lesson-name,
-  .player.has-try .step-count {
+  /* "Step 3 of 8" stays under the lesson's name, left, on every kind of step (design council
+     2026-12-30, visual 6: beside a picture it stood far right, over a practice in the middle, and the
+     "where am I" sign moved between steps of one lesson). The stones are in the top bar here. */
+  .player-head > .step-progress .step-count {
     margin-bottom: var(--s-3);
   }
   /* The title in the narrow column beside a picture: the phone's size, not the page title's, so a
@@ -1450,6 +1403,21 @@ main:has(> .player) {
   /* --fit: a picture under the words gives way so its zoom key stands above Back / Next (src/scripts/fit.ts › fitFigure). */
   .zoom-link img {
     max-height: min(calc(100vh - 14rem), var(--fit, 100vh));
+  }
+  /* Back / Next in one place on every kind of step (design council 2026-12-30, player 6): the
+     keys of a step with a picture end at the frame's right edge, the words' column wide (1.15 of
+     2.15 parts after the gap). A step with no picture keeps its words at the reading width in the
+     middle, and its bar runs from the words' left edge to the frame's right edge (100cqw: main's
+     width), the keys at its right end at that same width: Next does not jump between steps. The
+     device question has no Next: its Back keeps the reading width. */
+  .player:not(.has-media, .check-player, .device-question) > .player-nav {
+    margin-inline-end: calc((100% - 100cqw) / 2);
+    padding-inline-start: calc((100% + 100cqw) / 2 - (100cqw - var(--s-6)) * 1.15 / 2.15);
+  }
+  /* A Try it step's words' column is narrower (1 of 2.1 parts after the gap): its bar reaches as
+     far left as a picture step's, a little into the gap beside the practice screen. */
+  .player.has-try > .player-nav {
+    margin-inline-start: calc((100cqw - var(--s-6)) / 2.1 - (100cqw - var(--s-6)) * 1.15 / 2.15);
   }
   /* A head across the page (no picture): the come-back card's keys right of its words (look round
      3: two keys half the page wide each). On a Try it step the card is in the words' column, after
