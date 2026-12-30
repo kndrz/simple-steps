@@ -7,7 +7,7 @@
  */
 import Base from '../../../layouts/Base.astro';
 import GroupIcon from '../../../components/GroupIcon.astro';
-import LessonCard from '../../../components/LessonCard.astro';
+import LessonFold from '../../../components/LessonFold.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
 import { cardIcons } from '../../../lib/icons';
@@ -61,11 +61,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
             </h2>
             <p class="hint">{g.summary}</p>
           </div>
-          <ol class="lesson-list">
-            {g.lessons.map((l) => (
-              <LessonCard lesson={l} lang={lang} level={levelOf(l.data.level)} />
-            ))}
-          </ol>
+          <LessonFold lessons={g.lessons} lang={lang} levelOf={levelOf} />
         </section>
       ))
     }

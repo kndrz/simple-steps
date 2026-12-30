@@ -9,7 +9,7 @@
  * and, once they have begun, the one lesson that is next (the marker).
  */
 import Base from '../../../layouts/Base.astro';
-import LessonCard from '../../../components/LessonCard.astro';
+import LessonFold from '../../../components/LessonFold.astro';
 import LessonSearch from '../../../components/LessonSearch.astro';
 import LessonViews from '../../../components/LessonViews.astro';
 import ListNext from '../../../components/ListNext.astro';
@@ -63,11 +63,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
             </h2>
             <p class="hint">{level.summary}</p>
           </div>
-          <ol class="lesson-list">
-            {level.lessons.map((l) => (
-              <LessonCard lesson={l} lang={lang} track={trackOf(l.data.group)} />
-            ))}
-          </ol>
+          <LessonFold lessons={level.lessons} lang={lang} trackOf={trackOf} />
         </section>
       ))
     }

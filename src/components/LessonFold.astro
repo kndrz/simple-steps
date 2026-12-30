@@ -1,0 +1,55 @@
+---
+/**
+ * The cards of one group of a list (a level, a topic, a level's own page): the first few in sight,
+ * the rest one press away under "Show all (n)", a plain <details> as on home, so it works without
+ * JavaScript too. A list of about 500 lessons was over 250 phone screens (design council
+ * 2026-12-30). A search match or an address at a card (`#lesson-…`) opens the fold
+ * (src/scripts/lessons.ts › openFoldAt, src/scripts/lesson-search.ts). After a group that folds, a
+ * plain link back to the top of the page: an opened group is still many screens long.
+ */
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import LessonCard from './LessonCard.astro';
+import type { LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import type { Group } from '../lib/schema';
+
+interface Props {
+  lessons: LocalizedLesson[];
+  lang: string;
+  /** The lesson's track, named on each card (a list that is not by track). */
+  trackOf?: (group: string) => (Pick<Group, 'title' | 'icon'> & { lang: string }) | undefined;
+  /** The lesson's level, named on each card (a list that is not by level). */
+  levelOf?: (level: string) => { title: string; lang: string } | undefined;
+}
+const { lessons, lang, trackOf, levelOf } = Astro.props;
+const t = makeT(lang);
+/** Cards of a group in sight; on a laptop three rows of two. */
+const FIRST = 6;
+const parts = [lessons.slice(0, FIRST), lessons.slice(FIRST)];
+// A group only one or two cards longer is shown whole: a fold that hides two cards saves nothing.
+const fold = lessons.length > FIRST + 2;
+const shown = fold ? parts : [lessons, []];
+---
+<ol class="lesson-list">
+  {shown[0]!.map((l) => <LessonCard lesson={l} lang={lang} track={trackOf?.(l.data.group)} level={levelOf?.(l.data.level)} />)}
+</ol>
+{
+  fold && (
+    <>
+    <details class="list-more" data-list-more>
+      <summary>{t('lessons.showAll', { n: lessons.length })}</summary>
+      <ol class="lesson-list" start={FIRST + 1}>
+        {shown[1]!.map((l) => (
+          <LessonCard lesson={l} lang={lang} track={trackOf?.(l.data.group)} level={levelOf?.(l.data.level)} />
+        ))}
+      </ol>
+    </details>
+    <p class="to-top" data-to-top>
+      <a class="icon-link" href="#top">
+        <ArrowUp class="icon" />
+        {t('lessons.toTop')}
+      </a>
+    </p>
+    </>
+  )
+}

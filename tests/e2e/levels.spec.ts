@@ -415,6 +415,11 @@ test('lessons list: a card reached with Tab shows its ring, also a card drawn on
   const cards = page.locator('[data-lesson-list] .lesson-card');
   // A card far down the list: drawn only once it comes near.
   const card = cards.nth(Math.floor((await cards.count()) * 0.6));
+  // Past its group's first six, the card sits in the group's fold: open it.
+  await card.evaluate((el) => {
+    const fold = el.closest('details');
+    if (fold) fold.open = true;
+  });
   const link = card.locator('h3 a');
   await link.focus();
   await expect(link).toBeFocused();
@@ -435,6 +440,22 @@ test('lessons list: a card reached with Tab shows its ring, also a card drawn on
   expect(focused.equals(unfocused), 'the ring shows above the card').toBe(false);
 });
 
+test('lessons list: each group shows its first six cards, the rest under "Show all (n)", then a way back to the top', async ({ page }) => {
+  await page.goto('lessons/');
+  const group = page.locator('.lesson-group').filter({ has: page.locator('[data-list-more]') }).first();
+  const cards = group.locator('.lesson-card');
+  const total = await cards.count();
+  await expect(cards.locator('visible=true')).toHaveCount(6);
+  const more = group.locator('[data-list-more] summary');
+  await expect(more).toHaveText(t('lessons.showAll', { n: total }));
+  await more.click();
+  await expect(cards.last()).toBeAttached();
+  await cards.last().scrollIntoViewIfNeeded();
+  await expect(cards.last()).toBeVisible();
+  await group.getByRole('link', { name: t('lessons.toTop') }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
+
 test('lessons list: opened at a card far down the list, the card is at the top of the screen', async ({ page }) => {
   await page.goto('lessons/');
   const cards = page.locator('[data-lesson-list] .lesson-card');
@@ -443,6 +464,8 @@ test('lessons list: opened at a card far down the list, the card is at the top o
   await page.goto('about:blank');
   await page.goto(`lessons/#${id}`);
   await page.waitForTimeout(500);
+  // The card sits in its group's fold: the address opens it.
+  await expect(page.locator(`#${id}`)).toBeVisible();
   const top = await page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top);
   expect(top, 'the card starts near the top').toBeGreaterThanOrEqual(-1);
   expect(top).toBeLessThan(200);

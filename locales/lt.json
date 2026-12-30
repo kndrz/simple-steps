@@ -107,6 +107,8 @@
     "whatYouDo": "Ką darysite",
     "next": "Toliau – ši pamoka",
     "jumpNext": "Toliau – ši pamoka: {title}",
+    "showAll": "Rodyti visas ({n})",
+    "toTop": "Į puslapio pradžią",
     "unpublished": "Dar nepaskelbta: {status}",
     "views": "Pamokų sąrašai",
     "byLevel": "Pagal lygį",

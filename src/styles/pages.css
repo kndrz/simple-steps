@@ -637,6 +637,18 @@
   display: inline-block;
   padding-block: 0.5rem;
 }
+/* A group's cards past its first six, one press away (src/components/LessonFold.astro); the
+   summary is a row of its own under the cards, like home's "Show the other lessons". Then the
+   way back to the top of the page. */
+.list-more {
+  margin-top: calc(var(--s-5) * -1 + var(--s-2));
+}
+.list-more > .lesson-list {
+  margin-top: var(--s-3);
+}
+.to-top {
+  margin: var(--s-2) 0 0;
+}
 /* Find a lesson: the search box above the list (src/components/LessonSearch.astro). */
 .lesson-search {
   max-width: 34rem;
@@ -1341,7 +1353,8 @@ main[data-state="end"] .done-badge {
 }
 .who-manage summary,
 .progress-more summary,
-.home-more-lessons summary {
+.home-more-lessons summary,
+.list-more summary {
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
@@ -1505,16 +1518,16 @@ main[data-state="end"] .done-badge {
 .progress-more {
   margin-bottom: var(--s-4);
 }
-:is(.home-more-lessons, .progress-more) summary {
+:is(.home-more-lessons, .progress-more, .list-more) summary {
   gap: 0.4em;
   padding-block: 0.5rem;
 }
-:is(.home-more-lessons, .progress-more) summary::before {
+:is(.home-more-lessons, .progress-more, .list-more) summary::before {
   content: '+' / '';
   font-weight: 700;
   text-decoration: none;
 }
-:is(.home-more-lessons, .progress-more)[open] summary::before {
+:is(.home-more-lessons, .progress-more, .list-more)[open] summary::before {
   content: '−' / '';
 }
 

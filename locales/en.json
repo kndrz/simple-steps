@@ -107,6 +107,8 @@
     "whatYouDo": "What you will do",
     "next": "Next for you",
     "jumpNext": "Next for you: {title}",
+    "showAll": "Show all ({n})",
+    "toTop": "Back to the top",
     "unpublished": "Not published yet: {status}",
     "views": "Lists of lessons",
     "byLevel": "By level",

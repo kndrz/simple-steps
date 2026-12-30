@@ -133,8 +133,9 @@ function render(data: ProgressData) {
  * opening, after the browser's own jump to the card, which would undo an earlier scroll.
  */
 function revealKey() {
-  const card = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (!card?.matches('.lesson-card')) return;
+  const card = cardInAddress();
+  if (!card) return;
+  openFoldAt(card);
   // Out of sight, cards are laid out at an estimated height (content-visibility, pages.css); once
   // drawn, the ones above this card take their real height and would move it off the screen. Opened
   // at a card, the list lays out every card at its real height, then goes back to the card's top.
@@ -146,9 +147,31 @@ function revealKey() {
   if (below > 0) window.scrollBy(0, Math.ceil(below) + 12);
 }
 
+/** The card the address points at (`#lesson-<id>`), if this list holds it. */
+function cardInAddress(): HTMLElement | null {
+  const el = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  return el?.matches('.lesson-card') ? el : null;
+}
+
+/**
+ * A card past a group's first few sits in its fold ("Show all (n)", src/components/LessonFold.astro):
+ * opened at that card, the fold opens, so the card is there to land on.
+ */
+function openFoldAt(card: Element) {
+  const fold = card.closest('details');
+  if (fold && !fold.open) fold.open = true;
+}
+
 if (list) {
-  // Opened at a card: every card at its real height from the start, so the browser's own jump lands.
-  if (location.hash.startsWith('#lesson-')) list.classList.add('is-whole');
+  // Opened at a card: its fold open and every card at its real height from the start, so the browser's own jump lands.
+  if (location.hash.startsWith('#lesson-')) {
+    list.classList.add('is-whole');
+    const card = cardInAddress();
+    if (card) {
+      openFoldAt(card);
+      card.scrollIntoView({ block: 'start' });
+    }
+  }
   // The text made bigger or smaller with the list open (the browser's text size): out of sight, a card
   // keeps the height it had at the old size (content-visibility, pages.css), and its words, laid out
   // at the new one, run into the next card. A probe 1rem wide, unseen, says so (as in fit.ts); from
