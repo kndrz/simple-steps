@@ -53,7 +53,7 @@ status: published
 order: 500
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "88a114a6cc51", practice: "b5da3a4403e0"}
+translatedFrom: {lang: lt, source: "08395b5bbbab", practice: "b5da3a4403e0"}
 unverified: "The Android, Samsung and iPhone words come from the makers' help pages and the system's own word files (2026-12-27); the iPhone names in the tips were not found on an English page; nobody has seen any of them on a real phone in this language"
 title: Record your screen to show what is wrong
 summary: Hard to describe what the phone is “doing wrong”? Record the screen and send the short video to the person who helps you.

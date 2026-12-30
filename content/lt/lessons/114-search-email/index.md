@@ -61,7 +61,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
     text: Išbandysite „Gmail“ paiešką – ieškosite laiškų su žodžiu „Google“. Tokių turi beveik kiekvienas.
-    there: Ten spustelėkite paieškos laukelį (1) po adreso eilute. Įrašykite „Google“ ir paspauskite Enter. Liko tik laiškai su šiuo žodžiu? Pavyko.
+    there: Paieškos laukelyje (1) įrašykite „Google“ ir paspauskite Enter. Liks tik tokie laiškai.
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'

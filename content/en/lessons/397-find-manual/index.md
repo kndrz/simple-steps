@@ -15,7 +15,7 @@ status: published
 order: 666
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "609069f726dc", practice: "9129425432a8"}
+translatedFrom: {lang: lt, source: "51864d6441cb", practice: "b21290849c18"}
 title: Lost the manual? Find it online by the model
 summary: Makers often put the manual for a washing machine, a boiler or a TV on their website. All you need is the model, written on a sticker on the appliance.
 minutes: 3

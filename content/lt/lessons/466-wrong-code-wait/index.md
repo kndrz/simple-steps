@@ -45,7 +45,7 @@ steps:
   - title: Kas tai?
     kind: read
     text: |
-      „iPhone“ ekrane parašyta, kad telefonas neprieinamas, ir po kiek laiko bandyti (1). „Android“ telefone – „Bandykite dar kartą po 30 sekundžių“. Kodas kelis kartus įrašytas neteisingai, todėl telefonas kuriam laikui neleidžia bandyti.
+      „iPhone“ telefono ekrane parašyta, kad jis neprieinamas, ir po kiek laiko bandyti (1). „Android“ telefone rašoma: „Bandykite dar kartą po 30 sekundžių“. Kodas kelis kartus įrašytas neteisingai, todėl telefonas kuriam laikui neleidžia bandyti.
     image:
       src: media/shared/lockout/screen.svg
       alt: 'Telefono užrakinimo ekranas. Viršuje – užraktas ir pilkos eilutės. 1 – po jomis apibrėžtas laikrodis. Apačioje – papilkėję skaitmenų mygtukai.'

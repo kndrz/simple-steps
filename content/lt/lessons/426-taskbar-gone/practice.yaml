@@ -22,7 +22,7 @@ check:
         why: Po to juosta vis tiek slėpsis – užtenka nuvesti žymeklį žemyn.
       - text: Pakviesti kompiuterių meistrą.
         why: Taisyti nėra ko – tai tik nustatymas.
-  - question: „Windows“ juosta vis pasislepia. Ką padaryti, kad ji liktų matoma visada?
+  - question: „Windows“ kompiuteryje juosta vis pasislepia. Ką padaryti, kad ji liktų matoma visada?
     answers:
       - text: Nuimti varnelę nuo automatinio slėpimo.
         right: true

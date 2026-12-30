@@ -64,7 +64,7 @@ steps:
     only: [iphone]
     field: Pabandykite čia
     fieldText: Rytoj važiuojam į turgų.
-    text: Paspauskite laukelį. Palaikykite pirštą ant tarpo klavišo (1), kol raidės išnyks, ir veskite jį kairėn (2).
+    text: Paspauskite laukelį. Palaikykite pirštą ant tarpo klavišo (1) – raidės dings. Veskite jį kairėn (2).
     image:
       src: media/shared/cursor/hold-iphone.svg
       alt: 'Telefone – pokalbis, klaviatūra pilka, be raidžių. 1 – apibrėžtas tarpo klavišas, ant jo pirštas ir rodyklės į abi puses. Dešinėje padidinta: 2 – mėlynas brūkšnelis, po juo rodyklė kairėn.'

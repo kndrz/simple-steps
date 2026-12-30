@@ -82,7 +82,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
-    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V, tada spustelėkite rodyklę.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), spauskite V. Tada spustelėkite rodyklę.
     prompt: |
       Ar ši parduotuvė patikima? „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
     image:
@@ -132,7 +132,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite, ką rašo kitose svetainėse (2).
+      Parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite, ką rašo kitur (2).
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'Paieška (piešinyje – telefone, kompiuteryje ji platesnė), viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'

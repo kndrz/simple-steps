@@ -90,4 +90,4 @@ steps:
       alt: 'Naršyklės langas su trimis skirtukais. 1 – apibrėžtas paskutinis skirtukas, grįžęs į savo vietą.'
     tip: Uždarėte kelis? Spauskite klavišus dar kartą – grįš ir prieš tai uždarytas.
 ---
-Puslapį uždarėte seniau? Jis – naršyklės istorijoje: „Chrome“ lange paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.
+Puslapį uždarėte seniau? Jis – naršyklės istorijoje. Naršyklėje „Chrome“ paspauskite tris taškus viršuje dešinėje, tada **Istorija** ir dar kartą **Istorija**.

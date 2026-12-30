@@ -19,7 +19,7 @@ check:
       - text: Neveikia visų namų internetas.
         right: true
         why: Telefonas naudoja mobiliuosius duomenis, todėl jam namų interneto nereikia.
-  - question: Modemo lemputės šviečia, bet internetas neveikia niekur. Kaimynas siūlo sąvaržėle paspausti skylutę „Reset“. Ką darote?
+  - question: Modemo lemputės šviečia, bet internetas neveikia niekur. Kaimynas siūlo sąvaržėle paspausti mygtuką skylutėje „Reset“. Ką darote?
     image:
       src: media/shared/internet/router-check.svg
       alt: 'Modemas, jo trys lemputės šviečia. Laidai įkišti.'

@@ -75,7 +75,7 @@ steps:
     text: Apačioje dešinėje paspauskite tris taškus (1), tada **Bendrinti** (2). Paslinkite sąrašą aukštyn ir pasirinkite **Spausdinti** (3).
     image:
       src: media/shared/printphone/print-open-iphone.svg
-      alt: 'Dvi padidintos „iPhone“ vietos. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – meniu viršuje apibrėžta eilutė su kvadratu ir rodykle. 3 – sąraše apibrėžta eilutė su spausdintuvo ženklu.'
+      alt: 'Dvi padidintos „iPhone“ telefono vietos. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – meniu viršuje apibrėžta eilutė su kvadratu ir rodykle. 3 – sąraše apibrėžta eilutė su spausdintuvo ženklu.'
       marked: [tris taškus, Bendrinti, Spausdinti]
     tip: Naudojate ne „Safari“? Ieškokite bendrinimo ženklo – kvadrato su rodykle aukštyn.
   - title: Pasirinkite spausdintuvą

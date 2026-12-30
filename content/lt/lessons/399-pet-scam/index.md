@@ -29,7 +29,7 @@ uses: [spot-scam, picture-search]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pigus veislinis šuniukas, o pardavėjas negali jo parodyti ir siūlo atvežti? Tai sukčių ženklai.
-  - Nemokėkite, kol nepamatėte gyvūno gyvai ar bent vaizdo skambučiu.
+  - Nemokėkite, kol nepamatėte gyvūno gyvai ar bent per vaizdo skambutį.
   - Sumokėjote už pristatymą, o dabar prašoma dar už draudimą ar narvą? Daugiau nemokėkite.
   - 'Jau sumokėjote? Iškart skambinkite savo bankui, tada – policijai: 112.'
 country:
@@ -57,7 +57,7 @@ steps:
         why: Tinka. Tikras pardavėjas gyvūną parodys.
   - title: Paprašykite parodyti gyvūną
     kind: do
-    text: 'Parašykite pardavėjui (1): „Norėčiau pamatyti šuniuką vaizdo skambučiu.“ Pardavėjas atsiunčia tik nuotraukas ar dingsta (2)? Nieko nemokėkite.'
+    text: 'Parašykite pardavėjui (1): „Norėčiau pamatyti šuniuką per vaizdo skambutį.“ Pardavėjas atsiunčia tik nuotraukas ar dingsta (2)? Nieko nemokėkite.'
     image:
       src: media/shared/petscam/ask.svg
       alt: 'Telefone pokalbis su pardavėju. 1 – apibrėžta jūsų žinutė. 2 – apibrėžtas pardavėjo atsakymas, kuriame tik nuotraukos.'

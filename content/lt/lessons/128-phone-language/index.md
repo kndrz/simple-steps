@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/language/lang-add-android.svg
       alt: 'Du telefonai. 1 – po vienos kalbos eilute apibrėžta eilutė su pliuso ženklu. 2 – kitame ekrane, kalbų sąraše, apibrėžta viena eilutė.'
-    tip: Telefonas klausia šalies? Pasirinkite „Lietuva“. „Lietuvių“ nėra? Paspauskite tris taškus viršuje dešinėje ir eilutę, kuri atsiras.
+    tip: Telefonas klausia šalies? Pasirinkite „Lietuva“. Žodžio „Lietuvių“ nėra? Paspauskite tris taškus viršuje dešinėje ir eilutę, kuri atsiras.
   - title: Padarykite ją pagrindine
     kind: do
     only: [android]
@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/language/lang-top-android.svg
       alt: 'Du telefonai. 1 – lange su dviem mygtukais apibrėžtas dešinysis. 2 – kitame ekrane prie antros kalbos apibrėžti trys taškai, šalia atsidariusiame sąraše – pirma eilutė.'
-    tip: „Samsung“ telefone trijų taškų nėra – paspauskite „Lietuvių“ sąraše, tada mygtuką apačioje. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius – ženklai liko tie patys.
+    tip: „Samsung“ telefone trijų taškų nėra – sąraše paspauskite „Lietuvių“, tada mygtuką apačioje. Pasirinkote ne tą kalbą? Pakartokite tuos pačius žingsnius – ženklai liko tie patys.
   - title: Atidarykite kalbas
     kind: do
     only: [iphone]

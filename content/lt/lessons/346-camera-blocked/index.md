@@ -50,7 +50,7 @@ steps:
       alt: 'Naršyklės langas. 1 – adreso eilutės kairėje apibrėžtas ženklas su dviem slankikliais. 2 – po juo atsidariusio nedidelio lango apačioje apibrėžta eilutė.'
       marked: [Svetainės nustatymai]
     tip: Pokalbis atidarytas programoje, ne naršyklėje? Tada leidimą duoda kompiuteris – skaitykite tekstą pamokos pabaigoje.
-  - title: Leiskite kamerą ir mikrofoną
+  - title: Leiskite naudoti kamerą ir mikrofoną
     kind: do
     away: true
     text: Atsidarys tos svetainės leidimai. Prie eilutės **Kamera** spustelėkite pasirinkimą ir pasirinkite **Leisti** (1). Tą patį padarykite prie eilutės **Mikrofonas** (2).

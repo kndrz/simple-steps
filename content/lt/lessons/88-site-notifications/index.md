@@ -70,7 +70,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje – **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
+    text: Naršyklės „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje – **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
     image:
       src: media/shared/sitenotify/sitenotify-open-computer.svg
       alt: 'Naršyklės langas. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairėje eilutė su skydo ženklu. 4 – dešinėje paskutinė eilutė su rodykle ›.'

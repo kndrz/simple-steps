@@ -84,7 +84,7 @@ steps:
     only: [windows]
     sensitive: true
     away: true
-    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Kompiuteris klausia, ar leisti atlikti pakeitimus? Spustelėkite **Taip**. Atsidarė programos langas? Vykdykite jo nurodymus.
+    text: Raskite programą, kurios nereikia, o nepažįstamas palikite. Jos eilutėje spustelėkite tris taškus (1), **Pašalinti** (2) ir dar kartą **Pašalinti** (3). Kompiuteris klausia, ar leisti atlikti pakeitimus? Spustelėkite **Taip**. Jei atsidarys programos langas, vykdykite jo nurodymus.
     image:
       src: media/shared/programs/remove-windows.svg
       alt: 'Programų sąrašas. 1 – vienos eilutės gale apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė. 3 – mažame lange apibrėžtas mėlynas mygtukas.'
@@ -106,7 +106,7 @@ steps:
     only: [mac]
     away: true
     sensitive: true
-    text: Spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Ekrano viršuje spustelėkite failo meniu (**File**) (2), tada – perkėlimo į šiukšlinę eilutę (**Move to Trash**) (3). Prašoma slaptažodžio? Įrašykite tą, kuriuo prisijungiate prie „Mac“.
+    text: Spustelėkite programą, kurios nereikia (1). Nepažįstamas palikite. Ekrano viršuje spustelėkite failo meniu (**File**) (2), tada – perkėlimo į šiukšlinę eilutę (**Move to Trash**) (3). Prašoma slaptažodžio? Įrašykite tą, kuriuo prisijungiate prie kompiuterio.
     image:
       src: media/shared/programs/remove-mac.svg
       alt: 'Programų aplankas. 1 – apibrėžta viena programa. 2 – ekrano viršuje apibrėžtas antras meniu žodis. 3 – atsidariusiame meniu apibrėžta eilutė su šiukšline.'

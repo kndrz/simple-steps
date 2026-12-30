@@ -8,7 +8,7 @@ check:
     answers:
       - text: Netyčia įsijungusi pagalbos funkcija.
         right: true
-        why: Ji padeda tiems, kam sunku spausti telefono mygtukus. Išjungsite nustatymuose.
+        why: Ji padeda tiems, kam sunku spausti telefono mygtukus. Ją išjungsite nustatymuose.
       - text: Virusas, kurį reikia skubiai šalinti.
         why: Virusas čia niekuo dėtas – tai paties telefono funkcija.
       - text: Įstrigęs pranešimas.

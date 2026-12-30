@@ -52,8 +52,8 @@ steps:
       Atidarykite kamerą. Paspauskite mygtuką su šešiais taškeliais (1), tada laikrodžio ženklą (2) ir pasirinkite 10 s (3).
     image:
       src: media/shared/timer/timer-iphone.svg
-      alt: 'Du „iPhone“ telefonai su kamera, ekrane žmonės ant sofos. 1 – viršuje dešinėje apibrėžtas mygtukas su šešiais taškeliais. 2 – atsidariusiame skydelyje apibrėžtas laikrodžio ženklas. 3 – apačioje apibrėžtas skaičius 10.'
-    tip: Šešių taškelių viršuje nėra? Ieškokite jų apačioje dešinėje. Senesniame „iPhone“ pirmiausia paspauskite rodyklę ekrano viršuje.
+      alt: 'Du „iPhone“ telefonai su kamera, ekrane žmonės ant sofos. 1 – viršuje dešinėje apibrėžtas šešių taškelių mygtukas. 2 – skydelyje apibrėžtas laikrodžio ženklas. 3 – apačioje apibrėžtas skaičius 10.'
+    tip: Šešių taškelių viršuje nėra? Ieškokite jų apačioje dešinėje. Senesniame „iPhone“ telefone pirmiausia paspauskite rodyklę ekrano viršuje.
   - title: Pastatykite telefoną
     kind: do
     away: none

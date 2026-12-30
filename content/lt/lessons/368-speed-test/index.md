@@ -32,7 +32,7 @@ short:
 steps:
   - title: Kas kaltas?
     kind: read
-    text: Vaizdo skambutis stringa, filmas vis sustoja. Kaltas internetas, telefonas ar modemas? Kaip sužinoti?
+    text: Vaizdo skambutis stringa, filmas vis sustoja. Kaip sužinoti, kas kaltas – internetas, telefonas ar modemas?
     compare:
       - text: Iškart skambinti tiekėjui
         why: Tiekėjas paklaus, koks greitis, o jūs to nežinosite.

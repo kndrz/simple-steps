@@ -90,7 +90,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina. Adreso ir telefono numerio nereikia.
+      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina – be adreso ir telefono numerio.
     there: Ten įklijuokite prašymą, po juo parašykite apie daiktą ir paspauskite rodyklę.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas, būklė, trūkumai ir kaina:'
     image:
@@ -102,7 +102,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina. Adreso ir telefono numerio nereikia.
+      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina – be adreso ir telefono numerio.
     there: Ten įklijuokite prašymą, po juo parašykite apie daiktą ir paspauskite Enter.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas, būklė, trūkumai ir kaina:'
     image:

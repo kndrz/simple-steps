@@ -27,7 +27,7 @@ status: published
 order: 429
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "ebc8af6c13ac", practice: "dea0c735b975"}
+translatedFrom: {lang: lt, source: "ebc8af6c13ac", practice: "c1dc5cb3b7d6"}
 unverified: "Nobody has read the Android model line's name in this language: the step shows its place, at the top, where the phone's name is"
 title: Find your phone's model name
 summary: Buying a case or a charger, or taking your phone in for repair? The first question is which model it is. It's in your phone's settings.

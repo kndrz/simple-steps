@@ -40,8 +40,8 @@ steps:
     example:
       got:
         from: Monika K.
-        text: 'Negaliu nueiti į koncertą, parduodu **2 bilietus už savikainą – 90 €**. Rašykite žinute, bilietus atsiųsiu **iškart po pervedimo**.'
-  - title: Ką darote?
+        text: 'Negaliu nueiti į koncertą, parduodu **2 bilietus už savikainą – 90 €**. Rašykite žinutę, bilietus atsiųsiu **iškart po pervedimo**.'
+  - title: Ką daryti?
     kind: read
     text: |
       Pardavėjas atsiunčia bilieto nuotrauką su brūkšniniu kodu ir ragina skubėti.

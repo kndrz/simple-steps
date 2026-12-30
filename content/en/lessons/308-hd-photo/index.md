@@ -14,7 +14,7 @@
 id: 308-hd-photo
 status: published
 unverified: "the WhatsApp words HD quality and the settings lines not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "66716e0ebf0c", practice: "8b23b525e5d7"}
+translatedFrom: {lang: lt, source: "200b7cb0a63d", practice: "8b23b525e5d7"}
 order: 577
 group: talk
 reviewed: 2026-12-27

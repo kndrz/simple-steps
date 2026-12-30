@@ -134,7 +134,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Vardo, asmens kodo, gimimo datos ir adreso pokalbyje su „ChatGPT“ nerašykite. Užtenka savijautos ir vartojamų vaistų.
+      Vardo, asmens kodo, gimimo datos ir adreso nerašykite. „ChatGPT“ parašys raštelį ir be jų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite rodyklę.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
@@ -149,7 +149,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Vardo, asmens kodo, gimimo datos ir adreso pokalbyje su „ChatGPT“ nerašykite. Užtenka savijautos ir vartojamų vaistų.
+      Vardo, asmens kodo, gimimo datos ir adreso nerašykite. „ChatGPT“ parašys raštelį ir be jų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite Enter.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.

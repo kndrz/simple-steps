@@ -86,4 +86,4 @@ steps:
       alt: 'Telefone apačioje iškilęs langas su dviem mėlynomis eilutėmis ir atskiru mygtuku po jomis. 1 – apibrėžta antroji eilutė.'
     tip: Pasirinkote pirmąją eilutę? Vėl atidarykite redagavimą ir paspauskite „Atkurti“ – grįš visas vaizdo įrašas.
 ---
-Nukirptą vaizdo įrašą siųskite kaip įprasta. Panašiai apkirpsite ir nuotrauką – kaip, rodo pamoka [Apkirpkite ir pasukite nuotrauką prieš siųsdami](lesson:172-crop-photo).
+Nukirptą vaizdo įrašą siųskite kaip įprasta. Panašiai apkirpsite ir nuotrauką. Kaip tai padaryti, rodo pamoka [Apkirpkite ir pasukite nuotrauką prieš siųsdami](lesson:172-crop-photo).

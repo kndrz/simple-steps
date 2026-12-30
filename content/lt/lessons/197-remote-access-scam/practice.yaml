@@ -16,7 +16,7 @@ check:
         right: true
         why: Pavojinga, kai programą liepia diegti nepažįstamas skambinantysis.
       - text: Niekada negalima.
-        why: Su savo žmogumi galima. Pavojinga, kai liepia nepažįstamasis.
+        why: Savam žmogui galima. Pavojinga, kai liepia nepažįstamasis.
       - text: Galima, jei kas nors paskambins ir pasakys, kad jis sūnus.
         why: Taip apsimeta sukčiai. Skambinkite sūnui patys.
   - question: Įsidiegėte programą, ir „bankininkas“ jau mato ekraną. Ką darote?

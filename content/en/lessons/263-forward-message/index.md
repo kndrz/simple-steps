@@ -16,7 +16,7 @@
 id: 263-forward-message
 status: published
 unverified: "the word Forward and where the menu sits in Viber, WhatsApp and Messenger not seen on a real phone; the steps come from Viber's help and articles about WhatsApp"
-translatedFrom: {lang: lt, source: "5ae153c1af19", practice: "1e428608dda3"}
+translatedFrom: {lang: lt, source: "156ee8ba03c8", practice: "1e428608dda3"}
 order: 532
 group: talk
 reviewed: 2026-12-27

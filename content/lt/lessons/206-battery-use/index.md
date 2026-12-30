@@ -76,7 +76,7 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – akumuliatoriaus puslapyje po žalia stulpelių diagrama apibrėžta eilutė su mėlynu užrašu.'
       marked: [Akumuliatorius, Rodyti akumuliatoriaus naudojimo duomenis]
       unmarked: {Nustatymai: earlier}
-    tip: Eilutės nematote? Paslinkite žemyn. Senesniame „iPhone“ programėlių sąrašas jau šiame puslapyje, po diagrama.
+    tip: Eilutės nematote? Paslinkite žemyn. Senesniame „iPhone“ telefone programėlių sąrašas jau šiame puslapyje, po diagrama.
   - title: Pažiūrėkite, kas viršuje
     kind: do
     away: true

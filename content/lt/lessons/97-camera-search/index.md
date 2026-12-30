@@ -14,7 +14,7 @@ group: internet
 reviewed: 2026-12-26
 unverified: "„Lens“ ženklo ir jo ekranų tikrame lietuviškame „Chrome“ niekas nematė"
 title: Telefono fotoaparatu sužinokite, kas tai
-summary: Augalas, vabzdys ar detalė be užrašo? Nufotografuokite „Chrome“ paieškoje – „Google“ parodys, kas tai gali būti.
+summary: Augalas, vabzdys ar detalė be užrašo? Nufotografuokite naršyklės „Chrome“ paieškoje – „Google“ parodys, kas tai gali būti.
 minutes: 3
 recipe: how-to
 level: everyday

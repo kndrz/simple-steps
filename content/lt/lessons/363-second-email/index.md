@@ -18,7 +18,7 @@ order: 632
 group: internet
 reviewed: 2026-12-28
 title: Turite du el. pašto adresus? Pridėkite abu į „Gmail“ programėlę
-summary: Darbo ir asmeninis adresas, o gal senas „Outlook“? Antro adreso laiškai lieka neperskaityti. Pridėkite jį į „Gmail“ – abu bus vienoje vietoje.
+summary: Darbo ir asmeninis adresas, o gal senas „Outlook“? Antro adreso laiškai lieka neperskaityti. Pridėkite jį į „Gmail“ programėlę – abu bus vienoje vietoje.
 minutes: 3
 recipe: how-to
 level: everyday

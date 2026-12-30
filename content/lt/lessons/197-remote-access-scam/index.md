@@ -37,7 +37,7 @@ steps:
       call:
         - them: Laba diena, banko saugumo skyrius. Kažkas bando pasisavinti pinigus iš jūsų sąskaitos. Įsidiekite „AnyDesk“, ir mes viską sutvarkysime.
         - me: Ačiū. Bankui paskambinsiu ant kortelės parašytu numeriu.
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Jis sako, kad laiko nėra ir pinigai tuoj dings.

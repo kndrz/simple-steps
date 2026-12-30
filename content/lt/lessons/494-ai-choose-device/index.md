@@ -21,7 +21,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-choose-device]
 uses: [copy-paste, ask-ai]
-skills: {ai-choose-device: Išsirinkti telefoną ar kompiuterį padedant DI}
+skills: {ai-choose-device: Pasirinkti telefoną ar kompiuterį padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.

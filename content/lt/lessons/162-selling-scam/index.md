@@ -35,7 +35,7 @@ steps:
       „Pirkėjas“ parašo kitoje programėlėje ir siunčia nuorodą (1): „Sumokėjau, pinigus gausite čia“. Puslapis panašus į kurjerio, jame prašoma kortelės duomenų (2).
     image:
       src: media/shared/sell-scam/sell-scam.svg
-      alt: 'Du telefonai. 1 – pokalbyje apibrėžta žinutė su nuoroda. 2 – kitame raudoname puslapyje apibrėžti laukeliai kortelės duomenims.'
+      alt: 'Du telefonai. 1 – pokalbyje apibrėžta žinutė su nuoroda. 2 – kitame telefone, raudoname puslapyje, apibrėžti laukeliai kortelės duomenims.'
   - title: Ką daryti?
     kind: read
     text: |

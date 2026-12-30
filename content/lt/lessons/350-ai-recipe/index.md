@@ -54,7 +54,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Mūsų pavyzdys – blynai keturiems žmonėms. „ChatGPT“ perskaičiuos per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Perskaičiuok šį receptą 10 žmonių. Dabar jis 4 žmonėms. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas: 250 g miltų, 2 kiaušiniai, 0,5 l pieno, 1 valgomasis šaukštas cukraus, žiupsnelis druskos.
     image:
@@ -90,7 +90,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Susiraskite savo receptą. Trumpą receptą paprasčiausia perrašyti.
-    there: Ten įklijuokite prašymą, parašykite receptą ir žmonių skaičių, tada spauskite rodyklę.
+    there: Ten įklijuokite prašymą, parašykite receptą ir žmonių skaičių, tada paspauskite rodyklę.
     prompt: 'Perskaičiuok šį receptą kitam žmonių skaičiui. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas ir žmonių skaičius:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg

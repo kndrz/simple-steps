@@ -18,7 +18,7 @@ check:
       - text: Uždarau svetainę.
         right: true
         why: Instrukcijai skaityti programos nereikia.
-  - question: Instrukciją radote, bet ji tik anglų kalba. Ką darote?
+  - question: Instrukciją radote, bet ji parašyta tik anglų kalba. Ką darote?
     answers:
       - text: Išverčiu ją „Google“ vertėju.
         right: true

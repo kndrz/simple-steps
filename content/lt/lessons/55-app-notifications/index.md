@@ -24,7 +24,7 @@ teaches: [app-notifications]
 skills: {app-notifications: Išjungti vienos programėlės pranešimus}
 platforms: [android, iphone]
 short:
-  - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kitos veikia kaip veikusios.
+  - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kiti lieka kaip buvę.
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada trukdančios programėlės pavadinimą ir išjunkite jungiklį **Leisti pranešimus**.
   - Persigalvojote? Vėl įjunkite tą patį jungiklį.
@@ -44,7 +44,7 @@ steps:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj žodžio „Naujausios“ pasirinkite „Visos programos“.
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone eilutė (2) vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj žodžio „Naujausios“ pasirinkite „Visos programos“.
   - title: Išjunkite vienos programėlės pranešimus
     kind: do
     only: [android]

@@ -24,7 +24,7 @@ check:
         why: Ne – žemėlapį matote tik jūs, kol nuotraukos niekam nesiunčiate.
   - question: Išjungėte vietos įrašymą kameroje. Kas nutiks senoms nuotraukoms?
     answers:
-      - text: Jos vietą išlaikys.
+      - text: Vieta jose liks.
         right: true
         why: Jungiklis galioja tik naujoms nuotraukoms.
       - text: Jos bus ištrintos.

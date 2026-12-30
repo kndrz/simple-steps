@@ -30,7 +30,7 @@ skills: {unknown-program: 'Nepaleisti programos, kurios kompiuteris nepažįsta'
 platforms: [windows, mac]
 short:
   - Atsisiuntėte programą, o kompiuteris ją sustabdė ir įspėja? Jis tokios programos nepažįsta ir neleidžia jos paleisti.
-  - Įspėjimo neapeikite. „Windows“ kompiuteryje spustelėkite mygtuką lango apačioje dešinėje. „Mac“ kompiuteryje – „Move to Trash“.
+  - Įspėjimo neapeikite. „Windows“ kompiuteryje spustelėkite mygtuką lango apačioje dešinėje. „Mac“ kompiuteryje spustelėkite „Move to Trash“.
   - Puslapis ar laiškas moko, kaip įspėjimą apeiti? Taip elgiasi sukčiai.
   - Programos tikrai reikia? Atsisiųskite ją iš „Microsoft Store“, „App Store“ ar programos kūrėjo svetainės.
 steps:

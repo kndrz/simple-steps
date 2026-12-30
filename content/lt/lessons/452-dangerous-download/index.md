@@ -51,7 +51,7 @@ steps:
   - title: Patikrinkite, ar apsauga įjungta
     kind: do
     away: browser
-    text: „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada „Nustatymai“. Kairėje spustelėkite **Privatumas ir sauga** (1), tada „Sauga“. Turi būti pažymėta **Įprasta apsauga** (2) arba „Sustiprinta apsauga“.
+    text: Naršyklės „Chrome“ viršuje dešinėje spustelėkite tris taškus, tada „Nustatymai“. Kairėje spustelėkite **Privatumas ir sauga** (1), tada „Sauga“. Turi būti pažymėta **Įprasta apsauga** (2) arba „Sustiprinta apsauga“.
     image:
       src: media/shared/chromedl/protection.svg
       alt: 'Naršyklės nustatymai. 1 – kairėje apibrėžta sąrašo eilutė su skydo ženklu. 2 – dešinėje, tarp trijų pasirinkimų, apibrėžtas pažymėtas vidurinis.'

@@ -30,7 +30,7 @@ teaches: [mobile-data]
 skills: {mobile-data: Pažiūrėti mobiliųjų duomenų naudojimą}
 platforms: [android, iphone]
 short:
-  - „Android“ telefono nustatymuose ieškokite žodžių „Duomenų naudojimas“, „iPhone“ nustatymuose atidarykite eilutę „Mobilusis ryšys“.
+  - „Android“ telefono nustatymuose ieškokite žodžių „Duomenų naudojimas“, „iPhone“ telefono nustatymuose atidarykite eilutę „Mobilusis ryšys“.
   - Viršuje matysite, kiek išnaudota; žemiau – kurios programėlės naudoja daugiausia.
   - „Android“ telefone nusistatykite įspėjimą, „iPhone“ telefone išjunkite duomenis godžiai programėlei.
   - Namie prisijunkite prie „Wi-Fi“ – jis paprastai plano nenaudoja.

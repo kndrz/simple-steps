@@ -17,7 +17,7 @@
 # Pictures: drawings without words (media/shared/keyboard/own-letters*.svg); the letters are drawn as strokes.
 id: 181-own-letters-computer
 status: published
-translatedFrom: {lang: lt, source: "d43de9cf6424", practice: "6d873c23e710"}
+translatedFrom: {lang: lt, source: "eaa6f76299ea", practice: "6d873c23e710"}
 countryChecked: [short 1, step 1 tip, step 5 tip]
 order: 452
 group: device

@@ -13,7 +13,7 @@ status: published
 order: 593
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "2bbded2ae1d0", practice: "9646ff832bd7"}
+translatedFrom: {lang: lt, source: "1a39895eb69b", practice: "9646ff832bd7"}
 unverified: "“My Ad Center” and “Personalised ads” come from Google's help; nobody has seen the switch or the “Turn off” key on a real screen"
 title: Ads follow you around? Turn off personalised ads
 summary: You looked at shoes, and for days you see shoe ads everywhere? You can turn off personalised ads in your Google account.

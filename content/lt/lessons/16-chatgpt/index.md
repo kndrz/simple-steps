@@ -86,7 +86,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     sensitive: true
     text: |
-      „Google“ paskyra tinka ir programėlei „ChatGPT“: ją turite, jei naudojatės „Gmail“ arba „Android“ telefonu.
+      Naudojatės „Gmail“ arba „Android“ telefonu? Jūsų „Google“ paskyra tinka ir programėlei „ChatGPT“.
     there: Ten spauskite **Prisijungti** (1), **Tęsti su „Google“** (2) ir pasirinkite savo paskyrą.
     image:
       src: media/shared/chatgpt/sign-up.svg
@@ -109,7 +109,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Šis pokalbis liko sąraše. Telefone sąrašą atidarysite paspaudę dvi linijas viršuje kairėje (1).
-    there: Ten atidarykite pokalbį apie pyragą (2), parašykite „O be kiaušinių?“ (3) ir paspauskite rodyklę (4).
+    there: Ten atidarykite tą pokalbį (2), parašykite „O be kiaušinių?“ (3) ir spauskite rodyklę (4).
     image:
       src: media/shared/chatgpt/history.svg
       alt: Kairėje kompiuteris su chatgpt.com. 2 žymi pokalbį sąraše kairėje, 3 – laukelyje įrašytą, dar neišsiųstą tęsinį, 4 – apvalų mygtuką su rodykle. Dešinėje padidintas telefono kampas, 1 žymi dvi linijas.

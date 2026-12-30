@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite nustatymus („System Settings“) › „Desktop & Dock“. Puslapio apačioje spustelėkite **Hot Corners** (1).
+    text: Atidarykite nustatymus „System Settings“ › „Desktop & Dock“. Puslapio apačioje spustelėkite **Hot Corners** (1).
     image:
       src: media/shared/corners/mac-dock.svg
       alt: 'Nustatymų langas. 1 – dešinėje, po jungiklių sąrašu, apibrėžtas mygtukas.'

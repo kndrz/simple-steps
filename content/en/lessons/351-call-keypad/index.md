@@ -14,7 +14,7 @@ status: published
 order: 620
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "946d95ace4ac", practice: "45ddfe495f31"}
+translatedFrom: {lang: lt, source: "c34cb2e8e202", practice: "45ddfe495f31"}
 title: A recording says “press 1”? Open the keypad during the call
 summary: You called your bank or a clinic, and a recording reads out numbers? The keypad is hidden during a call; here's how to open it.
 minutes: 3

@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Ištrinti naršymo duomenis** (2).
+    text: Naršyklės „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Ištrinti naršymo duomenis** (2).
     image:
       src: media/shared/history/history-menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšlinės ženklu.'

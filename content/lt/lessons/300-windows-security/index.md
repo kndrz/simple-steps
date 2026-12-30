@@ -91,6 +91,6 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – viršuje dešinėje apibrėžtas baltas mygtukas mėlynu kraštu.'
       marked: ['Apie „ChromeOS“', 'Patikrinkite, ar nėra naujinių']
-    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
+    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Ant mygtuko dabar parašyta „Paleisti iš naujo“? Spustelėkite jį.
 ---
 Svetainėje iššoko langas „Rasta virusų!“ su telefono numeriu? Tai ne „Windows“ sauga, o apgavystė – ką daryti, rodo [141 pamoka](lesson:141-fake-virus-page). Kaip atnaujinti kompiuterį, rodo [144 pamoka](lesson:144-update-computer).

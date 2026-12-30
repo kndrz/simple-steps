@@ -54,7 +54,7 @@ steps:
     only: [windows, mac]
     away: none
     field: Parašykite čia
-    text: Paspauskite Caps Lock (1) ir parašykite vardą – raidės bus didžiosios. Paspauskite dar kartą ir parašykite vėl.
+    text: Paspauskite Caps Lock (1) ir parašykite vardą – raidės bus didžiosios. Paspauskite vėl ir rašykite.
     image:
       src: media/shared/keyboard/caps-lock.svg
       alt: 'Kairė klaviatūros dalis. 1 – apibrėžtas platus klavišas virš Shift, su rodykle aukštyn ir lemputės tašku.'
@@ -74,7 +74,7 @@ steps:
     only: [windows]
     away: none
     field: Parašykite čia
-    text: Paspauskite Num Lock (1) – klavišą skaičių bloko viršuje kairėje. Tada parašykite 123.
+    text: Skaičių bloku parašykite 123. Nerašo? Paspauskite Num Lock (1) – klavišą bloko viršuje kairėje.
     image:
       src: media/shared/keyboard/num-lock.svg
       alt: 'Skaičių blokas. 1 – viršuje kairėje apibrėžtas klavišas su spynos ženklu ir skaitmeniu 1; virš bloko – lemputės taškas.'

@@ -10,7 +10,7 @@ check:
         right: true
         why: Rodyklė žemyn reiškia atsisiuntimą į telefoną.
       - text: Eilutė su dviem kvadratėliais.
-        why: Ji tik nukopijuoja – paveikslėlis neišsisaugos.
+        why: Ji paveikslėlį tik nukopijuoja, bet neišsaugo.
       - text: Eilutė su rodykle iš dėžutės.
         why: Ji siunčia paveikslėlį kitam, bet pas jus jis neliks.
   - question: Prieš savaitę išsaugojote recepto nuotrauką. Šiandien puslapio nebėra. Kas nutiko nuotraukai?

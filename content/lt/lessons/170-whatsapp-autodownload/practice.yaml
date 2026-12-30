@@ -4,7 +4,7 @@ check:
   - question: Darbo grupė kasdien siunčia dešimtis vaizdo įrašų. Kaip neleidžiate jiems užpildyti telefono?
     answers:
       - text: Išeinu iš grupės.
-        why: Nebūtina. Užtenka, kad vaizdo įrašai nesisiųstų patys.
+        why: Nebūtina. Užtenka, kad vaizdo įrašai nebūtų atsisiunčiami savaime.
       - text: Išjungiu jų automatinį atsisiuntimą.
         right: true
         why: Telefonas juos atsisiųs tik tada, kai paspausite.

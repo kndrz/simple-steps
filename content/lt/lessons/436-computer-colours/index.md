@@ -36,10 +36,10 @@ skills: {computer-colours: Grąžinti įprastas kompiuterio ekrano spalvas}
 platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris nesugedo – įsijungė spalvų nustatymas. Jį galima išjungti.
-  - „Windows“ ekranas juodas su ryškiomis raidėmis? Laikydami nuspaustus kairįjį Alt ir kairįjį Shift, paspauskite Print Screen.
-  - „Windows“ ekranas pilkas ar kaip negatyvas? Atidarykite nustatymus „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Spalvų filtrai“ ir išjunkite jungiklį.
+  - „Windows“ kompiuterio ekranas juodas su ryškiomis raidėmis? Laikydami nuspaustus kairįjį Alt ir kairįjį Shift, paspauskite Print Screen.
+  - „Windows“ kompiuterio ekranas pilkas ar kaip negatyvas? Atidarykite nustatymus „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Spalvų filtrai“ ir išjunkite jungiklį.
   - „Mac“ kompiuteryje atidarykite nustatymus „System Settings“ › „Accessibility“ › „Display“. Išjunkite jungiklius „Invert colors“ ir „Color filters“.
-  - „Chromebook“ nustatymuose atidarykite skiltį „Pritaikomumas“ › „Ekranas ir didinimas“. Išjunkite spalvų inversiją ir spalvų taisymą.
+  - „Chromebook“ kompiuterio nustatymuose atidarykite skiltį „Pritaikomumas“ › „Ekranas ir didinimas“. Išjunkite spalvų inversiją ir spalvų taisymą.
 steps:
   - title: Kaip tai atrodo
     kind: read

@@ -26,7 +26,7 @@ teaches: [message-yourself]
 skills: {message-yourself: Rašyti žinutes sau programėlėje „WhatsApp“}
 platforms: [android, iphone]
 short:
-  - Pradėkite naują pokalbį. „Android“ telefone paspauskite žalią mygtuką apačioje dešinėje, „iPhone“ – pliusą viršuje dešinėje.
+  - Pradėkite naują pokalbį. „Android“ telefone paspauskite žalią mygtuką apačioje dešinėje, „iPhone“ telefone – pliusą viršuje dešinėje.
   - Kontaktų sąrašo viršuje paspauskite savo vardą su nuotrauka.
   - Parašykite, ką norite prisiminti, ir išsiųskite.
   - Šį pokalbį matote tik jūs.

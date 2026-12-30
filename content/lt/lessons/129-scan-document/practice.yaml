@@ -24,7 +24,7 @@ check:
       - text: Daugiau šviesos ir tamsus stalas.
         right: true
         why: Tada telefonas aiškiai mato lapo kraštus.
-      - text: Fotografuoti iš kuo toliau, nuo kitos kambario pusės.
+      - text: Fotografuoti kuo iš toliau, nuo kitos kambario pusės.
         why: Lapas bus mažas ir neryškus. Laikykite telefoną virš jo.
       - text: Užtamsinti kambarį.
         why: Bus dar tamsiau. Reikia daugiau šviesos.

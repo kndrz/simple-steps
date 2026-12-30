@@ -9,7 +9,7 @@ check:
         why: Pavyks, bet iššvaistysite popierių ir dažus. Užtenka nurodyti puslapį.
       - text: Ieškau kitos programos, kuri spausdina po vieną puslapį.
         why: Nereikia – tai moka tas pats spausdinimo langas.
-  - question: Spausdinimo lange savo spausdintuvo sąraše nerandate. Ką darote pirmiausia?
+  - question: Spausdinimo lange nerandate savo spausdintuvo. Ką darote pirmiausia?
     answers:
       - text: Patikrinu, ar spausdintuvas įjungtas ir prijungtas prie to paties „Wi-Fi“.
         right: true

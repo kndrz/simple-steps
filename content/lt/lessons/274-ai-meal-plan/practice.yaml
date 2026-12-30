@@ -19,7 +19,7 @@ check:
         why: DI gali suklysti, todėl etiketę parduotuvėje perskaitykite patys.
       - text: Atsisakau meniu – su alergija DI nepadės.
         why: DI padės, jei pasakysite apie alergiją. Sudėtį vis tiek tikrinkite.
-  - question: Sąrašas ilgas ir išmėtytas. Kaip parduotuvėje sutaupyti laiko?
+  - question: Sąrašas ilgas ir išmėtytas, o parduotuvėje norite sutaupyti laiko. Ką darote?
     answers:
       - text: Paprašau DI suskirstyti sąrašą pagal parduotuvės skyrius.
         right: true

@@ -46,7 +46,7 @@ steps:
       src: media/shared/calendar/calendar-open-android.svg
       alt: 'Telefonas su mėnesio kalendoriumi, šalia padidintas apatinis dešinysis kampas. 1 – apibrėžtas mygtukas su pliuso ženklu. Tas pats kampas su meniu: 2 – apibrėžta eilutė su kalendoriaus ženklu.'
       marked: [Sukurti, Įvykis]
-    tip: „Samsung“ telefone galite naudoti ir jo paties programėlę „Kalendorius“. Pliuso ženklas ten irgi apačioje dešinėje.
+    tip: „Samsung“ telefone galite naudotis ir jo paties programėle „Kalendorius“. Pliuso ženklas ten irgi apačioje dešinėje.
   - title: Įrašykite ir išsaugokite
     kind: do
     only: [android]

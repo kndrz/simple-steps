@@ -4,7 +4,7 @@ status: published
 order: 402
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "402a2c781fd0", practice: "4915fc273182"}
+translatedFrom: {lang: lt, source: "9df868681733", practice: "4915fc273182"}
 title: Selling online? A “link to receive your money” is a scam
 summary: A buyer sends a link where you type your card details to get paid? It's scammers. You never need your card number to receive money.
 minutes: 3

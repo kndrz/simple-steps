@@ -62,7 +62,7 @@ steps:
       src: media/shared/window/pin-windows.svg
       alt: 'Ekranas su atidarytu skaičiuotuvu ir meniu. 1 – apatinėje juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta vidurinė eilutė su smeigtuko ženklu.'
       marked: [Prisegti prie užduočių juostos]
-    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Meniu yra **Atsegti nuo užduočių juostos**? Programa jau prisegta.
+    tip: Neturite pelės? Jutiklinį pultą spustelėkite dviem pirštais. Meniu yra eilutė **Atsegti nuo užduočių juostos**? Programa jau prisegta.
   - title: Prisekite skaičiuotuvą
     kind: do
     only: [mac]
@@ -72,7 +72,7 @@ steps:
       src: media/shared/window/pin-mac.svg
       alt: 'Ekranas su skaičiuotuvu ir dviem meniu. 1 – juostoje apibrėžta skaičiuotuvo piktograma. 2 – meniu apibrėžta antroji eilutė su rodykle. 3 – šalia atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Options, Keep in Dock]
-    tip: Prie Palikti juostoje (**Keep in Dock**) jau yra varnelė? Programa jau prisegta.
+    tip: Prie eilutės Palikti juostoje (**Keep in Dock**) jau yra varnelė? Programa jau prisegta.
   - title: Prisekite skaičiuotuvą
     kind: do
     only: [chromebook]

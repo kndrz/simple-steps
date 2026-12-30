@@ -35,10 +35,10 @@ steps:
       - text: Draugas atsiuntė nuotrauką iš atostogų
         why: Užtenka širdelės – jis matys, kad nuotrauka jums patiko.
         good: true
-      - text: 'Darbo grupėje: „Rytoj pradedame 8 val.“'
+      - text: 'Darbo grupėje rašoma: „Rytoj pradedame 8 val.“'
         why: Ženklas parodys, kad žinią gavote.
         good: true
-      - text: 'Šeimos grupėje: „Kas rytoj pasiims vaikus iš mokyklos?“'
+      - text: 'Šeimos grupėje klausiama: „Kas rytoj pasiims vaikus iš mokyklos?“'
         why: Čia atsakykite žodžiais – ženklas nepasakys, ar galite.
         good: false
   - title: Paspauskite širdelę

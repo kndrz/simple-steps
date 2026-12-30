@@ -17,7 +17,7 @@ check:
     answers:
       - text: Profilio paveikslėlį viršuje dešinėje.
         right: true
-        why: Ten yra „Pridėti „Chrome“ profilį“.
+        why: Atsidariusiame meniu pridėsite profilį.
       - text: Adreso eilutę.
         why: Ten rašomi adresai. Profiliai – po paveikslėliu.
       - text: Pliuso ženklą šalia skirtukų.

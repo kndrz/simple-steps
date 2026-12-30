@@ -133,4 +133,4 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – padidinto paieškos laukelio dešinėje apibrėžtas kryželis. 2 – visų nuotraukų tinklelyje geltona rodyklė rodo žemyn.'
     tip: Matote aplankus, o ne nuotraukas? Apačioje paspauskite **Biblioteka**.
 ---
-Radote? Paspauskite nuotrauką ir galėsite ją nusiųsti ar parodyti. Panašiai randamas ir [senas el. laiškas](lesson:114-search-email). „Android“ paieškai reikia [atsarginės kopijos](lesson:36-photo-backup).
+Radote? Paspauskite nuotrauką ir galėsite ją nusiųsti ar parodyti. Panašiai randamas ir [senas el. laiškas](lesson:114-search-email). „Android“ telefono paieškai reikia [atsarginės kopijos](lesson:36-photo-backup).

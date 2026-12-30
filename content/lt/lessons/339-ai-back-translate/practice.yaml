@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 339 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Jūsų tekstas: „Atvyksiu penktadienį 10 valandą.“ Išvertus atgal: „Atvyksiu šeštadienį 10 valandą.“ Ką darote?'
+  - question: 'Parašėte: „Atvyksiu penktadienį 10 valandą.“ DI išvertė atgal: „Atvyksiu šeštadienį 10 valandą.“ Ką darote?'
     answers:
       - text: Prašau DI pataisyti dieną.
         right: true

@@ -19,7 +19,7 @@ status: published
 order: 446
 group: talk
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "9a0710cbe2fb", practice: "2095974b6af7"}
+translatedFrom: {lang: lt, source: "9a0710cbe2fb", practice: "bda780cc5f1f"}
 unverified: "Share Contact (iPhone) and Share contact (Google Contacts) come from help pages, not a real screen; nobody has seen Samsung's Share and Text in this language"
 title: Send a number from your contacts
 summary: Someone needs the electrician's or the doctor's number? Send it as a contact, with no reading out digits and no mistakes.

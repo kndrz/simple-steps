@@ -16,7 +16,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "a33fc4d2adcd", practice: "e7993fe644d5"}
+translatedFrom: {lang: lt, source: "5dc19688d6d4", practice: "e7993fe644d5"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe

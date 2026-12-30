@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/alerts/alert-check.svg, alert-check-computer.svg).
 id: 158-sign-in-alert
 status: published
-translatedFrom: {lang: lt, source: "56ad62704752", practice: "3e19aff558b2"}
+translatedFrom: {lang: lt, source: "545b74de1d53", practice: "3e19aff558b2"}
 order: 398
 group: safe
 reviewed: 2026-12-26

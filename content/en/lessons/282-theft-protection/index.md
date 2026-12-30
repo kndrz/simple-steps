@@ -8,7 +8,7 @@ unverified: "The Android path and switch names come from Google's help, the iPho
 order: 551
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c2cb60df1c2c", practice: "478fbbcf1e97"}
+translatedFrom: {lang: lt, source: "db74a5250b01", practice: "478fbbcf1e97"}
 title: Turn on your phone's theft protection
 summary: A thief can snatch your phone or watch you type your code. Turn on the protection now, and the phone locks itself.
 minutes: 3

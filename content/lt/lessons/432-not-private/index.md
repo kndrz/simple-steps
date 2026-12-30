@@ -64,7 +64,7 @@ steps:
     tip: Mėlynas mygtukas vadinasi „Uždaryti puslapį“? Paspauskite jį – tai tas pats.
   - title: Patikrinkite laikrodį
     kind: do
-    text: Jei įspėjimą rodo visos svetainės, dažniausiai kaltas neteisingas laikas. Pažiūrėkite, ar laikrodis ekrano kampe (1) rodo teisingą datą ir valandą.
+    text: Jei įspėjimą rodo visos svetainės, dažniausiai kaltas neteisingas laikas. Pažiūrėkite, ar laikrodis ekrano kampe (1) rodo teisingą datą ir laiką.
     image:
       src: media/shared/notprivate/clock.svg
       alt: 'Telefonas ir nešiojamasis kompiuteris. 1 – telefono ekrano viršuje ir kompiuterio ekrano apačioje dešinėje apibrėžti laikrodžiai.'

@@ -81,8 +81,8 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     sensitive: true
     text: |
-      Mygtukai angliški. Kodui gauti reikės mobiliojo telefono. Telefone kortelės „Get the app“ nespauskite.
-    there: Ten spauskite **Continue with Google**, įrašykite telefono numerį ir SMS kodą, tada spauskite **Verify code**.
+      Mygtukai angliški. Telefone kortelės „Get the app“ nespauskite. Kodą gausite į mobilųjį telefoną.
+    there: Ten spauskite **Continue with Google**, įrašykite numerį, SMS kodą ir spauskite **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.

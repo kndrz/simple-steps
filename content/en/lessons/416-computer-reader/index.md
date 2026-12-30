@@ -13,7 +13,7 @@
 id: 416-computer-reader
 status: published
 unverified: "the name of the Narrator switch wasn't checked on a real screen; the keyboards are drawn from the help pages"
-translatedFrom: {lang: lt, source: "b4d48491f4a1", practice: "b2fd27e1ff3b"}
+translatedFrom: {lang: lt, source: "848fd0469866", practice: "b2fd27e1ff3b"}
 order: 685
 group: device
 reviewed: 2026-12-28

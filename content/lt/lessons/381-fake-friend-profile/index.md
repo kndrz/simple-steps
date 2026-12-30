@@ -75,4 +75,4 @@ steps:
 ---
 Netikrų paskyrų pasitaiko ir „Instagram“, „Messenger“ ar „Viber“ programėlėse. Taisyklė ta pati: pažįstamas žmogus rašo iš naujos paskyros – pirmiausia paklauskite jo paties.
 
-Ką daryti, kai pinigų prašoma telefonu, rodo pamoka [Skambina „artimasis“ ir prašo pinigų](lesson:75-voice-clone-call), o kai jų prašo internete sutiktas žmogus – pamoka [Draugas internete prašo pinigų? Sustokite](lesson:196-romance-scam).
+Ką daryti, kai pinigų prašoma telefonu, rodo pamoka [Skambina „artimasis“ ir prašo pinigų](lesson:75-voice-clone-call). Jei jų prašo internete sutiktas žmogus, skaitykite pamoką [Draugas internete prašo pinigų? Sustokite](lesson:196-romance-scam).

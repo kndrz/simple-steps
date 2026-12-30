@@ -54,9 +54,9 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ bus statybinių prekių parduotuvės darbdavys, o jūs – kandidatas į pardavėjo vietą.
+      „ChatGPT“ bus darbdavys statybinių prekių parduotuvėje, o jūs – kandidatas į pardavėjo vietą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: Padėk man pasiruošti darbo pokalbiui. Tu – statybinių prekių parduotuvės darbdavys, aš – kandidatas į pardavėjo vietą. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Pradėk.
+    prompt: Padėk man pasiruošti darbo pokalbiui. Tu – darbdavys statybinių prekių parduotuvėje, aš – kandidatas į pardavėjo vietą. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Pradėk.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -67,9 +67,9 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ bus statybinių prekių parduotuvės darbdavys, o jūs – kandidatas į pardavėjo vietą.
+      „ChatGPT“ bus darbdavys statybinių prekių parduotuvėje, o jūs – kandidatas į pardavėjo vietą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: Padėk man pasiruošti darbo pokalbiui. Tu – statybinių prekių parduotuvės darbdavys, aš – kandidatas į pardavėjo vietą. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Pradėk.
+    prompt: Padėk man pasiruošti darbo pokalbiui. Tu – darbdavys statybinių prekių parduotuvėje, aš – kandidatas į pardavėjo vietą. Užduok po vieną klausimą ir palauk mano atsakymo. Po kiekvieno atsakymo trumpai pasakyk, kas buvo gerai ir ką pagerinti. Pradėk.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'

@@ -34,8 +34,8 @@ uses: [spot-scam]
 platforms: [android, iphone]
 short:
   - Į „WhatsApp“ grupę jus pridėjo nepažįstamasis? Nieko nerašykite ir nespauskite nuorodų.
-  - Paspauskite grupės pavadinimą viršuje, slinkite žemyn ir rinkitės **Išeiti iš grupės**.
-  - Siūlo uždarbį ar investicijas? Prieš išeidami paspauskite **Pranešti apie grupę**.
+  - Paspauskite grupės pavadinimą viršuje, slinkite žemyn ir pasirinkite **Išeiti iš grupės**.
+  - Grupėje siūlo uždarbį ar investicijas? Prieš išeidami paspauskite **Pranešti apie grupę**.
   - Nustatymuose paspauskite **Privatumas**, tada **Grupės** ir pasirinkite **Mano kontaktai**.
 steps:
   - title: Grupė, į kurią nesiprašėte

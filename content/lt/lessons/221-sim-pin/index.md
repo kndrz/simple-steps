@@ -54,7 +54,7 @@ country:
 steps:
   - title: Kurio kodo prašo telefonas?
     kind: spot
-    text: Paleistas iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį. Jį atpažinsite iš žodžio „SIM“. Ekrano kodą (2) naudojate kasdien. Vienas kito jie nepakeičia.
+    text: Paleistas iš naujo telefonas gali prašyti dviejų skirtingų kodų. SIM PIN (1) saugo jūsų telefono numerį. Šį kodą atpažinsite iš žodžio „SIM“. Ekrano kodą (2) naudojate kasdien. Vienas kito jie nepakeičia.
     image:
       src: media/shared/sim/which-code.svg
       alt: 'Du telefonai. 1 – pirmojo viršuje apibrėžtas SIM kortelės ženklas su spyna, po juo vieta keturiems skaitmenims. 2 – antrojo viršuje vien spyna, apibrėžta vieta ekrano kodui.'

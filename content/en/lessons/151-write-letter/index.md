@@ -4,7 +4,7 @@ status: published
 order: 391
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "cecc399ca219", practice: "4aee9ca361aa"}
+translatedFrom: {lang: lt, source: "aa0437032599", practice: "4aee9ca361aa"}
 unverified: "No one has seen Google Docs' “Untitled document”, “File”, “Download” and “PDF Document” in this language on a real screen"
 title: Write a letter on the computer and save it
 summary: Need to type an application or a letter, and there's no Word? Google Docs is free in the browser and saves by itself.

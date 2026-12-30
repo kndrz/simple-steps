@@ -54,7 +54,7 @@ steps:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
       unmarked: {Atidaryti deklaravimas.vmi.lt: earlier}
-    tip: Prisijungiama per „Elektroninius valdžios vartus“, banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainėje gali būti prašoma sutikti su taisyklėmis – sutikite.
+    tip: Prisijungiama per portalą „Elektroniniai valdžios vartai“, per banką ar mobiliuoju parašu (29 pamoka). Pirmą kartą svetainėje gali būti prašoma sutikti su taisyklėmis – sutikite.
   - title: Atidarykite deklaraciją
     kind: do
     away: true
@@ -81,7 +81,7 @@ steps:
     image:
       src: media/shared/tax/tax-result.svg
       alt: 'Santrauka naršyklėje. 1 – apibrėžta didelė suma 145,00. Dešinėje – rodyklė žemyn, apačioje – tamsus ir šviesus mygtukai.'
-    tip: VMI vedlyje mygtukas vadinasi „Peržiūrėti prieš pateikiant“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 d.
+    tip: VMI vedlyje mygtukas vadinasi „Peržiūrėti prieš pateikiant“. Primokėti reikia iki gegužės pradžios (tiksli data – VMI svetainėje). Laiku deklaravusiems permoka grąžinama iki liepos 31 dienos.
   - title: Pateikite
     kind: do
     away: true

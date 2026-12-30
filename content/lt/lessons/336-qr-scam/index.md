@@ -47,7 +47,7 @@ steps:
       alt: 'Telefone atidarytas nežinomo siuntėjo el. laiškas. 1 – apibrėžta raudona eilutė su įspėjimo ženklu ir laikrodžiu. 2 – po tekstu apibrėžtas didelis QR kodas.'
   - title: Kaip sumokėti saugiai?
     kind: read
-    text: Kodas atrodo įtartinai arba laiškas atėjo netikėtai. Ką darote?
+    text: Kodas atrodo įtartinai arba laiškas atėjo netikėtai. Ką daryti?
     compare:
       - text: Mokėti pačiame automate arba oficialioje programėlėje
         why: Tinka. Pinigai pateks ten, kur turi.

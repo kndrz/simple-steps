@@ -49,7 +49,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "14e33ba27aa0", practice: "c68b4c2eae80"}
+translatedFrom: {lang: lt, source: "70ab72fab5db", practice: "c68b4c2eae80"}
 countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe

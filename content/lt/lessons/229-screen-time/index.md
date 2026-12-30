@@ -80,7 +80,7 @@ steps:
     text: Programėlėje **Nustatymai** paspauskite **Ekrano laikas** (1).
     image:
       src: media/shared/screentime/open-iphone.svg
-      alt: '„iPhone“ nustatymų sąrašas. Šalia padidinta: 1 – apibrėžta eilutė su smėlio laikrodžio ženklu.'
+      alt: '„iPhone“ telefono nustatymų sąrašas. Šalia padidinta: 1 – apibrėžta eilutė su smėlio laikrodžio ženklu.'
       marked: [Ekrano laikas]
       unmarked: {Nustatymai: earlier}
     tip: Diagramos nėra? Ekrano laikas dar neįjungtas – įjunkite programų ir svetainių veiklą. Laikas bus skaičiuojamas nuo šiandien.
@@ -91,7 +91,7 @@ steps:
     text: Paspauskite diagramą (1). Viršuje pasirinkite **Diena** (2) – žemiau matysite programėles ir jų laiką.
     image:
       src: media/shared/screentime/chart-iphone.svg
-      alt: '„iPhone“ ekrano laikas: 2:45 ir septyni stulpeliai. 1 – apibrėžta diagrama. Šalia – kitas ekranas: 2 – viršuje apibrėžta dešinioji jungiklio dalis, žemiau programos su laikais 1:20, 0:50, 0:25.'
+      alt: '„iPhone“ telefono ekrano laikas: 2:45 ir septyni stulpeliai. 1 – apibrėžta diagrama. Kitas ekranas: 2 – viršuje apibrėžta dešinioji jungiklio dalis, žemiau programos su laikais 1:20, 0:50, 0:25.'
       marked: [diagramą, Diena]
     tip: Norite riboti? Ekrano laike yra „Prastova“ ir „Programų apribojimai“.
 ---

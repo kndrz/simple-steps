@@ -22,7 +22,7 @@ check:
     answers:
       - text: Lygiai ir ne per daug.
         right: true
-        why: Lygūs lapai be vargo patenka į spausdintuvą.
+        why: Lygiai sudėti lapai be vargo patenka į spausdintuvą.
       - text: Kuo daugiau, tuo geriau.
         why: Perpildytame dėkle lapai stringa.
       - text: Bet kaip – spausdintuvas susitvarkys.

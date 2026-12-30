@@ -112,7 +112,7 @@ steps:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje mygtuko **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Programėlės „Wikipedia“ puslapyje rodomi milijonai atsisiuntimų. Vietoje mygtuko **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]

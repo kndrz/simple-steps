@@ -73,7 +73,7 @@ steps:
       - text: Telefonu pasakoti, kas rodoma ekrane
         why: Sunku nupasakoti, o padedančiam žmogui tenka spėlioti.
         good: false
-      - text: Leisti kitam per programą valdyti jūsų telefoną
+      - text: Leisti kitam per programėlę valdyti jūsų telefoną
         why: Jis matytų viską, kas telefone. Įraše – tik tai, ką parodote patys.
         good: false
       - text: Nusiųsti 20 sekundžių ekrano įrašą

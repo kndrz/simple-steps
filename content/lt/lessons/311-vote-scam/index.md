@@ -39,7 +39,7 @@ steps:
       got:
         from: Ana
         text: 'Labas! Mano dukra dalyvauja šokių konkurse 🙏 **Gal gali už ją balsuoti?** Užtruks minutę: **balsuok-uz-ema.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Atsidaro balsavimo puslapis. Kad balsas būtų įskaitytas, prašoma įrašyti kodą „WhatsApp“ programėlėje.

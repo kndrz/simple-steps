@@ -74,7 +74,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Mūsų pavyzdys – vonios grindys. „ChatGPT“ apskaičiuos per kelias sekundes.
-    there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
+    there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
       Padėk apskaičiuoti, kiek pirkti plytelių. Vonios grindys – 2,4 m ilgio ir 1,8 m pločio. Vienoje dėžėje – 1,44 m² plytelių. Pridėk 10 % atsargą pjovimui. Parodyk kiekvieną skaičiavimo žingsnį ir dėžes suapvalink į didesnę pusę.
     image:

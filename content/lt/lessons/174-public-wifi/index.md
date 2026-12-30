@@ -34,7 +34,7 @@ steps:
   - title: Kurį tinklą rinktis
     kind: read
     text: |
-      Sąraše gali būti keli panašūs tinklai. Tinklo pavadinimo paklauskite darbuotojų arba raskite jį ant lentelės. Viešas tinklas dažnai be spynelės (1).
+      Sąraše gali būti keli panašūs tinklai. Tinklo pavadinimo paklauskite darbuotojų arba raskite jį ant lentelės. Viešas tinklas dažnai būna be spynelės (1).
     image:
       src: media/shared/public-wifi/public-list.svg
       alt: 'Telefono „Wi-Fi“ sąrašas: keturi tinklai, trys su spynele. 1 – apibrėžtas tinklas be spynelės.'

@@ -114,6 +114,14 @@ finds the same mistake twice.
 | leiskite visiems jums siųsti | leiskite visiems siųsti jums | *visiems jums* reads as "all of you" |
 | slinkite iki galo (a finger selecting text) | veskite pirštą iki teksto galo | *slinkti* is the site's word for scrolling |
 | po 17 val., 11.52 val., tel. | po 17 valandos, 11.52, telefonas | only the short forms listed below |
+| „iPhone“ apačioje; „Chrome“ viršuje dešinėje; „Mac“ naršyklėje | „iPhone“ telefono apačioje; naršyklės „Chrome“ viršuje dešinėje; „Mac“ kompiuterio naršyklėje | a device or app name in quotes cannot show the genitive either |
+| nuslinkite pirštu iki spynos; slinkite iki teksto galo (dragging) | nuveskite pirštą iki spynos; veskite pirštą iki teksto galo | a finger dragged without lifting is *vesti*; *slinkti* is scrolling only |
+| Telefone: palaikykite… Kompiuteryje: spustelėkite… | Telefone palaikykite… Kompiuteryje spustelėkite… | a place and a colon before an imperative is "On a phone:" |
+| Nuomotojo laiškas: „…“; Užrašuose: 960 € | Nuomotojas laiške rašo: „…“; Užrašuose parašyta: 960 € | a noun and a colon is not a sentence, in practice questions too |
+| bilietas atsisiuntė; nuotrauka dar neatsisiuntė | bilietas atsisiųstas; nuotrauka dar neatsisiųsta | a file does not download itself |
+| Paklauskite darbuotojų slaptažodžio | Slaptažodžio paklauskite darbuotojų | two genitives side by side read as "the staff's password" |
+| Šiuos dalykus darykite patys: 1. Įrašykite… (a list of rules) | …darote patys: 1. Įrašote… | an imperative in a list of rules reads as "do it now" |
+| 2025 m. kovo 1 d. (our own words, a prompt) | 2025 metų kovo 1 dienos | spell out; a quoted sample letter or invoice may keep the short forms real ones use |
 
 Commas: before *kad, kuris, kai, nes, o, bet, jei*; around a participle clause that has its own
 subject (*Išjungus jungiklį, pokalbiai niekur nedingsta*). No comma between two clauses joined by

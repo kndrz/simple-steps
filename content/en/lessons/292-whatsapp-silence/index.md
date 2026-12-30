@@ -18,7 +18,7 @@ status: published
 order: 561
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "6daa0dda2a0c", practice: "f4d2f3b8cdd0"}
+translatedFrom: {lang: lt, source: "8cc3bdebcd77", practice: "f4d2f3b8cdd0"}
 unverified: "The steps come from WhatsApp's English help pages; nobody has checked the in-app words on a real phone"
 title: Strangers call you on WhatsApp? Silence them
 summary: Scammers call on WhatsApp too, often from foreign numbers. One switch silences them; people in your contacts ring as usual.

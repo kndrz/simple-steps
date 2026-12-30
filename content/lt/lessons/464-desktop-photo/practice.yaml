@@ -12,9 +12,9 @@ check:
         why: Fone ji atsiras tik tada, kai ją ten nustatysite.
   - question: „Windows“ kompiuteryje radote nuotrauką. Kaip padaryti ją ekrano fonu?
     answers:
-      - text: Spustelėti ją dešiniuoju pelės mygtuku ir pasirinkti „Nustatyti kaip darbalaukio foną“.
+      - text: Spustelėti ją dešiniuoju pelės mygtuku ir pasirinkti darbalaukio foną.
         right: true
-        why: Nuotrauka iškart atsiras ekrano fone.
+        why: Meniu spustelėkite „Nustatyti kaip darbalaukio foną“ – nuotrauka iškart atsiras ekrano fone.
       - text: Du kartus spustelėti ją kairiuoju pelės mygtuku ir laukti.
         why: Taip nuotrauka tik atsidarys peržiūrai.
       - text: Nutempti ją į šiukšliadėžę ir atgal.

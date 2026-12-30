@@ -38,7 +38,7 @@ steps:
     text: Ekranas staiga priartėja – matyti tik kelios didelės programėlės, o paspaudimai neveikia kaip įprasta. Tai didinimas, skirtas tiems, kam sunku įžiūrėti smulkų tekstą. Dažniausiai jis įsijungia, kai keliais pirštais ar kelis kartus greitai paspaudžiate ekraną.
     image:
       src: media/shared/screenzoom/zoomed.svg
-      alt: 'Du telefonai. Kairėje – pradžios ekranas su programėlių ženklais. Dešinėje – tas pats ekranas, tik labai priartintas: matyti kelios didelės programėlės, nukirptos kraštuose.'
+      alt: 'Du telefonai. Kairėje – pradžios ekranas su programėlių piktogramomis. Dešinėje – tas pats ekranas, tik labai priartintas: matyti kelios didelės programėlės, nukirptos kraštuose.'
   - title: Grąžinkite dydį
     kind: do
     away: true

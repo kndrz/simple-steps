@@ -5,7 +5,7 @@ order: 349
 group: device
 reviewed: 2026-12-26
 sensitive: true
-translatedFrom: {lang: lt, source: "bd1be2fe0f2d", practice: "5ab596e1aae2"}
+translatedFrom: {lang: lt, source: "4514f6dcd235", practice: "5ab596e1aae2"}
 unverified: "Nobody has checked where the Android and iPhone keys are on a real phone"
 title: Let a guest on your Wi-Fi without the password
 summary: A guest asks for your Wi-Fi password? Show a code on your phone. They scan it and they're on.
@@ -62,7 +62,7 @@ steps:
     text: The guest points their phone's camera at the code. An offer to join appears on the screen (1). Once they press it, the Wi-Fi works.
     image:
       src: media/shared/wifiqr/wifiqr-guest.svg
-      alt: 'Two phones. On the left, the code on the screen. On the right, the camera showing that code, with a yellow button with a Wi-Fi sign under it, outlined.'
+      alt: 'Two phones. On the left, the code on the screen. On the right, the camera showing that code. 1: under it, a yellow button with a Wi-Fi sign, outlined.'
     tip: The code contains your password, so only show it to people you choose.
 ---
 Guest already joined? Next time, their phone joins your Wi-Fi by itself.

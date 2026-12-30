@@ -15,7 +15,7 @@
 # again, enlarged, beside the phone. No words, every text is a bar.
 id: 84-mobile-data
 status: published
-translatedFrom: {lang: lt, source: "fdd56f1a1d99", practice: "56c92eacbb3b"}
+translatedFrom: {lang: lt, source: "b3f616212bbb", practice: "56c92eacbb3b"}
 order: 312
 group: device
 reviewed: 2026-12-25

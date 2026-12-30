@@ -52,6 +52,6 @@ steps:
       alt: 'Telefonas su klaviatūra skambučio metu. 1 – apibrėžtas klavišas 1. 2 – apibrėžtas klavišas su grotelėmis.'
     tip: Nespėjote išgirsti? Palaukite – dažniausiai įrašas pasirinkimus pakartoja. Skambutį baigsite paspaudę raudoną mygtuką, kaip visada.
 ---
-Kad girdėtumėte įrašą ir laikydami telefoną priešais save, įjunkite garsiakalbį – kaip, rodo pamoka [„Prastai girdite pašnekovą? Pagarsinkite“](lesson:59-call-sound). Kai atsilieps žmogus, garsiakalbį galite išjungti.
+Kad girdėtumėte įrašą ir laikydami telefoną priešais save, įjunkite garsiakalbį. Kaip tai padaryti, rodo pamoka [„Prastai girdite pašnekovą? Pagarsinkite“](lesson:59-call-sound). Kai atsilieps žmogus, garsiakalbį galite išjungti.
 
-Įraše prašoma surinkti asmens kodą? Darykite tai tik tada, kai paskambinote patys – oficialioje svetainėje ar ant kortelės parašytu numeriu.
+Įraše prašoma surinkti asmens kodą? Darykite tai tik tada, kai paskambinote patys – oficialioje svetainėje ar kortelėje nurodytu numeriu.

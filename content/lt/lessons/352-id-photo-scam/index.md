@@ -38,7 +38,7 @@ steps:
       got:
         from: Ieva, personalo skyrius
         text: 'Sveiki! Jūsų kandidatūra tinka, darbą galite pradėti **jau rytoj**. Sutarčiai paruošti atsiųskite **tapatybės kortelės nuotrauką iš abiejų pusių** ir **nuotrauką, kurioje laikote kortelę rankoje**.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Darbas atrodo geras, o prašymas – paprastas.

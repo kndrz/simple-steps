@@ -15,7 +15,7 @@
 # Pictures: drawings without words (media/shared/keyboard/caps-lock.svg, caps-lock-chromebook.svg, num-lock.svg).
 id: 184-caps-lock
 status: published
-translatedFrom: {lang: lt, source: "834c36106f25", practice: "0d4158de2899"}
+translatedFrom: {lang: lt, source: "dfbea35e6670", practice: "0d4158de2899"}
 order: 453
 group: device
 reviewed: 2026-12-27
@@ -74,7 +74,7 @@ steps:
     only: [windows]
     away: none
     field: Type here
-    text: Press Num Lock (1), the key at the top left of the number block. Then type 123.
+    text: Type 123 on the number block. No digits? Press Num Lock (1), the key at its top left.
     image:
       src: media/shared/keyboard/num-lock.svg
       alt: 'A number block. 1: the key at the top left, with a padlock sign and the digit 1, outlined; above the block, a light dot.'

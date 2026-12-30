@@ -75,7 +75,7 @@ steps:
     text: Po vietos pavadinimu parašyta, ar ji dabar dirba (1). Žalias žodis – dirba, raudonas – ne, oranžinis – netrukus užsidarys. Šalia parašyta, kada užsidarys ar atsidarys. Paspauskite tą eilutę – atsiras visos savaitės darbo laikas (2).
     image:
       src: media/shared/hours/hours-card.svg
-      alt: 'Du telefonai. 1 – šalia pirmo padidintas vietos kortelės viršus: po pavadinimu apibrėžta eilutė – žalias žodis ir pilkas laikas. 2 – antrame telefone atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
+      alt: 'Du telefonai. 1 – šalia pirmo telefono padidintas vietos kortelės viršus: po pavadinimu apibrėžta eilutė – žalias žodis ir pilkas laikas. 2 – antrame telefone atsidariusiame sąraše apibrėžtos septynios eilutės, šiandienos eilutė ryškesnė.'
     tip: Eilutė neatsidaro? Kortelę patraukite aukštyn ir ieškokite laikrodžio ženklo.
   - title: Raskite skambinimo mygtuką
     kind: do

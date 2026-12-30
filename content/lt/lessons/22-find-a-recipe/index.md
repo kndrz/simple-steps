@@ -115,7 +115,7 @@ steps:
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten ieškokite pagal savo žodžius, praleiskite reklamą su žyma **Remiama** (1) ir atidarykite rezultatą žemiau (2).
+    there: Ten ieškokite, praleiskite reklamą su žyma **Remiama** (1) ir atidarykite rezultatą po ja (2).
     image:
       src: media/shared/search/results-phone.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryželis. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.

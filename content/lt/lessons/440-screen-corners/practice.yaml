@@ -13,7 +13,7 @@ check:
         why: Langai neužsidarė – jie tik pasislėpė.
       - text: Taip, kompiuteris viską ištrynė.
         why: Kampas nieko netrina – tik paslepia langus.
-  - question: Kuriais klavišais dar galima grąžinti pasislėpusius „Windows“ langus?
+  - question: Kuriais klavišais „Windows“ kompiuteryje dar galima grąžinti pasislėpusius langus?
     answers:
       - text: „Windows“ klavišu ir D.
         right: true

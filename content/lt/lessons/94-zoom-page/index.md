@@ -71,10 +71,10 @@ steps:
   - title: Dabar – jūsų svetainė
     kind: do
     away: true
-    text: Naujame skirtuke atidarykite dažnai skaitomą svetainę – naujienas ar parduotuvę. Padidinkite ją lygiai taip. „Chrome“ adreso eilutėje atsiras didinamasis stiklas (1).
+    text: Naujame skirtuke atidarykite dažnai skaitomą svetainę – naujienas ar parduotuvę. Padidinkite ją lygiai taip. Naršyklės „Chrome“ adreso eilutėje atsiras didinamasis stiklas (1).
     image:
       src: media/shared/zoom/zoom-site.svg
       alt: 'Naršyklės langas su didelėmis raidėmis. 1 – adreso eilutės dešinėje apibrėžtas didinamasis stiklas su pliusu.'
     tip: Naršyklė įsimins šios svetainės dydį. Įprastas dydis grįš, kai, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspausite nulį.
 ---
-Norite, kad visos svetainės būtų didesnės? „Chrome“ nustatymuose atidarykite skiltį „Išvaizda“ ir prie eilutės „Puslapio mastelio keitimas“ pasirinkite didesnį skaičių. Telefone visas raides padidinsite nustatymuose (27 pamoka).
+Norite, kad visos svetainės būtų didesnės? Naršyklės „Chrome“ nustatymuose atidarykite skiltį „Išvaizda“ ir prie eilutės „Puslapio mastelio keitimas“ pasirinkite didesnį skaičių. Telefone visas raides padidinsite nustatymuose (27 pamoka).

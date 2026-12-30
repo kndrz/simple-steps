@@ -95,4 +95,4 @@ steps:
 ---
 Kitą kartą telefonas prisijungs pats, kai įjungsite degimą – tik palikite telefone įjungtą „Bluetooth“. Panašiai prijungiamos ir [belaidės ausinės](lesson:58-bluetooth).
 
-Grąžinate nuomotą ar svetimą automobilį? Jo telefono meniu ištrinkite savo telefoną – dažniausiai kartu dings kontaktai ir skambučių istorija.
+Grąžinate nuomotą ar svetimą automobilį? Jo ekrane atidarykite telefono meniu ir ištrinkite savo telefoną – dažniausiai kartu dings kontaktai ir skambučių istorija.

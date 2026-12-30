@@ -75,7 +75,7 @@ steps:
       alt: 'Du telefonai. 1 – puslapio viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusio meniu apatinėje dalyje apibrėžta eilutė su puslapio ženklu.'
       marked: [Rodyti skaitymo režimą]
     tip: Apačioje galite padidinti raides ir pakeisti fono spalvą. Pasirodė pranešimas, kad skaitymo režimas negalimas? Šiame puslapyje jis neveikia.
-  - title: „iPhone“ – „Safari“
+  - title: „iPhone“ telefone – „Safari“
     kind: do
     away: true
     only: [iphone]

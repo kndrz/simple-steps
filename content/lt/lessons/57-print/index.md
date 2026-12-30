@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Spausdinimo langą galite atidaryti naršyklėje, el. pašte ar dokumente. Jame pasirinksite spausdintuvą – tai pirmas laukelis (1), o apačioje spustelėsite spausdinimo mygtuką (2). Langas uždengs šį puslapį, todėl viską perskaitykite dabar.
+    text: Spausdinimo langą galite atidaryti naršyklėje, el. pašte ar dokumente. Lange pasirinksite spausdintuvą – tai pirmas laukelis (1), o apačioje spustelėsite spausdinimo mygtuką (2). Langas uždengs šį puslapį, todėl viską perskaitykite dabar.
     image:
       src: media/shared/print/print-window.svg
       alt: 'Kompiuterio ekranas su spausdinimo langu: lapo vaizdas ir laukeliai. 1 – apibrėžtas pirmasis laukelis su spausdintuvu. 2 – apačioje apibrėžtas tamsus mygtukas.'

@@ -31,7 +31,7 @@ short:
   - Telefone palaikykite pirštą ant paveikslėlio, kol atsiras meniu.
   - Kompiuteryje spustelėkite paveikslėlį dešiniuoju pelės mygtuku.
   - Meniu pasirinkite eilutę, kuri išsaugo vaizdą.
-  - Kompiuteryje ir „Android“ telefone paveikslėlį rasite aplanke „Atsisiuntimai“, „iPhone“ – programėlėje „Nuotraukos“.
+  - Kompiuteryje ir „Android“ telefone paveikslėlį rasite aplanke „Atsisiuntimai“, „iPhone“ telefone – programėlėje „Nuotraukos“.
 steps:
   - title: Kaip pasilikti paveikslėlį
     kind: read

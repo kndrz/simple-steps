@@ -12,7 +12,7 @@
 id: 380-star-email
 status: published
 unverified: "the iPhone Gmail screens are drawn from the Android drawing"
-translatedFrom: {lang: lt, source: "6fe30839db5c", practice: "ee3a59821246"}
+translatedFrom: {lang: lt, source: "6fe30839db5c", practice: "b55f984e573e"}
 order: 649
 group: talk
 reviewed: 2026-12-28

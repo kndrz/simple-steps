@@ -23,7 +23,7 @@ skills: {email-spam: Rasti laišką šlamšto aplanke}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Laukiamas laiškas neatėjo? Pirmiausia pažiūrėkite aplanke **Šlamštas**.
-  - Telefone paspauskite „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
+  - Telefone paspauskite programėlės „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
   - Kompiuteryje kairėje spustelėkite **Daugiau**, tada **Šlamštas**.
   - Radote? Pažymėkite **Ne šlamštas** – kiti tokie laiškai ateis kaip įprasta.
   - Tikro šlamšto nuorodų nespauskite.

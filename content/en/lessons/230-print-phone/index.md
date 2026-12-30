@@ -4,7 +4,7 @@ status: published
 order: 499
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "7e54fe5706d6", practice: "3a35fb281d2e"}
+translatedFrom: {lang: lt, source: "97267cc0543e", practice: "3a35fb281d2e"}
 unverified: "“Share” and “Print” come from Google's and Apple's help pages; nobody has read them off a real screen"
 title: Print from your phone
 summary: A ticket, a form or a photo on your phone? Print it straight from the phone on a Wi-Fi printer, no computer needed.

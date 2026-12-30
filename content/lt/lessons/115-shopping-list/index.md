@@ -51,7 +51,7 @@ steps:
       src: media/shared/shoplist/list-android.svg
       alt: 'Du telefono ekranai. 1 – kairiajame, užrašų sąraše, apačioje apibrėžtas pliuso mygtukas. 2 – dešiniajame atsidariusiame meniu apibrėžta eilutė su langelio ženklu.'
       marked: [Kurti, Sąrašas]
-    tip: „Samsung“ telefone galite atidaryti „Samsung Notes“ – langelį rasite įrankių juostoje. Neradote programėlės? Ieškokite pagal žodį „užrašai“.
+    tip: „Samsung“ telefone galite atidaryti programėlę „Samsung Notes“ – langelį rasite įrankių juostoje. Neradote programėlės? Ieškokite pagal žodį „užrašai“.
   - title: Sukurkite sąrašą
     kind: do
     only: [iphone]
@@ -60,7 +60,7 @@ steps:
     text: Atidarykite programėlę „Užrašai“. Apačioje dešinėje paspauskite **Naujas užrašas** (pieštukas kvadrate) (1). Parašykite „Pirkiniai“ ir pradėkite naują eilutę. Virš klaviatūros paspauskite **Kontrolinis sąrašas** (apskritimas su varnele) (2) ir įrašykite tris pirkinius.
     image:
       src: media/shared/shoplist/list-iphone.svg
-      alt: 'Du telefono ekranai. 1 – kairiajame apačioje dešinėje apibrėžtas pieštuko kvadrate ženklas. 2 – dešiniajame, virš klaviatūros, apibrėžtas apskritimas su varnele.'
+      alt: 'Du telefono ekranai. 1 – kairiajame apačioje dešinėje apibrėžtas ženklas – pieštukas kvadrate. 2 – dešiniajame, virš klaviatūros, apibrėžtas apskritimas su varnele.'
       marked: [Naujas užrašas, Kontrolinis sąrašas]
     tip: Pirma eilutė tampa užrašo pavadinimu – todėl pirmiausia rašote „Pirkiniai“. Baigę paspauskite **Atlikta**.
   - title: Pažymėkite nupirktą

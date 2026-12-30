@@ -23,7 +23,7 @@ skills: {translate-page: Išversti tinklalapį}
 platforms: [windows, mac, chromebook, android]
 short:
   - Kompiuteryje dešiniuoju pelės mygtuku spustelėkite tuščią puslapio vietą ir pasirinkite „Versti į …“.
-  - Telefone paspauskite „Chrome“ tris taškus viršuje, tada „Versti“.
+  - Telefono naršyklėje „Chrome“ paspauskite tris taškus viršuje, tada „Versti“.
   - Pasirinkite savo kalbą. Paspaudę kitą kalbą, grąžinsite originalą.
   - Vertimas ne visada tikslus – svarbaus dokumento vertimą pasitikrinkite.
 steps:
@@ -63,4 +63,4 @@ steps:
       alt: 'Telefonas. Viršuje juosta su vertimo ženklu ir dviem kalbomis. 1 – apibrėžta mėlyna, jūsų kalba. 2 – apibrėžta pilka, originalo kalba.'
     tip: Vertimas ne visada tikslus. Sutartį ar sąskaitą parodykite žmogui, kuris tą kalbą moka.
 ---
-Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ lietuviškai neverčia – įsidiekite „Chrome“: ji viršuje pasiūlys išversti. Užrašą ant daikto ar popieriaus išversite nufotografavę, kaip rodo pamoka „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.
+Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ į lietuvių kalbą neverčia – įsidiekite „Chrome“: ji viršuje pasiūlys išversti. Užrašą ant daikto ar popieriaus išversite nufotografavę, kaip rodo pamoka „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.

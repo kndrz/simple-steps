@@ -19,7 +19,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/zoom/).
 id: 94-zoom-page
 status: published
-translatedFrom: {lang: lt, source: "f234822a8466", practice: "41efdb13a278"}
+translatedFrom: {lang: lt, source: "c9b3ec3062e3", practice: "41efdb13a278"}
 order: 326
 group: internet
 reviewed: 2026-12-26

@@ -37,7 +37,7 @@ steps:
   - title: Palaikykite pirštą ant žinutės
     kind: do
     away: true
-    text: Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje. Palaikykite pirštą ant žinutės ar nuotraukos (1), kol ji pasižymės ir atsiras meniu.
+    text: Atidarykite pokalbį „Viber“, „WhatsApp“ ar „Messenger“ programėlėje. Palaikykite pirštą ant žinutės ar nuotraukos (1), kol ji bus pažymėta ir atsiras meniu.
     image:
       src: media/shared/forward/hold.svg
       alt: 'Telefone – grupės pokalbis. 1 – apibrėžta žinutė su nuotrauka, aplink ją – mėlynas fonas.'

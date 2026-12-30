@@ -30,8 +30,8 @@ platforms: [android, iphone]
 short:
   - Pažiūrėkite į lipduką ant modemo (interneto dėžutės) – prie žodžio „Password“ ar „Key“.
   - Lipduko slaptažodis netinka? Jį parodys telefonas, kuris jau prisijungęs.
-  - „iPhone“ nustatymuose paspauskite „Wi-Fi“, mygtuką „i“ prie savo tinklo, tada „Slaptažodis“.
-  - „Android“ nustatymuose paspauskite „Wi-Fi“, savo tinklo pavadinimą, tada kodo ženklą.
+  - „iPhone“ telefono nustatymuose paspauskite „Wi-Fi“, mygtuką „i“ prie savo tinklo, tada „Slaptažodis“.
+  - „Android“ telefono nustatymuose paspauskite „Wi-Fi“, savo tinklo pavadinimą, tada kodo ženklą.
 steps:
   - title: Pažiūrėkite į modemo lipduką
     kind: read

@@ -13,7 +13,7 @@ check:
         why: Vienas spustelėjimas aplanką tik pažymi. Spustelėkite du kartus.
       - text: Pasuku pelės ratuką.
         why: Sukant ratuką, puslapis slenka, bet aplankas neatsidaro. Spustelėkite du kartus.
-  - question: Nešiojamasis kompiuteris be pelės. Kaip spustelite dešiniuoju mygtuku?
+  - question: Turite nešiojamąjį kompiuterį be pelės. Kaip spustelite dešiniuoju mygtuku?
     answers:
       - text: Prijungiu pelę – kitaip nepavyks.
         why: Nereikia. Užtenka jutiklinio pulto ir dviejų pirštų.

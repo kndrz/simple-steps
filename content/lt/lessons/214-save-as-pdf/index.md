@@ -66,7 +66,7 @@ steps:
     only: [android]
     away: none
     onPhone: true
-    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Apatinę mygtukų eilę braukite į kairę, kol pamatysite **Spausdinti** (3). Dar nespauskite – langą uždarykite, perbraukę jį žemyn.
+    text: Paspauskite tris taškus viršuje (1), tada **Bendrinti** (2). Apatinę mygtukų eilę braukite į kairę, kol pamatysite mygtuką **Spausdinti** (3). Dar nespauskite – langą uždarykite, perbraukę jį žemyn.
     image:
       src: media/shared/savepdf/menu-android.svg
       alt: 'Du telefonai. 1 – naršyklės viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo lange apibrėžtas mygtukas su spausdintuvu.'
@@ -77,7 +77,7 @@ steps:
     only: [iphone]
     away: none
     onPhone: true
-    text: „Safari“ adreso kairėje paspauskite brūkšnelius (1), tada **Bendrinti** (2). Slinkite iki eilutės **Žymėjimas** (3), bet dar nespauskite – langą uždarykite, perbraukę jį žemyn. Brūkšnelių nėra? Paspauskite tris taškus arba kvadratą su rodykle.
+    text: Naršyklėje „Safari“, adreso kairėje, paspauskite brūkšnelius (1), tada **Bendrinti** (2). Slinkite iki eilutės **Žymėjimas** (3), bet dar nespauskite – langą uždarykite, perbraukę jį žemyn. Brūkšnelių nėra? Paspauskite tris taškus arba kvadratą su rodykle.
     image:
       src: media/shared/savepdf/menu-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje, adreso kairėje, apibrėžti brūkšneliai. 2 – meniu apibrėžta eilutė su rodykle aukštyn. 3 – bendrinimo sąraše apibrėžta eilutė su pieštuku.'

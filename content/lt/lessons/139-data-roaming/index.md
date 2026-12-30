@@ -49,7 +49,7 @@ country:
 short:
   - ES šalyse, Norvegijoje, Islandijoje, Lichtenšteine, Moldovoje ir Ukrainoje telefono internetas kainuoja kaip namie.
   - Kitur, pvz., Šveicarijoje, Didžiojoje Britanijoje ar Turkijoje, taip pat laive ir lėktuve jis gali brangiai kainuoti.
-  - Prieš tokią kelionę „Android“ telefono nustatymų paieškoje įrašykite „tarptinkl“, o „iPhone“ nustatymuose atidarykite skiltį „Mobilusis ryšys“ › „Mobiliojo ryšio duomenų parinktys“.
+  - Prieš tokią kelionę „Android“ telefono nustatymų paieškoje įrašykite „tarptinkl“, o „iPhone“ telefono nustatymuose atidarykite skiltį „Mobilusis ryšys“ › „Mobiliojo ryšio duomenų parinktys“.
   - Išjunkite tarptinklinio duomenų ryšio jungiklį. Internetas veiks per „Wi-Fi“.
   - ES šalyse jungiklį laikykite įjungtą – kitaip telefono internetas ten neveiks.
 steps:

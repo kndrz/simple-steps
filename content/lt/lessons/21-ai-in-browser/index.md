@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/browser/ai-panel.svg
       alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
-    tip: Su juo kalbate taip pat kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar su jūsų paskyra jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
+    tip: Su juo kalbate taip pat kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar su jūsų paskyra jis dar neveikia. Lietuvoje 2026 metų gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Paklauskite apie puslapį
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}

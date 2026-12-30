@@ -15,7 +15,7 @@ check:
       - text: Telefonas sugedo.
         why: Telefonas veikia. 1 ir 0 reiškia 10 sekundžių.
       - text: Laikmačiui reikia interneto.
-        why: Interneto nereikia. Kaltas surinktas laikas.
+        why: Interneto nereikia. Laikas surinktas ne taip.
       - text: Nustačiau 10 sekundžių, ne 10 minučių.
         right: true
         why: Skaitmenys rašomi iš dešinės. 10 minučių – 1, 0, 0, 0.

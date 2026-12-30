@@ -30,7 +30,7 @@ short:
   - „WhatsApp“ nustatymuose paspauskite **Privatumas**, tada **Skambučiai**.
   - Įjunkite jungiklį – skambučiai iš nepažįstamų numerių nebeskambės.
   - Jie liks skiltyje „Skambučiai“, tad svarbiam žmogui galėsite perskambinti.
-  - „Android“ telefone nustatymus rasite paspaudę tris taškus viršuje, „iPhone“ telefone – apačioje dešinėje.
+  - „Android“ telefone nustatymus rasite paspaudę tris taškus viršuje. „iPhone“ telefone jie yra apačioje dešinėje.
 steps:
   - title: Kas pasikeis
     kind: read

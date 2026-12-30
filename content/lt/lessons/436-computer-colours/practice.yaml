@@ -13,7 +13,7 @@ check:
         why: Plokštė sveika – tai tik nustatymas.
       - text: Kompiuteris užsikrėtė virusu.
         why: Virusas taip ekrano nenudažo – įsijungė spalvų nustatymas.
-  - question: Rašant laišką, „Windows“ ekranas pajuodo, o raidės tapo geltonos. Kuriuos klavišus spaudžiate?
+  - question: Rašant laišką, „Windows“ kompiuterio ekranas pajuodo, o raidės tapo geltonos. Kuriuos klavišus spaudžiate?
     answers:
       - text: Kairįjį Alt, kairįjį Shift ir Print Screen.
         right: true
@@ -22,7 +22,7 @@ check:
         why: Taip atšaukiamas paskutinis veiksmas tekste, o ekrano spalvos lieka.
       - text: Esc klavišą – kelis kartus iš eilės.
         why: Esc uždaro meniu ir mažus langus, bet spalvų nekeičia.
-  - question: „Mac“ ekranas atrodo kaip negatyvas. Kur jį sutvarkysite?
+  - question: „Mac“ kompiuterio ekranas atrodo kaip negatyvas. Kur jį sutvarkysite?
     answers:
       - text: Nustatymuose „System Settings“, skiltyje „Accessibility“.
         right: true

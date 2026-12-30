@@ -24,7 +24,7 @@ order: 728
 group: device
 reviewed: 2026-12-28
 title: Televizorius rodo, kad nėra signalo? Pulteliu pasirinkite tinkamą šaltinį
-summary: Televizorius įsijungė, bet rodo tik užrašą, kad nėra signalo? Dažniausiai jis žiūri ne į tą lizdą arba priedėlis išjungtas. Tai sutvarkysite pulteliu.
+summary: Televizorius įsijungė, bet rodo tik užrašą, kad nėra signalo? Dažniausiai pasirinktas ne tas lizdas arba priedėlis išjungtas. Tai sutvarkysite pulteliu.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -39,7 +39,7 @@ steps:
   - title: Kas tai?
     kind: read
     text: |
-      Televizorius įjungtas, bet ekrane tik užrašas, kad nėra signalo (1). Iš to lizdo, į kurį jis dabar žiūri, vaizdas neateina: priedėlis išjungtas arba pasirinktas ne tas lizdas.
+      Televizorius įjungtas, bet ekrane tik užrašas, kad nėra signalo (1). Iš dabar pasirinkto lizdo vaizdas neateina: priedėlis išjungtas arba prijungtas prie kito lizdo.
     image:
       src: media/shared/tvsource/nosignal.svg
       alt: 'Televizorius tamsiu ekranu. 1 – viduryje apibrėžtas nedidelis langas su teksto eilute. Po televizoriumi – priedėlis.'

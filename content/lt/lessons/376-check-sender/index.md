@@ -51,7 +51,7 @@ steps:
         why: Ne – adresas baigiasi „pagalba.example“. Kaip ir nuorodoje, svarbi pabaiga.
         good: false
     warning: Net tikrą adresą galima suklastoti. Laiške prašoma prisijungti ar mokėti? Nuorodų nespauskite – programėlę atsidarykite patys.
-  - title: Telefone – paspauskite nuotrauką
+  - title: Telefone paspauskite nuotrauką
     kind: do
     away: true
     only: [android, iphone]

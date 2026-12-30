@@ -41,7 +41,7 @@ steps:
       got:
         from: Kurjeris
         text: 'Jūsų siuntinys sulaikytas. **Sumokėkite 1,99 €** iki šiandien 23:59: **kurjeris-siunta.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Siuntos tikrai laukiate. Ar mokėsite paspaudę nuorodą žinutėje?

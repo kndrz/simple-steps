@@ -104,4 +104,4 @@ steps:
 ---
 Čekio neišsaugojote? Pirkimą dažnai galima įrodyti ir banko išrašu – paklauskite pardavėjo.
 
-Garantija iš kelių lapų? Nuskenuokite ją į vieną failą, kaip rodo pamoka [„Nuskenuokite dokumentą telefonu“](lesson:129-scan-document).
+Garantinis talonas turi kelis lapus? Nuskenuokite jį į vieną failą, kaip rodo pamoka [„Nuskenuokite dokumentą telefonu“](lesson:129-scan-document).

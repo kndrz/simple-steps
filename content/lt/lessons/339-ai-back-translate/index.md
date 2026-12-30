@@ -57,7 +57,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Mūsų pavyzdys – žinutė nuomotojui. DI ją išvers į anglų kalbą.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: 'Išversk į anglų kalbą, atsakyk tik vertimu: Laba diena, išsikraustau birželio 30 dieną. Prašau grąžinti užstatą už butą į mano sąskaitą.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -98,7 +98,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Naujame pokalbyje DI matys tik vertimą ir išvers tai, kas jame parašyta.
-    there: Ten parašykite „Išversk į lietuvių kalbą:“, įklijuokite vertimą ir spauskite rodyklę.
+    there: Ten parašykite „Išversk į lietuvių kalbą:“, įklijuokite vertimą ir paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -120,7 +120,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Sugalvokite žinutę, kurią siųsite kita kalba. Sąskaitos numerį įrašysite vėliau patys.
-    there: Ten įklijuokite prašymą, po juo parašykite savo žinutę ir spauskite rodyklę.
+    there: Ten įklijuokite prašymą, po juo parašykite savo žinutę ir paspauskite rodyklę.
     prompt: 'Išversk į anglų kalbą. Rašyk paprastai ir mandagiai, atsakyk tik vertimu:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg

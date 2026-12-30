@@ -27,7 +27,7 @@ skills: {play-protect: Patikrinti „Play Protect“ apsaugą}
 platforms: [android]
 short:
   - Atidarykite „Google Play“ ir viršuje dešinėje paspauskite savo profilio piktogramą.
-  - Paspauskite „Play Protect“, tada krumpliaratį viršuje dešinėje.
+  - Paspauskite **Play Protect**, tada krumpliaratį viršuje dešinėje.
   - Jungiklis **Nuskaityti programas naudojant „Play Protect“** turi būti įjungtas.
   - „Valymo“ ar „antivirusinių“ programėlių iš reklamų nediekite – apsauga jau yra.
 steps:

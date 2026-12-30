@@ -16,7 +16,7 @@
 id: 426-taskbar-gone
 status: published
 unverified: "the order of the Chromebook menu lines wasn't checked on a real screen; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "30e4f22b1ec1", practice: "1797941f1309"}
+translatedFrom: {lang: lt, source: "30e4f22b1ec1", practice: "9deb7316f075"}
 order: 695
 group: device
 reviewed: 2026-12-28

@@ -20,7 +20,7 @@ check:
       - text: Paklausiu draugo, ar galima.
         right: true
         why: Gavę sutikimą, nusiųskite kontaktą. Taip niekas nenustebs sulaukęs skambučio iš nepažįstamo numerio.
-  - question: Siunčiate gydytojo kontaktą iš „iPhone“. Telefonas siūlo pažymėti ir adresą, ir pastabas. Ką paliekate?
+  - question: Siunčiate gydytojo kontaktą iš „iPhone“ telefono. Telefonas siūlo pažymėti ir adresą, ir pastabas. Ką paliekate?
     answers:
       - text: Viską – tegul turi daugiau.
         why: Pastabose gali būti asmeninių dalykų. Užtenka numerio.

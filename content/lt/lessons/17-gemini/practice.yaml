@@ -3,7 +3,7 @@
 # neįvardytos: ne visada žinome, kuri kada suklysta.
 # „Try it“ ekrano nėra: mokinys iškart klausia tikro „Gemini“.
 check:
-  - question: Turite „Android“ telefoną ir „Gmail“. Ar „Gemini“ reikia naujos paskyros?
+  - question: Turite „Android“ telefoną ir „Gmail“. Ar programėlei „Gemini“ reikia naujos paskyros?
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje, dešinėje.
@@ -11,7 +11,7 @@ check:
     answers:
       - text: Ne, tinka ta pati „Google“ paskyra.
         right: true
-        why: „Gmail“, „Android“ ir „Gemini“ – visi „Google“. Užtenka vienos paskyros.
+        why: „Gmail“, „Android“ ir „Gemini“ – visi bendrovės „Google“. Užtenka vienos paskyros.
       - text: Taip, kiekvienai programėlei reikia naujos.
         why: „Gemini“ priklauso „Google“, todėl tinka jūsų „Gmail“ paskyra.
       - text: Taip, ir dar mokamos.

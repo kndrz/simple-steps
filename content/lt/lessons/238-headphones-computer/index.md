@@ -38,7 +38,7 @@ short:
   - Įjunkite susiejimą ausinėse. Atidarykite dėklą ir palaikykite nuspaudę jo mygtuką, kol lemputė ims mirksėti.
   - „Windows“ kompiuteryje apačioje dešinėje spustelėkite interneto ženklą, tada rodyklę prie „Bluetooth“ plytelės.
   - „Mac“ kompiuteryje atidarykite nustatymus (**System Settings**), tada skiltį „Bluetooth“.
-  - „Chromebook“ kompiuteryje apačioje dešinėje spustelėkite laiką, tada „Bluetooth“ ir **Susieti naują įrenginį**.
+  - „Chromebook“ kompiuteryje apačioje dešinėje spustelėkite laiką, tada rodyklę prie „Bluetooth“ plytelės ir **Susieti naują įrenginį**.
   - Sąraše spustelėkite ausinių pavadinimą. Kitą kartą užteks atidaryti dėklą.
 steps:
   - title: Įjunkite susiejimą ausinėse
@@ -76,12 +76,12 @@ steps:
       src: media/shared/bluetooth/bt-mac-open.svg
       alt: 'Ekranas. 1 – viršuje kairėje apibrėžtas obuolys. 2 – atsidariusiame meniu apibrėžta antra eilutė. 3 – nustatymų lango kairėje apibrėžta eilutė su „Bluetooth“ ženklu.'
       marked: [System Settings, Bluetooth]
-    tip: Jungiklis prie „Bluetooth“ išjungtas? Spustelėkite jį – „Bluetooth“ įsijungs.
+    tip: Jungiklis prie žodžio „Bluetooth“ išjungtas? Spustelėkite jį – „Bluetooth“ įsijungs.
   - title: Pasirinkite ausines
     kind: do
     only: [mac]
     away: true
-    text: Apačioje, tarp netoliese esančių įrenginių, užveskite žymeklį ant ausinių pavadinimo ir spustelėkite **Connect** (1). Jei kompiuteris paklaus, spustelėkite **Accept**.
+    text: Apačioje, tarp netoliese esančių įrenginių, užveskite pelės žymeklį ant ausinių pavadinimo ir spustelėkite **Connect** (1). Jei kompiuteris paklaus, spustelėkite **Accept**.
     image:
       src: media/shared/bluetooth/bt-mac-connect.svg
       alt: '„Bluetooth“ nustatymai. 1 – eilutės su ausinių ženklu gale apibrėžtas mygtukas.'

@@ -58,7 +58,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ pasiūlys patiekalų iš mūsų sugalvoto sąrašo. Pažiūrėkite, ką jis siūlo.
+      „ChatGPT“ pasiūlys patiekalų iš mūsų sugalvoto produktų sąrašo. Pažiūrėkite, ką jis siūlo.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: |
       Pasiūlyk 3 paprastus patiekalus tik iš to, ką turiu. Nieko nepirksiu, bet druskos, aliejaus ir prieskonių turiu. Prie kiekvieno parašyk, kiek užtruks.
@@ -73,7 +73,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ pasiūlys patiekalų iš mūsų sugalvoto sąrašo. Pažiūrėkite, ką jis siūlo.
+      „ChatGPT“ pasiūlys patiekalų iš mūsų sugalvoto produktų sąrašo. Pažiūrėkite, ką jis siūlo.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
       Pasiūlyk 3 paprastus patiekalus tik iš to, ką turiu. Nieko nepirksiu, bet druskos, aliejaus ir prieskonių turiu. Prie kiekvieno parašyk, kiek užtruks.

@@ -119,4 +119,4 @@ steps:
       unmarked: {Siųsti: later}
     tip: Laiškas išsiųstas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
 ---
-Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Atsakymų tokiu adresu niekas neskaito – įmonei parašykite kitu būdu. Naudojatės kitu el. paštu? Ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).
+Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Tokiu adresu išsiųstų atsakymų niekas neskaito – įmonei parašykite kitu būdu. Naudojatės kitu el. paštu? Ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).

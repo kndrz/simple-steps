@@ -55,6 +55,6 @@ steps:
     image:
       src: media/shared/hdphoto/setting.svg
       alt: 'Du telefonai. 1 – kairėje, nustatymų sąraše, apibrėžta eilutė su skritulio ženklu. 2 – dešinėje, kitame sąraše, apibrėžta ketvirta eilutė.'
-    tip: Nustatymus „Android“ telefone rasite paspaudę tris taškus viršuje dešinėje, „iPhone“ – krumpliaratį apačioje dešinėje.
+    tip: Nustatymus „Android“ telefone rasite paspaudę tris taškus viršuje dešinėje, „iPhone“ telefone – krumpliaratį apačioje dešinėje.
 ---
 Gavėjo ryšys silpnas? Jis pirma gaus įprastą nuotrauką, o HD galės parsisiųsti vėliau. Vaizdo įrašą HD kokybe išsiųsite lygiai taip. Labai ilgo įrašo patogiau nusiųsti nuorodą. Kaip tai padaryti, rodo [149 pamoka](lesson:149-send-big-file). Kaip gautą nuotrauką išsaugoti telefone, rodo [102 pamoka](lesson:102-save-chat-photo).

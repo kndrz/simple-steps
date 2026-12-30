@@ -9,7 +9,7 @@ check:
       - text: Paskambinu draugui ir paklausiu, ar jis tuos žmones pažįsta.
         right: true
         why: Draugas galėjo pasidalyti nepatikrinęs. Be to, jo paskyrą galėjo perimti sukčiai.
-      - text: Pervedu – draugas juk neapgaus.
+      - text: Pervedu pinigus – draugas juk neapgaus.
         why: Draugas gal ir neapgaus, bet įrašą galėjo sukurti kas nors kitas.
       - text: Parašau sąskaitos savininkui ir paprašau įrodymų.
         why: Sukčius atsiųs ir „įrodymų“ – nuotraukų, paimtų iš kitur.
@@ -18,7 +18,7 @@ check:
       - text: Skubinimas – dažnas sukčių ženklas.
         right: true
         why: Sukčiai skubina, kad nespėtumėte patikrinti.
-      - text: Reikia pervesti kuo greičiau.
+      - text: Pinigus reikia pervesti kuo greičiau.
         why: Kaip tik ne. Pirma patikrinkite – tikras aukų rinkimas dvi valandas palauks.
       - text: Įrašas tikrai iš ligoninės.
         why: Ligoninės pinigų į asmenines sąskaitas nerenka.

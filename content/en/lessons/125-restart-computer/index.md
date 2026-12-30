@@ -4,7 +4,7 @@ status: published
 order: 365
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "a226ba006e99", practice: "631061bf4a2c"}
+translatedFrom: {lang: lt, source: "a226ba006e99", practice: "7c341202e0fb"}
 unverified: "The Windows Restart row is not on Microsoft's help page; no one has seen it on a real screen"
 title: Restart the computer the right way
 summary: Computer slow or acting strange? Restart it from the menu, not by holding the power button.

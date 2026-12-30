@@ -27,7 +27,7 @@ check:
       - text: Palaikau pirštą ant tarpo klavišo, kol raidės išnyks.
         right: true
         why: „iPhone“ telefone pirštą pirma reikia palaikyti – tada klaviatūra pasidaro pilka ir brūkšnelį galima stumti.
-      - text: Kelis kartus spaudžiu tarpą.
+      - text: Kelis kartus paspaudžiu tarpo klavišą.
         why: Taip tik pridėsite tarpų.
       - text: Paleidžiu telefoną iš naujo.
         why: Nereikia – užtenka palaikyti pirštą ant tarpo klavišo.

@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/pay/pay-tap-iphone.svg
       alt: 'Du telefonai. 1 – dešinėje apibrėžtas šoninis mygtukas. 2 – kitame telefone po kortele apibrėžtos bekontakčio mokėjimo bangelės.'
-    tip: „iPhone“ su apvaliu mygtuku apačioje? Uždėkite pirštą ant to mygtuko ir laikykite, kol priglausite telefoną prie terminalo.
+    tip: Turite „iPhone“ su apvaliu mygtuku apačioje? Uždėkite pirštą ant to mygtuko ir laikykite, kol priglausite telefoną prie terminalo.
   - title: Patikrinkite mokėjimą
     kind: do
     away: true

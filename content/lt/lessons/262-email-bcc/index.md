@@ -20,7 +20,7 @@ order: 531
 group: talk
 reviewed: 2026-12-27
 title: 'Laiškas daugeliui žmonių: adresus rašykite į „Bcc“'
-summary: Laukelio „Kam“ adresus mato visi gavėjai. Į „Bcc“ įrašyti adresai lieka paslėpti – kiekvienas mato tik savo.
+summary: Laukelio „Kam“ adresus mato visi gavėjai. Į laukelį „Bcc“ įrašyti adresai lieka paslėpti – kiekvienas mato tik savo.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -32,7 +32,7 @@ short:
   - Rašydami laišką daugeliui žmonių, jų adresus įrašykite ne į laukelį „Kam“, o į „Bcc“.
   - „Gmail“ programėlėje laukelio „Kam“ gale paspauskite rodyklę žemyn – atsiras „Cc“ ir „Bcc“.
   - Kompiuteryje laukelio „Kam“ gale spustelėkite **Bcc**.
-  - Kiekvienas gavėjas matys tik savo ir jūsų adresą, o jo atsakymas visiems pasieks tik jus.
+  - Kiekvienas gavėjas matys tik savo ir jūsų adresą. Net jei jis atsakys visiems, laišką gausite tik jūs.
 steps:
   - title: Kodėl ne „Kam“
     kind: read
@@ -86,4 +86,4 @@ steps:
       marked: [Siųsti]
     tip: Išsiųstame laiške „Gmail“ jums rodo visus adresus. Gavėjai jų nemato.
 ---
-Taip elkitės ir siųsdami klientams naujas kainas ar kvietimą visai bendruomenei – kiekvieno žmogaus adresas yra jo paties reikalas. Kai gavėjai turi matyti vieni kitus ir kalbėtis tarpusavyje, pavyzdžiui, darbo grupėje, jų adresus rašykite į „Kam“.
+Taip elkitės ir siųsdami klientams naujas kainas ar kvietimą visai bendruomenei – kiekvieno žmogaus adresas yra jo paties reikalas. Kai gavėjai turi matyti vieni kitus ir kalbėtis tarpusavyje, pavyzdžiui, darbo grupėje, jų adresus rašykite į laukelį „Kam“.

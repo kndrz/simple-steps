@@ -72,7 +72,7 @@ steps:
       src: media/shared/laptoppct/mac-open.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta pažymėta mėlyna eilutė. 2 – dešinėje apibrėžta ketvirta eilutė su akumuliatoriaus ženklu. 3 – apibrėžtas mygtukas po sąrašu.'
       marked: [Menu Bar, Battery, Battery Options]
-    tip: Kairėje „Menu Bar“ nematote? Paslinkite sąrašą žemyn. Senesniame „Mac“ ieškokite skiltyje „Control Center“.
+    tip: Kairėje nematote eilutės „Menu Bar“? Paslinkite sąrašą žemyn. Senesniame „Mac“ kompiuteryje ieškokite skiltyje „Control Center“.
   - title: Įjunkite procentus
     kind: do
     away: true

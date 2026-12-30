@@ -15,7 +15,7 @@ status: published
 order: 614
 group: talk
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "79a83a04af44", practice: "ee5b7b642ef9"}
+translatedFrom: {lang: lt, source: "79a83a04af44", practice: "8324320a219a"}
 title: Save numbers with + and the country code, so they work everywhere
 summary: A number saved without the country code may not work when you're abroad. With + and the country code, it works everywhere.
 minutes: 3

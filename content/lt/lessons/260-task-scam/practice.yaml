@@ -8,7 +8,7 @@ check:
     answers:
       - text: Neatsakau ir užblokuoju.
         right: true
-        why: Tai užduočių apgaulė. Pirma sumokės kelis eurus, paskui prašys jūsų pinigų.
+        why: Tai apgaulė. Pirma sumokės kelis eurus, paskui prašys jūsų pinigų.
       - text: Pabandau vieną dieną – nieko neprarasiu.
         why: Pirmą dieną sumokės, kad patikėtumėte. Paskui prašys įmokėti.
       - text: Paprašau sutarties ir tada pradedu.

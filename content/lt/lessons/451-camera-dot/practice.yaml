@@ -10,7 +10,7 @@ check:
         why: Nereikia – taškelis tik rodo, kad kamera įjungta jūsų skambučiui.
       - text: Užklijuoju kamerą lipnia juosta.
         why: Pašnekovas jūsų nebematys, o mikrofonas vis tiek veiks.
-  - question: „iPhone“ ekrano viršuje užsidegė oranžinis taškelis, kaip apatinėje paveikslėlio juostoje. Ką jis reiškia?
+  - question: „iPhone“ telefono ekrano viršuje užsidegė oranžinis taškelis, kaip apatinėje paveikslėlio juostoje. Ką jis reiškia?
     image:
       src: media/shared/camdot/seen-iphone.svg
       alt: 'Dvi „iPhone“ ekrano viršutinės juostos su laikrodžiu ir ryšio ženklais. 1 – viršutinėje apibrėžtas žalias taškelis. 2 – apatinėje toje pačioje vietoje apibrėžtas oranžinis taškelis.'

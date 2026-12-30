@@ -19,7 +19,7 @@
 id: 261-ai-materials
 status: published
 unverified: "nobody sent this request to ChatGPT: not seen on a real screen whether AI shows every step and rounds up to 4 boxes"
-translatedFrom: {lang: lt, source: "53be556a39ea", practice: "c8287398d2bf"}
+translatedFrom: {lang: lt, source: "a97836fb31ff", practice: "c8287398d2bf"}
 order: 530
 group: work
 reviewed: 2026-12-27

@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Apačioje dešinėje spustelėkite tinklo ženklą (1) – neprisijungus jis atrodo kaip gaublys. Prie „Wi-Fi“ spustelėkite rodyklę (2), tada savo tinklo pavadinimą (3) ir **Prisijungti** (4).
+    text: Apačioje dešinėje spustelėkite tinklo ženklą (1) – neprisijungus jis atrodo kaip gaublys. „Wi-Fi“ langelyje spustelėkite rodyklę (2), tada savo tinklo pavadinimą (3) ir **Prisijungti** (4).
     image:
       src: media/shared/laptop-wifi/wifi-windows.svg
       alt: 'Ekranas. 1 – ženklai prie laikrodžio. 2 – rodyklė mėlyname „Wi-Fi“ langelyje. 3 – pirmoji tinklo eilutė. 4 – po ja mėlynas mygtukas.'

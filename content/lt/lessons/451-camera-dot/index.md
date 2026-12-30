@@ -65,7 +65,7 @@ steps:
     text: Perbraukite žemyn nuo pat ekrano viršaus ir paspauskite žalią ženklą su kamera ar mikrofonu (1). Atsidarys nedidelis langas – jame matysite, kuri programėlė naudoja kamerą ar mikrofoną (2).
     image:
       src: media/shared/camdot/which-android.svg
-      alt: 'Du telefonai. 1 – atitrauktoje viršutinėje juostoje apibrėžtas žalias ženklas su kamera, šalia – rodyklė žemyn. 2 – kitame ekrane apibrėžta nedidelio lango eilutė su kameros ženklu ir programėlės pavadinimu.'
+      alt: 'Du telefonai. 1 – atitrauktoje viršutinėje juostoje apibrėžtas žalias ženklas su kamera, šalia – rodyklė žemyn. 2 – kitame ekrane apibrėžta lango eilutė su kameros ženklu ir programėlės pavadinimu.'
     tip: Paspaudę programėlės eilutę, atidarysite jos leidimus – ten galėsite uždrausti jai naudoti kamerą ar mikrofoną.
   - title: Pažiūrėkite, kuri programėlė
     kind: do

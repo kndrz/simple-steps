@@ -97,7 +97,7 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir nukopijuokite tekstą. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite jį pokalbyje su klientu.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -111,7 +111,7 @@ steps:
     text: |
       Atidarykite kliento žinutę ar laišką ir nukopijuokite tekstą. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite jį pokalbyje su klientu.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg

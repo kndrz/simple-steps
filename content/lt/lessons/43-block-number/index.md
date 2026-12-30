@@ -22,7 +22,7 @@ order: 112
 group: safe
 reviewed: 2026-12-24
 title: Užblokuokite įkyrų numerį
-summary: Skambina vis tas pats nepažįstamas numeris? Užblokuokite jį per minutę – ir jis nebeprisiskambins.
+summary: Vis skambina iš to paties nepažįstamo numerio? Užblokuokite jį per minutę – ir iš jo nebeprisiskambins.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -33,7 +33,7 @@ short:
   - Atidarykite programėlę **Telefonas** ir skambučių sąrašą.
   - „Android“ telefone paspauskite skambutį, tada **Blokuoti / pranešti apie šlamštą** („Samsung“ telefone – ⓘ ir „Blokuoti“).
   - „iPhone“ telefone paspauskite ⓘ šalia numerio arba, jei ⓘ nėra, patį numerį. Slinkite žemyn ir paspauskite raudoną užrašą **Blokuoti adresatą**.
-  - Telefonas paklaus dar kartą. Patvirtinkite – ir šis numeris nebeprisiskambins.
+  - Telefonas paklaus dar kartą. Patvirtinkite – ir iš šio numerio nebeprisiskambins.
 steps:
   - title: Kada to reikia
     kind: read
@@ -47,7 +47,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite to numerio skambutį (1), tada **Blokuoti / pranešti apie šlamštą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite skambutį iš to numerio (1), tada **Blokuoti / pranešti apie šlamštą** (2).
 
       „Samsung“ telefone paspauskite skambutį, tada ⓘ („Informacija“) ir apačioje – „Blokuoti“.
     image:

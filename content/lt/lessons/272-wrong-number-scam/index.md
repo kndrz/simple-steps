@@ -61,7 +61,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite žinučių programėlę ir palaikykite pirštą ant to pokalbio (1). Viršuje paspauskite perbrauktą apskritimą (2). Pažymėkite **Pranešti apie šlamštą** (3) ir paspauskite **Gerai**.
+      Atidarykite žinučių programėlę ir palaikykite pirštą ant to pokalbio (1). Viršuje paspauskite perbrauktą apskritimą (2). Pažymėkite langelį **Pranešti apie šlamštą** (3) ir paspauskite **Gerai**.
     image:
       src: media/shared/wrongnumber/block-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas pokalbis su nežinomu numeriu. 2 – viršuje apibrėžtas perbrauktas apskritimas. 3 – atsidariusiame lange apibrėžtas pažymėtas langelis, po juo – mėlynas mygtukas.'

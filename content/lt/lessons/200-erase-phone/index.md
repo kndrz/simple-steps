@@ -113,7 +113,7 @@ steps:
       alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su slankikliais. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
       marked: [Bendrasis valdymas, Atkurti, Gamyklinių duomenų atkūrimas]
       unmarked: {Nustatymai: earlier}
-    tip: Telefonas ne „Samsung“? Ieškokite „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.
+    tip: Telefonas ne „Samsung“? Ieškokite eilutės „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.
   - title: Atidarykite trynimo puslapį
     kind: do
     only: [iphone]

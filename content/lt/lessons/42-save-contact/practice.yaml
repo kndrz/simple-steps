@@ -27,5 +27,5 @@ check:
       - text: Paskambinu vaikui senuoju numeriu ir paklausiu.
         right: true
         why: Taip sužinosite, ar žinutę tikrai parašė jis. Išsaugokite tik patikrinę.
-      - text: Atsakau ir paprašau paskambinti iš naujo numerio.
+      - text: Atsakau ir paprašau paskambinti iš to naujo numerio.
         why: Paskambinti gali ir sukčiai. Skambinkite patys senuoju numeriu.

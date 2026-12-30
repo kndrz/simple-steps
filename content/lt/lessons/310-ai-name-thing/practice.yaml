@@ -21,7 +21,7 @@ check:
       - text: Iškart pirkti pagal pirmą pavadinimą.
         why: DI gali klysti. Pirma palyginkite nuotraukas.
       - text: Užduoti tą patį klausimą iš naujo.
-        why: Geriau patikslinkite, kas netinka, arba ieškokite.
+        why: Geriau parašykite, kas netinka, arba ieškokite pagal gautus pavadinimus.
   - question: Nė vienas pavadinimas netinka. Ką parašyti DI?
     answers:
       - text: Kuo daiktas kitoks.

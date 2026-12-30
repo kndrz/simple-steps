@@ -54,7 +54,7 @@ steps:
   - title: Išjunkite spausdintuvą
     kind: do
     away: none
-    text: Paspauskite spausdintuvo įjungimo mygtuką (1) ir palaukite, kol jis išsijungs. Tada ištraukite maitinimo laidą iš elektros lizdo (2).
+    text: Paspauskite spausdintuvo įjungimo mygtuką (1) ir palaukite, kol spausdintuvas išsijungs. Tada ištraukite maitinimo laidą iš elektros lizdo (2).
     image:
       src: media/shared/paperjam/off.svg
       alt: 'Spausdintuvas ir elektros lizdas. 1 – apibrėžtas spausdintuvo įjungimo mygtukas, ant jo pirštas. 2 – apibrėžtas iš lizdo ištraukiamas kištukas.'

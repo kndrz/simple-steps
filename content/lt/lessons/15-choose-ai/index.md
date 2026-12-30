@@ -133,7 +133,7 @@ steps:
       - „ChatGPT“: atsako ir be paskyros, bet tada nieko neišsaugoma.
       - „Gemini“: svetainėje atsako ir be paskyros.
       - „Copilot“: gali pirmiausia paprašyti prisijungti.
-      - „Claude“: reikia paskyros. Registruojantis kodas ateina į mobilųjį telefoną.
+      - „Claude“: reikia paskyros. Kai registruojatės, kodas ateina į mobilųjį telefoną.
     image:
       src: media/shared/ai-basics/trade-off.svg
       alt: Svarstyklės. Vienoje lėkštėje – žalias pliuso ženklas, kitoje – raudonas minuso ženklas.

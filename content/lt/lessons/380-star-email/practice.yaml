@@ -5,7 +5,7 @@ check:
     answers:
       - text: Pažymiu laišką žvaigždute.
         right: true
-        why: Išvykimo dieną atidarysite „Pažymėta žvaigždute“ – bilietas bus ten.
+        why: Išvykimo dieną atidarysite skiltį „Pažymėta žvaigždute“ – bilietas bus ten.
       - text: Persiunčiu jį sau dar kartą.
         why: Tada turėsite du vienodus laiškus, ir abu pasimes tarp naujų.
       - text: Palieku – kaip nors rasiu.

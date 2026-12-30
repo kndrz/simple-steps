@@ -10,14 +10,14 @@ check:
         why: Per anksti. Pirmiausia paleiskite kompiuterį iš naujo.
       - text: Laikau nuspaustą įjungimo mygtuką, kol kompiuteris užges.
         why: Taip gali dingti neišsaugotas darbas. Geriau per meniu.
-  - question: Ką reikia padaryti prieš paleidžiant kompiuterį iš naujo?
+  - question: Ką darote prieš paleisdami kompiuterį iš naujo?
     answers:
-      - text: Išsaugoti, ką rašau.
+      - text: Išsaugau, ką rašau.
         right: true
         why: Kitaip neišsaugotas tekstas gali dingti.
-      - text: Ištraukti visus laidus iš kompiuterio.
+      - text: Ištraukiu visus laidus iš kompiuterio.
         why: Nereikia. Užtenka išsaugoti darbą.
-      - text: Ištrinti atsisiųstus failus.
+      - text: Ištrinu atsisiųstus failus.
         why: Nereikia. Paleidus kompiuterį iš naujo, failai niekur nedingsta.
   - question: Kompiuteris visai nereaguoja – nei pelė, nei klaviatūra. Ką darote?
     answers:

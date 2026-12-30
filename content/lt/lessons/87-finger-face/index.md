@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/lock/finger-add-android.svg
       alt: 'Du telefonai. 1 – ekrano apačioje apibrėžtas pilkas piršto atspaudo ženklas. 2 – kitame ekrane apibrėžtas tas pats ženklas, aplink jį – pilnas žalias ratas.'
-    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Telefonas piršto atspaudą gali vadinti „kontroliniu kodu“ – tai tas pats. Kodo dar nėra? Telefonas pirma paprašys jį sukurti. Atspaudas jau pridėtas? Pereikite prie kito žingsnio.
+    tip: Ženklo ekrane nėra? Jutiklis yra šoniniame mygtuke arba nugarėlėje – lieskite ten. Piršto atspaudas telefone gali vadintis „kontrolinis kodas“ – tai tas pats. Kodo dar nėra? Telefonas pirma paprašys jį sukurti. Atspaudas jau pridėtas? Pereikite prie kito žingsnio.
   - title: Užrakinkite ir atrakinkite
     kind: do
     only: [android]
@@ -86,7 +86,7 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane po pilkais jungikliais apibrėžta mėlyna eilutė.'
       marked: ["„Face ID“ ir prieigos kodas", "Nustatyti „Face ID“"]
       unmarked: {Nustatymai: earlier}
-    tip: Telefonas su apvaliu mygtuku apačioje? Paspauskite **„Touch ID“ ir prieigos kodas**, tada **Įtraukti piršto atspaudą** ir kelis kartus palieskite mygtuką pirštu. Matote „Nustatyti alternatyvią išvaizdą“? „Face ID“ jau įjungtas – pereikite prie paskutinio žingsnio.
+    tip: Turite telefoną su apvaliu mygtuku apačioje? Paspauskite **„Touch ID“ ir prieigos kodas**, tada **Įtraukti piršto atspaudą** ir kelis kartus palieskite mygtuką pirštu. Matote „Nustatyti alternatyvią išvaizdą“? „Face ID“ jau įjungtas – pereikite prie paskutinio žingsnio.
   - title: Parodykite veidą
     kind: do
     only: [iphone]

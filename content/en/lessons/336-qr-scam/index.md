@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/qrscam/; the link with its address – lesson 44's media/shared/qr/qr-link.svg).
 id: 336-qr-scam
 status: published
-translatedFrom: {lang: lt, source: "4d3742362e6b", practice: "1b7e46ba707f"}
+translatedFrom: {lang: lt, source: "19a2cbb10a3a", practice: "1b7e46ba707f"}
 order: 605
 group: safe
 reviewed: 2026-12-28

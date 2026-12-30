@@ -19,7 +19,7 @@ status: published
 order: 529
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "fc97585518f2", practice: "7f5982e30133"}
+translatedFrom: {lang: lt, source: "fc97585518f2", practice: "f874d84f1234"}
 countryChecked: [step 3 warning, step 3 tip]
 title: Paid to like videos? It's a scam
 summary: '“Work from home”: like videos or write reviews. They pay you on day one, then ask for your money.'

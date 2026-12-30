@@ -60,6 +60,6 @@ steps:
       alt: 'Telefonas, apačioje iškilęs nedidelis langas. 1 – apibrėžtas piršto atspaudo ženklas.'
     tip: Puslapyje jau matote prieigos raktą? Vadinasi, jis sukurtas – daugiau nieko daryti nereikia.
 ---
-Kai prisijungsite kitą kartą, „Google“ paprašys ne slaptažodžio, o atrakinti telefoną. Slaptažodis niekur nedingsta – laikykite jį saugioje vietoje, jei telefoną pamestumėte.
+Kai prisijungsite kitą kartą, „Google“ paprašys ne slaptažodžio, o atrakinti telefoną. Slaptažodis niekur nedingsta – laikykite jį saugioje vietoje: jo prireiks, jei pamestumėte telefoną.
 
 Kaip užrakinti telefoną PIN kodu, rodo pamoka [„Užrakinkite telefoną PIN kodu“](lesson:49-screen-lock).

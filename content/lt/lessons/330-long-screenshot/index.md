@@ -65,7 +65,7 @@ steps:
       src: media/shared/longshot/capture-android.svg
       alt: 'Puslapis telefone, apačioje kairėje – maža jo kopija. 1 – po ja, mygtukų juostos dešinėje, apibrėžtas mygtukas su dviem rodyklėmis žemyn.'
       marked: [Fiksuoti daugiau]
-    tip: Tokio mygtuko nėra? „Samsung“ telefone spauskite rodyklių žemyn ženklą – kiekvienas paspaudimas prideda dar vieną ekrano dalį. Kai pakaks, paspauskite šalia juostos.
+    tip: Tokio mygtuko nėra? „Samsung“ telefone spauskite ženklą su rodyklėmis žemyn – kiekvienas paspaudimas prideda dar vieną ekrano dalį. Kai pakaks, paspauskite šalia juostos.
   - title: Pasirinkite, kiek pasilikti
     kind: do
     only: [android]

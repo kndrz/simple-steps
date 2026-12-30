@@ -117,7 +117,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kur prireiks kalbos – viešbutyje, darbe ar stotyje? Pokalbyje su „ChatGPT“ nerašykite tikro vardo ir numerių – sugalvokite netikrus.
+      Kur kalbėsite – viešbutyje ar darbe? Pokalbyje su „ChatGPT“ tikrų duomenų nerašykite – sugalvokite.
     there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir spauskite rodyklę.
     prompt: 'Padėk man mokytis anglų kalbos, aš tik pradedu. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
     image:
@@ -129,7 +129,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Kur prireiks kalbos – viešbutyje, darbe ar stotyje? Pokalbyje su „ChatGPT“ nerašykite tikro vardo ir numerių – sugalvokite netikrus.
+      Kur kalbėsite – viešbutyje ar darbe? Pokalbyje su „ChatGPT“ tikrų duomenų nerašykite – sugalvokite.
     there: Ten įklijuokite prašymą, po juo parašykite savo situaciją ir paspauskite Enter.
     prompt: 'Padėk man mokytis anglų kalbos, aš tik pradedu. Suvaidinkime pokalbį. Rašyk angliškai po vieną trumpą, lengvą sakinį ir palauk mano atsakymo. Jei suklysiu, trumpai paaiškink klaidą lietuviškai ir tęsk pokalbį. Mano situacija:'
     image:

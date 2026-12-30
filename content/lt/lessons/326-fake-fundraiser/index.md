@@ -43,7 +43,7 @@ steps:
     kind: read
     text: Norite padėti. Ką darote?
     compare:
-      - text: Pervedu į įraše nurodytą sąskaitą
+      - text: Pervedu pinigus į įraše nurodytą sąskaitą
         why: Nežinote, kieno ji. Jei tai sukčiai, pinigų neatgausite.
         good: false
       - text: Paspaudžiu nuorodą įraše
@@ -72,4 +72,4 @@ steps:
 country:
   step 2 warning: the police number, 112
 ---
-Dažni sukčių ženklai: skubina („operacija jau rytoj“), prašo pervesti į asmeninę sąskaitą, o istorijos niekas kitas nepatvirtina. Daugiau apie sukčių gudrybes rasite pamokoje [„Sukčiai: kaip juos atpažinti“](lesson:04-scams).
+Dažni sukčių ženklai: skubina („operacija jau rytoj“), prašo pervesti pinigus į asmeninę sąskaitą, o istorijos niekas kitas nepatvirtina. Daugiau apie sukčių gudrybes rasite pamokoje [„Sukčiai: kaip juos atpažinti“](lesson:04-scams).

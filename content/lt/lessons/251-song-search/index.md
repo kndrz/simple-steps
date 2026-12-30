@@ -38,7 +38,7 @@ steps:
         why: Tinka. Pavadinimą pamatysite po kelių sekundžių.
         good: true
       - text: Aplink garsiai kalba daug žmonių
-        why: Gali neatpažinti. Priartinkite telefoną prie garsiakalbio.
+        why: Telefonas gali dainos neatpažinti. Priartinkite jį prie garsiakalbio.
         good: false
       - text: Telefonas kišenėje
         why: Kišenėje telefonas blogai girdi. Išimkite jį ir laikykite arčiau garso.

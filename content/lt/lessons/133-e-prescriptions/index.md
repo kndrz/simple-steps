@@ -41,7 +41,7 @@ country:
   step 4 tip: kaip programėlėje vadinasi visų receptų mygtukas ir filtrai
 short:
   - Įdiekite programėlę „esveikata“.
-  - Prisijunkite per „Elektroninius valdžios vartus“ – taip pat, kaip prie banko.
+  - Prisijunkite per portalą „Elektroniniai valdžios vartai“ – taip pat, kaip prie banko.
   - Pradžios ekrane paspauskite „Elektroniniai receptai“.
   - Skiltyje matysite vaisto veikliąją medžiagą ir iki kada receptas galioja.
 steps:
@@ -65,7 +65,7 @@ steps:
     image:
       src: media/shared/services/login-choose.svg
       alt: 'Du puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.'
-    tip: Programėlė vadinasi „esveikata“ („Google Play“, „App Store“, 34 pamoka). Prisijungiama per „Elektroninius valdžios vartus“ (29 pamoka). Pirmą kartą paspauskite „Sutinku“ ir sugalvokite keturių skaitmenų PIN kodą.
+    tip: Programėlę „esveikata“ rasite parduotuvėje „Google Play“ ar „App Store“ (34 pamoka). Prisijungiama per portalą „Elektroniniai valdžios vartai“ (29 pamoka). Pirmą kartą paspauskite „Sutinku“ ir sugalvokite keturių skaitmenų PIN kodą.
   - title: Raskite receptus
     kind: do
     away: true

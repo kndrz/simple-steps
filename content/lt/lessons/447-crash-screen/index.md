@@ -37,7 +37,7 @@ steps:
   - title: Kas tai?
     kind: read
     text: |
-      Visas ekranas staiga tapo mėlynas ar juodas. Jame baltas tekstas: „Jūsų įrenginys susidūrė su problema ir jį reikia paleisti iš naujo“ (1). Tai „Windows“ sustojo dėl klaidos.
+      Visas ekranas staiga tapo mėlynas ar juodas. Jame baltomis raidėmis parašyta: „Jūsų įrenginys susidūrė su problema ir jį reikia paleisti iš naujo“ (1). Tai „Windows“ sustojo dėl klaidos.
     image:
       src: media/shared/crash/screen.svg
       alt: 'Du kompiuterių ekranai: kairysis mėlynas, dešinysis juodas. Abiejuose balto teksto eilutės. 1 – apibrėžtos dešiniojo ekrano viršutinės eilutės.'

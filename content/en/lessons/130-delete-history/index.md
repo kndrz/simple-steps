@@ -16,7 +16,7 @@
 # Pictures are drawings without words, shared by every language (media/shared/history/).
 id: 130-delete-history
 status: published
-translatedFrom: {lang: lt, source: "5251f9074bdb", practice: "cc806f46ad72"}
+translatedFrom: {lang: lt, source: "4eb2f4158a4d", practice: "cc806f46ad72"}
 order: 370
 group: internet
 reviewed: 2026-12-26

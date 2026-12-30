@@ -32,7 +32,7 @@ short:
   - Paspauskite laukelį, kuriame rašote, kad atsirastų klaviatūra.
   - „Android“ telefone klaviatūros viršuje paspauskite mikrofoną ir kalbėkite. Žodžiai atsiras laukelyje.
   - „iPhone“ klaviatūra lietuviškai balsu nerašo. Kalbėkite „ChatGPT“ programėlei ir tekstą nukopijuokite į žinutę.
-  - Prieš siųsdami perskaitykite ir pataisykite neteisingą žodį.
+  - Prieš siųsdami perskaitykite tekstą ir pataisykite neteisingą žodį.
 steps:
   - title: Kada to reikia
     kind: read
@@ -64,7 +64,7 @@ steps:
       src: media/shared/voicetype/voice-iphone.svg
       alt: 'Telefonas su žinučių laukeliu ir klaviatūra. Šalia padidinta juosta po klaviatūra: 1 – apibrėžtas mikrofonas dešinėje. Žemiau – laukelis, 2 – apibrėžti jame atsiradę žodžiai.'
       marked: [mikrofoną, laukelyje]
-    tip: 'Kaip kalbėti „ChatGPT“ programėlei (reikės paskyros), rodo pamoka apie „ChatGPT“ paskyrą ir klausimą balsu, o kaip kopijuoti – pamoka „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**.'
+    tip: 'Kaip kalbėti „ChatGPT“ programėlei (reikės paskyros), rodo pamoka apie „ChatGPT“ paskyrą ir klausimą balsu. Kaip kopijuoti, rodo pamoka „Nukopijuokite ir įklijuokite“. Mikrofono klaviatūroje nėra? Atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Klaviatūra** ir įjunkite jungiklį **Įjungti diktavimą**.'
   - title: Patikrinkite prieš siųsdami
     kind: do
     away: true

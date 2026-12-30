@@ -23,13 +23,13 @@ check:
         why: Tai sukčiai. Jie paprašys pinigų ar prieigos prie kompiuterio.
       - text: Spaudžiu „Valyti“ tame lange.
         why: Taip galite įsidiegti kenkėjišką programą. Uždarykite skirtuką.
-  - question: Turite „Mac“ ar „Chromebook“. Ką verta daryti dėl virusų?
+  - question: Turite „Mac“ ar „Chromebook“ kompiuterį. Ką verta daryti dėl virusų?
     only: [mac, chromebook]
     answers:
       - text: Neatidėti sistemos naujinių.
         right: true
         why: Apsauga jau įdiegta. Naujiniai užlopo neseniai rastas spragas.
-      - text: Įsidiegti pirmą rastą antivirusinę.
+      - text: Įsidiegti pirmą rastą antivirusinę programą.
         why: Nebūtina – apsauga jau įdiegta.
       - text: Nieko – „Mac“ kompiuteriuose virusų nebūna.
         why: Būna, tik rečiau. Todėl apsauga ir įdiegta.

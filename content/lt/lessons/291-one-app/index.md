@@ -37,9 +37,9 @@ uses: [screen-lock]
 platforms: [android, iphone]
 short:
   - „Android“ telefone nustatymuose įjunkite funkciją **Programos prisegimas**.
-  - Atidarykite programėlę, perbraukite nuo apačios aukštyn ir palaikykite pirštą. Paspauskite jos piktogramą, tada **Prisegti**. Atsegsite vėl taip perbraukę ir įrašę savo PIN kodą.
+  - Atidarykite programėlę, perbraukite nuo apačios aukštyn ir palaikykite pirštą. Paspauskite jos piktogramą, tada **Prisegti**. Atsegsite lygiai taip perbraukę ir įrašę savo PIN kodą.
   - „iPhone“ telefone nustatymuose įjunkite funkciją **Ribotoji prieiga**. Programėlėje tris kartus spustelėkite šoninį mygtuką ir paspauskite **Pradėti**.
-  - Baigsite vėl tris kartus spustelėję mygtuką ir įrašę kodą.
+  - Baigsite lygiai taip – tris kartus spustelėję mygtuką ir įrašę kodą.
 steps:
   - title: Kas pasikeis
     kind: read

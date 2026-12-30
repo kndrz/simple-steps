@@ -37,7 +37,7 @@ steps:
       got:
         from: Viešbutis „Pajūris“
         text: 'Laba diena! **Nepavyko patvirtinti jūsų kortelės.** Patvirtinkite ją **per 12 valandų**, kitaip užsakymas bus atšauktas: **patvirtinti-uzsakyma.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Nuoroda atidaro puslapį, kuris atrodo kaip užsakymų svetainė. Jame prašoma kortelės duomenų.

@@ -17,7 +17,7 @@
 id: 376-check-sender
 status: published
 unverified: "the iPhone Gmail card is drawn from Google's Android help"
-translatedFrom: {lang: lt, source: "cb28897c54ff", practice: "0e05560752b7"}
+translatedFrom: {lang: lt, source: "3a15ba250295", practice: "0e05560752b7"}
 order: 645
 group: safe
 reviewed: 2026-12-28

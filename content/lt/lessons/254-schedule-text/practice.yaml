@@ -8,7 +8,7 @@ check:
       - text: Parašau sveikinimą dabar ir suplanuoju 00:00.
         right: true
         why: Telefonas išsiųs pats, o jūs miegosite.
-      - text: Pasveikinu šiandien, viena diena anksčiau.
+      - text: Pasveikinu šiandien, dieną anksčiau.
         why: Galima, bet sveikinimas atkeliaus ne tą dieną.
   - question: Suplanavote žinutę, bet persigalvojote. Ką darote?
     answers:

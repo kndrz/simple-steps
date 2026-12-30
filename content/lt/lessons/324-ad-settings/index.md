@@ -43,7 +43,7 @@ steps:
   - title: Atidarykite skelbimų nustatymus
     kind: do
     open: {url: https://myadcenter.google.com/, label: myadcenter.google.com, name: Google}
-    text: Atsidarys „Mano skelbimų centras“. Prašoma prisijungti? Prisijunkite prie „Google“ paskyros.
+    text: Atsidarys puslapis „Mano skelbimų centras“. Prašoma prisijungti? Prisijunkite prie „Google“ paskyros.
     there: Ten viršuje išjunkite jungiklį **Suasmeninti skelbimai** (1).
     image:
       src: media/shared/adcenter/page.svg

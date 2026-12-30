@@ -32,7 +32,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Energijos taupymas pritemdo ekraną ir apriboja tai, kas veikia fone. Akumuliatorius ištveria ilgiau.
   - „Windows“ kompiuteryje apačioje dešinėje spustelėkite akumuliatoriaus ženklą, tada plytelę su lapeliu.
-  - „Mac“ kompiuteryje spustelėkite obuolį, „System Settings“, „Battery“, tada prie „Low Power Mode“ pasirinkite „Only on Battery“.
+  - „Mac“ kompiuteryje spustelėkite obuolį, „System Settings“, „Battery“, tada eilutėje „Low Power Mode“ pasirinkite „Only on Battery“.
   - „Chromebook“ kompiuteryje spustelėkite laiką, „Nustatymai“, „Sistemos nuostatos“, „Maitinimas“ ir įjunkite akumuliatoriaus tausojimą.
   - Prijungus kroviklį, taupymas paprastai išsijungia pats.
 steps:
@@ -63,13 +63,13 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Viršuje kairėje spustelėkite obuolį, tada „System Settings“. Kairėje spustelėkite **Battery** (1). Prie **Low Power Mode** atidarykite meniu (2) ir pasirinkite **Only on Battery**.
+    text: Viršuje kairėje spustelėkite obuolį, tada „System Settings“. Kairėje spustelėkite **Battery** (1). Eilutėje **Low Power Mode** atidarykite meniu (2) ir pasirinkite **Only on Battery**.
     image:
       src: media/shared/computer-battery/battery-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su akumuliatoriaus ženklu. 2 – dešinėje, antrojoje eilutėje, apibrėžtas meniu su dviem rodyklėmis.'
       marked: [Battery, Low Power Mode]
       unmarked: {Only on Battery: later}
-    tip: Vietoj „Low Power Mode“ matote „Energy Mode“? Prie „On battery“ pasirinkite „Low Power Mode“.
+    tip: Vietoj „Low Power Mode“ matote „Energy Mode“? Eilutėje „On battery“ pasirinkite „Low Power Mode“.
   - title: Įjunkite energijos taupymą
     kind: do
     only: [chromebook]

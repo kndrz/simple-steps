@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių; mygtukų vietos tikrame telefone niekas nematė"
 title: Parodykite artimajam, kur esate
-summary: Einate pasivaikščioti ar į ligoninę? Telefonas parodys artimam žmogui jūsų vietą žemėlapyje tiek laiko, kiek pasirinksite.
+summary: Einate pasivaikščioti ar į ligoninę? Telefonas rodys artimam žmogui jūsų vietą žemėlapyje tiek laiko, kiek pasirinksite.
 minutes: 4
 recipe: how-to
 level: everyday

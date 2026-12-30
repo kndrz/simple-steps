@@ -16,7 +16,7 @@
 # Pictures: wordless drawings (media/shared/moneymule/).
 id: 318-money-mule
 status: published
-translatedFrom: {lang: lt, source: "6ffc37d5cf62", practice: "618e646625a2"}
+translatedFrom: {lang: lt, source: "6ffc37d5cf62", practice: "de00e3b04b3d"}
 countryChecked: [step 2 warning]
 order: 587
 group: safe

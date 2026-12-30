@@ -13,7 +13,7 @@
 id: 327-message-yourself
 status: published
 unverified: "the WhatsApp buttons not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "28ce7b0b538e", practice: "842cd352ac29"}
+translatedFrom: {lang: lt, source: "cb9f931127e7", practice: "842cd352ac29"}
 order: 596
 group: talk
 reviewed: 2026-12-27

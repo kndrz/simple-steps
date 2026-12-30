@@ -30,7 +30,7 @@ teaches: [read-aloud]
 skills: {read-aloud: Įjungti garsinį ekrano skaitymą}
 platforms: [android, iphone]
 short:
-  - Nustatymuose įjunkite garsinį skaitymą („Android“ – „Teksto ištarimas“, „iPhone“ – „Ekrano skaitymas“).
+  - Nustatymuose įjunkite garsinį skaitymą („Android“ telefone – „Teksto ištarimas“, „iPhone“ telefone – „Ekrano skaitymas“).
   - „Android“ telefone paspauskite apvalų mygtuką su žmogumi, tada paspauskite tekstą.
   - „iPhone“ telefone dviem pirštais perbraukite žemyn nuo ekrano viršaus.
   - Per greitai ar per lėtai? Grotuve pakeiskite greitį.
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
-    tip: Telefonas klausia, kokio sparčiojo klavišo norite? Pasirinkite mygtuką ekrane. Klausia, ar leisti? Leiskite. Neradote? Ieškokite nustatymų skiltyje apie pritaikomumą, „Samsung“ – apie matymą.
+    tip: Telefonas klausia, kokio sparčiojo klavišo norite? Pasirinkite mygtuką ekrane. Klausia, ar leisti? Leiskite. Neradote? Ieškokite nustatymų skiltyje apie pritaikomumą, „Samsung“ telefone – apie matymą.
   - title: Įjunkite garsinį skaitymą
     kind: do
     only: [iphone]

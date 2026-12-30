@@ -14,7 +14,7 @@
 id: 306-whatsapp-privacy
 status: published
 unverified: "the WhatsApp words Settings, Privacy and My contacts not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "863eeeca40d0", practice: "c4eae4a76937"}
+translatedFrom: {lang: lt, source: "ef7d64aa5475", practice: "c4eae4a76937"}
 order: 575
 group: safe
 reviewed: 2026-12-27

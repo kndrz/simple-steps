@@ -37,7 +37,7 @@ steps:
       got:
         from: Tomas
         text: 'Brangioji, mano kortelė užblokuota, o **šiandien** reikia **900 €** muitui. Grąžinsiu, kai atskrisiu. **Niekam nesakyk**, gerai?'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Jums jo gaila, ir suma atrodo nedidelė.

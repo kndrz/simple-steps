@@ -63,7 +63,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: Užveskite pelės žymeklį ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
-    tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
+    tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ kompiuterio naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg
       alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės žymekliu ant jos. 2 – apačioje kairėje apibrėžta eilutė su adresu.'

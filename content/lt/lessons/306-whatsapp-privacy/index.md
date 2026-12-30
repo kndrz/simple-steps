@@ -75,4 +75,4 @@ steps:
       marked: [Mano kontaktai]
     tip: Paslėpę, kada buvote prisijungę, nematysite, kada buvo prisijungę kiti, – taip veikia „WhatsApp“.
 ---
-„Mano kontaktai“ – tai žmonės, kurių numeriai įrašyti jūsų telefone. Norite paslėpti nuo vieno iš jų? Rinkitės „Mano kontaktai, išskyrus…“ ir pažymėkite tą žmogų. Kaip paslėpti žinutes užrakintame ekrane, rodo [191 pamoka](lesson:191-lock-screen-previews).
+„Mano kontaktai“ – tai žmonės, kurių numeriai įrašyti jūsų telefone. Norite nuotrauką paslėpti nuo vieno iš jų? Pasirinkite „Mano kontaktai, išskyrus…“ ir pažymėkite tą žmogų. Kaip paslėpti žinutes užrakintame ekrane, rodo [191 pamoka](lesson:191-lock-screen-previews).

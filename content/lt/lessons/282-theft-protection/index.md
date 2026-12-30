@@ -77,7 +77,7 @@ steps:
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su žaliu veido ženklu. 2 – antrame telefone, sąrašo apačioje, apibrėžta eilutė po pilka antrašte.'
       marked: [„Face ID“ ir prieigos kodas, Pavogto įrenginio apsauga]
       unmarked: {Nustatymai: earlier}
-    tip: Telefonas turi pagrindinį mygtuką? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**. Eilutės „Pavogto įrenginio apsauga“ nėra? Pirma nustatykite „Face ID“ ar „Touch ID“.
+    tip: Telefonas turi pradžios mygtuką? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**. Eilutės „Pavogto įrenginio apsauga“ nėra? Pirma nustatykite „Face ID“ ar „Touch ID“.
   - title: Įjunkite apsaugą
     kind: do
     only: [iphone]

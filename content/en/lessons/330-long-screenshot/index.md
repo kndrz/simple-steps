@@ -17,7 +17,7 @@
 id: 330-long-screenshot
 status: published
 unverified: "the Android long screenshot frame and the iPhone whole-page tab not seen on a real phone in Lithuanian"
-translatedFrom: {lang: lt, source: "c65fdb0f842a", practice: "8baf9482f70f"}
+translatedFrom: {lang: lt, source: "5029bc436c2f", practice: "8baf9482f70f"}
 order: 599
 group: device
 reviewed: 2026-12-27

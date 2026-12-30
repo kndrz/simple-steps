@@ -53,7 +53,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys laišką mūsų sugalvotam darbuotojui. Pažiūrėkite, ar nieko nepridėjo.
+      „ChatGPT“ parašys laišką už mūsų sugalvotą darbuotoją. Pažiūrėkite, ar nieko nepridėjo.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa.'
     image:
@@ -66,7 +66,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys laišką mūsų sugalvotam darbuotojui. Pažiūrėkite, ar nieko nepridėjo.
+      „ChatGPT“ parašys laišką už mūsų sugalvotą darbuotoją. Pažiūrėkite, ar nieko nepridėjo.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Parašyk trumpą motyvacinį laišką, ne ilgesnį nei 150 žodžių. Nieko nepridėk. Darbas: sandėlio pamainos vadovas. Aštuonerius metus dirbu sandėlyje krovėju. Turiu krautuvo pažymėjimą, naudojuosi skeneriu ir apskaitos programa.'
     image:
