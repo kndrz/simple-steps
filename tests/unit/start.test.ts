@@ -54,7 +54,7 @@ describe('the lessons the start flow suggests', () => {
     expect(ids(startPath(walk, levels, { device: 'computer', level: 'start', topic: '23-type' }))).not.toContain('24-photo');
   });
 
-  it('further on: no first lesson, the topic\'s own lesson first even below the level, then nothing below the level', () => {
+  it("further on: no first lesson, the topic's own lesson first even below the level, then nothing below the level", () => {
     // "Confident with the phone, AI still new" (first-visit review 1): the first AI lesson is never skipped.
     expect(ids(startPath(walk, levels, { device: 'computer', level: 'confident', topic: '05-ai-first' }))).toEqual([
       '05-ai-first',

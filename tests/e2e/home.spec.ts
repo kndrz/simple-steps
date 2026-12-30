@@ -1,7 +1,20 @@
 /** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
-import { builtPages, config, draftLesson, guide, guideCover, guideStepWith, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
+import {
+  builtPages,
+  config,
+  draftLesson,
+  guide,
+  guideCover,
+  guideStepWith,
+  guideUrl,
+  lang,
+  root,
+  storedProgress,
+  switchedOffLessons,
+  t,
+} from './helpers';
 
 /** The words of "Start here" for a newcomer. */
 const startWords = () => t('home.start');
@@ -108,7 +121,10 @@ test('start: every answer leads on, Back goes one question back, only the kind o
   await expect(page.locator('.button-giant')).toHaveCount(1);
   // Question 1's answer is kept for the lessons' device question (src/scripts/start.ts); the level
   // and the topic only in the address, no cookie.
-  const kept = await page.evaluate((key) => [Object.values(JSON.parse(localStorage.getItem(key) ?? '{}')), document.cookie], `${config.siteId}:device:v1`);
+  const kept = await page.evaluate(
+    (key) => [Object.values(JSON.parse(localStorage.getItem(key) ?? '{}')), document.cookie],
+    `${config.siteId}:device:v1`,
+  );
   expect(kept).toEqual([[{ kind: 'computer' }], '']);
   await page.getByRole('link', { name: t('start.again'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}start/$`));

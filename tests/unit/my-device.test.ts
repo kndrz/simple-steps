@@ -4,7 +4,16 @@
  * opens the one it has steps for.
  */
 import { describe, expect, it } from 'vitest';
-import { browserDevice, fromProgress, kindOf, MyDeviceStore, myDeviceKey, notForMine, pickOrder, remembered } from '../../src/lib/progress/my-device';
+import {
+  browserDevice,
+  fromProgress,
+  kindOf,
+  MyDeviceStore,
+  myDeviceKey,
+  notForMine,
+  pickOrder,
+  remembered,
+} from '../../src/lib/progress/my-device';
 
 class Memory {
   data = new Map<string, string>();
