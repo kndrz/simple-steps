@@ -26,6 +26,7 @@ import HelpPanel from './HelpPanel.astro';
 import Stones from './Stones.astro';
 import Base from '../layouts/Base.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
+import { ticksOf } from '../lib/schema';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { unquoted } from '../lib/stuck';
 import { lessonsAt, localeHref } from '../lib/urls';
@@ -56,7 +57,7 @@ const labelLang = lesson.fallback ? lang : undefined;
           <span class="key-label">{t('nav.lessons')}</span>
         </a>
         <div class="player-bar-stones" data-squeeze-skip>
-          <Stones total={place.total} current={place.n} steps={steps} />
+          <Stones total={place.total} current={place.n} steps={steps} ticks={ticksOf(lesson.data)} />
         </div>
         <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
           <CircleQuestionMark class="icon" />
@@ -71,7 +72,7 @@ const labelLang = lesson.fallback ? lang : undefined;
           <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
           <div class="step-progress" lang={labelLang}>
             <p class="step-count">{t('player.stepOf', place)}</p>
-            <Stones total={place.total} current={place.n} steps={steps} />
+            <Stones total={place.total} current={place.n} steps={steps} ticks={ticksOf(lesson.data)} />
           </div>
           <h1 lang={labelLang}>{t('devices.title')}</h1>
         </div>

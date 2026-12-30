@@ -1,7 +1,7 @@
 /** The lesson player: one step per screen, Back / Continue (it ticks a step to do), the bigger picture, video, help. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, guide, guideStepWith, guideUrl, lang, practise, root, storedProgress, t } from './helpers';
+import { builtPages, config, guide, guideStepWith, guideUrl, lang, practise, root, storedProgress, t } from './helpers';
 
 const back = { name: t('player.back'), exact: true };
 /** The one main key at the bottom: "Continue" (the last step: "Finish"); on a step to do it ticks the step on the way. */
@@ -226,6 +226,17 @@ test('stones: green on a step to read once seen and on a step to do left with "C
   await expect(stone(n)).toHaveClass(/is-done/);
   // Small stones (a lesson of up to 8 steps) carry the tick sign itself.
   if (await stone(n).locator('svg').count()) await expect(stone(n).locator('svg')).toBeVisible();
+});
+
+test('a device question between steps knows the steps to do, so the steps to read before it stay green', () => {
+  // Without data-ticks every seen step without a tick was painted grey (design council: player 2).
+  const questions = builtPages()
+    .filter((p) => /lessons\/[^/]+\/\d+\/$/.test(p))
+    .map((p) => ({ p, html: readFileSync(`dist/${p}index.html`, 'utf8') }))
+    .filter(({ html }) => html.includes('data-device-question'));
+  test.skip(!questions.length, 'no lesson of this site asks the device between steps');
+  const without = questions.filter(({ html }) => (html.match(/<div [^>]*data-stones[^>]*>/g) ?? []).some((row) => !row.includes('data-ticks=')));
+  expect(without.map(({ p }) => p)).toEqual([]);
 });
 
 test('a step to read or spot: the same "Continue" key, and leaving with it ticks nothing', async ({ page }) => {
