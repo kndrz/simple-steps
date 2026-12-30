@@ -232,20 +232,28 @@ html.has-bottom-keys {
 
 /*
  * Rows of keys that keep one row in any language (src/scripts/squeeze.ts): when the words do not
- * fit, a key keeps only its icon (level 1: Lessons, Back; level 2: Stuck? too, and Next drops its
- * arrow). The words stay in the page for screen readers.
+ * fit, the keys give up their icons first and keep their words (level 1; access review 3: a bare
+ * book was guessed wrong, "never a bare icon"), then their sides grow slimmer (level 2). Only when
+ * even that does not fit (big text) does a key keep only its icon: Lessons and Back at level 3,
+ * Stuck? too at level 4. The words stay in the page for screen readers.
  */
-[data-squeeze] [data-squeeze-label='1'] .key-label,
-[data-squeeze='2'] [data-squeeze-label='2'] .key-label {
+[data-squeeze='1'] .button > .icon,
+[data-squeeze='2'] .button > .icon,
+[data-squeeze='3'] .button:not([data-squeeze-label='1']) > .icon,
+[data-squeeze='4'] .button:not([data-squeeze-label]) > .icon {
+  display: none;
+}
+[data-squeeze-row]:is([data-squeeze='2'], [data-squeeze='3'], [data-squeeze='4']) .button {
+  padding-inline: 0.35rem;
+}
+[data-squeeze='3'] [data-squeeze-label='1'] .key-label,
+[data-squeeze='4'] [data-squeeze-label] .key-label {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-[data-squeeze='2'] [data-squeeze-arrow='2'] > .icon {
-  display: none;
 }
 
 /* Keys that share a row equally go to the next row when their words no longer fit (very big text). */
@@ -1039,7 +1047,8 @@ html[data-js] main .help:not(:target) {
     line-height: 1.4;
   }
   /* Back / Next: 64px keys in a bar no taller than 80px. A long "I did it, next" takes two lines
-     inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */
+     inside its key; with no room the keys drop their icons, and Back keeps only its arrow when even
+     that does not fit (squeeze.ts). */
   .player-nav {
     gap: var(--s-2) var(--s-3);
     padding: 0.3rem 0 calc(0.1rem + var(--safe-bottom));

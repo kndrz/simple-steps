@@ -1,15 +1,16 @@
 /**
  * Rows of keys that keep one row at any screen size and in any language (docs/DESIGN.md, "Lesson
  * player"): the top bar (Lessons, Stuck?) and Back / Next. When the keys of a row do not fit side by
- * side, or a key's words need more lines than its height holds, the row gives up words one level at
- * a time: keys marked `data-squeeze-label="1"` keep only their icon at level 1, those marked "2" at
- * level 2 too, and `data-squeeze-arrow="2"` drops its arrow at level 2. The words stay for screen
- * readers (player.css). Measured, not guessed per language: a fork with longer words gets the same
+ * side, or a key's words need more lines than its height holds, the row gives up room one level at
+ * a time, words last (a bare icon is guessed wrong; access review 3): level 1 drops every key's
+ * icons and keeps the words, level 2 makes the keys' sides slimmer, level 3 leaves keys marked
+ * `data-squeeze-label="1"` only their icon, level 4 those marked "2" too; the other keys keep their
+ * words without icons from level 1 on. The words stay for screen readers (player.css). Measured, not guessed per language: a fork with longer words gets the same
  * one row (tests/e2e/fold.spec.ts runs a made-up language with words 40% longer).
  * When even the last level does not fit (very big text), the keys get their words back and take two
  * rows, whole: that is what the CSS does without JavaScript too.
  */
-const LEVELS = 2;
+const LEVELS = 4;
 /** Rows marked `data-squeeze-row="short"` give up words only on a short phone (as player.css's short-phone rules). */
 const SHORT_PHONE = '(max-width: 61.99em) and (max-height: 43.75em)';
 

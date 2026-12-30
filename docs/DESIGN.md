@@ -309,8 +309,9 @@ word next to them is the name.
   360 × 740 in a made-up language whose words are 40% longer than English (the test makes it from
   `locales/en.json`): a German or Finnish fork must fit too. **Rule: no layout may depend on the
   length of a language's words.** Measure, don't guess: a row of keys that must stay one row gives
-  up words, one key at a time, until it fits (`src/scripts/squeeze.ts`): "Lessons" and Back keep
-  only their icon first, then "Stuck?", and the amber key drops its arrow; their words stay for
+  up room, words last, until it fits (`src/scripts/squeeze.ts`): first every key drops its icon and
+  keeps its words, then the keys' sides grow slimmer; only then do "Lessons" and Back keep only
+  their icon, then "Stuck?" (a bare icon is guessed wrong: words before icons); their words stay for
   screen readers. With very big text the keys get their words back and take two rows instead.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
