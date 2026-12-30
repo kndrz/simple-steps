@@ -208,7 +208,7 @@ test.describe('where to continue (with JavaScript)', () => {
     }
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.done'));
-    await page.goto('lessons/');
+    await page.goto('lessons/#lesson-900-device-test'); // the card may sit in its group's fold
     await expect(card(page)).toHaveClass(/is-done/);
     await expect(card(page).locator('[data-done]')).toBeVisible();
     const stored = (await storedProgress(page)).lessons['900-device-test'];

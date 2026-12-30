@@ -653,6 +653,12 @@
 .to-top {
   margin: var(--s-2) 0 0;
 }
+/* A link alone on its line is a target like any other: 48px tall. */
+.to-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
 /* Find a lesson: the search box above the list (src/components/LessonSearch.astro). */
 .lesson-search {
   max-width: 34rem;
