@@ -6,7 +6,7 @@ still goes on when pressed). Copy, then Open, then Next follow the practice. One
 the amber key (`src/lib/marker.ts`).
 
 On a laptop **Back and Next stand in one place** on every kind of step (with a picture, a practice,
-no picture, Check yourself), and "Step 3 of 8" always stands under the lesson's name.
+no picture, Check yourself).
 
 One shape for lists of answers: Check yourself's answers are no wider than the reading column, and
 the device question stands two by two on a laptop.

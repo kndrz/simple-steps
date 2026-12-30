@@ -258,7 +258,7 @@ function tryItStep(): string | undefined {
   return builtSteps().find((s) => s.page.includes('class="player has-media has-try'))?.path;
 }
 
-test('a Try it step on a laptop: "Step 1 of n" under the lesson\'s name, left, as on every step', async ({ page }, info) => {
+test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a row over the practice', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const path = tryItStep();
   test.skip(!path, 'no Try it step');
@@ -266,8 +266,11 @@ test('a Try it step on a laptop: "Step 1 of n" under the lesson\'s name, left, a
   await page.goto(path!);
   const name = await box(page, '.player-head .lesson-name');
   const count = await box(page, '.player-head .step-count');
-  expect(Math.abs(count.x - name.x), 'left, with the name').toBeLessThan(2);
-  expect(count.y, 'under the name').toBeGreaterThanOrEqual(name.y + name.height - 1);
+  const screen = await box(page, '.player-try');
+  // A long name wraps in its column (lesson 21's, since lesson 20 lost its practice): the row is its first line.
+  const firstLine = Math.min(name.height, count.height);
+  expect(Math.abs(name.y + firstLine - (count.y + count.height)), 'on one row').toBeLessThan(8);
+  expect(count.x + count.width, 'the count ends where the practice ends').toBeLessThanOrEqual(screen.x + screen.width + 2);
 });
 
 test('a laptop: Back and Next stand in one place on a step with a picture, a Try it, no picture and Check yourself', async ({

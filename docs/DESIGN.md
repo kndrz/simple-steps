@@ -496,10 +496,11 @@ until the practice ends again. Pressed before the practice ended, it leaves Next
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60
   letters a line), so a step fits without scrolling. A Try it step has its title across the top,
-  the practice screen under it on the left, in the wider column (1.1 : 1: it is pressed and typed in). "Step 3 of 8" stands under the lesson's
-  name, left, on every kind of step (design council 2026-12-30: beside a picture it stood far right,
-  over a practice in the middle), the stones stand in the top bar between its two keys, and the two
-  top keys sit closer to the step. Back / Next stand in one place on every kind of step: at the
+  the practice screen under it on the left, in the wider column (1.1 : 1: it is pressed and typed in). Beside a picture the lesson's name and "Step 3 of 8"
+  share one row (name left, count right), the stones stand in the top bar between its two keys,
+  and the two top keys sit closer to the step; on a Try it step the same row stands over the
+  practice screen, the count ending where it ends (design council 2026-12-30 asked for the count
+  under the name everywhere; it cost a line of text above Back / Next on laptops, so it stays). Back / Next stand in one place on every kind of step: at the
   right end of the frame, as wide as the words' column beside a picture. A step with no picture
   keeps its words in the middle at the reading width, its bar running on to the frame's right
   edge; a Try it step's bar reaches a little into the gap; Check yourself's Back / Finish stand

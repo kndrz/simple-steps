@@ -1369,10 +1369,57 @@ main:has(> .player) {
     max-width: none;
     padding-top: var(--s-2);
   }
-  /* "Step 3 of 8" stays under the lesson's name, left, on every kind of step (design council
-     2026-12-30, visual 6: beside a picture it stood far right, over a practice in the middle, and the
-     "where am I" sign moved between steps of one lesson). The stones are in the top bar here. */
-  .player-head > .step-progress .step-count {
+  /* Beside a picture the lesson's name and "Step 3 of 8" share one row, the name left and the
+     count right, the stones under them across the column, like a stepper's head. "Step 3 of 8"
+     still stands above the stones. A Try it step keeps them stacked over its practice screen. */
+  .player.has-media:not(.has-try) .player-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-4);
+    align-items: baseline;
+  }
+  .player.has-media:not(.has-try) .player-head > * {
+    grid-column: 1 / -1;
+  }
+  .player.has-media:not(.has-try) .player-head > .lesson-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .player.has-media:not(.has-try) .step-progress {
+    display: contents;
+  }
+  .player.has-media:not(.has-try) .step-count {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .player.has-media:not(.has-try) .player-head > .lesson-name,
+  .player.has-media:not(.has-try) .step-count {
+    margin-bottom: var(--s-3);
+  }
+  /* A Try it step: the same row over the practice screen's column (the count ends where the screen
+     ends: the third track is the words' column, 1 of 2.1 parts after the gap); the title across. */
+  .player.has-try .player-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto calc((100% - var(--s-6)) / 2.1);
+    align-items: baseline;
+  }
+  .player.has-try .player-head > * {
+    grid-column: 1 / -1;
+  }
+  .player.has-try .player-head > .lesson-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .player.has-try .step-progress {
+    display: contents;
+  }
+  .player.has-try .step-count {
+    grid-column: 2;
+    grid-row: 1;
+    margin-inline: var(--s-4) var(--s-6);
+  }
+  .player.has-try .player-head > .lesson-name,
+  .player.has-try .step-count {
     margin-bottom: var(--s-3);
   }
   /* The title in the narrow column beside a picture: the phone's size, not the page title's, so a
