@@ -456,14 +456,14 @@ test('"Lessons" on a step opens the list at that lesson\'s card, its "Continue" 
   await page.setViewportSize({ width: 320, height: 400 });
   await page.goto(`${guideUrl}2/`);
   await page.locator('.player-bar a').first().click();
-  // Measured once the list's script shows the card's "Next for you" and "Continue" (src/scripts/lessons.ts):
+  // Measured once the list's script shows the card's "Your next lesson" and "Continue" (src/scripts/lessons.ts):
   // a busy machine measured the card before it, without them (386px, not 521px).
   await expect(card.locator('[data-go]')).toBeVisible();
   expect((await card.boundingBox())!.height, 'the card is taller than the screen').toBeGreaterThan(400);
   await expect(card.locator('[data-go]')).toBeInViewport({ ratio: 1 });
 });
 
-test('the lesson list: nothing on top on a first visit; once begun, "Next for you: …" leads down to its card', async ({ page }) => {
+test('the lesson list: nothing on top on a first visit; once begun, "Your next lesson: …" leads down to its card', async ({ page }) => {
   await page.goto(`lessons/`);
   await expect(page.locator('[data-list-next]')).toBeHidden();
   await page.goto(`${guideUrl}1/`);

@@ -38,15 +38,15 @@
   },
   "home": {
     "title": "Computers, phones and AI, in plain words",
-    "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
+    "lead": "Free lessons for anyone who is just starting: computers, phones and artificial intelligence (AI). Everyone starts somewhere.",
     "start": "Start here",
     "featured": "Or go straight to: {title}",
     "startHint": "Three short questions, and we suggest where to start.",
     "allLessons": "See all lessons",
     "moreLessons": "Show the other lessons at this level ({n})",
     "noAccount": "No account and no password.",
-    "private": "Your progress is not sent anywhere: it stays on this device.",
-    "privateSync": "Your progress is not sent anywhere: it stays on this device, unless you choose to save it with your email address.",
+    "private": "Your progress is not sent anywhere: it stays on this phone or computer.",
+    "privateSync": "Your progress is not sent anywhere: it stays on this phone or computer, unless you choose to save it with your email address.",
     "noAds": "Free. No ads, no tracking.",
     "topics": "What you can learn here",
     "continueCheck": "{title}. Steps done, the questions at the end are left.",
@@ -76,8 +76,8 @@
       "ai": "Use artificial intelligence (AI)"
     },
     "any": "Not sure yet: show me where to start",
-    "resultTitle": "Your start",
-    "resultHint": "We suggest these lessons, in this order. The others stay where they are: every lesson is open.",
+    "resultTitle": "Start with these lessons",
+    "resultHint": "We suggest this order. The other lessons stay where they are: every lesson is open.",
     "go": "Start the first lesson",
     "again": "Answer again"
   },
@@ -105,8 +105,8 @@
     "notTranslated": "This text is not translated yet. It is shown in another language.",
     "unverified": "Not yet checked on a real screen: a button on yours may have a different name.",
     "whatYouDo": "What you will do",
-    "next": "Next for you",
-    "jumpNext": "Next for you: {title}",
+    "next": "Your next lesson",
+    "jumpNext": "Your next lesson: {title}",
     "showAll": "Show all ({n})",
     "toTop": "Back to the top",
     "unpublished": "Not published yet: {status}",
@@ -233,7 +233,7 @@
     }
   },
   "comeBack": {
-    "text": "Keep this lesson open, then come back here.",
+    "text": "Now you'll go to another app or website. Don't close this lesson: come back here afterwards.",
     "how": "Show me how",
     "close": "Got it"
   },

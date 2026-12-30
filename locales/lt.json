@@ -38,15 +38,15 @@
   },
   "home": {
     "title": "Kompiuteris, telefonas ir DI paprastais žodžiais",
-    "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Nesvarbu, kiek jums metų ir ką dirbate – kiekvienas kada nors pradėjo nuo nulio.",
+    "lead": "Nemokamos pamokos visiems, kurie tik pradeda: apie kompiuterį, telefoną ir dirbtinį intelektą (DI). Kiekvienas kada nors pradėjo nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Arba iš karto: {title}",
     "startHint": "Trys trumpi klausimai – ir pasiūlysime, nuo ko pradėti.",
     "allLessons": "Visos pamokos",
     "moreLessons": "Rodyti kitas šio lygio pamokas ({n})",
     "noAccount": "Be paskyros ir be slaptažodžio.",
-    "private": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje.",
-    "privateSync": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje, nebent patys nuspręsite ją išsaugoti su savo el. pašto adresu.",
+    "private": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame telefone ar kompiuteryje.",
+    "privateSync": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame telefone ar kompiuteryje, nebent patys nuspręsite ją išsaugoti su savo el. pašto adresu.",
     "noAds": "Nemokamai. Be reklamų ir sekimo.",
     "topics": "Ko čia išmoksite",
     "continueCheck": "{title}. Žingsniai atlikti, liko klausimai pabaigoje.",
@@ -76,8 +76,8 @@
       "ai": "Naudotis dirbtiniu intelektu (DI)"
     },
     "any": "Dar nežinau – parodykite, nuo ko pradėti",
-    "resultTitle": "Jūsų pradžia",
-    "resultHint": "Siūlome šias pamokas šia tvarka. Kitos niekur nedings – visos atviros.",
+    "resultTitle": "Pradėkite nuo šių pamokų",
+    "resultHint": "Siūlome eiti šia tvarka. Kitos pamokos niekur nedings – visos atviros.",
     "go": "Pradėti pirmąją pamoką",
     "again": "Atsakyti iš naujo"
   },
@@ -105,8 +105,8 @@
     "notTranslated": "Šis tekstas dar neišverstas. Jis rodomas kita kalba.",
     "unverified": "Dar nepatikrinta tikrame ekrane: mygtukas jūsų ekrane gali vadintis kitaip.",
     "whatYouDo": "Ką darysite",
-    "next": "Toliau – ši pamoka",
-    "jumpNext": "Toliau – ši pamoka: {title}",
+    "next": "Jūsų kita pamoka",
+    "jumpNext": "Jūsų kita pamoka: {title}",
     "showAll": "Rodyti visas ({n})",
     "toTop": "Į puslapio pradžią",
     "unpublished": "Dar nepaskelbta: {status}",
@@ -233,7 +233,7 @@
     }
   },
   "comeBack": {
-    "text": "Palikite šią pamoką atidarytą, tada grįžkite čia.",
+    "text": "Dabar eisite į kitą programėlę ar svetainę. Pamokos neuždarykite – paskui grįžkite čia.",
     "how": "Kaip grįžti?",
     "close": "Supratau"
   },

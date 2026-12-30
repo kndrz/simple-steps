@@ -275,7 +275,7 @@ Every route is in `src/pages/[...lang]/`; addresses below are for the default la
 | `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
 | `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |
 | `/practice/` | `practice.astro` | "Practise": every lesson with a Try it or questions, level by level (`src/lib/practice-page.ts`), and the quick look back (`LookBack`) |
-| `/start/…`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start/` … | The start flow (three questions, then "Your start"), who is learning, my progress, the progress card, restoring from it, saving with email |
+| `/start/…`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start/` … | The start flow (three questions, then "Start with these lessons"), who is learning, my progress, the progress card, restoring from it, saving with email |
 | `/<page>/` | `[page].astro` | Privacy, terms, accessibility, imprint |
 
 ## Runtime

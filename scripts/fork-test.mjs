@@ -548,7 +548,7 @@ for (const choice of forked.start?.choices ?? []) {
 const startAnswer = read(`start/phone/${firstLevel}/any/index.html`);
 must(
   new RegExp(`href="${base}lessons/[^"/]+/(1/)?"[^>]*\\sdata-start-go\\b`).test(startAnswer),
-  '"Your start" has no key to its first lesson',
+  '"Start with these lessons" has no key to its first lesson',
 );
 must(startAnswer.includes(`href="${base}lessons/" data-all-link`), '"Your start" has no way to the list of lessons');
 must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');

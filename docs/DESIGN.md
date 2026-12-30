@@ -189,7 +189,7 @@ idea with nothing to press is the only exception.
 ## Words
 
 - A key says what it does ("Show me step by step", "Make the picture bigger"); the lesson text uses
-  the same word in bold. States are words too: Done, Next for you, Learning now.
+  the same word in bold. States are words too: Done, Your next lesson, Learning now.
 - Adult voice: direct, respectful, a little dry humour is fine. No exclamation marks in the
   interface. A tick is answered with one plain word ("Good."), the end of a lesson with "That's it.
   Lesson finished." Errors and help never apologise or shout.
@@ -1268,7 +1268,7 @@ only shows what an address looks like and passes).
 2. A new control is a key (`.button`, `.choice`, `.lesson-card`, `.tick`, `.who-tile`) or an
    underlined link. Never a bare icon, never hover-only, never a hamburger, never a carousel.
    (The one exception: the parts of a "Try it" look-alike screen look like the app they copy.)
-3. Words first: every icon has a label; every state has a word (Done, Next for you, Learning now).
+3. Words first: every icon has a label; every state has a word (Done, Your next lesson, Learning now).
 4. Same thing, same place, same name. A key's label is the name the lesson text uses for it.
 5. Sizes in `rem`, widths by `min-height` / `max-width`, never a fixed height around text.
    Check at 320px wide and with text twice as big (tests do).

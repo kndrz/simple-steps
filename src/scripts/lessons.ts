@@ -130,7 +130,7 @@ function render(data: ProgressData) {
 }
 
 /**
- * Opened at a card (`#lesson-<id>`, from a lesson's "Lessons" key or the "Next for you" link at the
+ * Opened at a card (`#lesson-<id>`, from a lesson's "Lessons" key or the "Your next lesson" link at the
  * top): the browser shows the card's top; on a short phone a long card's "Continue" can still be
  * under the screen's edge. Then the key's bottom comes into view instead (the card's title may go
  * above the edge: a card taller than the screen cannot show both, and the key is the way on). On
@@ -196,7 +196,7 @@ if (list) {
   if (document.readyState === 'complete') afterJump();
   else window.addEventListener('load', afterJump, { once: true });
   window.addEventListener('hashchange', revealKey);
-  // "Next for you" pointing at the hash already in the address fires no hashchange: reveal on its press too.
+  // "Your next lesson" pointing at the hash already in the address fires no hashchange: reveal on its press too.
   document.querySelector('[data-list-next] a')?.addEventListener('click', afterJump);
   onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
