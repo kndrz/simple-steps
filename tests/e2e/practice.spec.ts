@@ -401,7 +401,9 @@ for (const path of tries.filter(inScope)) {
         await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
         await doReturns(page);
         await expect(page.getByRole('button', { name: t('practice.restart') })).toBeVisible();
-        // Where the script leaves the page: the key in focus scrolled clear of Back / Next.
+        // Where the script leaves the page: the key in focus scrolled clear of Back / Next. Next has just
+        // turned amber (src/scripts/marker.ts): its colour change settles first (a 100 ms transition).
+        await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
         expect(await axe(page), 'at the end, where the page stands').toEqual([]);
       });
     }
