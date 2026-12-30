@@ -55,7 +55,8 @@ export function initProof(): void {
     }
     // The next key turns amber: the step is done.
     document.querySelector('.player-nav [rel="next"]')?.classList.remove('button-secondary');
-    shown.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    shown.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
   };
 
   input.addEventListener('change', () => {
