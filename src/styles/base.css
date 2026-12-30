@@ -231,8 +231,10 @@ main {
   color: var(--ink);
   font-weight: 600;
 }
+/* The first tab's words line up with the page; the last tab's mark stays inside it (visual review 9:
+   on a laptop it hung 10px past the page's edge). */
 .site-header .nav-list {
-  margin-inline: calc(var(--s-2) * -1);
+  margin-inline-start: calc(var(--s-2) * -1);
 }
 /*
  * Phones: the menu is one row of three equal tabs under the name, each word under its icon (a
