@@ -304,7 +304,12 @@ test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({
 
   const bigger = dialog.getByRole('button', { name: t('player.zoomBigger') });
   const smaller = dialog.getByRole('button', { name: t('player.zoomSmaller') });
+  // One amber key: Bigger while fitting hardly made the picture bigger (a phone), else Close.
+  const amber = dialog.locator('.button:not(.button-secondary)');
+  await expect(amber).toHaveCount(1);
+  await expect(amber).toHaveAccessibleName(t(opened < small * 1.25 ? 'player.zoomBigger' : 'player.zoomClose'));
   await bigger.click();
+  await expect(amber).toHaveAccessibleName(t('player.zoomClose'));
   const grown = await width();
   expect(grown).toBeGreaterThan(opened);
   await smaller.click();

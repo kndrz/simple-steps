@@ -348,6 +348,8 @@ word next to them is the name.
   saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
+  Close is the amber key, except when fitting the picture to the screen made it hardly bigger
+  (under 1.25 times, a phone): then Bigger is, until it is pressed once (`src/scripts/zoom.ts`).
   **On a phone** a screenshot shrinks to a third and its words to 6 to 8px, so a picture with marks
   shows a window around them instead, about twice as big (`src/lib/crop.ts`; the marks are found
   in the pixels, `capture/picture-marks.json`). The key then says "Show the whole picture" and

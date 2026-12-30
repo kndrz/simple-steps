@@ -37,7 +37,28 @@ export function initZoom() {
     else if (focused === document.body || focused === dialog) close.focus();
   };
 
-  bigger.addEventListener('click', () => apply(level + 1));
+  /**
+   * The marker on the key that helps: Close, unless fitting the picture to the screen hardly made it
+   * bigger than on the page (a phone: 316 to 360px, design council: player 9); then Bigger, until it
+   * is pressed once.
+   */
+  const GAIN = 1.25;
+  const markKey = (helps: 'bigger' | 'close') => {
+    bigger.classList.toggle('button-secondary', helps !== 'bigger');
+    close.classList.toggle('button-secondary', helps !== 'close');
+  };
+  const markWhenFitted = (small: number) => {
+    const fitted = img.getBoundingClientRect().width;
+    if (level !== 0 || !(small > 0 && fitted > 0 && fitted < small * GAIN)) return;
+    markKey('bigger');
+    // The focus goes with the marker, as long as the learner has not moved it.
+    if (document.activeElement === close) bigger.focus();
+  };
+
+  bigger.addEventListener('click', () => {
+    markKey('close');
+    apply(level + 1);
+  });
   smaller.addEventListener('click', () => apply(level - 1));
   close.addEventListener('click', () => dialog.close());
 
@@ -56,8 +77,12 @@ export function initZoom() {
       level = 0;
       scroll.scrollLeft = 0;
       scroll.scrollTop = 0;
+      markKey('close');
       apply(0);
       close.focus();
+      const small = link.querySelector('img')?.getBoundingClientRect().width ?? 0;
+      if (img.complete && img.naturalWidth) markWhenFitted(small);
+      else img.addEventListener('load', () => markWhenFitted(small), { once: true });
     });
   }
 }
