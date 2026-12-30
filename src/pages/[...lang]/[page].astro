@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { fill, pagesFor, renderMarkdown, type LocalizedPage } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { pagePaths } from '../../lib/paths';
-import { langOf, localeHref } from '../../lib/urls';
+import { asset, langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = pagePaths;
 
@@ -29,6 +29,15 @@ const siblings = (await pagesFor(lang))
       {page.fallback && <p class="note measure" lang={lang}>{t('lessons.notTranslated')}</p>}
       <h1>{title}</h1>
       <div class="prose" set:html={renderMarkdown(page.body, page.lang, page.source)} />
+      {
+        // Who runs the site also holds the small print the footer points to ("Trademarks and
+        // licences"): after its licences, the licence texts of the font, icons and colours.
+        page.slug === 'imprint' && (
+          <p class="measure">
+            <a href={asset('third-party-notices.txt')} hreflang="en" data-third-party>{t('footer.thirdParty')}</a>
+          </p>
+        )
+      }
     </div>
     {
       siblings.length > 1 && (

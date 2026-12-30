@@ -167,7 +167,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
    in lessons 16 to 19 (as the AI apps show them in your language), the cinema website of lesson 26
    (step 3's Open key: English searches Google; give it your biggest cinema chain), and
-   `footer.notAffiliated` in `locales/es.json` (the companies your lessons mention). Each lesson's
+   the trademark list in `content/es/pages/imprint.md` (the companies your lessons mention; the footer's
+   `footer.notAffiliated` is one sentence that links to it). Each lesson's
    [translation-ready checklist](LESSONS.md#translation-ready-checklist) says where country facts sit.
    Lesson 2 (logging in on this website) shows its steps only where logging in is switched on
    (`features.emailCodeLogin`); otherwise your site shows its short version, with nothing to do.

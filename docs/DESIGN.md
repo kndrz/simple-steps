@@ -782,14 +782,17 @@ end of the page is seen at a glance, on a short page too (small print on it 5.3:
 dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, as wide as their words so none breaks its line, the
 contact with its Copy key right in the room left over (from 768px; from 992px two even halves, the
-contact starting where the small print's second half starts; these switch by the footer's room in
+contact in the right half; these switch by the footer's room in
 rem, 35.3rem and 45.6rem, so with the text twice as big the footer stacks as on a phone); then,
-under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
-link to the font, icon and colour licences, side by side from 992px. The page links stand two by
+under a thin line, the small print: one sentence, "This website is not affiliated with or endorsed
+by any company it mentions.", and a link "Trademarks and licences" (48px tall) to the page "Who runs
+this site", which names each company with its trademarks, the licences and the link to the font,
+icon and colour licences. The full list stood under every step and grew with every lesson (1.5
+phone screens at 360px; design council 2026-12-30); now the footer is the same short band on every
+page. The page links stand two by
 two in even columns (one column with very big text), not a ragged run of rows or three and one
-alone; a link on two lines starts on its neighbour's line (`tests/e2e/look.spec.ts`). The "not
-affiliated" note names each company once, with its trademarks (8 lines at 360px, was 11). The small print stays 20px and in `--ink-soft`: quieter, not smaller,
-its lines a little closer (1.45) so each note reads as one block.
+alone; a link on two lines starts on its neighbour's line (`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller,
+its lines a little closer (1.45).
 
 **Legal and info pages** (privacy, terms, accessibility, who runs the site; `content/<lang>/pages/`):
 the text in its reading column. On a laptop (from 992px) the site's four pages stand beside it,

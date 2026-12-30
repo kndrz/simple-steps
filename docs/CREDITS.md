@@ -11,7 +11,7 @@ Simple Steps is built on the work of others. Thank you.
 | Motion easing values | `--ease-out`, `--ease-in` in `src/styles/tokens.css` | values after Material Design 3 motion tokens (Apache-2.0) | Easing values after Material Design 3. |
 
 The full licence texts travel with the website: the build writes them to
-`/third-party-notices.txt` (source: `src/pages/third-party-notices.txt.ts`, linked in the footer).
+`/third-party-notices.txt` (source: `src/pages/third-party-notices.txt.ts`, linked on the page "Who runs this site", which the footer links to).
 If you add a font, an icon set or copied values, add a row here and its licence text there.
 
 ## Ideas and checklists

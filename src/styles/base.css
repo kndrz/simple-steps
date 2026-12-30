@@ -333,10 +333,11 @@ main {
   gap: var(--s-3) var(--s-7);
 }
 .footer-contact .email-block > :last-child,
-.footer-fine > :last-child,
-.footer-fine > div > :last-child {
+.footer-fine > :last-child {
   margin-bottom: 0;
 }
+/* The small print is one sentence ("not affiliated") and a link to the trademarks and licences on
+   the imprint page: the whole list stood under every step, 1.5 phone screens (design council 2026-12). */
 /* Small print reads as a block, a little tighter than the page's text. */
 .footer-fine p {
   line-height: 1.45;
@@ -348,12 +349,21 @@ main {
   min-height: 3rem;
 }
 .footer-fine {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0 var(--s-7);
   margin-top: var(--s-5);
   padding-top: var(--s-4);
   border-top: var(--bw) solid var(--line);
+}
+.footer-fine p {
+  line-height: 1.45;
+}
+/* The link on its own line, 48px tall for a finger, right under its sentence. */
+.footer-fine p:has(a) {
+  margin-top: calc(var(--s-3) * -1);
+}
+.footer-fine a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
 }
 /* The page links in even columns (two on a phone, two by two on a wider screen), not a ragged run
    of rows (at 480px a row of three left the fourth alone); with very big text one column. A link
@@ -388,9 +398,8 @@ main {
 }
 /* 45.6rem of footer: a 992px screen at the usual text size. */
 @container footer (min-width: 45.6rem) {
-  /* Two even halves: the contact starts where the small print's second half starts. */
-  .footer-main,
-  .footer-fine {
+  /* Two even halves: the links left, the contact right. */
+  .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -4,7 +4,7 @@ import EmailAddress from './EmailAddress.astro';
 import { loadConfig } from '../lib/config';
 import { makeT } from '../lib/i18n';
 import { pagesFor } from '../lib/content';
-import { asset, localeHref } from '../lib/urls';
+import { localeHref } from '../lib/urls';
 
 interface Props {
   lang: string;
@@ -22,8 +22,9 @@ const email = config.operator.email;
 ---
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <!-- Wide screens: the ways to go (language, the legal pages) left, the contact right; the small
-         print under a thin line, in two columns (docs/DESIGN.md › Footer). -->
+    <!-- Wide screens: the ways to go (language, the legal pages) left, the contact right; under a
+         thin line one sentence, "not affiliated", with a link to the trademarks and licences on
+         the imprint page (docs/DESIGN.md › Footer). The same on every page. -->
     <div class="footer-main">
       <div class="footer-nav">
         {
@@ -57,10 +58,7 @@ const email = config.operator.email;
     </div>
     <div class="footer-fine">
       <p class="small">{t('footer.notAffiliated')}</p>
-      <div>
-        <p class="small">{t('footer.licenses')}</p>
-        <p class="small"><a href={asset('third-party-notices.txt')} hreflang="en">{t('footer.thirdParty')}</a></p>
-      </div>
+      <p class="small"><a href={localeHref(lang, 'imprint')} data-footer-trademarks>{t('footer.trademarks')}</a></p>
     </div>
   </div>
 </footer>

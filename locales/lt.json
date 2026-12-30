@@ -516,8 +516,8 @@
     "noScript": "Ši naršyklė negali čia parodyti vardų. Visos pamokos vis tiek veikia."
   },
   "footer": {
-    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir joms neatstovauja. Gmail, Gemini, Chrome, Android, Google Maps ir Google Play yra Google LLC prekių ženklai; iPhone, Mac, Safari, App Store ir iCloud – Apple Inc.; Copilot, Windows ir Edge – Microsoft bendrovių grupės; WhatsApp ir Messenger – Meta Platforms, Inc.; ChatGPT – OpenAI; Claude – Anthropic; Viber – Rakuten Viber; Firefox – Mozilla Foundation; Samsung – Samsung Electronics Co., Ltd.; Smart-ID – SK ID Solutions AS. Kiti produktų pavadinimai priklauso jų savininkams.",
-    "licenses": "Svetainės kodas platinamas pagal MIT licenciją, pamokų tekstai – pagal CC BY 4.0. Kitų bendrovių programų ekrano kopijos rodomos mokymo tikslais (citavimo išimtis), šios licencijos joms netaikomos.",
+    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir joms neatstovauja.",
+    "trademarks": "Prekių ženklai ir licencijos",
     "thirdParty": "Šrifto, piktogramų ir spalvų licencijos",
     "contact": "Kontaktai:",
     "privacy": "Privatumas",

@@ -1,6 +1,6 @@
 /**
  * How the pages look, where a machine can keep it (docs/DESIGN.md, "Look-and-feel round 1"):
- * the footer's parts side by side on a wide screen and its page links in even columns on a phone;
+ * the footer's parts side by side on a wide screen, its small print short, and its page links in even columns on a phone;
  * home's lessons in one sheet per level, each row a link from edge to edge; a lesson's first page
  * with its list of steps beside the short version on a laptop; lists of lessons two by two on a
  * laptop; and one amber key per page, the marker (docs/DESIGN.md, "Three ideas"). Runs on any
@@ -19,7 +19,7 @@ async function box(page: Page, selector: string) {
   return b;
 }
 
-test('footer: a band of its own; on a wide screen the links left, the contact right, the small print in two columns; on a phone the page links two by two', async ({
+test('footer: a band of its own; on a wide screen the links left, the contact right, the small print one short line with a link; on a phone the page links two by two', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
@@ -33,12 +33,13 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
   const nav = await box(page, '.footer-nav');
   const contact = await box(page, '.footer-contact');
   expect(contact.x, 'the contact stands right of the links').toBeGreaterThanOrEqual(nav.x + nav.width);
-  const fine = page.locator('.footer-fine > *');
-  await expect(fine).toHaveCount(2);
-  const [left, right] = [(await fine.nth(0).boundingBox())!, (await fine.nth(1).boundingBox())!];
-  expect(Math.abs(left.y - right.y), 'the two parts of the small print start on one line').toBeLessThan(2);
-  expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
-  expect(Math.abs(contact.x - right.x), 'the contact starts where the second half of the small print starts').toBeLessThan(2);
+  // The small print: one sentence, "not affiliated", and under it one link to the trademarks and
+  // licences (they stand on the imprint page): a few lines on a laptop, not a screen of text.
+  await expect(page.locator('.footer-fine > *')).toHaveCount(2);
+  await expect(page.locator('.footer-fine a')).toHaveCount(1);
+  const fine = page.locator('.footer-fine > p').first();
+  const lineHeight = await fine.evaluate((p) => Number.parseFloat(getComputedStyle(p).lineHeight));
+  expect((await fine.boundingBox())!.height, 'the "not affiliated" sentence is short').toBeLessThanOrEqual(lineHeight * 2 + 1);
 
   const links = page.locator('.site-footer .footer-links a');
   if ((await links.count()) === 4) {

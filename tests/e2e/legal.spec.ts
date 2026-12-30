@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { builtPages, config } from './helpers';
+import { builtPages, config, guideCover, root, t } from './helpers';
 
 const template = /^Your\b|@example\.(org|com|net)$/;
 const testSite = template.test(config.operator.name) || template.test(config.operator.email);
@@ -50,4 +50,22 @@ test('the privacy notice names the host and tells the truth about transfers', as
   }
   // Retention: a number only when the host states one.
   if (!host.logRetentionDays) expect(text).not.toMatch(/\b90\b/);
+});
+
+test('the footer, the same on every page: one "not affiliated" line whose link opens the trademarks and licences on the imprint page', async ({
+  page,
+}) => {
+  for (const path of ['', guideCover(), `${guideCover()}1/`, 'lessons/']) {
+    await page.goto(path);
+    const fine = page.locator('.site-footer .footer-fine');
+    await expect(fine, path).toContainText(t('footer.notAffiliated'));
+    await expect(fine.locator('a'), path).toHaveCount(1);
+  }
+  await page.locator('[data-footer-trademarks]').click();
+  await expect(page).toHaveURL(new RegExp(`${root}imprint/$`));
+  // The list of trademarks and the licences stand here now, then the licences of the font, icons and colours.
+  await expect(page.locator('main .prose h2')).toHaveCount(2);
+  const notices = page.locator('main [data-third-party]');
+  await expect(notices).toHaveText(t('footer.thirdParty'));
+  expect((await page.request.get((await notices.getAttribute('href'))!)).status()).toBe(200);
 });
