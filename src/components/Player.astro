@@ -435,6 +435,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     ask={t(askKey(step.kind), { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) })}
     stepHelp={extra.length > 0}
     sensitive={isSensitive(lesson.data, step)}
+    computer={family === 'computer' ? device : undefined}
     phoneAsk={phoneTask && step.kind === 'do' && !practice ? t('help.askTextOnPhone', { lesson: unquoted(f(lesson.data.title)), step: unquoted(f(step.title)) }) : undefined}
     labelLang={labelLang}
   >

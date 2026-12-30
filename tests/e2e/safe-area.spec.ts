@@ -132,7 +132,7 @@ test('safe areas: the help sheet and the bigger picture keep out of the clock an
     await fakeInsets(page, { top: TOP, bottom: BOTTOM });
 
     await page.getByRole('button', { name: t('help.open') }).click();
-    const sheet = page.getByRole('dialog', { name: t('help.title') });
+    const sheet = page.getByRole('dialog', { name: t('help.open') });
     await expect(sheet).toBeVisible();
     await page.evaluate(() => new Promise((r) => setTimeout(r, 400))); // the sheet slides in
     const box = await sheet.boundingBox();
@@ -170,7 +170,7 @@ test('safe areas: on a tablet the help sheet, in the middle of the screen, keeps
   await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
   await fakeInsets(page, { top: TOP, bottom: BOTTOM });
   await page.getByRole('button', { name: t('help.open') }).click();
-  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  const sheet = page.getByRole('dialog', { name: t('help.open') });
   await expect(sheet).toBeVisible();
   await page.evaluate(() => new Promise((r) => setTimeout(r, 400))); // the sheet rises in
   const box = await sheet.boundingBox();

@@ -10,3 +10,7 @@ no picture, Check yourself), and "Step 3 of 8" always stands under the lesson's 
 
 One shape for lists of answers: Check yourself's answers are no wider than the reading column, and
 the device question stands two by two on a laptop.
+
+"Stuck?" on a Windows, Mac or Chromebook step gives only that computer's screenshot keys, and over
+the step's own help it is titled "Stuck?" alone. Forks: new keys `help.shotOn` and `help.addOn` ›
+`windows`, `mac`, `chromebook` in `locales/<lang>.json`.

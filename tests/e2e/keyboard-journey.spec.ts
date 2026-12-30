@@ -225,11 +225,11 @@ test.describe('keyboard only', () => {
     const opener = page.locator('[data-help-open]');
     await tabTo(page, opener);
     await page.keyboard.press('Enter');
-    const sheet = page.getByRole('dialog', { name: t('help.title') });
+    const sheet = page.getByRole('dialog', { name: t('help.open') });
     await expect(sheet).toBeVisible();
     await expect(page.locator('#help-title')).toBeFocused();
     // Named once: the dialog, not a region of the same name inside it.
-    await expect(sheet.getByRole('region', { name: t('help.title') })).toHaveCount(0);
+    await expect(sheet.getByRole('region', { name: t('help.open') })).toHaveCount(0);
     for (let i = 0; i < 25; i++) {
       await page.keyboard.press('Tab');
       // A modal dialog: the focus stays in it (or leaves to the browser's own bar, never to the step).

@@ -377,12 +377,18 @@
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time. iPad: the top button and either volume button.",
-      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3. Chromebook: Ctrl and the show windows key.",
+      "windows": "Windows: press the Windows key, Shift and S at the same time.",
+      "mac": "Mac: press Control, Shift, Cmd and 3 at the same time.",
+      "chromebook": "Chromebook: press Ctrl and the show windows key at the same time."
     },
     "addOn": {
       "android": "Android: press the plus (+) next to the text box and choose the screenshot.",
       "iphone": "iPhone: press the plus (+) next to the text box and choose the screenshot.",
-      "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V)."
+      "computer": "On a computer: click the text box and press Ctrl and V (Mac: Cmd and V).",
+      "windows": "Windows: click the text box and press Ctrl and V.",
+      "mac": "Mac: click the text box and press Cmd and V.",
+      "chromebook": "Chromebook: click the text box and press Ctrl and V."
     }
   },
   "explain": {

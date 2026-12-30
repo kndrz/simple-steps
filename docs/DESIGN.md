@@ -485,7 +485,10 @@ until the practice ends again. Pressed before the practice ended, it leaves Next
   On a phone's task read on a computer it asks the AI in words (a ready question that says the task
   is on a phone), not with the computer's screenshot keys; an iPad, which does the task itself,
   keeps the screenshot. How to take the screenshot and add it are the device in hand's: an iPad
-  gets an iPhone's buttons (the line names its top button), not a computer's keys. A phone (an iPad
+  gets an iPhone's buttons (the line names its top button), not a computer's keys; on a step whose
+  address names the computer (`/windows/`, `/mac/`, `/chromebook/`) only that computer's keys, not
+  all three. With the step's own help first the sheet is titled "Stuck?" alone, since its next
+  heading is "Still not clear? Ask AI" (design council 2026-12-30, player 10). A phone (an iPad
   too) copies the ready question before the AI app opens, so the learner need not come back from the
   app for it; a computer copies it after adding the screenshot, which waits on its clipboard. "In this step" with nothing left to show there
   goes out of sight.

@@ -377,12 +377,18 @@
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus. „iPad“: viršutinį ir bet kurį garsumo mygtuką.",
-      "computer": "Kompiuteryje vienu metu paspauskite šiuos klavišus. „Windows“: „Windows“ klavišą, Shift ir S. „Mac“: Control, Shift, Cmd ir 3. „Chromebook“: Ctrl ir langų rodymo klavišą."
+      "computer": "Kompiuteryje vienu metu paspauskite šiuos klavišus. „Windows“: „Windows“ klavišą, Shift ir S. „Mac“: Control, Shift, Cmd ir 3. „Chromebook“: Ctrl ir langų rodymo klavišą.",
+      "windows": "„Windows“: vienu metu paspauskite „Windows“ klavišą, Shift ir S.",
+      "mac": "„Mac“: vienu metu paspauskite Control, Shift, Cmd ir 3.",
+      "chromebook": "„Chromebook“: vienu metu paspauskite Ctrl ir langų rodymo klavišą."
     },
     "addOn": {
       "android": "„Android“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
       "iphone": "„iPhone“: paspauskite pliusą (+) šalia teksto laukelio ir pasirinkite ekrano kopiją.",
-      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V."
+      "computer": "Kompiuteryje: spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.",
+      "windows": "„Windows“: spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl, paspauskite V.",
+      "mac": "„Mac“: spustelėkite teksto laukelį ir, laikydami nuspaustą Cmd, paspauskite V.",
+      "chromebook": "„Chromebook“: spustelėkite teksto laukelį ir, laikydami nuspaustą Ctrl, paspauskite V."
     }
   },
   "explain": {

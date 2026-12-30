@@ -335,9 +335,9 @@ test('"Stuck?" opens help over the step: print the lesson, or go back to the ste
   await page.goto(`${guideUrl}2/`);
   const opener = page.getByRole('button', { name: t('help.open') }); // a link without JavaScript, a button with it
   await opener.click();
-  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  const sheet = page.getByRole('dialog', { name: t('help.open') });
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByRole('heading', { name: t('help.title') })).toBeFocused();
+  await expect(sheet.getByRole('heading', { name: t('help.open') })).toBeFocused();
   await sheet.getByRole('button', { name: t('help.close') }).click();
   await expect(sheet).toBeHidden();
   await expect(opener).toBeFocused();
