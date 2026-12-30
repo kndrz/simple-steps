@@ -18,7 +18,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/homescreen/*.svg).
 id: 52-home-screen
 status: published
-translatedFrom: {lang: lt, source: "55acd4c782f8", practice: "c900987eddf6"}
+translatedFrom: {lang: lt, source: "213bfa74605d", practice: "c900987eddf6"}
 unverified: the Android menu words come from how-to pages, not from a real screen
 order: 277
 group: device

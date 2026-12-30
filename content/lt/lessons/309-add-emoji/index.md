@@ -30,7 +30,7 @@ platforms: [android, iphone]
 short:
   - Rašydami žinutę, klaviatūroje paspauskite šypsenėlės mygtuką.
   - Paspauskite paveikslėlį, pavyzdžiui, širdelę – jis atsiras žinutėje.
-  - Grįžti prie raidžių – mygtukas **ABC**.
+  - Prie raidžių grįšite paspaudę **ABC**.
   - Išsiųskite kaip visada.
 steps:
   - title: Atidarykite šypsenėles
@@ -40,7 +40,7 @@ steps:
     image:
       src: media/shared/emoji/open-android.svg
       alt: 'Du telefonai. 1 – kairėje, klaviatūros apačioje, šalia tarpo apibrėžtas šypsenėlės mygtukas. 2 – dešinėje, vietoj raidžių – paveikslėlių lentelė, apibrėžta širdelė.'
-    tip: Nėra šalia tarpo? Pažiūrėkite į eilutę virš raidžių – kai kuriose klaviatūrose šypsenėlė yra ten.
+    tip: Mygtuko šalia tarpo nėra? Pažiūrėkite į eilutę virš raidžių – kai kuriose klaviatūrose šypsenėlė yra ten.
   - title: Atidarykite šypsenėles
     kind: do
     only: [iphone]
@@ -51,10 +51,10 @@ steps:
     tip: Vietoj šypsenėlės matote gaublį? Spauskite jį, kol atsiras paveikslėliai.
   - title: Grįžkite prie raidžių
     kind: do
-    text: Paveikslėlis jau žinutėje. Grįžti prie raidžių – paspauskite **ABC** (1). Kai žinutė baigta, išsiųskite (2).
+    text: Paveikslėlis jau žinutėje. Norėdami grįžti prie raidžių, paspauskite **ABC** (1). Kai žinutė baigta, išsiųskite (2).
     image:
       src: media/shared/emoji/send.svg
       alt: 'Telefonas su paveikslėlių lentele. 1 – apačioje kairėje apibrėžtas mygtukas ABC, 2 – dešinėje, šalia laukelio su tekstu ir paveikslėliais, apibrėžtas siuntimo mygtukas.'
       marked: [ABC]
 ---
-„iPhone“ neturi nei šypsenėlės, nei gaublio? Programėlėje „Nustatymai“ spauskite „Bendrieji“, „Klaviatūra“, „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ ir pasirinkite paveikslėlių klaviatūrą. Kaip rašyti raidėmis ą, č, š, rodo [69 pamoka](lesson:69-own-letters).
+„iPhone“ klaviatūroje nėra nei šypsenėlės, nei gaublio? Programėlėje „Nustatymai“ paspauskite „Bendrieji“, „Klaviatūra“, „Klaviatūros“, tada „Įtraukti naują klaviatūrą“ ir pasirinkite paveikslėlių klaviatūrą. Kaip parašyti raides ą, č, š, rodo [69 pamoka](lesson:69-own-letters).

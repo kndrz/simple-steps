@@ -22,7 +22,7 @@ check:
         why: Pati nepasislinks. Pastumkite ją vienu pirštu.
       - text: Pasuku telefoną.
         why: Vaizdas pasisuks, bet ta vieta neatsiras. Pastumkite pirštu.
-  - question: Nuotrauka padidinta per daug. Kaip grąžinti įprastą dydį?
+  - question: Nuotrauka padidinta per daug. Kaip grąžinate įprastą dydį?
     answers:
       - text: Ištrinu nuotrauką.
         why: Nuotrauka dings. Užtenka suglausti pirštus.

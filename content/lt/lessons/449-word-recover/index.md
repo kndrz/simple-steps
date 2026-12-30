@@ -60,7 +60,7 @@ steps:
       alt: 'Klaviatūra. 1 – apatinės eilės kairėje apibrėžtas klavišas Ctrl. 2 – raidžių eilėje apibrėžta raidė S.'
       marked: [Ctrl, S]
       unmarked: {Įrašyti: later}
-    tip: Kad nepasikartotų, išsaugokite dokumentą vos pradėję rašyti. Paskui kartais išsaugokite jį vėl tais pačiais klavišais.
+    tip: Kad tai nepasikartotų, išsaugokite dokumentą vos pradėję rašyti. Paskui kartais išsaugokite jį vėl tais pačiais klavišais.
   - title: Spustelėjote „Neįrašyti“?
     kind: do
     away: true

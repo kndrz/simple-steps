@@ -61,15 +61,15 @@ steps:
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji svetainės eilutė. 2 – kitame ekrane prie taškelių apibrėžtas akies ženklas.'
     tip: Įrašę slaptažodį kitame įrenginyje, uždarykite tvarkyklę.
     warning: Pirma įsitikinkite, kad niekas nemato jūsų ekrano.
-  - title: Programėlė „Slaptažodžiai“
+  - title: Atidarykite programėlę „Slaptažodžiai“
     kind: do
     only: [iphone]
     away: true
     text: Paspauskite piktogramą su raktu – „Slaptažodžiai“ (1). Patvirtinkite, kad tai jūs – veidu, pirštu ar kodu – ir paspauskite „Visi“ (2).
     image:
       src: media/shared/passwords/pw-iphone-find.svg
-      alt: 'Du telefonai. 1 – pagrindiniame ekrane apibrėžta tamsi piktograma su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
-    tip: Programėlės nerandate? Pagrindiniame ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje („iOS“ 17) atidarykite „Settings“, tada „Passwords“.
+      alt: 'Du telefonai. 1 – pradžios ekrane apibrėžta tamsi piktograma su raktu. 2 – kitame ekrane apibrėžtas pirmasis langelis su raktu.'
+    tip: Programėlės nerandate? Pradžios ekrane braukite žemyn ir įrašykite „Slaptažodžiai“. Senesnėje sistemoje („iOS“ 17) atidarykite „Settings“, tada „Passwords“.
   - title: Parodykite slaptažodį
     kind: do
     only: [iphone]

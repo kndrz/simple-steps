@@ -30,7 +30,7 @@ uses: [email-address]
 skills: {vacation-reply: Įjungti automatinį atsakymą išvykstant}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - „Gmail“ nustatymuose raskite „Atostogų atsakiklis“ ir jį įjunkite.
+  - „Gmail“ nustatymuose raskite skiltį „Atostogų atsakiklis“ ir atsakiklį įjunkite.
   - Įrašykite pirmą ir paskutinę dieną, temą ir trumpą žinutę su grįžimo data.
   - Išsaugokite. Po paskutinės dienos atsakiklis išsijungs pats.
 steps:
@@ -38,7 +38,7 @@ steps:
     kind: read
     text: Šį atsakymą gaus kiekvienas, kas jums parašys. Užtenka grįžimo datos ir to, kas padės skubiu atveju.
     compare:
-      - text: Grįšiu sausio 12 d. Skubiu atveju skambinkite tel. +370 600 00000.
+      - text: Grįšiu sausio 12 d. Skubiu atveju skambinkite +370 600 00000.
         why: Tinka. Aišku, kada atsakysite ir kaip susisiekti skubiai.
         good: true
       - text: Visą savaitę būsiu Tenerifėje, namie nieko nėra.
@@ -66,7 +66,7 @@ steps:
       src: media/shared/email/gmail-menu-android.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
+    tip: Nustatymų nematote? Slinkite meniu žemyn – jie pačioje apačioje.
   - title: Atidarykite nustatymus
     kind: do
     away: true
@@ -76,11 +76,11 @@ steps:
       src: media/shared/email/gmail-menu-iphone.svg
       alt: 'Du „Gmail“ ekranai. Pirmame – laiškų sąrašas, 1 – viršuje kairėje apibrėžtas meniu ženklas. Antrame – atidarytas meniu, 2 – apačioje apibrėžta eilutė su krumpliaračiu.'
       marked: [Nustatymai]
-    tip: Nustatymų nematote? Meniu nuslinkite žemyn – jie pačioje apačioje.
+    tip: Nustatymų nematote? Slinkite meniu žemyn – jie pačioje apačioje.
   - title: Įjunkite atsakiklį
     kind: do
     only: [windows, mac, chromebook]
-    text: Nuslinkite žemyn iki skilties „Atostogų atsakiklis“. Pasirinkite **Įjungti atostogų atsakiklį** (1). Įrašykite dienas, temą ir žinutę (2). Apačioje spustelėkite **Išsaugoti pakeitimus** (3).
+    text: Slinkite žemyn iki skilties „Atostogų atsakiklis“. Pasirinkite **Įjungti atostogų atsakiklį** (1). Įrašykite dienas, temą ir žinutę (2). Apačioje spustelėkite **Išsaugoti pakeitimus** (3).
     image:
       src: media/shared/email/vacation-computer.svg
       alt: 'Nustatymų puslapis. 1 – apibrėžtas antras pasirinkimas su mėlynu tašku. 2 – po juo apibrėžti laukeliai: dvi datos, tema ir žinutė. 3 – apačioje apibrėžtas mėlynas mygtukas.'

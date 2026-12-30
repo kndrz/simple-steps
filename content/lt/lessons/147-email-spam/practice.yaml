@@ -25,6 +25,6 @@ check:
         right: true
         why: Kiti to siuntėjo laiškai ateis į gautuosius.
       - text: Kas savaitę peržiūriu šlamštą ir nieko nekeičiu.
-        why: Galite. Bet pažymėjus „Ne šlamštas“ to nereikės.
+        why: Galite. Bet pažymėjus „Ne šlamštas“, to nereikės.
       - text: Keičiu pašto dėžutę.
         why: Nereikia. Užtenka pažymėti „Ne šlamštas“.

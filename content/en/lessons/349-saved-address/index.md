@@ -19,7 +19,7 @@ status: published
 order: 618
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "a5252585557d", practice: "b9006db37ff5"}
+translatedFrom: {lang: lt, source: "6357877fb5b6", practice: "b9006db37ff5"}
 title: Typing the same address into every form? Save it in your browser
 summary: Shops, parcel lockers and clinics ask for the same address and phone number. Save them in Chrome, and it fills in the forms for you.
 minutes: 3

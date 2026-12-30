@@ -12,7 +12,7 @@ unverified: "nobody has sent these requests to ChatGPT: nobody has seen on a rea
 order: 763
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "2bda2fff8133", practice: "3d497791e92e"}
+translatedFrom: {lang: lt, source: "50f5cbf62bed", practice: "165879645109"}
 title: Choosing a new phone or computer? AI suggests three, and you check them
 summary: Not sure which phone or laptop to buy? Tell AI what you'll use it for and how much you want to spend; AI suggests three and says what each is good at. Check the price in a shop.
 minutes: 5

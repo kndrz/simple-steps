@@ -43,7 +43,7 @@ explain:
 steps:
   - title: Trys varnelių būsenos
     kind: read
-    text: Prie kiekvienos jūsų žinutės, šalia laiko, yra varnelės. Jos rodo, kiek toli žinutė nukeliavo.
+    text: Prie kiekvienos jūsų žinutės, šalia laiko, yra varnelės. Jos rodo, kaip toli žinutė nukeliavo.
     image:
       src: media/shared/waticks/ticks.svg
       alt: 'Trys žinutės. Prie pirmosios – viena pilka varnelė, prie antrosios – dvi pilkos, prie trečiosios – dvi mėlynos.'
@@ -65,6 +65,6 @@ steps:
         why: Tinka. Paprastas skambutis veikia ir be interneto.
         good: true
 ---
-Dvi pilkos varnelės ilgai nemėlynuoja? Gal žmogus dar neskaitė. O gal jis nustatymuose pasirinko, kad kiti nematytų, kada jis perskaitė. Tada mėlynų varnelių nebus. Grupėse jos vis tiek rodomos.
+Dvi pilkos varnelės ilgai nepamėlynuoja? Gal žmogus dar neskaitė. O gal jis nustatymuose pasirinko, kad kiti nematytų, kada jis perskaitė. Tada mėlynų varnelių nebus. Grupėse jos vis tiek rodomos.
 
 Grupėje norite žinoti, kas jau perskaitė? Palaikykite pirštą ant savo žinutės ir paspauskite informacijos ženklą. Pamatysite, kas ir kada ją perskaitė.

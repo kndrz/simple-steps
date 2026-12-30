@@ -7,7 +7,7 @@ check:
         why: Perbraukta kamera reiškia, kad naršyklė šiai svetainei kamerą draudžia.
       - text: Naršyklė draudžia šiai svetainei kamerą.
         right: true
-        why: Leiskite kamerą svetainės nustatymuose ir atnaujinkite puslapį.
+        why: Svetainės nustatymuose leiskite naudoti kamerą ir atnaujinkite puslapį.
       - text: Per silpnas interneto ryšys.
         why: Silpnas ryšys stabdo vaizdą, bet kameros neperbraukia.
   - question: Kur grąžinti svetainei leidimą naudoti kamerą?

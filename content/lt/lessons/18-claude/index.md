@@ -57,7 +57,7 @@ explain:
   image: media/shared/explain/counter-third.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Trečiasis, po trikampiu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Claude“ – vienas iš keturių langelių. Šis priklauso „Anthropic“.
+    - „Claude“ – vienas iš keturių langelių. Šis priklauso bendrovei „Anthropic“.
     - Čia aptarnaujami tik užsiregistravusieji – su el. pašto adresu ir mobiliuoju telefonu.
     - Langelis jūsų pokalbius deda į aplanką, kad vėliau galėtumėte tęsti.
 steps:
@@ -81,8 +81,8 @@ steps:
     open: {url: https://claude.ai, name: Claude}
     sensitive: true
     text: |
-      Mygtukai angliški. Kodui reikės mobiliojo telefono. Telefone kortelės „Get the app“ nespauskite.
-    there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, spauskite **Verify code**.
+      Mygtukai angliški. Telefone kortelės „Get the app“ nespauskite. Kodą gausite į mobilųjį telefoną.
+    there: Ten spauskite **Continue with Google**, įrašykite numerį, SMS kodą ir spauskite **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
@@ -99,7 +99,7 @@ steps:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
+    tip: 'Telefone palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V.'
   - title: Dabar – jūsų laiškas
     kind: do
     text: |
@@ -107,8 +107,8 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Laiške yra nuoroda? Nespauskite jos, kol nežinote, kas laišką siuntė.'
+    tip: 'Telefone palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Laiške yra nuoroda? Nespauskite jos, kol nežinote, kas laišką siuntė.'
 ---
-Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
+Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų versijų – jų nereikia.
 
 Paveikslėliai – „Claude“ ekrano piešiniai be užrašų. „Claude“ meniu lietuvių kalba nėra, bet rašyti jam galite lietuviškai.

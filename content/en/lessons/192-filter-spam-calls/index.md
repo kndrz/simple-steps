@@ -23,7 +23,7 @@ status: published
 order: 443
 group: safe
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "3e3afaa39b49", practice: "91d3c8ee0dfa"}
+translatedFrom: {lang: lt, source: "a57dc4db99ce", practice: "8def517bce15"}
 title: Let the phone filter spam calls for you
 summary: Scammers call from a new number every day? One switch lets the phone filter them out for you.
 minutes: 4

@@ -20,7 +20,7 @@ status: published
 order: 701
 group: safe
 reviewed: 2026-12-28
-title: Naršyklė rašo „Jūsų ryšys nėra privatus“? Neikite toliau
+title: Naršyklė rodo užrašą „Jūsų ryšys nėra privatus“? Neikite toliau
 summary: Taip naršyklė įspėja, kad negali patikrinti svetainės. Grįžkite ir svetainę atidarykite patys. Įspėjimą rodo visos svetainės? Patikrinkite įrenginio laikrodį.
 minutes: 3
 recipe: stay-safe
@@ -29,8 +29,8 @@ teaches: [connection-warning]
 skills: {connection-warning: Suprasti įspėjimą apie nesaugų ryšį}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Raudonas ženklas ir užrašas „Jūsų ryšys nėra privatus“ – naršyklė negali patikrinti, ar svetainė tikra.
-  - Paspauskite **Grįžti prie saugumo**. Slaptažodžio ar kortelės duomenų tokiame puslapyje neįrašykite.
+  - Raudonas ženklas ir užrašas „Jūsų ryšys nėra privatus“ reiškia, kad naršyklė negali patikrinti, ar svetainė tikra.
+  - Paspauskite **Grįžti prie saugumo**. Slaptažodžio ar kortelės duomenų tokiame puslapyje nerašykite.
   - Banko ar parduotuvės svetainę atidarykite patys – įrašę adresą ar per programėlę.
   - Įspėjimą rodo visos svetainės? Patikrinkite įrenginio datą ir laiką.
 steps:
@@ -64,15 +64,15 @@ steps:
     tip: Mėlynas mygtukas vadinasi „Uždaryti puslapį“? Paspauskite jį – tai tas pats.
   - title: Patikrinkite laikrodį
     kind: do
-    text: Jei įspėjimą rodo visos svetainės, dažniausiai kaltas neteisingas laikas. Pažiūrėkite, ar laikrodis ekrano kampe (1) rodo teisingą datą ir valandą.
+    text: Jei įspėjimą rodo visos svetainės, dažniausiai kaltas neteisingas laikas. Pažiūrėkite, ar laikrodis ekrano kampe (1) rodo teisingą datą ir laiką.
     image:
       src: media/shared/notprivate/clock.svg
       alt: 'Telefonas ir nešiojamasis kompiuteris. 1 – telefono ekrano viršuje ir kompiuterio ekrano apačioje dešinėje apibrėžti laikrodžiai.'
-    tip: Naršyklė rašo „Jūsų laikrodis atsilieka“ ar „Jūsų laikrodis skuba“? Pataisykite įrenginio laiką ir atidarykite svetainę iš naujo.
+    tip: Naršyklė rodo užrašą „Jūsų laikrodis atsilieka“ ar „Jūsų laikrodis skuba“? Pataisykite įrenginio laiką ir atidarykite svetainę iš naujo.
   - title: Įspėjimo neapeikite
     kind: read
     text: |
-      Bankas, parduotuvė ar valstybės įstaiga niekada neprašo eiti į svetainę, kai naršyklė įspėja. Slaptažodžio ar kortelės duomenų tokiame puslapyje neįrašykite.
+      Bankas, parduotuvė ar valstybės įstaiga niekada neprašo eiti į svetainę, kai naršyklė įspėja. Slaptažodžio ar kortelės duomenų tokiame puslapyje nerašykite.
     warning: Kas nors skambina ar rašo ir liepia spausti „Išplėstiniai“? Tai sukčiai – nutraukite pokalbį.
 ---
 Kaip pataisyti telefono laiką, rodo pamoka [„Telefonas rodo neteisingą laiką? Įjunkite automatinį laiką“](lesson:431-auto-time).

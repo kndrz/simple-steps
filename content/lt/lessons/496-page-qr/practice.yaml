@@ -1,14 +1,14 @@
 # „Pasitikrinkite“ 496 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Kompiuteryje radote receptą, o gaminsite virtuvėje su telefonu. Ką spustelite meniu?
+  - question: Kompiuteryje radote receptą, o gaminsite virtuvėje, žiūrėdami į telefoną. Ką spustelite meniu?
     image:
       src: media/shared/pageqr/menu-open.svg
       alt: 'Kompiuteryje – naršyklė su receptu ir atidarytu meniu.'
     answers:
       - text: „Sukurti šio puslapio QR kodą“.
         right: true
-        why: Telefonu nuskaitysite kodą, ir receptas atsidarys jame.
+        why: Telefonu nuskaitysite kodą, ir receptas atsidarys telefone.
       - text: „Spausdinti“.
         why: Popierius tiks, bet telefone recepto neturėsite.
       - text: Nieko – perrašysiu adresą telefone.

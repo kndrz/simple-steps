@@ -23,7 +23,7 @@ order: 726
 group: device
 reviewed: 2026-12-28
 title: Kompiuteris diegia naujinimus ir prašo jo neišjungti? Palaukite, prijungę kroviklį
-summary: Ekrane sukasi ratukas, bėga procentai ir parašyta neišjungti kompiuterio? „Windows“ diegia naujinimus. Prijunkite kroviklį ir palaukite, kol jie bus įdiegti.
+summary: Ekrane sukasi ratukas, bėga procentai ir prašoma neišjungti kompiuterio? „Windows“ diegia naujinimus. Prijunkite kroviklį ir palaukite, kol jie bus įdiegti.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -59,11 +59,11 @@ steps:
   - title: Prijunkite kroviklį
     kind: do
     away: none
-    text: Nešiojamasis kompiuteris? Prijunkite kroviklį (1), kad akumuliatorius neišsektų pačiame naujinimų viduryje.
+    text: Kompiuteris nešiojamasis? Prijunkite kroviklį (1), kad akumuliatorius neišsektų, kol diegiami naujinimai.
     image:
       src: media/shared/updatewait/charger.svg
       alt: 'Nešiojamasis kompiuteris su naujinimų ekranu. 1 – apibrėžtas į šoną įkištas kroviklio kištukas. Laidas eina į elektros lizdą.'
-    tip: Stalinis kompiuteris maitinamas iš elektros tinklo – jo laido tik netraukite.
+    tip: Stalinis kompiuteris maitinamas iš elektros tinklo – tik neištraukite jo laido.
   - title: Palaukite
     kind: do
     away: none

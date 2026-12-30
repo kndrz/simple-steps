@@ -14,7 +14,7 @@ unverified: "šio prašymo „ChatGPT“ niekas nesiuntė: tikrame ekrane nematy
 order: 544
 group: work
 reviewed: 2026-12-27
-title: Norite prašyti didesnio atlyginimo? Pasiruoškite su DI
+title: Norite prašyti didesnio atlyginimo? Pasiruošti padės DI
 summary: DI padės surašyti, ką nuveikėte, ir pasiruošti atsakyti, jei vadovas pasakys „ne dabar“.
 minutes: 5
 recipe: how-to
@@ -27,7 +27,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite, ką dirbate ir ką nuveikėte, ir paprašykite: „Padėk pasiruošti pokalbiui dėl didesnio atlyginimo.“'
-  - Paprašykite DI suvaidinti vadovą, kuris atsisako. Pabandykite jam atsakyti.
+  - Paprašykite DI suvaidinti vadovą, kuris nesutinka. Pabandykite jam atsakyti.
   - Įmonės pavadinimo ir vadovo vardo DI nerašykite.
 open: https://chatgpt.com
 steps:
@@ -35,14 +35,14 @@ steps:
     kind: read
     text: Vadovą įtikina tai, ką padarėte jūs, o ne tai, kiek uždirba kiti.
     compare:
-      - text: '„Per metus perėmiau du naujus klientus ir išmokiau naują kolegą. Norėčiau aptarti atlyginimą.“'
+      - text: '„Per metus perėmiau du naujus klientus ir apmokiau naują kolegą. Norėčiau aptarti atlyginimą.“'
         why: Konkretu – vadovas mato, ką nuveikėte.
         good: true
       - text: '„Visi uždirba daugiau nei aš.“'
         why: Lyginimas su kitais neįtikins. Kalbėkite apie savo darbą.
         good: false
       - text: '„Jei nepakelsite, išeinu.“'
-        why: Grasinimas pokalbį nutraukia. Sakykite tai, tik jei tikrai pasiruošę išeiti.
+        why: Grasinimas pokalbį nutraukia. Sakykite tai, tik jei tikrai esate pasiruošę išeiti.
         good: false
   - title: Išbandykite mūsų pavyzdį
     kind: do
@@ -51,7 +51,7 @@ steps:
     text: |
       „ChatGPT“ surašys argumentus ir atsakymą į „ne dabar“.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: 'Dirbu santechniku jau 3 metus. Šiais metais perėmiau du didelius objektus ir išmokiau naują kolegą. Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei vadovas pasakys „ne dabar“. Rašyk paprastai.'
+    prompt: 'Dirbu santechniku jau 3 metus. Šiais metais perėmiau du didelius objektus ir apmokiau naują kolegą. Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei vadovas pasakys „ne dabar“. Rašyk paprastai.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -64,7 +64,7 @@ steps:
     text: |
       „ChatGPT“ surašys argumentus ir atsakymą į „ne dabar“.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Dirbu santechniku jau 3 metus. Šiais metais perėmiau du didelius objektus ir išmokiau naują kolegą. Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei vadovas pasakys „ne dabar“. Rašyk paprastai.'
+    prompt: 'Dirbu santechniku jau 3 metus. Šiais metais perėmiau du didelius objektus ir apmokiau naują kolegą. Padėk pasiruošti pokalbiui su vadovu dėl didesnio atlyginimo: 3 trumpi argumentai ir ką atsakyti, jei vadovas pasakys „ne dabar“. Rašyk paprastai.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Laukelyje (1) parašykite: „Dabar suvaidink mano vadovą ir atsisakyk. Aš pabandysiu atsakyti.“ Paspauskite rodyklę (2), tada atsakykite DI kaip vadovui.
+      Laukelyje (1) parašykite: „Dabar suvaidink mano vadovą ir nesutik. Aš pabandysiu atsakyti.“ Paspauskite rodyklę (2), tada atsakykite DI kaip vadovui.
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Laukelyje (1) parašykite: „Dabar suvaidink mano vadovą ir atsisakyk. Aš pabandysiu atsakyti.“ Paspauskite rodyklę (2), tada atsakykite DI kaip vadovui.
+      Laukelyje (1) parašykite: „Dabar suvaidink mano vadovą ir nesutik. Aš pabandysiu atsakyti.“ Paspauskite rodyklę (2), tada atsakykite DI kaip vadovui.
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

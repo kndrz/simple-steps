@@ -10,7 +10,7 @@ check:
         why: Geriau neišduoti. Įrašykite patys.
       - text: Išjungiu PIN kodą visam laikui.
         why: Nereikia. Tada kompiuterį atidarys bet kas.
-  - question: Kokį PIN kodą rinktis?
+  - question: Kokį PIN kodą renkatės?
     answers:
       - text: Tokį, kurį sunku atspėti.
         right: true

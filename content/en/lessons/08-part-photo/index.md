@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "bd34f6dd48e9", practice: "c5095cd4904d"}
+translatedFrom: {lang: lt, source: "21196fe8ea29", practice: "d1e520248f30"}
 order: 8
 group: work
 reviewed: 2026-12-24
@@ -39,7 +39,7 @@ uses: [take-photo, ask-ai]
 # Translating: translate ChatGPT's answer in step 1 as it is, or ask once in your language, signed out.
 short:
   - Take a close photo of the error code on the display, or of the label with numbers.
-  - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
+  - Press **Open chatgpt.com** below. There, press **+**, **Photos** (on an iPhone, **Photo Library**) and choose the photo.
   - 'Ask: “What is this and what does it mean? What can I check myself?” Add the brand.'
   - Before you order a part, compare its number with the number on the old one.
   - Do not repair gas or electrics yourself. Call a technician.

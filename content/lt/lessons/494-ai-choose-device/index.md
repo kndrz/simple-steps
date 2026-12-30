@@ -21,7 +21,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-choose-device]
 uses: [copy-paste, ask-ai]
-skills: {ai-choose-device: Išsirinkti telefoną ar kompiuterį padedant DI}
+skills: {ai-choose-device: Pasirinkti telefoną ar kompiuterį padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -51,7 +51,7 @@ steps:
       „ChatGPT“ pasiūlys tris nešiojamuosius kompiuterius pagal mūsų sugalvotus poreikius.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
+      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir parašyk, kuo kiekvienas geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -65,7 +65,7 @@ steps:
       „ChatGPT“ pasiūlys tris nešiojamuosius kompiuterius pagal mūsų sugalvotus poreikius.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
-      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
+      Renkuosi nešiojamąjį kompiuterį iki 600 eurų. Jo reikės el. paštui, dokumentams ir vaizdo skambučiams. Svarbu, kad ekranas būtų didelis, o kompiuteris veiktų tyliai. Pasiūlyk 3 modelius ir parašyk, kuo kiekvienas geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -95,7 +95,7 @@ steps:
     text: |
       Pagalvokite, kam naudosite įrenginį ir kiek norite išleisti. Vardo ir adreso nereikia.
     there: Įklijuokite prašymą, po juo parašykite, ko reikia ir už kiek, ir paspauskite rodyklę.
-    prompt: 'Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje. Ko man reikia:'
+    prompt: 'Pasiūlyk 3 modelius ir parašyk, kuo kiekvienas geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje. Ko man reikia:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'
@@ -107,7 +107,7 @@ steps:
     text: |
       Pagalvokite, kam naudosite įrenginį ir kiek norite išleisti. Vardo ir adreso nereikia.
     there: Įklijuokite prašymą, po juo parašykite, ko reikia ir už kiek, ir paspauskite Enter.
-    prompt: 'Pasiūlyk 3 modelius ir kiekvienam parašyk, kuo jis geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje. Ko man reikia:'
+    prompt: 'Pasiūlyk 3 modelius ir parašyk, kuo kiekvienas geras ir kuo prastesnis. Pabaigoje parašyk, ką patikrinti parduotuvėje. Ko man reikia:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų įklijuota eilutė.'

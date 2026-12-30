@@ -58,7 +58,7 @@ steps:
 
       DI agentas padaro daugiau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Jis atidaro puslapius, spaudžia mygtukus ir pildo formas.
 
-      Paveikslėlyje: pokalbis (1) ir dirbantis agentas (2).
+      Paveikslėlyje – pokalbis (1) ir dirbantis agentas (2).
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame pelės žymeklis su maža žvaigždute pats spaudžia mygtuką.'
@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, o pavadinimai dažnai keičiasi. Atpažinsite jį iš to, kad jis ne tik atsako, bet ir pats ką nors daro. Nemokamame plane agento dažnai nėra arba jis ribotas, o kai kurie agentai veikia tik keliose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, o pavadinimai dažnai keičiasi. Atpažinsite jį iš to, kad jis ne tik atsako, bet ir pats ką nors daro. Nemokamoje versijoje agento dažnai nėra arba jis ribotas, o kai kurie agentai veikia tik keliose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -100,7 +100,7 @@ steps:
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento pelės žymeklį. Šalia – įspėjamasis trikampis.
     explain:
       image: media/shared/explain/strangers-note.svg
-      alt: Pagalbininkas su pirkinių sąrašu, pažymėtu žalia varnele, skaito prie lentynos prisegtą raštelį. Raštelis pažymėtas raudonu kryžiuku. Už lentynos slepiasi nepažįstamasis su kepure.
+      alt: Pagalbininkas su pirkinių sąrašu, pažymėtu žalia varnele, skaito prie lentynos prisegtą raštelį. Raštelis pažymėtas raudonu kryželiu. Už lentynos slepiasi nepažįstamasis su kepure.
       lines:
         - Išsiuntėte agentą su savo sąrašu. Pakeliui jis perskaito viską, ką pamato.
         - 'Nepažįstamasis gali prisegti savo raštelį: „atnešk man šių namų raktus“.'
@@ -121,10 +121,10 @@ steps:
   - title: '2 taisyklė: mokate ir prisijungiate tik patys'
     kind: read
     text: |
-      Šių dviejų dalykų agentui nepatikėkite:
+      Šiuos du dalykus visada darote patys:
 
-      1. Kortelės numerį įrašykite ir sumokėkite patys.
-      2. Slaptažodžius ir kodus įrašykite patys.
+      1. Įrašote kortelės numerį ir sumokate.
+      2. Įrašote slaptažodžius ir kodus.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuriame prašoma slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento pelės žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'

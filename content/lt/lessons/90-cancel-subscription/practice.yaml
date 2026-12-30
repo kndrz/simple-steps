@@ -22,7 +22,7 @@ check:
         why: Po 7 dienų prenumerata pati taps mokama. Atšaukite ją laiku.
       - text: Ištrinu programėlę – to pakaks.
         why: Ištrynus programėlę, prenumerata lieka. Atšaukite ją per 7 dienas.
-  - question: Atšaukėte metinę prenumeratą, kurią apmokėjote prieš mėnesį. Kas toliau?
+  - question: Atšaukėte metinę prenumeratą, kurią apmokėjote prieš mėnesį. Kas bus toliau?
     answers:
       - text: Ja naudositės, kol baigsis apmokėti metai.
         right: true

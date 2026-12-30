@@ -20,7 +20,7 @@ order: 579
 group: ai
 reviewed: 2026-12-27
 title: Sužinokite, kaip vadinasi daiktas
-summary: Nežinote detalės ar įrankio pavadinimo? Apibūdinkite daiktą DI – jis pasiūlys pavadinimus, pagal kuriuos jį rasite.
+summary: Nežinote detalės ar įrankio pavadinimo? Apibūdinkite daiktą DI – jis pasiūlys pavadinimus, pagal kuriuos daiktą rasite.
 minutes: 4
 recipe: how-to
 level: confident
@@ -31,9 +31,9 @@ skills: {ai-name-thing: Sužinoti daikto pavadinimą iš aprašymo}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Apibūdinkite daiktą: dydį, formą, iš ko jis ir kam naudojamas.'
+  - 'Apibūdinkite daiktą: dydį, formą, iš ko pagamintas ir kam naudojamas.'
   - 'Pridėkite: „Pasiūlyk 3 galimus pavadinimus.“'
-  - Pavadinimą įrašykite į paiešką ir palyginkite su nuotraukomis.
+  - Pavadinimą įrašykite į paiešką ir palyginkite daiktą su nuotraukomis.
 open: https://chatgpt.com
 steps:
   - title: Kodėl verta apibūdinti
@@ -100,7 +100,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Pasakykite dydį, formą, spalvą, iš ko daiktas ir kur jį matėte, pavyzdžiui: „po virtuvės kriaukle“.'
+    tip: 'Pasakykite dydį, formą, spalvą, iš ko daiktas pagamintas ir kur jį matėte, pavyzdžiui: „po virtuvės kriaukle“.'
   - title: Dabar – jūsų daiktas
     kind: do
     only: [windows, mac, chromebook]
@@ -112,6 +112,6 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Pasakykite dydį, formą, spalvą, iš ko daiktas ir kur jį matėte, pavyzdžiui: „po virtuvės kriaukle“.'
+    tip: 'Pasakykite dydį, formą, spalvą, iš ko daiktas pagamintas ir kur jį matėte, pavyzdžiui: „po virtuvės kriaukle“.'
 ---
-Daiktas prieš akis? Greičiau jį nufotografuoti – kaip, rodo pamoka [„Telefono fotoaparatu sužinokite, kas tai“](lesson:97-camera-search). Kaip iš karto pasakyti DI, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).
+Daiktas prieš akis? Greičiau bus jį nufotografuoti. Kaip tai padaryti, rodo pamoka [„Telefono fotoaparatu sužinokite, kas tai“](lesson:97-camera-search). Kaip iš karto pasakyti DI, kokio atsakymo norite, rodo pamoka [„Pasakykite DI, kokio atsakymo norite“](lesson:289-ai-answer-form). Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question).

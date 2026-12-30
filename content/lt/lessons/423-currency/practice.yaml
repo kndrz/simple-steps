@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 423 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Viešbučio svetainėje kambarys kainuoja 120 GBP už naktį. Kaip greitai sužinoti kainą savo valiuta?
+  - question: Viešbučio svetainėje kambarys kainuoja 120 GBP už naktį. Norite žinoti kainą savo valiuta. Ką darote?
     answers:
       - text: „Google“ paieškoje įrašau 120 GBP.
         right: true

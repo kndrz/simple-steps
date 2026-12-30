@@ -38,7 +38,7 @@ short:
   - 'Savais žodžiais prirašykite, ką atsakyti, ir paprašykite: „Parašyk mandagų, trumpą atsakymą.“'
   - Per švelnu? Parašykite **Griežčiau**.
   - Prieš siųsdami patikrinkite datas ir pažadus. Atsakymas išeina jūsų vardu.
-  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+  - Tinka? Po atsakymu spauskite du lapelius ir įklijuokite jį pokalbyje su klientu.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
@@ -58,8 +58,8 @@ steps:
         from: Marius
         text: Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!
       turns:
-        - me: Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-        - ai: Atsiprašau už nepatogumus. Galiu atvažiuoti ketvirtadienį 10 val. ir dar kartą patikrinti šildymo sistemą. Už pakartotinę patikrą mokėti nereikės. Ačiū už kantrybę!
+        - me: Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 valandą, už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
+        - ai: Atsiprašau už nepatogumus. Galiu atvažiuoti ketvirtadienį 10 valandą ir dar kartą patikrinti šildymo sistemą. Už pakartotinę patikrą mokėti nereikės. Ačiū už kantrybę!
   - title: Pabandykite tą patį
     kind: do
     only: [android, iphone]
@@ -68,7 +68,7 @@ steps:
       „ChatGPT“ parašys ramų atsakymą klientui.
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
-      Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
+      Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 valandą, už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -83,7 +83,7 @@ steps:
       „ChatGPT“ parašys ramų atsakymą klientui.
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
-      Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
+      Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 valandą, už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, tada – rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
@@ -95,29 +95,29 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
+      Atidarykite kliento žinutę ar laišką ir nukopijuokite tekstą. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite jį pokalbyje su klientu.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite, ką pataisyti. Norėdami nukopijuoti žinutę, palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
   - title: Dabar – jūsų klientas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atidarykite kliento žinutę ar laišką ir ją nukopijuokite. Įklijavę ištrinkite pavardę ir adresą.
+      Atidarykite kliento žinutę ar laišką ir nukopijuokite tekstą. Įklijavę ištrinkite pavardę ir adresą.
 
-      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite pokalbyje su klientu.
+      Pažadai teisingi? Po atsakymu spauskite du lapelius ir įklijuokite jį pokalbyje su klientu.
     there: Ten spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite V, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Pelės žymeklis – teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite „ChatGPT“, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
+    tip: 'Per švelnu? Parašykite **Griežčiau**. DI parašė ne tai, ko prašėte? Prirašykite: „Parašyk mandagų, trumpą atsakymą klientui.“ Pažadai ne tie? Parašykite, ką pataisyti. Norėdami nukopijuoti žinutę, pažymėkite ją, tada, laikydami nuspaustą Ctrl („Mac“ – ⌘ Cmd), paspauskite C. Šiuo metu tokios žinutės neturite? Sugalvokite ją patys.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

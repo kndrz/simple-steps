@@ -69,7 +69,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: 'Mygtukų nespauskite. Atidarykite programėlę **Nustatymai** ir paspauskite **SOS signalas** (1) – eilutę su raudonu ženklu. Pažiūrėkite, ar įjungta „Skambinti palaikius ir atleidus“ – tada veiks du mygtukai. Įjungus „Skambinti paspaudus 5 kartus“, pagalbą iškvies ir penki šoninio mygtuko paspaudimai.'
+    text: 'Mygtukų nespauskite. Atidarykite programėlę **Nustatymai** ir paspauskite **SOS signalas** (1) – eilutę su raudonu ženklu. Pažiūrėkite, ar įjungta „Skambinti palaikius ir atleidus“, – tada veiks du mygtukai. Įjungus „Skambinti paspaudus 5 kartus“, pagalbą iškvies ir penki šoninio mygtuko paspaudimai.'
     image:
       src: media/shared/sos/sos-settings-iphone.svg
       alt: 'Telefone nustatymų sąrašas. 1 – apibrėžta eilutė su raudonu ženklu.'
@@ -88,4 +88,4 @@ steps:
       unmarked: {Nustatymai: earlier, Sauga ir kritinė padėtis: earlier}
     tip: '„Samsung“ telefone paspauskite „Saugumas ir pavojus“, tada SOS eilutę. Ten pat patikrinkite, kokiu numeriu skambins.'
 ---
-Telefone įjungtas lėktuvo režimas ar akumuliatoriaus tausojimas? Tada „Android“ telefone penki paspaudimai neveikia – skambinkite 112 įprastai. „iPhone“ po skambučio parašys ir jūsų artimiesiems – kaip juos nurodyti, rodo 60 pamoka.
+Telefone įjungtas lėktuvo režimas ar akumuliatoriaus tausojimas? Tada „Android“ telefone penki paspaudimai neveikia – skambinkite 112 įprastai. „iPhone“ po skambučio išsiųs žinutę ir jūsų artimiesiems – kaip juos nurodyti, rodo 60 pamoka.

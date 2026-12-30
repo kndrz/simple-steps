@@ -20,7 +20,7 @@ order: 534
 group: safe
 reviewed: 2026-12-27
 title: Pigus butas, o savininkas užsienyje? Nemokėkite, kol nepamatysite
-summary: Netikri skelbimai kopijuoja tikrų butų nuotraukas ir prašo užstato dar prieš apžiūrą. Mokėkite tik pamatę butą ir pasirašę sutartį.
+summary: Sukčiai nukopijuoja tikrų butų nuotraukas ir prašo užstato dar prieš apžiūrą. Mokėkite tik pamatę butą ir pasirašę sutartį.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -31,7 +31,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Butas daug pigesnis nei kiti, o savininkas „dirba užsienyje“ ir parodyti jo negali? Tai sukčių ženklai.
   - Užstato ir pirmo mėnesio mokesčio nemokėkite, kol nepamatysite buto ir nepasirašysite sutarties.
-  - Skelbimo nuotrauką paieškokite internete. Ta pati nuotrauka kitame skelbime – apgaulė.
+  - Skelbimo nuotraukos paieškokite internete. Ta pati nuotrauka kitame skelbime – apgaulė.
   - Jau sumokėjote? Tuoj pat skambinkite savo bankui, tada – policijai.
 steps:
   - title: Per gerai, kad būtų tiesa
@@ -51,15 +51,15 @@ steps:
       - text: Parodo butą, pasirašote sutartį, tada mokate
         why: Taip nuomojamasi saugiai.
         good: true
-    warning: Jau pervedėte? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
+    warning: Jau pervedėte pinigus? Iškart skambinkite savo bankui, tada – policijai 112. Bankas kartais dar spėja sustabdyti mokėjimą.
     tip: Lietuvoje apie sukčius galite pranešti ir svetainėje epolicija.lt.
   - title: Paieškokite nuotraukos internete
     kind: do
-    text: Skelbimo nuotrauką (1) paieškokite internete, kaip [175 pamokoje](lesson:175-real-picture). Randate tą patį butą kitame skelbime, su kitu savininku ar kitame mieste (2)? Tai apgaulė.
+    text: Skelbimo nuotraukos (1) paieškokite internete, kaip [175 pamokoje](lesson:175-real-picture). Randate tą patį butą kitame skelbime, su kitu savininku ar kitame mieste (2)? Tai apgaulė.
     image:
       src: media/shared/rental/search.svg
       alt: 'Du telefonai. 1 – kairėje, skelbime, apibrėžta kambario nuotrauka. Dešinėje – paieškos atsakymai. 2 – apibrėžtas atsakymas su ta pačia nuotrauka ir kita vieta.'
-    tip: Paieška nieko nerado? Dar neaišku. Butą vis tiek pirma pamatykite.
+    tip: Paieška nieko nerado? Tai dar nieko neįrodo. Butą vis tiek pirma pamatykite.
 country:
   step 2 warning: the police number, 112
   step 2 tip: 'where to report a scam in Lithuania: epolicija.lt'

@@ -9,7 +9,7 @@ check:
       - text: Kas kartą rinkti numerį ranka.
         why: Ilgiau užtrunka, ir lengva suklysti.
       - text: Užsirašyti jos numerį ant popieriaus lapelio.
-        why: Lapelis gali pasimesti. Su žvaigždute greičiau.
+        why: Lapelis gali pasimesti. Pažymėjus žvaigždute, bus greičiau.
   - question: Kaimyną įtraukėte į mėgstamiausius, bet persigalvojote. Ką darote?
     answers:
       - text: Ištrinu jo kontaktą.

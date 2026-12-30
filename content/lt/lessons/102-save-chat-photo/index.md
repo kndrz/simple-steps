@@ -12,7 +12,7 @@ group: talk
 reviewed: 2026-12-26
 unverified: "Išsaugojimo ženklų kiekvienoje pokalbių programėlėje niekas nepatikrino tikrame telefone"
 title: Išsaugokite nuotrauką iš pokalbio
-summary: Šeimos nuotrauka pokalbyje greitai nuslinks žemyn. Išsaugokite ją – ji liks telefono galerijoje.
+summary: Šeimos nuotrauką pokalbyje greitai nustums naujos žinutės. Išsaugokite ją – ji liks telefono galerijoje.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -28,7 +28,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Pokalbyje nuotraukos nuslenka žemyn, o ištrynus pokalbį dingsta. Išsaugota nuotrauka lieka galerijoje šalia jūsų pačių nuotraukų.
+    text: Pokalbyje nuotraukas nustumia naujos žinutės, o ištrynus pokalbį jos dingsta. Išsaugota nuotrauka lieka galerijoje šalia jūsų pačių nuotraukų.
   - title: Išsaugokite nuotrauką
     kind: do
     away: true

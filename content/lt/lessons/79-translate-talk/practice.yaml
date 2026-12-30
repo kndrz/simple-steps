@@ -4,7 +4,7 @@ check:
   - question: Meistras kalba tik kita kalba, kurios nemokate. Ką darote?
     answers:
       - text: Kalbu garsiau ir lėčiau lietuviškai.
-        why: Garsiau nepadės, jei kalbos nemoka. Atidarykite vertimo programėlę.
+        why: Garsiau kalbėti nepadės, jei žmogus kalbos nemoka. Atidarykite vertimo programėlę.
       - text: Atidarau pokalbį vertimo programėlėje.
         right: true
         why: Pasirinkite abi kalbas ir kalbėkite pakaitomis.

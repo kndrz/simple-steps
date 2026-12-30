@@ -27,7 +27,7 @@ skills: {schedule-email: Suplanuoti el. laiško siuntimą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Parašykite laišką kaip įprasta, bet nesiųskite.
-  - Telefone viršuje paspauskite tris taškus, kompiuteryje – rodyklę šalia „Siųsti“.
+  - Telefone viršuje paspauskite tris taškus, kompiuteryje – rodyklę šalia mygtuko „Siųsti“.
   - Pasirinkite **Suplanuoti išsiųsti** ir laiką.
   - Laiškas lauks aplanke „Suplanuota“ ir išeis pats.
 steps:
@@ -35,7 +35,7 @@ steps:
     kind: read
     text: Laišką parašote, kai turite laiko, o gavėjas jį gauna tada, kai jam patogu.
     compare:
-      - text: Vakare parašytas laiškas, kurį klientas gaus 8 val. ryto
+      - text: Vakare parašytas laiškas, kurį klientas gaus 8 valandą ryto
         why: Tinka. Ryte laiškas bus sąrašo viršuje ir nepasimes.
         good: true
       - text: Sveikinimas, kuris turi atkeliauti gimtadienio rytą
@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     only: [android, iphone]
-    text: Paspauskite vieną iš siūlomų laikų (1), pavyzdžiui, rytojaus rytą. Laiškas išeis tada.
+    text: Paspauskite vieną iš siūlomų laikų (1), pavyzdžiui, rytojaus rytą. Tada laiškas ir išeis.
     image:
       src: media/shared/schedsend/time-phone.svg
       alt: 'Telefone virš laiško – langas su keturiomis eilutėmis: trys siūlomi laikai ir eilutė su kalendoriaus ženklu. 1 – apibrėžta pirmoji eilutė.'
@@ -75,7 +75,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Spustelėkite vieną iš siūlomų laikų (1), pavyzdžiui, rytojaus rytą. Laiškas išeis tada.
+    text: Spustelėkite vieną iš siūlomų laikų (1), pavyzdžiui, rytojaus rytą. Tada laiškas ir išeis.
     image:
       src: media/shared/schedsend/time-computer.svg
       alt: 'Kompiuterio ekrane virš „Gmail“ – langas su keturiomis eilutėmis: trys siūlomi laikai ir eilutė su kalendoriaus ženklu. 1 – apibrėžta pirmoji eilutė.'
@@ -101,4 +101,4 @@ steps:
       marked: [Suplanuota]
     tip: Tokios eilutės nėra? Kairėje spustelėkite „Daugiau“. Persigalvojote? Atidarykite laišką ir spustelėkite „Atšaukti siuntimą“.
 ---
-Taip suplanuoti galima ir laišką su priedu. Telefono žinutę suplanuoti padės pamoka [Parašykite žinutę dabar, išsiųskite vėliau](lesson:254-schedule-text).
+Taip suplanuoti galima ir laišką su priedu. Kaip suplanuoti telefono žinutę, rodo pamoka [Parašykite žinutę dabar, išsiųskite vėliau](lesson:254-schedule-text).

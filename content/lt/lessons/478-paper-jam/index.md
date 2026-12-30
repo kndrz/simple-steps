@@ -19,7 +19,7 @@ status: published
 order: 747
 group: device
 reviewed: 2026-12-28
-title: Spausdintuve įstrigo popierius? Išjunkite jį ir lapą traukite lėtai
+title: Spausdintuve įstrigo popierius? Išjunkite spausdintuvą ir lapą traukite lėtai
 summary: Spausdintuvas sustojo, o lapas įstrigo viduje? Išjunkite spausdintuvą, atidarykite dangtį ir lapą traukite lėtai, abiem rankomis, kad nesuplyštų. Paskui patikrinkite, ar viduje neliko skiaučių.
 minutes: 3
 recipe: how-to
@@ -54,7 +54,7 @@ steps:
   - title: Išjunkite spausdintuvą
     kind: do
     away: none
-    text: Paspauskite spausdintuvo įjungimo mygtuką (1) ir palaukite, kol jis išsijungs. Tada ištraukite maitinimo laidą iš elektros lizdo (2).
+    text: Paspauskite spausdintuvo įjungimo mygtuką (1) ir palaukite, kol spausdintuvas išsijungs. Tada ištraukite maitinimo laidą iš elektros lizdo (2).
     image:
       src: media/shared/paperjam/off.svg
       alt: 'Spausdintuvas ir elektros lizdas. 1 – apibrėžtas spausdintuvo įjungimo mygtukas, ant jo pirštas. 2 – apibrėžtas iš lizdo ištraukiamas kištukas.'

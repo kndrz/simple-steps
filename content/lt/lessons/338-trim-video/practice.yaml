@@ -13,7 +13,7 @@ check:
         why: Taip nukirpsite tik pradžią, o ilga pabaiga liks.
       - text: Ištrinu ir filmuoju iš naujo.
         why: Nereikia – nukirpti greičiau, o žvakutės jau užpūstos.
-  - question: '„Android“ telefone nukirpote vaizdo įrašą ir paspaudėte „Išsaugoti“. Kas nutiko pradiniam?'
+  - question: '„Android“ telefone nukirpote vaizdo įrašą ir paspaudėte „Išsaugoti“. Kas nutiko pradiniam įrašui?'
     answers:
       - text: Jis liko, šalia – kopija.
         right: true
@@ -28,6 +28,6 @@ check:
         right: true
         why: Trumpesnis vaizdo įrašas mažesnis, o gavėjas mato tik svarbiausia.
       - text: Ilgo gavėjas neatidarys.
-        why: Atidarys ir ilgą – tik siųsti lėčiau.
+        why: Atidarys ir ilgą, tik siųsti jį truks ilgiau.
       - text: Pagerės vaizdo kokybė.
-        why: Kokybė lieka ta pati, sutrumpėja tik ilgis.
+        why: Kokybė lieka ta pati, sutrumpėja tik pats įrašas.

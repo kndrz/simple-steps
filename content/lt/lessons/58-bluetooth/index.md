@@ -37,14 +37,14 @@ short:
 steps:
   - title: Kaip tai veikia
     kind: read
-    text: Ausines su telefonu susiesite vieną kartą – vėliau jos prisijungs pačios. Kad susietumėte, ausinės turi ieškoti telefono – tada mirksi jų lemputė (2). Tam dažniausiai reikia palaikyti nuspaustą dėklo mygtuką (1).
+    text: Ausines su telefonu susiesite vieną kartą – vėliau jos prisijungs pačios. Siejamos ausinės ieško telefono, o jų lemputė (2) mirksi. Kad jos pradėtų ieškoti, dažniausiai reikia palaikyti nuspaustą dėklo mygtuką (1).
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
   - title: Įjunkite susiejimą ausinėse
     kind: do
     away: none
-    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką, o šioje pamokoje spauskite „Toliau“, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite nuspaudę dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
+    text: Įdėkite ausines į dėklą ir atidarykite dangtelį prie telefono. Telefone iššoko langas su ausinių paveikslėliu? Paspauskite jame mygtuką, o šioje pamokoje spauskite **Toliau**, kol pateksite į paskutinį žingsnį. Neiššoko? Palaikykite nuspaudę dėklo mygtuką (1), kol lemputė (2) ims mirksėti.
     image:
       src: media/shared/bluetooth/earbuds-case.svg
       alt: 'Atidarytas ausinių dėklas su dviem ausinėmis. 1 – apačioje apibrėžtas mygtukas. 2 – priekyje apibrėžta mirksinti lemputė.'
@@ -87,4 +87,4 @@ steps:
       alt: 'Telefone įrenginių sąrašas. 1 – apibrėžta pirmoji eilutė su ausinių ženklu ir trumpu žodžiu gale. Dešinėje ji padidinta.'
     tip: Garsas vis tiek sklinda iš telefono? Vėl atidarykite „Bluetooth“ ir sąraše paspauskite ausinių pavadinimą.
 ---
-Ausines galite susieti ir su kompiuteriu – kaip, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).
+Ausines galite susieti ir su kompiuteriu. Kaip tai padaryti, rodo pamoka [„Prijunkite belaides ausines prie kompiuterio“](lesson:238-headphones-computer).

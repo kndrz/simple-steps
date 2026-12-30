@@ -21,7 +21,7 @@ unverified: "the update screen's words are not quoted; Microsoft gives no two-ho
 order: 726
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "821bb7432036", practice: "3a8306946360"}
+translatedFrom: {lang: lt, source: "2f58b22f4679", practice: "ffcc8934c001"}
 title: The computer is installing updates and asks you not to turn it off? Wait, with the charger in
 summary: Dots spinning, a percentage climbing, and a line asking you not to turn the computer off? Windows is installing updates. Plug in the charger and wait until they're installed.
 minutes: 2

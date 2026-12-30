@@ -23,7 +23,7 @@ check:
     answers:
       - text: Kitą žodį, pvz., įmonės pavadinimą.
         right: true
-        why: Gal failas pavadintas kitaip, pavyzdžiui, įmonės vardu.
+        why: Gal failas pavadintas kitaip, pavyzdžiui, pagal įmonę.
       - text: Nusprendžiu, kad failas dingo.
         why: Per anksti. Pabandykite kitą žodį.
       - text: Rašau tą patį žodį dar kelis kartus.

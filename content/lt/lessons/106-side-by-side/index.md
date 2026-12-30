@@ -29,9 +29,9 @@ uses: [copy-paste]
 skills: {side-by-side: Padėti du langus greta}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn. Dešinėje spustelėkite kitą langą.
-  - „Mac“ – užveskite pelę ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
-  - „Chromebook“ – laikydami nuspaustą Alt, paspauskite „[“, kitam langui – „]“.
+  - „Windows“ kompiuteryje, laikydami nuspaustą „Windows“ klavišą, paspauskite rodyklę kairėn. Dešinėje spustelėkite kitą langą.
+  - „Mac“ kompiuteryje užveskite pelės žymeklį ant žalio mygtuko lango viršuje ir pasirinkite kairę pusę.
+  - „Chromebook“ kompiuteryje, laikydami nuspaustą Alt, paspauskite „[“, kitam langui – „]“.
   - Abu langus matysite greta, ir kopijuoti bus patogiau.
 steps:
   - title: Kaip kopijuoti iš vieno lango į kitą?
@@ -61,7 +61,7 @@ steps:
     kind: do
     only: [mac]
     away: none
-    text: Užveskite pelę ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2). Kitą langą lygiai taip padėkite dešinėje – jo meniu spustelėkite paveikslėlį su užpildyta dešine puse.
+    text: Užveskite pelės žymeklį ant žalio mygtuko šio lango viršuje kairėje (1). Atsiradusiame meniu spustelėkite paveikslėlį su užpildyta kaire puse (2). Kitą langą lygiai taip padėkite dešinėje – jo meniu spustelėkite paveikslėlį su užpildyta dešine puse.
     image:
       src: media/shared/sidebyside/sbs-mac.svg
       alt: 'Langas su meniu. 1 – viršuje kairėje apibrėžtas žalias mygtukas. 2 – meniu apibrėžtas paveikslėlis su užpildyta kaire puse.'

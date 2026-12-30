@@ -26,5 +26,5 @@ check:
       - text: Bandau atsakyti, paskui klausiu, kaip galėjau geriau.
         right: true
         why: Taip tikrame pokalbyje jau žinosite, ką sakyti.
-      - text: Pradedu iš naujo, kol DI pagaliau pasakys „taip“.
+      - text: Vis pradedu iš naujo, kol DI pagaliau pasakys „taip“.
         why: Tikras vadovas irgi gali pasakyti „ne dabar“. Repetuokite atsakymą.

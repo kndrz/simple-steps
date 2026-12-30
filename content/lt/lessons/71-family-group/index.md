@@ -42,7 +42,7 @@ steps:
   - title: Pažymėkite artimuosius
     kind: do
     away: true
-    text: Sąraše paspauskite vardą kiekvieno žmogaus, kurį norite pakviesti, – šalia atsiras varnelė (1). Tada viršuje paspauskite varnelę ar „Toliau“ (2).
+    text: Sąraše paspauskite kiekvieno kviečiamo žmogaus vardą – šalia atsiras varnelė (1). Tada viršuje paspauskite varnelę ar „Toliau“ (2).
     image:
       src: media/shared/basics/group-pick.svg
       alt: 'Du telefonai su kontaktų sąrašu. 1 – apibrėžti du pažymėti apskritimai su varnelėmis. 2 – viršuje dešinėje apibrėžta varnelė.'
@@ -54,6 +54,6 @@ steps:
     image:
       src: media/shared/basics/group-name.svg
       alt: 'Du telefonai. 1 – po kameros ženklu apibrėžtas laukelis su įrašytu pavadinimu. 2 – viršuje dešinėje apibrėžtas mygtukas.'
-    tip: Grupėje per daug žinučių? Paspauskite jos pavadinimą ir įjunkite „Nutildyti“.
+    tip: Grupėje per daug žinučių? Paspauskite jos pavadinimą, tada – „Nutildyti“.
 ---
 Viską, ką rašote grupėje, mato visi jos nariai. Asmeninius dalykus rašykite žmogui atskirai.

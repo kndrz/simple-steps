@@ -22,7 +22,7 @@ unverified: Nobody has seen the search result with the currency converter on a r
 order: 692
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "11912c6770d3", practice: "ddf71f273880"}
+translatedFrom: {lang: lt, source: "e69bc2da7c83", practice: "60f794a565a3"}
 countryChecked: [title, summary, short 2]
 title: A price in dollars or pounds? Let Google search turn it into your money
 summary: A foreign shop or hotel shows the price in another currency? Type it into Google search, and the amount in your money appears in seconds.

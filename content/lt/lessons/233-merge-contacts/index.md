@@ -77,7 +77,7 @@ steps:
       src: media/shared/mergecontact/open-android.svg
       alt: 'Du „Android“ telefonai. 1 – kontaktų sąrašo apačioje apibrėžtas trečias, dešinysis mygtukas. 2 – atsidariusiame sąraše apibrėžta pirmoji eilutė su žvaigždute.'
       marked: [Tvarkyti, Sujungti ir pataisyti]
-    tip: Vietoj „Tvarkyti“ matote „Pataisyti ir tvarkyti“? Tai tas pats mygtukas. Telefone yra kelios „Google“ paskyros? Viršuje dešinėje paspauskite savo nuotrauką ir pasirinkite paskyrą, kurioje laikote kontaktus.
+    tip: Vietoj žodžio „Tvarkyti“ matote „Pataisyti ir tvarkyti“? Tai tas pats mygtukas. Telefone yra kelios „Google“ paskyros? Viršuje dešinėje paspauskite savo nuotrauką ir pasirinkite paskyrą, kurioje laikote kontaktus.
   - title: Raskite, kur sujungti
     kind: do
     only: [iphone]

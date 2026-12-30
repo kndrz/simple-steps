@@ -12,7 +12,7 @@ check:
   - question: Atjungėte parduotuvės svetainę. Kas nutiks jūsų užsakymams joje?
     answers:
       - text: Jie išsitrins kartu su ryšiu.
-        why: Duomenys svetainėje lieka, trinami pačioje svetainėje.
+        why: Duomenys svetainėje lieka. Ištrinti juos galima tik pačioje svetainėje.
       - text: Jie liks svetainėje.
         right: true
         why: Atjungus svetainę, „Google“ tik nebeprijungs jūsų automatiškai.

@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys įjungia adresatų kopiją savo telefone.
 check:
-  - question: Telefoną pamiršote autobuse. Adresatai buvo saugomi paskyroje. Kaip juos atgauti?
+  - question: Telefoną pamiršote autobuse. Adresatai buvo saugomi paskyroje. Kaip juos atgaunate?
     answers:
       - text: Naujame telefone prisijungiu prie tos pačios paskyros.
         right: true

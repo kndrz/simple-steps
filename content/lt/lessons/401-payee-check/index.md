@@ -41,15 +41,15 @@ steps:
     text: Prieš siųsdamas pinigus, bankas palygina gavėjo vardą su sąskaitos numeriu (1). Atsakymą (2) pamatysite prieš patvirtindami pervedimą.
     image:
       src: media/shared/payee/check.svg
-      alt: 'Telefonas su banko pervedimo forma. 1 – apibrėžti du laukeliai: gavėjo vardas ir sąskaitos numeris 00 0000 0000 0000. 2 – po jais apibrėžtas rausvas pranešimas su raudonu kryžiuku ir teksto eilutėmis.'
-    tip: Lietuvoje, kaip ir visoje euro zonoje, bankai gavėją tikrina nuo 2025 m. spalio 9 d., kai pervedate eurus.
+      alt: 'Telefonas su banko pervedimo forma. 1 – apibrėžti du laukeliai: gavėjo vardas ir sąskaitos numeris 00 0000 0000 0000. 2 – po jais apibrėžtas rausvas pranešimas su raudonu kryželiu ir teksto eilutėmis.'
+    tip: Lietuvoje, kaip ir visoje euro zonoje, bankai gavėją tikrina nuo 2025 metų spalio 9 dienos, kai pervedate eurus.
   - title: Ką reiškia atsakymas?
     kind: read
     text: Sutampa (1) – galite tęsti. Beveik sutampa (2) – bankas parodo tikrą vardą, palyginkite. Nesutampa (3) – sustokite. Patikrinti nepavyksta (4) – įsitikinkite kitu būdu, kam mokate.
     image:
       src: media/shared/payee/results.svg
-      alt: 'Keturios atsakymų eilutės viena po kita. 1 – žalia, su varnele. 2 – geltona, su bangelių ženklu, o prie antros jos eilutės – žmogaus ženklas. 3 – rausva, su raudonu kryžiuku. 4 – pilka, su klaustuku.'
-  - title: Ką darote?
+      alt: 'Keturios atsakymų eilutės viena po kita. 1 – žalia, su varnele. 2 – geltona, su bangelių ženklu, o prie antros jos eilutės – žmogaus ženklas. 3 – rausva, su raudonu kryželiu. 4 – pilka, su klaustuku.'
+  - title: Ką daryti?
     kind: read
     text: |
       Perkate daiktą iš skelbimo ir pervedate pinigus pardavėjui. Bankas rodo, kad vardas nesutampa. Pardavėjas rašo: „Nekreipkite dėmesio, tai banko klaida.“
@@ -63,9 +63,9 @@ steps:
   - title: Gavėjas tikrinamas tik jūsų banke
     kind: read
     text: |
-      Patikrinimas vyksta tik jūsų banko programėlėje ar svetainėje, kai patys darote pervedimą.
+      Patikrinimas vyksta tik jūsų banko programėlėje ar svetainėje, kai patys pervedate pinigus.
     warning: Gavote SMS ar laišką, kad reikia „patvirtinti gavėją“? Tai sukčiai – nuorodos nespauskite.
 ---
 Pinigus jau išsiuntėte ir įtariate apgaulę? Nedelsdami paskambinkite į savo banką.
 
-Kaip atpažinti sukčius, kurie skambina „iš banko“, rodo pamoka [„Liepia perkelti pinigus į „saugią sąskaitą“? Padėkite ragelį“](lesson:283-safe-account-scam).
+Kaip atpažinti sukčius, kurie skambina „iš banko“, rodo pamoka [Liepia perkelti pinigus į „saugią sąskaitą“? Padėkite ragelį](lesson:283-safe-account-scam).

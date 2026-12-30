@@ -6,7 +6,7 @@ check:
         right: true
         why: Taip patvirtinsite, kad adresas jūsų.
       - text: Registruojuosi dar kartą.
-        why: Nereikia. Laiškas jau laukia el. pašte.
+        why: Nereikia. Laiškas jau atėjo į el. paštą.
       - text: Uždarau svetainę ir laukiu skambučio.
         why: Pirmiausia reikia patvirtinti adresą.
   - question: Laiško nėra jau dešimt minučių. Kur jo ieškote?

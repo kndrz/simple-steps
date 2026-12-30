@@ -21,7 +21,7 @@ check:
         why: Mygtukai pasirodys kelioms sekundėms.
       - text: Laukiu, kol pasirodys patys.
         why: Jie pasirodo tik paspaudus vaizdą.
-  - question: Baigėte žiūrėti per visą ekraną. Kaip grįžti prie sąrašo?
+  - question: Baigėte žiūrėti per visą ekraną. Kaip grįžtate prie sąrašo?
     answers:
       - text: Uždarau „YouTube“ programėlę ir atidarau iš naujo.
         why: Nereikia. Užtenka išeiti iš viso ekrano režimo.

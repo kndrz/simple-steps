@@ -19,7 +19,7 @@ check:
         why: Neskubėkite. Tokia programa gali būti reikalinga spausdintuvui ar garsui.
       - text: Šalinu ir žiūriu, ar kas nors sugenda.
         why: Rizikinga. Gali nustoti veikti tai, ko jums reikia.
-      - text: Palieku ją ir ieškau pažįstamų.
+      - text: Palieku ją ir ieškau programų, kurias pažįstu.
         right: true
         why: Šalinkite tik tai, ką pažįstate ir ko tikrai nereikia.
   - question: Pašalinote nuotraukų programą, už kurią mokate kas mėnesį. Ar mokėsite ir kitą mėnesį?

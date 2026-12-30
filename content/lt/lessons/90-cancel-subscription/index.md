@@ -43,7 +43,7 @@ steps:
   - title: Kas sustabdo mokėjimus?
     kind: read
     text: |
-      Už prenumeratą pinigai nurašomi kas mėnesį ar kas metus – tol, kol ją atšauksite.
+      Už prenumeratą pinigai nurašomi kas mėnesį ar kas metus – tol, kol jos neatšauksite.
     compare:
       - text: Nebeatidaryti programėlės
         why: Mokestis nurašomas vis tiek.
@@ -68,7 +68,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite prenumeratą, kurios nebereikia (1). Apačioje paspauskite **Atšaukti prenumeratą** (2). Paklaus priežasties? Pasirinkite bet kurią ir patvirtinkite.
+    text: Paspauskite prenumeratą, kurios nebereikia (1). Apačioje paspauskite **Atšaukti prenumeratą** (2). Klausiama priežasties? Pasirinkite bet kurią ir patvirtinkite.
     image:
       src: media/shared/subscriptions/subs-cancel-android.svg
       alt: 'Du telefonai. 1 – prenumeratų sąraše apibrėžta pirmoji prenumerata su mėlyna programėlės piktograma. 2 – prenumeratos puslapio apačioje apibrėžtas mygtukas.'

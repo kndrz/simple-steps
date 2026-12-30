@@ -23,7 +23,7 @@ skills: {translate-page: Išversti tinklalapį}
 platforms: [windows, mac, chromebook, android]
 short:
   - Kompiuteryje dešiniuoju pelės mygtuku spustelėkite tuščią puslapio vietą ir pasirinkite „Versti į …“.
-  - Telefone paspauskite „Chrome“ tris taškus viršuje, tada „Versti“.
+  - Telefono naršyklėje „Chrome“ paspauskite tris taškus viršuje, tada „Versti“.
   - Pasirinkite savo kalbą. Paspaudę kitą kalbą, grąžinsite originalą.
   - Vertimas ne visada tikslus – svarbaus dokumento vertimą pasitikrinkite.
 steps:
@@ -31,7 +31,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: „Chrome“ naršyklėje atidarykite puslapį svetima kalba. Tuščią jo vietą spustelėkite dešiniuoju pelės mygtuku ir pasirinkite „Versti į …“ su savo kalba (1). Arba paspauskite vertimo ženklą viršuje dešinėje (2).
+    text: „Chrome“ naršyklėje atidarykite puslapį svetima kalba. Tuščią jo vietą spustelėkite dešiniuoju pelės mygtuku ir pasirinkite „Versti į …“ (1) – vietoj taškų bus jūsų kalba. Arba paspauskite vertimo ženklą viršuje dešinėje (2).
     image:
       src: media/shared/translate/translate-menu.svg
       alt: 'Naršyklės langas su tekstu svetima kalba. 1 – meniu apibrėžta eilutė su vertimo ženklu. 2 – viršuje dešinėje apibrėžtas vertimo ženklas.'
@@ -40,16 +40,16 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Iššokusiame langelyje paspauskite savo kalbą (1) – puslapis bus išverstas. Norite originalo? Paspauskite kitą kalbą (2).
+    text: Iššokusiame nedideliame lange paspauskite savo kalbą (1) – puslapis bus išverstas. Norite originalo? Paspauskite kitą kalbą (2).
     image:
       src: media/shared/translate/translate-pick.svg
-      alt: 'Naršyklės langas. Po vertimo ženklu langelis su dviem kalbomis. 1 – apibrėžta mėlyna, jūsų kalba. 2 – apibrėžta pilka, originalo kalba.'
-    tip: „Edge“ naršyklėje langelyje paspauskite „Versti“. Vertimas ne visada tikslus – sutartį parodykite žmogui, kuris tą kalbą moka.
+      alt: 'Naršyklės langas. Po vertimo ženklu nedidelis langas su dviem kalbomis. 1 – apibrėžta mėlyna, jūsų kalba. 2 – apibrėžta pilka, originalo kalba.'
+    tip: „Edge“ naršyklėje tame lange paspauskite „Versti“. Vertimas ne visada tikslus – sutartį parodykite žmogui, kuris tą kalbą moka.
   - title: Paspauskite tris taškus, tada „Versti“
     kind: do
     only: [android]
     away: true
-    text: Viršuje dešinėje paspauskite tris taškus (1), tada „Versti“ (2). Tai darykite „Chrome“ naršyklėje, puslapyje svetima kalba.
+    text: „Chrome“ naršyklėje atidarykite puslapį svetima kalba. Viršuje dešinėje paspauskite tris taškus (1), tada „Versti“ (2).
     image:
       src: media/shared/translate/translate-android-menu.svg
       alt: 'Du telefonai su tekstu svetima kalba. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su vertimo ženklu.'
@@ -63,4 +63,4 @@ steps:
       alt: 'Telefonas. Viršuje juosta su vertimo ženklu ir dviem kalbomis. 1 – apibrėžta mėlyna, jūsų kalba. 2 – apibrėžta pilka, originalo kalba.'
     tip: Vertimas ne visada tikslus. Sutartį ar sąskaitą parodykite žmogui, kuris tą kalbą moka.
 ---
-Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ lietuviškai neverčia – įsidiekite „Chrome“: ji viršuje pasiūlys išversti. Užrašą ant daikto ar popieriaus išversite nufotografavę, kaip pamokoje „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.
+Kitą kartą tokios pat kalbos puslapį „Chrome“ gali pasiūlyti išversti pati. „iPhone“ telefone „Safari“ į lietuvių kalbą neverčia – įsidiekite „Chrome“: ji viršuje pasiūlys išversti. Užrašą ant daikto ar popieriaus išversite nufotografavę, kaip rodo pamoka „Užrašas svetima kalba? Nufotografuokite ir paklauskite DI“.

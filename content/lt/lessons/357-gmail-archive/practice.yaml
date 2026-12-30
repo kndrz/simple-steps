@@ -8,10 +8,10 @@ check:
     answers:
       - text: Skiltyje „Visi laiškai“.
         right: true
-        why: Archyvuoti laiškai laukia ten. Rasite juos ir paieškoje.
+        why: Archyvuoti laiškai laikomi ten. Rasite juos ir per paiešką.
       - text: Niekur – jis dingo visam laikui.
         why: Archyvuotas laiškas lieka jūsų paskyroje.
-      - text: Paprašysiu siuntėjo atsiųsti dar kartą.
+      - text: Niekur. Geriau paprašyti siuntėjo atsiųsti dar kartą.
         why: Nereikia – laiškas niekur nedingo.
   - question: Gautuosiuose – šimtai senų, jau perskaitytų laiškų, ir naujų nebematote. Ką darote su senais?
     answers:
@@ -20,9 +20,9 @@ check:
         why: Gautieji bus švarūs, o seni laiškai niekur nedings.
       - text: Ištrinu visus.
         why: Gal kurio prireiks – sąskaitos ar bilieto. Archyvuotus rasite.
-      - text: Palieku kaip yra.
+      - text: Palieku, kaip yra.
         why: Tada nauji laiškai ir toliau skęs tarp senų.
-  - question: Per klaidą archyvavote laišką, į kurį dar reikia atsakyti. Kaip jį grąžinti į gautuosius?
+  - question: Per klaidą archyvavote laišką, į kurį dar reikia atsakyti. Ką darote?
     answers:
       - text: Randu jį ir perkeliu į gautuosius.
         right: true

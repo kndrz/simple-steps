@@ -29,9 +29,9 @@ skills: {desktop-photo: Įsidėti savo nuotrauką į kompiuterio ekrano foną}
 platforms: [windows, mac, chromebook]
 short:
   - Nuotrauka turi būti kompiuteryje, pavyzdžiui, atsisiųsta iš laiško į aplanką „Atsisiuntimai“.
-  - „Windows“ – dešiniuoju pelės mygtuku spustelėkite nuotrauką ir pasirinkite **Nustatyti kaip darbalaukio foną**.
-  - „Mac“ – laikydami nuspaustą Control, spustelėkite nuotrauką ir pasirinkite ekrano foną (**Set Desktop Picture**).
-  - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite ekraną › „Nustatyti ekrano foną ir stilių“ › „Ekrano fonas“ › „Mano vaizdai“.
+  - „Windows“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite nuotrauką ir pasirinkite **Nustatyti kaip darbalaukio foną**.
+  - „Mac“ kompiuteryje, laikydami nuspaustą Control, spustelėkite nuotrauką ir pasirinkite ekrano foną (**Set Desktop Picture**).
+  - „Chromebook“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite tuščią ekrano vietą. Pasirinkite „Nustatyti ekrano foną ir stilių“, tada „Ekrano fonas“ ir „Mano vaizdai“.
 steps:
   - title: Raskite nuotrauką
     kind: do

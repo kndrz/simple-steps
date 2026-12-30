@@ -13,7 +13,7 @@
 id: 429-screen-dim
 status: published
 unverified: "the Samsung name of this feature wasn't checked; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "830a5f84ef19", practice: "84b2e9236437"}
+translatedFrom: {lang: lt, source: "c6b7aa85ca84", practice: "402606822010"}
 order: 698
 group: device
 reviewed: 2026-12-28

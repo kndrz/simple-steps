@@ -16,7 +16,7 @@ check:
         why: Nereikia. Vienas Caps Lock paspaudimas grąžins mažąsias.
       - text: Vieną kartą paspaudžiu Caps Lock.
         right: true
-        why: Parašytą tekstą, jei reikia, pataisysite.
+        why: Didžiosios raidės išsijungs. Parašytą tekstą, jei reikia, pataisysite.
       - text: Paleidžiu kompiuterį iš naujo.
         why: Nereikia – užtenka vieno klavišo.
   - question: Skaičių blokas klaviatūros dešinėje nerašo skaičių. Ką paspausti?

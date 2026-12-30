@@ -63,7 +63,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Sugalvokite šešis skaitmenis, kuriuos prisiminsite ir kurių kiti lengvai neatspės. Paspauskite **PIN kodas** (1). Įrašykite juos (2) ir paspauskite mygtuką apačioje dešinėje (3). Pakartokite ir vėl paspauskite jį.
+    text: Sugalvokite šešis skaitmenis, kuriuos prisiminsite ir kurių kiti lengvai neatspės. Paspauskite **PIN kodas** (1). Įrašykite skaitmenis (2) ir paspauskite mygtuką apačioje dešinėje (3). Pakartokite ir vėl paspauskite jį.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų. 3 – apibrėžtas mėlynas mygtukas apačioje dešinėje.'
@@ -80,7 +80,7 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – nustatymų sąraše apibrėžta eilutė su veido ženklu. 2 – kitame ekrane apibrėžta mėlyna eilutė.'
       marked: ["„Face ID“ ir prieigos kodas", Įjungti prieigos kodą]
       unmarked: {Nustatymai: earlier}
-    tip: Apačioje – apvalus mygtukas arba „iPad“ planšetėje piršto atspaudą skaito viršutinis mygtukas? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**.
+    tip: Telefonas su apvaliu mygtuku apačioje arba „iPad“ planšetė, kurios viršutinis mygtukas skaito piršto atspaudą? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**.
   - title: Įrašykite kodą
     kind: do
     only: [iphone]
@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: '„iPhone“ ekranas su skaičių klaviatūra apačioje. 1 – apibrėžti šeši apskritimai, du jau užpildyti.'
-    tip: Užsirašėte kodą? Lapelį laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Paspauskite „Atšaukti“ – kodą jau įrašėte.
+    tip: Užsirašėte kodą? Lapelį laikykite namuose, ne prie telefono. „Apple“ paskyros slaptažodžio nežinote? Paspauskite „Atšaukti“ – telefono kodas jau nustatytas.
 ---
 Užrakintas telefonas prašo kodo kiekvieną kartą, kai jį įjungiate ar pažadinate. Kodo niekam nesakykite.
 

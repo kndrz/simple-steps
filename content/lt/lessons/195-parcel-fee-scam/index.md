@@ -41,7 +41,7 @@ steps:
       got:
         from: Kurjeris
         text: 'Jūsų siuntinys sulaikytas. **Sumokėkite 1,99 €** iki šiandien 23:59: **kurjeris-siunta.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Siuntos tikrai laukiate. Ar mokėsite paspaudę nuorodą žinutėje?
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/parcel/parcel-track.svg
       alt: 'Du telefonai. 1 – laiške apie užsakymą apibrėžtas mėlynas mygtukas. Paskui puslapis su siuntos keliu: trys žali taškai ir vienas tuščias.'
-    tip: Apie sukčių žinutę Lietuvoje praneškite Nacionaliniam kibernetinio saugumo centrui – telefonu 1843 arba nksc.lt.
+    tip: Apie sukčių žinutę Lietuvoje praneškite Nacionaliniam kibernetinio saugumo centrui – telefonu 1843 arba svetainėje nksc.lt.
   - title: Jau įrašėte kortelės duomenis?
     kind: read
     text: |

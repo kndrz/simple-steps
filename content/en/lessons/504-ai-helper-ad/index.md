@@ -8,7 +8,7 @@
 # The example is made up: a helper for tiling work in the summer, 12 an hour (no names or phone numbers).
 id: 504-ai-helper-ad
 status: published
-translatedFrom: {lang: lt, source: "0c10cc59d8aa", practice: "180f29aa3a99"}
+translatedFrom: {lang: lt, source: "58ad6f9d5667", practice: "f20ec336aa47"}
 unverified: "nobody has sent this request to ChatGPT: the ad AI writes has not been seen on a real screen"
 order: 773
 group: work

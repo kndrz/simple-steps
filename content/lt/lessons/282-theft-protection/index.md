@@ -39,7 +39,7 @@ short:
   - '„iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **„Face ID“ ir prieigos kodas**, įrašykite kodą ir įjunkite jungiklį **Pavogto įrenginio apsauga**.'
   - Apsaugą įjunkite dabar – po vagystės bus per vėlu.
 steps:
-  - title: Ką ji daro
+  - title: Ką daro ši apsauga
     kind: read
     text: Apsauga padeda, jei telefoną išplėšia iš rankų ar nužiūri jūsų kodą. Telefonas užsirakina arba be jūsų veido neleidžia keisti slaptažodžių.
     image:
@@ -77,7 +77,7 @@ steps:
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su žaliu veido ženklu. 2 – antrame telefone, sąrašo apačioje, apibrėžta eilutė po pilka antrašte.'
       marked: [„Face ID“ ir prieigos kodas, Pavogto įrenginio apsauga]
       unmarked: {Nustatymai: earlier}
-    tip: Telefonas turi pagrindinį mygtuką? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**.
+    tip: Telefonas turi pradžios mygtuką? Ieškokite eilutės **„Touch ID“ ir prieigos kodas**. Eilutės „Pavogto įrenginio apsauga“ nėra? Pirma nustatykite „Face ID“ ar „Touch ID“.
   - title: Įjunkite apsaugą
     kind: do
     only: [iphone]
@@ -87,7 +87,6 @@ steps:
     image:
       src: media/shared/theft/iphone-switch.svg
       alt: 'Telefonas su skydo ženklu viršuje. 1 – po juo apibrėžtas jungiklis, dar išjungtas. Žemiau – dvi pasirinkimų eilutės.'
-    tip: Eilutės nėra? Pirma nustatykite „Face ID“ ar „Touch ID“.
 ---
 Apsauga neveikia be ekrano užrakto. Jo dar neturite? [Užrakinkite telefoną PIN kodu](lesson:49-screen-lock). „iPhone“ telefonui reikia ir atrakinimo veidu ar pirštu – kaip jį įjungti, rodo pamoka [„Atrakinkite telefoną pirštu ar veidu“](lesson:87-finger-face).
 

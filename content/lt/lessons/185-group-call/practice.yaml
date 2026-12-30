@@ -7,7 +7,7 @@ check:
         why: Taip kalbėsitės su kiekvienu atskirai, o jie vienas kito negirdės. Grupės skambutis sujungia visus.
       - text: Šeimos grupėje paspaudžiu vaizdo kameros ženklą.
         right: true
-        why: Suskambės visiems iš karto, ir kalbėsitės visi kartu.
+        why: Visų telefonai suskambės iš karto, ir kalbėsitės visi kartu.
       - text: Parašau grupėje ir laukiu, kol kas nors paskambins.
         why: Žinutė visų nesujungia. Paskambinkite grupei patys – užtenka vieno skambučio.
   - question: Per grupės skambutį dingo internetas. Po minutės jis vėl veikia, o kiti dar kalbasi. Ką darote?
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Raudoną mygtuką (4).
         right: true
-        why: Išeisite iš skambučio jūs, o kiti galės kalbėtis toliau.
+        why: Iš skambučio išeisite tik jūs, o kiti galės kalbėtis toliau.
       - text: Vaizdo kamerą (1).
         why: Ji tik išjungia jūsų vaizdą. Skambutyje liksite.
       - text: Mikrofoną (2).

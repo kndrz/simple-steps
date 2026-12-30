@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 251 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Parduotuvėje groja daina, kuri jums patinka. Kaip sužinoti, kaip ji vadinasi?
+  - question: Parduotuvėje groja daina, kuri jums patinka, bet nežinote, kaip ji vadinasi. Ką darote?
     answers:
       - text: Įrašau dainą ir vakare paklausiu draugų.
         why: Galima, bet telefonas pasakys iškart.

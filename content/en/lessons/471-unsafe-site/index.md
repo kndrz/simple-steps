@@ -13,7 +13,7 @@
 id: 471-unsafe-site
 status: published
 unverified: "the warning pages are drawn from the help pages, not from screenshots"
-translatedFrom: {lang: lt, source: "67fbf926d45e", practice: "1264bbf0a523"}
+translatedFrom: {lang: lt, source: "d2f728ac1a0a", practice: "1264bbf0a523"}
 order: 740
 group: safe
 reviewed: 2026-12-28

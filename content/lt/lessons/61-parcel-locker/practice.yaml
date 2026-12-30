@@ -25,7 +25,7 @@ check:
       src: media/shared/parcel/parcel-closed.svg
       alt: 'Telefonas su žinute, joje – šešių ženklų kodas. Šalia – paštomatas: visos durelės uždarytos, ekrane – raudonas kryželis.'
     answers:
-      - text: Bandau kitus skaičius, kol atsidarys kurios nors durelės.
+      - text: Bandau kitus skaitmenis, kol atsidarys kurios nors durelės.
         why: Svetimos durelės neatsidarys. Pirma patikrinkite savo kodą ir adresą.
       - text: Einu namo. Siunta dingo.
         why: Siunta niekur nedingo. Ji laukia paštomate kelias dienas.

@@ -11,7 +11,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/loc-*.svg).
 id: 72-share-location
 status: published
-translatedFrom: {lang: lt, source: "5c8f659a94a1", practice: "2c573d799d93"}
+translatedFrom: {lang: lt, source: "e5ef54cf93ac", practice: "2c573d799d93"}
 order: 301
 group: device
 reviewed: 2026-12-25
@@ -64,6 +64,7 @@ steps:
       alt: 'A phone with choices. 1, the first choice, with a clock, outlined. 2, at the bottom, a blue key, outlined.'
       marked: [Share]
     tip: Pick the shortest time that's enough. The person isn't in the list? Press search and type their name.
+    warning: Show your location only to people you trust. A stranger asks where you are? Say no.
   - title: Choose how long
     kind: do
     only: [iphone]
@@ -73,6 +74,7 @@ steps:
       src: media/shared/basics/loc-time.svg
       alt: 'A phone with choices. 1, the first choice, with a clock, outlined. 2, at the bottom, a blue key, outlined.'
     tip: Pick the shortest time that's enough.
+    warning: Show your location only to people you trust. A stranger asks where you are? Say no.
   - title: Stop when you no longer need it
     kind: do
     only: [android]
@@ -83,7 +85,6 @@ steps:
       alt: A person's page on a phone. 1, at the bottom, the Stop button, outlined.
       marked: [Stop]
     tip: Someone in the list you didn't expect? Press them and stop that too.
-    warning: Show your location only to people you trust. A stranger asks where you are? Say no.
   - title: Stop when you no longer need it
     kind: do
     only: [iphone]
@@ -94,6 +95,5 @@ steps:
       alt: A person's page on a phone. 1, at the bottom, the Stop button, outlined.
       marked: [Stop Sharing My Location]
     tip: Someone in the list you didn't expect? Press them and stop that too.
-    warning: Show your location only to people you trust. A stranger asks where you are? Say no.
 ---
 The person sees your location only for as long as you allow.

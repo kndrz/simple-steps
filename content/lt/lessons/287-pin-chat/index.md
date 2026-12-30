@@ -17,7 +17,7 @@ order: 556
 group: talk
 reviewed: 2026-12-27
 title: Svarbų pokalbį prisekite sąrašo viršuje
-summary: Šeimos grupė ar meistro pokalbis vis nuslysta žemyn? Prisekite jį – visada bus pirmas.
+summary: Šeimos grupė ar pokalbis su meistru vis nuslysta žemyn? Prisekite jį – visada bus pirmas.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -27,8 +27,8 @@ platforms: [android, iphone]
 short:
   - Atidarykite „WhatsApp“ pokalbių sąrašą.
   - „Android“ telefone palaikykite pirštą ant pokalbio ir viršuje paspauskite smeigtuką.
-  - „iPhone“ braukite pokalbį į dešinę ir paspauskite **Prisegti**.
-  - Prisegtas pokalbis visada bus viršuje. Atsegti galima taip pat.
+  - „iPhone“ telefone braukite pokalbį į dešinę ir paspauskite **Prisegti**.
+  - Prisegtas pokalbis visada bus viršuje. Atsegti galima lygiai taip.
 steps:
   - title: Prisegtas pokalbis – visada viršuje
     kind: read
@@ -40,20 +40,20 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Palaikykite pirštą ant pokalbio (1), kol prie nuotraukos atsiras varnelė. Viršuje paspauskite smeigtuką (2). Pokalbis pakils į viršų, o šalia jo atsiras smeigtukas (3).
+    text: „WhatsApp“ pokalbių sąraše palaikykite pirštą ant pokalbio (1), kol prie nuotraukos atsiras varnelė. Viršuje paspauskite smeigtuką (2). Pokalbis pakils į viršų, o šalia jo atsiras smeigtukas (3).
     image:
       src: media/shared/pinchat/android.svg
       alt: 'Du telefonai su pokalbių sąrašu. 1 – kairėje apibrėžtas pažymėtas ketvirtas pokalbis, 2 – viršuje apibrėžtas smeigtukas. 3 – dešinėje tas pokalbis jau pirmas, jo dešinėje apibrėžtas smeigtukas.'
-    tip: Atsegti norėsite? Vėl palaikykite pirštą ant pokalbio ir paspauskite perbrauktą smeigtuką.
+    tip: Norėsite atsegti? Vėl palaikykite pirštą ant pokalbio ir paspauskite perbrauktą smeigtuką.
   - title: Prisekite pokalbį
     kind: do
     only: [iphone]
     away: true
-    text: Braukite pokalbį pirštu į dešinę (1). Paspauskite pilką mygtuką su smeigtuku – **Prisegti** (2). Pokalbis pakils į sąrašo viršų.
+    text: „WhatsApp“ pokalbių sąraše braukite pokalbį pirštu į dešinę (1). Paspauskite pilką mygtuką su smeigtuku – **Prisegti** (2). Pokalbis pakils į sąrašo viršų.
     image:
       src: media/shared/pinchat/iphone.svg
       alt: 'Du telefonai su pokalbių sąrašu. 1 – kairėje apibrėžtas ketvirtas pokalbis, ant jo – rodyklė į dešinę. 2 – dešinėje tas pokalbis pasislinkęs, apibrėžtas pilkas mygtukas su smeigtuku.'
       marked: [Prisegti]
-    tip: Atsegti norėsite? Vėl braukite pokalbį į dešinę ir paspauskite **Atsegti**.
+    tip: Norėsite atsegti? Vėl braukite pokalbį į dešinę ir paspauskite **Atsegti**.
 ---
-Prisegtą pokalbį matote tik jūs – kitas žmogus apie tai nesužino. Prisegti galima ir grupę. Vienu metu prisegti galima tik kelis pokalbius – jei telefonas nebeleidžia, pirma atsekite kurį nors kitą.
+Kad pokalbis prisegtas, matote tik jūs – kitas žmogus apie tai nesužino. Prisegti galima ir grupę. Vienu metu prisegti galima tik kelis pokalbius – jei telefonas nebeleidžia, pirma atsekite kurį nors kitą.

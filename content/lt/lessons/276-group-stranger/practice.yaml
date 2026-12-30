@@ -9,19 +9,19 @@ check:
       - text: Pranešu apie grupę ir išeinu.
         right: true
         why: Tokios grupės – dažna apgaulė. Pranešimas padės „WhatsApp“ ją uždaryti.
-      - text: Parašau administratoriui ir paklausiu daugiau.
+      - text: Parašau administratoriui ir pasiteirauju plačiau.
         why: Būtent to sukčiai ir laukia. Nieko nerašykite.
       - text: Lieku pasižiūrėti – gal pavyks uždirbti.
         why: Kas pasilieka, tam pradeda siūlyti „užduotis“ ir prašyti pinigų.
   - question: Grupėje kiti nariai rodo, kiek uždirbo. Ar tai įrodo, kad viskas tikra?
     answers:
-      - text: Ne, juos gali valdyti patys sukčiai.
+      - text: Ne, tai gali būti pačių sukčių paskyros.
         right: true
         why: Netikri nariai giriasi pelnu, kad patikėtumėte.
       - text: Taip, jei narių daug.
         why: Daug narių nieko neįrodo. Juos galėjo sukurti sukčiai.
-      - text: Taip, jei rodo ekrano nuotraukas.
-        why: Ekrano nuotrauką lengva suklastoti.
+      - text: Taip, jei rodo ekrano kopijas.
+        why: Ekrano kopiją lengva suklastoti.
   - question: Nustatėte, kad į grupes jus gali pridėti tik „Mano kontaktai“. Kas dabar gali jus pridėti?
     answers:
       - text: Tik žmonės iš mano kontaktų.

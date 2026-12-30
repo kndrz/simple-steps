@@ -8,21 +8,21 @@ check:
     answers:
       - text: Netyčia įsijungusi pagalbos funkcija.
         right: true
-        why: Ji padeda tiems, kam sunku spausti telefono mygtukus. Išjungsite nustatymuose.
+        why: Ji padeda tiems, kam sunku spausti telefono mygtukus. Ją išjungsite nustatymuose.
       - text: Virusas, kurį reikia skubiai šalinti.
         why: Virusas čia niekuo dėtas – tai paties telefono funkcija.
       - text: Įstrigęs pranešimas.
         why: Pranešimai taip nekabo – tai pagalbos mygtukas.
-  - question: Mygtukas pravartus, tik uždengia programos dalį. Ką daryti?
+  - question: Mygtukas pravartus, tik uždengia programėlės dalį. Ką daryti?
     answers:
       - text: Paspausti jį ir nutempti kitur.
         right: true
         why: Mygtukas liks, bet nebetrukdys.
       - text: Iš naujo paleisti telefoną.
         why: Mygtukas po to vėl kabos ten pat – jį reikia nutempti kitur.
-      - text: Ištrinti programą, kurią jis dengia.
-        why: Programa niekuo dėta – mygtuką galima tiesiog nutempti.
-  - question: „iPhone“ mygtukas trukdo, ir jo visai nereikia. Kurį jungiklį išjungiate?
+      - text: Ištrinti programėlę, kurią jis dengia.
+        why: Programėlė niekuo dėta – mygtuką galima tiesiog nutempti.
+  - question: „iPhone“ telefone šis mygtukas trukdo ir jo visai nereikia. Kurį jungiklį išjungiate?
     answers:
       - text: „AssistiveTouch“.
         right: true

@@ -16,7 +16,7 @@ status: published
 order: 475
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "652cfff369b0", practice: "6777fd842855"}
+translatedFrom: {lang: lt, source: "6f6e89f23c4c", practice: "946f64b65275"}
 unverified: "Button names and places come from help-page titles and earlier lessons; nobody has checked them on a real phone, and the Samsung way is only described"
 title: Turn on a dark screen
 summary: White screen glaring at night? Turn on the dark one. The letters stay clear and it's easier on the eyes.

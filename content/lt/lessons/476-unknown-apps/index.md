@@ -37,7 +37,7 @@ platforms: [android]
 short:
   - Programėlės nuoroda žinutėje – dažna sukčių gudrybė.
   - Telefone parašyta, kad neleidžiama diegti nežinomų programų? Paspauskite **Atšaukti**.
-  - Nespauskite „Nustatymai“ ir nieko ten neįjunkite, kad ir ką sakytų skambinantysis.
+  - Nespauskite mygtuko „Nustatymai“ ir nieko ten neįjunkite, kad ir ką sakytų skambinantysis.
   - Reikalingos programėlės ieškokite „Play“ parduotuvėje.
   - Jau įdiegėte ir įrašėte kodą? Išjunkite telefoną ir iš kito telefono paskambinkite bankui.
 steps:
@@ -62,12 +62,12 @@ steps:
   - title: Paspauskite „Atšaukti“
     kind: do
     away: true
-    text: Paspauskite **Atšaukti** (1). „Nustatymai“ nespauskite ir nieko ten neįjunkite.
+    text: Paspauskite **Atšaukti** (1). Mygtuko „Nustatymai“ nespauskite ir nieko ten neįjunkite.
     image:
       src: media/shared/unknownapp/cancel.svg
       alt: 'Tas pats langas. 1 – apibrėžtas kairysis iš dviejų mygtukų apačioje.'
       marked: [Atšaukti]
-    tip: „Samsung“ telefono pranešime gali būti minima apsauga „Auto Blocker“. Elkitės taip pat – nieko neleiskite.
+    tip: „Samsung“ telefono pranešime gali būti minima apsauga „Auto Blocker“. Elkitės lygiai taip – nieko neleiskite.
   - title: Ieškokite „Play“ parduotuvėje
     kind: do
     away: true
@@ -84,6 +84,6 @@ steps:
       src: media/shared/unknownapp/card.svg
       alt: 'Mokėjimo kortelės kita pusė ir šalia telefonas su skambučio ekranu. 1 – apibrėžta kortelės teksto eilutė su telefono numeriu.'
 ---
-Skambinantysis liepia įsidiegti programą? Padės pamoka [„Skambina ir liepia įsidiegti programą? Padėkite ragelį“](lesson:197-remote-access-scam).
+Kodėl skambinančiojo klausyti nereikia, paaiškinta pamokoje [„Skambina ir liepia įsidiegti programą? Padėkite ragelį“](lesson:197-remote-access-scam).
 
-Bijote, kad telefone jau yra virusų? Padės pamoka [„Bijote virusų „Android“ telefone? Patikrinkite „Play Protect““](lesson:344-play-protect).
+Bijote, kad telefone jau yra virusų? [Patikrinkite jį „Play Protect“ apsauga](lesson:344-play-protect).

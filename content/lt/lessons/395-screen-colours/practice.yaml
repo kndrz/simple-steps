@@ -13,7 +13,7 @@ check:
   - question: Ekranas atrodo taip, kaip dešiniajame telefone. Kurio nustatymo ieškote?
     image:
       src: media/shared/colours/grey-negative.svg
-      alt: 'Du telefonai. Kairėje – pagrindinis ekranas pilkais atspalviais. Dešinėje – tas pats ekranas apverstomis spalvomis: rudas fonas ir neįprastų spalvų programėlių ženklai.'
+      alt: 'Du telefonai. Kairėje – pradžios ekranas pilkais atspalviais. Dešinėje – tas pats ekranas apverstomis spalvomis: rudas fonas ir neįprastų spalvų programėlių piktogramos.'
     answers:
       - text: Spalvų inversijos.
         right: true
@@ -22,7 +22,7 @@ check:
         why: Šviesumas spalvų neapverčia, tik pašviesina ar patamsina.
       - text: Garso.
         why: Garsas su ekrano spalvomis nesusijęs.
-  - question: „iPhone“ ekranas tapo pilkas, kai tris kartus paspaudėte šoninį mygtuką. Ką darote?
+  - question: „iPhone“ telefono ekranas tapo pilkas, kai tris kartus paspaudėte šoninį mygtuką. Ką darote?
     answers:
       - text: Vėl paspaudžiu jį tris kartus.
         right: true

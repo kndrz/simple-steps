@@ -13,7 +13,7 @@ check:
         why: Ekranas sveikas – jis tik rodo padidintą vaizdą.
       - text: Pasikeitė ekrano raiška.
         why: Pakeitus raišką, vaizdas nejuda paskui pelės žymeklį – tai didinimas.
-  - question: „Windows“ kompiuteryje įsijungė ekrano didinimas. Kaip jį išjungti?
+  - question: „Windows“ kompiuteryje įsijungė ekrano didinimas. Kurie klavišai jį išjungia?
     answers:
       - text: „Windows“ klavišas ir Esc.
         right: true
@@ -22,11 +22,11 @@ check:
         why: Pliusas vaizdą dar padidins.
       - text: Ctrl, Alt ir Delete.
         why: Šis derinys atidaro kitą meniu, didinimo jis neišjungia.
-  - question: Padidėjo tik viena svetainė, o užduočių juosta ir kiti langai tokie pat. Kas tai?
+  - question: Padidėjo tik viena svetainė, o užduočių juosta ir kiti langai tokie pat. Kas nutiko?
     answers:
       - text: Pasikeitė puslapio dydis.
         right: true
-        why: Tai naršyklės nustatymas – įprastą dydį grąžins Ctrl ir nulis („Mac“ – Command ir nulis).
+        why: Tai naršyklės nustatymas – įprastą dydį grąžins Ctrl ir nulis („Mac“ – Cmd ir nulis).
       - text: Įsijungė ekrano didinimas.
         why: Didinimas padidintų visą ekraną, ne vieną svetainę.
       - text: Svetainė sugedo.

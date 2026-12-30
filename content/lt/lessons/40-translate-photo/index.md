@@ -54,7 +54,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nusiųskite etiketės tekstą „ChatGPT“ ir palyginkite atsakymą su pavyzdžiu 1 žingsnyje.
+      Etiketės tekstą nusiųskite „ChatGPT“ ir palyginkite atsakymą su pavyzdžiu 1 žingsnyje.
     there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Išversk į lietuvių kalbą ir paaiškink paprastais žodžiais, ką tai reiškia.
@@ -76,7 +76,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
   - title: Pridėkite nuotrauką
     kind: do
     only: [iphone]
@@ -89,7 +89,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
+    tip: Pasuktą ar kreivai nufotografuotą tekstą DI gali perskaityti klaidingai. „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite.
   - title: Paklauskite dar
     kind: do
     text: |

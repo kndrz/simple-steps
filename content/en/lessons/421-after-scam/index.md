@@ -21,7 +21,7 @@ status: published
 order: 690
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "ad6d7444a676", practice: "ba777eb47554"}
+translatedFrom: {lang: lt, source: "8e4f3c1c85c1", practice: "4bc7a79dcc4d"}
 countryChecked: [short 4, step 4 tip]
 title: Paid scammers or told them a code? What to do straight away
 summary: Realised you've been scammed? Speed matters most. Call your bank first, then change your passwords and tell the police.
@@ -57,7 +57,7 @@ steps:
   - title: Call your bank
     kind: do
     away: true
-    text: Find the bank's number on the back of your card (1) and call it (2). Say when, how much and to whom you sent money. Ask them to block the card.
+    text: Find the bank's number on the back of your card (1) and call it (2). Say when, how much and to whom you sent money. Ask them to stop the payment and block the card.
     image:
       src: media/shared/afterscam/call.svg
       alt: 'The back of a bank card and a phone. 1: on the card, a row of digits, outlined. 2: on the phone, the green call button, outlined.'

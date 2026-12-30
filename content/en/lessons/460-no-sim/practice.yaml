@@ -13,7 +13,7 @@ check:
     answers:
       - text: I take the card out and put it back.
         right: true
-        why: Then push the tray in all the way.
+        why: That makes the phone read the card again. Push the tray in all the way.
       - text: I buy a new phone.
         why: Check the card first.
       - text: I wait for the message to go away.

@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/clocktime/).
 id: 438-computer-time
 status: published
-translatedFrom: {lang: lt, source: "0f71820501da", practice: "d8c7efaa3e48"}
+translatedFrom: {lang: lt, source: "3ee28dbf1a93", practice: "37575c176b69"}
 order: 707
 group: device
 reviewed: 2026-12-28

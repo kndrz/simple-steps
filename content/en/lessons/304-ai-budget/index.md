@@ -15,7 +15,7 @@ unverified: "Nobody has sent ChatGPT this request: the budget it makes hasn't be
 order: 573
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "399a4f1c1796", practice: "f30818b16c1d"}
+translatedFrom: {lang: lt, source: "87f20bce27a2", practice: "f30818b16c1d"}
 title: Where does the money go? AI helps you plan the month
 summary: Pay runs out before the month does? Write rough sums, and AI sorts your costs, shows what's left and suggests how much to put aside.
 minutes: 5

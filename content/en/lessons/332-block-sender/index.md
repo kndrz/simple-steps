@@ -12,7 +12,7 @@ status: published
 order: 601
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "c1dd4341e212", practice: "a8c0c992b0a6"}
+translatedFrom: {lang: lt, source: "54893b06488f", practice: "ee77df0eb2d1"}
 title: Someone keeps emailing you? Block the sender
 summary: A pushy seller or a stranger keeps writing? In Gmail you can block the sender, and their emails go to spam.
 minutes: 2

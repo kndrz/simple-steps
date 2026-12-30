@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 354 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Rašymas balsu įjungtas, bet kalbate, o lape nieko neatsiranda. Ką darote?
+  - question: Nedidelis langas su mikrofonu jau atsirado, kalbate, bet lape nieko neatsiranda. Ką darote?
     answers:
       - text: Kalbu garsiau ir greičiau.
         why: Pirmiausia reikia įjungti mikrofoną.

@@ -1,10 +1,10 @@
 # „Pasitikrinkite“ 461 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Spustelėjote „Spausdinti bilietą“, bet niekas neatsidarė. Adreso juostoje – ženklas, kaip paveikslėlyje. Ką tai reiškia?
+  - question: Spustelėjote „Spausdinti bilietą“, bet niekas neatsidarė. Adreso eilutėje – ženklas, kaip paveikslėlyje. Ką tai reiškia?
     image:
       src: media/shared/popup/blocked.svg
-      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso juostos dešinėje apibrėžtas perbraukto langelio ženklas.'
+      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso eilutės dešinėje apibrėžtas perbraukto lango ženklas.'
     answers:
       - text: „Chrome“ užblokavo naują langą.
         right: true

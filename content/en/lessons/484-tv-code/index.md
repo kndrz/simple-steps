@@ -20,7 +20,7 @@ status: published
 order: 753
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4c3c035566cb", practice: "534ed5d27b35"}
+translatedFrom: {lang: lt, source: "2f2e205daa6c", practice: "534ed5d27b35"}
 title: Signing in to YouTube on the TV? Type the code on your phone
 summary: Typing an email address with the TV remote takes ages. On the TV, choose to sign in with your phone; an address and a code appear. Open that address on your phone, type the code and choose your account.
 minutes: 3

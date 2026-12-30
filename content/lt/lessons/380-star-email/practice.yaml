@@ -1,13 +1,13 @@
 # „Pasitikrinkite“ 380 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Gavote lėktuvo bilietą kitam mėnesiui. Kaip greitai jį rasti išvykimo dieną?
+  - question: Gavote lėktuvo bilietą kitam mėnesiui. Ką darote, kad išvykimo dieną greitai jį rastumėte?
     answers:
       - text: Pažymiu laišką žvaigždute.
         right: true
-        why: Išvykimo dieną atidarysite „Pažymėta žvaigždute“ – bilietas bus ten.
+        why: Išvykimo dieną atidarysite skiltį „Pažymėta žvaigždute“ – bilietas bus ten.
       - text: Persiunčiu jį sau dar kartą.
-        why: Tada turėsite du vienodus laiškus, ir abu nuskęs tarp naujų.
+        why: Tada turėsite du vienodus laiškus, ir abu pasimes tarp naujų.
       - text: Palieku – kaip nors rasiu.
         why: Per mėnesį ateis daug laiškų. Žvaigždutė sutaupys laiko.
   - question: Kur rasite visus žvaigždute pažymėtus laiškus?

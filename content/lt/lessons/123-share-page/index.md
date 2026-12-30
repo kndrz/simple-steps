@@ -58,7 +58,7 @@ steps:
       src: media/shared/share/share-menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusio meniu viduryje apibrėžta eilutė su bendrinimo ženklu – trimis sujungtais taškais.'
       marked: [Bendrinti]
-    tip: Eilutės nematote? Meniu slinkite žemyn. Viršuje trijų taškų nėra, o apačioje – trys brūkšniai? Paspauskite juos ir ieškokite „Bendrinti“.
+    tip: Eilutės nematote? Meniu slinkite žemyn. Viršuje trijų taškų nėra, o apačioje – trys brūkšniai? Paspauskite juos ir ieškokite eilutės „Bendrinti“.
   - title: Atidarykite meniu
     kind: do
     only: [iphone]
@@ -73,7 +73,7 @@ steps:
     kind: do
     away: true
     text: |
-      Apačioje atsidarys langas su programėlėmis. Paspauskite tą, kurioje susirašinėjate (1): „Messenger“, „Viber“ ar „Žinutės“. Nematote jos? Perbraukite programėles – kitos yra toliau.
+      Langas su programėlėmis atsidaro ekrano apačioje. Paspauskite tą, kurioje susirašinėjate (1): „Messenger“, „Viber“ ar „Žinutės“. Nematote jos? Perbraukite programėles – kitos yra toliau.
 
       Pasirinkite žmogų ir paspauskite siuntimo mygtuką (2).
     image:

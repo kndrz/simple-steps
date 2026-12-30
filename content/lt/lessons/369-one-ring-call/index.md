@@ -27,7 +27,7 @@ uses: [block-number]
 platforms: [android, iphone]
 short:
   - Suskambo kartą ir nutilo, o numeris prasideda kitos šalies kodu? Neperskambinkite.
-  - Perskambinus skambutis gali nueiti į brangią mokamą liniją užsienyje.
+  - Perskambinę galite patekti į brangią mokamą liniją užsienyje.
   - Lietuvos numeriai prasideda +370. Kitas kodas reiškia užsienį.
   - Numerį užblokuokite. Kam tikrai reikia, tas paskambins dar kartą ar parašys.
 country:
@@ -36,14 +36,14 @@ country:
 steps:
   - title: Vienas skambutis iš užsienio
     kind: spot
-    text: 'Telefonas suskambo kartą ir nutilo. Du ženklai: numeris prasideda ne jūsų šalies kodu (1), ir skambutis praleistas (2).'
+    text: 'Telefonas suskambo kartą ir nutilo. Įsidėmėkite du ženklus: numeris prasideda ne jūsų šalies kodu (1), ir skambutis praleistas (2).'
     image:
       src: media/shared/onering/missed.svg
       alt: 'Telefone skambučių sąrašas, viršutinė eilutė rausva. Dešinėje ji padidinta: 1 – apibrėžta raudona numerio pradžia „+216“. 2 – po ja apibrėžtas raudonas ragelis su rodykle.'
     tip: Lietuvos numeriai prasideda +370. Kitas kodas, pavyzdžiui, +216 ar +213, reiškia užsienį.
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
-    text: Perskambinus skambutis gali nueiti į brangią mokamą liniją užsienyje. Sukčiai stengsis jus kuo ilgiau išlaikyti prie telefono, o sąskaita ateis mėnesio gale.
+    text: Perskambinę galite patekti į brangią mokamą liniją užsienyje. Sukčiai stengsis jus kuo ilgiau išlaikyti prie telefono, o sąskaita ateis mėnesio gale.
     compare:
       - text: Perskambinti – gal kas nors svarbaus
         why: To sukčiai ir laukia. Kiekviena pokalbio minutė gali brangiai kainuoti.
@@ -75,4 +75,4 @@ steps:
       marked: [Blokuoti adresatą]
       unmarked: {Telefonas: earlier}
 ---
-Laukiate skambučio iš giminių ar darbdavio užsienyje? Išsaugokite jų numerį – tada vietoj numerio matysite vardą. Daugiau apie blokavimą rasite pamokoje [„Užblokuokite įkyrų numerį“](lesson:43-block-number).
+Laukiate giminių ar darbdavio skambučio iš užsienio? Išsaugokite jų numerį – tada vietoj numerio matysite vardą. Daugiau apie blokavimą rasite pamokoje [„Užblokuokite įkyrų numerį“](lesson:43-block-number).

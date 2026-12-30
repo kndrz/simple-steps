@@ -35,10 +35,10 @@ steps:
       - text: Draugas atsiuntė nuotrauką iš atostogų
         why: Užtenka širdelės – jis matys, kad nuotrauka jums patiko.
         good: true
-      - text: 'Darbo grupėje: „Rytoj pradedame 8 val.“'
+      - text: 'Darbo grupėje rašoma: „Rytoj pradedame 8 val.“'
         why: Ženklas parodys, kad žinią gavote.
         good: true
-      - text: 'Šeimos grupėje: „Kas rytoj pasiims vaikus iš mokyklos?“'
+      - text: 'Šeimos grupėje klausiama: „Kas rytoj pasiims vaikus iš mokyklos?“'
         why: Čia atsakykite žodžiais – ženklas nepasakys, ar galite.
         good: false
   - title: Paspauskite širdelę
@@ -58,4 +58,4 @@ steps:
       alt: 'Du telefonai su pokalbiu. Pirmame 1 – pirštas laikomas ant širdelės prie nuotraukos, virš jo eilutė su penkiais veidukais; 2 – apibrėžtas besijuokiantis veidukas. Antrame jis šalia nuotraukos.'
     tip: Rašote kompiuteriu? Užveskite pelės žymeklį ant širdelės ir pasirinkite ženklą.
 ---
-„WhatsApp“ ir „Messenger“ programėlėse – panašiai: palaikykite pirštą ant žinutės ir pasirinkite ženklą.
+„WhatsApp“ ir „Messenger“ programėlėse daroma panašiai: palaikykite pirštą ant žinutės ir pasirinkite ženklą.

@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys sutartį iškart siunčia tikram DI (2–3 žingsniai).
 check:
-  - question: 'DI rašo: „Už sutarties nutraukimą – 50 € bauda.“ Kaip tai patikrinti?'
+  - question: 'DI rašo: „Už sutarties nutraukimą – 50 € bauda.“ Kaip tai patikrinate?'
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.

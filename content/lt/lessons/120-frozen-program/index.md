@@ -28,7 +28,7 @@ platforms: [windows, mac, chromebook]
 short:
   - Pirma palaukite minutę – kartais programa tik užsigalvoja.
   - „Windows“ kompiuteryje, laikydami nuspaustus Ctrl ir Shift, paspauskite Esc.
-  - „Mac“ kompiuteryje, laikydami nuspaustus Option ir Command, paspauskite Esc.
+  - „Mac“ kompiuteryje, laikydami nuspaustus Option ir Cmd, paspauskite Esc.
   - „Chromebook“ kompiuteryje, laikydami nuspaustą paieškos klavišą, paspauskite Esc.
   - Pasirinkite užstrigusią programą ir ją uždarykite. Kitos programos liks atidarytos.
 steps:
@@ -59,7 +59,7 @@ steps:
     kind: do
     only: [mac]
     away: true
-    text: Laikydami nuspaustus Option ir Command, paspauskite Esc (1). Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite **Force Quit** (3). Dabar nieko nebaikite – tik uždarykite šį sąrašą.
+    text: Laikydami nuspaustus Option ir Cmd, paspauskite Esc (1). Kai programa užstrigs, ją pasirinksite sąraše (2) ir paspausite **Force Quit** (3). Dabar nieko nebaikite – tik uždarykite šį sąrašą.
     image:
       src: media/shared/frozen/frozen-mac.svg
       alt: 'Klaviatūra ir programų sąrašo langas. 1 – apibrėžti trys klavišai: viršuje kairėje ir du apačioje kairėje. 2 – sąraše apibrėžta pažymėta eilutė. 3 – apačioje dešinėje apibrėžtas mygtukas.'

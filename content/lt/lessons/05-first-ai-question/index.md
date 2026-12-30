@@ -39,7 +39,7 @@ short:
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
-  alt: Žmogus prie stalo užduoda klausimą. Pagalbininkas, už kurio – pilnos knygų lentynos, paduoda tris atsakymus. Du pažymėti žalia varnele, vienas – raudonu kryžiuku.
+  alt: Žmogus prie stalo užduoda klausimą. Pagalbininkas, už kurio – pilnos knygų lentynos, paduoda tris atsakymus. Du pažymėti žalia varnele, vienas – raudonu kryželiu.
   lines:
     - DI – tarsi pagalbininkas, perskaitęs visą biblioteką.
     - Klausiate savais žodžiais. Jis iškart atsako, irgi paprastais žodžiais.

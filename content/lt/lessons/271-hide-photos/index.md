@@ -88,7 +88,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Tarp kitų jos nebėra. Apačioje paspauskite **Kolekcijos** ir slinkite žemyn iki albumo su perbraukta akimi (1). Paspauskite jį, tada **Peržiūrėti albumą** ir atrakinkite telefoną (2).
+      Tarp kitų jos nebėra. Apačioje paspauskite **Kolekcijos** ir slinkite žemyn iki albumo su perbraukta akimi (1). Paspauskite jį, tada **Peržiūrėti albumą** (2) ir atrakinkite telefoną.
     image:
       src: media/shared/hidephoto/find-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – kolekcijų sąraše apibrėžta eilutė su perbraukta akimi. 2 – užrakinto albumo viduryje apibrėžtas mėlynas užrašas.'

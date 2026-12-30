@@ -9,7 +9,7 @@ check:
         right: true
         why: DI žinos, kuo kaimynė domisi ir kiek galite išleisti.
       - text: „Kokia dovana brangiausia pasaulyje?“
-        why: Toks atsakymas nepadės išsirinkti dovanos kaimynei.
+        why: Atsakymas į tokį klausimą nepadės išsirinkti dovanos kaimynei.
   - question: DI pasiūlė dovaną už 60 eurų, o galite išleisti tik 20. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg

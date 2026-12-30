@@ -28,8 +28,8 @@ uses: [scan-qr, connect-wifi]
 skills: {wifi-qr: Parodyti svečiui „Wi-Fi“ kodą}
 platforms: [android, iphone]
 short:
-  - Telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
-  - „iPhone“ – programėlėje **Slaptažodžiai** pasirinkite tinklą ir **Rodyti tinklo QR kodą**.
+  - „Android“ telefone atidarykite savo „Wi-Fi“ tinklą ir paspauskite kodo ženklą.
+  - „iPhone“ telefone atidarykite programėlę **Slaptažodžiai**, pasirinkite tinklą ir paspauskite **Rodyti tinklo QR kodą**.
   - Svečias nukreipia fotoaparatą į kodą ir prisijungia.
   - Slaptažodžio sakyti ar rašyti nereikia.
 steps:
@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite programėlę **Slaptažodžiai**, tada **Wi-Fi**. Pasirinkite savo tinklą (1). Paspauskite **Rodyti tinklo QR kodą** (2).
+    text: Atidarykite programėlę **Slaptažodžiai**, tada skiltį **Wi-Fi**. Pasirinkite savo tinklą (1). Paspauskite **Rodyti tinklo QR kodą** (2).
     image:
       src: media/shared/wifiqr/wifiqr-iphone.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžtas pirmas tinklas. 2 – tinklo puslapyje apibrėžta mėlyna eilutė.'
@@ -73,7 +73,7 @@ steps:
     text: Svečias nukreipia savo telefono fotoaparatą į kodą. Ekrane atsiras pasiūlymas prisijungti (1) – jį paspaudus, „Wi-Fi“ veiks.
     image:
       src: media/shared/wifiqr/wifiqr-guest.svg
-      alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu, po juo apibrėžtas geltonas mygtukas su „Wi-Fi“ ženklu.'
+      alt: 'Du telefonai. Kairėje – kodas ekrane. Dešinėje – fotoaparatas su tuo kodu. 1 – po juo apibrėžtas geltonas mygtukas su „Wi-Fi“ ženklu.'
     tip: Kode yra jūsų slaptažodis, todėl rodykite jį tik tiems, kam patys norite.
 ---
 Svečias jau prisijungė? Kitą kartą jo telefonas prie jūsų „Wi-Fi“ prisijungs pats.

@@ -21,7 +21,7 @@ unverified: "The notice's subject comes from Gmail's help; nobody has seen the n
 order: 710
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "969b1b149521", practice: "5bdea7845c37"}
+translatedFrom: {lang: lt, source: "ab81b8977962", practice: "5bdea7845c37"}
 title: A notice says your email wasn't delivered? Check the address
 summary: Sent an email, and a notice came from “Mail Delivery Subsystem”? Your email didn't reach anyone. There's usually a mistake in the address; fix it and send the email again.
 minutes: 2

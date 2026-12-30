@@ -43,7 +43,7 @@ steps:
       - text: Uždaryti langą neišsaugojus
         why: Prarasite ir tai, kas liko.
         good: false
-      - text: Laikant nuspaustą Ctrl, paspausti Z
+      - text: Laikant nuspaustą Ctrl („Mac“ – Cmd), paspausti Z
         why: Tinka. Tekstas grįš toks, koks buvo.
         good: true
   - title: Pabandykite šiame puslapyje

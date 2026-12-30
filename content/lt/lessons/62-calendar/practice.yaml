@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys įrašo savo vizitą į kalendorių (2–5 žingsniai).
 check:
-  - question: Kitą savaitę pas jus atvyks meistras. Kaip neužmiršti?
+  - question: Kitą savaitę pas jus atvyks meistras. Ką darote, kad neužmirštumėte?
     answers:
       - text: Įsirašau į telefono kalendorių.
         right: true
@@ -20,11 +20,11 @@ check:
       - text: Nustatau priminimą anksčiau.
         right: true
         why: Pavyzdžiui, prieš 2 valandas, kad suspėtumėte.
-  - question: Vizitas pas odontologą atšauktas. Kas lieka kalendoriuje?
+  - question: Vizitas pas odontologą atšauktas. Kas nutinka įrašui kalendoriuje?
     answers:
       - text: Jis išsitrina pats.
         why: Kalendorius nežino, kad vizitas atšauktas.
-      - text: Įrašas lieka, kol jo neištrinsite.
+      - text: Jis lieka, kol jo neištrinsiu.
         right: true
         why: Atidarykite jį ir ištrinkite, kad telefonas veltui nepriminėtų.
       - text: Telefonas pats paklaus, ar jį ištrinti.

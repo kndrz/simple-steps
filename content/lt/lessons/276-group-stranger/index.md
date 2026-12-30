@@ -34,13 +34,13 @@ uses: [spot-scam]
 platforms: [android, iphone]
 short:
   - Į „WhatsApp“ grupę jus pridėjo nepažįstamasis? Nieko nerašykite ir nespauskite nuorodų.
-  - Paspauskite grupės pavadinimą viršuje, slinkite žemyn ir rinkitės **Išeiti iš grupės**.
-  - Siūlo uždarbį ar investicijas? Prieš išeidami paspauskite **Pranešti apie grupę**.
+  - Paspauskite grupės pavadinimą viršuje, slinkite žemyn ir pasirinkite **Išeiti iš grupės**.
+  - Grupėje siūlo uždarbį ar investicijas? Prieš išeidami paspauskite **Pranešti apie grupę**.
   - Nustatymuose paspauskite **Privatumas**, tada **Grupės** ir pasirinkite **Mano kontaktai**.
 steps:
   - title: Grupė, į kurią nesiprašėte
     kind: read
-    text: Jus pridėjo į grupę, apie kurią nieko nežinote. Nariai giriasi pelnu, o administratorius ragina parašyti „patarėjai“. Taip dažnai prasideda investavimo ir darbo apgaulės.
+    text: Jus pridėjo į grupę, apie kurią nieko nežinote. Nariai giriasi pelnu, o administratorius ragina kreiptis į „patarėją“. Taip dažnai prasideda investavimo ir darbo apgaulės.
     example:
       got:
         from: VIP investuotojų klubas
@@ -48,12 +48,12 @@ steps:
   - title: Išeikite iš grupės
     kind: do
     away: true
-    text: Atidarykite grupę ir paspauskite jos pavadinimą viršuje (1). Slinkite žemyn, paspauskite raudoną **Išeiti iš grupės** (2) ir patvirtinkite.
+    text: Atidarykite grupę ir paspauskite jos pavadinimą viršuje (1). Slinkite žemyn, paspauskite raudoną užrašą **Išeiti iš grupės** (2) ir patvirtinkite.
     image:
       src: media/shared/group/exit.svg
       alt: 'Du telefonai. 1 – grupės pokalbio viršuje apibrėžtas grupės pavadinimas. 2 – grupės informacijos apačioje apibrėžta raudona eilutė su išėjimo ženklu.'
       marked: [Išeiti iš grupės]
-    tip: Grupė siūlo uždarbį ar investicijas? Pirma paspauskite **Pranešti apie grupę** – „WhatsApp“ galės ją uždaryti.
+    tip: Grupėje siūlo uždarbį ar investicijas? Pirma paspauskite **Pranešti apie grupę** – „WhatsApp“ galės ją uždaryti.
   - title: Atidarykite privatumo nustatymus
     kind: do
     only: [android]

@@ -44,7 +44,7 @@ steps:
   - title: Paskambinkite į balso paštą
     kind: do
     away: true
-    text: Atidarykite programėlę „Telefonas“, tada klaviatūrą su skaitmenimis. Palaikykite pirštą ant 1 (1), kol prasidės skambutis. Telefonas sako, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją. Jei ne, operatoriaus numerį rasite viršuje paspaudę „Įstrigote?“.
+    text: Atidarykite programėlę „Telefonas“, tada klaviatūrą su skaitmenimis. Palaikykite pirštą ant 1 (1), kol prasidės skambutis. Telefonas praneša, kad numerio nėra? Žinutė gali ateiti MMS ar el. laišku – atidarykite ją. Jei ne, operatoriaus numerį rasite ekrano viršuje paspaudę mygtuką „Įstrigote?“.
     image:
       src: media/shared/voicemail/vm-keypad.svg
       alt: 'Telefono klaviatūra. 1 – apibrėžtas pirmasis klavišas su dviejų ratukų ženklu.'

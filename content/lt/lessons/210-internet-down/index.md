@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitu įrenginiu, prijungtu prie to paties „Wi-Fi“ (2). Telefone prieš tai išjunkite mobiliuosius duomenis, o paskui vėl įjunkite.
+    text: Pirma telefone išjunkite mobiliuosius duomenis. Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitu įrenginiu, prijungtu prie to paties „Wi-Fi“ (2). Paskui duomenis vėl įjunkite.
     image:
       src: media/shared/internet/compare-phone.svg
       alt: 'Telefonas ir kompiuterio ekranas. 1 – telefono naršyklėje apibrėžta adreso eilutė, po ja – įspėjimo ženklas, svetainė neatsidarė. 2 – apibrėžtas kompiuterio ekranas, jame svetainė atsidarė.'
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitu įrenginiu, prijungtu prie to paties „Wi-Fi“ (2). Jei tai telefonas, išjunkite jame mobiliuosius duomenis, o paskui vėl įjunkite.
+    text: Atidarykite kitą svetainę (1). Jei ji veikia, tikriausiai sutriko tik pirmoji – palaukite. Jei ne, bandykite kitu įrenginiu, prijungtu prie to paties „Wi-Fi“ (2). Jei tai telefonas, prieš bandydami išjunkite jame mobiliuosius duomenis, o paskui vėl įjunkite.
     image:
       src: media/shared/internet/compare-computer.svg
       alt: 'Kompiuterio ekranas ir telefonas. 1 – kompiuterio naršyklėje apibrėžta adreso eilutė, po ja – įspėjimo ženklas, svetainė neatsidarė. 2 – apibrėžtas telefonas, jame svetainė atsidarė.'
@@ -122,7 +122,7 @@ steps:
     image:
       src: media/shared/internet/device-chromebook.svg
       alt: '„Chromebook“ ekranas. 1 – apačioje dešinėje apibrėžtas laikas. 2 – virš jo atsidariusiame skydelyje apibrėžtas išjungtas „Wi-Fi“ mygtukas.'
-    tip: Kaip tai padaryti, rodo pamoka „Tvarkingai paleiskite kompiuterį iš naujo“.
+    tip: Kaip paleisti kompiuterį iš naujo, rodo pamoka „Tvarkingai paleiskite kompiuterį iš naujo“.
   - title: Neveikia niekur namuose
     kind: do
     away: none

@@ -49,7 +49,7 @@ platforms: [android, iphone]
 short:
   - Kalbant pypteli antras skambutis? Pirmasis pokalbis gali palaukti, kol atsiliepsite į antrą.
   - „Android“ telefone atsiliepkite kaip visada – pirmas pokalbis bus sulaikytas. „iPhone“ telefone paspauskite **Sulaikyti ir priimti**.
-  - Grįžti prie kito pokalbio galite mygtuku su dviem rodyklėmis. „Android“ telefone jis vadinasi **Perjungti**, „iPhone“ telefone – **Sukeisti**.
+  - Prie kito pokalbio grįšite paspaudę mygtuką su dviem rodyklėmis. „Android“ telefone jis vadinasi **Perjungti**, „iPhone“ telefone – **Sukeisti**.
   - Raudonas ragelis baigia tik tą pokalbį, kuriame kalbate.
 steps:
   - title: Kas nutinka
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atsiliepkite kaip į bet kurį skambutį – braukite arba paspauskite žalią ragelį (1). Pirmasis pokalbis bus sulaikytas. Tas žmogus lauks ir jūsų negirdės.
+    text: Atsiliepkite kaip į bet kurį skambutį – perbraukite arba paspauskite žalią ragelį (1). Pirmasis pokalbis bus sulaikytas. Tas žmogus lauks ir jūsų negirdės.
     image:
       src: media/shared/callwait/answer-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambančio telefono ekrane apibrėžtas žalias ragelis. Dešinėje – pokalbio ekranas, viršuje kortelėje su pauzės ženklu – sulaikytas pirmasis skambinantysis.'
@@ -77,7 +77,7 @@ steps:
       src: media/shared/callwait/answer-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – antro skambučio ekrane apibrėžtas dešinysis žalias mygtukas su pauzės ženklu. Dešinėje – pokalbio ekranas, viršuje su pauzės ženklu – sulaikytas pirmasis skambinantysis.'
       marked: [Sulaikyti ir priimti]
-    tip: Nespauskite **Baigti ir priimti** – jis pirmą pokalbį baigtų. Antras skambutis niekada neatsiranda? Atidarykite programėlę **Nustatymai**, paspauskite **Programos**, tada **Telefonas** ir įjunkite jungiklį **Skambučio laukimas**.
+    tip: Mygtuko **Baigti ir priimti** nespauskite – jis pirmą pokalbį baigtų. Antras skambutis niekada neatsiranda? Atidarykite programėlę **Nustatymai**, paspauskite **Programos**, tada **Telefonas** ir įjunkite jungiklį **Skambučio laukimas**.
   - title: Grįžkite prie pirmo
     kind: do
     only: [android]

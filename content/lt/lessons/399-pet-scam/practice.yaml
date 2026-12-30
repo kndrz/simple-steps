@@ -24,6 +24,6 @@ check:
         why: Nuotraukas lengva paimti iš interneto.
       - text: Jis atsako labai greitai.
         why: Sukčiai irgi atsako greitai.
-      - text: Jis parodo gyvūną vaizdo skambučiu ar gyvai.
+      - text: Jis parodo gyvūną per vaizdo skambutį ar gyvai.
         right: true
         why: Sukčius gyvūno parodyti negali.

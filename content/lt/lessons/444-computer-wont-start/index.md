@@ -38,7 +38,7 @@ steps:
     text: |
       Paspaudėte įjungimo mygtuką, o ekranas liko juodas. Ką darote?
     compare:
-      - text: Iškart nešu į taisyklą
+      - text: Iškart nešu kompiuterį į taisyklą
         why: Palaukite. Dažniausiai padeda kroviklis arba ilgas mygtuko paspaudimas.
         good: false
       - text: Patikrinu kroviklį
@@ -70,7 +70,7 @@ steps:
   - title: Vis tiek tamsu?
     kind: read
     text: |
-      Girdite ventiliatorių, bet ekranas juodas? Pabandykite padidinti ekrano ryškumą klaviatūros klavišu. Jei nepadėjo nė vienas žingsnis, neškite kompiuterį į taisyklą ir pasakykite, ką jau bandėte.
+      Girdite ventiliatorių, bet ekranas juodas? Pabandykite padidinti ekrano šviesumą klaviatūros klavišu. Jei nepadėjo nė vienas žingsnis, neškite kompiuterį į taisyklą ir pasakykite, ką jau bandėte.
 ---
 Kompiuteris įsijungia, bet užstringa? Kaip jį tvarkingai paleisti iš naujo, rodo pamoka [„Tvarkingai paleiskite kompiuterį iš naujo“](lesson:125-restart-computer).
 

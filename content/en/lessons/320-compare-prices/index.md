@@ -8,7 +8,7 @@
 # Pictures: wordless drawings (media/shared/prices/).
 id: 320-compare-prices
 status: published
-translatedFrom: {lang: lt, source: "6cfbb0b01118", practice: "06aeabdc3769"}
+translatedFrom: {lang: lt, source: "2f9ab818f249", practice: "6f0b45cbc6eb"}
 order: 589
 group: life
 reviewed: 2026-12-27

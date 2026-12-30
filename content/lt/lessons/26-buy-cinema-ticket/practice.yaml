@@ -39,14 +39,14 @@ try:
     - do: tap
       target: sea-evening
       show: films
-      ask: Paspauskite vakarinio „Jūros paslapties“ seanso laiką.
+      ask: Paspauskite vakarinį filmo „Jūros paslaptis“ seansą.
       wrong:
         sea-day: Tai dienos seansas. Vakarinis prasideda 18:30.
-        bear: Tai kitas filmas. Ieškokite „Jūros paslapties“.
+        bear: Tai kitas filmas. Ieškokite filmo „Jūros paslaptis“.
       feedback:
         right: Atsidarė salės planas.
-        again: Vakarinis „Jūros paslapties“ seansas prasideda 18:30.
-        hint: Tai antrasis geltonas mygtukas prie „Jūros paslapties“, 18:30.
+        again: Vakarinis filmo „Jūros paslaptis“ seansas prasideda 18:30.
+        hint: Tai antrasis geltonas mygtukas prie filmo „Jūros paslaptis“, 18:30.
     - do: tap
       target: [r6s2, r6s3]
       show: seats
@@ -67,7 +67,7 @@ try:
         again: Mokėjimo mygtukas – po užsakymu.
         hint: Tai platus geltonas mygtukas apačioje.
   done:
-    text: Seansas, vieta, užsakymo patikra ir mokėjimas. Bilietas ateina el. paštu, o kine jį parodote telefone.
+    text: Pasirinkote seansą ir vietą, patikrinote užsakymą ir paspaudėte mokėjimo mygtuką. Tikras bilietas ateina el. paštu, o kine jį parodote telefone.
     show: ticket
 
 check:
@@ -83,7 +83,7 @@ check:
   - question: Atsidarė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
-      alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
+      alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. pašto adresui, 3 – apmokėjimo būdai.'
     answers:
       - text: DI klausiu žodžiais, be ekrano kopijos.
         right: true

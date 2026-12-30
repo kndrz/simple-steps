@@ -36,7 +36,7 @@ short:
   - Telefone popierinį dokumentą pirma nufotografuokite, tada paspauskite mygtuką ir pasirinkite nuotrauką.
   - Šalia mygtuko atsirado failo pavadinimas? Tada siųskite formą.
 steps:
-  - title: Kur tas mygtukas
+  - title: Kur tas mygtukas?
     kind: read
     text: |
       Darbo skelbime, mokykloje ar poliklinikoje prašoma pridėti dokumentą. Mygtukas vadinasi įvairiai: „Pasirinkti failą“, „Įkelti“, „Pridėti failą“, kartais tai tik sąvaržėlė. Paspaudus jį, dar nieko neišsiunčiama – pirma pasirinksite failą.

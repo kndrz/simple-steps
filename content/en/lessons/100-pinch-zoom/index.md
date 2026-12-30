@@ -13,7 +13,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/pinch/).
 id: 100-pinch-zoom
 status: published
-translatedFrom: {lang: lt, source: "b7cb8cb6499a", practice: "8e82beaff610"}
+translatedFrom: {lang: lt, source: "b7cb8cb6499a", practice: "9351999b2887"}
 order: 327
 group: device
 reviewed: 2026-12-26

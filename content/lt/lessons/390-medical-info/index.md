@@ -22,7 +22,7 @@ order: 659
 group: safe
 reviewed: 2026-12-28
 title: Alergija vaistams? Įrašykite ją telefono pagalbos informacijoje
-summary: Nelaimės atveju medikai net užrakintame telefone pamatys, kam esate alergiški, kokias ligas turite ir kokius vaistus vartojate.
+summary: Nelaimės atveju medikai net užrakintame telefone pamatys, kam esate alergiški, kokiomis ligomis sergate ir kokius vaistus vartojate.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -34,7 +34,7 @@ short:
   - Telefone galite įrašyti alergijas, ligas ir vaistus. Jie bus matomi net užrakintame ekrane.
   - „Samsung“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Saugumas ir pavojus**, tada **Medicininiai duomenys**.
   - „iPhone“ telefone atidarykite programėlę **Sveikata**, paspauskite savo nuotrauką ir **Medicininė kortelė**.
-  - Įrašykite, kam esate alergiški, kokias ligas turite ir kokius vaistus vartojate.
+  - Įrašykite, kam esate alergiški, kokiomis ligomis sergate ir kokius vaistus vartojate.
   - Kodų čia nerašykite – šią informaciją gali matyti bet kas.
 steps:
   - title: Kam to reikia

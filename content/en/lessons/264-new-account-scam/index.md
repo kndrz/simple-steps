@@ -15,7 +15,7 @@
 # Pictures: wordless drawings (media/shared/newaccount/).
 id: 264-new-account-scam
 status: published
-translatedFrom: {lang: lt, source: "349c252e0ea7", practice: "97e670189c92"}
+translatedFrom: {lang: lt, source: "75aafc52eef3", practice: "cfe1f644721a"}
 countryChecked: [step 3 warning, step 3 tip]
 order: 533
 group: safe

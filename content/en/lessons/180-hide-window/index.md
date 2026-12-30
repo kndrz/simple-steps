@@ -25,7 +25,7 @@
 # Dock with the smiling face; both kinds of window keys (for the check).
 id: 180-hide-window
 status: published
-translatedFrom: {lang: lt, source: "754fdd8b8d9d", practice: "6ac1400fa472"}
+translatedFrom: {lang: lt, source: "9b1575c53b44", practice: "db1fdc45f1fd"}
 order: 420
 group: device
 reviewed: 2026-12-26

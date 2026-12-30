@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 318 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Socialiniame tinkle – skelbimas: „Darbas iš namų. Priimk pervedimus ir pasilik 10 %.“ Ką darote?'
+  - question: 'Socialiniame tinkle matote skelbimą: „Darbas iš namų. Priimk pervedimus ir pasilik 10 %.“ Ką darote?'
     image:
       src: media/shared/moneymule/ad.svg
       alt: 'Socialinio tinklo įrašas telefone: lagaminas, kupiūra, ženklelis su procentu ir didelis mėlynas mygtukas.'
@@ -13,7 +13,7 @@ check:
         why: Net vienas pervedimas įtrauktų jus į pinigų plovimą.
       - text: Parašau ir paklausiu daugiau.
         why: Neverta – sukčiai ims įkalbinėti ir spausti.
-  - question: Pažįstamas prašo leisti jam pasinaudoti jūsų sąskaita, „tik vienam pervedimui“. Ką darote?
+  - question: Pažįstamas prašo leisti jam pasinaudoti jūsų sąskaita „tik vienam pervedimui“. Ką darote?
     answers:
       - text: Atsisakau.
         right: true
@@ -22,12 +22,12 @@ check:
         why: Sąskaitos neskolinkite net patikimam – atsakysite jūs.
       - text: Sutinku, jei suma maža.
         why: Suma nesvarbi – sąskaita vis tiek jūsų.
-  - question: 'Į sąskaitą atėjo didelė suma nuo nepažįstamojo. Jis rašo: „Per klaidą, grąžinkite.“ Ką darote?'
+  - question: 'Nepažįstamasis į jūsų sąskaitą pervedė didelę sumą. Jis rašo: „Per klaidą, grąžinkite.“ Ką darote?'
     answers:
       - text: Skambinu į banką.
         right: true
         why: Bankas patikrins, o tikras siuntėjas pinigus atgaus per savo banką.
-      - text: Tuoj pat grąžinu pats.
+      - text: Tuoj pat pervedu pinigus atgal.
         why: Ne – tai gali būti sukčių gudrybė.
       - text: Pasilieku – jo kaltė.
         why: Ne – svetimi pinigai jums nepriklauso.

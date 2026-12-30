@@ -1,9 +1,9 @@
 # „Pasitikrinkite“ 69 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius ir savo kalbos raides, palikite atsakymų tvarką ir right:. „Try it“ ekrano nėra: mokinys bando savo klaviatūra.
 check:
-  - question: Reikia parašyti „šaltas“. Kaip gauti š?
+  - question: Reikia parašyti „šaltas“. Kaip gaunate š?
     answers:
-      - text: Palaikau pirštą ant s ir nuslenku iki š.
+      - text: Palaikau pirštą ant s ir nuvedu jį iki š.
         right: true
         why: Palaikius pirštą ant raidės, virš jos atsiranda tos pačios raidės su ženklais.
       - text: Parašau s – vis tiek supras.

@@ -31,10 +31,10 @@ teaches: [antivirus-check]
 skills: {antivirus-check: "Patikrinti, ar kompiuteris apsaugotas nuo virusų"}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ jau turi nemokamą apsaugą nuo virusų – programą „Windows“ sauga.
-  - Apačioje spustelėkite „Windows“ ženklą, parašykite „Windows sauga“ ir atidarykite.
-  - Visur žalios varnelės – viskas gerai. Raudonas kryžiukas – spustelėkite mygtuką po juo.
-  - „Mac“ ir „Chromebook“ apsauga įmontuota ir atsinaujina pati.
+  - „Windows“ jau turi nemokamą apsaugą nuo virusų – programą „Windows sauga“.
+  - Apačioje spustelėkite „Windows“ ženklą, parašykite „Windows sauga“ ir atidarykite ją.
+  - Visur žalios varnelės? Viskas gerai. Matote raudoną kryželį? Spustelėkite mygtuką po juo.
+  - „Mac“ ir „Chromebook“ kompiuteriuose apsauga jau įdiegta ir atsinaujina pati.
 steps:
   - title: Atidarykite „Windows“ saugą
     kind: do
@@ -50,10 +50,10 @@ steps:
     kind: do
     only: [windows]
     away: true
-    text: Žalia varnelė (1) reiškia, kad viskas gerai. Raudonas kryžiukas (2) – kažkas išjungta. Spustelėkite mygtuką po juo.
+    text: Žalia varnelė (1) reiškia, kad viskas gerai. Raudonas kryželis (2) – kažkas išjungta. Spustelėkite mygtuką po juo.
     image:
       src: media/shared/winsec/home.svg
-      alt: '„Windows“ saugos langas: kairėje sąrašas, dešinėje šešios plytelės. 1 – apibrėžta žalia varnelė prie pirmos plytelės ženklo. 2 – apibrėžta trečia plytelė su raudonu kryžiuku ir mėlynu mygtuku.'
+      alt: '„Windows“ saugos langas: kairėje sąrašas, dešinėje šešios plytelės. 1 – apibrėžta žalia varnelė prie pirmos plytelės ženklo. 2 – apibrėžta trečia plytelė su raudonu kryželiu ir mėlynu mygtuku.'
     tip: Įsidiegėte kitą antivirusinę programą? Tada „Windows“ savo apsaugą nuo virusų išjungia pati – taip ir turi būti.
   - title: Patikrinkite kompiuterį
     kind: do
@@ -68,7 +68,7 @@ steps:
   - title: „Mac“ ir „Chromebook“
     kind: read
     only: [mac, chromebook]
-    text: Čia apsauga nuo virusų įmontuota ir atsinaujina pati – įjungti nieko nereikia. Jums lieka viena – neatidėti sistemos naujinių.
+    text: Čia apsauga nuo virusų jau įdiegta ir atsinaujina pati – įjungti nieko nereikia. Jums lieka viena – neatidėti sistemos naujinių.
     image:
       src: media/shared/winsec/built-in.svg
       alt: 'Du nešiojamieji kompiuteriai: kairėje su meniu juosta viršuje ir programų eile apačioje, dešinėje su apskritimu apatiniame kairiajame kampe. Abiejų ekranuose – žalias skydas su balta varnele.'
@@ -81,7 +81,7 @@ steps:
       src: media/shared/computer-update/update-mac.svg
       alt: 'Nustatymų langas. 1 – kairėje apibrėžta eilutė su krumpliaračiu. 2 – dešinėje apibrėžta antroji eilutė su apskritos rodyklės ženklu.'
       marked: [General, Software Update]
-    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesniame „Mac“ spustelėkite obuolį, „System Preferences“, tada „Software Update“.
+    tip: Nešiojamąjį kompiuterį prijunkite prie kroviklio. Senesniame „Mac“ kompiuteryje spustelėkite obuolį, „System Preferences“, tada „Software Update“.
   - title: Patikrinkite naujinius
     kind: do
     only: [chromebook]
@@ -91,6 +91,6 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – viršuje dešinėje apibrėžtas baltas mygtukas mėlynu kraštu.'
       marked: ['Apie „ChromeOS“', 'Patikrinkite, ar nėra naujinių']
-    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
+    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Ant mygtuko dabar parašyta „Paleisti iš naujo“? Spustelėkite jį.
 ---
 Svetainėje iššoko langas „Rasta virusų!“ su telefono numeriu? Tai ne „Windows“ sauga, o apgavystė – ką daryti, rodo [141 pamoka](lesson:141-fake-virus-page). Kaip atnaujinti kompiuterį, rodo [144 pamoka](lesson:144-update-computer).

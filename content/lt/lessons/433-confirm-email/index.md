@@ -55,7 +55,7 @@ steps:
   - title: Paspauskite mygtuką
     kind: do
     away: true
-    text: Laiške paspauskite didelį mygtuką (1), dažnai su žodžiu „Patvirtinti“. Atsidarys svetainė su žinute, kad adresas patvirtintas (2).
+    text: Laiške paspauskite didelį mygtuką (1), dažnai su žodžiu „Patvirtinti“. Atsidarys svetainė su pranešimu, kad adresas patvirtintas (2).
     image:
       src: media/shared/confirmemail/button.svg
       alt: 'Du telefonai. 1 – atidaryto laiško viduryje apibrėžtas didelis spalvotas mygtukas. 2 – kitame telefone, svetainėje, apibrėžta žalia varnelė.'

@@ -5,7 +5,7 @@ check:
     answers:
       - text: Po 30.
         right: true
-        why: 90 padalijus iš 3, išeina 30. Savo dalį Ona jau sumokėjo.
+        why: 90 padaliję iš 3, gausite 30. Savo dalį Ona jau sumokėjo.
       - text: Po 45.
         why: Tada Ona atgautų visus 90 ir nieko nebūtų sumokėjusi už save.
       - text: Po 90.
@@ -17,9 +17,9 @@ check:
     answers:
       - text: Pasitikiu skaičiuotuvu ir parašau DI.
         right: true
-        why: DI kartais klysta užtikrintu tonu. Parašykite jam, ką rodo skaičiuotuvas.
+        why: DI kartais klysta, nors kalba užtikrintai. Parašykite jam, ką rodo skaičiuotuvas.
       - text: Pasitikiu DI – jis greitesnis.
-        why: Greitas dar nereiškia teisingas. Skaičiuotuvas nesuklys, jei teisingai surinkote.
+        why: Greitai – dar nereiškia teisingai. Skaičiuotuvas nesuklys, jei skaičius surinkote teisingai.
       - text: Imu vidurkį – 115.
         why: Toks skaičius nieko nereiškia. Teisingas tik vienas.
   - question: Ką rašyti DI, kai dalijate išlaidas?

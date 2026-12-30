@@ -60,7 +60,7 @@ steps:
       src: media/shared/history/history-menu-computer.svg
       alt: 'Naršyklės langas. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – meniu apibrėžta eilutė su šiukšlinės ženklu.'
       marked: [Ištrinti naršymo duomenis]
-    tip: Greičiau – laikydami nuspaustus Ctrl ir Shift („Mac“ – Command ir Shift), paspauskite Delete. Naudojatės kita naršykle? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio naršyklėje „Safari“ paspauskite **[History]**, tada **[Clear History…]**.
+    tip: Greičiau – laikydami nuspaustus Ctrl ir Shift („Mac“ – Cmd ir Shift), paspauskite Delete. Naudojatės kita naršykle? Jos meniu ieškokite žodžio „istorija“. „Mac“ kompiuterio naršyklėje „Safari“ paspauskite **[History]**, tada **[Clear History…]**.
   - title: Ištrinkite
     kind: do
     only: [windows, mac, chromebook]
@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [android]
     away: browser
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Ištrinti naršymo duomenis** (2).
+    text: Naršyklės „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Ištrinti naršymo duomenis** (2).
     image:
       src: media/shared/history/history-menu-android.svg
       alt: 'Du „Android“ telefonai su svetaine. 1 – viršuje dešinėje trys taškai, šalia padidinti ir apibrėžti. 2 – atsidariusiame meniu apibrėžta eilutė su šiukšlinės ženklu.'

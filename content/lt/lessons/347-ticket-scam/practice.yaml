@@ -5,7 +5,7 @@ check:
     answers:
       - text: Sumoku, jei atsiųs bilieto nuotrauką.
         why: Nuotrauka nieko neįrodo – tą patį bilietą galima parduoti daug kartų.
-      - text: Neperku ir ieškau bilieto oficialiai.
+      - text: Neperku ir bilieto ieškau oficialioje svetainėje.
         right: true
         why: Renginio ar platintojo svetainėje bilietas tikras.
       - text: Sumoku pusę dabar, pusę – kai gausiu bilietą.

@@ -27,9 +27,9 @@ platforms: [windows, mac, chromebook]
 short:
   - Naujiniai taiso klaidas ir užtaiso spragas, pro kurias lenda sukčiai.
   - Ieškokite jų tik kompiuterio nustatymuose. Svetainės langas „Atnaujinkite dabar“ – apgaulė.
-  - „Windows“ – spustelėkite „Parametrai“, „Windows Update“, tada „Tikrinti, ar yra naujinimų“.
-  - „Mac“ – spustelėkite obuolį, „System Settings“, „General“, tada „Software Update“.
-  - „Chromebook“ – spustelėkite laiką, **Nustatymai**, **Apie „ChromeOS“**, tada **Patikrinkite, ar nėra naujinių**.
+  - „Windows“ kompiuteryje spustelėkite „Parametrai“, „Windows Update“, tada „Tikrinti, ar yra naujinimų“.
+  - „Mac“ kompiuteryje spustelėkite obuolį, „System Settings“, „General“, tada „Software Update“.
+  - „Chromebook“ kompiuteryje spustelėkite laiką, **Nustatymai**, **Apie „ChromeOS“**, tada **Patikrinkite, ar nėra naujinių**.
 steps:
   - title: Kur ieškoti naujinių
     kind: read
@@ -71,11 +71,11 @@ steps:
       src: media/shared/computer-update/update-chromebook.svg
       alt: 'Nustatymų langas. 1 – kairėje apačioje apibrėžta eilutė su raidės i ženklu. 2 – viršuje dešinėje apibrėžtas baltas mygtukas mėlynu kraštu.'
       marked: ['Apie „ChromeOS“', 'Patikrinkite, ar nėra naujinių']
-    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Mygtukas virto „Paleisti iš naujo“? Spustelėkite jį.
+    tip: Parašyta, kad kompiuteris atnaujintas? Nieko daryti nereikia. Ant mygtuko dabar parašyta „Paleisti iš naujo“? Spustelėkite jį.
   - title: Įdiekite ir paleiskite iš naujo
     kind: read
     text: |
       Kompiuteris rado naujinį? Spustelėkite mygtuką, kuris jį atsisiunčia ir įdiegia. Pabaigoje kompiuteris paprašys paleisti jį iš naujo – sutikite.
     warning: Kol diegiama, kompiuterio neišjunkite ir neuždarykite dangčio.
 ---
-Parašyta, kad viskas atnaujinta? Tada nieko daryti nereikia. Kompiuteris dažnai pasiūlo atnaujinti pats – sutikite, kai turite laiko. Kaip paleisti kompiuterį iš naujo, rodo 125 pamoka.
+Parašyta, kad viskas atnaujinta? Tada nieko daryti nereikia. Kompiuteris dažnai pats pasiūlo atsinaujinti – sutikite, kai turite laiko. Kaip paleisti kompiuterį iš naujo, rodo 125 pamoka.

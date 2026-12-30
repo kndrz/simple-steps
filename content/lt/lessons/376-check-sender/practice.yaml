@@ -1,16 +1,16 @@
 # „Pasitikrinkite“ 376 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Laiško siuntėjas – „Paštas“, o adresas `pristatymas@siunta-pastas.example`. Tikras paštas rašo iš `post.example`. Kas tai?'
+  - question: 'Laiško siuntėjas – „Paštas“, o adresas `pristatymas@siunta-pastas.example`. Tikras paštas rašo iš `post.example`. Ką manote?'
     answers:
       - text: Netikras laiškas. Nieko jame nespaudžiu.
         right: true
-        why: Po „@“ – ne tikrojo pašto vardas. Praneškite apie laišką ir jį ištrinkite.
+        why: Po „@“ parašyta ne „post.example“. Praneškite apie laišką ir jį ištrinkite.
       - text: Tikras laiškas – vardas juk „Paštas“.
         why: Vardą įrašo pats siuntėjas. Sukčius gali įrašyti bet kokį.
       - text: Paspausiu nuorodą ir pažiūrėsiu, kas ten.
         why: Nereikia – adresas jau parodė, kad laiškas netikras.
-  - question: Telefone atidarėte laišką nuo „Banko“. Kaip pamatyti siuntėjo adresą?
+  - question: Telefone atidarėte laišką, kurio siuntėjas – „Bankas“. Ką darote, kad pamatytumėte jo adresą?
     image:
       src: media/shared/sender/card-phone.svg
       alt: 'Du telefonai. 1 – atidaryto laiško viršuje kairėje apibrėžta apvali siuntėjo nuotrauka. 2 – atsidariusioje kortelėje apibrėžta eilutė su voko ženklu ir „@“.'
@@ -20,9 +20,9 @@ check:
         why: Atsidarys kortelė su adresu.
       - text: Slenku iki laiško apačios.
         why: Ten adreso nėra – jis kortelėje, kuri atsidaro paspaudus nuotrauką.
-      - text: Telefone adreso pamatyti negalima.
+      - text: Nieko – telefone adreso pamatyti negalima.
         why: Galima – paspauskite siuntėjo nuotrauką ar raidę.
-  - question: Adresas atrodo visai tikras, bet laiškas skubina – „patvirtinkite duomenis per 24 valandas“. Ką darote?
+  - question: 'Adresas atrodo visai tikras, bet laiške skubinama: „Patvirtinkite duomenis per 24 valandas.“ Ką darote?'
     answers:
       - text: Atsidarau banko programėlę ir tikrinu ten.
         right: true

@@ -17,7 +17,7 @@ check:
     answers:
       - text: Naršyklė vėl atidaro paskutinius skirtukus.
         right: true
-        why: Todėl uždarykite patį skirtuką – jo kryžiuku.
+        why: Todėl uždarykite patį skirtuką – jo kryželiu.
       - text: Telefone tikrai yra virusas.
         why: Tai tik puslapis, kurį naršyklė prisimena.
       - text: Telefoną reikia nešti taisyti.

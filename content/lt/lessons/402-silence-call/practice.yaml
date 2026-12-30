@@ -24,6 +24,6 @@ check:
         right: true
         why: Skambutis tęsiasi kaip įprastai.
       - text: Pranešimą, kad atmetėte skambutį.
-        why: Skambinantysis nežino, kad nutildėte.
+        why: Skambinantysis nežino, kad skambutį nutildėte.
       - text: Tylą – skambutis iškart nutrūksta.
         why: Skambutis tęsiasi, kol atsiliepsite ar jis baigsis.

@@ -6,7 +6,7 @@ check:
     answers:
       - text: Uždarau pasiūlymą ir klausiu.
         right: true
-        why: Klausti galima nemokamai. Mokamo plano nereikia.
+        why: Klausti galima nemokamai. Mokamos versijos nereikia.
       - text: Sumoku, kitaip neatsakys.
         why: Atsakys ir nemokamai. Pasiūlymą tiesiog uždarykite.
       - text: Uždarau „Copilot“.

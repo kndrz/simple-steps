@@ -42,8 +42,8 @@ steps:
     example:
       call:
         - them: Laba diena, banko saugumo skyrius. Kažkas bando išimti pinigus iš jūsų sąskaitos. Kad jų neprarastumėte, perkelkite pinigus į saugią sąskaitą – numerį tuoj padiktuosiu.
-        - me: Ačiū. Padėsiu ragelį ir paskambinsiu bankui ant kortelės parašytu numeriu.
-  - title: Ką darote?
+        - me: Ačiū. Padėsiu ragelį ir paskambinsiu bankui kortelėje nurodytu numeriu.
+  - title: Ką daryti?
     kind: read
     text: |
       Po kelių minučių skambina „policija“: banke esą dirba vagys, todėl pinigus reikia perkelti skubiai.

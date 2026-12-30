@@ -29,8 +29,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Atidarykite laišką.
   - Po laišku paspauskite **Atsakyti** – atsakymas nueis tam, kas laišką atsiuntė.
-  - '**Persiųsti** – tą patį laišką gaus kitas žmogus: įrašykite jo adresą.'
-  - '**Atsakyti visiems** – tik kai atsakymą turi matyti visi, kam laiškas išsiųstas.'
+  - Norite tą patį laišką nusiųsti kitam žmogui? Paspauskite **Persiųsti** ir įrašykite jo adresą.
+  - '**Atsakyti visiems** spauskite tik tada, kai atsakymą turi matyti visi, kam laiškas išsiųstas.'
   - Parašykite tekstą ir paspauskite **Siųsti**.
 steps:
   - title: Kaip laišką nusiųsti kitam
@@ -119,4 +119,4 @@ steps:
       unmarked: {Siųsti: later}
     tip: Laiškas išsiųstas keliems žmonėms? „Atsakyti visiems“ spauskite tik tada, kai atsakymą turi matyti visi.
 ---
-Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Atsakymų tokiu adresu niekas neskaito – įmonei parašykite kitu būdu. Kitame el. pašte ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).
+Atsakant adreso ieškoti nereikia – jį įrašo pats paštas. Siuntėjo adrese yra žodis „noreply“? Tokiu adresu išsiųstų atsakymų niekas neskaito – įmonei parašykite kitu būdu. Naudojatės kitu el. paštu? Ieškokite rodyklės į kairę (atsakyti) ir rodyklės į dešinę (persiųsti).

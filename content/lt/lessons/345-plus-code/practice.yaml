@@ -6,7 +6,7 @@ check:
         why: 8 reikia ištrinti, o ne palikti.
       - text: +370 600 00000
         right: true
-        why: Vietoj 8 – +370.
+        why: Vietoj 8 rašoma +370.
       - text: 0 8 600 00000
         why: 8 pradžioje nebereikia, jį keičia +370.
   - question: Sūnus gyvena Anglijoje, jo numeris – 07700 900123. Kaip jį įrašyti?
@@ -17,7 +17,7 @@ check:
         why: +370 – Lietuvos kodas, o Anglijos – +44.
       - text: +44 7700 900123
         right: true
-        why: Šalies kodas, o pradinio 0 nebėra.
+        why: Šalies kodas yra, o pradinio 0 nebėra.
   - question: Atostogaujate užsienyje ir skambinate mamai į Lietuvą. Kaip turi prasidėti jos numeris?
     answers:
       - text: '+370'

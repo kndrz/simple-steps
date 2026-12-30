@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 315 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Gavote 40 puslapių instrukciją PDF faile vokiečių kalba. Kaip greičiausiai ją perskaityti lietuviškai?
+  - question: Gavote 40 puslapių instrukciją PDF faile vokiečių kalba. Norite greitai perskaityti ją lietuviškai. Ką darote?
     answers:
       - text: Kopijuoju po pastraipą į vertėją.
         why: Galima, bet ilgai. Išverskite visą failą skiltyje „Dokumentai“.
@@ -9,7 +9,7 @@ check:
         right: true
         why: Vertėjas išvers visus puslapius iš karto.
       - text: Perrašau tekstą į vertėją.
-        why: Per ilgai. Įkelkite visą failą.
+        why: Per ilgai užtruksite. Įkelkite visą failą.
   - question: Telefone vertėjo skilties „Dokumentai“ nerandate. Kodėl?
     answers:
       - text: Reikia mokamos paskyros.
@@ -23,7 +23,7 @@ check:
     answers:
       - text: Pasirašau – vertimas visada tikslus.
         why: Vertime gali būti klaidų. Parodykite sutartį žmogui, kuris moka tą kalbą.
-      - text: Parodau žmogui, kuris moka tą kalbą.
+      - text: Parodau ją žmogui, kuris moka tą kalbą.
         right: true
         why: Jis pastebės, jei vertimas ką nors iškraipė.
       - text: Ištrinu originalą – turiu vertimą.

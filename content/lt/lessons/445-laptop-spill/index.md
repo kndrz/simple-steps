@@ -19,7 +19,7 @@ order: 714
 group: device
 reviewed: 2026-12-28
 title: Užliejote nešiojamąjį kompiuterį? Iškart atjunkite kroviklį ir išjunkite kompiuterį
-summary: Kava ar vanduo ant klaviatūros? Svarbiausia pirmoji minutė – atjunkite kroviklį, išjunkite kompiuterį ir nušluostykite. Neįjunkite, kol visiškai neišdžius.
+summary: Ant klaviatūros išsiliejo kava ar vanduo? Svarbiausia pirmoji minutė – atjunkite kroviklį, išjunkite kompiuterį ir nušluostykite. Neįjunkite, kol visiškai neišdžius.
 minutes: 2
 recipe: how-to
 level: everyday

@@ -8,11 +8,11 @@ check:
     answers:
       - text: Kodo nesiunčiu ir paskambinu kolegai.
         right: true
-        why: Kolegos paskyra tikriausiai jau perimta. Su jūsų kodu sukčius perimtų ir jūsų.
+        why: Kolegos paskyra tikriausiai jau perimta. Gavęs jūsų kodą, sukčius perimtų ir jūsų paskyrą.
       - text: Persiunčiu – juk kolega pažįstamas.
         why: Rašo ne kolega, o sukčius iš jo paskyros.
       - text: Persiunčiu, bet paprašau taip daugiau nedaryti.
-        why: Su kodu sukčius perims jūsų „WhatsApp“, ir prašymas nieko nepakeis.
+        why: Gavęs kodą, sukčius perims jūsų „WhatsApp“, ir prašymas nieko nepakeis.
   - question: „WhatsApp“ paprašė įrašyti PIN, nors telefono nekeitėte. Ką darote?
     answers:
       - text: Įrašau savo PIN – taip programėlė padeda jo nepamiršti.

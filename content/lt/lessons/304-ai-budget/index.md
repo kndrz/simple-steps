@@ -115,6 +115,6 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Banko išrašo neįklijuokite – jame yra sąskaitos numeris ir visi jūsų pirkiniai. Užtenka apytikslių sumų.
 ---
-DI skaičiuoja greitai, bet kartais suklysta. Sumas perskaičiuokite telefono skaičiuotuvu – kaip, rodo pamoka [„Skaičiuotuvas telefone – procentai ir padalinta sąskaita“](lesson:159-calculator).
+DI skaičiuoja greitai, bet kartais suklysta. Sumas perskaičiuokite telefono skaičiuotuvu. Kaip tai padaryti, rodo pamoka [„Skaičiuotuvas telefone – procentai ir padalinta sąskaita“](lesson:159-calculator).
 
 DI nežino, kas jums svarbu, todėl jo pasiūlymai – tik pradžia. Ką keisti, spręskite patys. Planą išsisaugokite ir mėnesio pabaigoje palyginkite su tuo, kiek iš tikrųjų išleidote.

@@ -16,7 +16,7 @@ unverified: "Testo mygtuko ir sakinio po rezultatu lietuviškų žodžių niekas
 order: 637
 group: internet
 reviewed: 2026-12-28
-title: Lėtas internetas? Patikrinkite greitį, prieš skambindami tiekėjui
+title: Lėtas internetas? Patikrinkite greitį prieš skambindami tiekėjui
 summary: Vaizdo skambutis stringa, filmas stoja? Per pusę minutės sužinosite tikrą interneto greitį ir galėsite jį palyginti su sutartimi.
 minutes: 3
 recipe: how-to
@@ -25,14 +25,14 @@ teaches: [speed-test]
 skills: {speed-test: Patikrinti interneto greitį}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - „Google“ paieškoje ieškokite „speed test“.
+  - „Google“ paieškoje parašykite „speed test“.
   - Paspauskite mėlyną mygtuką ir palaukite apie 30 sekundžių.
   - Svarbiausias skaičius – atsisiuntimo greitis (Mbps). Palyginkite jį su sutartimi.
   - Lėta tik toli nuo modemo? Kaltas ne tiekėjas, o atstumas iki modemo.
 steps:
   - title: Kas kaltas?
     kind: read
-    text: Vaizdo skambutis stringa, filmas vis sustoja. Kaltas internetas, telefonas ar modemas?
+    text: Vaizdo skambutis stringa, filmas vis sustoja. Kaip sužinoti, kas kaltas – internetas, telefonas ar modemas?
     compare:
       - text: Iškart skambinti tiekėjui
         why: Tiekėjas paklaus, koks greitis, o jūs to nežinosite.

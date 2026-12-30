@@ -111,7 +111,7 @@ steps:
       src: media/shared/install-program/get-chromebook.svg
       alt: 'Programos puslapis parduotuvėje. 1 – po pavadinimu apibrėžtas žalias kūrėjo vardas. 2 – apibrėžtas platus žalias mygtukas.'
       marked: [Įdiegti]
-    tip: Parduotuvė prašo prisijungti? Tinka ta pati „Google“ paskyra, kurią naudojate prisijungdami prie kompiuterio. Nieko diegti nereikia? Užteks pažiūrėti kūrėją.
+    tip: Parduotuvė prašo prisijungti? Tinka ta pati „Google“ paskyra, kurią naudojate prisijungdami prie kompiuterio. Nieko diegti nereikia? Užteks pažiūrėti, kas kūrėjas.
 ---
 Programos parduotuvėje nėra? Atsisiųskite ją tik iš gamintojo svetainės: adresą įrašykite patys arba paieškoje praleiskite eilutes su žyme **Remiama**. Atsisiųstą failą rasite, kaip rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
 

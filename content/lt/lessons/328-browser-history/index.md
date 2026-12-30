@@ -34,7 +34,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Android“ telefone „Chrome“ naršyklėje paspauskite tris taškus, tada **Istorija**, ir viršuje – didinamąjį stiklą.
   - „iPhone“ telefone „Safari“ naršyklėje paspauskite knygos ženklą, tada laikrodį. Paieškos laukelis – sąrašo viršuje.
-  - Kompiuteryje, laikydami nuspaustą Ctrl, paspauskite H („Mac“ – laikydami Cmd, paspauskite Y).
+  - Kompiuteryje, laikydami nuspaustą Ctrl, paspauskite H („Mac“ – laikydami nuspaustą Cmd, paspauskite Y).
   - Įrašykite žodį iš to puslapio ir paspauskite rastą puslapį.
 steps:
   - title: Vakar matėte, šiandien nerandate
@@ -42,13 +42,13 @@ steps:
     text: Vakar radote gerą receptą, bet puslapį uždarėte. Kaip jį vėl rasti?
     compare:
       - text: Ieškoti iš naujo internete
-        why: Ilgai, ir tas pats puslapis gali nebeiškilti.
+        why: Užtruksite, ir tas pats puslapis gali nebeiškilti.
         good: false
       - text: Ieškoti naršyklės istorijoje
         why: Tinka. Naršyklė prisimena kiekvieną atidarytą puslapį.
         good: true
       - text: Numoti ranka
-        why: Gaila – puslapis dar laukia istorijoje.
+        why: Gaila – puslapis tebėra istorijoje.
         good: false
   - title: Atidarykite istoriją
     kind: do
@@ -60,7 +60,7 @@ steps:
       alt: 'Du telefonai, šalia kiekvieno padidinta jo dalis. 1 – padidintoje viršutinėje juostoje dešinėje apibrėžti trys taškai. 2 – padidintame meniu apibrėžta eilutė su laikrodžio ženklu.'
       marked: [Istorija]
     tip: Adreso eilutė telefono apačioje? Perbraukite ją aukštyn ir paspauskite **Istorija**.
-  - title: Ieškokite žodžiu
+  - title: Ieškokite pagal žodį
     kind: do
     only: [android]
     away: browser
@@ -77,7 +77,7 @@ steps:
       src: media/shared/findhistory/open-iphone.svg
       alt: 'Du telefonai. 1 – kairėje, po puslapiu, tarp penkių ženklų apibrėžta atversta knyga. 2 – dešinėje, iškilusio lango viršuje, iš trijų ženklų apibrėžtas laikrodis.'
     tip: Apačioje tik adreso eilutė? Paspauskite tris taškus, tada eilutę su knygos ženklu.
-  - title: Ieškokite žodžiu
+  - title: Ieškokite pagal žodį
     kind: do
     only: [iphone]
     away: browser
@@ -103,7 +103,7 @@ steps:
       src: media/shared/findhistory/keys-mac.svg
       alt: '„Mac“ klaviatūra. 1 – apibrėžti du klavišai: Cmd apačioje su keturlapiu ženklu ir klavišas su raide Y.'
     tip: Neatsidarė? Ekrano viršuje, meniu juostoje, spustelėkite **Istorija** ir pasirinkite visą istoriją.
-  - title: Ieškokite žodžiu
+  - title: Ieškokite pagal žodį
     kind: do
     only: [windows, mac, chromebook]
     away: browser
@@ -114,4 +114,4 @@ steps:
 ---
 Neprisimenate jokio žodžio? Istorija surūšiuota pagal dienas: slinkite iki dienos, kai matėte puslapį, ir peržiūrėkite pavadinimus. Puslapių, atidarytų inkognito lange, istorijoje nebus.
 
-Kompiuteriu ar telefonu naudojatės ne vieni? Istoriją mato visi, kas atidaro tą pačią naršyklę. Kaip ją ištrinti, parodo [130 pamoka](lesson:130-delete-history).
+Kompiuteriu ar telefonu naudojatės ne vieni? Istoriją mato visi, kurie atidaro tą pačią naršyklę. Kaip ją ištrinti, parodo [130 pamoka](lesson:130-delete-history).

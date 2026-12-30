@@ -39,7 +39,7 @@ steps:
       got:
         from: Ana
         text: 'Labas! Mano dukra dalyvauja šokių konkurse 🙏 **Gal gali už ją balsuoti?** Užtruks minutę: **balsuok-uz-ema.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Atsidaro balsavimo puslapis. Kad balsas būtų įskaitytas, prašoma įrašyti kodą „WhatsApp“ programėlėje.
@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/safety/call-relative.svg
       alt: 'Du telefonai. 1 – kontaktų sąraše apibrėžta eilutė su širdele. 2 – kitame ekrane apibrėžtas žalias mygtukas su rageliu.'
-    tip: Neatsakykite į tą žinutę – atsakys sukčiai. Draugė nieko nerašė? Pasakykite jai, kad jos „WhatsApp“ perimtas.
+    tip: Neatsakykite į tą žinutę – atsakys sukčiai. Draugė nieko nerašė? Pasakykite jai, kad jos „WhatsApp“ paskyra perimta.
   - title: Patikrinkite susietus įrenginius
     kind: do
     only: [android]

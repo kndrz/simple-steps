@@ -33,7 +33,7 @@ teaches: [warm-screen]
 skills: {warm-screen: Įjungti šiltesnes ekrano spalvas vakare}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Telefone ar kompiuteryje yra nakties režimas – vakare ekranas tampa gelsvesnis.
+  - Telefone ar kompiuteryje yra nakties šviesos režimas – vakare ekranas tampa gelsvesnis.
   - Įjunkite jį ir nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
   - Paskui jis įsijungs ir išsijungs pats.
   - Spalvos tik pašiltėja – viskas veikia kaip anksčiau.
@@ -43,7 +43,7 @@ steps:
     text: |
       Vakare skaitote telefone, o ekranas akina.
     compare:
-      - text: Ryškumą sumažinti iki galo
+      - text: Šviesumą sumažinti iki galo
         why: Raidės taps sunkiai įskaitomos.
         good: false
       - text: Kas vakarą perjunginėti ranka
@@ -71,7 +71,7 @@ steps:
       alt: 'Du telefonai. 1 – sąraše apibrėžta eilutė su mėnuliu. 2 – kitame ekrane apibrėžtas jungiklis ir laikas nuo 22:00 iki 7:00.'
       marked: [Night Shift, Suplanuota]
       unmarked: {Nustatymai: earlier, Ekranas ir šviesumas: earlier}
-    tip: Norite patys pasirinkti laiką, o ne nuo saulėlydžio iki saulėtekio? Pasirinkite pritaikytą grafiką.
+    tip: Norite patys pasirinkti laiką, o ne nuo saulėlydžio iki saulėtekio? Pasirinkite pritaikytą tvarkaraštį.
   - title: Įjunkite nakties šviesą
     kind: do
     only: [windows]

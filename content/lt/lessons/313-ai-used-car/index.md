@@ -38,7 +38,7 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: Perku naudotą automobilį iš skelbimo – 2014 m., 210 000 km, dyzelinis, 4500 €. Ko paklausti pardavėjo telefonu?
+        - me: Perku naudotą automobilį iš skelbimo – 2014 metų, 210 000 km, dyzelinis, 4500 €. Ko paklausti pardavėjo telefonu?
         - ai: |
             - Ar yra serviso knygelė ar remonto sąskaitos?
             - Kada buvo keisti paskirstymo diržas ir alyva?
@@ -51,7 +51,7 @@ steps:
     text: |
       „ChatGPT“ pasiūlys klausimus pagal pavyzdinį skelbimą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
+    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 metų, 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -64,7 +64,7 @@ steps:
     text: |
       „ChatGPT“ pasiūlys klausimus pagal pavyzdinį skelbimą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 m., 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu, prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
+    prompt: 'Perku naudotą automobilį iš skelbimo: 2014 metų, 210 000 km, dyzelinis, kaina 4500 €. Kokius klausimus užduoti pardavėjui telefonu prieš važiuojant apžiūrėti? Ir ką patikrinti apžiūrint? Rašyk trumpai, dviem sąrašais.'
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -114,4 +114,4 @@ steps:
 ---
 DI automobilio nemato ir nežino, ar pardavėjas sako tiesą. Prieš pirkdami nuvežkite automobilį į servisą – meistras pastebės tai, ko nepastebėsite jūs.
 
-Kol automobilio nematėte, pinigų nesiųskite. Kaip atpažinti sukčius, rodo pamoka [„Sukčiai: kaip juos atpažinti“](lesson:04-scams). Renkatės iš kelių automobilių? Padės pamoka [„Palyginkite du pasiūlymus su DI“](lesson:225-compare-offers-ai).
+Kol automobilio nematėte, pinigų nesiųskite. Kaip atpažinti sukčius, rodo pamoka [„Sukčiai: kaip juos atpažinti“](lesson:04-scams). Renkatės iš kelių automobilių? Kaip juos palyginti, rodo pamoka [„Palyginkite du pasiūlymus su DI“](lesson:225-compare-offers-ai).

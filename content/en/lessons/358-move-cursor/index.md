@@ -12,7 +12,7 @@
 id: 358-move-cursor
 status: published
 unverified: "the iPhone gesture is not in Apple's Lithuanian guide, so the English one is the source; on a Samsung keyboard the gesture may be off"
-translatedFrom: {lang: lt, source: "cf24d71bdb38", practice: "4824374d465e"}
+translatedFrom: {lang: lt, source: "6d93b2b5e469", practice: "3aa6d3875243"}
 order: 627
 group: device
 reviewed: 2026-12-28

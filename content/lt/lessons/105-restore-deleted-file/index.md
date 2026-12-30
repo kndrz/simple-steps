@@ -124,4 +124,4 @@ steps:
       alt: 'Failų langas. 1 – sąraše apibrėžtas grąžintas failas. Šalia – žalia varnelė.'
     tip: Grąžinate kitą failą? Jis grįš į tą aplanką, iš kurio jį ištrynėte.
 ---
-Šiukšlinę ištuštinote? Tada failo grąžinti nebepavyks. Neatidėliokite. „Chromebook“ kompiuteris pats ištuština šiukšliadėžę po 30 dienų. „Windows“ ir „Mac“ irgi gali taip daryti, jei tai įjungta. Iš USB atmintinės ištrinti failai į šiukšlinę nepatenka – juos trinkite atsargiai.
+Šiukšlinę ištuštinote? Tada failo grąžinti nebepavyks. Neatidėliokite: „Chromebook“ kompiuteris pats ištuština šiukšliadėžę po 30 dienų. „Windows“ ir „Mac“ irgi gali taip daryti, jei tai įjungta. Iš USB atmintinės ištrinti failai į šiukšlinę nepatenka – juos trinkite atsargiai.

@@ -19,7 +19,7 @@ check:
         right: true
         why: Iš jų DI parašys tekstą, kuris tinka tik tam žmogui.
       - text: Tik progos pavadinimo.
-        why: Iš vieno žodžio išeis tostas, tinkantis bet kam.
+        why: Iš vieno žodžio DI parašys tostą, tinkantį bet kam.
       - text: Daug gražių žodžių apie jį.
         why: Gražūs žodžiai tinka bet kam. Koks tas žmogus, parodo faktai ir prisiminimas.
   - question: DI į tostą įrašė istoriją, kurios nebuvo. Ką darote?

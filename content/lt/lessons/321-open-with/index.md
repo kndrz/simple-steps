@@ -29,7 +29,7 @@ short:
   - Failas atsidaro ne ta programa? Tai galima pakeisti vieną kartą visam laikui.
   - „Windows“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite failą ir pasirinkite **Atidaryti naudojant**, tada **Pasirinkti kitą programą**.
   - Pasirinkite programą ir spustelėkite **Visada**.
-  - „Mac“ kompiuteryje laikydami nuspaustą Control spustelėkite failą ir pasirinkite failo informaciją (**Get Info**).
+  - „Mac“ kompiuteryje, laikydami nuspaustą Control, spustelėkite failą ir pasirinkite failo informaciją (**Get Info**).
   - Skiltyje „Atidaryti su“ (**Open with**) pasirinkite programą ir spustelėkite Pakeisti visiems (**Change All**).
 steps:
   - title: Kodėl failas atsidaro ne ten
@@ -79,6 +79,6 @@ steps:
       alt: 'Failo informacijos langas. 1 – apibrėžta rodyklė prie skilties. 2 – apibrėžtas sąrašas su programos piktograma. 3 – apačioje apibrėžtas mygtukas.'
       marked: [Open with, Change All]
 ---
-Norite atidaryti kita programa tik šį kartą? „Windows“ programų lange spustelėkite ne **Visada**, o šalia esantį mygtuką. „Mac“ kompiuteryje laikydami nuspaustą Control spustelėkite failą ir pasirinkite Atidaryti su (**Open With**).
+Norite failą atidaryti kita programa tik šį kartą? „Windows“ kompiuteryje, programų sąrašo lange, spustelėkite ne **Visada**, o šalia esantį mygtuką. „Mac“ kompiuteryje, laikydami nuspaustą Control, spustelėkite failą ir pasirinkite Atidaryti su (**Open With**).
 
-Reikiamos programos sąraše nėra? Ją reikia įsidiegti. Kaip tai padaryti saugiai, rodo pamoka [„Saugiai įsidiekite programą į kompiuterį“](lesson:237-install-program). Neradote paties failo? Padės pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).
+Reikiamos programos sąraše nėra? Ją reikia įsidiegti. Kaip tai padaryti saugiai, rodo pamoka [„Saugiai įsidiekite programą į kompiuterį“](lesson:237-install-program). Neradote paties failo? Kaip jį rasti, rodo pamoka [„Raskite atsisiųstą failą“](lesson:53-find-download).

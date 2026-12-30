@@ -13,7 +13,7 @@ order: 340
 group: talk
 reviewed: 2026-12-26
 unverified: "Nobody has checked on a real phone whether Samsung and other Android phones show a menu before the dialler"
-translatedFrom: {lang: lt, source: "bd0c0a32cc6d", practice: "f340a8feb537"}
+translatedFrom: {lang: lt, source: "58214b90c0ed", practice: "ba762639bee8"}
 title: Call a number from a message
 summary: No need to copy a number from a message or a website. Press it, the phone types it in for you, and you only have to call.
 minutes: 2
@@ -41,6 +41,7 @@ steps:
     only: [android]
     away: true
     text: In a message or on a website, press the underlined number (1). The dialler opens with the number already in it. Check it and press the green handset (2).
+    warning: Don't press a number from a suspicious message. Find the organisation's real number yourself.
     image:
       src: media/shared/callnumber/call-android.svg
       alt: 'Two Android phones. 1: the blue underlined number in a message, outlined. 2: on the dialler, under the number, the green handset key, outlined.'
@@ -50,6 +51,7 @@ steps:
     only: [iphone]
     away: true
     text: In a message or on a website, press the underlined number (1). A bar with the number and a handset sign appears at the bottom. Press it (2).
+    warning: Don't press a number from a suspicious message. Find the organisation's real number yourself.
     image:
       src: media/shared/callnumber/call-iphone.svg
       alt: 'Two iPhones. 1: the blue underlined number in a message, outlined. 2: in the bar at the bottom, the line with a handset sign and the number, outlined.'

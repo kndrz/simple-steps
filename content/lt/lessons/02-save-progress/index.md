@@ -18,7 +18,7 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
-  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsidarykite [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**: kortelę atsispausdinkite arba nusiųskite sau jos nuorodą. Kitame telefone nuskenuokite kortelės kodą, kompiuteryje atidarykite nuorodą – pažanga bus perkelta.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas puslapyje [**Mano pažanga**](tab:progress) paspauskite **Spausdinti pažangos kortelę**: kortelę atsispausdinkite arba nusiųskite sau jos nuorodą. Kitame telefone nuskenuokite kortelės kodą, kompiuteryje atidarykite nuorodą – pažanga bus perkelta.{{/if}}"
   - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Mūsų serveryje pažanga nesaugoma: ji – tik šiame įrenginyje ir jūsų kortelėje.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
@@ -65,9 +65,9 @@ steps:
       Paspauskite **Atsiųsti man kodą**.
     image:
       src: media/lt/02-save-progress/4.webp
-      alt: Puslapis „Išsaugoti mano pažangą“. Laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
+      alt: Puslapis „Išsaugoti mano pažangą“. Skaičiumi 1 pažymėtame laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
       marked: [Jūsų el. pašto adresas, Atsiųsti man kodą]
-    tip: Dar neturite el. pašto adreso? Jį sukurti padės pamoka „Susikurkite el. pašto dėžutę“; tada grįžkite čia.
+    tip: Dar neturite el. pašto adreso? Kaip jį susikurti, rodo pamoka „Susikurkite el. pašto dėžutę“. Susikūrę grįžkite čia.
   - title: Raskite laišką su kodu
     kind: do
     sensitive: true
@@ -102,7 +102,7 @@ steps:
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
       src: media/lt/02-save-progress/6.webp
-      alt: Puslapis „Įrašykite kodą iš laiško“. Laukelyje įrašyti 6 skaitmenys. Rodyklė rodo į mygtuką „Tikrinti kodą“.
+      alt: Puslapis „Įrašykite kodą iš laiško“. Skaičiumi 1 pažymėtame laukelyje įrašyti 6 skaitmenys. Rodyklė rodo į mygtuką „Tikrinti kodą“.
       marked: [Kodas iš laiško (6 skaitmenys), Tikrinti kodą]
     tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje

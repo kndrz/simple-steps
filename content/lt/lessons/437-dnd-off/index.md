@@ -30,8 +30,8 @@ skills: {dnd-off: Išjungti netrukdymo režimą}
 platforms: [android, iphone]
 short:
   - Mėnulis ekrano viršuje reiškia, kad įjungtas netrukdymo režimas. Tada telefonas neskamba ir nepypsi.
-  - „Android“ – perbraukite žemyn nuo ekrano viršaus ir paspauskite mėlyną plytelę su mėnuliu.
-  - „iPhone“ – perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite baltą mygtuką su mėnuliu.
+  - „Android“ telefone perbraukite žemyn nuo ekrano viršaus ir paspauskite mėlyną plytelę su mėnuliu.
+  - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo kampo ir paspauskite baltą mygtuką su mėnuliu.
 steps:
   - title: Kaip tai atrodo
     kind: read

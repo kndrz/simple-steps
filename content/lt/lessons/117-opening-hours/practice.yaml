@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 117 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. Verčiant: verskite
 # žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Vietos kortelėje po pavadinimu – raudonas žodis. Ką jis reiškia?
+  - question: Vietos kortelėje po pavadinimu parašytas raudonas žodis. Ką jis reiškia?
     image:
       src: media/shared/hours/hours-closed.svg
       alt: 'Telefonas su vietos kortele. Po pavadinimu – raudonas žodis, o šalia – laikas.'

@@ -28,7 +28,7 @@ skills: {ai-helper-ad: Parašyti darbo skelbimą padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Parašyk trumpą darbo skelbimą, nieko nepridėk.“ Po prašymu – darbas, laikas, vieta, reikalingi įgūdžiai ir užmokestis.'
+  - 'Parašykite: „Parašyk trumpą darbo skelbimą, nieko nepridėk.“ Po prašymu nurodykite darbą, laiką, vietą, reikalingus įgūdžius ir užmokestį.'
   - Nurodykite, kokių įgūdžių reikia, o ne amžių ar lytį – jų skelbime nurodyti negalima.
   - Telefono numerį įrašykite patys, kai skelbimą nukopijuosite.
 open: https://chatgpt.com
@@ -37,7 +37,7 @@ steps:
     kind: read
     text: Vasarai ieškote pagalbininko plytelių klojimo darbams. Kuris skelbimas atves tinkamą žmogų?
     compare:
-      - text: '„Ieškau pagalbininko plytelių klojimo darbams Kaune, birželio–rugpjūčio mėn., I–V 8–17 val. Reikia mokėti dirbti elektriniais įrankiais. 12 eurų už valandą.“'
+      - text: '„Ieškau pagalbininko plytelėms kloti Kaune, birželį–rugpjūtį, I–V nuo 8 iki 17 valandos. Reikia mokėti dirbti elektriniais įrankiais. 12 eurų už valandą.“'
         why: Tinka. Aišku, koks darbas, kada, kur, kokių įgūdžių reikia ir kiek mokama.
         good: true
       - text: '„Reikia darbininko. Skambinti.“'
@@ -54,7 +54,7 @@ steps:
       „ChatGPT“ parašys skelbimą pagal mūsų sugalvotą darbą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas: pagalbininkas plytelių klojimo darbams. Kada: birželis–rugpjūtis, I–V 8–17 val. Kur: Kaunas. Reikia: mokėti dirbti elektriniais įrankiais. Užmokestis: 12 eurų už valandą.
+      Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas: pagalbininkas plytelių klojimo darbams. Kada: birželis–rugpjūtis, I–V nuo 8 iki 17 valandos. Kur: Kaunas. Reikia: mokėti dirbti elektriniais įrankiais. Užmokestis: 12 eurų už valandą.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -68,7 +68,7 @@ steps:
       „ChatGPT“ parašys skelbimą pagal mūsų sugalvotą darbą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
-      Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas: pagalbininkas plytelių klojimo darbams. Kada: birželis–rugpjūtis, I–V 8–17 val. Kur: Kaunas. Reikia: mokėti dirbti elektriniais įrankiais. Užmokestis: 12 eurų už valandą.
+      Parašyk trumpą darbo skelbimą. Nieko nepridėk ir neminėk amžiaus ar lyties. Darbas: pagalbininkas plytelių klojimo darbams. Kada: birželis–rugpjūtis, I–V nuo 8 iki 17 valandos. Kur: Kaunas. Reikia: mokėti dirbti elektriniais įrankiais. Užmokestis: 12 eurų už valandą.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'

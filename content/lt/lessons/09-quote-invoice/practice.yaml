@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: pasiūlymą mokinys iškart rašo su tikru DI (2–3 žingsniai).
 check:
-  - question: 'Užrašuose: 960 €, 4 dienos. DI tekste: „690 €, 4 dienos, valymas nemokamai.“ Kiek klaidų?'
+  - question: 'Užrašuose parašyta: 960 €, 4 dienos. DI parašė: „690 €, 4 dienos, valymas nemokamai.“ Kiek čia klaidų?'
     answers:
       - text: Dvi – kaina ir valymas.
         right: true
@@ -11,7 +11,7 @@ check:
         why: Yra dvi. Kaina kita, o valymo jūs nežadėjote.
       - text: Nė vienos – viskas sutampa.
         why: 690 – ne 960. Ir valymo užrašuose nebuvo.
-  - question: 'Užrašuose: „Plyteles perka klientas.“ DI tekste: „Kaina su plytelėmis – 960 €.“ Ką darote?'
+  - question: 'Užrašuose parašyta: „Plyteles perka klientas.“ DI parašė: „Kaina su plytelėmis – 960 €.“ Ką darote?'
     answers:
       - text: 'Pataisau: plyteles perka klientas.'
         right: true
@@ -20,11 +20,11 @@ check:
         why: Suma ta pati, bet klientas lauks ir plytelių. Pataisykite pagal užrašus.
       - text: Viską rašau iš naujo.
         why: Nereikia. Užtenka pataisyti vieną sakinį.
-  - question: Po kurio prašymo pasiūlymas bus tikslesnis?
+  - question: Po kurio prašymo pasiūlymas bus tiksliausias?
     answers:
       - text: Parašyk mano klientui kainos pasiūlymą dėl vonios remonto.
         why: DI nežino jūsų kainos ir terminų, todėl juos sugalvos.
-      - text: 'Iš užrašų: plytelės, 12 kv. m, 960 €, 4 dienos. Nieko nepridėk.'
+      - text: 'Parašyk pasiūlymą iš mano užrašų: plytelės, 12 kv. m, 960 €, 4 dienos. Nieko nepridėk.'
         right: true
         why: Kaina ir terminas – jūsų. DI tik gražiai juos surašo.
       - text: Parašyk gražų, ilgą ir labai išsamų pasiūlymą.

@@ -16,7 +16,7 @@
 id: 139-data-roaming
 status: published
 countryChecked: [short 1, short 2, short 5, step 1 tip]
-translatedFrom: {lang: lt, source: "e89ef32aa853", practice: "ba15f385f98c"}
+translatedFrom: {lang: lt, source: "cd2604300f30", practice: "dc0eab252b3e"}
 order: 379
 group: device
 reviewed: 2026-12-26

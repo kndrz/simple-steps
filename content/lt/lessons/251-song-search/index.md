@@ -38,7 +38,7 @@ steps:
         why: Tinka. Pavadinimą pamatysite po kelių sekundžių.
         good: true
       - text: Aplink garsiai kalba daug žmonių
-        why: Gali neatpažinti. Priartinkite telefoną prie garsiakalbio.
+        why: Telefonas gali dainos neatpažinti. Priartinkite jį prie garsiakalbio.
         good: false
       - text: Telefonas kišenėje
         why: Kišenėje telefonas blogai girdi. Išimkite jį ir laikykite arčiau garso.
@@ -57,7 +57,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite „App Store“ ir paieškoje parašykite „Shazam“. Patikrinkite, ar kūrėjas – „Apple“ (1), ir paspauskite **Gauti** (2).
+    text: Atidarykite „App Store“ ir paieškos laukelyje įrašykite „Shazam“. Patikrinkite, ar kūrėjas – „Apple“ (1), ir paspauskite **Gauti** (2).
     image:
       src: media/shared/song/song-store-iphone.svg
       alt: 'Programėlės puslapis parduotuvėje. Dešinėje padidinta: 2 – mėlynas mygtukas po pavadinimu, 1 – žemiau, eilutėje, apibrėžtas kūrėjas su žmogaus ženklu.'
@@ -84,4 +84,4 @@ steps:
 ---
 Paspaudę pavadinimą, dainą rasite internete ir galėsite jos pasiklausyti dar kartą.
 
-„Shazam“ įsidiegti reikia tik kartą. Kitą kartą užteks jį atidaryti ir paspausti mygtuką.
+„Shazam“ įsidiegti reikia tik kartą. Vėliau užteks atidaryti programėlę ir paspausti mygtuką.

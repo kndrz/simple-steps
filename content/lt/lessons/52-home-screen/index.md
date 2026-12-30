@@ -64,12 +64,12 @@ steps:
     kind: do
     only: [iphone]
     away: none
-    text: „Safari“ apačioje paspauskite mažą ženklą adreso kairėje (1), tada **Bendrinti** (2).
+    text: Naršyklės „Safari“ apačioje paspauskite mažą ženklą adreso kairėje (1), tada **Bendrinti** (2).
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas; virš jo jis padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
-    tip: Meniu nėra „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas („iPad“ – viršuje dešinėje).
+    tip: Meniu nėra eilutės „Bendrinti“? Paspauskite tris taškus adreso dešinėje, tada „Bendrinti“. Matote kvadratą su rodykle aukštyn? Tai bendrinimo mygtukas („iPad“ – viršuje dešinėje).
   - title: Pridėkite piktogramą
     kind: do
     only: [android]
@@ -98,7 +98,7 @@ steps:
 
       Paspauskite ją: atsidarys ši svetainė. Atsidarė? Pavyko.
 
-      Norėdami grįžti į šią pamoką, viršuje paspauskite „Pamokos“ ir slinkite iki „Svetainė pradžios ekrane“.
+      Norėdami grįžti į šią pamoką, viršuje paspauskite „Pamokos“ ir slinkite iki pamokos „Svetainė pradžios ekrane“.
     image:
       src: media/shared/homescreen/home-icon-phone.svg
       alt: 'Telefono pradžios ekranas su programėlių piktogramomis. 1 – apačioje apibrėžta nauja piktograma. Dešinėje ji padidinta.'
@@ -107,22 +107,22 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: paspauskite tris taškus (1), tada **Pridėti prie pagrindinio ekrano** (2).'
+    text: 'Atidarykite dažnai lankomą svetainę, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: paspauskite tris taškus (1), tada **Pridėti prie pagrindinio ekrano** (2).'
     image:
       src: media/shared/homescreen/menu-android.svg
       alt: '„Android“ telefonas su svetaine ir atsidariusiu meniu. Dešinėje padidinta: 1 – viršuje dešinėje apibrėžti trys taškai, 2 – meniu apibrėžta eilutė su telefonu ir pliusu.'
       marked: [Pridėti prie pagrindinio ekrano]
-    warning: Banko svetainės piktogramos nekurkite iš žinutėje gautos nuorodos. Bankui naudokite jo programėlę.
+    warning: Banko svetainės piktogramos nekurkite iš žinute gautos nuorodos. Prie banko prisijunkite per programėlę.
   - title: Dabar – jūsų svetainė
     kind: do
     only: [iphone]
     away: true
-    text: 'Atidarykite svetainę, kurią lankote dažnai, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: paspauskite mažą ženklą adreso kairėje (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
+    text: 'Atidarykite dažnai lankomą svetainę, pavyzdžiui, registracijos pas gydytoją. Darykite tą patį: paspauskite mažą ženklą adreso kairėje (1), **Bendrinti** (2), tada **Įtraukti į pradžios ekraną**.'
     image:
       src: media/shared/homescreen/share-iphone.svg
-      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas, virš jo padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
+      alt: 'Du „iPhone“ telefonai su svetaine. 1 – apačioje, adreso kairėje, mažas ženklas; virš jo jis padidintas ir apibrėžtas. 2 – atsidariusiame meniu apibrėžta eilutė su kvadratu ir rodykle aukštyn.'
       marked: [Bendrinti]
       unmarked: {Įtraukti į pradžios ekraną: later}
-    warning: Banko svetainės piktogramos nekurkite iš žinutėje gautos nuorodos. Bankui naudokite jo programėlę.
+    warning: Banko svetainės piktogramos nekurkite iš žinute gautos nuorodos. Prie banko prisijunkite per programėlę.
 ---
 Piktograma – tik nuoroda. Nebereikia? Palaikykite ant jos pirštą ir pašalinkite: svetainei nieko nenutiks.

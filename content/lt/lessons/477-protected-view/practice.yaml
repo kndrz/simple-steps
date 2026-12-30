@@ -2,7 +2,7 @@
 check:
   - question: Dokumentas iš laiško atsidarė su geltona juosta ir neleidžia rašyti. Kodėl?
     answers:
-      - text: „Word“ saugo nuo failų iš interneto.
+      - text: Taip „Word“ saugo kompiuterį nuo virusų.
         right: true
         why: Tai apsaugotas rodinys, ne gedimas.
       - text: Dokumentas sugedęs.

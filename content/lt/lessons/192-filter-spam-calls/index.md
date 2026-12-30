@@ -66,9 +66,9 @@ steps:
     only: [android]
     away: true
     text: |
-      Įjunkite jungiklį **Filtruoti šlamšto skambučius** (1). Įtartini skambučiai liks tik skambučių istorijoje.
+      Įjunkite jungiklį **Filtruoti šlamšto skambučius** (1). Įtartini skambučiai liks tik skambučių sąraše.
 
-      „Samsung“ telefone įjunkite jungiklį viršuje ir sutikite. Tada įjunkite „Blokuoti šlamšto ir sukčių skambučius“ ir pasirinkite švelnesnę parinktį – tik didelės rizikos skambučius.
+      „Samsung“ telefone įjunkite jungiklį viršuje ir sutikite. Įjunkite nustatymą „Blokuoti šlamšto ir sukčių skambučius“ ir pasirinkite švelnesnę parinktį – tik didelės rizikos skambučius.
     image:
       src: media/shared/spamcalls/filter-on-android.svg
       alt: 'Vienas „Android“ telefonas. Puslapyje su skydo ženklu dvi eilutės su jungikliais. 1 – apibrėžta antra eilutė, jos jungiklis įjungtas ir mėlynas.'
@@ -95,4 +95,4 @@ steps:
       marked: [Nutildyti]
     tip: Pasirinkus vidurinę parinktį „Klausti skambinimo priežasties“, telefonas dar nesuskambėjęs paklausia skambinančiojo, kodėl jis skambina. Klausimą telefonas gali užduoti angliškai, todėl pirmiausia šią parinktį išbandykite.
 ---
-Atsijotas skambutis gali nesuskambėti, ir pranešimo apie jį gali nebūti. Dažnai peržiūrėkite skambučių sąrašą ir balso paštą. „iPhone“ sąraše jų nėra? Viršuje dešinėje paspauskite filtro ženklą ir pasirinkite „Nežinomi skambintojai“. Pamatėte registratūros numerį? Išsaugokite jį. Kad atpažintų šlamštą, „Google“ ir „Samsung“ patikrina numerius, kurių nėra jūsų adresatuose. Patys adresatai lieka telefone. Sukčius vis tiek prasprūdo? Padėkite ragelį ir užblokuokite jo numerį.
+Atsijotas skambutis gali nesuskambėti, ir pranešimo apie jį gali nebūti. Dažnai peržiūrėkite skambučių sąrašą ir balso paštą. „iPhone“ telefono sąraše jų nėra? Viršuje dešinėje paspauskite filtro ženklą ir pasirinkite „Nežinomi skambintojai“. Pamatėte registratūros numerį? Išsaugokite jį. Kad atpažintų šlamštą, „Google“ ir „Samsung“ patikrina numerius, kurių nėra jūsų adresatuose. Patys adresatai lieka telefone. Sukčius vis tiek prasprūdo? Padėkite ragelį ir užblokuokite jo numerį.

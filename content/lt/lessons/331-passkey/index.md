@@ -30,6 +30,7 @@ short:
   - Paspauskite **Sukurti prieigos raktą**.
   - Patvirtinkite telefono užraktu – piršto atspaudu, veidu ar PIN kodu.
   - Kitą kartą „Google“ paprašys ne slaptažodžio, o atrakinti telefoną.
+open: {url: https://myaccount.google.com/signinoptions/passkeys, label: myaccount.google.com, name: Google}
 steps:
   - title: Kuo prieigos raktas geresnis
     kind: read
@@ -57,9 +58,9 @@ steps:
     text: Telefonas paprašys patvirtinti. Pridėkite pirštą prie jutiklio, pažiūrėkite į ekraną arba įrašykite PIN kodą (1).
     image:
       src: media/shared/passkey/confirm.svg
-      alt: 'Telefonas, apačioje iškilęs langelis. 1 – apibrėžtas piršto atspaudo ženklas.'
+      alt: 'Telefonas, apačioje iškilęs nedidelis langas. 1 – apibrėžtas piršto atspaudo ženklas.'
     tip: Puslapyje jau matote prieigos raktą? Vadinasi, jis sukurtas – daugiau nieko daryti nereikia.
 ---
-Kitą kartą prisijungiant „Google“ paprašys ne slaptažodžio, o atrakinti telefoną. Slaptažodis niekur nedingsta – laikykite jį saugioje vietoje, jei telefoną pamestumėte.
+Kai prisijungsite kitą kartą, „Google“ paprašys ne slaptažodžio, o atrakinti telefoną. Slaptažodis niekur nedingsta – laikykite jį saugioje vietoje: jo prireiks, jei pamestumėte telefoną.
 
 Kaip užrakinti telefoną PIN kodu, rodo pamoka [„Užrakinkite telefoną PIN kodu“](lesson:49-screen-lock).

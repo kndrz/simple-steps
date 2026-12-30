@@ -17,7 +17,7 @@ status: published
 order: 616
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "c8bc56cbb986", practice: "e9c4ff22bc24"}
+translatedFrom: {lang: lt, source: "722d7943f7a6", practice: "bf01952fab3f"}
 title: A stranger is selling concert tickets online? Buy only from the official seller
 summary: Before big concerts and matches, “can't go, selling my tickets” posts appear online. Often there's a scammer behind them.
 minutes: 3

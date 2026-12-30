@@ -51,7 +51,7 @@ steps:
     image:
       src: media/shared/new-phone/charge.svg
       alt: 'Du telefonai su įkrovikliais, tarp jų „Wi-Fi“ ženklas. 1 – kairėje senasis. 2 – dešinėje naujasis.'
-    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba darykite, ką telefonas siūlo dėl eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite jos atsarginę kopiją: programėlėje paspauskite „Nustatymai“, tada „Pokalbiai“.'
+    tip: 'Numeris – SIM kortelėje: perkelkite ją į naująjį arba darykite, ką telefonas siūlo dėl eSIM. Naudojate „WhatsApp“? Senajame dabar padarykite pokalbių atsarginę kopiją: programėlėje paspauskite „Nustatymai“, tada „Pokalbiai“.'
   - title: Įjunkite naująjį
     kind: do
     only: [android]
@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/new-phone/iphone-old-card.svg
       alt: 'Senasis „iPhone“, apačioje iššokęs langas. 1 – apibrėžtas mėlynas mygtukas lango apačioje.'
-    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Nespauskite „Nustatyti be kito įrenginio“. Senasis – „Android“? Naujajame pasirinkite **Iš „Android“**, o senajame atidarykite programėlę **Perkėlimas į „iOS“**.'
+    tip: 'Langas neiššoko? Įjunkite „Bluetooth“ ir paleiskite abu telefonus iš naujo. Mygtuko „Nustatyti be kito įrenginio“ nespauskite. Senasis – „Android“? Naujajame pasirinkite **Iš „Android“**, o senajame atidarykite programėlę **Perkėlimas į „iOS“**.'
   - title: Perkelkite ir palaukite
     kind: do
     only: [android]
@@ -94,11 +94,11 @@ steps:
     kind: do
     away: none
     sensitive: false
-    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Perkėlėte.
+    text: Naujajame atidarykite nuotraukas ir adresatus (1). Viskas yra? Pavyko.
     image:
       src: media/shared/new-phone/new-home-check.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – apibrėžtos dvi pirmosios programėlės: nuotraukos ir adresatai.'
     warning: „Smart-ID“ ir banko programėlę naujajame reikės paruošti iš naujo – dažnai tam reikia senojo telefono. Senojo neišvalykite, kol jos nepradės veikti, ir dar kelias savaites.
     tip: Ausines ir laikrodį prijunkite iš naujo.
 ---
-Senąjį telefoną prieš atiduodant ar parduodant reikės išvalyti – tam bus atskira pamoka.
+Senąjį telefoną prieš atiduodami ar parduodami išvalykite. Kaip tai padaryti, rodo pamoka [„Išvalykite telefoną prieš parduodami ar atiduodami“](lesson:200-erase-phone).

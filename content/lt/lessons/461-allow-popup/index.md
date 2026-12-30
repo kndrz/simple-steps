@@ -26,7 +26,7 @@ teaches: [allow-popup]
 skills: {allow-popup: Leisti patikimai svetainei atidaryti naują langą}
 platforms: [windows, mac, chromebook]
 short:
-  - Spustelėjote svetainėje mygtuką, bet niekas neatsidarė? Pažiūrėkite į adreso juostos dešinį kraštą.
+  - Spustelėjote svetainėje mygtuką, bet niekas neatsidarė? Pažiūrėkite į adreso eilutės dešinį kraštą.
   - Ten perbraukto lango ženklas? Vadinasi, „Chrome“ užblokavo naują langą, kurį svetainė norėjo atidaryti.
   - Spustelėkite ženklą, pažymėkite „Visada leisti…“ ir spustelėkite **Atlikta**. Tada svetainės mygtuką spustelėkite dar kartą.
   - Leiskite tik svetainei, kuria pasitikite. Pavyzdžiui, bankui, įstaigai ar parduotuvei, kurioje perkate.
@@ -38,16 +38,16 @@ steps:
       - text: Spustelėti mygtuką vėl ir vėl
         why: Nepadės. „Chrome“ kaskart užblokuos naują langą, kurį svetainė nori atidaryti.
         good: false
-      - text: Pažiūrėti į adreso juostą
+      - text: Pažiūrėti į adreso eilutę
         why: Tinka. Jei ten perbraukto lango ženklas, tą langą galite leisti.
         good: true
   - title: Spustelėkite ženklą
     kind: do
     away: browser
-    text: Adreso juostos dešinėje spustelėkite perbraukto lango ženklą (1). Atsidarys langelis, kuriame parašyta, kad iššokantieji langai buvo užblokuoti.
+    text: Adreso eilutės dešinėje spustelėkite perbraukto lango ženklą (1). Atsidarys nedidelis langas, kuriame parašyta, kad iššokantieji langai buvo užblokuoti.
     image:
       src: media/shared/popup/blocked.svg
-      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso juostos dešinėje apibrėžtas perbraukto lango ženklas.'
+      alt: 'Naršyklė nešiojamajame kompiuteryje, joje parduotuvės puslapis su mėlynu mygtuku. 1 – adreso eilutės dešinėje apibrėžtas perbraukto lango ženklas.'
     tip: Ženklo nėra? Vadinasi, „Chrome“ nieko neužblokavo. Palaukite kelias sekundes ir pabandykite dar kartą.
   - title: Leiskite šiai svetainei
     kind: do
@@ -55,7 +55,7 @@ steps:
     text: Spustelėkite eilutę „Visada leisti rodyti iššokančiuosius langus ir peradresavimus iš…“ (1). Tada spustelėkite **Atlikta** (2).
     image:
       src: media/shared/popup/allow.svg
-      alt: 'Tas pats puslapis, dešinėje atidarytas langelis. 1 – apibrėžta pirmoji iš dviejų pasirinkimo eilučių, ji pažymėta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Tas pats puslapis, dešinėje atidarytas nedidelis langas. 1 – apibrėžta pirmoji iš dviejų pasirinkimo eilučių, ji pažymėta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
       marked: [Atlikta]
     tip: Naujo lango nelaukėte? Palikite „Toliau blokuoti“. Taip „Chrome“ sulaiko ir apgaulingas reklamas.
   - title: Spustelėkite dar kartą

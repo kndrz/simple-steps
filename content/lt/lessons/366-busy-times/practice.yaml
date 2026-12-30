@@ -21,7 +21,7 @@ check:
   - question: Mažos dirbtuvės kortelėje stulpelių nėra. Ką darote?
     answers:
       - text: Einu bet kada, nes ten tikrai tuščia.
-        why: Stulpelių nėra, kai „Google“ trūksta duomenų.
+        why: Stulpelių nėra, kai „Google“ turi per mažai duomenų.
       - text: Ištrinu programėlę ir įdiegiu iš naujo.
         why: Nepadės. Stulpelių tiesiog nerodoma mažai lankomų vietų kortelėse.
       - text: Paskambinu ir paklausiu.

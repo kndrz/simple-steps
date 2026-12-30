@@ -54,7 +54,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Mūsų pavyzdys – blynai keturiems žmonėms. „ChatGPT“ perskaičiuos per kelias sekundes.
-    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti** ir rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Perskaičiuok šį receptą 10 žmonių. Dabar jis 4 žmonėms. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas: 250 g miltų, 2 kiaušiniai, 0,5 l pieno, 1 valgomasis šaukštas cukraus, žiupsnelis druskos.
     image:
@@ -83,31 +83,31 @@ steps:
     image:
       src: media/shared/materials/calc.svg
       alt: 'Telefono skaičiuotuvas. Viršuje – pilka surinkto skaičiavimo eilutė. 2 – po ja apibrėžtas atsakymas. 1 – apačioje dešinėje apibrėžtas lygybės klavišas.'
-    tip: 'Skaičiuotuvo nerandate? Pagrindiniame ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. DI parašė kitą skaičių? Tame pačiame pokalbyje parašykite: „Patikrink – mano skaičiuotuvas rodo 625.“ Pasitikėkite skaičiuotuvu.'
+    tip: 'Skaičiuotuvo nerandate? Pradžios ekrane braukite žemyn („Android“ telefone – aukštyn) ir įrašykite „Skaičiuotuvas“. DI parašė kitą skaičių? Tame pačiame pokalbyje parašykite: „Patikrink – mano skaičiuotuvas rodo 625.“ Pasitikėkite skaičiuotuvu.'
   - title: Dabar – jūsų receptas
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Susiraskite savo receptą. Trumpą receptą paprasčiausia perrašyti.
-    there: Ten įklijuokite prašymą, po juo – receptą ir žmonių skaičių, tada spauskite rodyklę.
+    there: Ten įklijuokite prašymą, parašykite receptą ir žmonių skaičių, tada paspauskite rodyklę.
     prompt: 'Perskaičiuok šį receptą kitam žmonių skaičiui. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas ir žmonių skaičius:'
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste). Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
   - title: Dabar – jūsų receptas
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Susiraskite savo receptą. Trumpą receptą paprasčiausia perrašyti.
-    there: Ten įklijuokite prašymą, po juo – receptą ir žmonių skaičių, tada paspauskite Enter.
+    there: Ten įklijuokite prašymą, parašykite receptą ir žmonių skaičių, tada paspauskite Enter.
     prompt: 'Perskaičiuok šį receptą kitam žmonių skaičiui. Parodyk, iš kiek dauginai, ir kiekius parašyk gramais, litrais ir vienetais. Receptas ir žmonių skaičius:'
     image:
       src: media/shared/chatgpt/fix-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka „Nukopijuokite ir įklijuokite“. Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
+    tip: 'Receptas svetainėje? Pirma įklijuokite prašymą. Tada svetainėje nukopijuokite receptą ir įklijuokite jį po prašymu. Kaip tai padaryti, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste). Kiekiai stiklinėmis? Paprašykite: „Stiklines paversk gramais.“'
 ---
 Gaminant didesnį kiekį, kepimo ar virimo laikas gali pailgėti – žiūrėkite, ar jau iškepė. Prieskonius dėkite pamažu ir ragaukite.
 

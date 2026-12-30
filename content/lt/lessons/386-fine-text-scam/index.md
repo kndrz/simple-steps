@@ -35,7 +35,7 @@ skills: {fine-text-scam: Atpažinti netikrą žinutę apie baudą}
 uses: [spot-scam]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Žinutė apie nesumokėtą baudą ar kelių mokestį su nuoroda? Nespauskite – dažniausiai tai sukčiai.
+  - Žinutėje apie nesumokėtą baudą ar kelių mokestį yra nuoroda? Nespauskite jos – dažniausiai tai sukčiai.
   - Ar tikrai turite baudą, patikrinkite patys – oficialioje svetainėje, kurią atidarote ne per nuorodą.
   - Lietuvoje paskirtas baudas matysite prisijungę prie „Mano VMI“.
   - 'Jau įrašėte kortelės duomenis? Iškart skambinkite savo bankui, tada – policijai: 112.'
@@ -48,12 +48,12 @@ steps:
   - title: Bauda „padvigubės“
     kind: read
     text: |
-      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Grasinimas, kad bauda padidės, turi jus paskubinti. Nuoroda veda į netikrą puslapį, panašų į valstybinį, kuriame prašoma kortelės duomenų.
+      Tokią žinutę gauna tūkstančiai žmonių vienu metu. Grasinimas, kad bauda padidės, turi jus paskubinti. Nuoroda veda į netikrą puslapį, panašų į valstybės įstaigos svetainę. Jame prašoma kortelės duomenų.
     example:
       got:
         from: Baudos
         text: 'Turite nesumokėtą baudą: **24,50 €**. Jei nesumokėsite iki rytojaus, bauda padvigubės: **baudos-moketi.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Prieš mėnesį tikrai važiavote greičiau, nei leidžiama. Ar mokėsite paspaudę nuorodą žinutėje?
@@ -75,10 +75,10 @@ steps:
   - title: Jau įrašėte kortelės duomenis?
     kind: read
     text: |
-      Iškart skambinkite savo bankui ant kortelės parašytu numeriu ir paprašykite ją užblokuoti. Žinutės netrinkite. Paskui praneškite policijai.
+      Iškart skambinkite savo bankui kortelėje nurodytu numeriu ir paprašykite ją užblokuoti. Žinutės netrinkite. Paskui praneškite policijai.
     tip: Lietuvoje policijai galite pranešti ir svetainėje epolicija.lt.
     warning: Skambina „bankas“ ir prašo kodo, kad „atšauktų mokėjimą“? Padėkite ragelį – tai tie patys sukčiai.
 ---
 Panašiai sukčiai rašo ir apie „nesumokėtą kelių mokestį“, „pasibaigusią vinjetę“ ar „grąžinamus mokesčius“. Taisyklė ta pati: nuorodos nespauskite, tikrinkite patys.
 
-Žinutė apie siuntinį? Padės pamoka [„SMS „sumokėkite už siuntinį“? Pirma patikrinkite“](lesson:195-parcel-fee-scam).
+Gavote žinutę apie siuntinį? Ką daryti, rodo pamoka [SMS „sumokėkite už siuntinį“? Pirma patikrinkite](lesson:195-parcel-fee-scam).

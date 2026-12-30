@@ -18,7 +18,7 @@ order: 648
 group: device
 reviewed: 2026-12-28
 title: Šypsenėlė laiške kompiuteryje? Užtenka dviejų klavišų
-summary: Kompiuteryje šypsenėlių langą atidaro klavišų derinys – „Windows“ klavišas ir taškas, „Mac“ – Fn ir E. „Chromebook“ kompiuteryje užtenka dešiniojo pelės mygtuko.
+summary: 'Kompiuteryje šypsenėlių langą atidaro klavišų derinys: „Windows“ kompiuteryje – „Windows“ klavišas ir taškas, „Mac“ – Fn ir E. „Chromebook“ kompiuteryje užtenka dešiniojo pelės mygtuko.'
 minutes: 2
 recipe: how-to
 level: everyday
@@ -28,9 +28,9 @@ skills: {emoji-computer: Įdėti šypsenėlę rašant kompiuteriu}
 platforms: [windows, mac, chromebook]
 short:
   - Spustelėkite ten, kur rašote.
-  - „Windows“ – laikykite nuspaustą „Windows“ klavišą ir paspauskite tašką.
-  - „Mac“ – laikykite nuspaustą Fn arba gaublio klavišą ir paspauskite E.
-  - „Chromebook“ – dešiniuoju pelės mygtuku spustelėkite laukelį ir pasirinkite „Jaustukai“.
+  - „Windows“ kompiuteryje laikykite nuspaustą „Windows“ klavišą ir paspauskite tašką.
+  - „Mac“ kompiuteryje laikykite nuspaustą Fn arba gaublio klavišą ir paspauskite E.
+  - „Chromebook“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite laukelį ir pasirinkite „Jaustukai“.
   - Atsidariusiame lange spustelėkite šypsenėlę – ji atsiras tekste.
 steps:
   - title: Šypsenėlių langas
@@ -73,10 +73,10 @@ steps:
   - title: Dabar – tikrame laiške
     kind: do
     away: true
-    text: Atidarykite savo el. paštą ir pradėkite naują laišką. Šypsenėlių langą atidarykite tuo pačiu būdu ir spustelėkite norimą (1).
+    text: Atidarykite savo el. paštą ir pradėkite naują laišką. Šypsenėlių langą atidarykite tuo pačiu būdu ir spustelėkite norimą šypsenėlę (1).
     image:
       src: media/shared/emojipc/panel-pick.svg
       alt: 'Kompiuterio ekrane rašomas laiškas ir šypsenėlių langas. 1 – lange apibrėžta širdelė.'
-    tip: Šypsenėlė atsiras ten, kur mirksi brūkšnelis. Tas pats būdas veikia ir žinutėse, ir dokumentuose.
+    tip: Šypsenėlė atsiras ten, kur mirksi brūkšnelis. Tas pats būdas tinka ir žinutėms, ir dokumentams.
 ---
 Telefone šypsenėles atidaro klaviatūros mygtukas – tai rodo pamoka [Įdėkite šypsenėlę į žinutę](lesson:309-add-emoji).

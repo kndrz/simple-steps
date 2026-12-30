@@ -7,7 +7,7 @@ check:
         why: Jis vis tiek matytų jūsų laiškus. Atjunkite telefoną nuo paskyros.
       - text: Atjungiu telefoną nuo paskyros.
         right: true
-        why: Telefonas liks, o jūsų paštas jame nebeatsidarys.
+        why: Telefonas veiks toliau, o jūsų paštas jame nebeatsidarys.
       - text: Paprašau jo neatidarinėti mano pašto.
         why: Paprašyti galima, bet patikimiau atjungti.
   - question: Įrenginių sąraše matote du telefonus tuo pačiu pavadinimu. Ką darote?

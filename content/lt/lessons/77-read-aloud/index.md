@@ -22,7 +22,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių, bet tikrame telefone jų ir to, ar „iPhone“ turi lietuvišką balsą, niekas nepatikrino; „Samsung“ telefono kelias irgi nepatikrintas"
 title: Tegul telefonas perskaito tekstą garsiai
-summary: Ilgas laiškas ar pavargo akys? Telefonas perskaitys tekstą balsu – jūs tik klausykitės.
+summary: Laiškas ilgas ar pavargo akys? Telefonas perskaitys tekstą balsu – jūs tik klausykitės.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -30,9 +30,9 @@ teaches: [read-aloud]
 skills: {read-aloud: Įjungti garsinį ekrano skaitymą}
 platforms: [android, iphone]
 short:
-  - Nustatymuose įjunkite garsinį skaitymą („Android“ – „Teksto ištarimas“, „iPhone“ – „Ekrano skaitymas“).
+  - Nustatymuose įjunkite garsinį skaitymą („Android“ telefone – „Teksto ištarimas“, „iPhone“ telefone – „Ekrano skaitymas“).
   - „Android“ telefone paspauskite apvalų mygtuką su žmogumi, tada paspauskite tekstą.
-  - „iPhone“ telefone dviem pirštais nubraukite žemyn nuo ekrano viršaus.
+  - „iPhone“ telefone dviem pirštais perbraukite žemyn nuo ekrano viršaus.
   - Per greitai ar per lėtai? Grotuve pakeiskite greitį.
 steps:
   - title: Įjunkite garsinį skaitymą
@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodžius, apibrėžta pirmoji rasta eilutė.'
-    tip: Telefonas klausia, kokio sparčiojo klavišo norite? Pasirinkite mygtuką ekrane. Klausia, ar leisti? Leiskite. Neradote? Ieškokite nustatymų skiltyje apie pritaikomumą, „Samsung“ – apie matymą.
+    tip: Telefonas klausia, kokio sparčiojo klavišo norite? Pasirinkite mygtuką ekrane. Klausia, ar leisti? Leiskite. Neradote? Ieškokite nustatymų skiltyje apie pritaikomumą, „Samsung“ telefone – apie matymą.
   - title: Įjunkite garsinį skaitymą
     kind: do
     only: [iphone]
@@ -61,16 +61,16 @@ steps:
     image:
       src: media/shared/basics/speak-use-android.svg
       alt: 'Du „Android“ telefonai su tekstu. 1 – apačioje dešinėje apibrėžtas apvalus mygtukas su žmogumi. 2 – juodame grotuve apibrėžtas baltas trikampis.'
-    tip: Mygtuko nėra? Nubraukite žemyn nuo ekrano viršaus ir paspauskite „Teksto ištarimas“.
+    tip: Mygtuko nėra? Perbraukite žemyn nuo ekrano viršaus ir paspauskite „Teksto ištarimas“.
   - title: Paklausykite teksto
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite laišką ar naujieną. Dviem pirštais nubraukite žemyn nuo pat ekrano viršaus (1). Telefonas ims skaityti. Sustabdysite mažame grotuve paspaudę pauzę (2).
+    text: Atidarykite laišką ar naujieną. Dviem pirštais perbraukite žemyn nuo pat ekrano viršaus (1). Telefonas ims skaityti. Sustabdysite mažame grotuve paspaudę pauzę (2).
     image:
       src: media/shared/basics/speak-use-iphone.svg
       alt: 'Du „iPhone“ telefonai su tekstu. 1 – du pirštai braukia žemyn nuo ekrano viršaus. 2 – mažame tamsiame grotuve apibrėžtas pauzės ženklas.'
-    tip: Skaito keistu akcentu? Lietuviško balso gali nebūti. Toje pačioje nustatymų vietoje, eilutėje „Balsai“, pažiūrėkite, ar yra lietuvių kalba. Nėra – lietuviško teksto telefonas gerai neperskaitys.
+    tip: Telefonas skaito keistu akcentu? Lietuviško balso gali nebūti. Toje pačioje nustatymų vietoje, eilutėje „Balsai“, pažiūrėkite, ar yra lietuvių kalba. Nėra – lietuviško teksto telefonas gerai neperskaitys.
   - title: Pasirinkite greitį
     kind: do
     away: true

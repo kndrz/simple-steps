@@ -17,7 +17,7 @@ unverified: "Nobody has seen the test's button or the sentence under the result 
 order: 637
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "d4777cedfb33", practice: "bd8509c0716c"}
+translatedFrom: {lang: lt, source: "f961d1bbdc60", practice: "bd8509c0716c"}
 title: Slow internet? Test the speed before you call the provider
 summary: A video call freezes, a film stops? In half a minute you'll know the real internet speed and can compare it with your plan.
 minutes: 3
@@ -34,7 +34,7 @@ short:
 steps:
   - title: What's to blame?
     kind: read
-    text: A video call freezes, a film keeps stopping. Is it the internet, the phone or the router?
+    text: A video call freezes, a film keeps stopping. How do you find out whether it is the internet, the phone or the router?
     compare:
       - text: Call the provider straight away
         why: They'll ask what speed you get, and you won't know.

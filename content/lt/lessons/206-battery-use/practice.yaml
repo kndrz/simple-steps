@@ -24,7 +24,7 @@ check:
         why: Nereikia. Užtenka pašalinti tą žaidimą.
   - question: Telefonas pastaruoju metu senka greičiau, ir nežinote kodėl. Nuo ko pradedate?
     answers:
-      - text: Pažiūriu akumuliatoriaus sąrašą nustatymuose.
+      - text: Nustatymuose pažiūriu akumuliatoriaus naudojimo sąrašą.
         right: true
         why: Jis parodo, kuri programėlė sunaudojo daugiausia.
       - text: Ištrinu visas nuotraukas.

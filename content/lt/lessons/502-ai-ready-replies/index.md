@@ -24,7 +24,7 @@ skills: {ai-ready-replies: Paruošti atsakymus į dažnus klientų klausimus pad
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus.“ Po prašymu – klausimai ir jūsų atsakymai keliais žodžiais.'
+  - 'Parašykite: „Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus.“ Po prašymu surašykite klausimus ir keliais žodžiais – savo atsakymus.'
   - Patikrinkite kainas ir laiką. Ko nesiūlote – ištrinkite.
   - Atsakymus išsaugokite užraše. Paklaus klientas – nukopijuokite atsakymą iš ten.
 open: https://chatgpt.com
@@ -33,7 +33,7 @@ steps:
     kind: read
     text: Klientas žinute klausia, kiek kainuoja tepalų keitimas. Kurį atsakymą verta turėti paruoštą?
     compare:
-      - text: '„Tepalų keitimas – nuo 40 eurų su tepalais ir filtru. Užsiregistruokite telefonu ar žinute, dirbame I–V 8–17 val.“'
+      - text: '„Tepalų keitimas – nuo 40 eurų su tepalais ir filtru. Užsiregistruokite telefonu ar žinute, dirbame I–V nuo 8 iki 17 valandos.“'
         why: Tinka. Klientas sužino kainą ir kaip užsiregistruoti – klausti dar kartą nereikės.
         good: true
       - text: '„Priklauso.“'
@@ -50,7 +50,7 @@ steps:
       „ChatGPT“ parašys atsakymus į mūsų sugalvotus klausimus.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
     prompt: |
-      Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus. Kiekvienam – 1–2 sakiniai, nieko nepridėk. Klausimai ir atsakymai: 1. Kiek kainuoja tepalų keitimas? Nuo 40 eurų su tepalais ir filtru. 2. Kada dirbate? I–V 8–17 val. 3. Ar reikia registruotis? Taip, telefonu arba žinute.
+      Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus. Kiekvienam – 1–2 sakiniai, nieko nepridėk. Klausimai ir atsakymai: 1. Kiek kainuoja tepalų keitimas? Nuo 40 eurų su tepalais ir filtru. 2. Kada dirbate? I–V nuo 8 iki 17 valandos. 3. Ar reikia registruotis? Taip, telefonu arba žinute.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -64,7 +64,7 @@ steps:
       „ChatGPT“ parašys atsakymus į mūsų sugalvotus klausimus.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: |
-      Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus. Kiekvienam – 1–2 sakiniai, nieko nepridėk. Klausimai ir atsakymai: 1. Kiek kainuoja tepalų keitimas? Nuo 40 eurų su tepalais ir filtru. 2. Kada dirbate? I–V 8–17 val. 3. Ar reikia registruotis? Taip, telefonu arba žinute.
+      Parašyk trumpus, mandagius atsakymus į dažnus klientų klausimus. Kiekvienam – 1–2 sakiniai, nieko nepridėk. Klausimai ir atsakymai: 1. Kiek kainuoja tepalų keitimas? Nuo 40 eurų su tepalais ir filtru. 2. Kada dirbate? I–V nuo 8 iki 17 valandos. 3. Ar reikia registruotis? Taip, telefonu arba žinute.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -73,7 +73,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
+      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V nuo 8 iki 17 valandos. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V 8–17 val. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
+      Patikrinkite kainą ir laiką: nuo 40 eurų, I–V nuo 8 iki 17 valandos. DI pridėjo, ko nesiūlote? Laukelyje (1) parašykite: „Ištrink tai, ko neparašiau.“ Paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'

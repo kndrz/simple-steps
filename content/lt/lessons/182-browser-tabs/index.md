@@ -27,7 +27,7 @@ short:
   - Pliusas lango viršuje, šalia skirtukų, atidaro naują skirtuką.
   - Spustelėkite skirtuką, ir matysite jo puslapį.
   - Kryželis ant skirtuko uždaro tik jį.
-  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite T, ir atsiras naujas skirtukas. W jį uždarys.
+  - Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite T, ir atsiras naujas skirtukas. Vietoj T paspaudę W, skirtuką uždarysite.
 steps:
   - title: Kaip pažiūrėti kitą puslapį?
     kind: read
@@ -42,7 +42,7 @@ steps:
       - text: Atidaryti naują skirtuką
         why: Tinka. Orai atsidarys greta, o pamoka liks savo skirtuke.
         good: true
-      - text: Išjungti naršyklę ir atidaryti iš naujo
+      - text: Uždaryti naršyklę ir atidaryti iš naujo
         why: Pamoka užsidarys, o orų taip ir nerasite.
         good: false
   - title: Atidarykite naują skirtuką ir grįžkite
@@ -52,7 +52,7 @@ steps:
     image:
       src: media/shared/browser/tabs-new.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – dešinėje nuo antrojo, naujo skirtuko apibrėžtas pliusas. 2 – apibrėžtas pirmasis skirtukas, su laipteliais.'
-    tip: „Safari“ pliusas – viršuje dešinėje. Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite T.
+    tip: Naršyklėje „Safari“ pliusas yra viršuje dešinėje. Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite T.
   - title: Uždarykite skirtuką
     kind: do
     away: true
@@ -60,6 +60,6 @@ steps:
     image:
       src: media/shared/browser/reopen-close.svg
       alt: 'Naršyklės langas su dviem skirtukais. 1 – antrojo skirtuko, su gaubliu, dešinėje apibrėžtas kryželis.'
-    tip: Kryželio nematote? Užveskite pelės žymeklį ant skirtuko – kryželis atsiras („Safari“ – skirtuko kairėje). Greičiau – laikydami nuspaustą Ctrl („Mac“ – Command), paspauskite W.
+    tip: Kryželio nematote? Užveskite pelės žymeklį ant skirtuko – kryželis atsiras („Safari“ – skirtuko kairėje). Greičiau – laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite W.
 ---
 Uždarėte ne tą skirtuką? [Grąžinkite jį](lesson:103-reopen-tab).

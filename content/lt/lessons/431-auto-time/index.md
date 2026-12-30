@@ -34,7 +34,7 @@ skills: {auto-time: Nustatyti tikslų laiką telefone}
 uses: [settings-search]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „data“ ir pasirinkite datos ir laiko nustatymus.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje įrašykite „data“ ir pasirinkite datos ir laiko nustatymus.
   - Įjunkite jungiklį „Automatiniai data ir laikas“.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Bendrieji**, tada **Data ir laikas**. Įjunkite jungiklį „Nustatyti automatiškai“.
   - Laikas vis tiek neteisingas? Prisijunkite prie interneto ir paleiskite telefoną iš naujo.
@@ -54,13 +54,13 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Parašykite „data“ ir paspauskite eilutę, kurioje yra žodžiai „data ir laikas“ (2).
+    text: Atidarykite programėlę **Nustatymai** ir viršuje paspauskite didinamąjį stiklą (1). Įrašykite „data“ ir paspauskite eilutę, kurioje yra žodžiai „data ir laikas“ (2).
     image:
       src: media/shared/basics/settings-search.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – parašius žodį, apibrėžta pirmoji rasta eilutė.'
       marked: [didinamąjį stiklą]
       unmarked: {Nustatymai: earlier}
-    tip: Paieška nieko nerado? Parašykite „laik“.
+    tip: Paieška nieko nerado? Įrašykite „laik“.
   - title: Atidarykite datos ir laiko nustatymus
     kind: do
     only: [iphone]
@@ -79,12 +79,12 @@ steps:
       src: media/shared/autotime/switch.svg
       alt: 'Telefonas su nustatymų puslapiu. 1 – apibrėžtas spalvotas jungiklis, rutuliukas dešinėje. 2 – ekrano viršuje apibrėžtas laikrodis.'
     tip: Minutės teisingos, bet valanda ne ta? „Android“ telefone įjunkite ir jungiklį „Automatinė laiko juosta“.
-  - title: Vis dar neteisingas?
+  - title: Laikas vis dar neteisingas?
     kind: read
     text: |
       Automatiniam laikui reikia ryšio. Prisijunkite prie „Wi-Fi“ arba įjunkite mobiliuosius duomenis, tada paleiskite telefoną iš naujo.
     tip: Jungiklis pilkas ir jo paspausti nepavyksta? Gal telefoną tvarko darbovietė arba jame nustatyti apribojimai – paklauskite to, kas juos nustatė.
 ---
-Naršyklė rašo „Jūsų laikrodis atsilieka“? Pataisę laiką, svetainę atidarysite. Kodėl tokie įspėjimai rodomi, paaiškinta pamokoje [„Naršyklė rašo „Jūsų ryšys nėra privatus“? Neikite toliau“](lesson:432-not-private).
+Naršyklė rodo užrašą „Jūsų laikrodis atsilieka“? Pataisę laiką, svetainę atidarysite. Kodėl tokie įspėjimai rodomi, paaiškinta pamokoje [„Naršyklė rodo užrašą „Jūsų ryšys nėra privatus“? Neikite toliau“](lesson:432-not-private).
 
 Norite matyti ir kito miesto laiką? Kaip jį pridėti, rodo pamoka [„Pridėkite kitą miestą prie telefono laikrodžio“](lesson:234-world-clock).

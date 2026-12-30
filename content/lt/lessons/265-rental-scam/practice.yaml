@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 265 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Skelbimas – dviejų kambarių butas centre už 250 € per mėnesį, kai kiti kainuoja po 600 €. Savininkas rašo, kad gyvena užsienyje. Ką darote?
+  - question: Skelbime siūlomas dviejų kambarių butas centre už 250 € per mėnesį, kai kiti kainuoja po 600 €. Savininkas rašo, kad gyvena užsienyje. Ką darote?
     image:
       src: media/shared/rental/ad.svg
       alt: 'Telefone – buto skelbimas: kambario nuotrauka, žalia kaina, prie savininko vardo – mažas lėktuvas.'
@@ -9,7 +9,7 @@ check:
       - text: Nieko nemoku ir ieškau nuotraukos internete.
         right: true
         why: Maža kaina ir savininkas užsienyje – du sukčių ženklai.
-      - text: Greitai perverdu užstatą, kol neužėmė kiti.
+      - text: Greitai pervedu užstatą, kol neužėmė kiti.
         why: Skubinimas – sukčių triukas. Pinigų nebeatgausite.
       - text: Prašau pirma atsiųsti raktus, tada moku.
         why: Raktų nebus – buto gal net nėra. Mokėkite tik jį pamatę.
@@ -28,6 +28,6 @@ check:
         right: true
         why: Bankas kartais dar spėja sustabdyti mokėjimą. Paskui praneškite policijai.
       - text: Laukiu kelias dienas – gal jis užsiėmęs.
-        why: Laikas dirba sukčiams. Kuo greičiau bankas sužinos, tuo geriau.
+        why: Laikas dirba sukčių naudai. Kuo greičiau bankas sužinos, tuo geriau.
       - text: Parašau jam dar kartą.
         why: Sukčius neatsakys. Skambinkite bankui, tada policijai.

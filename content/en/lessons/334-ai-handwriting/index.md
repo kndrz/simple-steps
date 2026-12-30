@@ -18,7 +18,7 @@ status: published
 order: 603
 group: ai
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1bd6e97daae5", practice: "07a003c3eae9"}
+translatedFrom: {lang: lt, source: "19935a94700e", practice: "07a003c3eae9"}
 unverified: "nobody sent this request with a photo to ChatGPT: how AI types up the text hasn't been seen on a real screen"
 title: A handwritten recipe or list? AI types it up neatly
 summary: An old recipe, meeting notes or a list on paper? Take a photo, and AI types it up as text you can send or print.

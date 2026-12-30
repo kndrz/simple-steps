@@ -35,7 +35,7 @@ short:
   - Pasirinkite „Patvirtinimas dviem veiksmais“ ir paspauskite „Įjungti“.
   - Nuo šiol telefonas klaus, ar tai jūs prisijungiate.
   - Ne jūs? Paspauskite „Ne“ ir pasikeiskite slaptažodį.
-  - Iškart gaukite atsarginius kodus ir laikykite juos namie – jų reikės, jei pamesite telefoną.
+  - Iškart užsirašykite atsarginius kodus ir laikykite juos namie – jų reikės, jei pamesite telefoną.
 steps:
   - title: Atidarykite saugos nustatymus
     kind: do
@@ -75,7 +75,7 @@ steps:
     text: Kitą kartą, kai prisijungsite naujame įrenginyje, telefonas paklaus, ar tai jūs. Perskaitykite, koks įrenginys ir kur (1). Tai jūs? Paspauskite „Taip“ (2).
     image:
       src: media/shared/twostep/twostep-prompt.svg
-      alt: 'Telefonas su klausimu. 1 – apibrėžtas langelis su įrenginiu ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
+      alt: 'Telefonas su klausimu. 1 – apibrėžti įrenginio pavadinimas ir vieta. 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'
     tip: Telefonas rodo kelis skaičius? Paspauskite tą, kuris parašytas ekrane, kur prisijungiate.
     warning: Klausimas atėjo, o jūs neprisijungiate? Paspauskite „Ne“ ir pasikeiskite slaptažodį. Kodo niekam nesakykite.
 ---

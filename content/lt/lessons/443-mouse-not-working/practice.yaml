@@ -6,7 +6,7 @@ check:
         right: true
         why: Dažniausiai kaltos išsikrovusios baterijos.
       - text: Ar kompiuteryje neliko vietos.
-        why: Vieta pelės darbui netrukdo.
+        why: Vieta su pele nesusijusi.
       - text: Ar internetas veikia.
         why: Pelei internetas nereikalingas.
   - question: Baterijos naujos, jungiklis įjungtas, bet pelė vis tiek neveikia. Ką darote toliau?

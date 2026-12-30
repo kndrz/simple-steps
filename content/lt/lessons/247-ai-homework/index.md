@@ -36,7 +36,7 @@ skills: {ai-homework: Paprašyti DI paaiškinti namų darbus}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
-  - 'Parašykite: „Neduok atsakymo. Paaiškink po vieną žingsnį ir paklausk vaiko, kas toliau.“ Pridėkite klasę ir užduotį.'
+  - 'Parašykite: „Nesakyk atsakymo. Paaiškink po vieną žingsnį ir paklausk vaiko, kas toliau.“ Pridėkite klasę ir užduotį.'
   - Skaitykite kartu. Atsako vaikas, o jūs jo atsakymą įrašote.
   - Atsakymą palyginkite su vadovėliu – DI gali suklysti.
   - Vaiko vardo ir mokyklos nerašykite.
@@ -48,7 +48,7 @@ steps:
     example:
       app: Mūsų sugalvotas pavyzdys
       turns:
-        - me: Vaikas mokosi 5 klasėje. Kiek bus 1/2 + 1/4? Neduok atsakymo, paaiškink.
+        - me: Vaikas mokosi 5 klasėje. Kiek bus 1/2 + 1/4? Nesakyk atsakymo, paaiškink.
         - ai: Trupmenas lengviau sudėti, kai vardikliai vienodi. Kiek ketvirtadalių telpa į pusę?
         - me: Du.
         - ai: Taip. Vadinasi, 1/2 = 2/4. Kiek bus 2/4 + 1/4?
@@ -59,7 +59,7 @@ steps:
     text: |
       „ChatGPT“ paaiškins šeštoko užduotį apie nuolaidą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
+    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Nesakyk atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -72,7 +72,7 @@ steps:
     text: |
       „ChatGPT“ paaiškins šeštoko užduotį apie nuolaidą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
+    prompt: Padėk mano vaikui suprasti užduotį. Vaikas mokosi 6 klasėje. Užduotis – „Striukė kainavo 80 eurų, dabar ji 25 % pigesnė. Kiek ji kainuoja dabar?“ Nesakyk atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -85,7 +85,7 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: DI vis tiek parašė atsakymą? Parašykite „Neduok atsakymo, duok tik užuominą“. Vaikas nesupranta? Parašykite „Paaiškink paprasčiau“.
+    tip: DI vis tiek parašė atsakymą? Parašykite „Nesakyk atsakymo, duok tik užuominą“. Vaikas nesupranta? Parašykite „Paaiškink paprasčiau“.
   - title: Tegul atsako vaikas
     kind: do
     only: [windows, mac, chromebook]
@@ -94,15 +94,15 @@ steps:
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
-    tip: DI vis tiek parašė atsakymą? Parašykite „Neduok atsakymo, duok tik užuominą“. Vaikas nesupranta? Parašykite „Paaiškink paprasčiau“.
+    tip: DI vis tiek parašė atsakymą? Parašykite „Nesakyk atsakymo, duok tik užuominą“. Vaikas nesupranta? Parašykite „Paaiškink paprasčiau“.
   - title: Dabar – vaiko užduotis
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Parašykite klasę ir užduotį iš vadovėlio. Vaiko vardo ir mokyklos nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite klasę ir užduotį ir paspauskite rodyklę.
-    prompt: 'Padėk mano vaikui suprasti užduotį. Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau. Klasė ir užduotis:'
+    there: Ten įklijuokite prašymą, po juo parašykite klasę ir užduotį, tada paspauskite rodyklę.
+    prompt: 'Padėk mano vaikui suprasti užduotį. Nesakyk atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau. Klasė ir užduotis:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
@@ -113,8 +113,8 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Parašykite klasę ir užduotį iš vadovėlio. Vaiko vardo ir mokyklos nerašykite.
-    there: Ten įklijuokite prašymą, po juo parašykite klasę ir užduotį ir paspauskite Enter.
-    prompt: 'Padėk mano vaikui suprasti užduotį. Neduok atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau. Klasė ir užduotis:'
+    there: Ten įklijuokite prašymą, po juo parašykite klasę ir užduotį, tada paspauskite Enter.
+    prompt: 'Padėk mano vaikui suprasti užduotį. Nesakyk atsakymo. Paaiškink po vieną žingsnį ir po kiekvieno paklausk vaiko, kas toliau. Klasė ir užduotis:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'

@@ -27,7 +27,7 @@ short:
   - Į mėlyną rėmelį sutalpinkite sritį ir paspauskite „Atsisiųsti“.
   - Be interneto veiks žemėlapis ir maršrutas automobiliu, bet ne pėsčiomis ar autobusu.
 steps:
-  - title: Raskite atsisiųstus žemėlapius
+  - title: Raskite, kur atsisiunčiami žemėlapiai
     kind: do
     away: true
     text: Prisijunkite prie „Wi-Fi“ ir atidarykite „Google“ žemėlapius („iPhone“ telefone pirma įdiekite juos iš „App Store“). Dešinėje viršuje paspauskite profilio nuotrauką (1), tada **Neprisijungus pasiekiami žemėlapiai** (2).

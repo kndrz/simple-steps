@@ -31,14 +31,14 @@ short:
   - Įdiekite nemokamą programėlę „PhotoScan“ (kūrėjas – „Google LLC“).
   - Padėkite nuotrauką ant stalo ir laikykite telefoną tiesiai virš jos.
   - Paspauskite mygtuką, tada lėtai judinkite telefoną, kad apskritimas uždengtų keturis taškus.
-  - Nuotrauka išsaugoma telefone. Paspaudę mažą nuotrauką apačioje, ją pasuksite ar ištiesinsite.
+  - Nuotrauka išsaugoma telefone. Paspaudę mažą nuotrauką apačioje, galėsite ją pasukti ar ištiesinti.
 steps:
   - title: Kodėl ne paprasta nuotrauka?
     kind: read
     text: Nufotografuota paprastai, nuotrauka dažnai būna kreiva, o ant jos matyti lempos ar lango atspindys. „PhotoScan“ padaro kelis kadrus, atspindį pašalina ir kraštus ištiesina.
     image:
       src: media/shared/photoscan/glare.svg
-      alt: 'Du telefonai. Kairėje – kreivai nufotografuota sena nuotrauka su baltu atspindžio debesėliu ir raudonu kryžiuku. Dešinėje – ta pati nuotrauka tiesi ir švari, su žalia varnele.'
+      alt: 'Du telefonai. Kairėje – kreivai nufotografuota sena nuotrauka su baltu atspindžio debesėliu ir raudonu kryželiu. Dešinėje – ta pati nuotrauka tiesi ir švari, su žalia varnele.'
   - title: Įdiekite „PhotoScan“
     kind: do
     only: [android]
@@ -86,4 +86,4 @@ steps:
       alt: 'Telefono ekrane – kameros vaizdas su tuščiu rėmeliu. 1 – apačioje kairėje, šalia mygtuko, apibrėžta maža nuskaityta nuotrauka.'
     tip: Nuskaitytas nuotraukas rasite telefono galerijoje, kaip ir kitas nuotraukas.
 ---
-Nuskaitytas nuotraukas verta išsaugoti ir debesyje, kaip rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup). Raštą ar sąskaitą nuskaityti padės pamoka [„Nuskenuokite dokumentą telefonu“](lesson:129-scan-document).
+Nuskaitytas nuotraukas verta išsaugoti ir debesyje, kaip rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup). Kaip nuskaityti raštą ar sąskaitą, rodo pamoka [„Nuskenuokite dokumentą telefonu“](lesson:129-scan-document).

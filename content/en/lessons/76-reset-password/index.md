@@ -7,7 +7,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/reset/*.svg); the code is plain digits. Pages without a device frame, so they fit a phone and a computer.
 id: 76-reset-password
 status: published
-translatedFrom: {lang: lt, source: "c5cb69193844", practice: "4668bca73d25"}
+translatedFrom: {lang: lt, source: "e2a9e7ec5beb", practice: "4668bca73d25"}
 order: 304
 group: safe
 reviewed: 2026-12-25
@@ -48,7 +48,7 @@ steps:
   - title: Make a new password
     kind: do
     away: true
-    text: Type the new password twice (1) and press the big key under them (2). The eye sign shows what you typed.
+    text: Type the new password twice (1) and press the big key under them (2). Press the eye sign to see what you typed.
     image:
       src: media/shared/reset/reset-new.svg
       alt: 'A page of the site. 1, two password boxes with an eye sign, outlined. 2, under them, a key, outlined.'

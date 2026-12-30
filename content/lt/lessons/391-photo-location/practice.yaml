@@ -9,7 +9,7 @@ check:
       - text: Nieko – matys tik spintą.
         why: Vieta įrašoma nematomai, pačiame faile.
       - text: Mano telefono numerį.
-        why: Numerio nuotraukoje nėra, bet vieta – gali būti.
+        why: Numerio nuotraukoje nėra, o vieta gali būti įrašyta.
   - question: Atidarėte nuotrauką ir perbraukėte ją aukštyn. Ką reiškia toks žemėlapis?
     image:
       src: media/shared/photoloc/check-android.svg
@@ -22,12 +22,12 @@ check:
         why: Ne – žemėlapis rodo tik tai, kur daryta ši nuotrauka.
       - text: Nuotrauka paskelbta internete.
         why: Ne – žemėlapį matote tik jūs, kol nuotraukos niekam nesiunčiate.
-  - question: Išjungėte vietos įrašymą kameroje. Kas bus su senomis nuotraukomis?
+  - question: Išjungėte vietos įrašymą kameroje. Kas nutiks senoms nuotraukoms?
     answers:
-      - text: Jos vietą išlaikys.
+      - text: Vieta jose liks.
         right: true
         why: Jungiklis galioja tik naujoms nuotraukoms.
       - text: Jos bus ištrintos.
-        why: Nuotraukos lieka, jungiklis veikia tik naujas.
+        why: Nuotraukos lieka – jungiklis galioja tik naujoms.
       - text: Iš jų vieta dings.
         why: Vietos neturės tik naujos nuotraukos.

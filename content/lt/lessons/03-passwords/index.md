@@ -76,6 +76,6 @@ steps:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
-    tip: Prisijungiate dar senu slaptažodžiu. Kito el. pašto nustatymuose slaptažodis būna skyriuje apie saugą. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
+    tip: Prisijungiate dar senuoju slaptažodžiu. Kito el. pašto nustatymuose slaptažodis būna skyriuje apie saugą. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
 ---
 Po šios pamokos turėsite stiprų el. pašto slaptažodį ir žinosite, kur jį laikyti.

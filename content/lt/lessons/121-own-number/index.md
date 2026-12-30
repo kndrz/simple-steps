@@ -32,19 +32,19 @@ skills: {own-number: Rasti savo telefono numerį}
 platforms: [android, iphone]
 short:
   - Atidarykite programėlę **Nustatymai**.
-  - '„Android“: sąrašo apačioje paspauskite **Apie telefoną**. Numeris – viršuje.'
-  - '„iPhone“: paspauskite **Programos**, tada **Telefonas**. Numeris – viršuje.'
+  - '„Android“ telefone sąrašo apačioje paspauskite **Apie telefoną**. Numeris – viršuje.'
+  - '„iPhone“ telefone paspauskite **Programos**, tada **Telefonas**. Numeris – viršuje.'
   - Numerio nėra? Paskambinkite artimam žmogui – jo telefone bus matyti jūsų numeris.
 steps:
   - title: Formoje prašoma numerio
     kind: read
     text: |
-      Registruojatės pas gydytoją. Formoje – eilutė telefono numeriui, o savo numerio atmintinai nežinote.
+      Registruojatės pas gydytoją. Formoje yra laukelis telefono numeriui, o savo numerio atmintinai nežinote.
     compare:
       - text: Įrašyti numerį iš atminties, apytiksliai
         why: Vienas klaidingas skaitmuo – ir skambins svetimam žmogui.
         good: false
-      - text: Palikti eilutę tuščią
+      - text: Palikti laukelį tuščią
         why: Tada nepraneš, jei vizito laikas pasikeis.
         good: false
       - text: Pažiūrėti telefono nustatymuose

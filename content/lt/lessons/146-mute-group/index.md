@@ -33,7 +33,7 @@ steps:
   - title: Paspauskite grupės pavadinimą
     kind: do
     away: true
-    text: Pokalbių sąraše paspauskite triukšmingą grupę (1). Pokalbyje viršuje paspauskite grupės pavadinimą (2).
+    text: Pokalbių sąraše paspauskite triukšmingos grupės eilutę (1). Pokalbyje viršuje paspauskite grupės pavadinimą (2).
     image:
       src: media/shared/chat/mute-open.svg
       alt: 'Du telefonai. 1 – pokalbių sąraše apibrėžta grupės eilutė su dviejų žmonių ženklu. 2 – pokalbio viršuje apibrėžtas grupės pavadinimas.'
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/chat/mute-bell.svg
       alt: 'Du telefonai su grupės informacija. Kairiajame apvalūs mygtukai po grupės pavadinimu šalia parodyti padidinti; 1 – apibrėžtas mygtukas su varpeliu. Dešiniajame 2 – sąraše apibrėžta eilutė su varpeliu ir jungikliu.'
-    tip: Grupė telefono žinutėse? „iPhone“ – viršuje paspauskite grupę ir įjunkite jungiklį „Slėpti įspėjimus“. „Android“ – paspauskite tris taškus, „Išsami grupės informacija“, „Pranešimai“, tada „Tylūs“.
+    tip: Grupė telefono žinutėse? „iPhone“ telefone viršuje paspauskite grupės pavadinimą ir įjunkite jungiklį „Slėpti įspėjimus“. „Android“ telefone paspauskite tris taškus, „Išsami grupės informacija“, „Pranešimai“, tada „Tylūs“.
   - title: Pasirinkite ilgiausią laiką
     kind: do
     away: true

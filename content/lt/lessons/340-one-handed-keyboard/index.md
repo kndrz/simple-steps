@@ -34,10 +34,10 @@ uses: [type-text]
 skills: {one-handed-keyboard: Įjungti klaviatūrą vienai rankai}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone palaikykite pirštą ant kablelio, nuslinkite iki rankos ženklo ir atleiskite.
-  - „iPhone“ telefone palaikykite šypsenėlę ar gaublį ir pasirinkite klaviatūrą prie dešinio krašto.
+  - „Android“ telefone palaikykite pirštą ant kablelio, nuveskite jį iki rankos ženklo ir pakelkite.
+  - „iPhone“ telefone palaikykite pirštą ant šypsenėlės ar gaublio ir pasirinkite klaviatūrą prie dešinio krašto.
   - Klaviatūra susiaurės ir prisiglaus prie krašto – nykščiu pasieksite visas raides.
-  - Plačią klaviatūrą grąžinsite ženklu tuščioje jos pusėje.
+  - Plačią klaviatūrą grąžinsite paspaudę ženklą tuščioje jos pusėje.
 steps:
   - title: Visos raidės po nykščiu
     kind: read
@@ -49,10 +49,10 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite pokalbį, kad atsirastų klaviatūra. Palaikykite pirštą ant kablelio (1), nuslinkite iki rankos ženklo (2) ir atleiskite.
+    text: Atidarykite pokalbį, kad atsirastų klaviatūra. Palaikykite pirštą ant kablelio (1), nepakeldami nuveskite jį iki rankos ženklo (2) ir pakelkite.
     image:
       src: media/shared/onehand/hold-android.svg
-      alt: 'Telefone – pokalbis ir klaviatūra. 1 – apačioje apibrėžtas kablelio klavišas. Virš jo iškilo baltas langelis su trimis ženklais, 2 – apibrėžtas vidurinis: ranka ant kvadratėlio.'
+      alt: 'Telefone – pokalbis ir klaviatūra. 1 – apačioje apibrėžtas kablelio klavišas. Virš jo iškilo nedidelis baltas langas su trimis ženklais, 2 – apibrėžtas vidurinis: ranka ant kvadratėlio.'
     tip: Rankos ženklo nėra? Klaviatūros viršuje paspauskite keturių kvadratėlių ženklą ir ieškokite vienos rankos režimo. „Samsung“ klaviatūroje viršuje paspauskite tris taškus ir ieškokite režimų.
   - title: Perkelkite arba grąžinkite
     kind: do
@@ -66,19 +66,19 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite pokalbį, kad atsirastų klaviatūra. Palaikykite pirštą ant šypsenėlės po klaviatūra (1). Meniu paspauskite klaviatūrą prie dešinio krašto (2).
+    text: Atidarykite pokalbį, kad atsirastų klaviatūra. Palaikykite pirštą ant šypsenėlės po klaviatūra (1). Meniu apačioje paspauskite dešinįjį klaviatūros ženklą (2).
     image:
       src: media/shared/onehand/hold-iphone.svg
       alt: 'Telefone – pokalbis ir klaviatūra. 1 – po klaviatūra kairėje apibrėžta šypsenėlė. Virš jos atsidarė meniu, jo apačioje – trys klaviatūros ženklai, 2 – apibrėžtas dešinysis.'
-    tip: Vietoje šypsenėlės matote gaublį? Palaikykite jį. Rašote kaire ranka? Rinkitės klaviatūrą prie kairio krašto.
+    tip: Vietoje šypsenėlės matote gaublį? Palaikykite pirštą ant jo. Rašote kaire ranka? Rinkitės klaviatūrą prie kairio krašto.
   - title: Grąžinkite plačią klaviatūrą
     kind: do
     away: true
     only: [iphone]
-    text: Klaviatūra prisiglaus prie dešinio krašto. Plačią klaviatūrą grąžinsite rodykle tuščioje juostoje (1).
+    text: Klaviatūra prisiglaus prie dešinio krašto. Plačią klaviatūrą grąžinsite paspaudę rodyklę tuščioje juostoje (1).
     image:
       src: media/shared/onehand/back-iphone.svg
       alt: 'Telefone klaviatūra prigludusi prie dešinio krašto. 1 – kairėje tuščioje juostoje apibrėžta rodyklė.'
-    tip: Norite, kad klaviatūra visada būtų prie krašto? Atidarykite „Nustatymai“, tada „Bendrieji“ ir „Klaviatūra“. Ten ieškokite klaviatūros vienai rankai.
+    tip: Norite, kad klaviatūra visada būtų prie krašto? Atidarykite programėlę „Nustatymai“, tada paspauskite „Bendrieji“ ir „Klaviatūra“. Ten ieškokite klaviatūros vienai rankai.
 ---
-Klaviatūra liks prie krašto, kol ją grąžinsite. Kai abi rankos užimtos, padeda balsas – rodo pamoka [Rašykite balsu](lesson:66-voice-typing).
+Klaviatūra liks prie krašto, kol ją grąžinsite. Kai abi rankos užimtos, padeda balsas – kaip juo rašyti, rodo pamoka [Rašykite balsu](lesson:66-voice-typing).

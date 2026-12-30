@@ -18,7 +18,7 @@ unverified: "Nobody has seen the Promotions line in the Gmail app's menu, or the
 order: 717
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "69d34fefcfff", practice: "b90b6ffb26f9"}
+translatedFrom: {lang: lt, source: "28fb117d47f6", practice: "4682eac7bea8"}
 title: The email you're waiting for isn't there? Look in Gmail's Promotions
 summary: Gmail puts emails from shops and social networks into separate sections, Promotions and Social. A ticket or a bill isn't among your main emails? It may be there.
 minutes: 3

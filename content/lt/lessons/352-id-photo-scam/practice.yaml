@@ -12,7 +12,7 @@ check:
         why: Dokumento nuotraukos niekam pokalbyje nesiųskite.
   - question: Kam sukčiams nuotrauka, kurioje laikote dokumentą rankoje?
     answers:
-      - text: Kad paskolos įmonė manytų, jog paskolos prašote jūs.
+      - text: Kad paskolų įmonė manytų, jog paskolos prašote jūs.
         right: true
         why: Tokia nuotrauka atrodo kaip tikras tapatybės patvirtinimas.
       - text: Kad patikrintų, ar dokumentas dar galioja.

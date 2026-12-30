@@ -21,7 +21,7 @@ unverified: "Nobody has seen the iPhone app's words, and the phone's speed panel
 order: 630
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "60a74622a386", practice: "1ae1f09d809c"}
+translatedFrom: {lang: lt, source: "d23912292082", practice: "11fbb39a85e9"}
 title: The person in the video works too fast? Slow the video down
 summary: A video shows a job faster than your hands can follow? On YouTube you can slow it down; the moves get calm, and you can still follow the words.
 minutes: 3

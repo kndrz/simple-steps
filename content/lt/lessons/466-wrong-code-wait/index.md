@@ -27,8 +27,8 @@ unverified: "„Samsung“ ir kitų „Android“ telefonų užrašų po neteisi
 order: 735
 group: device
 reviewed: 2026-12-28
-title: Telefonas po kelių neteisingų kodų liepia palaukti? Palaukite ir įveskite kodą lėtai
-summary: Kodas kelis kartus įvestas neteisingai, ir telefonas liepia bandyti vėliau? Tai apsauga nuo vagių, ne gedimas. Palaukite ir įveskite kodą lėtai – kiekviena nauja klaida laukimą pailgina.
+title: Telefonas po kelių neteisingų kodų liepia palaukti? Palaukite ir įrašykite kodą lėtai
+summary: Kodas kelis kartus įrašytas neteisingai, ir telefonas liepia bandyti vėliau? Tai apsauga nuo vagių, ne gedimas. Palaukite ir įrašykite kodą lėtai – kiekviena nauja klaida laukimą pailgina.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -37,18 +37,18 @@ skills: {wrong-code-wait: Atrakinti telefoną po kelių neteisingų kodų}
 uses: [screen-lock]
 platforms: [android, iphone]
 short:
-  - Kodas kelis kartus įvestas neteisingai? Telefonas kuriam laikui neleidžia bandyti – taip jis saugo jūsų duomenis.
+  - Kodas kelis kartus įrašytas neteisingai? Telefonas kuriam laikui neleidžia bandyti – taip jis saugo jūsų duomenis.
   - Palaukite, kol baigsis ekrane nurodytas laikas.
-  - Tada įveskite kodą lėtai ir žiūrėkite į kiekvieną mygtuką.
+  - Tada įrašykite kodą lėtai ir žiūrėkite į kiekvieną mygtuką.
   - Nespėliokite – kiekviena klaida laukimą pailgina.
 steps:
   - title: Kas tai?
     kind: read
     text: |
-      „iPhone“ telefone parašyta „„iPhone“ neprieinamas“ ir po kiek laiko bandyti (1). „Android“ telefone – „Bandykite dar kartą po 30 sekundžių“. Kodas kelis kartus įvestas neteisingai, todėl telefonas kuriam laikui neleidžia bandyti.
+      „iPhone“ telefono ekrane parašyta, kad jis neprieinamas, ir po kiek laiko bandyti (1). „Android“ telefone rašoma: „Bandykite dar kartą po 30 sekundžių“. Kodas kelis kartus įrašytas neteisingai, todėl telefonas kuriam laikui neleidžia bandyti.
     image:
       src: media/shared/lockout/screen.svg
-      alt: 'Telefono užrakinimo ekranas. Viršuje – užraktas ir pilkos eilutės. 1 – po jomis apibrėžtas laikrodis. Apačioje – papilkėję skaičių mygtukai.'
+      alt: 'Telefono užrakinimo ekranas. Viršuje – užraktas ir pilkos eilutės. 1 – po jomis apibrėžtas laikrodis. Apačioje – papilkėję skaitmenų mygtukai.'
   - title: Ką darote?
     kind: read
     text: |
@@ -57,24 +57,24 @@ steps:
       - text: Bandau kitus kodus – gal kuris tiks
         why: Ne. Kiekviena klaida laukimą pailgins.
         good: false
-      - text: Palaukiu ir lėtai įvedu savo kodą
+      - text: Palaukiu ir lėtai įrašau savo kodą
         why: Tinka. Kai laikas baigsis, telefonas vėl leis bandyti.
         good: true
   - title: Palaukite
     kind: do
     away: none
-    text: Padėkite telefoną ir palaukite, kol baigsis ekrane nurodytas laikas (1). Nieko spausti nereikia – telefonas pats vėl leis įvesti kodą.
+    text: Padėkite telefoną ir palaukite, kol baigsis ekrane nurodytas laikas (1). Nieko spausti nereikia – telefonas pats vėl leis įrašyti kodą.
     image:
       src: media/shared/lockout/wait.svg
       alt: 'Telefonas su užrakinimo ekranu ir didelis laikrodis šalia. 1 – apibrėžtas laikrodis, rodyklė jame eina ratu.'
     tip: Telefonas baigia išsikrauti? Laukdami prijunkite kroviklį.
-  - title: Įveskite kodą lėtai
+  - title: Įrašykite kodą lėtai
     kind: do
     away: none
-    text: Kai laikas baigsis, įveskite kodą lėtai (1). Spauskite skaitmenis po vieną ir žiūrėkite į kiekvieną mygtuką. Šaltais ar šlapiais pirštais lengva paspausti ne tą skaitmenį.
+    text: Kai laikas baigsis, įrašykite kodą lėtai (1). Spauskite skaitmenis po vieną ir žiūrėkite į kiekvieną mygtuką. Šaltais ar šlapiais pirštais lengva paspausti ne tą skaitmenį.
     image:
       src: media/shared/lockout/slow.svg
-      alt: 'Telefono skaičių mygtukai. 1 – pirštas spaudžia vieną mygtuką, jis apibrėžtas. Viršuje – keturi apskritimai, du jau užpildyti.'
+      alt: 'Telefono skaitmenų mygtukai. 1 – pirštas spaudžia vieną mygtuką, jis apibrėžtas. Viršuje – keturi apskritimai, du jau užpildyti.'
   - title: Užsirašykite kodą
     kind: do
     away: none
@@ -83,6 +83,6 @@ steps:
       src: media/shared/lockout/note.svg
       alt: 'Atidarytas stalčius, jame sąsiuvinis. 1 – apibrėžtas lapelis su keturiais taškais vietoj skaitmenų.'
 ---
-Kodo visai neprisimenate? Nebespėliokite – telefoną teks išvalyti ir nustatyti iš naujo. Nuotraukos sugrįš, jei jų kopija saugoma internete: kaip tai padaryti, rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup).
+Kodo visai neprisimenate? Nebespėliokite – telefoną teks išvalyti ir nustatyti iš naujo. Nuotraukos sugrįš, jei jų kopija saugoma internete. Kaip ją pasidaryti, rodo pamoka [„Išsaugokite nuotraukas, jei telefonas sugestų“](lesson:36-photo-backup).
 
 Telefoną dažnai duodate vaikui? Padės pamoka [„Duodate telefoną vaikui? Palikite jam tik vieną programėlę“](lesson:291-one-app).

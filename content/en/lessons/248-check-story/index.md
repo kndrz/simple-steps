@@ -10,7 +10,7 @@ status: published
 order: 517
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "145c97aa5877", practice: "23c858a159fd"}
+translatedFrom: {lang: lt, source: "6cef03a39cd9", practice: "23c858a159fd"}
 title: A frightening story in a chat? Check it before you pass it on
 summary: Got a story that makes you scared or angry? Check it with a search in a minute, and only then decide whether to forward it.
 minutes: 4

@@ -63,7 +63,7 @@ steps:
   - title: Išbandykite pirkimą
     kind: do
     text: |
-      Čia tik praktika, mokėti nereikės. Išgalvotame kine pasirinkite seansą ir vietą, patikrinkite užsakymą ir sumokėkite. Kompiuteryje eiga ta pati.
+      Čia tik pratimas, iš tikrųjų nieko nemokėsite. Išgalvotame kine pasirinkite seansą ir vietą, patikrinkite užsakymą ir paspauskite mokėjimo mygtuką. Kompiuteryje eiga ta pati.
   - title: Atsidarykite kino svetainę
     kind: do
     open: {url: https://forumcinemas.lt/lt/, name: Forum Cinemas}

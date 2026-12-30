@@ -22,8 +22,8 @@ check:
     answers:
       - text: Aplanke „Atsisiuntimai“.
         right: true
-        why: Ten patenka viskas, ką atsisiunčiate. Naujausi failai dažniausiai viršuje.
+        why: Ten patenka viskas, ką atsisiunčiate. Naujausi failai dažniausiai būna viršuje.
       - text: Aplanke „Dokumentai“.
         why: Į aplanką „Dokumentai“ atsisiųsti failai patys nepatenka. Ieškokite aplanke „Atsisiuntimai“.
       - text: Aplanke „Nuotraukos“.
-        why: Ten – kameros nuotraukos. Atsisiųstas prašymas guli aplanke „Atsisiuntimai“.
+        why: Ten – jūsų darytos nuotraukos. Atsisiųstas prašymas guli aplanke „Atsisiuntimai“.

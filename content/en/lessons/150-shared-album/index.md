@@ -10,7 +10,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/album/album-*.svg).
 id: 150-shared-album
 status: published
-translatedFrom: {lang: lt, source: "74fd82a64fcb", practice: "08dab0de1ddf"}
+translatedFrom: {lang: lt, source: "8fd8d9afca57", practice: "cd27106470b8"}
 order: 390
 group: device
 reviewed: 2026-12-26

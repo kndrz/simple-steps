@@ -33,9 +33,9 @@ uses: [type-text]
 platforms: [android, iphone]
 short:
   - Klaviatūroje palaikykite pirštą ant raidės, pavyzdžiui, a. Virš jos atsiras tos pačios raidės su ženklais.
-  - Nepakeldami piršto nuslinkite juo iki ą ir tada pakelkite.
+  - Nepakeldami piršto nuveskite jį iki ą ir tada pakelkite.
   - Ženklų nėra? Nustatymuose pridėkite lietuvių klaviatūrą.
-  - Kelios klaviatūros? Perjunkite palaikę pirštą ant tarpo klavišo ar gaublio ženklo.
+  - Telefone kelios klaviatūros? Perjungsite jas palaikę pirštą ant tarpo klavišo ar gaublio ženklo.
 steps:
   - title: Pridėkite lietuvių klaviatūrą
     kind: do
@@ -58,7 +58,7 @@ steps:
   - title: Palaikykite pirštą ant raidės
     kind: do
     away: true
-    text: Žinutėse paspauskite laukelį apačioje. Palaikykite pirštą ant raidės a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepakeldami piršto nuslinkite juo iki ą (2) ir tada pakelkite.
+    text: Žinutėse paspauskite laukelį apačioje. Palaikykite pirštą ant raidės a (1). Virš jos atsiras tos pačios raidės su ženklais. Nepakeldami piršto nuveskite jį iki ą (2) ir tada pakelkite.
     image:
       src: media/shared/basics/key-hold.svg
       alt: Klaviatūra iš arti. 1 – apibrėžta paspausta raidė a su pirštu. 2 – virš jos, raidžių su ženklais eilutėje, apibrėžta pirmoji – ą.

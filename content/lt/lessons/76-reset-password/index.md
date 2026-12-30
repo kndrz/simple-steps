@@ -47,10 +47,10 @@ steps:
   - title: Sukurkite naują slaptažodį
     kind: do
     away: true
-    text: Naują slaptažodį įrašykite į abu laukelius (1) ir paspauskite didelį mygtuką po jais (2). Akies ženklas parodo, ką įrašėte.
+    text: Naują slaptažodį įrašykite į abu laukelius (1) ir paspauskite didelį mygtuką po jais (2). Paspaudę akies ženklą, pamatysite, ką įrašėte.
     image:
       src: media/shared/reset/reset-new.svg
       alt: 'Svetainės puslapis. 1 – apibrėžti du slaptažodžio laukeliai su akies ženklu. 2 – po jais apibrėžtas mygtukas.'
-    tip: Naujas slaptažodis turi būti ilgas ir kitoks nei kitur, kaip pamokoje „Saugūs slaptažodžiai“. Užsirašykite jį saugioje vietoje.
+    tip: Naujas slaptažodis turi būti ilgas ir kitoks nei kitur, kaip patariama pamokoje „Saugūs slaptažodžiai“. Užsirašykite jį saugioje vietoje.
 ---
 Gavote kodą ar laišką, kurio neprašėte? Nieko nespauskite ir kodo niekam nesakykite. Laiške rašoma, kad slaptažodis jau pakeistas, o jūs jo nekeitėte? Atidarykite svetainę patys, ne per laiško nuorodą, ir pasikeiskite slaptažodį.

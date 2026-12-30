@@ -21,7 +21,7 @@ check:
         why: Lengva pamiršti. Žadintuvas skambės net nutildytame telefone.
   - question: Sąskaitą reikia sumokėti kartą, kitą pirmadienį. Ar reikia pasikartojimo?
     answers:
-      - text: Taip, visada kasdien.
+      - text: Taip, jo reikia visada – kasdien.
         why: Kasdien skambėtų be reikalo. Užtenka vieno karto.
       - text: Ne, užtenka dienos ir valandos.
         right: true

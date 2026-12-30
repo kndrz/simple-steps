@@ -22,7 +22,7 @@ group: services
 reviewed: 2026-12-25
 unverified: "Prisijungusio banko programėlės niekas nematė: visa eiga (mokėjimų ženklas, naujas mokėjimas, forma, QR ženklas, santrauka, gavėjo patikra, varnelė ir kvitas) nubraižyta bendrai, ne pagal vieną banką, todėl žingsniai rodo vietą ir išvaizdą, ne mygtuko žodį"
 title: Sumokėkite sąskaitą banko programėle
-summary: Sąskaita už elektrą ar internetą? Sumokėkite ją telefonu per kelias minutes, neidami į banką.
+summary: Gavote sąskaitą už elektrą ar internetą? Sumokėkite ją telefonu per kelias minutes, neidami į banką.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -48,7 +48,7 @@ steps:
     image:
       src: media/shared/bill/bill-parts.svg
       alt: 'Popierinė sąskaita. 1 – gavėjo pavadinimas, 2 – ilgas sąskaitos numeris, 3 – suma, 4 – kodas 123456. Apačioje – QR kodas.'
-    tip: Lietuvoje sąskaitos numeris prasideda LT ir turi 20 ženklų. Sąskaitoje už elektrą, vandenį ar šildymą dažnai yra įmokos kodas – jį įrašysite į paskirtį (4).
+    tip: Lietuvoje sąskaitos numeris prasideda raidėmis LT ir turi 20 ženklų. Sąskaitoje už elektrą, vandenį ar šildymą dažnai yra įmokos kodas – jį įrašysite į paskirtį (4).
   - title: Pradėkite mokėjimą
     kind: do
     away: true
@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/bill/bill-form.svg
       alt: 'Telefone mokėjimo forma su keturiais laukeliais, apibrėžti visi: 1 – gavėjas, 2 – sąskaitos numeris, 3 – suma, 4 – kodas. Apačioje mėlynas mygtukas.'
-    tip: Prie laukelių yra kameros ženklas? Juo nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys. Laiške ar žinutėje rašoma, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
+    tip: Prie laukelių yra kameros ženklas? Paspauskite jį ir nuskaitykite sąskaitos QR kodą – laukeliai užsipildys patys. Laiške ar žinutėje rašoma, kad sąskaitos numeris pasikeitė? Pirma paskambinkite įmonei jums žinomu numeriu.
   - title: Patikrinkite ir patvirtinkite
     kind: do
     away: true
@@ -72,7 +72,7 @@ steps:
     image:
       src: media/shared/bill/bill-confirm.svg
       alt: 'Du telefonai. 1 – mokėjimo santraukoje apibrėžtas mėlynas mygtukas apačioje. 2 – kitame ekrane po žalia varnele apibrėžtas mygtukas su dokumento ženklu.'
-    warning: Bankas rašo, kad gavėjo pavadinimas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
+    warning: Bankas praneša, kad gavėjo pavadinimas nesutampa? Nemokėkite – paskambinkite įmonei jums žinomu numeriu.
     tip: Patvirtinkite „Smart-ID“ PIN2 ar banko programėlės kodu. Tvirtinkite tik mokėjimą, kurį ką tik pradėjote patys. Kvito reikia? Paspauskite jį ir išsaugokite. Mokėjimą rasite ir mokėjimų istorijoje.
 ---
 Tą pačią sąskaitą mokate kas mėnesį? Daugelis programėlių leidžia išsaugoti gavėją, kad kitą kartą nereikėtų visko rašyti iš naujo.

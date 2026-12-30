@@ -3,7 +3,7 @@
 # be jūsų kalbos raidžių, kurių nėra tarp a–z (taip juos kartais užrašo diktavimas).
 # „Try it“ ekrano nėra: mokinys iškart klausia tikro „ChatGPT“.
 check:
-  - question: 'Pasakėte klausimą, o laukelyje atsirado: „kaip iskepti obuoliu pyraga“. Ar taisyti?'
+  - question: 'Pasakėte klausimą, o laukelyje atsirado: „kaip iskepti obuoliu pyraga“. Ar taisote?'
     image:
       src: media/shared/chatgpt/voice.svg
       alt: 'Du „ChatGPT“ teksto laukeliai. Viršutiniame 1 žymi mikrofoną. Apatinį, kol kalbate, užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu.'

@@ -34,7 +34,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Perrašant numerį ranka lengva praleisti ar sukeisti skaitmenį. Paspaustas numeris įsirašo pats, be klaidų.
+    text: Perrašant numerį ranka lengva praleisti skaitmenį arba sukeisti du vietomis. Paspaustas numeris įsirašo pats, be klaidų.
     example:
       got:
         from: Registratūra
@@ -44,6 +44,7 @@ steps:
     only: [android]
     away: true
     text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Atsidarys skambinimo ekranas su jau įrašytu numeriu. Patikrinkite jį ir paspauskite žalią ragelį (2).
+    warning: Numerio iš įtartinos žinutės nespauskite – tikrą įstaigos numerį raskite patys.
     image:
       src: media/shared/callnumber/call-android.svg
       alt: 'Du „Android“ telefonai. 1 – žinutėje apibrėžtas mėlynas pabrauktas numeris. 2 – skambinimo ekrane, po įrašytu numeriu, apibrėžtas žalias ragelio mygtukas.'
@@ -53,6 +54,7 @@ steps:
     only: [iphone]
     away: true
     text: Žinutėje ar svetainėje paspauskite pabrauktą numerį (1). Apačioje atsiras juosta su numeriu ir ragelio ženklu. Paspauskite ją (2).
+    warning: Numerio iš įtartinos žinutės nespauskite – tikrą įstaigos numerį raskite patys.
     image:
       src: media/shared/callnumber/call-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – žinutėje apibrėžtas mėlynas pabrauktas numeris. 2 – apačioje atsiradusioje juostoje apibrėžta eilutė su ragelio ženklu ir numeriu.'

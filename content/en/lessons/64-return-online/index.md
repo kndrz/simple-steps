@@ -12,7 +12,7 @@
 # Pictures: wordless drawings shared by every language (media/shared/return/*.svg). No shop is named.
 id: 64-return-online
 status: published
-translatedFrom: {lang: lt, source: "e9ba68acf9a8", practice: "f4909b40cb86"}
+translatedFrom: {lang: lt, source: "7a608d5f7141", practice: "40c22a0fd955"}
 countryChecked: [short 4, step 1 tip, step 3 tip, step 4 tip]
 order: 262
 group: life

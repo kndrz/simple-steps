@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys filtrą įjungia savo telefone (2–5 žingsniai).
 check:
-  - question: Rytoj laukiate skambučio iš poliklinikos, o „iPhone“ telefone įjungta „Nutildyti“. Ką darote?
+  - question: Rytoj laukiate skambučio iš poliklinikos, o „iPhone“ telefone pasirinkta parinktis „Nutildyti“. Ką darote?
     answers:
       - text: Išjungiu telefoną iki rytojaus.
         why: Tada neprisiskambins visai niekas. Užtenka išsaugoti numerį.

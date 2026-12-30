@@ -10,11 +10,11 @@ check:
         why: Grupės nariai asmeninės žinutės nemato, tad staigmena lieka staigmena.
       - text: Grupėje, bet paprašau sesers neskaityti.
         why: Grupėje žinutę mato visi. Rašykite kitiems atskirai.
-  - question: Kuriant grupę, brolio sąraše nėra. Ką darote?
+  - question: Kuriate grupę, bet brolio sąraše nėra. Ką darote?
     answers:
       - text: Išsaugau jo numerį telefone su vardu.
         right: true
-        why: Išsaugotas kontaktas atsiras „Viber“ sąraše – tada jį pažymėsite.
+        why: Išsaugotas kontaktas atsiras programėlės „Viber“ sąraše – tada jį pažymėsite.
       - text: Kuriu grupę be jo – vėliau jo pridėti nebegalėsiu.
         why: Žmonių galima pridėti ir vėliau. Pirma išsaugokite numerį.
       - text: Įrašau jo vardą grupės pavadinime.

@@ -26,7 +26,7 @@ order: 546
 group: device
 reviewed: 2026-12-27
 title: Nusiųskite nuotrauką šalia esančiam telefonui
-summary: Nuotraukas ar vaizdo įrašą žmogui šalia nusiųsite per kelias sekundes ir visa kokybe – be pokalbių programėlės. „Android“ telefone tam skirtas spartusis bendrinimas, „iPhone“ – „AirDrop“.
+summary: Nuotraukas ar vaizdo įrašą šalia esančiam žmogui nusiųsite per kelias sekundes, o kokybė nenukentės – pokalbių programėlės nereikia. „Android“ telefone tam skirtas spartusis bendrinimas, „iPhone“ – „AirDrop“.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -34,10 +34,10 @@ teaches: [nearby-share]
 skills: {nearby-share: Nusiųsti nuotrauką šalia esančiam telefonui}
 platforms: [android, iphone]
 short:
-  - „Android“ – atidarykite nuotrauką, paspauskite **Bendrinti**, tada **Spartusis bendrinimas**.
-  - „iPhone“ – atidarykite nuotrauką, paspauskite **Bendrinti**, tada **„AirDrop“**.
+  - „Android“ telefone atidarykite nuotrauką, paspauskite **Bendrinti**, tada **Spartusis bendrinimas**.
+  - „iPhone“ telefone atidarykite nuotrauką, paspauskite **Bendrinti**, tada **„AirDrop“**.
   - Pasirinkite šalia esantį žmogų. Jo telefone reikia paspausti **Priimti**.
-  - Jūsų telefonas jo telefono nemato? Tegul tas žmogus leidžia siųsti visiems dešimt minučių.
+  - Jūsų telefonas jo telefono nemato? Tegul tas žmogus dešimčiai minučių leidžia visiems siųsti jam.
 steps:
   - title: Atidarykite spartųjį bendrinimą
     kind: do
@@ -59,7 +59,7 @@ steps:
       alt: 'Du telefonai. 1 – šalia esančių telefonų eilėje apibrėžtas pirmasis. 2 – kitame telefone lange su nuotrauka apibrėžtas mėlynas mygtukas dešinėje.'
       marked: [Priimti]
     tip: Telefono sąraše nėra? Tegul tas žmogus jį atrakina ir laiko šalia jūsų.
-  - title: Leiskite atsiųsti visiems trumpam
+  - title: Trumpam leiskite visiems siųsti jums
     kind: do
     only: [android]
     away: true
@@ -82,13 +82,13 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite žmogaus nuotrauką ar vardą (1). Tas žmogus savo „iPhone“ turi paspausti **Priimti** (2).
+    text: Paspauskite žmogaus nuotrauką ar vardą (1). Tas žmogus savo „iPhone“ telefone turi paspausti **Priimti** (2).
     image:
       src: media/shared/nearby/pick-iphone.svg
       alt: 'Du telefonai. 1 – šalia esančių žmonių eilėje apibrėžtas pirmasis. 2 – kitame telefone lange su nuotrauka apibrėžtas dešinysis mygtukas.'
       marked: [Priimti]
-    tip: Abiejuose „iPhone“ – „iOS“ 17 ar naujesnė? Galite tiesiog priglausti telefonus vieną prie kito.
-  - title: Leiskite atsiųsti visiems trumpam
+    tip: Abiejuose „iPhone“ telefonuose įdiegta „iOS“ 17 ar naujesnė? Galite tiesiog priglausti telefonus vieną prie kito.
+  - title: Trumpam leiskite visiems siųsti jums
     kind: do
     only: [iphone]
     away: true
@@ -97,6 +97,6 @@ steps:
       src: media/shared/nearby/receive-iphone.svg
       alt: 'Du telefonai. 1 – valdymo centre apibrėžti keturi ryšio mygtukai. 2 – išsiplėtusiame skydelyje apibrėžtas mygtukas su žiedais. 3 – meniu apibrėžta paskutinė eilutė.'
       marked: [„AirDrop“, Visi 10 minučių]
-    tip: Po dešimties minučių telefonas pats grįš prie „Tik adresatai“ – siųsti vėl galės tik jūsų kontaktai.
+    tip: Po dešimties minučių telefonas pats grįš prie nustatymo „Tik adresatai“ – siųsti vėl galės tik jūsų kontaktai.
 ---
-Taip galite siųsti ir vaizdo įrašus, dokumentus ar daug nuotraukų iš karto. Tarp „Android“ ir „iPhone“ taip dažniausiai nepavyks – tada nusiųskite pokalbių programėle.
+Taip galite siųsti ir vaizdo įrašus, dokumentus ar daug nuotraukų iš karto. Tarp „Android“ ir „iPhone“ telefonų taip siųsti dažniausiai nepavyks – tada nusiųskite pokalbių programėle.

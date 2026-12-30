@@ -21,10 +21,10 @@ check:
         why: Uždarytos svetainės – istorijoje.
   - question: Grąžinote skirtuką, bet forma tuščia. Kodėl?
     answers:
-      - text: Svetainė neišsaugojo to, ką įrašėte.
+      - text: Svetainė neišsaugojo to, ką įrašiau.
         right: true
         why: Puslapis grįžo, bet įrašytą tekstą kartais tenka parašyti iš naujo.
-      - text: Grąžinote ne tą svetainę.
+      - text: Grąžinau ne tą svetainę.
         why: Svetainė ta pati, tik be įrašyto teksto.
       - text: Telefonas sugedo.
         why: Taip būna, kai svetainė neišsaugo formos.

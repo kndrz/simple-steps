@@ -83,7 +83,7 @@ steps:
       src: media/shared/bluetooth/car-code.svg
       alt: 'Telefone ir automobilio ekrane tas pats kodas 482 913. 1 – telefone apibrėžtas tamsus patvirtinimo mygtukas. 2 – toks pat mygtukas apibrėžtas automobilio ekrane.'
       marked: [Susieti]
-    tip: „iPhone“ apie kontaktus paklaus po susiejimo – svetimam automobiliui rinkitės **Neleisti**. Kodai skyrėsi? Pradėkite iš naujo. Prašo įrašyti kodą? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
+    tip: „iPhone“ apie kontaktus paklaus po susiejimo – svetimam automobiliui rinkitės **Neleisti**. Kodai skyrėsi? Pradėkite iš naujo. Prašoma įrašyti kodą? Pažiūrėkite, ar jį rodo automobilio ekranas. Jei ne, bandykite 0000 arba 1234.
   - title: Išbandykite
     kind: do
     away: true
@@ -95,4 +95,4 @@ steps:
 ---
 Kitą kartą telefonas prisijungs pats, kai įjungsite degimą – tik palikite telefone įjungtą „Bluetooth“. Panašiai prijungiamos ir [belaidės ausinės](lesson:58-bluetooth).
 
-Grąžinate nuomotą ar svetimą automobilį? Jo telefono meniu ištrinkite savo telefoną – dažniausiai kartu dings kontaktai ir skambučių istorija.
+Grąžinate nuomotą ar svetimą automobilį? Jo ekrane atidarykite telefono meniu ir ištrinkite savo telefoną – dažniausiai kartu dings kontaktai ir skambučių istorija.

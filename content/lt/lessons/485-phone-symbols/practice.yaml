@@ -24,6 +24,6 @@ check:
         right: true
         why: Atsiras daugiau ženklų.
       - text: Rašau žodį „procentai“.
-        why: Galima, bet ženklas – vos vienu klavišu toliau.
+        why: Galima, bet ženklą rasite paspaudę vos vieną klavišą.
       - text: Paleidžiu telefoną iš naujo.
         why: Telefonas veikia – ženklas tiesiog paslėptas po kitu klavišu.

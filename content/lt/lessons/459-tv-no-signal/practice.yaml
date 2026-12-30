@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 459 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Televizorius rašo, kad nėra signalo, o priedėlio lemputė nedega. Ką darote?
+  - question: Televizorius rodo, kad nėra signalo, o priedėlio lemputė nedega. Ką darote?
     answers:
       - text: Įjungiu priedėlį.
         right: true
@@ -20,10 +20,10 @@ check:
         why: Vaizdas bus tik iš to lizdo, prie kurio prijungtas priedėlis.
   - question: Pultelyje nėra mygtuko su užrašu SOURCE ar INPUT. Ką darote?
     answers:
-      - text: Ieškau šaltinių per mygtuką su nameliu.
+      - text: Paspaudžiu mygtuką su nameliu ir ieškau šaltinių.
         right: true
         why: Šaltinių sąrašas dažnai būna ten.
       - text: Perku naują pultelį.
         why: Šaltinį galima pasirinkti ir be to mygtuko.
       - text: Ištraukiu televizoriaus laidą iš elektros lizdo.
-        why: Tai nepadės – ieškokite šaltinių per mygtuką su nameliu.
+        why: Tai nepadės – paspauskite mygtuką su nameliu ir ieškokite šaltinių.

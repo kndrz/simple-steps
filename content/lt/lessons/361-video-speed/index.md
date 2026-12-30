@@ -23,7 +23,7 @@ order: 630
 group: life
 reviewed: 2026-12-28
 title: Meistras vaizdo įraše dirba per greitai? Sulėtinkite įrašą
-summary: Vaizdo įrašas rodo darbą greičiau, nei spėja rankos? „YouTube“ įrašą galima sulėtinti – judesiai bus ramūs, o kalbą vis tiek suprasite.
+summary: Vaizdo įraše dirbama greičiau, nei spėja jūsų rankos? „YouTube“ įrašą galima sulėtinti – judesiai bus ramūs, o kalbą vis tiek suprasite.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -39,7 +39,7 @@ short:
 steps:
   - title: Kas padės spėti?
     kind: read
-    text: Meistras vaizdo įraše per kelias sekundes nuima ir vėl uždeda dalį. Jūs nespėjate. Ką darote?
+    text: Meistras vaizdo įraše per kelias sekundes nuima ir vėl uždeda detalę. Jūs nespėjate. Ką darote?
     compare:
       - text: Kas kelias sekundes grįžtu atgal
         why: Galima, bet judesys vis tiek per greitas – žiūrėsite jį kelis kartus.
@@ -47,7 +47,7 @@ steps:
       - text: Sulėtinu vaizdo įrašą
         why: Tinka. Tą patį judesį pamatysite ramiai, nuo pradžios iki galo.
         good: true
-  - title: Atidarykite spartą
+  - title: Atidarykite spartos skydelį
     kind: do
     only: [android, iphone]
     away: true
@@ -83,6 +83,6 @@ steps:
     image:
       src: media/shared/howtovideo/search.svg
       alt: '„YouTube“ telefone ir naršyklėje (youtube.com). 1 – telefone apibrėžtas didinamasis stiklas viršuje, kompiuteryje – paieškos laukelis. 2 – abiejuose apibrėžtas pirmasis vaizdo įrašas.'
-    tip: Langas apie slapukus? Paspauskite **Atmesti viską**. Telefone įrašas atsidarė programėlėje „YouTube“? Tinka – sparta keičiama taip pat.
+    tip: Atsirado langas apie slapukus? Paspauskite **Atmesti viską**. Telefone įrašas atsidarė programėlėje „YouTube“? Tinka – sparta keičiama lygiai taip.
 ---
-Sulėtinti verta ir greitą kalbą, pavyzdžiui, kai mokotės kalbos. Kaip sustabdyti vaizdą ir grįžti 10 sekundžių, rodo pamoka [„Darykite pagal vaizdo įrašą žingsnis po žingsnio“](lesson:188-how-to-video).
+Sulėtinti verta ir greitą kalbą, pavyzdžiui, kai mokotės užsienio kalbos. Kaip sustabdyti vaizdą ir grįžti 10 sekundžių atgal, rodo pamoka [„Darykite pagal vaizdo įrašą žingsnis po žingsnio“](lesson:188-how-to-video).

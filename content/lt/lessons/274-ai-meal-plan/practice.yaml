@@ -10,7 +10,7 @@ check:
         why: DI nemato jūsų sandėliuko. Parašykite, ką turite, ir sąrašas sutrumpės.
       - text: Pradedu viską iš naujo kitame pokalbyje.
         why: Meniu geras, tad naujo pokalbio nereikia. Užtenka parašyti, ką išbraukti.
-  - question: Jūsų dukra alergiška riešutams. Ką darote su DI meniu?
+  - question: Jūsų dukra alergiška riešutams, o meniu sudarys DI. Ką darote?
     answers:
       - text: Nieko – DI pats žino, kas kam tinka.
         why: DI nežino apie alergiją, kol nepasakote. O sudėtį tikrinkite patys.
@@ -19,7 +19,7 @@ check:
         why: DI gali suklysti, todėl etiketę parduotuvėje perskaitykite patys.
       - text: Atsisakau meniu – su alergija DI nepadės.
         why: DI padės, jei pasakysite apie alergiją. Sudėtį vis tiek tikrinkite.
-  - question: Sąrašas ilgas ir išmėtytas. Kaip parduotuvėje sutaupyti laiko?
+  - question: Sąrašas ilgas ir išmėtytas, o parduotuvėje norite sutaupyti laiko. Ką darote?
     answers:
       - text: Paprašau DI suskirstyti sąrašą pagal parduotuvės skyrius.
         right: true

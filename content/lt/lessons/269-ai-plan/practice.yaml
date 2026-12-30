@@ -4,8 +4,8 @@ check:
   - question: DI liepė indus supakuoti pirmą savaitę, bet jų reikės iki pat kraustymosi. Ką darote?
     answers:
       - text: Pakuoju indus pirmą savaitę, kaip parašė DI.
-        why: DI nežino, kaip gyvenate. Parašykite jam, kad indų reikės iki galo.
-      - text: Paprašau DI pataisyti – indų reikės iki galo.
+        why: DI nežino, kaip gyvenate. Parašykite jam, kad indų reikės iki paskutinės dienos.
+      - text: Paprašau DI pataisyti – indų reikės iki paskutinės dienos.
         right: true
         why: DI perkels šį darbą į paskutinę savaitę.
       - text: Išmetu visą planą ir darau be jo.

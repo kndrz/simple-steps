@@ -5,18 +5,18 @@ check:
     answers:
       - text: Perku 4 dėžes.
         right: true
-        why: Dėžes reikia apvalinti į didesnę pusę. Su trimis pritrūksite ir teks važiuoti dar kartą.
+        why: Dėžes reikia apvalinti į didesnę pusę. Trijų neužteks, ir teks važiuoti dar kartą.
       - text: Perku 3 dėžes, kaip parašė DI.
         why: 3,3 – daugiau nei 3. Dalies grindų nebus kuo iškloti.
       - text: Perku 3 dėžes ir kelias plyteles atskirai.
         why: Atskirai jų gali ir neparduoti. Paprasčiau iš karto pirkti 4 dėžes.
   - question: 'Parašėte „Grindys 240 × 180“ ir gavote atsakymą „Plotas – 43 200 m²“. Kas negerai?'
     answers:
-      - text: Rašiau centimetrais, o DI suprato metrais.
+      - text: Rašiau centimetrais, o DI palaikė juos metrais.
         right: true
         why: 240 × 180 cm – tai 4,32 m². Rašykite metrais, pavyzdžiui, 2,4 × 1,8 m.
       - text: DI suklydo daugindamas 240 iš 180.
-        why: Sudaugino teisingai, 240 × 180 tikrai yra 43 200. Klaida – vienetuose.
+        why: 'Sudaugino teisingai: 240 × 180 tikrai yra 43 200. Supainioti matavimo vienetai.'
       - text: Nieko, vonios grindims tiek ir reikia.
         why: Tiek užimtų šešios futbolo aikštės. Vonios grindims tai per daug.
   - question: 'Ant dažų skardinės parašyta: 1 litras – 10 m². Sienų plotas – 30 m², dažysite du kartus. Kiek litrų reikia?'
@@ -26,7 +26,7 @@ check:
     answers:
       - text: 6 litrų.
         right: true
-        why: Du kartai – tai 60 m². 60 padalijus iš 10, išeina 6 litrai.
+        why: Du kartai – tai 60 m². 60 padalijus iš 10, gaunami 6 litrai.
       - text: 3 litrų.
         why: Tiek užtektų vienam kartui. Antram kartui reikia dar tiek pat.
       - text: 30 litrų.

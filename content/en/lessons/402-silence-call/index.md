@@ -18,7 +18,7 @@ status: published
 order: 671
 group: talk
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "4fc25b6a0aed", practice: "f0243546d16a"}
+translatedFrom: {lang: lt, source: "bb99ee88e44e", practice: "55b54d16d3ce"}
 title: A call at the wrong moment? Silence it with one button
 summary: Press a button on the side of the phone; the ringing stops, but the call doesn't end. Answer or call back when you can.
 minutes: 2

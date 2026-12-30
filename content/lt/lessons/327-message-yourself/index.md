@@ -18,16 +18,16 @@ order: 596
 group: talk
 reviewed: 2026-12-27
 title: Rašykite žinutes sau – užrašams ir sąrašams
-summary: „WhatsApp“ galite rašyti sau. Pirkinių sąrašas, adresas ar nuotrauka visada bus telefone, o kiti jų nematys.
+summary: Programėlėje „WhatsApp“ galite rašyti ir sau. Pirkinių sąrašas, adresas ar nuotrauka visada bus telefone, o kiti jų nematys.
 minutes: 2
 recipe: how-to
 level: everyday
 teaches: [message-yourself]
-skills: {message-yourself: Rašyti žinutes sau „WhatsApp“}
+skills: {message-yourself: Rašyti žinutes sau programėlėje „WhatsApp“}
 platforms: [android, iphone]
 short:
-  - Pradėkite naują pokalbį. „Android“ telefone paspauskite žalią mygtuką apačioje dešinėje, „iPhone“ – pliusą viršuje dešinėje.
-  - Kontaktų sąrašo viršuje paspauskite save – savo vardą su nuotrauka.
+  - Pradėkite naują pokalbį. „Android“ telefone paspauskite žalią mygtuką apačioje dešinėje, „iPhone“ telefone – pliusą viršuje dešinėje.
+  - Kontaktų sąrašo viršuje paspauskite savo vardą su nuotrauka.
   - Parašykite, ką norite prisiminti, ir išsiųskite.
   - Šį pokalbį matote tik jūs.
 steps:
@@ -56,7 +56,7 @@ steps:
   - title: Pasirinkite save
     kind: do
     away: true
-    text: Kontaktų sąrašo viršuje esate jūs – su savo nuotrauka. Paspauskite save (1).
+    text: Kontaktų sąrašo viršuje esate jūs – su savo nuotrauka. Paspauskite savo vardą (1).
     image:
       src: media/shared/selfnote/pick.svg
       alt: 'Kontaktų sąrašas telefone. Viršuje – trys eilutės su žaliais ženklais. 1 – po jomis apibrėžta pirmoji kontakto eilutė su jūsų nuotrauka.'
@@ -70,4 +70,4 @@ steps:
       alt: 'Pokalbis su savimi telefone, jame jau yra nuotrauka, vieta ir nuoroda. 1 – apačioje apibrėžtas laukelis su įrašytu tekstu. 2 – šalia jo apibrėžtas žalias mygtukas su rodykle.'
     tip: Nuotrauką ar adresą iš kito pokalbio galite persiųsti sau – kaip bet kuriam kontaktui.
 ---
-Pokalbį su savimi rasite sąraše, kaip ir kitus pokalbius. Jūsų žinutės jame liks, kol patys jų neištrinsite. Tik slaptažodžių ir banko kodų čia nerašykite: pametus telefoną, jie gali patekti kitiems.
+Pokalbį su savimi rasite sąraše, kaip ir kitus pokalbius. Jūsų žinutės jame liks, kol patys jų neištrinsite. Tik slaptažodžių ir banko kodų čia nerašykite: pametus telefoną, juos gali perskaityti kiti.

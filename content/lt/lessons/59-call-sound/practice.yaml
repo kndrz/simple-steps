@@ -20,7 +20,7 @@ check:
         why: Telefoną galite padėti šalia ir kalbėtis.
       - text: Lėktuvo režimą.
         why: Jis nutrauks pokalbį.
-  - question: Autobuse skambina gydytojas dėl jūsų tyrimų. Ar įjungti garsiakalbį?
+  - question: Autobuse skambina gydytojas dėl jūsų tyrimų. Ar įjungiate garsiakalbį?
     answers:
       - text: Taip, kad geriau girdėčiau.
         why: Tada pokalbį girdės visas autobusas.

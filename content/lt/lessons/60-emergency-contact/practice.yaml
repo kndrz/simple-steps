@@ -1,6 +1,6 @@
 # The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): each question a new example to judge.
 check:
-  - question: Gatvėje radote užrakintą telefoną. Kaip pranešti savininkui?
+  - question: Gatvėje radote užrakintą telefoną ir norite pranešti savininkui. Ką darote?
     answers:
       - text: Paspaudžiu „Pagalba“ ir skambinu jo artimajam.
         right: true

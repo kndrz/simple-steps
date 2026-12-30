@@ -21,7 +21,7 @@ check:
       - text: Pasirenku „Pridėti prie žodyno“.
         why: Tada naršyklė klaidos nebepabrauktų, bet ji liktų tekste.
       - text: Uždarau meniu ir siunčiu.
-        why: Gavėjas supras, bet pataisyti – vienas spustelėjimas.
+        why: Gavėjas supras, bet klaidą pataisytumėte vienu spustelėjimu.
   - question: Laiške raudonai pabraukta jūsų pavardė. Ką darote?
     answers:
       - text: Palieku arba pridedu prie žodyno.

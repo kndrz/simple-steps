@@ -66,7 +66,7 @@ steps:
     kind: do
     away: none
     sensitive: false
-    text: Pamoką skaitykite ne senajame telefone. Naujajame atidarykite nuotraukas, adresatus ir žinutes (1), paskambinkite (2) ir prisijunkite prie banko. Kas nors neveikia? Senojo nevalykite, pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
+    text: Pamoką skaitykite ne senajame telefone. Naujajame atidarykite nuotraukas, adresatus ir žinutes (1), paskambinkite (2) ir prisijunkite prie banko. Kas nors neveikia? Senojo nevalykite – pirma [viską perkelkite](lesson:63-new-phone) ir [išsaugokite nuotraukas](lesson:36-photo-backup).
     image:
       src: media/shared/erase/check-new.svg
       alt: 'Naujo telefono pradžios ekranas. 1 – viršuje apibrėžtos trys programėlės: nuotraukos, adresatai ir žinutės. 2 – apačioje apibrėžtas žalias ragelis.'
@@ -113,7 +113,7 @@ steps:
       alt: 'Trys „Android“ nustatymų ekranai. 1 – apibrėžta eilutė su slankikliais. 2 – kitame ekrane apibrėžta apatinė eilutė. 3 – trečiame apibrėžta paskutinė eilutė.'
       marked: [Bendrasis valdymas, Atkurti, Gamyklinių duomenų atkūrimas]
       unmarked: {Nustatymai: earlier}
-    tip: Telefonas ne „Samsung“? Ieškokite „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.
+    tip: Telefonas ne „Samsung“? Ieškokite eilutės „Sistema“, tada „Nustatymo iš naujo parinktys“ ir „Ištrinti visus duomenis“.
   - title: Atidarykite trynimo puslapį
     kind: do
     only: [iphone]
@@ -131,23 +131,23 @@ steps:
     away: none
     sensitive: true
     warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
-    text: Paspauskite **Nustatyti iš naujo** (1), įrašykite kodą ir paspauskite **Trinti viską** (2). Jei prašys, įrašykite „Samsung“ slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
+    text: Paspauskite **Nustatyti iš naujo** (1), įrašykite kodą ir paspauskite **Trinti viską** (2). Jei prašys, įrašykite „Samsung“ paskyros slaptažodį. Pasisveikinimo ekranas reiškia, kad baigta.
     image:
       src: media/shared/erase/erase-android.svg
       alt: 'Trys „Android“ ekranai. 1 – po sąrašu apibrėžtas mėlynas mygtukas. 2 – kitame ekrane apibrėžtas raudonas mygtukas. Trečiame – pasisveikinimas su varnele.'
       marked: [Nustatyti iš naujo, Trinti viską]
-    tip: Trynimas gali užtrukti iki valandos, tad palikite telefoną prijungtą prie kroviklio. Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
+    tip: Trynimas gali užtrukti iki valandos, tad palikite telefoną prijungtą prie kroviklio. Telefonas klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Pabaigoje neprisijunkite, tik išjunkite telefoną.
   - title: Išvalykite senąjį telefoną
     kind: do
     only: [iphone]
     away: none
     sensitive: true
     warning: Ištrynę nieko nebegrąžinsite. Rankoje tikrai senasis telefonas?
-    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), tada **Tęsti** (2). Įrašykite kodą ir, jei prašys, „Apple“ paskyros slaptažodį – jis išjungs funkciją „Lokatorius“. Pabaigoje spauskite **Ištrinti „iPhone“** (3).
+    text: Paspauskite **Trinti visą turinį ir nustatymus** (1), tada **Tęsti** (2). Įrašykite kodą ir, jei prašys, „Apple“ paskyros slaptažodį – jis išjungs funkciją „Lokatorius“. Pabaigoje paspauskite **Ištrinti „iPhone“** (3).
     image:
       src: media/shared/erase/erase-iphone.svg
-      alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. 3 – trečiame, atsiradusiame langelyje, apibrėžtas apatinis mygtukas.'
+      alt: 'Trys „iPhone“ ekranai. 1 – apačioje apibrėžta paskutinė eilutė. 2 – kitame ekrane po sąrašu apibrėžtas mėlynas mygtukas. 3 – trečiame, atsiradusiame nedideliame lange, apibrėžtas apatinis mygtukas.'
       marked: [Trinti visą turinį ir nustatymus, Tęsti, Ištrinti „iPhone“]
-    tip: Klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali paprašyti veido ar piršto atspaudo. Pasisveikinimo ekranas reiškia, kad baigta. Neprisijunkite, tik išjunkite telefoną.
+    tip: Telefonas klausia apie eSIM? Numeris jau veikia naujajame, tad ištrinkite ir ją. Trinkite namuose, nes kitur telefonas gali paprašyti veido ar piršto atspaudo. Pasisveikinimo ekranas reiškia, kad baigta. Neprisijunkite, tik išjunkite telefoną.
 ---
 Telefonas tuščias ir paruoštas naujam savininkui.

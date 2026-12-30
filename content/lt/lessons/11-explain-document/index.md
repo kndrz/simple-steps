@@ -118,7 +118,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do
     sensitive: true
@@ -132,7 +132,7 @@ steps:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsidariusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    tip: DI nurodytus punktus raskite popieriuje, kitus puslapius perskaitykite patys. „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
   - title: Parodykite savo sutartį
     kind: do
     sensitive: true
@@ -145,6 +145,6 @@ steps:
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'
-    tip: Sutartis popierinė? Šį žingsnį darykite telefone. Failas dažniausiai būna aplanke **Atsisiuntimai**. „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+    tip: Sutartis popierinė? Šį žingsnį darykite telefone. Failas dažniausiai būna aplanke **Atsisiuntimai**. „ChatGPT“ praneša, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.

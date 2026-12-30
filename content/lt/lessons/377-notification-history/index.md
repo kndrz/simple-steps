@@ -32,18 +32,18 @@ platforms: [android, iphone]
 short:
   - „Android“ telefone pranešimų istoriją įjunkite iš anksto – ji saugo paskutinės paros pranešimus.
   - Istoriją atidarysite nuleidę pranešimus ir apačioje paspaudę „Istorija“.
-  - „iPhone“ senesni pranešimai laukia pranešimų centre – perbraukite žemyn nuo viršutinio kairiojo kampo.
+  - „iPhone“ telefone senesni pranešimai lieka pranešimų centre – perbraukite žemyn nuo viršutinio kairiojo kampo.
   - Išvalyto pranešimo nebėra – atidarykite programėlę, iš kurios jis atėjo.
 steps:
   - title: Kur dingsta pranešimai
     kind: read
     text: Kurjeris atsiuntė pristatymo laiką, o jūs pranešimą perbraukėte jo neperskaitę. Kur jo ieškoti?
     compare:
-      - text: „Android“ pranešimų istorijoje
+      - text: „Android“ telefono pranešimų istorijoje
         why: Taip, jei istorija įjungta. Ji saugo paskutinės paros pranešimus.
         good: true
       - text: Programėlėje, iš kurios jis atėjo
-        why: Taip – žinutė ar laiškas laukia ten, net jei pranešimo nebėra.
+        why: Taip – žinutė ar laiškas tebėra ten, net jei pranešimo nebėra.
         good: true
       - text: Niekur – jis dingo visam laikui
         why: Ne. Dingsta tik pranešimas, o pati žinutė lieka programėlėje.
@@ -52,7 +52,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite „Nustatymai“ › „Pranešimai“ › „Pranešimų istorija“. Įjunkite **Naudoti pranešimų istoriją** (1).
+    text: Atidarykite programėlę „Nustatymai“ › „Pranešimai“ › „Pranešimų istorija“. Įjunkite jungiklį **Naudoti pranešimų istoriją** (1).
     image:
       src: media/shared/nothist/switch-android.svg
       alt: 'Telefone – nustatymų puslapis. 1 – viršuje apibrėžta plati eilutė su įjungtu mėlynu jungikliu.'
@@ -85,6 +85,6 @@ steps:
     image:
       src: media/shared/nothist/centre-older.svg
       alt: 'Telefone tamsiame fone – laikrodis ir pranešimai. 1 – apačioje apibrėžta rodyklė aukštyn. 2 – virš jos apibrėžta senesnių pranešimų krūvelė.'
-    tip: Pranešimą išvalėte? Jo nebebus – atidarykite programėlę, iš kurios jis atėjo.
+    tip: Pranešimą išvalėte? Jo nebėra – atidarykite programėlę, iš kurios jis atėjo.
 ---
 Kaip nutildyti programėlę, kuri siunčia per daug pranešimų, rodo pamoka [Išjunkite įkyrius programėlės pranešimus](lesson:55-app-notifications).

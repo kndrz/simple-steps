@@ -4,7 +4,7 @@ check:
   - question: Paleidote telefoną iš naujo, o jis prašo kodo, nors piršto atspaudą pridėjote. Ką darote?
     image:
       src: media/shared/lock/code-after-restart.svg
-      alt: Telefono ekranas. Viršuje spynelė, po ja šeši tušti apskritimai, apačioje skaičių mygtukai.
+      alt: Telefono ekranas. Viršuje spynelė, po ja šeši tušti apskritimai, apačioje mygtukai su skaitmenimis.
     answers:
       - text: Įrašau kodą.
         right: true

@@ -50,7 +50,7 @@ short:
   - Slaptažodžių, PIN kodų, asmens kodo ir kortelės numerio DI nerašykite.
 explain:
   image: media/shared/explain/well-read-stranger.svg
-  alt: Žmogus ir pagalbininkas prie stalo. Šalia pagalbininko – krūva knygų. Iš trijų jo eilučių dvi pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas užsirašinėja.
+  alt: Žmogus ir pagalbininkas prie stalo. Šalia pagalbininko – krūva knygų. Iš trijų jo eilučių dvi pažymėtos žalia varnele, viena – raudonu kryželiu. Prie gretimo stalo kažkas užsirašinėja.
   lines:
     - DI – tarsi nepažįstamasis prie jūsų stalo, perskaitęs beveik viską.
     - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
@@ -77,7 +77,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+    tip: 'Visi penki dalykai teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Pagaukite DI klystant
     kind: do
     only: [windows, mac, chromebook]
@@ -90,7 +90,7 @@ steps:
       src: media/shared/chatgpt/paste-computer.svg
       alt: '„ChatGPT“ kompiuteryje, adreso eilutėje – chatgpt.com. Pelės žymeklis – teksto laukelyje, apačioje klaviatūroje apibrėžti klavišai Ctrl ir V.'
       marked: [Ctrl, V]
-    tip: '„Mac“ kompiuteryje laikykite nuspaudę Cmd ir paspauskite V. Visi teisingi? Paklauskite apie savo darbą ar pomėgį.'
+    tip: 'Visi penki dalykai teisingi? Paklauskite apie savo darbą ar pomėgį.'
   - title: Kada tikėti, kada tikrinti
     kind: read
     text: 'Ne kiekviena klaida kainuoja vienodai. Ir dar: viską, ką parašote DI, gauna ir saugo jį sukūrusi įmonė. Todėl slaptažodžių, PIN kodų, asmens kodo ir kortelės numerio nerašykite.'

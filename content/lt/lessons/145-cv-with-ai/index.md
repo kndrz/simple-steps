@@ -40,12 +40,12 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
   - 'Savais žodžiais parašykite, kur ir kada dirbote, ką darėte ir ką mokate. Pridėkite: „Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.“'
   - Vardo, telefono, adreso, gimimo datos ir asmens kodo DI nerašykite.
-  - Po atsakymu spauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką.
+  - Po atsakymu paspauskite du lapelius ir įklijuokite tekstą į dokumentą ar laišką.
   - Ten perskaitykite kiekvieną eilutę ir ištrinkite, ko nedarėte. Tada įrašykite vardą ir telefoną.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
-  alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryžiuku.
+  alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryželiu.
   lines:
     - 'Atnešate lapelį su savo darbais: kur dirbote, kiek metų, ką mokate.'
     - DI – tarsi pažįstamas, kuris iš to padaro tvarkingą lapą darbdaviui.
@@ -74,7 +74,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Palyginkite „ChatGPT“ gyvenimo aprašymą su užrašais: ar ko nors nepridėjo?
+      Palyginkite „ChatGPT“ parašytą gyvenimo aprašymą su užrašais: ar ko nors nepridėjo?
     prompt: |
       2016–2025 autoservisas, mechanikas – stabdžiai, tepalai, gedimų paieška kompiuteriu. 2010–2016 sandėlis, krovėjas. Turiu krautuvo pažymėjimą, B ir C kategorijas.
       Parašyk trumpą gyvenimo aprašymą. Nieko nepridėk.

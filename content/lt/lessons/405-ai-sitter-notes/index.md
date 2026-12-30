@@ -52,7 +52,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys atmintinę mūsų sugalvotai kaimynei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys atmintinę mūsų sugalvotai kaimynei. Pažiūrėkite, ką gausite.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Parašyk aiškią atmintinę kaimynei. Savaitę ji šers mano katę ir laistys gėles. Katė ėda ryte ir vakare, po pusę puodelio sauso ėdalo. Vandenį keisti kasdien. Gėles laistyti šeštadienį.'
     image:
@@ -65,7 +65,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys atmintinę mūsų sugalvotai kaimynei. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys atmintinę mūsų sugalvotai kaimynei. Pažiūrėkite, ką gausite.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Parašyk aiškią atmintinę kaimynei. Savaitę ji šers mano katę ir laistys gėles. Katė ėda ryte ir vakare, po pusę puodelio sauso ėdalo. Vandenį keisti kasdien. Gėles laistyti šeštadienį.'
     image:
@@ -101,7 +101,7 @@ steps:
     image:
       src: media/shared/chatgpt/fix-own-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje laukelis padidintas: viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
-    tip: Patikrinkite laikus ir kiekius. Po atsakymu paspauskite du lapelius ir įklijuokite atmintinę žinutėje kaimynui.
+    tip: Patikrinkite laikus ir kiekius. Po atsakymu paspauskite du lapelius ir įklijuokite atmintinę į žinutę kaimynui.
   - title: Dabar – jūsų atmintinė
     kind: do
     only: [windows, mac, chromebook]

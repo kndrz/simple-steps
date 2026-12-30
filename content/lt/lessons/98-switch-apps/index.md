@@ -50,7 +50,7 @@ steps:
     text: |
       Iš ekrano apačios braukite aukštyn ir sustokite viduryje (1). Braukite į šonus ir paspauskite programėlę, į kurią norite grįžti (2).
 
-      Jūsų „iPhone“ apačioje yra apvalus mygtukas? Greitai paspauskite jį du kartus.
+      Jūsų „iPhone“ telefono apačioje yra apvalus mygtukas? Greitai paspauskite jį du kartus.
     image:
       src: media/shared/apps/apps-open.svg
       alt: 'Du „iPhone“ telefonai. 1 – apačioje apibrėžta rodyklė aukštyn nuo ekrano krašto. 2 – kitame ekrane apibrėžta viena iš programėlių kortelių, šalia matyti kitos.'

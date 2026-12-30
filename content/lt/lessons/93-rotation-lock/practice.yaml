@@ -8,7 +8,7 @@ check:
     answers:
       - text: Užrakinu ekrano padėtį.
         right: true
-        why: Ekranas liks stačias, kaip telefoną belaikytumėte.
+        why: Ekranas liks stačias, kad ir kaip laikytumėte telefoną.
       - text: Atsisėdu tiesiai.
         why: Galima, bet nebūtina. Paspaudę vieną mygtuką, galėsite skaityti gulėdami.
       - text: Paleidžiu telefoną iš naujo.
@@ -26,7 +26,7 @@ check:
     answers:
       - text: Ekranas nebesisuks.
         right: true
-        why: Pilkas „Android“ ir raudonas „iPhone“ mygtukas reiškia, kad padėtis užrakinta.
+        why: Pilkas mygtukas „Android“ telefone ir raudonas „iPhone“ telefone reiškia, kad padėtis užrakinta.
       - text: Telefonas užrakintas.
         why: Telefonu naudojatės kaip įprastai, tik ekranas nesisuka.
       - text: Akumuliatorius senka.

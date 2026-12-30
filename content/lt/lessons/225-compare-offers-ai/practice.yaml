@@ -4,20 +4,20 @@ check:
   - question: 'Lyginate du vonios remonto pasiūlymus. DI rašo: „Garantija: A – 2 metai, B – nenurodyta.“ Ką darote?'
     answers:
       - text: B atmetu, nes jis garantijos neduoda.
-        why: „Nenurodyta“ reiškia tik tai, kad pasiūlyme apie ją neparašyta. Paklauskite.
-      - text: Paklausiu B, kokia garantija, ir paprašau atsakyti raštu.
+        why: „Nenurodyta“ reiškia tik tai, kad pasiūlyme apie garantiją neparašyta. Paklauskite.
+      - text: Klausiu meistro B, kokia garantija, ir prašau atsakyti raštu.
         right: true
-        why: DI mato tik tekstą. Atsakyti gali tik pats meistras, o raštas liks jums.
+        why: DI mato tik tekstą. Atsakyti gali tik pats meistras, o rašytinis atsakymas liks jums.
       - text: Manau, kad garantija tokia pati, ir lyginu tik kainas.
         why: Tai spėjimas. Garantijos gali ir nebūti, todėl pirma paklauskite.
-  - question: 'Pasiūlyme: pirmus 2 mėnesius – po 5 €, vėliau – po 15 € per mėnesį. DI rašo, kad per 12 mėnesių mokėsite 120 €. Ką darote?'
+  - question: 'Pasiūlyme rašoma: pirmus 2 mėnesius – po 5 €, vėliau – po 15 € per mėnesį. DI rašo, kad per 12 mėnesių sumokėsite 120 €. Ką darote?'
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas ilgas atsakymas.'
     answers:
       - text: Tikiu. Kompiuteris skaičiuoti moka geriau.
         why: DI gali suklysti ir skaičiuodamas. Čia turi būti 160 €, ne 120 €.
-      - text: Klausiu DI, ar jis tikras. Jei taip, gerai.
+      - text: Klausiu DI, ar tikrai tiek. Jei taip, gerai.
         why: DI gali užtikrintai pakartoti klaidą. Patikimiau suskaičiuoti patiems.
       - text: 'Suskaičiuoju: 10 € ir 150 €, iš viso 160 €.'
         right: true

@@ -22,7 +22,7 @@ check:
     answers:
       - text: Laukiu, gal nieko neatsitiks.
         why: Sukčiai paskyrą gali užvaldyti bet kada.
-      - text: Parašau sukčiams, kad nesinaudotų.
+      - text: Parašau sukčiams, kad liautųsi.
         why: Tai nieko nepakeis.
       - text: Iškart pasikeičiu slaptažodį.
         right: true

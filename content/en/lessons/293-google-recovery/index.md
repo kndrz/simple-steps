@@ -20,7 +20,7 @@ status: published
 order: 562
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "5e341ea2b391", practice: "384659b245a9"}
+translatedFrom: {lang: lt, source: "3ae671eda1ed", practice: "b67dc9da7f37"}
 sensitive: true
 unverified: "The row names come from Google's help page; nobody has seen the number and code screens on a real device"
 title: Get ready to recover your Google account
@@ -73,7 +73,7 @@ steps:
     tip: On a phone, read the code in the notification, without opening the message. A number is already there? Check that it really is your current one.
   - title: Add an email address
     kind: do
-    text: Go back and press **Recovery email** (1). Type another address of yours (2) and press the blue key.
+    text: Go back to the security page and press **Recovery email** (1). Type another address of yours (2) and press the blue key.
     image:
       src: media/shared/recovery/email.svg
       alt: 'Two pages. 1: in the list, the row with an envelope sign, outlined. 2: on the next page, the email box, outlined.'

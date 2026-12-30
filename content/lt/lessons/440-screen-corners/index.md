@@ -32,8 +32,8 @@ skills: {screen-corners: Sutvarkyti ekrano kampų veiksmus}
 platforms: [windows, mac]
 short:
   - Langai nedingo, tik pasislėpė. „Windows“ kompiuteryje spustelėkite tą patį kampą dar kartą – jie grįš.
-  - Kad taip nebenutiktų, užduočių juostos parametruose atidarykite „Užduočių juostos veikimas“ ir nuimkite varnelę nuo paskutinės eilutės.
-  - „Mac“ – „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Nereikalingo kampo meniu pasirinkite brūkšnį „–“.
+  - Kad taip nebenutiktų, užduočių juostos parametruose atidarykite skiltį „Užduočių juostos veikimas“ ir nuimkite varnelę nuo paskutinės eilutės.
+  - „Mac“ kompiuteryje atidarykite nustatymus „System Settings“ › „Desktop & Dock“ › „Hot Corners“. Nereikalingo kampo meniu pasirinkite brūkšnį „–“.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -49,12 +49,12 @@ steps:
     image:
       src: media/shared/corners/windows-corner.svg
       alt: 'Nešiojamasis kompiuteris su tuščiu darbalaukiu. 1 – apibrėžtas pats apatinės juostos dešinysis galas, ten ir pelės žymeklis.'
-    tip: Tą patį daro „Windows“ klavišas ir D – vieną kartą paspaudus langai pasislepia, antrą kartą grįžta.
+    tip: Tą patį padarysite klavišais – laikydami nuspaustą „Windows“ klavišą, paspauskite D. Paspaudus vieną kartą, langai pasislepia, antrą – grįžta.
   - title: Išjunkite kampą
     kind: do
     away: true
     only: [windows]
-    text: Užduočių juostos parametruose atidarykite **Užduočių juostos veikimas** (1). Nuimkite varnelę nuo paskutinės eilutės – **Pasirinkite tolimiausią užduočių juostos kampą, kad būtų rodomas darbalaukis** (2).
+    text: Užduočių juostos parametruose atidarykite skiltį **Užduočių juostos veikimas** (1). Nuimkite varnelę nuo paskutinės eilutės – **Pasirinkite tolimiausią užduočių juostos kampą, kad būtų rodomas darbalaukis** (2).
     image:
       src: media/shared/corners/windows-settings.svg
       alt: 'Parametrų langas. 1 – dešinėje apibrėžta išskleista skiltis. 2 – jos apačioje apibrėžta paskutinė eilutė su pažymėtu langeliu.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     only: [mac]
-    text: Atidarykite nustatymus („System Settings“) › „Desktop & Dock“. Puslapio apačioje spustelėkite **Hot Corners** (1).
+    text: Atidarykite nustatymus „System Settings“ › „Desktop & Dock“. Puslapio apačioje spustelėkite **Hot Corners** (1).
     image:
       src: media/shared/corners/mac-dock.svg
       alt: 'Nustatymų langas. 1 – dešinėje, po jungiklių sąrašu, apibrėžtas mygtukas.'

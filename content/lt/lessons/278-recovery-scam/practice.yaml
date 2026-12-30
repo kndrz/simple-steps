@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 278 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Laiškas iš „advokatų kontoros“ – atgausite 3 000 €, jei sumokėsite 200 € mokestį. Ką darote?
+  - question: Žinutėje iš „advokatų kontoros“ rašoma, kad atgausite 3 000 €, jei sumokėsite 200 € mokestį. Ką darote?
     image:
       src: media/shared/recovery/offer.svg
       alt: 'Telefone – žinutė, prie siuntėjo – svarstyklių ženklas. Joje kelios eilutės, žalia didelė suma ir raudona mažesnė.'
@@ -10,18 +10,18 @@ check:
         right: true
         why: Mokestis iš anksto – sukčių ženklas. Bankas patars, ką daryti.
       - text: Sumoku – 200 € mažiau nei 3 000 €.
-        why: Taip ir skaičiuoja sukčiai. Neatgausite nei 3 000, nei 200 €.
-      - text: Nusiunčiu jiems banko duomenis grąžinimui.
-        why: Su jūsų banko duomenimis sukčiai gali pasiimti dar daugiau.
-  - question: Skambina „pareigūnas“ – jūsų pinigus surado, tik reikia įdiegti programą. Ką darote?
+        why: Sukčiai ir tikisi, kad taip pagalvosite. Neatgausite nei 3 000, nei 200 €.
+      - text: Nusiunčiu jiems banko duomenis, kad grąžintų pinigus.
+        why: Turėdami jūsų banko duomenis, sukčiai gali pasiimti dar daugiau.
+  - question: Skambina „pareigūnas“ ir sako, kad jūsų pinigus surado, tik reikia įdiegti programą. Ką darote?
     answers:
       - text: Padedu ragelį ir skambinu į policiją.
         right: true
         why: Tikri pareigūnai neprašo diegti programų. Numerį surinkite patys.
       - text: Įdiegiu programą, juk tai policija.
-        why: Su tokia programa sukčiai valdys jūsų telefoną ir banką.
+        why: Per tokią programą sukčiai valdys jūsų telefoną ir banko paskyrą.
       - text: Pasakau kodą iš banko žinutės.
-        why: Kodo niekam nesakykite – su juo sukčiai pasiims pinigus.
+        why: Kodo niekam nesakykite – jį sužinoję, sukčiai pasiims pinigus.
   - question: Įmonė garantuoja, kad atgausite visus prarastus pinigus. Ką tai reiškia?
     answers:
       - text: Tai apgaulės ženklas.

@@ -23,7 +23,7 @@ teaches: [silent-mode]
 skills: {silent-mode: Nutildyti telefoną}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibruojantį telefoną arba perbrauktą varpelį.
+  - „Android“ telefone paspauskite garsumo mygtuką šone, tada varpelį virš garsumo juostos. Pasirinkite vibruojančio telefono ženklą arba perbrauktą varpelį.
   - „iPhone“ telefone pastumkite jungiklį kairiajame šone, kad būtų matyti oranžinė spalva. Naujesniame „iPhone“ palaikykite nuspaudę viršutinį mygtuką kairėje.
   - Garsą grąžinsite tuo pačiu būdu.
 steps:
@@ -39,7 +39,7 @@ steps:
     only: [android]
     away: none
     text: |
-      Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibruojantį telefoną (skambutį pajusite) arba perbrauktą varpelį (visiška tyla) (3).
+      Paspauskite garsumo mygtuką (1), tada varpelį virš juostos (2). Pasirinkite vibruojančio telefono ženklą (skambutį pajusite) arba perbrauktą varpelį (visiška tyla) (3).
 
       Garsą grąžinsite taip pat: pasirinkite paprastą varpelį. „Samsung“ telefone spauskite varpelį, kol atsiras reikiamas ženklas.
     image:

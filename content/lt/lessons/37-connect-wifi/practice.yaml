@@ -2,7 +2,7 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys prisijungia savo telefonu (2–4 žingsniai).
 check:
-  - question: Esate svečiuose pas draugą. Kaip prisijungti prie jo „Wi-Fi“?
+  - question: Esate svečiuose pas draugą. Kaip prisijungiate prie jo „Wi-Fi“?
     answers:
       - text: Paprašau pavadinimo ir slaptažodžio, tada renkuosi tinklą.
         right: true

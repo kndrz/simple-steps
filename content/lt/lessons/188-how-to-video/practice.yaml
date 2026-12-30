@@ -7,7 +7,7 @@ check:
       alt: '„YouTube“ paieška telefone ir naršyklėje (youtube.com): tuščias paieškos laukelis su žymekliu, telefone apačioje – klaviatūra.'
     answers:
       - text: Bosch indaplovės apžvalga
-        why: Apžvalga pasakys, ar verta pirkti, bet ne kaip išvalyti filtrą.
+        why: Iš apžvalgos sužinosite, ar verta pirkti, bet ne kaip išvalyti filtrą.
       - text: kaip išvalyti indaplovės filtrą Bosch
         right: true
         why: Darbas ir modelis – rasite vaizdo įrašų būtent apie savo indaplovę.
@@ -22,12 +22,12 @@ check:
         why: Vaizdas palauks. Baigę paleiskite jį toliau.
       - text: Skubu, kad spėčiau kartu.
         why: Skubant lengva suklysti. Sustabdykite vaizdo įrašą.
-  - question: Vaizdo įrašas judesį parodė per greitai, ir nespėjote pamatyti. Kas greičiausia?
+  - question: Vaizdo įrašas judesį parodė per greitai, ir nespėjote pamatyti. Kuris būdas greičiausias?
     answers:
-      - text: Paleisti vaizdo įrašą iš pradžių.
-        why: Galima, bet ilgai. Užtenka grįžti 10 sekundžių.
+      - text: Paleisti vaizdo įrašą nuo pradžios.
+        why: Galima, bet ilgai. Užtenka grįžti 10 sekundžių atgal.
       - text: Ieškoti kito, lėtesnio vaizdo įrašo.
-        why: Nebūtina. Grįžkite 10 sekundžių ir pažiūrėkite dar kartą.
-      - text: Grįžti 10 sekundžių ir pažiūrėti dar kartą.
+        why: Nebūtina. Grįžkite 10 sekundžių atgal ir pažiūrėkite dar kartą.
+      - text: Grįžti 10 sekundžių atgal ir pažiūrėti dar kartą.
         right: true
         why: Telefone du kartus paspauskite kairę vaizdo pusę, kompiuteryje paspauskite J.

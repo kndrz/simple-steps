@@ -31,9 +31,9 @@ uses: [type-text, find-way]
 skills: {street-view: Pažiūrėti gatvės nuotraukas žemėlapyje}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Atidarykite „Google Žemėlapius“ ir paieškoje parašykite adresą.
+  - Atidarykite „Google“ žemėlapius ir paieškoje parašykite adresą.
   - Vietos kortelėje paspauskite nuotrauką su apskritos rodyklės ženklu.
-  - Braukite pirštu ar pele – apsidairysite. Rodyklė ant gatvės nuves į priekį.
+  - Braukite pirštu ar tempkite pele – apsidairysite. Rodyklė ant gatvės nuves į priekį.
   - Baigę paspauskite atgal rodančią rodyklę viršuje kairėje.
 steps:
   - title: Kur tas įėjimas?
@@ -53,7 +53,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite „Google Žemėlapius“ („iPhone“ telefone pirma įdiekite juos iš „App Store“). Viršuje paspauskite paieškos laukelį (1), parašykite adresą ir pasirinkite jį sąraše. Apačioje atsiras vietos kortelė (2).
+    text: Atidarykite „Google“ žemėlapius („iPhone“ telefone pirma įdiekite juos iš „App Store“). Viršuje paspauskite paieškos laukelį (1), parašykite adresą ir pasirinkite jį sąraše. Apačioje atsiras vietos kortelė (2).
     image:
       src: media/shared/streetview/search-phone.svg
       alt: 'Du telefonai su žemėlapiu. 1 – viršuje apibrėžtas paieškos laukelis. 2 – antrame telefone apačioje apibrėžta vietos kortelė su pavadinimu ir mygtukais.'
@@ -62,7 +62,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Kortelėje paslinkite nuotraukas ir paspauskite tą, ant kurios yra apskritos rodyklės ženklas (1). Atsidarys gatvė tokia, kokią matytumėte stovėdami šalia.
+    text: Kortelėje paslinkite nuotraukas ir paspauskite tą, ant kurios yra apskritos rodyklės ženklas (1). Gatvę pamatysite taip, lyg stovėtumėte šalia.
     image:
       src: media/shared/streetview/photo-phone.svg
       alt: 'Du telefonai. 1 – pirmo telefono kortelėje, tarp nuotraukų, apibrėžta nuotrauka su apskritos rodyklės ženklu. Rodyklė veda į antrą telefoną. Jame per visą ekraną – gatvė: namai ir kelias.'
@@ -94,7 +94,7 @@ steps:
     image:
       src: media/shared/streetview/photo-computer.svg
       alt: 'Naršyklės langas su žemėlapiu. 1 – kairėje, vietos kortelės viršuje, apibrėžta nuotrauka su apskritos rodyklės ženklu. 2 – apačioje dešinėje apibrėžtas mažas geltonas žmogiukas.'
-    tip: Žmogiuką nuvilksite taip – nuspauskite ant jo pelės mygtuką ir, neatleisdami, nuveskite ant mėlynos gatvės.
+    tip: 'Žmogiuką nuvilksite taip: nuspauskite ant jo pelės mygtuką ir neatleisdami nuveskite ant mėlynos gatvės.'
   - title: Apsidairykite
     kind: do
     only: [windows, mac, chromebook]

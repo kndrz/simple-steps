@@ -84,7 +84,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
+      Atidarykite programėlę **„Play“ parduotuvė** (1) – spalvotą trikampį. Spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Atsiradusiame sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-android.svg
       alt: 'Du „Android“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su trikampiu. 2 – atsidariusios parduotuvės viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu.'
@@ -96,7 +96,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Sąraše spauskite tą pavadinimą.
+      Atidarykite programėlę **„App Store“** (1) – mėlyną piktogramą su balta raide A. Apačioje dešinėje spauskite didinamąjį stiklą (2) ir parašykite **Wikipedia**. Atsiradusiame sąraše spauskite tą pavadinimą.
     image:
       src: media/shared/apps/store-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – pradžios ekrane apibrėžta parduotuvės piktograma su raide A. 2 – atsidariusios parduotuvės apačioje dešinėje apibrėžtas apskritas mygtukas su didinamuoju stiklu.'
@@ -112,7 +112,7 @@ steps:
       src: media/shared/apps/page-android.svg
       alt: 'Programėlės puslapis „Android“ parduotuvėje. Dešinėje padidinta: 1 – po pavadinimu „Wikipedia“ apibrėžtas kūrėjas „Wikimedia Foundation“, 2 – apibrėžtas platus tamsus mygtukas.'
       marked: [Įdiegti]
-    tip: „Wikipedia“ puslapyje – milijonai atsisiuntimų. Vietoje mygtuko **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
+    tip: Programėlės „Wikipedia“ puslapyje rodomi milijonai atsisiuntimų. Vietoje mygtuko **Įdiegti** matote kainą? Programėlė mokama. „Wikipedia“ nemokama ir be reklamų.
   - title: Patikrinkite ir įdiekite
     kind: do
     only: [iphone]
@@ -151,7 +151,7 @@ steps:
     image:
       src: media/shared/apps/results.svg
       alt: 'Paieškos rezultatai telefono parduotuvėje. Dešinėje padidinta: 1 – pirmoje eilutėje tamsi reklamos žymė, 2 – apibrėžta antroji eilutė.'
-    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Paskui pinigus ji nurašys pati. Tą langą uždarykite kryžiuku.
+    tip: Kūrėjas turi būti ta įmonė ar įstaiga, kurios programėlės ieškote, – pavyzdžiui, jūsų bankas. Programėlė siūlo „3 dienas nemokamai“ ir prašo patvirtinti? Paskui pinigus ji nurašys pati. Tą langą uždarykite kryželiu.
     warning: 'Įdiegti liepia skambinantis žmogus? Padėkite ragelį: taip sukčiai perima telefoną.'
 ---
 Banko, orų ar autobusų bilietų programėlę įsidiegsite lygiai taip pat.

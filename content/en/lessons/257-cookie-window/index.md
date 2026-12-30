@@ -26,7 +26,7 @@ status: published
 order: 526
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "107ade3b0da8", practice: "7a7f144f4cfd"}
+translatedFrom: {lang: lt, source: "8b6104703fd6", practice: "5420976f1a0d"}
 countryChecked: [step 2 tip]
 title: A website asks about cookies? What to press
 summary: Almost every website first shows a window about cookies. You can say no – the site still works, but won't let ad companies track you.

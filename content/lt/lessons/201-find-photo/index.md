@@ -39,13 +39,13 @@ platforms: [android, iphone]
 short:
   - Atidarykite programėlę „Nuotraukos“ ir apačioje paspauskite paiešką (didinamąjį stiklą).
   - Įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“.
-  - Nerado? Įrašykite vietą, mėnesį arba metus.
+  - Neradote? Įrašykite vietą, mėnesį arba metus.
   - „Android“ telefone paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
-  - Vis tiek neradote? Slinkite nuotraukas iki to laiko, kai fotografavote.
+  - Vis tiek neradote? Slinkite per nuotraukas iki to laiko, kai fotografavote.
 steps:
   - title: Kokį žodį rašyti?
     kind: read
-    text: Paieškai reikia užuominos. Kuri iš šių tinka?
+    text: Paieškai reikia užuominos. Kurios iš šių tinka?
     compare:
       - text: Šuo
         why: Tinka. Tai matyti nuotraukoje.
@@ -60,7 +60,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Ten parašyta „Klausti“? Spauskite šį žodį. Paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
+    text: Atidarykite „Google“ programėlę **Nuotraukos**. Apačioje paspauskite **Paieška** (1). Ten parašyta „Klausti“? Paspauskite šį žodį. Paieška randa tik tas nuotraukas, kurios turi atsarginę kopiją.
     image:
       src: media/shared/findphoto/open-android.svg
       alt: 'Telefonas su nuotraukų tinkleliu. Apatinė juosta padidinta dešinėje: 1 – apibrėžtas skirtukas su didinamuoju stiklu.'
@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite paieškos laukelį (1) ir įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“. Klaviatūroje paspauskite paieškos mygtuką (2). Nerado? Kitame žingsnyje ieškosite kitaip.
+    text: Paspauskite paieškos laukelį (1) ir įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“. Klaviatūroje paspauskite paieškos mygtuką (2). Neradote? Kitame žingsnyje ieškosite kitaip.
     image:
       src: media/shared/findphoto/type-android.svg
       alt: 'Du telefonai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis viršuje, 2 – padidintas ir apibrėžtas klaviatūros mygtukas su didinamuoju stiklu. Dešinėje – rastos šunų nuotraukos.'
@@ -91,7 +91,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paieškos laukelyje (1) įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“. Klaviatūroje paspauskite mėlyną paieškos mygtuką (2). Nerado? Kitame žingsnyje ieškosite kitaip.
+    text: Paieškos laukelyje (1) įrašykite, kas nuotraukoje matyti, pavyzdžiui, „šuo“. Klaviatūroje paspauskite mėlyną paieškos mygtuką (2). Neradote? Kitame žingsnyje ieškosite kitaip.
     image:
       src: media/shared/findphoto/type-iphone.svg
       alt: 'Du „iPhone“ ekranai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis virš klaviatūros, 2 – padidintas ir apibrėžtas mėlynas klaviatūros mygtukas. Dešinėje – rastos šunų nuotraukos.'
@@ -114,7 +114,7 @@ steps:
       src: media/shared/findphoto/when-iphone.svg
       alt: 'Du „iPhone“ ekranai. Kairėje 1 – padidintas ir apibrėžtas paieškos laukelis virš klaviatūros, 2 – padidintas ir apibrėžtas mėlynas klaviatūros mygtukas. Dešinėje – rastų nuotraukų tinklelis.'
     tip: Kai rašote, telefonas pats siūlo vietas ir datas. Matote tinkamą? Paspauskite ją.
-  - title: Nerado? Slinkite iki to laiko
+  - title: Neradote? Slinkite iki to laiko
     kind: do
     only: [android]
     away: true
@@ -123,7 +123,7 @@ steps:
       src: media/shared/findphoto/date-android.svg
       alt: 'Du telefonai. 1 – padidinto paieškos laukelio kairėje apibrėžta rodyklė atgal. 2 – visų nuotraukų tinklelyje geltona rodyklė rodo aukštyn.'
     tip: Slinkti tektų ilgai? Slenkant dešiniajame krašte gali pasirodyti slankiklis. Pavilkite jį žemyn – metai keisis greičiau.
-  - title: Nerado? Slinkite iki to laiko
+  - title: Neradote? Slinkite iki to laiko
     kind: do
     only: [iphone]
     away: true
@@ -133,4 +133,4 @@ steps:
       alt: 'Du „iPhone“ ekranai. 1 – padidinto paieškos laukelio dešinėje apibrėžtas kryželis. 2 – visų nuotraukų tinklelyje geltona rodyklė rodo žemyn.'
     tip: Matote aplankus, o ne nuotraukas? Apačioje paspauskite **Biblioteka**.
 ---
-Radote? Paspauskite nuotrauką ir galėsite ją nusiųsti ar parodyti. Panašiai randamas ir [senas el. laiškas](lesson:114-search-email). „Android“ paieškai reikia [atsarginės kopijos](lesson:36-photo-backup).
+Radote? Paspauskite nuotrauką ir galėsite ją nusiųsti ar parodyti. Panašiai randamas ir [senas el. laiškas](lesson:114-search-email). „Android“ telefono paieškai reikia [atsarginės kopijos](lesson:36-photo-backup).

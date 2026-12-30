@@ -34,7 +34,7 @@ steps:
   - title: Gavote PDF formą
     kind: read
     text: |
-      Seniūnija atsiuntė PDF prašymo formą. Ją reikia užpildyti ir grąžinti.
+      Seniūnija atsiuntė prašymo formą PDF formatu. Ją reikia užpildyti ir grąžinti.
     compare:
       - text: Išspausdinti, užpildyti ranka ir nuskenuoti
         why: Ilgai truks, o ranka rašytą tekstą sunkiau perskaityti.
@@ -50,7 +50,7 @@ steps:
     image:
       src: media/shared/pdf/pdf-fill.svg
       alt: 'Atidarytas dokumentas su keturiais melsvais laukeliais. 1 – apibrėžtas pirmasis laukelis su tekstu ir mirksinčiu brūkšneliu.'
-    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – kaip jį rasti, rodo 53 pamoka. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys šioje programoje – pildoma lygiai taip.
+    tip: Atsiųstą PDF rasite aplanke „Atsisiuntimai“ („Mac“ – „Downloads“) – kaip jį rasti, rodo 53 pamoka. Įdiegta „Adobe Acrobat Reader“? Tada PDF atsidarys šioje programoje – pildoma lygiai taip pat.
   - title: Išsaugokite
     kind: do
     only: [windows]
@@ -93,4 +93,4 @@ steps:
       alt: 'Failų langas su dviem dokumentais. 1 – apibrėžtas antrasis, su mėlynomis eilutėmis.'
     tip: Atsidaro tuščias? Tikriausiai atidarėte senąjį failą iš laiško. Ieškokite to su pavarde.
 ---
-Spustelite, o laukelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Užpildytą formą išsiųsti padės 51 pamoka.
+Spustelite, o laukelio nėra? Tai nuskenuotas lapas, ne forma. Tada išspausdinkite, užpildykite ranka ir nuskenuokite telefonu. Kaip išsiųsti užpildytą formą, rodo 51 pamoka.

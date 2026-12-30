@@ -17,12 +17,12 @@ check:
     answers:
       - text: Padedu ragelį ir skambinu į banką kortelėje nurodytu numeriu.
         right: true
-        why: Tai sukčiai. Bankas taip nedaro, o tikras numeris yra kortelės nugarėlėje.
+        why: Tai sukčiai. Bankas taip nedaro, o tikras numeris yra kitoje kortelės pusėje.
       - text: Parodau – juk skambina bankas.
         why: Sukčiai pamatytų jūsų kodus ir išsineštų pinigus.
       - text: Parodau, bet tik trumpam, kol jis patikrins.
         why: Užtenka kelių sekundžių, kad pamatytų kodą.
-  - question: Draugas padėjo susitvarkyti telefone. Kaip baigti rodyti ekraną?
+  - question: Draugas padėjo susitvarkyti su telefonu. Kaip baigiate rodyti ekraną?
     answers:
       - text: Sustabdau rodymą arba baigiu pokalbį.
         right: true

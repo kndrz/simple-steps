@@ -13,7 +13,7 @@ status: published
 order: 584
 group: internet
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1127c0c11896", practice: "ac3ec701fba3"}
+translatedFrom: {lang: lt, source: "81ac2a267b9f", practice: "5f8eedda5feb"}
 unverified: "The steps come from Google Translate's help; nobody has seen “Download translation” on a real screen"
 title: A document in another language? Translate the whole file
 summary: A contract, a manual or a letter came as a PDF or Word file in another language? Google Translate on a computer translates the whole file at once.
@@ -29,6 +29,7 @@ short:
   - Choose the languages, click **Browse your computer** and choose the file.
   - Click **Translate**, then **Download translation**.
   - The translation may have mistakes. Show an important document to someone who knows the language.
+open: {url: https://translate.google.com, label: translate.google.com, name: Google Translate}
 steps:
   - title: Why the whole file
     kind: read

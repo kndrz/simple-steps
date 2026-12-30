@@ -73,4 +73,4 @@ steps:
       alt: 'Du telefonai. 1 – apačioje apibrėžtas pirmasis skirtukas. 2 – viršuje apibrėžtas pirmasis žmogus iš trijų eilėje.'
       marked: [Skambučiai]
 ---
-Pažymėkite ir kitus artimus žmones – šeimą, gydytoją, kaimyną. Persigalvojote? Iš mėgstamiausių juos galite bet kada pašalinti, kontaktas liks.
+Pažymėkite ir kitus artimus žmones – šeimą, gydytoją, kaimyną. Persigalvojote? Iš mėgstamiausių žmogų galite bet kada pašalinti – kontaktas liks.

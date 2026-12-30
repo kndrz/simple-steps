@@ -26,8 +26,8 @@ skills: {text-shortcuts: Susikurti teksto trumpinį klaviatūroje}
 platforms: [android, iphone]
 short:
   - Dažnai rašomą tekstą išsaugokite su trumpiniu, pavyzdžiui, adresą su „adr“.
-  - „Android“ telefone – klaviatūros nustatymuose, asmeniniame žodyne.
-  - „iPhone“ telefone – klaviatūros nustatymų skiltyje „Teksto keitimas“.
+  - „Android“ telefone trumpinį sukursite klaviatūros nustatymuose, asmeniniame žodyne.
+  - „iPhone“ telefone jį sukursite klaviatūros nustatymų skiltyje „Teksto keitimas“.
   - Parašysite trumpinį – klaviatūra pasiūlys visą tekstą.
 steps:
   - title: Kelios raidės vietoje viso adreso
@@ -36,12 +36,12 @@ steps:
     image:
       src: media/shared/textshort/idea.svg
       alt: 'Telefone – pokalbis ir klaviatūra. Laukelyje parašytos trys raidės, virš klaviatūros pasiūlymas – ilgas tekstas mėlyname fone.'
-    warning: Slaptažodžių ir kortelės numerių čia neišsaugokite – klaviatūra juos pasiūlytų bet kur.
+    warning: Slaptažodžių ir kortelės numerių čia nesaugokite – klaviatūra juos pasiūlytų bet kur.
   - title: Atidarykite asmeninį žodyną
     kind: do
     away: true
     only: [android]
-    text: Klaviatūros viršuje paspauskite keturių kvadratėlių ženklą, tada krumpliaratį. Nustatymuose paspauskite eilutę su knygos ženklu (1), tada asmeninį žodyną ir savo kalbą.
+    text: Atidarykite pokalbį. Klaviatūros viršuje paspauskite keturių kvadratėlių ženklą, tada krumpliaratį. Nustatymuose paspauskite eilutę su knygos ženklu (1), tada asmeninį žodyną ir savo kalbą.
     image:
       src: media/shared/textshort/settings-android.svg
       alt: 'Telefone – klaviatūros nustatymų sąrašas su ženklais kairėje. 1 – apibrėžta eilutė su knygos ženklu.'
@@ -67,11 +67,11 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite pokalbį. Palaikykite šypsenėlę ar gaublį po klaviatūra ir paspauskite „Klaviatūros nustatymai“, tada „Teksto keitimas“. Viršuje paspauskite pliusą (1).
+    text: Atidarykite pokalbį. Palaikykite pirštą ant šypsenėlės ar gaublio po klaviatūra ir paspauskite „Klaviatūros nustatymai“, tada „Teksto keitimas“. Viršuje paspauskite pliusą (1).
     image:
       src: media/shared/textshort/settings-iphone.svg
       alt: 'Telefone – sąrašas su paieškos laukeliu ir keturiomis eilutėmis. 1 – viršuje dešinėje apibrėžtas pliusas.'
-    tip: Tą patį rasite programėlėje „Nustatymai“ – „Bendrieji“, tada „Klaviatūra“ ir „Teksto keitimas“.
+    tip: Tą patį rasite programėlėje „Nustatymai“ – paspauskite „Bendrieji“, tada „Klaviatūra“ ir „Teksto keitimas“.
   - title: Įrašykite frazę ir trumpinį
     kind: do
     away: true
@@ -91,4 +91,4 @@ steps:
       src: media/shared/textshort/use-iphone.svg
       alt: 'Telefone – pokalbis ir klaviatūra. Laukelyje parašytos trys raidės. 1 – virš klaviatūros apibrėžtas pasiūlymas su ilgu tekstu.'
 ---
-Trumpinių galite susikurti kiek norite: adresui, el. paštui, dažnam atsakymui. Kai rankos užimtos, padeda balsas – rodo pamoka [Rašykite balsu](lesson:66-voice-typing).
+Trumpinių galite susikurti kiek norite: adresui, el. pašto adresui, dažnam atsakymui. Kai rankos užimtos, padeda balsas. Kaip juo rašyti, rodo pamoka [„Rašykite balsu“](lesson:66-voice-typing).

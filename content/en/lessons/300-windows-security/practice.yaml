@@ -14,7 +14,7 @@ check:
         why: A red cross means the protection isn't complete.
       - text: I buy another antivirus program.
         why: No need. Just turn on what's turned off.
-  - question: A website pops up a window, “5 viruses found! Call now!” What is it?
+  - question: A website pops up a window, “5 viruses found! Call now!” What do you do?
     answers:
       - text: A scam – I close the tab.
         right: true

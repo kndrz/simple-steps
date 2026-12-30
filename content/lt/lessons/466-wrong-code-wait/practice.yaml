@@ -2,7 +2,7 @@
 check:
   - question: 'Telefone parašyta: „Bandykite dar kartą po 30 sekundžių“. Kodėl?'
     answers:
-      - text: Kodas kelis kartus įvestas neteisingai.
+      - text: Kodas kelis kartus įrašytas neteisingai.
         right: true
         why: Taip telefonas saugo jūsų duomenis.
       - text: Telefonas sugedo.
@@ -11,19 +11,19 @@ check:
         why: Laukti liepiama dėl neteisingo kodo.
   - question: Laikas baigėsi. Ką darote dabar?
     answers:
-      - text: Lėtai įvedu kodą ir žiūriu į kiekvieną mygtuką.
+      - text: Lėtai įrašau kodą ir žiūriu į kiekvieną mygtuką.
         right: true
-        why: Nesiskubinkite – kiekviena klaida laukimą pailgina.
+        why: Neskubėkite – kiekviena klaida laukimą pailgina.
       - text: Greitai bandau kelis kitus kodus.
         why: Kiekviena klaida laukimą pailgins.
       - text: Nešu telefoną į taisyklą.
-        why: Telefonas sveikas – užtenka įvesti teisingą kodą.
+        why: Telefonas sveikas – užtenka įrašyti teisingą kodą.
   - question: Kas bus, jei spėliosite kodą toliau?
     answers:
       - text: Laukti teks vis ilgiau.
         right: true
-        why: Todėl kodą įveskite lėtai.
+        why: Kiekviena klaida laukimą pailgina, todėl kodą įrašykite lėtai.
       - text: Telefonas pats pakeis kodą.
         why: Kodas liks tas pats.
       - text: Telefonas pats atsirakins.
-        why: Jis atsirakins tik įvedus teisingą kodą.
+        why: Jis atsirakins tik įrašius teisingą kodą.

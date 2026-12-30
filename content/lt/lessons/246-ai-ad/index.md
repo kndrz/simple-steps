@@ -48,7 +48,7 @@ steps:
     text: |
       „ChatGPT“ parašys skelbimą žmogui, kuris pjauna žolę ir genėja krūmus.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: Parašyk trumpą skelbimą vietos „Facebook“ grupei. Pjaunu žolę ir genėju krūmus. Dirbu darbo dienomis po 17 val. ir savaitgaliais. Kaina – nuo 20 eurų už valandą. Rašyk paprastai, be šauktukų, iki 60 žodžių. Nepridėk nieko, ko neparašiau.
+    prompt: Parašyk trumpą skelbimą vietos „Facebook“ grupei. Pjaunu žolę ir genėju krūmus. Dirbu darbo dienomis po 17 valandos ir savaitgaliais. Kaina – nuo 20 eurų už valandą. Rašyk paprastai, be šauktukų, iki 60 žodžių. Nepridėk nieko, ko neparašiau.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -61,7 +61,7 @@ steps:
     text: |
       „ChatGPT“ parašys skelbimą žmogui, kuris pjauna žolę ir genėja krūmus.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: Parašyk trumpą skelbimą vietos „Facebook“ grupei. Pjaunu žolę ir genėju krūmus. Dirbu darbo dienomis po 17 val. ir savaitgaliais. Kaina – nuo 20 eurų už valandą. Rašyk paprastai, be šauktukų, iki 60 žodžių. Nepridėk nieko, ko neparašiau.
+    prompt: Parašyk trumpą skelbimą vietos „Facebook“ grupei. Pjaunu žolę ir genėju krūmus. Dirbu darbo dienomis po 17 valandos ir savaitgaliais. Kaina – nuo 20 eurų už valandą. Rašyk paprastai, be šauktukų, iki 60 žodžių. Nepridėk nieko, ko neparašiau.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -111,4 +111,4 @@ steps:
 ---
 Po atsakymu paspauskite du lapelius – taip skelbimą nukopijuosite. Įklijuokite jį ten, kur skelbsite: vietos grupėje ar skelbimų svetainėje. Po juo įrašykite savo telefono numerį. Skelbimą galite ir atsispausdinti skelbimų lentai.
 
-Rašykite tik tai, kas tiesa: jei skelbimas pažada daugiau, nei darote, klientas nusivils. Kaip nusikopijuoti tekstą, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste).
+Rašykite tik tai, kas tiesa: jei skelbime pažadėsite daugiau, nei darote, klientas nusivils. Kaip nusikopijuoti tekstą, rodo pamoka [„Nukopijuokite ir įklijuokite“](lesson:25-copy-paste).

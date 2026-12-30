@@ -11,7 +11,7 @@ check:
         why: Galite ką nors netyčia įjungti ar užsisakyti. Pirma paklauskite DI.
       - text: Uždarau, reikia mokėti angliškai.
         why: 'Anglų kalbos mokėti nereikia: DI išvers kiekvieną mygtuką.'
-  - question: „Claude“ prašo telefono numerio kodui. Kieno numerį rašote?
+  - question: „Claude“ prašo telefono numerio, į kurį atsiųs kodą. Kieno numerį rašote?
     answers:
       - text: Savo.
         right: true

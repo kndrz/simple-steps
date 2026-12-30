@@ -39,7 +39,7 @@ steps:
       - text: Sveikinimas, kuris išeis lygiai vidurnaktį
         why: Tinka. Jūs miegosite, o sveikinimas atkeliaus pirmas.
         good: true
-      - text: Priminimas, kurį klientas gaus rytoj 8 val.
+      - text: Priminimas, kurį klientas gaus rytoj 8 valandą
         why: Tinka. Parašote vakare ir nepamirštate, o klientas gauna ryte.
         good: true
       - text: Skubi žinia, kurią žmogus turi gauti dabar
@@ -53,12 +53,12 @@ steps:
     image:
       src: media/shared/sms/schedule-hold-android.svg
       alt: 'Du pokalbio ekranai. Pirmame 1 – apačioje dešinėje apibrėžtas mėlynas siuntimo mygtukas. Antrame – iš apačios iškilęs sąrašas, 2 – apibrėžta pirma eilutė su laikrodžiu.'
-    tip: Norite kito laiko? Paspauskite paskutinę eilutę, pasirinkite dieną ir valandą, tada „Kitas“.
+    tip: Norite kito laiko? Paspauskite paskutinę eilutę, pasirinkite dieną ir valandą, tada paspauskite „Kitas“.
   - title: Paspauskite pliusą
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite pokalbį programėlėje „Žinutės“. Kairėje nuo laukelio paspauskite pliusą (1), tada **Siųsti vėliau** (2).
+    text: Atidarykite pokalbį programėlėje „Žinutės“. Laukelio kairėje paspauskite pliusą (1), tada **Siųsti vėliau** (2).
     image:
       src: media/shared/sms/schedule-later-iphone.svg
       alt: 'Du pokalbio ekranai. Pirmame 1 – apačioje kairėje apibrėžtas pliusas. Antrame – sąrašas su apvaliais ženklais, 2 – apibrėžta eilutė su laikrodžiu.'

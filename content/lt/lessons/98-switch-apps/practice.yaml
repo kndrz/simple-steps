@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 98 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Rašėte žinutę, bet atidarėte nuotraukas. Kaip grįžti prie žinutės?
+  - question: Rašėte žinutę, bet atidarėte nuotraukas. Kaip grįžtate prie žinutės?
     answers:
       - text: Grįžtu per programėlių sąrašą.
         right: true

@@ -13,7 +13,7 @@ check:
         why: Atsakymas gali vėl būti ilgas. Pasakykite, ko norite.
       - text: Uždarau – DI man netinka.
         why: Užtenka vieno prašymo, ir atsakymas pasikeis.
-  - question: Norite instrukcijos, kurią būtų lengva sekti darant. Ko paprašote?
+  - question: Norite instrukcijos, pagal kurią būtų patogu dirbti. Ko paprašote?
     answers:
       - text: „Atsakyk sunumeruotais žingsniais.“
         right: true
@@ -30,4 +30,4 @@ check:
       - text: Kiekvieną žodį susirandu žodyne internete.
         why: Galima, bet ilgai. Paprašykite DI pasakyti paprasčiau.
       - text: Nieko – daugmaž vis tiek suprasiu.
-        why: Darant ką nors svarbaus, daugmaž gali neužtekti. Paprašykite paprasčiau.
+        why: Darant ką nors svarbaus, „daugmaž“ gali neužtekti. Paprašykite paprasčiau.

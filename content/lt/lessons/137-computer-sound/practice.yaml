@@ -1,9 +1,9 @@
 # „Pasitikrinkite“ 137 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Vaizdo pokalbyje kolega kalba, o jūs nieko negirdite. Kur žiūrite pirmiausia?
+  - question: Vaizdo pokalbyje kolega kalba, o jūs nieko negirdite. Ką darote pirmiausia?
     answers:
-      - text: Į garso nustatymus prie laikrodžio.
+      - text: Pažiūriu į garso ženklą prie laikrodžio.
         right: true
         why: Ten matysite, ar garsas nenutildytas.
       - text: Skambinu meistrui, kad pataisytų kompiuterį.

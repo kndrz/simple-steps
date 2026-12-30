@@ -18,7 +18,7 @@ check:
       - text: Nemoku – tai sukčiai.
         right: true
         why: Valstybės įspėjime pinigų neprašoma.
-  - question: Kaip sužinoti daugiau apie pavojų, apie kurį įspėjo telefonas?
+  - question: Telefonas įspėjo apie pavojų, ir norite sužinoti daugiau. Ką darote?
     answers:
       - text: Įjungiu radiją ar televizorių.
         right: true

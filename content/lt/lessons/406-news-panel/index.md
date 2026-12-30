@@ -30,7 +30,7 @@ short:
   - Dešiniuoju pelės mygtuku spustelėkite tuščią užduočių juostos vietą ir pasirinkite „Užduočių juostos parametrai“.
   - Išjunkite jungiklį „Valdikliai“. Orai ir naujienos nebeiššoks.
 steps:
-  - title: Kas tai
+  - title: Kas tai?
     kind: read
     text: Užduočių juostos kairėje rodomi orai (1). Užvedus ant jų pelės žymeklį, iššoka langas su naujienomis (2). Tai „Windows“ valdikliai. Antraštės ten dažnai gąsdina ar vilioja, bet tai tik naujienos ir reklama.
     image:

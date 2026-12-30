@@ -17,7 +17,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/language/); every name is a bar.
 id: 128-phone-language
 status: published
-translatedFrom: {lang: lt, source: "faaeded0d652", practice: "4f7df0c4f873"}
+translatedFrom: {lang: lt, source: "6c5bc4c84f6a", practice: "4f7df0c4f873"}
 order: 368
 group: device
 reviewed: 2026-12-26
@@ -48,13 +48,13 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifying glass (1). Type “lang” and press the first result (2). No such letters, or the search finds nothing? Press “Stuck?” at the top.
+    text: Open **Settings** and press the magnifying glass (1). Type “lang” and press the first result (2). No such letters, or the search finds nothing? Press “Stuck?” at the top of this lesson.
     image:
       src: media/shared/language/lang-find-android.svg
       alt: 'Two Android phones. 1: at the top of Settings, the search box with a magnifying glass, circled. 2: in the search results, the first line with a globe sign, circled.'
       marked: [magnifying glass]
       unmarked: {Settings: earlier}
-    tip: At the bottom of Settings, open the line with an “i” in a circle, then the line with a globe. On a Samsung, open the line with sliders, then the very first line.
+    tip: It also works without the search. At the bottom of Settings, open the line with an “i” in a circle, then the line with a globe. On a Samsung, open the line with sliders, then the very first line.
   - title: Add your language
     kind: do
     only: [android]

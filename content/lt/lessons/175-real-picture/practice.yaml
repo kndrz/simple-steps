@@ -9,7 +9,7 @@ check:
         why: Kitas nuotraukas irgi galima paimti iš kitur. Jos neįrodo, kad butas yra.
       - text: Nieko nemoku, kol nepamatau buto.
         right: true
-        why: Nuotraukos paimtos iš kitur, todėl tikėti galima tik pačiu butu.
+        why: Nuotraukos paimtos iš kitur. Patikėti galima tik pamačius patį butą.
   - question: Draugė persiuntė nuotrauką – ryklys plaukia užlieta gatve. Paieška nieko nerado. Ką tai reiškia?
     answers:
       - text: Dar neaišku, ar ji tikra.

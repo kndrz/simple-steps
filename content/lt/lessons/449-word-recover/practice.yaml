@@ -22,8 +22,8 @@ check:
     answers:
       - text: Išsaugoti dokumentą vos pradėjus rašyti.
         right: true
-        why: Paskui kartais išsaugokite jį dar kartą.
+        why: Kas išsaugota, nedings. Paskui kartais išsaugokite dokumentą dar kartą.
       - text: Rašyti tik trumpus dokumentus, ne ilgesnius nei puslapis.
-        why: Užsidaryti gali ir trumpas.
-      - text: Niekada visai neišjungti kompiuterio.
+        why: „Word“ gali užsidaryti ir rašant trumpą dokumentą.
+      - text: Niekada neišjungti kompiuterio.
         why: Išsijungti jis gali ir pats.

@@ -2,7 +2,7 @@
 check:
   - question: Atidarote dokumento nuorodą, o ekrane parašyta, kad reikia prieigos. Ką tai reiškia?
     answers:
-      - text: Savininkas dokumento su manimi dar nebendrino.
+      - text: Savininkas dar nesuteikė man prieigos.
         right: true
         why: Paprašykite prieigos.
       - text: Nuoroda sugedo ir neveiks.

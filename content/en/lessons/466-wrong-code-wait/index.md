@@ -22,7 +22,7 @@ unverified: "nobody has seen the words Samsung and other Android phones show aft
 order: 735
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "63f29ee3d40f", practice: "9b5d57c96805"}
+translatedFrom: {lang: lt, source: "42b1cda3bb15", practice: "059e38b58461"}
 title: The phone makes you wait after wrong codes? Wait, then type the code slowly
 summary: The code was typed wrong a few times, and the phone tells you to try later? It's protection against thieves, not a fault. Wait, then type the code slowly; each new mistake makes the wait longer.
 minutes: 2

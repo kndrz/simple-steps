@@ -13,7 +13,7 @@ check:
         why: Tokius galėjo prirašyti už pinigus. Pirma patikrinkite kitur.
       - text: Penkios žvaigždutės – vadinasi, prekė gera.
         why: Žvaigždutės nieko neįrodo, jei atsiliepimai netikri.
-  - question: Kurie atsiliepimai naudingiausi renkantis?
+  - question: Kurie atsiliepimai naudingiausi renkantis prekę?
     answers:
       - text: Konkretūs – su pliusais ir minusais.
         right: true

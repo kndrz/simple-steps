@@ -116,4 +116,4 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžtas jūsų parašytas tekstas.'
     tip: Kainas ir prekes patikrinkite parduotuvėje – DI gali suklysti arba nežinoti, kas parduodama dabar.
 ---
-Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question). Prie dovanos norite ir atviruko? Paveikslėlį jam sukurti padės pamoka [„Paveikslėlį gimtadienio atvirukui sukurs DI“](lesson:178-ai-card).
+Pirmą kartą kalbatės su DI? Pradėkite nuo pamokos [„Pirmasis klausimas dirbtiniam intelektui“](lesson:05-first-ai-question). Prie dovanos norite ir atviruko? Kaip jam sukurti paveikslėlį, rodo pamoka [„Paveikslėlį gimtadienio atvirukui sukurs DI“](lesson:178-ai-card).

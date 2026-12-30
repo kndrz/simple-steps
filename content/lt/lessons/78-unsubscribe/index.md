@@ -23,9 +23,9 @@ uses: [email-address]
 platforms: [android, iphone, windows, mac, chromebook]
 replaces: [190-unsubscribe]
 short:
-  - Pažįstamos parduotuvės laiškas? Viršuje prie siuntėjo paspauskite „Atšaukti prenumeratą“.
-  - Nepažįstamas siuntėjas? Nieko laiške nespauskite – pažymėkite jį kaip šlamštą.
-  - Visas prenumeratas rasite vienoje vietoje, „Tvarkyti prenumeratas“, ir jų atsisakysite iš eilės.
+  - Laišką atsiuntė pažįstama parduotuvė? Viršuje prie siuntėjo paspauskite „Atšaukti prenumeratą“.
+  - Siuntėjas nepažįstamas? Laiške nieko nespauskite – pažymėkite laišką kaip šlamštą.
+  - Paspaudę „Tvarkyti prenumeratas“, visas prenumeratas rasite vienoje vietoje ir jų atsisakysite iš eilės.
 
 steps:
   - title: Atsisakykite parduotuvės laiškų
@@ -33,20 +33,20 @@ steps:
     only: [android, iphone]
     away: true
     sensitive: true
-    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Langelyje patvirtinkite (2).
+    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Nedideliame lange patvirtinkite (2).
     image:
       src: media/shared/mail/unsub-link.svg
-      alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – atsidariusiame langelyje apibrėžtas mygtukas.'
-    tip: Kitose programose ieškokite „Atsisakyti prenumeratos“ – dažnai laiško apačioje. Svetainėje prašoma slaptažodžio ar kortelės duomenų? Uždarykite ją – jų nereikia.
+      alt: 'Du telefonai su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – atsidariusiame nedideliame lange apibrėžtas mygtukas.'
+    tip: Kitose programėlėse ieškokite „Atsisakyti prenumeratos“ – dažnai laiško apačioje. Svetainėje prašoma slaptažodžio ar kortelės duomenų? Uždarykite ją – jų nereikia.
   - title: Atsisakykite parduotuvės laiškų
     kind: do
     only: [windows, mac, chromebook]
     away: true
     sensitive: true
-    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Langelyje patvirtinkite (2).
+    text: Atidarykite pažįstamos parduotuvės laišką. Viršuje, šalia siuntėjo, paspauskite „Atšaukti prenumeratą“ (1). Nedideliame lange patvirtinkite (2).
     image:
       src: media/shared/mail/unsub-link-computer.svg
-      alt: 'Kompiuterio ekranas su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – langelyje dešinėje apibrėžtas mygtukas.'
+      alt: 'Kompiuterio ekranas su laišku. 1 – šalia siuntėjo vardo apibrėžta nuoroda. 2 – nedideliame lange dešinėje apibrėžtas mygtukas.'
     tip: Kitose programose ieškokite „Atsisakyti prenumeratos“ – dažnai laiško apačioje. Svetainėje prašoma slaptažodžio ar kortelės duomenų? Uždarykite ją – jų nereikia.
   - title: Nepažįstamas siuntėjas – į šlamštą
     kind: do

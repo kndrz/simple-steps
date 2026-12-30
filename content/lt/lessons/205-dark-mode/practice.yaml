@@ -9,7 +9,7 @@ check:
       - text: Įjungiu tamsų ekraną.
         right: true
         why: Fonas patamsės, o raidės liks aiškios.
-      - text: Sumažinu ryškumą iki galo.
+      - text: Sumažinu šviesumą iki galo.
         why: Raides bus sunku įskaityti. Geriau tamsus ekranas.
       - text: Prisimerkiu ir skaitau toliau.
         why: Nebūtina. Tamsus ekranas akims patogesnis.
@@ -29,5 +29,5 @@ check:
         why: Ryškioje šviesoje šviesus ekranas aiškesnis.
       - text: Paleidžiu telefoną iš naujo.
         why: Nereikia. Užtenka pasirinkti šviesų ekraną.
-      - text: Sumažinu ryškumą.
+      - text: Sumažinu šviesumą.
         why: Bus dar sunkiau įžiūrėti. Pasirinkite šviesų ekraną.

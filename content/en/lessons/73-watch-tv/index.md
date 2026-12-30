@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/tv/*.svg); pages without a device frame, so they fit a phone and a computer.
 id: 73-watch-tv
 status: published
-translatedFrom: {lang: lt, source: "b5ec5b0f69d9", practice: "2d3cf5876407"}
+translatedFrom: {lang: lt, source: "b5ec5b0f69d9", practice: "74f688f6b03a"}
 order: 302
 group: services
 reviewed: 2026-12-25

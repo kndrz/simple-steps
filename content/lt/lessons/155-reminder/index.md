@@ -31,7 +31,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atidarykite „Google“ kalendorių (jei jo nėra – įdiekite iš „Play“ parduotuvės). Apačioje dešinėje paspauskite pliusą (1), tada eilutę su varnele – užduotį (2). Klausia dėl pranešimų? Paspauskite „Leisti“.
+    text: Atidarykite „Google“ kalendorių (jei jo nėra – įdiekite iš „Play“ parduotuvės). Apačioje dešinėje paspauskite pliusą (1), tada eilutę su varnele – užduotį (2). Telefonas klausia dėl pranešimų? Paspauskite „Leisti“.
     image:
       src: media/shared/reminder/rem-android-new.svg
       alt: 'Du telefonai su kalendoriumi. 1 – apačioje dešinėje apibrėžtas pliusas. 2 – iššokusiame sąraše apibrėžta eilutė su varnele.'
@@ -63,7 +63,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datos ir laiko jungiklius (2), tada nustatykite dieną ir valandą. Klausia dėl pranešimų? Paspauskite „Leisti“.
+    text: Prie naujo priminimo paspauskite „i“ (1). Įjunkite datos ir laiko jungiklius (2), tada nustatykite dieną ir valandą. Telefonas klausia dėl pranešimų? Paspauskite „Leisti“.
     image:
       src: media/shared/reminder/rem-iphone-time.svg
       alt: 'Du telefonai. 1 – prie priminimo apibrėžtas mėlynas „i“. 2 – apibrėžtos dvi eilutės su kalendoriaus ir laikrodžio ženklais ir žaliais jungikliais.'
@@ -76,4 +76,4 @@ steps:
       src: media/shared/reminder/rem-iphone-repeat.svg
       alt: 'Du telefonai. 1 – apibrėžta eilutė su dviem ratu einančiomis rodyklėmis. 2 – iššokusiame lange apibrėžta trečioji eilutė.'
 ---
-Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį kaip atliktą. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone paprastas priminimas neskamba, todėl kai labai svarbu, nustatykite žadintuvą.
+Kai priminimas suskambės, padarykite, kas parašyta, ir pažymėkite jį kaip atliktą. Pasikartojantis priminimas sugrįš kitą dieną. Nutildytame telefone paprastas priminimas neskamba, todėl, kai labai svarbu, nustatykite žadintuvą.

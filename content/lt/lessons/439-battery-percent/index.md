@@ -28,8 +28,8 @@ skills: {battery-percent: Rodyti akumuliatoriaus įkrovą procentais}
 platforms: [android, iphone]
 short:
   - Įjunkite procentus – prie akumuliatoriaus ženklo matysite, kiek liko.
-  - „Android“ – „Nustatymai“ › „Akumuliatorius“. Įjunkite „Akumuliatoriaus energijos lygis procentais“.
-  - „iPhone“ – „Nustatymai“ › „Akumuliatorius“. Įjunkite „Akumuliatoriaus procentas“.
+  - „Android“ telefone atidarykite programėlę „Nustatymai“ › „Akumuliatorius“. Įjunkite jungiklį „Akumuliatoriaus energijos lygis procentais“.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“ › „Akumuliatorius“. Įjunkite jungiklį „Akumuliatoriaus procentas“.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus energijos lygis procentais** (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite jungiklį **Akumuliatoriaus energijos lygis procentais** (2).
     image:
       src: media/shared/batterypct/android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su akumuliatoriaus ženklu. 2 – kitame ekrane, po dideliu žaliu akumuliatoriumi, apibrėžta eilutė su išjungtu jungikliu.'
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [iphone]
-    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite **Akumuliatoriaus procentas** (2).
+    text: Atidarykite programėlę „Nustatymai“ ir paspauskite **Akumuliatorius** (1). Įjunkite jungiklį **Akumuliatoriaus procentas** (2).
     image:
       src: media/shared/batterypct/iphone.svg
       alt: 'Du „iPhone“ ekranai. 1 – sąraše apibrėžta eilutė su žaliu akumuliatoriaus ženklu. 2 – kitame ekrane apibrėžta viršutinė eilutė su išjungtu jungikliu, žemiau – stulpelių diagrama.'

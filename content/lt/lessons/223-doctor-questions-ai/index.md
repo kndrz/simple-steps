@@ -36,7 +36,7 @@ unverified: "šių prašymų „ChatGPT“ niekas nesiuntė: tikrame ekrane nema
 order: 492
 group: talk
 reviewed: 2026-12-26
-title: Pasiruoškite vizitui pas gydytoją su DI
+title: Einate pas gydytoją? Pasiruošti padės DI
 summary: Iš kelių jūsų užrašų DI parašys trumpą raštelį gydytojui ir tris klausimus. Per vizitą nepamiršite, ko norėjote paklausti.
 minutes: 5
 recipe: how-to
@@ -44,7 +44,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-doctor-questions]
 uses: [copy-paste, ask-ai]
-skills: {ai-doctor-questions: Pasiruošti vizitui pas gydytoją su DI}
+skills: {ai-doctor-questions: Pasiruošti vizitui pas gydytoją padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 # Vienos šalies faktai: kitos šalies svetainė šias vietas perrašo (docs/LESSONS.md#country-facts).
 country:
@@ -82,7 +82,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Šie užrašai – sugalvoto žmogaus. „ChatGPT“ iš jų parašys raštelį ir klausimus.
+      Šie užrašai – išgalvoto žmogaus. „ChatGPT“ iš jų parašys raštelį ir klausimus.
     there: 'Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
@@ -97,7 +97,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Šie užrašai – sugalvoto žmogaus. „ChatGPT“ iš jų parašys raštelį ir klausimus.
+      Šie užrašai – išgalvoto žmogaus. „ChatGPT“ iš jų parašys raštelį ir klausimus.
     there: 'Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
@@ -134,7 +134,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Užtenka savijautos ir vartojamų vaistų.
+      Vardo, asmens kodo, gimimo datos ir adreso nerašykite. „ChatGPT“ parašys raštelį ir be jų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite rodyklę.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.
@@ -149,7 +149,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ nerašykite vardo, asmens kodo, gimimo datos ir adreso. Užtenka savijautos ir vartojamų vaistų.
+      Vardo, asmens kodo, gimimo datos ir adreso nerašykite. „ChatGPT“ parašys raštelį ir be jų.
     there: 'Ten įklijuokite prašymą, po juo parašykite savo užrašus ir paspauskite Enter.'
     prompt: |
       Padėk pasiruošti vizitui pas gydytoją. Iš mano užrašų parašyk trumpą, aiškų raštelį gydytojui ir 3 svarbiausius klausimus. Remkis tik mano užrašais. Nespėk, kokia tai liga, ir nepatark dėl vaistų.

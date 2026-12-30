@@ -10,13 +10,13 @@ check:
         why: Tada įrašą matys tik jūsų draugai.
       - text: Spyną – taip saugiausia.
         why: Spyna – tik jūs. Draugai nieko nepamatys.
-  - question: Po jūsų vardu įraše matote gaublį. Ką tai reiškia?
+  - question: Įraše po savo vardu matote gaublį. Ką tai reiškia?
     answers:
       - text: Įrašą mato tik mano draugai, kiti – ne.
         why: Draugų ženklas – du žmonės. Gaublys – visi.
       - text: Įrašą gali matyti bet kas, net ne draugai.
         right: true
-        why: Gaublys – visi internete, net ir tie, kurie neturi „Facebook“.
+        why: Gaublys – visi internete, net ir tie, kurie neturi „Facebook“ paskyros.
       - text: Įrašą matau tik aš ir niekas kitas.
         why: Kai matote tik jūs, ženklas – spyna. Gaublys – visi.
   - question: Paskelbėte įrašą su gaubliu, o norėjote tik draugams. Ką darote?
@@ -27,4 +27,4 @@ check:
         right: true
         why: Ten bus tie patys trys ženklai – pasirinkite du žmones.
       - text: Ištrinu visą „Facebook“ paskyrą ir kuriu naują.
-        why: Nereikia – užtenka pakeisti vieno įrašo auditoriją.
+        why: Nereikia – užtenka pakeisti, kas mato tą vieną įrašą.

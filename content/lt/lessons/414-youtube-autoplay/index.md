@@ -30,12 +30,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Telefone vieną kartą paspauskite vaizdą, tada jo viršuje – jungiklį. Jis persijungs į kairę.
   - Kompiuteryje jungiklis yra vaizdo apačioje, dešinėje.
-  - Išjungus jungiklį, pasibaigęs vaizdo įrašas sustos, o kitas nebeprasidės.
+  - Išjungus jungiklį, vaizdo įrašas pasibaigs, o kitas nebeprasidės.
   - Telefone ir kompiuteryje jungiklis atskiras – išjunkite abiejuose.
 steps:
   - title: Kodėl išjungti?
     kind: read
-    text: Žiūrėjote receptą, o telefonas jau groja trečią vaizdo įrašą. Ką darote?
+    text: Žiūrėjote receptą, o telefonas jau rodo trečią vaizdo įrašą. Ką darote?
     compare:
       - text: Palieku – gal pasitaikys kas įdomaus
         why: Įrašai eina vienas po kito ir tada, kai nežiūrite. Eikvojami duomenys ir akumuliatorius.
@@ -46,7 +46,7 @@ steps:
   - title: Atidarykite vaizdo įrašą
     kind: do
     open: {url: https://www.youtube.com, name: YouTube}
-    text: Atidarykite „YouTube“ ir bet kurį vaizdo įrašą.
+    text: Atidarykite svetainę „YouTube“ ir bet kurį vaizdo įrašą.
     there: Ten raskite vaizdo įrašą (1) ir jį atidarykite (2).
     image:
       src: media/shared/howtovideo/search.svg
@@ -71,4 +71,4 @@ steps:
 ---
 Jungiklis telefone ir kompiuteryje atskiras, todėl išjunkite jį abiejuose.
 
-Kaip paslėpti suaugusiesiems skirtus vaizdo įrašus, rodo pamoka [„Vaikas žiūri „YouTube“ vaizdo įrašus? Įjunkite ribotą režimą“](lesson:325-youtube-restricted).
+Kaip paslėpti suaugusiesiems skirtus vaizdo įrašus, rodo pamoka [Vaikas žiūri „YouTube“ vaizdo įrašus? Įjunkite ribotą režimą](lesson:325-youtube-restricted).

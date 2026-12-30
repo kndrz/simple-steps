@@ -16,7 +16,7 @@ check:
       alt: 'Programos puslapis parduotuvėje. 1 – po pavadinimu apibrėžtas mėlynas kūrėjo vardas. 2 – apibrėžtas platus mėlynas mygtukas.'
     answers:
       - text: Tą, kurios piktograma gražesnė.
-        why: Piktogramą lengva nukopijuoti. Žiūrėkite kūrėją.
+        why: Piktogramą lengva nukopijuoti. Žiūrėkite, kas kūrėjas.
       - text: Abi – dėl visa ko.
         why: Nereikia. Užtenka tikrosios.
       - text: Tą, kurią sukūrė tikrasis kūrėjas.

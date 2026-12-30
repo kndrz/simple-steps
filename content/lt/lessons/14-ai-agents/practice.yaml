@@ -27,7 +27,7 @@ check:
         why: Tada jis veiks jūsų neklausęs. Rinkitės „tik šį kartą“.
       - text: Greitai spaudžiu „taip“, kad agentas dirbtų toliau.
         why: Pirma perskaitykite visą klausimą. Tik tada atsakykite taip arba ne.
-  - question: Agentas atidarė puslapį, kurio neprašėte atidaryti. Ką darysite?
+  - question: Agentas atidarė puslapį, kurio neprašėte atidaryti. Ką darote?
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento pelės žymeklį. Šalia – įspėjamasis trikampis.

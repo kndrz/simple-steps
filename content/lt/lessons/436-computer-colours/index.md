@@ -36,10 +36,10 @@ skills: {computer-colours: Grąžinti įprastas kompiuterio ekrano spalvas}
 platforms: [windows, mac, chromebook]
 short:
   - Kompiuteris nesugedo – įsijungė spalvų nustatymas. Jį galima išjungti.
-  - „Windows“ ekranas juodas su ryškiomis raidėmis? Laikykite nuspaudę kairįjį Alt ir kairįjį Shift, tada paspauskite Print Screen.
-  - „Windows“ ekranas pilkas ar kaip negatyvas? „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Spalvų filtrai“ – išjunkite jungiklį.
-  - „Mac“ – „System Settings“ › „Accessibility“ › „Display“. Išjunkite „Invert colors“ ir „Color filters“.
-  - „Chromebook“ – „Nustatymai“ › „Pritaikomumas“ › „Ekranas ir didinimas“. Išjunkite spalvų inversiją ir spalvų taisymą.
+  - „Windows“ kompiuterio ekranas juodas su ryškiomis raidėmis? Laikydami nuspaustus kairįjį Alt ir kairįjį Shift, paspauskite Print Screen.
+  - „Windows“ kompiuterio ekranas pilkas ar kaip negatyvas? Atidarykite nustatymus „Parametrai“ › „Pritaikymas neįgaliesiems“ › „Spalvų filtrai“ ir išjunkite jungiklį.
+  - „Mac“ kompiuteryje atidarykite nustatymus „System Settings“ › „Accessibility“ › „Display“. Išjunkite jungiklius „Invert colors“ ir „Color filters“.
+  - „Chromebook“ kompiuterio nustatymuose atidarykite skiltį „Pritaikomumas“ › „Ekranas ir didinimas“. Išjunkite spalvų inversiją ir spalvų taisymą.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [windows]
-    text: Tai kontrastinga tema. Laikykite nuspaudę kairįjį Alt (1) ir kairįjį Shift (2), tada paspauskite Print Screen (3). Shift dažnai pažymėtas rodykle aukštyn, o Print Screen – užrašu PrtSc.
+    text: Tai kontrastinga tema. Laikydami nuspaustus kairįjį Alt (1) ir kairįjį Shift (2), paspauskite Print Screen (3). Shift dažnai pažymėtas rodykle aukštyn, o Print Screen – užrašu PrtSc.
     image:
       src: media/shared/pccolours/windows-keys.svg
       alt: 'Klaviatūra. 1 – apatinėje eilėje, kairėje nuo tarpo, apibrėžtas Alt. 2 – kairiajame krašte eile aukščiau apibrėžtas klavišas su rodykle aukštyn. 3 – viršutinėje eilėje dešinėje apibrėžtas PrtSc.'
@@ -65,7 +65,7 @@ steps:
       src: media/shared/pccolours/windows-filters.svg
       alt: 'Parametrų langas. 1 – kairiajame sąraše apibrėžta eilutė su žmogaus ženklu. 2 – dešinėje viršuje apibrėžta eilutė su įjungtu jungikliu, po ja – pasirinkimų sąrašas su apskritimais.'
       marked: [Pritaikymas neįgaliesiems, Spalvų filtrai]
-    tip: Spalvos pasikeitė, kai paspaudėte „Windows“ klavišą, Ctrl ir C? Paspauskite juos dar kartą – filtras išsijungs.
+    tip: Spalvos pasikeitė, kai kartu paspaudėte „Windows“ klavišą, Ctrl ir C? Laikydami nuspaustus „Windows“ klavišą ir Ctrl, dar kartą paspauskite C – filtras išsijungs.
   - title: Negatyvas ar pilkos spalvos
     kind: do
     away: true
@@ -75,7 +75,7 @@ steps:
       src: media/shared/pccolours/mac.svg
       alt: 'Nustatymų langas. 1 – kairiajame sąraše apibrėžta pažymėta mėlyna eilutė. 2 – dešinėje apibrėžtos dvi eilutės su įjungtais jungikliais.'
       marked: [Accessibility, Invert colors, Color filters]
-    tip: Raidės ir rėmeliai tapo labai ryškūs? Ten pat išjunkite „Increase contrast“.
+    tip: Raidės ir rėmeliai tapo labai ryškūs? Ten pat išjunkite jungiklį „Increase contrast“.
   - title: Negatyvas ar pilkos spalvos
     kind: do
     away: true

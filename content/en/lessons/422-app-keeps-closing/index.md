@@ -23,7 +23,7 @@ unverified: The words Force stop and OK come from Samsung's help page; nobody ha
 order: 691
 group: device
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "1cf3dc3ffa84", practice: "c1d48a7684c5"}
+translatedFrom: {lang: lt, source: "c9564bcd327d", practice: "c899e94f4862"}
 title: An app freezes or closes by itself? Fix it in three steps
 summary: 'A banking or chat app that won''t open doesn''t mean your phone is broken. Three steps usually help: close it fully, update it and restart the phone.'
 minutes: 3

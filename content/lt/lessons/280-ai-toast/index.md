@@ -18,7 +18,7 @@ order: 549
 group: life
 reviewed: 2026-12-27
 title: Keli šilti žodžiai šventei? Tostą padės parašyti DI
-summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o žodžiai nesugalvojami? Kelis faktus ir vieną prisiminimą parašykite DI, tada juodraštį pataisykite savais žodžiais.
+summary: Gimtadienis, jubiliejus ar kolegos išlydėtuvės, o tinkamų žodžių nerandate? Kelis faktus ir vieną prisiminimą parašykite DI, tada juodraštį pataisykite savais žodžiais.
 minutes: 4
 recipe: how-to
 level: confident
@@ -49,7 +49,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys tostą mūsų sugalvotai mamai. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys tostą mūsų sugalvotai mamai. Pažiūrėkite, koks jis bus.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Padėk parašyti šiltą, maždaug minutės tostą. Proga: mamos 60-metis. Ji – mokytoja, myli sodą ir kasmet užaugina didžiausius pomidorus gatvėje. Įdėk truputį humoro. Rašyk paprastai, kaip kalbama prie stalo, be iškilmingų žodžių.'
     image:
@@ -62,7 +62,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys tostą mūsų sugalvotai mamai. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys tostą mūsų sugalvotai mamai. Pažiūrėkite, koks jis bus.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Padėk parašyti šiltą, maždaug minutės tostą. Proga: mamos 60-metis. Ji – mokytoja, myli sodą ir kasmet užaugina didžiausius pomidorus gatvėje. Įdėk truputį humoro. Rašyk paprastai, kaip kalbama prie stalo, be iškilmingų žodžių.'
     image:

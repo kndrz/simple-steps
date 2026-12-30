@@ -33,7 +33,7 @@ short:
 steps:
   - title: Kam to reikia
     kind: read
-    text: Vizitas pas gydytoją antradienį 10 val., meistras ketvirtadienį po pietų. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite – įrašykite tikrą ar bandomąjį vizitą.
+    text: Antradienį 10 valandą – vizitas pas gydytoją, ketvirtadienį po pietų ateis meistras. Įrašykite tai į telefono kalendorių, ir telefonas primins iš anksto. Išbandykite – įrašykite tikrą ar bandomąjį vizitą.
     image:
       src: media/shared/calendar/calendar-idea.svg
       alt: 'Kalendoriaus lapas su viena pažymėta diena. Šalia – varpelis.'
@@ -46,7 +46,7 @@ steps:
       src: media/shared/calendar/calendar-open-android.svg
       alt: 'Telefonas su mėnesio kalendoriumi, šalia padidintas apatinis dešinysis kampas. 1 – apibrėžtas mygtukas su pliuso ženklu. Tas pats kampas su meniu: 2 – apibrėžta eilutė su kalendoriaus ženklu.'
       marked: [Sukurti, Įvykis]
-    tip: „Samsung“ telefone galite naudoti ir jo paties programėlę „Kalendorius“. Pliuso ženklas ten irgi apačioje dešinėje.
+    tip: „Samsung“ telefone galite naudotis ir jo paties programėle „Kalendorius“. Pliuso ženklas ten irgi apačioje dešinėje.
   - title: Įrašykite ir išsaugokite
     kind: do
     only: [android]

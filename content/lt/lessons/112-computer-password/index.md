@@ -32,9 +32,9 @@ teaches: [computer-password]
 skills: {computer-password: Įjungti kompiuterio slaptažodį}
 platforms: [windows, mac, chromebook]
 short:
-  - „Windows“ – nustatymuose atidarykite skiltį **Paskyros** › **Prisijungimo parinktys** ir nustatykite PIN kodą.
-  - „Mac“ – nustatymuose (**System Settings**) atidarykite užrakinimo ekraną (**Lock Screen**) ir pasirinkite „iškart“ (**Immediately**).
-  - „Chromebook“ – nustatymuose atidarykite skiltį **Privatumas ir sauga** › **Užrakinimo ekranas ir prisijungimas** ir įjunkite užraktą.
+  - „Windows“ kompiuterio nustatymuose atidarykite skiltį **Paskyros**, tada **Prisijungimo parinktys**, ir nustatykite PIN kodą.
+  - „Mac“ kompiuterio nustatymuose (**System Settings**) atidarykite užrakinimo ekraną (**Lock Screen**) ir pasirinkite „iškart“ (**Immediately**).
+  - „Chromebook“ kompiuterio nustatymuose atidarykite skiltį **Privatumas ir sauga**, tada **Užrakinimo ekranas ir prisijungimas**, ir įjunkite užraktą.
   - Paskui kompiuteris kiekvieną kartą paprašys PIN kodo ar slaptažodžio.
 steps:
   - title: Ar jūsų kompiuteris prašo slaptažodžio?
@@ -61,12 +61,12 @@ steps:
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su žmogaus ženklu. 1 – apibrėžtas mygtukas eilutėje su spynos ženklu. 2 – apibrėžti keturi PIN kodo laukeliai.'
       marked: [PIN (Windows Hello)]
       unmarked: {Paskyros: earlier, Prisijungimo parinktys: earlier}
-    tip: Kompiuteris pirma prašo dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). „Windows“ sako, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
+    tip: Kompiuteris pirma prašo dabartinio slaptažodžio? Įrašykite jį – tai jūsų paskyros slaptažodis (tinka ir „Microsoft“ paskyros slaptažodis). Ekrane rašoma, kad pirma reikia slaptažodžio? Tame pačiame puslapyje, eilutėje apie slaptažodį, jį pridėkite ir grįžkite prie PIN kodo.
   - title: Nustatykite, kad slaptažodžio prašytų iškart
     kind: do
     only: [mac]
     away: true
-    text: Viršuje kairėje paspauskite obuoliuką ir pasirinkite nustatymus (**System Settings**), tada užrakinimo ekraną (**Lock Screen**). Eilutėje, kurioje klausiama, kada prašyti slaptažodžio, pasirinkite „iškart“ (**Immediately**) (1).
+    text: Viršuje kairėje paspauskite obuolį ir pasirinkite nustatymus (**System Settings**), tada užrakinimo ekraną (**Lock Screen**). Eilutėje, kurioje klausiama, kada prašyti slaptažodžio, pasirinkite „iškart“ (**Immediately**) (1).
     image:
       src: media/shared/signin/signin-mac.svg
       alt: 'Nustatymų langas, kairėje pažymėta eilutė su spynos ženklu. 1 – dešinėje apibrėžtas išskleidžiamas sąrašas.'

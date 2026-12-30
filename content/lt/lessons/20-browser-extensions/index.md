@@ -36,7 +36,7 @@ explain:
   alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
   lines:
     - Naršyklė – jūsų įrankių dėžė. Plėtinys – įrankis, kurį kažkas į ją įdėjo.
-    - Įrankius, kuriuos naudojate, pažįstate patys.
+    - Įrankius, kuriuos naudojate, pažįstate.
     - Nepažįstamas įrankis dėžėje? Išimkite jį.
     - Prireiks – vėl įsidėsite iš naršyklės parduotuvės.
 steps:

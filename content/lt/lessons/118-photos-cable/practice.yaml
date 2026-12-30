@@ -5,7 +5,7 @@ check:
     answers:
       - text: Pabandau kitą laidą.
         right: true
-        why: Kai kurie laidai tik krauna. Su kitu telefonas paklaus, ką leisti.
+        why: Kai kurie laidai tik krauna. Prijungtas kitu laidu, telefonas paklaus, ką leisti.
       - text: Kelis kartus iš eilės paleidžiu kompiuterį iš naujo.
         why: Retai padeda. Pirmiausia pabandykite kitą laidą.
       - text: Nusprendžiu, kad šis telefonas to nemoka.

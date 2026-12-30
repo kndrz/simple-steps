@@ -14,7 +14,7 @@ check:
     answers:
       - text: Paspaudžiu langelį dar kartą.
         right: true
-        why: Žymė dings, ir kiaušiniai vėl lauks sąraše.
+        why: Žymė dings, ir kiaušiniai sąraše vėl bus nepažymėti.
       - text: Ištrinu visą sąrašą ir rašau iš naujo.
         why: Nereikia. Užtenka nuimti vieną žymę.
       - text: Palieku – kitą kartą atsiminsiu.

@@ -3,7 +3,7 @@
 check:
   - question: On a website, a window flashes “Your computer is out of date, download the update”. What do you do?
     answers:
-      - text: I download it; an old browser is dangerous.
+      - text: I download it; an out-of-date computer is dangerous.
         why: Real updates don't come from websites. That's how viruses often get in.
       - text: I close the window and check in the settings.
         right: true

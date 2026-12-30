@@ -35,7 +35,7 @@ short:
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paieškoje parašykite „skirtasis“ ir paspauskite „Ekrano skirtasis laikas“.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Ekranas ir šviesumas**, tada **Automatinis užrakinimas**.
   - Pasirinkite 5 minutes – spėsite perskaityti, o telefonas vis tiek užsirakins pats.
-  - Kol įjungtas energijos taupymo režimas, „iPhone“ ekranas užgęsta po 30 sekundžių.
+  - Kol įjungtas energijos taupymo režimas, „iPhone“ telefono ekranas užgęsta po 30 sekundžių.
 steps:
   - title: Kiek laiko pasirinkti?
     kind: read
@@ -70,7 +70,7 @@ steps:
     image:
       src: media/shared/screen/timeout-pick-android.svg
       alt: 'Telefonas su laikų sąrašu: 0:15, 0:30, 1:00, 2:00, 5:00, 10:00, 30:00; šalia – padidinta sąrašo dalis. 1 – apibrėžta eilutė 5:00 su pažymėtu apskritimu.'
-    tip: „Pixel“ telefone yra ir „Žiūrėjimas į ekraną“ – kol žiūrite, ekranas neužgęsta.
+    tip: „Pixel“ telefone yra ir parinktis „Žiūrėjimas į ekraną“ – kol žiūrite, ekranas neužgęsta.
   - title: Atidarykite automatinį užrakinimą
     kind: do
     only: [iphone]

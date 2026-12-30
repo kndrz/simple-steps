@@ -88,7 +88,7 @@ steps:
     kind: do
     away: none
     field: Parašykite čia
-    text: Parašykite savo gatvę, pavyzdžiui, „Šiaulių gatvė“. Didžiajai raidei reikia Shift (1) ir raidės (2).
+    text: Parašykite savo gatvės pavadinimą, pvz., „Šiaulių“. Didžiajai raidei reikia Shift (1) ir raidės (2).
     image:
       src: media/shared/keyboard/own-letters-shift.svg
       alt: 'Klaviatūra. 1 – kairėje apibrėžtas klavišas su rodykle aukštyn. 2 – viršutinėje eilėje apibrėžtas klavišas su 6 ir Š.'

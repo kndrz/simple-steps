@@ -19,7 +19,7 @@ check:
         right: true
         why: Kompiuteris kartais palieka garsą savo garsiakalbiuose. Pasirinkite ausines.
       - text: Susieti ausines dar kartą.
-        why: Nereikia. Jos jau prijungtos, tik garsas eina kitur.
+        why: Nereikia. Jos jau prijungtos, tik garsas sklinda kitur.
       - text: Pagarsinti iki galo.
         why: Garsas vis tiek sklis iš kompiuterio. Pasirinkite ausines.
   - question: Rytoj vėl norėsite klausytis ausinėmis prie to paties kompiuterio. Ką reikės daryti?

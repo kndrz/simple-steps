@@ -87,7 +87,7 @@ steps:
       src: media/shared/contacts/ringtone-pick-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – adresato redagavimo lange apibrėžta eilutė su rodykle. 2 – melodijų sąraše apibrėžta eilutė su varnele. 3 – viršuje dešinėje apibrėžtas mėlynas užrašas.'
       marked: [Skambučio melodija, Atlikta]
-    tip: Melodijų daugiau rasite slinkę sąrašą žemyn.
+    tip: Daugiau melodijų rasite paslinkę sąrašą žemyn.
   - title: Išgirskite
     kind: do
     away: true
@@ -97,6 +97,6 @@ steps:
       alt: 'Telefonas su įeinančiu skambučiu, aplink jį – natos. 1 – apačioje apibrėžtas žalias mygtukas.'
     tip: Skamba sena melodija? Gal tas žmogus išsaugotas du kartus – pakeiskite ir kitą įrašą. Telefonas nutildytas? Tada neskambės jokia melodija.
 ---
-Šiam žmogui skambinate dažnai? Pažymėkite jį žvaigždute – kaip, rodo pamoka [„Skambinkite artimiesiems vienu paspaudimu“](lesson:171-favourites).
+Šiam žmogui skambinate dažnai? Pažymėkite jį žvaigždute. Kaip tai padaryti, rodo pamoka [„Skambinkite artimiesiems vienu paspaudimu“](lesson:171-favourites).
 
-Skambučių visai neišgirstate? Padės pamoka [„Neišgirstate skambučio? Pagarsinkite skambėjimą“](lesson:154-ringer-volume).
+Skambučių visai neišgirstate? Ką daryti, rodo pamoka [„Neišgirstate skambučio? Pagarsinkite skambėjimą“](lesson:154-ringer-volume).

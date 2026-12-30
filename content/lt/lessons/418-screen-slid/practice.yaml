@@ -4,7 +4,7 @@ check:
   - question: Telefono vaizdas staiga atrodo kaip dešinėje. Kas nutiko?
     image:
       src: media/shared/reach/slid.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje – įprastas pagrindinis ekranas. Dešinėje – tas pats ekranas nusileidęs: viršutinė pusė tuščia, programėlės apačioje.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje – įprastas pradžios ekranas. Dešinėje – tas pats ekranas nusileidęs: viršutinė pusė tuščia, programėlės apačioje.'
     answers:
       - text: Įsijungė vienos rankos režimas.
         right: true

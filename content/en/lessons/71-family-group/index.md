@@ -12,7 +12,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/basics/group-*.svg).
 id: 71-family-group
 status: published
-translatedFrom: {lang: lt, source: "af33b687c1cd", practice: "15e948598d41"}
+translatedFrom: {lang: lt, source: "938555687359", practice: "92495a212f1e"}
 order: 300
 group: device
 reviewed: 2026-12-25

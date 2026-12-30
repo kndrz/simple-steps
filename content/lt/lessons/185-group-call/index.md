@@ -59,7 +59,7 @@ steps:
     example:
       got:
         from: Šeima
-        text: Sekmadienį 18 val. paskambinsiu visai grupei su vaizdu. Kai suskambės, tiesiog atsiliepkite – pasimatysime visi.
+        text: Sekmadienį 18 valandą paskambinsiu visai grupei su vaizdu. Kai suskambės, tiesiog atsiliepkite – pasimatysime visi.
   - title: Paskambinkite grupei
     kind: do
     away: true
@@ -78,10 +78,10 @@ steps:
     tip: Kiti jūsų nemato? Paspauskite vaizdo kameros ženklą – kamera gali būti išjungta.
   - title: Kai skambina kitas
     kind: read
-    text: Kai grupei skambina kitas, ekrane matysite grupės pavadinimą. Atsiliepkite žaliu mygtuku (1). Ryšys nutrūko? Kol kiti dar kalbasi, pokalbių sąraše paspauskite grupės pavadinimą (2).
+    text: Kai grupei skambina kas nors kitas, ekrane matysite grupės pavadinimą. Atsiliepkite žaliu mygtuku (1). Ryšys nutrūko? Kol kiti dar kalbasi, pokalbių sąraše paspauskite grupės pavadinimą (2).
     image:
       src: media/shared/calls/group-join.svg
       alt: 'Du telefonai. 1 – gaunamo skambučio ekrane su grupės ženklu apibrėžtas žalias mygtukas. 2 – pokalbių sąraše apibrėžta grupės eilutė su dviejų žmonių ženklu.'
     tip: Grįždami galite rinktis – su vaizdu ar tik su garsu.
 ---
-Skambutyje gali būti iki 60 žmonių – užteks ir didelei giminei. Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų.
+Skambutyje gali dalyvauti iki 60 žmonių – užteks ir didelei giminei. Namie prisijunkite prie „Wi-Fi“ – tada vaizdo skambutis nenaudos mobiliųjų duomenų.

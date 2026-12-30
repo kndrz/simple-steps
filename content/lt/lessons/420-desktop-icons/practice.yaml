@@ -8,9 +8,9 @@ check:
     answers:
       - text: Niekur – piktogramos tik paslėptos.
         right: true
-        why: Vėl jas parodysite darbalaukio meniu.
+        why: Vėl jas parodysite per darbalaukio meniu.
       - text: Kompiuteris juos pats ištrynė.
-        why: Niekas neištrinta – piktogramos tik nerodomos.
+        why: Nieko neištrinta – piktogramos tik nerodomos.
       - text: Juos pavogė kompiuterio virusas.
         why: Virusas čia niekuo dėtas – tai vienas darbalaukio nustatymas.
   - question: Kur rasite eilutę, kuri vėl parodo piktogramas?

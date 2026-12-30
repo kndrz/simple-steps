@@ -10,7 +10,7 @@ check:
         why: Žinutė niekam netrukdo, o jis sužinos, kai pažiūrės į telefoną.
       - text: Nieko nedarau.
         why: Jis lauks ir nerims. Parašykite trumpą žinutę.
-  - question: Parašėte žinutę, bet ji vis dar laukelyje. Ko trūksta?
+  - question: Parašėte žinutę, bet ji vis dar laukelyje. Ką dar reikia padaryti?
     answers:
       - text: Paspausti rodyklę šalia laukelio.
         right: true

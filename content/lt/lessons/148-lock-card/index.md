@@ -64,6 +64,6 @@ steps:
       src: media/shared/card/card-block.svg
       alt: 'Telefonas su pilka kortele. 1 – apačioje apibrėžta raudona eilutė.'
     tip: Ši eilutė gali vadintis „Pakeisti kortelę“ ar „Blokuoti kortelę“. Banko svetainę atidarykite naujame skirtuke, ne paspaudę reklamą.
-    warning: Skambinkite bankui jo svetainėje nurodytu numeriu – adresą įrašykite patys. Bankas niekada neklausia PIN kodo telefonu.
+    warning: Bankui skambinkite tik jo svetainėje nurodytu numeriu – adresą įrašykite patys. Bankas niekada neklausia PIN kodo telefonu.
 ---
 Kortelės, užblokuotos visam laikui, nebeatrakinsite – bankas pagamins naują. Užrakinta kortele galėsite naudotis vėl, vos ją atrakinsite.

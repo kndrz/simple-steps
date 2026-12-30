@@ -14,7 +14,7 @@ status: published
 order: 580
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "31f2b776baf3", practice: "92350c6bc35e"}
+translatedFrom: {lang: lt, source: "657ab0e1636e", practice: "a0a248d052e5"}
 unverified: "The steps come from WhatsApp's English help pages; nobody has checked the in-app words on a real phone"
 title: Asked to vote in a contest? It's how WhatsApp accounts get stolen
 summary: A friend's message asks you to vote for a child, and the page asks for a code? That's how scammers take over WhatsApp. Voting never needs a code.

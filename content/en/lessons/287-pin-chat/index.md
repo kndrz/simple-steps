@@ -13,7 +13,7 @@
 id: 287-pin-chat
 status: published
 unverified: "the WhatsApp words Pin and Unpin not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "ead4180ec406", practice: "4c410a0d346e"}
+translatedFrom: {lang: lt, source: "c11e42be6ba6", practice: "c13ee18357f5"}
 order: 556
 group: talk
 reviewed: 2026-12-27
@@ -41,7 +41,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Hold your finger on the chat (1) until a tick appears on its picture. Press the pin at the top (2). The chat moves to the top, with a pin next to it (3).
+    text: In WhatsApp's list of chats, hold your finger on the chat (1) until a tick appears on its picture. Press the pin at the top (2). The chat moves to the top, with a pin next to it (3).
     image:
       src: media/shared/pinchat/android.svg
       alt: 'Two phones with a list of chats. 1 – on the left, the selected fourth chat is ringed, 2 – the pin at the top is ringed. 3 – on the right, that chat is now first, with a ringed pin on its right.'
@@ -50,7 +50,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Swipe the chat to the right with your finger (1). Press the grey button with a pin, **Pin** (2). The chat moves to the top of the list.
+    text: In WhatsApp's list of chats, swipe the chat to the right with your finger (1). Press the grey button with a pin, **Pin** (2). The chat moves to the top of the list.
     image:
       src: media/shared/pinchat/iphone.svg
       alt: 'Two phones with a list of chats. 1 – on the left, the fourth chat is ringed, with an arrow pointing right. 2 – on the right, the chat has slid over and the grey button with a pin is ringed.'

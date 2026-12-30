@@ -26,7 +26,7 @@ check:
     answers:
       - text: Slaptažodžių ir banko kodų.
         right: true
-        why: Pametus telefoną, jie gali patekti kitiems. Saugokite juos kitur.
+        why: Pametus telefoną, juos gali perskaityti kiti. Saugokite juos kitur.
       - text: Pirkinių sąrašo.
         why: Jis kaip tik tinka – bus visada telefone.
       - text: Adreso, kur važiuojate.

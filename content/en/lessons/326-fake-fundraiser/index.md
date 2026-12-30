@@ -14,7 +14,7 @@
 # Pictures: wordless drawings (media/shared/fundraiser/).
 id: 326-fake-fundraiser
 status: published
-translatedFrom: {lang: lt, source: "607e87112a77", practice: "37707b81d744"}
+translatedFrom: {lang: lt, source: "07c58476e392", practice: "3a89dbf976d6"}
 countryChecked: [step 2 warning]
 order: 595
 group: safe

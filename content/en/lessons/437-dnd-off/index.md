@@ -15,7 +15,7 @@
 id: 437-dnd-off
 status: published
 unverified: "Samsung and other phones may name the tiles differently; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "10ed6eee7577", practice: "b78c59d96506"}
+translatedFrom: {lang: lt, source: "e40093b49b99", practice: "b78c59d96506"}
 order: 706
 group: device
 reviewed: 2026-12-28

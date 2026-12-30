@@ -34,12 +34,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsidarė langas apie slapukus? Paspauskite **Atmesti viską**.
   - 'Į laukelį viduryje įrašykite, ko ieškote, pavyzdžiui: **obuolių pyragas be kiaušinių**. Paspauskite paieškos mygtuką.'
-  - Rezultatai su užrašu **Remiama** yra reklamos. Užrašas būna prie rezultato arba virš kelių rezultatų – tada visi rezultatai po juo yra reklamos. Praleiskite juos ir atidarykite rezultatą žemiau.
+  - Rezultatai su žyma **Remiama** yra reklamos. Žyma būna prie rezultato arba virš kelių rezultatų – tada visi rezultatai po ja yra reklamos. Praleiskite juos ir atidarykite rezultatą žemiau.
   - Ne tas? Grįžkite atgal ir atidarykite kitą.
 open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
-  alt: Žmogus prie trijų turgaus prekystalių prašo sriubos. Ant pirmojo prekystalio – maža vėliavėlė ir raudonas kryžiukas. Antrasis prekystalis geltonas, virš jo žalia varnelė.
+  alt: Žmogus prie trijų turgaus prekystalių prašo sriubos. Ant pirmojo prekystalio – maža vėliavėlė ir raudonas kryželis. Antrasis prekystalis geltonas, virš jo žalia varnelė.
   lines:
     - Ieškoti internete – tarsi turgaus salės duryse paklausti sriubos.
     - Visi prekystaliai, kuriuose yra sriubos, išsirikiuoja prieš jus, geriausi – priekyje.
@@ -48,13 +48,13 @@ explain:
 steps:
   - title: Kuris rezultatas tinka?
     kind: read
-    text: Ieškojome „obuolių pyragas be kiaušinių“. Štai trys rezultatai.
+    text: Ieškojome pagal žodžius „obuolių pyragas be kiaušinių“. Štai trys rezultatai.
     compare:
       - text: '**Remiama** · Kepimo formos nuo 4,99 € · pirk.example'
         why: Reklama, ne receptas.
         good: false
       - text: Obuolių pyragas be kiaušinių, 50 minučių · skanu.example
-        why: Šis tinka – būtent tai, ko ieškojote.
+        why: Šis tinka – būtent tai, ko ieškojome.
         good: true
       - text: 25 obuolių pyragai · kepam.example
         why: Per platu – reikės ilgai ieškoti, kuris be kiaušinių.
@@ -66,7 +66,7 @@ steps:
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), spauskite paieškos klavišą (2), atidarykite receptą be žymos **Remiama**.
+    there: Ten įklijuokite juos (1), spauskite paieškos klavišą (2) ir atidarykite receptą be žymos **Remiama**.
     image:
       src: media/shared/search/search-phone.svg
       alt: 'Telefonas su paieškos puslapiu. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. Dešinėje padidinta klaviatūros apačia: 2 – apibrėžtas klavišas su didinamuoju stiklu.'
@@ -78,7 +78,7 @@ steps:
     text: |
       Nukopijuokite žodžius ir atidarykite „Google“.
     prompt: obuolių pyragas be kiaušinių
-    there: Ten įklijuokite (1), paspauskite Enter (2), atidarykite receptą be žymos **Remiama**.
+    there: Ten įklijuokite juos (1), paspauskite Enter (2) ir atidarykite receptą be žymos **Remiama**.
     image:
       src: media/shared/search/search-computer.svg
       alt: 'Kompiuterio naršyklė ir klaviatūra. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais, 2 – apibrėžtas klavišas Enter.'
@@ -115,9 +115,9 @@ steps:
     open: {url: https://www.google.com, name: Google}
     text: |
       Parašykite tris dalykus: ko ieškote, kur ir ką norite sužinoti. Pavyzdžiui: „vaistinė Utena darbo laikas“.
-    there: Ten ieškokite savo žodžiais, praleiskite reklamą su žyma **Remiama** (1) ir atidarykite rezultatą žemiau (2).
+    there: Ten ieškokite, praleiskite reklamą su žyma **Remiama** (1) ir atidarykite rezultatą po ja (2).
     image:
       src: media/shared/search/results-phone.svg
-      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
+      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryželis. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
     tip: Rašybos klaidos nesvarbios – paieška dažniausiai supranta.
 ---

@@ -31,9 +31,9 @@ uses: [email-address, check-link]
 skills: {check-sender: Pamatyti tikrąjį siuntėjo adresą}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Siuntėjo vardą – „Bankas“, „Paštas“, „Kurjeris“ – įrašo pats siuntėjas. Svarbu adresas.
+  - Siuntėjo vardą – „Bankas“, „Paštas“, „Kurjeris“ – įrašo pats siuntėjas. Svarbus ne vardas, o adresas.
   - Telefone paspauskite siuntėjo nuotrauką ar raidę – pamatysite adresą. Kompiuteryje jis parašytas šalia vardo.
-  - Žiūrėkite, kas parašyta po „@“ – ten turi būti tikrosios įmonės vardas.
+  - Žiūrėkite, kas parašyta po „@“ – ten turi būti tikrosios įmonės pavadinimas.
   - Adresas keistas? Laiškas netikras – nieko jame nespauskite ir praneškite apie jį.
   - Adresas atrodo tikras? Vis tiek nuorodų nespauskite – programėlę ar svetainę atsidarykite patys.
 steps:
@@ -50,8 +50,8 @@ steps:
       - text: '`Bankas <saugumas@bank.example.pagalba.example>`'
         why: Ne – adresas baigiasi „pagalba.example“. Kaip ir nuorodoje, svarbi pabaiga.
         good: false
-    warning: Net tikrą adresą galima suklastoti. Laiškas prašo prisijungti ar mokėti? Nuorodų nespauskite – programėlę atsidarykite patys.
-  - title: Telefone – paspauskite nuotrauką
+    warning: Net tikrą adresą galima suklastoti. Laiške prašoma prisijungti ar mokėti? Nuorodų nespauskite – programėlę atsidarykite patys.
+  - title: Telefone paspauskite nuotrauką
     kind: do
     away: true
     only: [android, iphone]
@@ -59,7 +59,7 @@ steps:
     image:
       src: media/shared/sender/card-phone.svg
       alt: 'Du telefonai. 1 – atidaryto laiško viršuje kairėje apibrėžta apvali siuntėjo nuotrauka. 2 – atsidariusioje kortelėje apibrėžta eilutė su voko ženklu ir „@“.'
-    tip: Adreso kortelėje nematote? Slinkite žemyn iki „Išsami kontaktinė informacija“.
+    tip: Adreso kortelėje nematote? Slinkite žemyn iki eilutės „Išsami kontaktinė informacija“.
   - title: Kompiuteryje – adresas šalia vardo
     kind: do
     away: true
@@ -82,7 +82,7 @@ steps:
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Laiško nuorodų nespauskite. Šalia „Atsakyti“ spustelėkite tris taškus (1), tada **Pranešti apie duomenų išviliojimą** (2).
+    text: Laiško nuorodų nespauskite. Šalia mygtuko „Atsakyti“ spustelėkite tris taškus (1), tada **Pranešti apie duomenų išviliojimą** (2).
     image:
       src: media/shared/sender/report-computer.svg
       alt: 'Kompiuterio ekrane – atidarytas „Gmail“ laiškas. 1 – dešinėje, šalia atsakymo rodyklės, apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė su kabliuko ženklu.'

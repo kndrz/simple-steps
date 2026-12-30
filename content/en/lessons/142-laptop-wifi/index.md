@@ -13,7 +13,7 @@ order: 382
 group: device
 reviewed: 2026-12-26
 unverified: "The words come from Microsoft's, Google's and Apple's help; nobody saw the screens"
-translatedFrom: {lang: lt, source: "ce099ebedff3", practice: "e13432d9ca37"}
+translatedFrom: {lang: lt, source: "e3a5db827add", practice: "bf935b207a85"}
 title: Connect your computer to Wi-Fi
 summary: A new computer, a hotel or a library? The Wi-Fi sign is by the clock; the password is on the sticker or with your host.
 minutes: 3

@@ -19,7 +19,7 @@ status: published
 order: 655
 group: safe
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "a11b523c743a", practice: "679969837766"}
+translatedFrom: {lang: lt, source: "3a854425c15e", practice: "11046099d971"}
 countryChecked: [short 3, short 4, step 3 tip, step 4 tip]
 title: A text about an unpaid fine? Don't press the link
 summary: The message threatens that the fine will double and offers a link to pay it. That's how scammers get card details. Check your fines yourself.

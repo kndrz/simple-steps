@@ -23,7 +23,7 @@ order: 704
 group: safe
 reviewed: 2026-12-28
 title: „Windows“ klausia leidimo programai? Patikrinkite, ar ją paleidote patys
-summary: Įdiegiant programą, ekranas patamsėja ir „Windows“ klausia, ar leisti jai atlikti pakeitimus. Spustelėkite „Taip“ tik tada, kai programą ką tik paleidote patys.
+summary: Diegiant programą, ekranas patamsėja ir „Windows“ klausia, ar leisti jai atlikti pakeitimus. Spustelėkite „Taip“ tik tada, kai programą ką tik paleidote patys.
 minutes: 3
 recipe: stay-safe
 level: everyday

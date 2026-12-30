@@ -15,18 +15,18 @@ check:
       src: media/shared/bcc/many.svg
       alt: 'Telefone atidarytas laiškas. Po siuntėjo vardu – daug gavėjų adresų keliomis eilėmis, po jais – laiško tekstas.'
     answers:
-      - text: Atsakyti.
+      - text: „Atsakyti“.
         right: true
         why: Padėka nueis tik siuntėjui.
-      - text: Atsakyti visiems.
+      - text: „Atsakyti visiems“.
         why: Jūsų padėką gautų visi 30 žmonių.
-      - text: Persiųsti.
+      - text: „Persiųsti“.
         why: Persiųstas laiškas nueitų naujam gavėjui, ne siuntėjui.
-  - question: Klientams siunčiate naujas kainas. Ar jų adresus galima rašyti į „Cc“?
+  - question: Klientams siunčiate naujas kainas. Ar jų adresus galima rašyti į laukelį „Cc“?
     answers:
       - text: Ne, „Cc“ adresus mato visi gavėjai.
         right: true
-        why: „Cc“ – tik kopija, adresų ji neslepia. Rašykite juos į „Bcc“.
+        why: „Cc“ – tik kopija, adresų ji neslepia. Rašykite juos į laukelį „Bcc“.
       - text: Taip, „Cc“ adresai paslėpti.
         why: Paslėpti tik „Bcc“ adresai. „Cc“ matomi kaip ir „Kam“.
       - text: Taip, jei klientų mažiau nei dešimt.

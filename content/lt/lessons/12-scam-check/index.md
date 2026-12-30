@@ -45,7 +45,7 @@ explain:
     - Už durų kažkas prašo pinigų ir pasakoja graudžią istoriją. Prieš atidarydami pasitariate su kaimynu.
     - 'Kaimynas tokių matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
     - Kas iš tikrųjų stovi už durų, nemato ir kaimynas. Kartais jis suklysta.
-    - Todėl kai kalbama apie pinigus, bankui vis tiek paskambinate patys.
+    - Todėl, kai kalbama apie pinigus, bankui vis tiek paskambinate patys.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 7 warning: the police number, 112

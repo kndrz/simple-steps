@@ -39,7 +39,7 @@ steps:
       - text: '`https://bank.example.vartai.example/`'
         why: Ne – baigiasi „vartai.example“.
         good: false
-  - title: Telefone – palaikykite pirštą
+  - title: Telefone palaikykite pirštą
     kind: do
     away: true
     only: [android]
@@ -48,7 +48,7 @@ steps:
       src: media/shared/safety/link-phone.svg
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio lango viršuje apibrėžta eilutė su gaublio ženklu.'
     tip: Žinučių programėlė lango nerodo? Nuorodos nespauskite – jei abejojate, ištrinkite žinutę.
-  - title: Telefone – palaikykite pirštą
+  - title: Telefone palaikykite pirštą
     kind: do
     away: true
     only: [iphone]
@@ -58,14 +58,14 @@ steps:
       alt: 'Du telefonai. 1 – žinutėje apibrėžta mėlyna pabraukta nuoroda. 2 – iššokusio puslapio vaizdo viršuje dešinėje apibrėžtas mėlynas žodis.'
       marked: [Slėpti peržiūrą]
     tip: Kai atsiranda puslapio vaizdas, svetainė jau kraunama, todėl peržiūrą slėpkite iškart. Paspauskite šalia, ir langas užsidarys.
-  - title: Kompiuteryje – užveskite pelę
+  - title: Kompiuteryje užveskite pelės žymeklį
     kind: do
     away: true
     only: [windows, mac, chromebook]
-    text: Užveskite žymeklį ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
-    tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
+    text: Užveskite pelės žymeklį ant nuorodos, bet nespauskite (1). Apačioje kairėje perskaitykite adresą (2).
+    tip: Pašto programoje adresas gali iššokti šalia pelės žymeklio. „Mac“ kompiuterio naršyklė „Safari“ apačioje nieko nerodo? Meniu „View“ pasirinkite „Show Status Bar“.
     image:
       src: media/shared/safety/link-computer.svg
-      alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės žymekliu ant jos. 2 – apačioje kairėje apibrėžtas langelis su adresu.'
+      alt: 'Kompiuterio ekranas su laišku. 1 – apibrėžta mėlyna nuoroda su pelės žymekliu ant jos. 2 – apačioje kairėje apibrėžta eilutė su adresu.'
 ---
-Adresas keistas ar nepažįstamas? Nespauskite. Į banką ar parduotuvę eikite patys, per savo žymę ar paiešką, ne per laišką. Abejojate? Pamoka „Ar tai sukčiai? Paklauskite DI“ padės.
+Adresas keistas ar nepažįstamas? Nespauskite. Banko ar parduotuvės svetainę atidarykite patys – per savo žymę ar paiešką, ne per atsiųstą nuorodą. Abejojate? Ką daryti, rodo pamoka „Ar tai sukčiai? Paklauskite DI“.

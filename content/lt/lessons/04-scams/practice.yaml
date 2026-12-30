@@ -14,7 +14,7 @@ check:
         why: Nuoroda veda į netikrą svetainę. Joje prašoma kortelės duomenų.
   - question: 'Užsisakėte batus. Ateina SMS: „Siunta paštomate. Atsiėmimo kodas 4471, galioja iki penktadienio.“ Kas tai?'
     answers:
-      - text: 'Panaši į tikrą: neprašoma nei mokėti, nei ko nors spausti.'
+      - text: 'Žinutė panaši į tikrą: neprašoma nei mokėti, nei ko nors spausti.'
         right: true
         why: Siuntinio laukiate, o žinutėje nėra nei nuorodos, nei prašymo mokėti.
       - text: Sukčiai. Ištrinu.

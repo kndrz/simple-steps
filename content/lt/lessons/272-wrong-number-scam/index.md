@@ -23,7 +23,7 @@ order: 541
 group: safe
 reviewed: 2026-12-27
 title: Nepažįstamasis parašė per klaidą? Neatsakykite
-summary: Nepažįstamas numeris rašo jums lyg seniai pažįstamam? Dažnai tai ne klaida, o sukčių jaukas.
+summary: Iš nepažįstamo numerio jums rašo lyg seniai pažįstamam? Dažnai tai ne klaida, o sukčių jaukas.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -32,18 +32,18 @@ skills: {wrong-number-scam: Atpažinti sukčių žinutę „per klaidą“}
 uses: [spot-scam]
 platforms: [android, iphone]
 short:
-  - Nepažįstamas numeris rašo lyg pažįstamam, o paskui atsiprašo, kad suklydo? Neatsakykite.
-  - Atsakymas sukčiams parodo, kad numeris veikia. Jie kalbins savaitėmis, o paskui pasiūlys „investuoti“.
+  - Iš nepažįstamo numerio rašo lyg pažįstamam, o paskui atsiprašo, kad suklydo? Neatsakykite.
+  - Atsakę parodysite sukčiams, kad numeris veikia. Jie kalbins savaitėmis, o paskui pasiūlys „investuoti“.
   - Užblokuokite numerį. „Android“ telefone žinučių programėlėje palaikykite pirštą ant pokalbio ir paspauskite perbrauktą apskritimą.
   - „iPhone“ telefone pokalbio viršuje paspauskite numerį, tada **Blokuoti adresatą**.
 steps:
   - title: Žinutė lyg pažįstamam
     kind: spot
-    text: 'Nepažįstamas numeris rašo: „Labas, Rasa! Rytoj kava dar galioja?“ Trys ženklai: numeris be vardo (1), atsiprašymas ir kvietimas bendrauti toliau (2), graži nuotrauka (3).'
+    text: 'Iš nepažįstamo numerio rašo: „Labas, Rasa! Rytoj kava dar galioja?“ Trys ženklai: numeris be vardo (1), atsiprašymas ir kvietimas bendrauti toliau (2), graži nuotrauka (3).'
     image:
       src: media/shared/wrongnumber/wrong-chat.svg
       alt: 'Telefone pokalbis su nežinomu numeriu. 1 – viršuje apibrėžtas numeris vietoje vardo. 2 – apibrėžta antroji jo žinutė su besišypsančiu veiduku. 3 – apibrėžta maža šviesi nuotrauka šalia numerio.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: Tikrai suklydęs žmogus teisingą numerį susiras pats. Jums atsakyti nereikia.
     compare:
@@ -51,7 +51,7 @@ steps:
         why: To sukčiai ir laukia. Jūsų numeris veikia – prasidės ilgas, malonus pokalbis, o po jo paprašys pinigų.
         good: false
       - text: Neatsakyti ir užblokuoti numerį
-        why: Šis numeris daugiau neparašys, o jūsų laiko niekas negaišins.
+        why: Iš šio numerio jums daugiau neparašys, o jūsų laiko niekas negaišins.
         good: true
       - text: Paspausti atsiųstą nuorodą, kad sužinotumėte, kas rašo
         why: Niekada. Nuoroda gali vesti į sukčių puslapį.
@@ -61,7 +61,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite žinučių programėlę ir palaikykite pirštą ant to pokalbio (1). Viršuje paspauskite perbrauktą apskritimą (2). Pažymėkite **Pranešti apie šlamštą** (3) ir paspauskite **Gerai**.
+      Atidarykite žinučių programėlę ir palaikykite pirštą ant to pokalbio (1). Viršuje paspauskite perbrauktą apskritimą (2). Pažymėkite langelį **Pranešti apie šlamštą** (3) ir paspauskite **Gerai**.
     image:
       src: media/shared/wrongnumber/block-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas pokalbis su nežinomu numeriu. 2 – viršuje apibrėžtas perbrauktas apskritimas. 3 – atsidariusiame lange apibrėžtas pažymėtas langelis, po juo – mėlynas mygtukas.'

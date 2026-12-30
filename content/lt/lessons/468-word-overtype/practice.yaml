@@ -9,11 +9,11 @@ check:
         why: Didžiąsias raides įjungia Caps Lock, bet jos nieko neištrina.
       - text: Kita kalba.
         why: Kalba keičia raides, bet jų neištrina.
-  - question: Kurį klavišą paspaudžiate?
+  - question: Kurį klavišą paspaudžiate, kad raidės dešinėje nebedingtų?
     answers:
       - text: Insert.
         right: true
-        why: Jis dažnai pažymėtas Ins.
+        why: Insert išjungia rašymą ant viršaus. Dažnai jis pažymėtas Ins.
       - text: Enter.
         why: Enter pradeda naują eilutę.
       - text: Tarpo klavišą.
@@ -22,7 +22,7 @@ check:
     answers:
       - text: Laikant nuspaustą Ctrl, paspausti Z.
         right: true
-        why: Spauskite tiek kartų, kiek reikia.
+        why: Taip atšaukiate paskutinį veiksmą. Spauskite tiek kartų, kiek reikia.
       - text: Uždaryti dokumentą neišsaugojus.
         why: Šitaip prarasite ir kitus pakeitimus.
       - text: Paspausti Insert dar kartą.

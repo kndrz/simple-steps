@@ -66,4 +66,4 @@ steps:
       marked: [Atsijungti]
     tip: Prašoma patvirtinti pamestame telefone? Pasirinkite kitą būdą, pavyzdžiui, SMS. Kelios eilutės tuo pačiu telefono pavadinimu? Atjunkite visas. Sąraše matote įrenginį, kurio nepažįstate? Atjunkite ir jį, tada pakeiskite slaptažodį.
 ---
-Pamestą telefoną pirma pabandykite rasti ar išvalyti – kaip, rodo pamoka „Pasiruoškite rasti pamestą telefoną“. Atjunkite po to: atjungto „Android“ telefono paieška nebematys. Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį – sugalvokite naują, kaip pamokoje „Saugūs slaptažodžiai“.
+Pamestą telefoną pirma pabandykite rasti ar išvalyti. Kaip tai padaryti, rodo pamoka „Pasiruoškite rasti pamestą telefoną“. Atjunkite po to: atjungto „Android“ telefono paieška nebematys. Telefoną pavogė? Pakeiskite ir „Google“ slaptažodį – sugalvokite naują, kaip rodo pamoka „Saugūs slaptažodžiai“.

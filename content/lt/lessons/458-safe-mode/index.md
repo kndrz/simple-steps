@@ -41,7 +41,7 @@ short:
   - Užrašas „Saugus režimas“ reiškia, kad jūsų įdiegtos programėlės laikinai išjungtos. Jos neištrintos.
   - Paleiskite telefoną iš naujo – užrašas dings, o programėlės grįš.
   - Viršuje matyti lėktuvas? Išjunkite lėktuvo režimą.
-  - Užrašas vėl ten? Nuimkite dėklą ir paleiskite telefoną iš naujo dar kartą.
+  - Užrašas vėl atsirado? Nuimkite dėklą ir paleiskite telefoną iš naujo dar kartą.
 steps:
   - title: Kas tai?
     kind: read
@@ -78,7 +78,7 @@ steps:
       src: media/shared/airplane/airplane-android.svg
       alt: 'Telefonas su greitųjų nustatymų mygtukais. 1 – rodyklė žemyn nuo ekrano viršaus. 2 – apibrėžtas mėlynas mygtukas su lėktuvu. Dešinėje padidintas ekrano viršus; 3 – apibrėžtas lėktuvas šalia baterijos.'
     tip: Kai kurie telefonai, įjungdami saugųjį režimą, įjungia ir lėktuvo režimą. Lėktuvo nėra? Šį žingsnį praleiskite.
-  - title: Užrašas vėl ten?
+  - title: Užrašas vėl atsirado?
     kind: do
     away: none
     text: Telefonas vėl pasileido saugiuoju režimu? Nuimkite dėklą (1) – jis gali spausti garsumo mažinimo mygtuką (2). Tada paleiskite telefoną iš naujo dar kartą.

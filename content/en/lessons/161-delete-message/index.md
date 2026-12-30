@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/chat/del-*.svg).
 id: 161-delete-message
 status: published
-translatedFrom: {lang: lt, source: "e8a6dac0ad13", practice: "a9cd3f63bda9"}
+translatedFrom: {lang: lt, source: "e8a6dac0ad13", practice: "1582c61e98fd"}
 order: 401
 group: device
 reviewed: 2026-12-26

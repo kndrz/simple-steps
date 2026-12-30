@@ -9,25 +9,25 @@ check:
       - text: Jis iškart mato, kur žiūrėti.
         right: true
         why: Apvesta vieta paaiškina greičiau nei žodžiai.
-      - text: Taip nuotrauka geriau išsaugoma.
+      - text: Taip nuotrauka geriau apsaugoma.
         why: Žymės nuotraukos neapsaugo. Jos tik parodo, kur žiūrėti.
       - text: Kitaip jis negalės jos atidaryti.
         why: Atidarys ir be žymų. Apvedate tam, kad būtų aišku, kur žiūrėti.
-  - question: Draugui reikia paspausti vieną mygtuką jo telefone. Kaip greičiausia parodyti, kurį?
+  - question: Draugui reikia paspausti vieną mygtuką savo telefone. Norite kuo greičiau parodyti, kurį. Ką darote?
     answers:
-      - text: Ekrano nuotraukoje apvedu mygtuką.
+      - text: Ekrano kopijoje apvedu mygtuką.
         right: true
         why: Draugas iš karto pamatys, kurį mygtuką spausti.
       - text: Ilgai aprašau žodžiais, kur jis yra.
         why: Taip irgi galima, bet lengva suklysti. Apvesti greičiau.
-      - text: Nusiunčiu ekrano nuotrauką be žymų.
+      - text: Nusiunčiu ekrano kopiją be žymų.
         why: Draugas nežinos, kurį mygtuką turite omenyje. Apveskite jį.
-  - question: „Android“ telefone baigiate piešti. Kaip išsaugoti, kad liktų ir originali nuotrauka?
+  - question: „Android“ telefone baigiate piešti ir norite, kad liktų ir originali nuotrauka. Ką darote?
     answers:
       - text: Paspaudžiu „Išsaugoti kaip kopiją“.
         right: true
         why: Turėsite abi – su žymėmis ir be jų.
       - text: Paspaudžiu „Išsaugoti“.
         why: Tada žymės liks pačioje nuotraukoje. Rinkitės kopiją.
-      - text: Padarau ekrano nuotrauką.
-        why: Išeis prastesnė nuotrauka. Rinkitės kopiją.
+      - text: Padarau ekrano kopiją.
+        why: Nuotrauka bus prastesnė. Rinkitės „Išsaugoti kaip kopiją“.

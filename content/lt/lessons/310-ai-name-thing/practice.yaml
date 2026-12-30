@@ -12,21 +12,21 @@ check:
       - text: Parašyti tik „Kas čia?“
         why: DI nemato daikto – iš dviejų žodžių nesupras.
       - text: Parašyti tik „raktelis“.
-        why: Raktelių daug – DI nežinos, kurio.
+        why: Raktelių daug – DI nežinos, apie kurį klausiate.
   - question: DI pasiūlė 3 pavadinimus. Ką daryti toliau?
     answers:
       - text: Ieškoti jų ir palyginti nuotraukas.
         right: true
         why: Taip pamatysite, kuris pavadinimas tinka.
-      - text: Iškart pirkti pirmą pasiūlytą.
+      - text: Iškart pirkti pagal pirmą pavadinimą.
         why: DI gali klysti. Pirma palyginkite nuotraukas.
       - text: Užduoti tą patį klausimą iš naujo.
-        why: Geriau patikslinkite, kas netinka, arba ieškokite.
+        why: Geriau parašykite, kas netinka, arba ieškokite pagal gautus pavadinimus.
   - question: Nė vienas pavadinimas netinka. Ką parašyti DI?
     answers:
       - text: Kuo daiktas kitoks.
         right: true
-        why: Patikslinus DI dažnai atspėja iš antro karto.
+        why: Kai patikslinate, DI dažnai atspėja iš antro karto.
       - text: „Neteisingai.“
         why: DI nesužinos, kas ne taip.
       - text: Nieko – DI nežino.

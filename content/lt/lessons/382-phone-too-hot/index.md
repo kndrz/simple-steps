@@ -38,7 +38,7 @@ short:
 steps:
   - title: Kodėl telefonas kaista
     kind: read
-    text: Naudojamas ar kraunamas telefonas sušyla – tai normalu. Bet saulėje, karštame automobilyje ar kraunamas žaidžiant jis gali įkaisti per daug. Tada jis pritemdo ekraną, nustoja krautis ar parodo įspėjimą.
+    text: Naudojamas ar kraunamas telefonas sušyla – tai normalu. Bet saulėje, karštame automobilyje ar tada, kai žaidžiate kraunamu telefonu, jis gali įkaisti per daug. Tada jis pritemdo ekraną, nustoja krautis ar parodo įspėjimą.
     image:
       src: media/shared/hotphone/why.svg
       alt: 'Telefonas ant automobilio prietaisų skydelio saulėje ir kraunamas telefonas su žaidimu. Dešinėje – telefonas su termometru ir karščio bangelėmis.'
@@ -73,6 +73,6 @@ steps:
       alt: 'Trys paveikslėliai, kiekvienas pažymėtas raudonu kryželiu: telefonas automobilyje saulėje, telefonas šaldytuve ir kraunamas telefonas su žaidimu.'
     tip: Telefonas kaista kasdien, nors juo beveik nesinaudojate? Neškite jį į taisyklą.
 ---
-Kas labiausiai naudoja akumuliatorių, galite pasižiūrėti patys – kaip, rodo pamoka [„Pažiūrėkite, kas naudoja akumuliatorių“](lesson:206-battery-use).
+Kas labiausiai naudoja akumuliatorių, galite pasižiūrėti patys. Kaip tai padaryti, rodo pamoka [„Pažiūrėkite, kas naudoja akumuliatorių“](lesson:206-battery-use).
 
-Telefonas įkrito į vandenį? Padės pamoka [„Telefonas įkrito į vandenį? Ką daryti“](lesson:222-wet-phone).
+O jei telefonas sušlapo, skaitykite pamoką [„Telefonas įkrito į vandenį? Ką daryti“](lesson:222-wet-phone).

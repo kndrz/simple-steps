@@ -16,7 +16,7 @@ order: 621
 group: safe
 reviewed: 2026-12-28
 title: Nepažįstamasis prašo asmens dokumento nuotraukos? Nesiųskite
-summary: „Darbdavys“, pirkėjas ar laimėjimą žadantis žmogus prašo tapatybės kortelės nuotraukos ir asmenukės su ja? Su jomis sukčiai gali paimti paskolą jūsų vardu.
+summary: „Darbdavys“, pirkėjas ar laimėjimą žadantis žmogus prašo tapatybės kortelės nuotraukos ir asmenukės su ja? Turėdami jas, sukčiai gali paimti paskolą jūsų vardu.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -26,25 +26,25 @@ skills: {id-photo-scam: Nesiųsti asmens dokumento nuotraukos nepažįstamiesiem
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Pokalbyje prašoma atsiųsti tapatybės kortelės ar paso nuotrauką? Nesiųskite.
-  - Su ja sukčiai gali paimti paskolą ar atidaryti sąskaitą jūsų vardu.
+  - Turėdami ją, sukčiai gali paimti paskolą ar atidaryti sąskaitą jūsų vardu.
   - Įmonę susiraskite patys ir paskambinkite numeriu iš jos svetainės.
   - Jau nusiuntėte? Praneškite policijai ir įsirašykite į sąrašą „STOP vartojimo kreditams“.
 steps:
   - title: Žinutė apie darbą
     kind: read
     text: |
-      Sukčiai skelbia gerai apmokamą darbą ir po kelių žinučių prašo dokumento. Tikroje įmonėje dokumentą parodysite pasirašydami sutartį.
+      Sukčiai siūlo gerai apmokamą darbą ir po kelių žinučių prašo dokumento. Tikroje įmonėje dokumentą parodysite pasirašydami sutartį.
     example:
       got:
         from: Ieva, personalo skyrius
         text: 'Sveiki! Jūsų kandidatūra tinka, darbą galite pradėti **jau rytoj**. Sutarčiai paruošti atsiųskite **tapatybės kortelės nuotrauką iš abiejų pusių** ir **nuotrauką, kurioje laikote kortelę rankoje**.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Darbas atrodo geras, o prašymas – paprastas.
     compare:
       - text: Nusiųsti nuotraukas – juk reikia sutarčiai
-        why: Sutarčiai dokumento nuotraukos pokalbyje nereikia. Su ja sukčiai gali paimti paskolą jūsų vardu.
+        why: Sutarčiai dokumento nuotraukos pokalbyje nereikia. Turėdami ją, sukčiai gali paimti paskolą jūsų vardu.
         good: false
       - text: Nieko nesiųsti ir patikrinti, ar įmonė tikra
         why: Tinka. Tikra įmonė dokumentą pamatys, kai pasirašysite sutartį.
@@ -72,4 +72,4 @@ country:
 ---
 Dokumento nuotraukos prašo ir netikri pirkėjai („įrodykite, kad esate tikras žmogus“), ir tie, kurie praneša apie laimėjimą. Tikras bankas tapatybę tikrina tik savo programėlėje ar svetainėje, kurią atsidarote patys.
 
-Kitą darbo apgaulę – užmokestį už paspaudimus – rodo pamoka [„Moka už „patinka“ paspaudimus? Tai apgaulė“](lesson:260-task-scam).
+Kitą darbo apgaulę – užmokestį už paspaudimus – rodo pamoka [Moka už „patinka“ paspaudimus? Tai apgaulė](lesson:260-task-scam).

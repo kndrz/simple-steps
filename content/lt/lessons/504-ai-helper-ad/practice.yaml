@@ -12,7 +12,7 @@ check:
         why: Nereikia – užtenka ištrinti du žodžius.
   - question: Ko geriau nesakyti DI?
     answers:
-      - text: Kokio darbo reikia.
+      - text: Kokį darbą siūlote.
         why: Be šito DI nežinos, ką rašyti.
       - text: Savo telefono numerio.
         right: true
@@ -25,6 +25,6 @@ check:
         why: Paskambinę žmonės jausis apgauti.
       - text: Rašau skelbimą iš naujo ranka.
         why: Nereikia – užtenka pataisyti skaičių.
-      - text: Pataisau į 12 ir tik tada skelbiu.
+      - text: Pataisau skaičių ir tik tada skelbiu.
         right: true
         why: Kitaip žmonės skambins tikėdamiesi 15 eurų.

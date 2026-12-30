@@ -24,6 +24,6 @@ check:
         right: true
         why: Naujas įrenginys dažnai ir būna kaltas.
       - text: Nieko – taip ir turi būti.
-        why: Ekranas kartojasi, vadinasi, kažkas ne taip.
+        why: Klaida kartojasi, vadinasi, kažkas ne taip.
       - text: Prijungiu dar vieną kamerą.
         why: Pirmiausia ištraukite neseniai prijungtą.

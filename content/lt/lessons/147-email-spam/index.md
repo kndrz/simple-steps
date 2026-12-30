@@ -23,7 +23,7 @@ skills: {email-spam: Rasti laišką šlamšto aplanke}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Laukiamas laiškas neatėjo? Pirmiausia pažiūrėkite aplanke **Šlamštas**.
-  - Telefone paspauskite „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
+  - Telefone paspauskite programėlės „Gmail“ meniu viršuje kairėje, tada **Šlamštas**.
   - Kompiuteryje kairėje spustelėkite **Daugiau**, tada **Šlamštas**.
   - Radote? Pažymėkite **Ne šlamštas** – kiti tokie laiškai ateis kaip įprasta.
   - Tikro šlamšto nuorodų nespauskite.
@@ -79,4 +79,4 @@ steps:
       marked: [Ne šlamštas]
     tip: Laiškas grįš į gautuosius, o kiti iš to siuntėjo ateis kaip įprasta.
 ---
-Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Šlamšte radote laišką, kuriame prašoma prisijungti ar sumokėti, nors nieko nelaukėte? Netraukite jo iš ten – tai dažnas sukčių būdas (4 pamoka). Naudojatės ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Laiško nėra ir šlamšte? Ieškokite per paiešką – kaip, rodo 114 pamoka.
+Šlamšte dažniausiai guli tikras šlamštas – reklamos ir sukčių laiškai. Jų nuorodų nespauskite ir nieko neatsisiųskite. Šlamšte radote laišką, kuriame prašoma prisijungti ar sumokėti, nors nieko nelaukėte? Netraukite jo iš ten – tai dažnas sukčių būdas (4 pamoka). Naudojatės ne „Gmail“? Aplankas gali vadintis „Nepageidaujamas el. paštas“ arba „Junk“. Laiško nėra ir šlamšte? Ieškokite per paiešką. Kaip tai padaryti, rodo 114 pamoka.

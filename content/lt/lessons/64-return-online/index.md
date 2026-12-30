@@ -29,7 +29,7 @@ short:
   - Parduotuvės svetainėje atidarykite savo užsakymus ir prie prekės paspauskite grąžinimo mygtuką.
   - Užpildykite grąžinimo formą ir pasilikite patvirtinimo laišką.
   - Supakuokite prekę, priklijuokite grąžinimo lipduką ir išsiųskite. Kvitą pasilikite.
-  - Iš parduotuvės internetu pirktą prekę galite grąžinti per 14 dienų nuo gavimo. Priežasties sakyti nereikia.
+  - Iš parduotuvės internetu pirktą prekę galite grąžinti per 14 dienų nuo gavimo. Priežasties nurodyti nereikia.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 4: how many days you have to return something bought online, and that no reason is needed (EU law)
@@ -43,8 +43,8 @@ steps:
     image:
       src: media/shared/return/return-idea.svg
       alt: 'Dėžė su lipduku keliauja atgal į parduotuvę, o iš parduotuvės atgal grįžta pinigai.'
-    tip: 'Visoje ES, taip pat Lietuvoje, turite 14 dienų nuo prekės gavimo. Tai negalioja greitai gendantiems produktams, pagal užsakymą pagamintiems daiktams ir pirkiniams iš privataus asmens.'
-  - title: Raskite grąžinimą
+    tip: 'Visoje ES, taip pat Lietuvoje, prekę galite grąžinti per 14 dienų nuo gavimo. Tai negalioja greitai gendantiems produktams, pagal užsakymą pagamintiems daiktams ir pirkiniams iš privataus asmens.'
+  - title: Raskite grąžinimo mygtuką
     kind: do
     away: true
     text: |

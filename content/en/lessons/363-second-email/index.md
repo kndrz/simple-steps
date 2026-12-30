@@ -17,7 +17,7 @@ unverified: "Nobody has seen the iPhone app's words, and switching addresses is 
 order: 632
 group: internet
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "f654ebbd2be8", practice: "b209c013e6a3"}
+translatedFrom: {lang: lt, source: "ba567eb17e77", practice: "40a0b81f14e9"}
 title: Two email addresses? Add both to the Gmail app
 summary: A work and a personal address, or an old Outlook one? Mail in the second address goes unread. Add it to Gmail, and both are in one place.
 minutes: 3

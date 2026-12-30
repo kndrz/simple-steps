@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 307 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Žodis rastas ir paryškintas geltonai. Kaip rasti kitą vietą, kur jis yra?
+  - question: Žodis rastas ir paryškintas geltonai. Kaip randate kitą vietą, kur jis yra?
     image:
       src: media/shared/chatsearch/found.svg
       alt: 'Pokalbis telefone. Viršuje – paieškos laukelis su žodžiu ir rodyklės aukštyn bei žemyn. Vienoje žinutėje žodis paryškintas geltonai.'
@@ -12,22 +12,22 @@ check:
       - text: Slenku pokalbį aukštyn pirštu.
         why: Galima, bet ilgai. Rodyklė nuveda iškart.
       - text: Rašau tą patį žodį iš naujo.
-        why: Nereikia – rodyklės parodys kitus radinius.
+        why: Nereikia – rodyklės parodys kitas vietas, kur jis rastas.
   - question: Nepamenate, kas jums atsiuntė adresą. Kur ieškoti?
     answers:
       - text: Laukelyje virš pokalbių sąrašo.
         right: true
         why: Ten ieškoma visuose pokalbiuose iš karto.
       - text: Kiekviename pokalbyje atskirai.
-        why: Ilgai. Viršutinis laukelis ieško visur iš karto.
+        why: Ilgai užtruksite. Viršutiniame laukelyje ieškoma visur iš karto.
       - text: Telefono nustatymuose.
-        why: Ne – žinučių ieškoma pačioje „WhatsApp“.
+        why: Ne – žinučių ieškoma pačioje „WhatsApp“ programėlėje.
   - question: Kokį žodį geriausia rašyti paieškoje?
     answers:
       - text: Retą žodį, pavyzdžiui, gatvės pavadinimą.
         right: true
-        why: Retas žodis duoda mažiau radinių – greičiau rasite.
+        why: Pagal retą žodį randama mažiau žinučių – greičiau rasite reikiamą.
       - text: Dažną žodį, pavyzdžiui, „labas“.
-        why: Jis pasitaiko daug kartų – radinių bus per daug.
+        why: Jis pasitaiko daug kartų – žinučių bus rasta per daug.
       - text: Visą žinutę žodis į žodį.
-        why: Užtenka vieno žodžio. Ilga frazė gali nerasti nieko.
+        why: Užtenka vieno žodžio. Pagal ilgą frazę gali nieko nerasti.

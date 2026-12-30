@@ -47,12 +47,12 @@ steps:
   - title: Kaip atsispausdinti bilietą iš telefono?
     kind: read
     text: |
-      Bilietas ar prašymas – telefone, o reikia popieriaus. Užtenka, kad spausdintuvas būtų įjungtas ir tame pačiame „Wi-Fi“ kaip telefonas (kaip prisijungti, rodo pamoka [Prisijunkite prie „Wi-Fi“](lesson:37-connect-wifi)).
+      Bilietas ar prašymas – telefone, o reikia popierinio. Užtenka, kad spausdintuvas būtų įjungtas ir tame pačiame „Wi-Fi“ kaip telefonas (kaip prisijungti, rodo pamoka [Prisijunkite prie „Wi-Fi“](lesson:37-connect-wifi)).
     compare:
       - text: Persisiųsti į kompiuterį ir spausdinti ten
         why: Veiks, bet užtruks.
         good: false
-      - text: Nešti telefoną į spaustuvę
+      - text: Nešti telefoną į kopijavimo centrą
         why: Reikia eiti, nors namie stovi spausdintuvas.
         good: false
       - text: Spausdinti tiesiai iš telefono
@@ -75,7 +75,7 @@ steps:
     text: Apačioje dešinėje paspauskite tris taškus (1), tada **Bendrinti** (2). Paslinkite sąrašą aukštyn ir pasirinkite **Spausdinti** (3).
     image:
       src: media/shared/printphone/print-open-iphone.svg
-      alt: 'Dvi padidintos „iPhone“ vietos. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – meniu viršuje apibrėžta eilutė su kvadratu ir rodykle. 3 – sąraše apibrėžta eilutė su spausdintuvo ženklu.'
+      alt: 'Dvi padidintos „iPhone“ telefono vietos. 1 – apačioje dešinėje apibrėžti trys taškai. 2 – meniu viršuje apibrėžta eilutė su kvadratu ir rodykle. 3 – sąraše apibrėžta eilutė su spausdintuvo ženklu.'
       marked: [tris taškus, Bendrinti, Spausdinti]
     tip: Naudojate ne „Safari“? Ieškokite bendrinimo ženklo – kvadrato su rodykle aukštyn.
   - title: Pasirinkite spausdintuvą
@@ -106,7 +106,7 @@ steps:
       alt: 'Telefonas su spausdinimo langu ir padidinta jo viršutine dalimi. 1 – viršuje apibrėžtas laukelis su spausdintuvo ženklu. 2 – dešinėje apibrėžtas apvalus tamsus mygtukas su spausdintuvu.'
       marked: [apvalų mygtuką]
       unmarked: {Spausdinti: earlier}
-    tip: Meniu nėra eilutės „Spausdinti“? Ieškokite po „Bendrinti“. Programėlė visai nespausdina? Padarykite ekrano kopiją ir atsispausdinkite ją iš nuotraukų.
+    tip: Meniu nėra eilutės „Spausdinti“? Ieškokite paspaudę „Bendrinti“. Programėlė visai nespausdina? Padarykite ekrano kopiją ir atsispausdinkite ją iš nuotraukų.
   - title: Dabar – jūsų bilietas
     kind: do
     only: [iphone]
@@ -117,6 +117,6 @@ steps:
       alt: 'Telefonas su spausdinimo parinktimis ir padidinta jų viršutine dalimi. 1 – apibrėžta pirmoji eilutė su rodykle dešinėje. 2 – viršuje dešinėje apibrėžtas tamsus mygtukas.'
       marked: [mygtuką viršuje dešinėje]
       unmarked: {Spausdinti: earlier}
-    tip: Bendrinimo ženklo nėra? Jis priklauso nuo programėlės – ieškokite trijų taškų arba rodyklės. Programėlė visai nespausdina? Atsispausdinkite jos ekrano kopiją iš „Nuotraukų“.
+    tip: Bendrinimo ženklo nėra? Jis priklauso nuo programėlės – ieškokite trijų taškų arba rodyklės. Programėlė visai nespausdina? Atsispausdinkite jos ekrano kopiją iš programėlės „Nuotraukos“.
 ---
 Reikia tik vieno lapo? Prieš spausdindami atidarykite parinktis – ten galima pasirinkti puslapius ir kopijų skaičių.

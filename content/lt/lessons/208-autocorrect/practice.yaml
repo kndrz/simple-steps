@@ -13,7 +13,7 @@ check:
   - question: Telefonas kas kartą pakeičia jūsų gatvės pavadinimą. Kas padės visam laikui?
     answers:
       - text: Rašyti tik didžiosiomis raidėmis.
-        why: Telefonas taiso ir didžiąsias raides. Išjunkite automatinį taisymą.
+        why: Telefonas taiso ir didžiosiomis raidėmis parašytus žodžius. Išjunkite automatinį taisymą.
       - text: Išjungti automatinį taisymą.
         right: true
         why: Tada telefonas žodžių pats nebekeis.

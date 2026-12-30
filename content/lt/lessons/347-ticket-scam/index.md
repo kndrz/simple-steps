@@ -29,7 +29,7 @@ skills: {ticket-scam: Atpažinti apgaulę perkant bilietą iš rankų}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Nepažįstamasis socialiniame tinkle ar skelbimų portale parduoda bilietą? Dažnai tai apgaulė.
-  - Sumokėjus pardavėjas dingsta, arba bilietas būna kopija, parduota daug kartų. Įleidžia tik pirmąjį.
+  - Sumokėjus pardavėjas dingsta, arba bilietas būna kopija, parduota daug kartų. Įleidžia tik pirmą atėjusį.
   - Bilietus pirkite renginio, arenos ar oficialaus platintojo svetainėje.
   - Jau sumokėjote? Iškart skambinkite į banką ir praneškite policijai.
 steps:
@@ -40,8 +40,8 @@ steps:
     example:
       got:
         from: Monika K.
-        text: 'Negaliu nueiti į koncertą, parduodu **2 bilietus už savikainą – 90 €**. Rašykite žinute, bilietus atsiųsiu **iškart po pervedimo**.'
-  - title: Ką darote?
+        text: 'Negaliu nueiti į koncertą, parduodu **2 bilietus už savikainą – 90 €**. Rašykite žinutę, bilietus atsiųsiu **iškart po pervedimo**.'
+  - title: Ką daryti?
     kind: read
     text: |
       Pardavėjas atsiunčia bilieto nuotrauką su brūkšniniu kodu ir ragina skubėti.
@@ -50,7 +50,7 @@ steps:
         why: Pinigų greičiausiai nebeatgausite. Tokios paskyros dažnai dingsta tą pačią dieną.
         good: false
       - text: Pirkti, nes bilieto nuotrauka atrodo tikra
-        why: Nuotrauka nieko neįrodo. Tą patį kodą galima parduoti daug kartų, o įleidžia tik pirmąjį.
+        why: Nuotrauka nieko neįrodo. Tą patį kodą galima parduoti daug kartų, o įleidžia tik pirmą atėjusį.
         good: false
       - text: Pirkti renginio ar oficialaus platintojo svetainėje
         why: Tinka. Ten bilietas tikras, ir aišku, į ką kreiptis, jei kas nors nutiktų.
@@ -75,4 +75,4 @@ steps:
 ---
 Brūkšninio kodo pakeisti neįmanoma, todėl tą patį bilietą sukčius gali parduoti daug kartų. Prie įėjimo kodą nuskaito ir įleidžia tik tą, kuris atėjo pirmas.
 
-Kaip patikrinti, ar internetinė parduotuvė tikra, rodo pamoka [„Ar ši internetinė parduotuvė tikra?“](lesson:38-check-shop). Patys ką nors parduodate? Pažiūrėkite pamoką [„Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė“](lesson:162-selling-scam).
+Kaip patikrinti, ar internetinė parduotuvė tikra, rodo pamoka [Ar ši internetinė parduotuvė tikra?](lesson:38-check-shop). Patys ką nors parduodate? Pažiūrėkite pamoką [Parduodate internetu? „Nuoroda pinigams gauti“ – apgaulė](lesson:162-selling-scam).

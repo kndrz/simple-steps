@@ -4,14 +4,14 @@ check:
   - question: Ieškote artimiausio paštomato, o svetainė klausia, ar gali žinoti, kur esate. Ką darote?
     image:
       src: media/shared/sitelocation/ask.svg
-      alt: 'Kompiuteris su parduotuvės puslapiu ir langeliu po adreso eilute: eilutė su vietos ženklu ir trys mygtukai.'
+      alt: 'Kompiuteris su parduotuvės puslapiu ir nedideliu langu po adreso eilute: eilutė su vietos ženklu ir trys mygtukai.'
     answers:
       - text: Spusteliu „Leisti šį kartą“.
         right: true
         why: Svetainė ras paštomatą šalia jūsų, o kitą kartą vėl paklaus.
       - text: Uždarau svetainę – tai sukčiai.
         why: Nebūtinai. Paštomatų paieškai vieta tikrai praverčia.
-      - text: Uždarau langelį ir nieko nepasirenku.
+      - text: Uždarau tą nedidelį langą ir nieko nepasirenku.
         why: Tada svetainė nežinos, kur esate, ir paštomato šalia neras.
   - question: Receptų svetainė nori žinoti, kur esate. Ką darote?
     answers:

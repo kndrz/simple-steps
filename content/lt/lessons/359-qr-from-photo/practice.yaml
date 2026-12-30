@@ -1,27 +1,27 @@
 # „Pasitikrinkite“ 359 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Draugas žinute atsiuntė koncerto bilieto nuotrauką su QR kodu. Kaip jį atidaryti tame pačiame telefone?
+  - question: Draugas žinute atsiuntė koncerto bilieto nuotrauką su QR kodu. Kodą reikia atidaryti tame pačiame telefone. Ką darote?
     image:
       src: media/shared/qrshot/chat.svg
       alt: 'Telefone – pokalbis. Atsiųsta nuotrauka: bilietas su mėlyna juosta viršuje ir dideliu QR kodu.'
     answers:
       - text: Atidarau nuotrauką ir leidžiu telefonui perskaityti kodą.
         right: true
-        why: „Android“ telefone padės „Lens“, „iPhone“ – pirštas, palaikytas ant kodo.
+        why: „Android“ telefone padės „Lens“, „iPhone“ telefone – pirštas, palaikytas ant kodo.
       - text: Nukreipiu kamerą į savo ekraną.
-        why: Telefono kamera savo pačios ekrano nemato.
+        why: Kamera to paties telefono ekrano nemato.
       - text: Perrašau kodą ranka į paieškos laukelį.
         why: QR kodo ranka neperrašysite – tai taškų raštas, ne raidės.
   - question: Atidarėte kodą iš nuotraukos. Nuoroda veda į keistą adresą su sukeistomis raidėmis. Ką darote?
     answers:
-      - text: Neatidarau ir paklausiu, kas atsiuntė.
+      - text: Neatidarau ir paklausiu to, kas atsiuntė.
         right: true
         why: Sukeistos raidės – sukčių ženklas. Pirma pasitikslinkite.
       - text: Atidarau – draugas juk atsiuntė.
         why: Draugą irgi galėjo apgauti. Pirma paklauskite.
-      - text: Atidarau, bet nieko neįvedu.
-        why: Geriau neatidaryti visai. Pirma paklauskite, kas atsiuntė.
+      - text: Atidarau, bet nieko neįrašau.
+        why: Geriau visai neatidaryti. Pirma paklauskite to, kas atsiuntė.
   - question: Nuotraukoje – plakatas su QR kodu, o šalia parašytas adresas. Ką atidaryti?
     answers:
       - text: Bet kurį, jei adresai sutampa.

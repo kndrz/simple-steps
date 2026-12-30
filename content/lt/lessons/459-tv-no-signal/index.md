@@ -23,8 +23,8 @@ unverified: "lietuviško televizoriaus užrašo apie signalą niekas nematė; pu
 order: 728
 group: device
 reviewed: 2026-12-28
-title: Televizorius rašo, kad nėra signalo? Pulteliu pasirinkite tinkamą šaltinį
-summary: Televizorius įsijungė, bet rodo tik užrašą, kad nėra signalo? Dažniausiai jis žiūri ne į tą lizdą arba priedėlis išjungtas. Tai sutvarkysite pulteliu.
+title: Televizorius rodo, kad nėra signalo? Pulteliu pasirinkite tinkamą šaltinį
+summary: Televizorius įsijungė, bet rodo tik užrašą, kad nėra signalo? Dažniausiai pasirinktas ne tas lizdas arba priedėlis išjungtas. Tai sutvarkysite pulteliu.
 minutes: 2
 recipe: how-to
 level: everyday
@@ -39,14 +39,14 @@ steps:
   - title: Kas tai?
     kind: read
     text: |
-      Televizorius įjungtas, bet ekrane tik užrašas, kad nėra signalo (1). Iš to lizdo, į kurį jis dabar žiūri, vaizdas neateina: priedėlis išjungtas arba pasirinktas ne tas lizdas.
+      Televizorius įjungtas, bet ekrane tik užrašas, kad nėra signalo (1). Iš dabar pasirinkto lizdo vaizdas neateina: priedėlis išjungtas arba prijungtas prie kito lizdo.
     image:
       src: media/shared/tvsource/nosignal.svg
-      alt: 'Televizorius tamsiu ekranu. 1 – viduryje apibrėžtas mažas langelis su teksto eilute. Po televizoriumi – priedėlis.'
+      alt: 'Televizorius tamsiu ekranu. 1 – viduryje apibrėžtas nedidelis langas su teksto eilute. Po televizoriumi – priedėlis.'
   - title: Ką darote?
     kind: read
     text: |
-      Vakar televizorius veikė, o šiandien rašo, kad nėra signalo. Ką darote?
+      Vakar televizorius veikė, o šiandien rodo, kad nėra signalo. Ką darote?
     compare:
       - text: Iškart skambinu televizijos tiekėjui
         why: Ne iš karto. Dažnai užtenka pultelio – pabandykite patys.
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/tvsource/box.svg
       alt: 'Priedėlis – plokščia dėžutė po televizoriumi. 1 – priekyje apibrėžta žalia lemputė.'
-    tip: Priedėlis – dėžutė, per kurią televizorius gauna kanalus. Priedėlis dažnai turi savo pultelį.
+    tip: Priedėlis – dėžutė, per kurią televizorius gauna kanalus. Jis dažnai turi savo pultelį.
   - title: Pasirinkite šaltinį
     kind: do
     away: none
@@ -69,14 +69,14 @@ steps:
     image:
       src: media/shared/hdmi/hdmi-source.svg
       alt: 'Televizoriaus pultelis ir televizorius. 1 – pultelio viršuje apibrėžtas mygtukas su rodykle į stačiakampį. 2 – televizoriaus ekrane, sąraše, apibrėžta antra eilutė su lizdo ženklu.'
-    tip: Kuris lizdas? Jo pavadinimas parašytas televizoriaus gale, prie laido. Pultelyje tokio mygtuko nėra? Paspauskite mygtuką su nameliu ir ieškokite prijungtų įrenginių.
+    tip: Kuris lizdas? Jo pavadinimas parašytas galinėje televizoriaus pusėje, prie laido. Pultelyje tokio mygtuko nėra? Paspauskite mygtuką su nameliu ir ieškokite prijungtų įrenginių.
   - title: Iš naujo įkiškite laidą
     kind: do
     away: none
     text: Vis tiek nėra vaizdo? Ištraukite HDMI laidą iš televizoriaus (1) ir iš priedėlio (2). Palaukite 10 sekundžių ir įkiškite jį atgal iki galo.
     image:
       src: media/shared/tvsource/cable.svg
-      alt: 'Televizoriaus galas ir priedėlis, sujungti laidu. 1 – apibrėžtas kištukas, ištrauktas iš televizoriaus. 2 – apibrėžtas kištukas, ištrauktas iš priedėlio. Šalia laikrodis.'
+      alt: 'Televizoriaus galinė pusė ir priedėlis, sujungti laidu. 1 – apibrėžtas kištukas, ištrauktas iš televizoriaus. 2 – apibrėžtas kištukas, ištrauktas iš priedėlio. Šalia laikrodis.'
     tip: Nepadėjo? Paskambinkite televizijos tiekėjui.
 ---
 Kaip per HDMI laidą parodyti kompiuterio vaizdą televizoriuje, rodo pamoka [„Parodykite kompiuterio vaizdą televizoriuje“](lesson:242-computer-on-tv).

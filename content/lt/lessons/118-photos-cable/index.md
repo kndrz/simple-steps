@@ -38,7 +38,7 @@ steps:
   - title: Norite nuotraukų kompiuteryje
     kind: read
     text: |
-      Telefone – šimtas atostogų nuotraukų. Norite jas pasilikti kompiuteryje ir kelias atsispausdinti.
+      Telefone turite šimtą atostogų nuotraukų. Norite jas pasilikti kompiuteryje ir kelias atsispausdinti.
     compare:
       - text: Siųsti sau el. paštu po vieną
         why: Ilgai truks, o daug nuotraukų į laišką netilps.
@@ -47,7 +47,7 @@ steps:
         why: Kokybė bus prasta, ir vis tiek teks fotografuoti po vieną.
         good: false
       - text: Prijungti telefoną laidu
-        why: Tinka. Visos nuotraukos nukopijuojamos iš karto, o kokybė nenukenčia.
+        why: Tinka. Visos nuotraukos nukopijuojamos vienu kartu, o kokybė nenukenčia.
         good: true
   - title: Sujunkite laidu
     kind: do

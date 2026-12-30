@@ -29,7 +29,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
   - 'Parašykite: „Padėk parašyti trumpą skelbimą. Rašyk tik tai, ką pasakiau.“'
-  - Pridėkite, kas tai, kokios būklės, kokie trūkumai ir kaina.
+  - Pridėkite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina.
   - Perskaitykite ir išbraukite tai, kas netiesa. Namų adreso skelbime nerašykite.
 open: https://chatgpt.com
 steps:
@@ -47,7 +47,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą dviratį. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą dviratį. Pažiūrėkite, ką parašys.
     there: Ten palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Tada paspauskite rodyklę.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas: vyriškas dviratis, 28 colių ratai, 7 pavaros, važinėtas 3 metus, ant rėmo keli įbrėžimai. Kaina – 120 €.'
     image:
@@ -60,7 +60,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą dviratį. Pažiūrėkite, kas išeis.
+      „ChatGPT“ parašys skelbimą apie mūsų sugalvotą dviratį. Pažiūrėkite, ką parašys.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas: vyriškas dviratis, 28 colių ratai, 7 pavaros, važinėtas 3 metus, ant rėmo keli įbrėžimai. Kaina – 120 €.'
     image:
@@ -90,7 +90,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kaina. Adreso ir telefono numerio nereikia.
+      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina – be adreso ir telefono numerio.
     there: Ten įklijuokite prašymą, po juo parašykite apie daiktą ir paspauskite rodyklę.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas, būklė, trūkumai ir kaina:'
     image:
@@ -102,7 +102,7 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kaina. Adreso ir telefono numerio nereikia.
+      Parašykite, kas tai, kokios būklės, kokie trūkumai ir kokia kaina – be adreso ir telefono numerio.
     there: Ten įklijuokite prašymą, po juo parašykite apie daiktą ir paspauskite Enter.
     prompt: 'Padėk parašyti trumpą, aiškų skelbimą apie daiktą, kurį parduodu. Rašyk tik tai, ką pasakiau, nieko nepridėk. Daiktas, būklė, trūkumai ir kaina:'
     image:

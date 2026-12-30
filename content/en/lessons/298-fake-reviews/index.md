@@ -12,7 +12,7 @@
 # Pictures: wordless drawings (media/shared/reviews/).
 id: 298-fake-reviews
 status: published
-translatedFrom: {lang: lt, source: "c602db6ae8aa", practice: "f9dff65daefe"}
+translatedFrom: {lang: lt, source: "b960c3bdba98", practice: "6c7b9e6975cc"}
 order: 567
 group: safe
 reviewed: 2026-12-27

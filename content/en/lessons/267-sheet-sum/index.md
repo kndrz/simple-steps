@@ -13,7 +13,7 @@ status: published
 order: 536
 group: device
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "900ff7449409", practice: "53424cbbc5f4"}
+translatedFrom: {lang: lt, source: "945ce1011fa7", practice: "2cb3b307f9d8"}
 title: Add up costs in a spreadsheet
 summary: Material costs, a holiday budget or the month's bills? Put them in a free Google spreadsheet and it adds them up for you.
 minutes: 5

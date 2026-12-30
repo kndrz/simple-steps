@@ -13,11 +13,11 @@ check:
     answers:
       - text: Padedu ragelį.
         right: true
-        why: Tai antri sukčiai. Bankas ir policija už pagalbą mokesčio neprašo.
+        why: Tai dar vieni sukčiai. Bankas ir policija už pagalbą mokesčio neprašo.
       - text: Sumoku – 50 € mažiau nei 200 €.
         why: Prarasite ir šiuos 50 €.
       - text: Pasakau jam savo kortelės numerį.
-        why: Tai antri sukčiai – jie išvilios dar daugiau.
+        why: Tai dar vieni sukčiai – jie išvilios ir daugiau.
   - question: Sukčiui pasakėte el. pašto slaptažodį. Ką darote?
     answers:
       - text: Iškart pakeičiu slaptažodį.

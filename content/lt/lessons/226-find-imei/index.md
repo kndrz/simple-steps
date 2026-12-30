@@ -50,7 +50,7 @@ steps:
       - text: Tik pačiame telefone
         why: Dingus telefonui, numerio nepamatysite.
         good: false
-      - text: Užrašytą ir laikomą su telefono dokumentais
+      - text: Užrašytą – su telefono dokumentais
         why: Tinka. Rasite, kai prireiks.
         good: true
       - text: Paskelbtą socialiniame tinkle
@@ -62,8 +62,8 @@ steps:
     text: Atidarykite programėlę „Telefonas“ ir skaičių klaviatūrą. Surinkite *#06# (1) – IMEI pasirodys iš karto (2).
     image:
       src: media/shared/imei/imei-dial.svg
-      alt: 'Telefonas su skaičių klaviatūra. 1 – viršuje apibrėžta surinkta *#06#. 2 – šalia padidintame lange apibrėžtas 15 skaitmenų numeris.'
-    tip: Klaviatūra – ženklas iš devynių taškelių. Kodas neveikia? „Android“ telefone nustatymuose paspauskite „Apie telefoną“, o „iPhone“ – „Bendrieji“ ir viršutinę eilutę. Du numeriai? Išsaugokite abu.
+      alt: 'Telefonas su skaičių klaviatūra. 1 – viršuje apibrėžtas surinktas kodas *#06#. 2 – šalia padidintame lange apibrėžtas 15 skaitmenų numeris.'
+    tip: Klaviatūrą atidaro ženklas iš devynių taškelių. Kodas neveikia? „Android“ telefono nustatymuose paspauskite „Apie telefoną“, o „iPhone“ – „Bendrieji“ ir viršutinę eilutę. Du numeriai? Išsaugokite abu.
   - title: Išsaugokite numerį
     kind: do
     away: true
@@ -74,4 +74,4 @@ steps:
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Ekrano kopija lieka telefone, todėl verta numerį ir užsirašyti. IMEI būna ir ant telefono dėžutės.
 ---
-Telefonas dingo? Pirmiausia pabandykite jį rasti – kaip, rodo pamoka [Pasiruoškite rasti pamestą telefoną](lesson:41-find-phone). Jei telefoną pavogė, paskambinkite operatoriui ir pasakykite IMEI.
+Telefonas dingo? Pirmiausia pabandykite jį rasti. Kaip tai padaryti, rodo pamoka [Pasiruoškite rasti pamestą telefoną](lesson:41-find-phone). Jei telefoną pavogė, paskambinkite operatoriui ir pasakykite IMEI.

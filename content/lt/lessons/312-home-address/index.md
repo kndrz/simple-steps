@@ -66,7 +66,7 @@ steps:
       src: media/shared/homeaddress/maps.svg
       alt: 'Du telefonai. 1 – viršuje apibrėžtas paieškos laukelis. 2 – po juo apibrėžta pirma eilutė su namo ženklu. Dešinėje – žemėlapis su namo ženklu, 3 – kortelėje apibrėžtas mėlynas mygtukas.'
       marked: [Nuorodos]
-    tip: Žemėlapiai namų neranda? Pažiūrėkite, ar juose prisijungta prie tos pačios „Google“ paskyros – nuotrauka viršuje dešinėje.
+    tip: Žemėlapiai namų neranda? Pažiūrėkite, ar juose esate prisijungę prie tos pačios „Google“ paskyros – ją rodo nuotrauka viršuje dešinėje.
 ---
 Namų adresą matote tik jūs. Lygiai taip pat galite išsaugoti ir darbo adresą – toje pačioje vietoje paspauskite **Darbo adresas**.
 

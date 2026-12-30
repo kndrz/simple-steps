@@ -92,11 +92,11 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Atidarykite programėlę „Kamera“ ir nukreipkite telefoną į numerį. Atsiradus geltonam rėmeliui, paspauskite ženklą su eilutėmis (1). Lietuvių kalbos „Apple“ sąraše nėra, todėl taip kopijuokite numerius, ne lietuviškus žodžius.
+    text: Atidarykite programėlę „Kamera“ ir nukreipkite telefoną į numerį. Atsiradus geltonam rėmeliui, paspauskite ženklą su eilutėmis (1). „Apple“ kalbų sąraše lietuvių kalbos nėra, todėl taip kopijuokite numerius, ne lietuviškus žodžius.
     image:
       src: media/shared/lens/copy-point-iphone.svg
       alt: 'Popieriaus lapas su numeriu 20805 1172 ir „iPhone“ telefonas, kurio ekrane numeris apvestas geltonu rėmeliu. 1 – dešinėje apačioje apibrėžtas apvalus ženklas su trimis eilutėmis.'
-    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite jungiklį „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškiems žodžiams išbandykite „Google Lens“ „Google“ programėlėje.
+    tip: Rėmelio nėra? Nustatymuose, skiltyje „Kamera“, įjunkite jungiklį „Rodyti aptiktą tekstą“. Reikia „iPhone“ XS, XR ar naujesnio. Lietuviškus žodžius kopijuokite „Google“ programėlės įrankiu „Google Lens“.
   - title: Nukopijuokite numerį
     kind: do
     only: [iphone]

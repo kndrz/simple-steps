@@ -61,4 +61,4 @@ steps:
 ---
 Spustelėti dešiniuoju pelės mygtuku nepatogu? Viršuje dešinėje spustelėkite tris taškus, tada **Perdavimas, išsaugojimas ir bendrinimas**, o po to **Sukurti QR kodą**.
 
-Telefonas kodo neperskaito? Daugiau patarimų – [QR kodo pamokoje](lesson:44-scan-qr).
+Telefonas kodo neperskaito? Daugiau patarimų rasite [QR kodo pamokoje](lesson:44-scan-qr).

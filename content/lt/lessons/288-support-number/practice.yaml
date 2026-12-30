@@ -15,19 +15,19 @@ check:
         why: Sukčiai prie savo numerio rašo tikros įmonės vardą. Vardas nieko neįrodo.
   - question: „Banko darbuotojas“, kurio numerį radote paieškoje, prašo įsidiegti programėlę, kad galėtų „padėti“. Ką darote?
     answers:
-      - text: Padedu ragelį ir skambinu numeriu nuo kortelės.
+      - text: Padedu ragelį ir skambinu kortelėje nurodytu numeriu.
         right: true
         why: Tikras bankas neprašo diegti programėlių. Taip sukčiai perima telefoną.
-      - text: Įsidiegiu – juk pats jiems paskambinau.
+      - text: Įsidiegiu – juk aš jiems skambinau, ne jie man.
         why: Skambinote, bet ne į banką. Numeris buvo sukčių.
       - text: Įsidiegiu, bet kodų jiems nesakau.
         why: Per programėlę jie mato jūsų ekraną ir kodus perskaito patys. Nediekite.
-  - question: Kur tikrai rasite tikrą banko numerį?
+  - question: Kur rasite tikrą banko numerį?
     answers:
-      - text: Kortelės gale.
+      - text: Kitoje kortelės pusėje.
         right: true
         why: Jį išspausdino pats bankas.
       - text: Komentaruose socialiniame tinkle.
         why: Ten numerį gali parašyti bet kas, ir sukčiai.
-      - text: SMS žinutėje, kad kortelė užblokuota.
+      - text: SMS žinutėje apie užblokuotą kortelę.
         why: Tokias žinutes siunčia ir sukčiai. Numerį susiraskite patys.

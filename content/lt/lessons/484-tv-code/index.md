@@ -25,7 +25,7 @@ order: 753
 group: device
 reviewed: 2026-12-28
 title: Norite prisijungti prie „YouTube“ televizoriuje? Įrašykite kodą telefone
-summary: Rašyti el. pašto adresą televizoriaus pulteliu ilgai. Televizoriuje pasirinkite prisijungimą telefonu – ekrane atsiras adresas ir kodas. Telefone atidarykite tą adresą, įrašykite kodą ir pasirinkite savo paskyrą.
+summary: Rašyti el. pašto adresą televizoriaus pulteliu ilgai ir nepatogu. Televizoriuje pasirinkite prisijungimą telefonu – ekrane atsiras adresas ir kodas. Telefone atidarykite tą adresą, įrašykite kodą ir pasirinkite savo paskyrą.
 minutes: 3
 recipe: how-to
 level: everyday

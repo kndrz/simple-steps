@@ -11,12 +11,12 @@ check:
         why: Yra – vaizdo apačioje, dešinėje.
   - question: Vakare žiūrite vaizdo įrašą ir užmiegate. Kas nutiks, jei automatinis paleidimas įjungtas?
     answers:
-      - text: Telefonas gros vieną įrašą po kito.
+      - text: Telefonas rodys vieną įrašą po kito.
         right: true
         why: Eikvos duomenis ir akumuliatorių.
       - text: Telefonas pats išsijungs po įrašo.
         why: Prasidės kitas vaizdo įrašas.
-      - text: Įrašas pradės groti iš pradžių.
+      - text: Įrašas prasidės nuo pradžios.
         why: Bus paleistas kitas vaizdo įrašas.
   - question: Jungiklio telefone nematyti. Ką darote?
     answers:

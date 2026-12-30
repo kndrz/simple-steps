@@ -16,7 +16,7 @@ order: 128
 group: device
 reviewed: 2026-12-25
 title: Išjunkite įkyrius programėlės pranešimus
-summary: Parduotuvė ar žaidimas vis zyzia? Išjunkite tik tos programėlės pranešimus, o skambučiai ir žinutės ateis kaip ateidavo.
+summary: Parduotuvė ar žaidimas vis zyzia? Išjunkite tik tos programėlės pranešimus, o skambučiai ir žinutės ateis kaip anksčiau.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -24,14 +24,14 @@ teaches: [app-notifications]
 skills: {app-notifications: Išjungti vienos programėlės pranešimus}
 platforms: [android, iphone]
 short:
-  - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kitos veikia kaip veikusios.
+  - Kiekviena programėlė turi savo pranešimų jungiklį. Išjungus vieną, kiti lieka kaip buvę.
   - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada **Programų pranešimai** ir išjunkite jungiklį prie trukdančios programėlės.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, paspauskite **Pranešimai**, tada trukdančios programėlės pavadinimą ir išjunkite jungiklį **Leisti pranešimus**.
   - Persigalvojote? Vėl įjunkite tą patį jungiklį.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Parduotuvės ir žaidimai siunčia pranešimus kelis kartus per dieną. Išjunkite tik trukdančios programėlės pranešimus. Pati programėlė lieka telefone, o skambučiai ir žinutės ateina kaip ateidavo.
+    text: Parduotuvės ir žaidimai siunčia pranešimus kelis kartus per dieną. Išjunkite tik trukdančios programėlės pranešimus. Pati programėlė lieka telefone, o skambučiai ir žinutės ateina kaip anksčiau.
     image:
       src: media/shared/notifications/notifications-idea.svg
       alt: 'Telefono ekranas, pilnas parduotuvės pranešimų su pirkinių krepšelio ženklu. Šalia – perbrauktas krepšelis.'
@@ -44,8 +44,8 @@ steps:
       src: media/shared/notifications/notifications-open-android.svg
       alt: 'Du telefonai. 1 – nustatymų sąraše apibrėžta eilutė su varpelio ženklu. 2 – kitame ekrane apibrėžta pirmoji eilutė.'
       marked: [Pranešimai, Programų pranešimai]
-    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone ši eilutė vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj žodžio „Naujausios“ pasirinkite „Visos programos“.
-  - title: Išjunkite vieną programėlę
+    tip: Krumpliaračio pradžios ekrane nėra? Perbraukite aukštyn – jis bus visų programėlių sąraše. „Samsung“ telefone eilutė (2) vadinasi „Programos pranešimai“. Sąraše nematote reikiamos programėlės? Viršuje vietoj žodžio „Naujausios“ pasirinkite „Visos programos“.
+  - title: Išjunkite vienos programėlės pranešimus
     kind: do
     only: [android]
     away: true
@@ -75,4 +75,4 @@ steps:
       alt: '„iPhone“ ekranas. 1 – viršuje apibrėžtas išjungtas, pilkas jungiklis, žemiau tuščia.'
       marked: [Leisti pranešimus]
 ---
-Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote tos programėlės pranešimų? Vėl įjunkite jos jungiklį. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra telefono tylos režimas.
+Banko ir „Smart-ID“ pranešimais patvirtinate prisijungimą ir mokėjimus, todėl jų neišjunkite. Pasigedote išjungtų pranešimų? Vėl įjunkite tos programėlės jungiklį. Norite tylos visam telefonui, pavyzdžiui, per susirinkimą? Tam yra tylusis režimas.

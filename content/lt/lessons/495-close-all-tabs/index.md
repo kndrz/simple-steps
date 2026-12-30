@@ -35,8 +35,8 @@ teaches: [close-all-tabs]
 skills: {close-all-tabs: Uždaryti visus skirtukus telefone}
 platforms: [android, iphone]
 short:
-  - '„Android“ telefone („Chrome“): paspauskite kvadratėlį su skaičiumi, tris taškus ir „Uždaryti visus skirtukus“.'
-  - '„iPhone“ telefone („Safari“): atidarykite skirtukų sąrašą, palaikykite pirštą ant varnelės ir paspauskite „Uždaryti visus skirtukus“.'
+  - '„Android“ telefone („Chrome“) paspauskite kvadratėlį su skaičiumi, tris taškus ir „Uždaryti visus skirtukus“.'
+  - '„iPhone“ telefone („Safari“) atidarykite skirtukų sąrašą, palaikykite pirštą ant varnelės ir paspauskite „Uždaryti visus skirtukus“.'
   - Užsidarys ir šios pamokos skirtukas. Į pamoką grįšite per puslapį „Mano pažanga“.
   - Prireikė svetainės? Ją rasite naršyklės istorijoje.
 steps:
@@ -58,7 +58,7 @@ steps:
     text: Viršuje paspauskite kvadratėlį su skaičiumi (1) – atsidarys visų skirtukų sąrašas (2). Skaičius rodo, kiek jų atidaryta.
     image:
       src: media/shared/closetabs/open-android.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta viršutinė juosta: 1 – apibrėžtas kvadratėlis su skaičiumi. Dešinėje 2 – apibrėžtas skirtukų sąrašas, kiekviename skirtuke – kryžiukas.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta viršutinė juosta: 1 – apibrėžtas kvadratėlis su skaičiumi. Dešinėje 2 – apibrėžtas skirtukų sąrašas, kiekviename skirtuke – kryželis.'
     tip: Kvadratėlio viršuje nėra? Gal naudojate kitą naršyklę – ieškokite jo apačioje.
   - title: Uždarykite visus
     kind: do
@@ -67,7 +67,7 @@ steps:
     text: Viršuje dešinėje paspauskite tris taškus (1), tada **Uždaryti visus skirtukus** (2).
     image:
       src: media/shared/closetabs/close-android.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžti trys taškai viršuje dešinėje. Dešinėje 2 – atsidariusiame meniu apibrėžta eilutė su kryžiuku.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžti trys taškai viršuje dešinėje. Dešinėje 2 – atsidariusiame meniu apibrėžta eilutė su kryželiu.'
       marked: [Uždaryti visus skirtukus]
     tip: Ekrane klausiama, ar tikrai? Patvirtinkite.
     warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per puslapį „Mano pažanga“.
@@ -78,7 +78,7 @@ steps:
     text: Apačioje dešinėje paspauskite du kvadratėlius (1) – atsidarys visų skirtukų sąrašas (2).
     image:
       src: media/shared/closetabs/open-iphone.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta apatinė juosta: 1 – apibrėžti du kvadratėliai. Dešinėje 2 – apibrėžtas skirtukų sąrašas, kiekviename skirtuke – kryžiukas.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta apatinė juosta: 1 – apibrėžti du kvadratėliai. Dešinėje 2 – apibrėžtas skirtukų sąrašas, kiekviename skirtuke – kryželis.'
     tip: Apačioje tik adreso eilutė? Paspauskite tris taškus, tada **Visi skirtukai**.
   - title: Uždarykite visus
     kind: do
@@ -87,9 +87,9 @@ steps:
     text: Palaikykite pirštą ant mėlynos varnelės apačioje dešinėje (1). Paspauskite **Uždaryti visus skirtukus** (2).
     image:
       src: media/shared/closetabs/close-iphone.svg
-      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžta mėlyna varnelė, šalia jos pirštas. Dešinėje 2 – virš varnelės apibrėžta raudona eilutė su kryžiuku.'
+      alt: 'Du telefonai, tarp jų rodyklė. Kairėje padidinta: 1 – apibrėžta mėlyna varnelė, šalia jos pirštas. Dešinėje 2 – virš varnelės apibrėžta raudona eilutė su kryželiu.'
       marked: [Uždaryti visus skirtukus]
     tip: Vietoj varnelės – užrašas „Atlikta“? Palaikykite pirštą ant jo. Ekrane klausiama, ar tikrai? Patvirtinkite.
     warning: Užsidarys ir šios pamokos skirtukas. Grįžti galėsite per puslapį „Mano pažanga“.
 ---
-Prireikė uždarytos svetainės? Ją rasite istorijoje – tai rodo pamoka [„Matėte puslapį prieš kelias dienas? Raskite jį istorijoje“](lesson:328-browser-history).
+Prireikė uždarytos svetainės? Kaip ją rasti istorijoje, rodo pamoka [„Matėte puslapį prieš kelias dienas? Raskite jį istorijoje“](lesson:328-browser-history).

@@ -4,7 +4,7 @@ check:
   - question: Buvęs kolega kasdien rašo jums laiškus, nors paprašėte liautis. Kas padės?
     answers:
       - text: Paspausti „Atsisakyti prenumeratos“.
-        why: Taip atsisakoma naujienlaiškių. Žmogaus laiškams to mygtuko nėra.
+        why: Taip atsisakoma naujienlaiškių. Žmogaus laiškuose tokio mygtuko nėra.
       - text: Užblokuoti siuntėją.
         right: true
         why: Jo laiškai keliaus į aplanką „Šlamštas“.

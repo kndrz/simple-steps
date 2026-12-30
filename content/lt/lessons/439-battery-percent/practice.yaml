@@ -6,7 +6,7 @@ check:
       src: media/shared/batterypct/seen.svg
       alt: 'Dvi padidintos telefono ekrano viršutinės juostos. Viršutinėje – laikrodis 9:41, „Wi-Fi“ ženklas ir akumuliatorius. Apatinėje – tas pats, o šalia akumuliatoriaus dar skaičius 62.'
     answers:
-      - text: Liko 62 procentai akumuliatoriaus.
+      - text: Liko 62 procentai akumuliatoriaus įkrovos.
         right: true
         why: Skaičius šalia ženklo rodo, kiek energijos dar liko.
       - text: Telefonas veiks dar 62 minutes.
@@ -26,8 +26,8 @@ check:
     answers:
       - text: „Nustatymai“ › „Akumuliatorius“.
         right: true
-        why: Ten įjunkite „Akumuliatoriaus procentas“.
+        why: Ten įjunkite jungiklį „Akumuliatoriaus procentas“.
       - text: „Nustatymai“ › „Garsai ir lytėjimas“.
         why: Ten nustatomi skambučio garsai, o ne akumuliatorius.
       - text: Programėlėje „Laikrodis“.
-        why: Ten tik laikrodis ir žadintuvai. Akumuliatorių rasite programėlėje „Nustatymai“.
+        why: Ten yra tik laikrodis ir žadintuvai. Akumuliatorių rasite programėlėje „Nustatymai“.

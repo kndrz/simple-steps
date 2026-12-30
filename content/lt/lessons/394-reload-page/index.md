@@ -32,9 +32,9 @@ skills: {reload-page: Įkelti puslapį iš naujo}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Apskrita rodyklė įkelia puslapį iš naujo.
-  - Kompiuteryje „Chrome“ – ji viršuje kairėje, šalia adreso.
-  - „Android“ telefone „Chrome“ – trys taškai, tada apskrita rodyklė viršuje.
-  - „iPhone“ telefone „Safari“ naršyklėje – apskrita rodyklė apatinėje juostoje. Telefone galima ir patraukti puslapį žemyn.
+  - Kompiuterio naršyklėje „Chrome“ ji yra viršuje kairėje, šalia adreso.
+  - „Android“ telefono naršyklėje „Chrome“ paspauskite tris taškus, tada apskritą rodyklę meniu viršuje.
+  - „iPhone“ telefono naršyklėje „Safari“ apskrita rodyklė yra apatinėje juostoje. Telefone galima ir patraukti puslapį žemyn.
 steps:
   - title: Kada tai padės
     kind: read
@@ -47,7 +47,7 @@ steps:
         why: Tinka. Pamatysite naujausias.
         good: true
       - text: Mokate už pirkinį, ir puslapis ilgai neįsikelia
-        why: Ne. Palaukite – mokėjimo puslapiai dažnai prašo jų neįkelti iš naujo, kad mokėjimas nepasikartotų.
+        why: Ne. Palaukite – mokėjimo puslapiuose dažnai prašoma jų neįkelti iš naujo, kad mokėjimas nepasikartotų.
         good: false
   - title: Kompiuteryje
     kind: do
@@ -66,7 +66,7 @@ steps:
     image:
       src: media/shared/reload/android.svg
       alt: 'Du telefonai. 1 – puslapio viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusio meniu viršutinėje eilėje apibrėžta apskrita rodyklė.'
-    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir paleiskite.
+    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir atleiskite.
   - title: „iPhone“ telefone
     kind: do
     away: none
@@ -75,7 +75,7 @@ steps:
     image:
       src: media/shared/reload/iphone.svg
       alt: '„iPhone“ ekrane – pusiau įsikėlęs puslapis su pilku langeliu. 1 – apatinėje juostoje, adreso dešinėje, apibrėžta apskrita rodyklė.'
-    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir paleiskite.
+    tip: Greičiau – patraukite puslapio viršų pirštu žemyn ir atleiskite.
 ---
 Puslapis vis tiek neįsikelia? Patikrinkite, ar gerai įrašytas adresas. Neatsidaro joks puslapis? Tikriausiai kaltas internetas – [raskite, kur bėda](lesson:210-internet-down).
 

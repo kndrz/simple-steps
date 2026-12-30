@@ -15,15 +15,15 @@ check:
         right: true
         why: Ten keliauja socialinių tinklų pranešimai.
       - text: Laiškai iš draugų ir šeimos.
-        why: Žmonių laiškai keliauja į „Pagrindinius“.
+        why: Žmonių laiškai keliauja į skiltį „Pagrindiniai“.
       - text: Visi laiškai su nuotraukomis.
         why: Skiltis priklauso nuo siuntėjo, ne nuo nuotraukų.
   - question: Skiltyje „Reklamos“ radote parduotuvės sąskaitą, kurią reikia apmokėti. Ką darote?
     answers:
-      - text: Perkeliu ją į „Pagrindinius“.
+      - text: Perkeliu ją į skiltį „Pagrindiniai“.
         right: true
         why: Taip ji bus tarp svarbių laiškų.
       - text: Ištrinu – reklamų man nereikia.
-        why: Sąskaita svarbi – perkelkite ją į „Pagrindinius“.
+        why: Sąskaita svarbi – perkelkite ją į skiltį „Pagrindiniai“.
       - text: Palieku ją ten ir pamirštu.
         why: Kitą kartą vėl jos ieškosite.

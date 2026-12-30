@@ -4,7 +4,7 @@ status: published
 order: 344
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "8de90d490989", practice: "bed4eb20b7b9"}
+translatedFrom: {lang: lt, source: "40219407371c", practice: "bed4eb20b7b9"}
 title: Undo a mistake on a computer
 summary: Deleted some text or moved a file by accident? Two keys put everything back the way it was.
 minutes: 2
@@ -31,7 +31,7 @@ steps:
       - text: Close the window without saving
         why: You lose what was left too.
         good: false
-      - text: Press Ctrl and Z together
+      - text: Press Ctrl and Z together (on a Mac, Cmd and Z)
         why: That works. The text comes back as it was.
         good: true
   - title: Try it on this page

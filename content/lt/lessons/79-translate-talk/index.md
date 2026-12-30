@@ -40,14 +40,14 @@ steps:
     image:
       src: media/shared/translate/translate-open.svg
       alt: 'Telefonas su vertimo programėle. 1 – viršuje apibrėžti du kalbų mygtukai su rodyklėmis tarp jų. 2 – apačioje dešinėje apibrėžtas apvalus mygtukas su dviem žmonėmis.'
-    tip: Klausia, ar leisti naudoti mikrofoną? Paspauskite „Leisti“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – prisijunkite prie „Wi-Fi“ arba pasitikrinkite savo planą.
+    tip: Telefonas klausia, ar leisti naudoti mikrofoną? Paspauskite „Leisti“. Užsienyje, ypač už ES ribų, mobilusis internetas gali brangiai kainuoti – prisijunkite prie „Wi-Fi“ arba pasitikrinkite savo planą.
   - title: Kalbėkite pakaitomis
     kind: do
     away: true
     text: Kalbėkite trumpais sakiniais (1). Telefonas išvers ir pasakys garsiai, tada kalba pašnekovas. Neišgirdote? Paspauskite tekstą (2) – išgirsite dar kartą.
     image:
       src: media/shared/translate/translate-talk.svg
-      alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas teksto langelis su garsiakalbiu.'
+      alt: 'Du telefonai su pokalbiu. 1 – apačioje apibrėžtas mėlynas mikrofonas su bangomis aplink. 2 – kitame telefone apibrėžtas išverstas tekstas su garsiakalbiu.'
     tip: Matote du mikrofonus? Prieš kalbėdami paspauskite savo kalbos mikrofoną, o pašnekovas tegul paspaudžia savosios. Telefoną laikykite tarp savęs ir pašnekovo.
     warning: Pas gydytoją ar pasirašant sutartį programėlė gali suklysti. Svarbiems dalykams paprašykite tikro vertėjo.
   - title: Sustabdykite ir užbaikite

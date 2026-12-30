@@ -26,9 +26,10 @@ skills: {share-calendar: Bendrinti kalendorių su šeima}
 platforms: [windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti calendar.google.com**.
-  - Kairėje užveskite pelę ant savo kalendoriaus, spustelėkite tris taškus, tada **Nustatymai ir bendrinimas**.
+  - Kairėje užveskite pelės žymeklį ant savo kalendoriaus, spustelėkite tris taškus, tada **Nustatymai ir bendrinimas**.
   - Spustelėkite **Pridėti žmonių ir grupių**, įrašykite el. pašto adresą ir pasirinkite, ar žmogus galės keisti įvykius.
   - Spustelėkite **Siųsti**. Žmogus gaus laišką su nuoroda.
+open: {url: https://calendar.google.com/, label: calendar.google.com, name: Google}
 steps:
   - title: Kodėl bendras kalendorius
     kind: read
@@ -44,7 +45,7 @@ steps:
     kind: do
     open: {url: https://calendar.google.com/, label: calendar.google.com, name: Google}
     text: Atsidarys „Google“ kalendorius. Prašoma prisijungti? Prisijunkite prie „Google“ paskyros.
-    there: Kairėje užveskite pelę ant savo kalendoriaus ir spustelėkite tris taškus (1).
+    there: Kairėje užveskite pelės žymeklį ant savo kalendoriaus ir spustelėkite tris taškus (1).
     image:
       src: media/shared/sharedcal/calendar.svg
       alt: 'Naršyklės langas su savaitės kalendoriumi. Kairėje – kalendorių sąrašas, 1 – apibrėžti trys taškai prie pirmojo kalendoriaus.'

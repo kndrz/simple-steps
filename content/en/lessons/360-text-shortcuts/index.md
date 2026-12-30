@@ -12,7 +12,7 @@
 id: 360-text-shortcuts
 status: published
 unverified: "the Gboard dictionary menu not seen on a real phone; the iPhone check mark for saving is drawn from the iOS 26 look"
-translatedFrom: {lang: lt, source: "88bfeed481f8", practice: "463b3c732816"}
+translatedFrom: {lang: lt, source: "b5b394310c40", practice: "ff912c985a32"}
 order: 629
 group: device
 reviewed: 2026-12-28
@@ -42,7 +42,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: At the top of the keyboard, press the four squares sign, then the gear. In the settings, press the row with a book sign (1), then the personal dictionary and your language.
+    text: Open a chat. At the top of the keyboard, press the four squares sign, then the gear. In the settings, press the row with a book sign (1), then the personal dictionary and your language.
     image:
       src: media/shared/textshort/settings-android.svg
       alt: 'A phone shows a list of keyboard settings with signs on the left. 1 – the row with a book sign is circled.'

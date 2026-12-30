@@ -10,7 +10,7 @@ unverified: "nobody has sent this request to ChatGPT yet: not seen on a real scr
 order: 539
 group: work
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "1b0f0089bee4", practice: "bcb7988f55c9"}
+translatedFrom: {lang: lt, source: "efc7c2705608", practice: "a8f037cb2df5"}
 title: A client hasn't paid? AI writes a polite reminder
 summary: Waiting to be paid for a job? AI writes a reminder that's clear but doesn't upset the client.
 minutes: 5

@@ -16,7 +16,7 @@
 # email-forward-*.svg).
 id: 116-reply-forward-email
 status: published
-translatedFrom: {lang: lt, source: "57772dadf0d3", practice: "7c875dc5f9b3"}
+translatedFrom: {lang: lt, source: "0ad0f3f11e56", practice: "7c875dc5f9b3"}
 order: 356
 group: internet
 reviewed: 2026-12-26

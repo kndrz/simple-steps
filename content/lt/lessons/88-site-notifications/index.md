@@ -35,7 +35,7 @@ short:
   - Netikrus „virusų“ įspėjimus dažnai siunčia svetainė, kuriai kažkada leidote siųsti pranešimus.
   - „Android“ telefone naršyklės „Chrome“ nustatymuose paspauskite „Svetainės nustatymai“ › „Pranešimai“ ir prie tos svetainės išjunkite jungiklį.
   - Kompiuteryje naršyklės „Chrome“ nustatymuose paspauskite „Privatumas ir sauga“ › „Svetainės nustatymai“ › „Pranešimai“ ir prie svetainės pasirinkite „Blokuoti“.
-  - Svetainė klausia, ar leisti pranešimus? Nespauskite „Leisti“.
+  - Svetainė klausia, ar leisti pranešimus? Mygtuko „Leisti“ nespauskite.
 steps:
   - title: Iš kur tie „virusai“
     kind: read
@@ -70,13 +70,13 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     away: true
-    text: „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
+    text: Naršyklės „Chrome“ viršuje dešinėje paspauskite tris taškus (1), tada **Nustatymai** (2). Kairėje paspauskite **Privatumas ir sauga** (3), dešinėje – **Svetainės nustatymai** (4). Žemiau paspauskite **Pranešimai**.
     image:
       src: media/shared/sitenotify/sitenotify-open-computer.svg
       alt: 'Naršyklės langas. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairėje eilutė su skydo ženklu. 4 – dešinėje paskutinė eilutė su rodykle ›.'
       marked: [tris taškus, Nustatymai, Privatumas ir sauga, Svetainės nustatymai]
       unmarked: {Pranešimai: later}
-    tip: Kita naršyklė, pavyzdžiui, „Edge“ ar „Safari“? Jos nustatymuose ieškokite žodžio „Pranešimai“.
+    tip: Naudojatės kita naršykle, pavyzdžiui, „Edge“ ar „Safari“? Jos nustatymuose ieškokite žodžio „Pranešimai“.
   - title: Užblokuokite svetainę
     kind: do
     only: [windows, mac, chromebook]
@@ -87,4 +87,4 @@ steps:
       alt: 'Naršyklės langas su svetainių sąrašu. 1 – prie antrosios svetainės apibrėžti trys taškai. 2 – jų meniu apibrėžta pirmoji eilutė.'
       marked: [tris taškus, Blokuoti]
 ---
-Svetainė vėl klausia, ar leisti pranešimus? Nespauskite „Leisti“ – ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: atidarykite programėlę „Nustatymai“ ir paspauskite „Pranešimai“.
+Svetainė vėl klausia, ar leisti pranešimus? Mygtuko „Leisti“ nespauskite – ir tokių pranešimų nebus. „iPhone“ telefone svetainė pranešimų siųsti negali, nebent ją įsidėjote į pradžios ekraną. Tada jos pranešimus išjungsite kaip programėlės: atidarykite programėlę „Nustatymai“ ir paspauskite „Pranešimai“.

@@ -3,7 +3,7 @@
 check:
   - question: Svetainėje mirksi langas „Jūsų kompiuteris pasenęs – atsisiųskite naujinį“. Ką darote?
     answers:
-      - text: Atsisiunčiu – pasenusi naršyklė pavojinga.
+      - text: Atsisiunčiu – pasenęs kompiuteris pavojingas.
         why: Tikri naujiniai ateina ne iš svetainių. Taip dažnai atsisiunčiamas virusas.
       - text: Uždarau langą ir tikrinu nustatymuose.
         right: true

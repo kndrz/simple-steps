@@ -8,12 +8,12 @@ check:
     answers:
       - text: Neatsakau ir užblokuoju.
         right: true
-        why: Tai užduočių apgaulė. Pirma sumokės kelis eurus, paskui prašys jūsų pinigų.
+        why: Tai apgaulė. Pirma sumokės kelis eurus, paskui prašys jūsų pinigų.
       - text: Pabandau vieną dieną – nieko neprarasiu.
         why: Pirmą dieną sumokės, kad patikėtumėte. Paskui prašys įmokėti.
       - text: Paprašau sutarties ir tada pradedu.
         why: Sukčiai mielai atsiųs netikrą sutartį. Darbas už įvertinimus – apgaulė.
-  - question: Po savaitės „darbo“ programėlė rodo 320 € uždarbį. Kad jį atsiimtumėte, prašo įmokėti 150 €. Ką darote?
+  - question: Po savaitės „darbo“ programėlė rodo 320 € uždarbį. Kad jį atsiimtumėte, prašoma įmokėti 150 €. Ką darote?
     answers:
       - text: Nieko nemoku ir nutraukiu bendravimą.
         right: true

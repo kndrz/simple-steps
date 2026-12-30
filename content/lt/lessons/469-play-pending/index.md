@@ -23,7 +23,7 @@ order: 738
 group: device
 reviewed: 2026-12-28
 title: „Google Play“ neatsisiunčia programėlės? Leiskite baigtis kitiems atsisiuntimams
-summary: Norėjote įsidiegti programėlę, bet aplink jos piktogramą tik sukasi ratas? „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje. Leiskite baigtis kitiems atsisiuntimams, o nepadėjus paleiskite telefoną iš naujo.
+summary: Norėjote įsidiegti programėlę, bet aplink jos piktogramą tik sukasi ratas? „Google Play“ atsisiunčia po vieną programėlę, todėl jūsiškė laukia eilėje. Leiskite baigtis kitiems atsisiuntimams, o jei nepadės, paleiskite telefoną iš naujo.
 minutes: 3
 recipe: how-to
 level: everyday

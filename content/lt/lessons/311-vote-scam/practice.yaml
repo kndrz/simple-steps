@@ -10,7 +10,7 @@ check:
         why: Balsuojant nieko skenuoti nereikia.
       - text: Nuskenuoju, paskui ištrinu žinutę.
         why: Žinutę ištrynus, sukčių įrenginys liks susietas.
-  - question: Draugas prašo balsuoti už savo sūnų. Kaip patikrinti, ar jis tikrai rašė?
+  - question: Draugas prašo balsuoti už savo sūnų. Kaip patikrinate, ar jis tikrai rašė?
     answers:
       - text: Parašau jam tame pačiame pokalbyje.
         why: Atsakys sukčiai – jie valdo tą paskyrą.

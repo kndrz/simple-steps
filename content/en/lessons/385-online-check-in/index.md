@@ -18,7 +18,7 @@ unverified: "Airline websites and apps differ; nobody has compared their words"
 order: 654
 group: life
 reviewed: 2026-12-28
-translatedFrom: {lang: lt, source: "39f0a01b735d", practice: "50902a50bb7d"}
+translatedFrom: {lang: lt, source: "c4a33c8e0d03", practice: "50902a50bb7d"}
 title: Flying? Check in online before you go
 summary: Some airlines charge for checking in at the airport. Online it's free, and the boarding pass stays on your phone.
 minutes: 4

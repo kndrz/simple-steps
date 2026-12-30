@@ -26,4 +26,4 @@ check:
         why: Taip sukčiai sužinos, kad numeris veikia.
       - text: Ištrinu žinutę – tai sukčiai.
         right: true
-        why: Gavėjas tikrinamas tik jūsų banke, kai darote pervedimą.
+        why: Gavėjas tikrinamas tik jūsų banke, kai pervedate pinigus.

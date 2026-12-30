@@ -9,11 +9,11 @@ check:
         why: Visi penki lapai lauks eilėje ir vėliau gali išlįsti iš karto.
       - text: Iškart perku naują spausdintuvą.
         why: Dažniausiai pakanka spausdintuvą paleisti iš naujo.
-  - question: Ištraukėte spausdintuvo laidą iš lizdo. Kiek palaukiate, kol jį įkišate?
+  - question: Ištraukėte spausdintuvo laidą iš lizdo. Kiek palaukiate, prieš vėl jį įkišdami?
     answers:
       - text: Apie 30 sekundžių.
         right: true
-        why: Tada spausdintuvą įjunkite.
+        why: Per tiek laiko spausdintuvas visiškai išsijungia. Tada jį įjunkite.
       - text: Visą parą, kad gerai atvėstų.
         why: Pakanka pusės minutės.
       - text: Nė kiek – įkišu iškart.

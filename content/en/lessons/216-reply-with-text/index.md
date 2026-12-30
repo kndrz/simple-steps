@@ -39,7 +39,7 @@
 # the test. No words, every text is a bar.
 id: 216-reply-with-text
 status: published
-translatedFrom: {lang: lt, source: "181ddbe587a8", practice: "09f283781065"}
+translatedFrom: {lang: lt, source: "ec8a04c0dc0e", practice: "09f283781065"}
 order: 486
 group: talk
 reviewed: 2026-12-26

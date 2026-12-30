@@ -23,7 +23,7 @@ check:
       - text: Tą patį, juk jis geras.
         why: Pavogę jį iš parduotuvės, sukčiai bandys juo prisijungti ir prie jūsų pašto. Sugalvokite kitą.
       - text: Tą patį su skaičiumi gale.
-        why: Toks beveik tas pats, atspėti lengva. Sugalvokite visai kitą.
+        why: Jis beveik toks pat, atspėti lengva. Sugalvokite visai kitą.
   - question: Pametėte sąsiuvinį su slaptažodžiais. Kurį keičiate pirmiausia?
     answers:
       - text: 'El. pašto: per jį galima pakeisti visus kitus.'

@@ -163,4 +163,4 @@ steps:
       alt: 'Du naršyklės langai su dviem skirtukais. 1: atidaryta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
     tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Ekrano apačioje paspauskite naršyklės piktogramą.
 ---
-Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.
+Ši pamoka trumpa. Visos kitos pamokos veikia lygiai taip pat.

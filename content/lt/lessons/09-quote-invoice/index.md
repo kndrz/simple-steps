@@ -44,7 +44,7 @@ short:
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
-  alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryžiuku.
+  alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryželiu.
   lines:
     - 'Atnešate lapelį su savo užrašais: darbas, medžiagos, dienos, kaina.'
     - DI – tarsi žmogus kontoroje, kuris iš to padaro tvarkingą lapą klientui.
@@ -113,7 +113,7 @@ steps:
       src: media/shared/chatgpt/shorter-devices.svg
       alt: '„ChatGPT“ telefone ir kompiuteryje, viršuje – chatgpt.com. Abiejuose po atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.'
       marked: [rodyklę]
-    tip: Rašysite ir sąskaitą? Kas joje privaloma, pasakys buhalteris arba Valstybinė mokesčių inspekcija (VMI), tel. +370 5 260 5060.
+    tip: Rašysite ir sąskaitą? Kas joje privaloma, pasakys buhalteris arba Valstybinė mokesčių inspekcija (VMI), telefonas +370 5 260 5060.
 ---
 Kainą skaičiuojate jūs. DI iš jūsų užrašų padaro tvarkingą tekstą.
 

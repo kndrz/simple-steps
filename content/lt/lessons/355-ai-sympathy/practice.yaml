@@ -18,7 +18,7 @@ check:
         why: Paprasta ir nuoširdu – to ir užtenka.
       - text: „Laikas viską užgydys.“
         right: true
-        why: Tokie žodžiai skuba paguosti, bet liūdinčiam žmogui dažnai skamba tuščiai.
+        why: Tokiais žodžiais skubama paguosti, bet gedinčiam žmogui jie dažnai skamba tuščiai.
   - question: Ką parašyti DI, kad žinutė skambėtų kaip jūsų?
     answers:
       - text: Kam rašote, kas mirė, ir vieną prisiminimą.

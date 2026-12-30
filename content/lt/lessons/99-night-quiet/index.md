@@ -28,7 +28,7 @@ skills: {night-quiet: Nustatyti netrukdymo režimą naktį}
 platforms: [android, iphone]
 short:
   - „Android“ telefone programėlės „Nustatymai“ paieškoje parašykite „netrukd“ ir atidarykite netrukdymo režimą.
-  - „iPhone“ telefone atidarykite programėlę „Nustatymai“, tada „Susitelkimas“ › „Netrukdyti“.
+  - „iPhone“ telefone atidarykite programėlę „Nustatymai“, paspauskite „Susitelkimas“, tada „Netrukdyti“.
   - Nustatykite laiką, pavyzdžiui, nuo 22:00 iki 7:00.
   - Skiltyje „Žmonės“ leiskite skambinti artimiesiems.
 steps:
@@ -66,7 +66,7 @@ steps:
       src: media/shared/dnd/dnd-people-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžta eilutė su žmogaus ženklu. 2 – kitame ekrane, po kontaktais su žvaigždutėmis, apibrėžtas įjungtas jungiklis.'
     tip: Žvaigždute žmogų pažymėsite programėlėje „Kontaktai“ – atidarykite jo kontaktą ir paspauskite žvaigždutę. Kas paskambins du kartus per 15 minučių, prisiskambins ir be jos.
-  - title: Atidarykite „Netrukdyti“
+  - title: Atidarykite režimą „Netrukdyti“
     kind: do
     only: [iphone]
     away: true

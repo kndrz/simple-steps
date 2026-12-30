@@ -21,7 +21,7 @@ check:
         why: Taip failą lengviau rasti, bet kodas jame neatsiras.
       - text: Atidarau bilietą svetainėje ir išsaugau iš naujo.
         right: true
-        why: Pirma palaukite, kol kodas atsiras, o paskui patikrinkite failą. Kodo vis tiek nėra? Klauskite pardavėjo.
+        why: Prieš išsaugodami palaukite, kol puslapyje atsiras kodas, o paskui patikrinkite failą. Kodo vis tiek nėra? Klauskite pardavėjo.
   - question: Rytoj sodyboje, kur nėra ryšio, kepsite pyragą pagal receptą iš svetainės. Ką darote šiandien?
     answers:
       - text: Išsaugau receptą PDF failu.

@@ -28,28 +28,28 @@ skills: {nav-buttons-back: Grąžinti tris mygtukus telefono apačioje}
 platforms: [android]
 short:
   - Telefonas nesugedo – jis perjungtas į valdymą gestais.
-  - Atgal – braukite nuo kairiojo ar dešiniojo ekrano krašto link vidurio. Į pagrindinį ekraną – braukite aukštyn nuo apačios.
-  - Mygtukus grąžinsite nustatymuose – paieškoje parašykite „Naršymo režimas“ ir pasirinkite „Naršymas trim mygtukais“.
+  - Norėdami grįžti atgal, braukite nuo kairiojo ar dešiniojo ekrano krašto link vidurio. Į pradžios ekraną grįšite braukdami aukštyn nuo apačios.
+  - Mygtukus grąžinsite nustatymuose – paieškoje įrašykite „Naršymo režimas“ ir pasirinkite „Naršymas trim mygtukais“.
   - „Samsung“ telefone atidarykite programėlę „Nustatymai“ › „Ekranas“ › „Naršymo juosta“ ir pasirinkite „Mygtukai“.
 steps:
   - title: Kaip tai atrodo
     kind: read
-    text: Telefono apačioje buvo trys mygtukai – atgal, pagrindinis ekranas ir neseniai naudotos programos. Dabar liko tik brūkšnelis. Tai ne gedimas – telefonas perjungtas į valdymą gestais. Mygtukus galima grąžinti.
+    text: Telefono apačioje buvo trys mygtukai – atgal, pradžios ekranas ir neseniai naudotos programėlės. Dabar liko tik brūkšnelis. Tai ne gedimas – telefonas perjungtas į valdymą gestais. Mygtukus galima grąžinti.
     image:
       src: media/shared/navbuttons/gone.svg
       alt: 'Du telefonai, tarp jų rodyklė. Kairiojo apačioje – trys mygtukai: trikampis, ratas ir kvadratas. Dešiniojo apačioje – tik brūkšnelis.'
   - title: Kol kas valdykite gestais
     kind: do
     away: true
-    text: Norėdami grįžti atgal, braukite nuo kairiojo ar dešiniojo ekrano krašto link vidurio (1). Norėdami grįžti į pagrindinį ekraną, braukite aukštyn nuo apatinio krašto (2).
+    text: Norėdami grįžti atgal, braukite nuo kairiojo ar dešiniojo ekrano krašto link vidurio (1). Norėdami grįžti į pradžios ekraną, braukite aukštyn nuo apatinio krašto (2).
     image:
       src: media/shared/navbuttons/gestures.svg
-      alt: 'Telefonas su atidaryta programa. 1 – apibrėžta rodyklė nuo kairiojo ekrano krašto link vidurio. 2 – apibrėžta rodyklė aukštyn nuo brūkšnelio apačioje.'
-    tip: Neseniai naudotas programas pamatysite perbraukę aukštyn nuo apačios ir trumpai palaikę pirštą.
+      alt: 'Telefonas su atidaryta programėle. 1 – apibrėžta rodyklė nuo kairiojo ekrano krašto link vidurio. 2 – apibrėžta rodyklė aukštyn nuo brūkšnelio apačioje.'
+    tip: Neseniai naudotas programėles pamatysite perbraukę aukštyn nuo apačios ir trumpai palaikę pirštą.
   - title: Grąžinkite mygtukus
     kind: do
     away: true
-    text: Atidarykite programėlę „Nustatymai“. Viršuje paspauskite paieškos laukelį, parašykite „Naršymo režimas“ ir atidarykite pirmąją rastą eilutę (1). Pasirinkite **Naršymas trim mygtukais** (2). Mygtukai grįš į vietą.
+    text: Atidarykite programėlę „Nustatymai“. Viršuje paspauskite paieškos laukelį, įrašykite „Naršymo režimas“ ir paspauskite pirmąją rastą eilutę (1). Pasirinkite **Naršymas trim mygtukais** (2). Mygtukai grįš į vietą.
     image:
       src: media/shared/navbuttons/settings.svg
       alt: 'Du telefonai. 1 – nustatymų paieškos rezultatuose apibrėžta pirmoji eilutė. 2 – kitame ekrane apibrėžtas antrasis pasirinkimas su trimis mažais mygtukais.'

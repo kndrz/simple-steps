@@ -4,7 +4,7 @@ check:
   - question: Kodėl verta turėti parašą su telefono numeriu?
     answers:
       - text: Be parašo laiškas gavėjo nepasieks.
-        why: Pasieks. Parašas tik patogumas.
+        why: Pasieks. Parašas – tik patogumas.
       - text: Žmogus galės iškart paskambinti.
         right: true
         why: Numeris bus po kiekvienu jūsų laišku.
@@ -19,7 +19,7 @@ check:
       - text: Vardą ir telefono numerį.
         right: true
         why: Užtenka, kad žmogus žinotų, kas rašo, ir galėtų paskambinti.
-  - question: Nustatėte parašą. Kaip pamatyti, kaip jis atrodo?
+  - question: Nustatėte parašą ir norite pamatyti, kaip jis atrodo. Ką darote?
     answers:
       - text: Parašau laišką sau.
         right: true
@@ -27,4 +27,4 @@ check:
       - text: Paskambinu į „Google“.
         why: Nereikia. Užtenka laiško sau.
       - text: Laukiu, kol kas nors atsakys į mano laišką.
-        why: Ilgai. Laiškas sau parodys iškart.
+        why: Gali tekti ilgai laukti. Laiškas sau parodys iškart.

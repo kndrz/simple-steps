@@ -60,7 +60,7 @@ uses: [screenshot, share-link]
 skills: {screen-record: Įrašyti ekraną ir nusiųsti įrašą}
 platforms: [android, iphone]
 short:
-  - „Android“ telefone du kartus perbraukite žemyn iš ekrano viršaus, paspauskite **Ekrano įrašas** („Samsung“ telefone – **Ekrano įrašymas**), tada **Pradėti**.
+  - „Android“ telefone du kartus perbraukite žemyn nuo ekrano viršaus, paspauskite **Ekrano įrašas** („Samsung“ telefone – **Ekrano įrašymas**), tada **Pradėti**.
   - „iPhone“ telefone perbraukite žemyn nuo viršutinio dešiniojo ekrano kampo ir paspauskite mygtuką su tašku apskritime.
   - Parodykite, kas negerai, ir sustabdykite įrašymą. „Android“ telefone perbraukite žemyn ir paspauskite **Sustabdyti**, „iPhone“ telefone paspauskite raudoną tašką ekrano viršuje, tada kvadratėlį.
   - Įrašą rasite programėlėje **Nuotraukos** arba **Galerija**. Atidarykite jį, paspauskite bendrinimo ženklą ir nusiųskite į pokalbį.
@@ -70,10 +70,10 @@ steps:
     kind: read
     text: Iš žodžių „telefonas kažką keistai daro“ sunku suprasti, kas nutiko. Trumpas ekrano įrašas tai parodo. Į jį patenka viskas, kas ekrane, – ir atėjusios žinutės. Todėl pirma uždarykite tai, ko kiti neturi matyti, o prieš siųsdami įrašą peržiūrėkite.
     compare:
-      - text: Skambinant pasakoti, kas rodoma ekrane
+      - text: Telefonu pasakoti, kas rodoma ekrane
         why: Sunku nupasakoti, o padedančiam žmogui tenka spėlioti.
         good: false
-      - text: Leisti kitam per programą valdyti jūsų telefoną
+      - text: Leisti kitam per programėlę valdyti jūsų telefoną
         why: Jis matytų viską, kas telefone. Įraše – tik tai, ką parodote patys.
         good: false
       - text: Nusiųsti 20 sekundžių ekrano įrašą
@@ -86,7 +86,7 @@ steps:
     text: |
       Išbandykite čia pat – įrašykite šį puslapį.
 
-      Du kartus perbraukite žemyn iš ekrano viršaus (1) ir paspauskite **Ekrano įrašas** (2). Jei telefonas klausia, ką įrašyti, pasirinkite „Įrašyti visą ekraną“. Paspauskite **Pradėti** (3).
+      Du kartus perbraukite žemyn nuo ekrano viršaus (1) ir paspauskite **Ekrano įrašas** (2). Jei telefonas klausia, ką įrašyti, pasirinkite „Įrašyti visą ekraną“. Paspauskite **Pradėti** (3).
     image:
       src: media/shared/screenrec/start-android.svg
       alt: 'Du „Android“ telefonai. Kairėje greitųjų nustatymų mygtukai: 1 – rodyklė žemyn nuo ekrano viršaus, 2 – apibrėžtas mygtukas su tašku apskritime. Dešinėje – langas: 3 – apibrėžtas mėlynas mygtukas.'
@@ -109,7 +109,7 @@ steps:
     kind: do
     only: [android]
     away: none
-    text: Paslinkite šį puslapį aukštyn ir žemyn – tarsi rodytumėte, kas negerai. Tada perbraukite žemyn iš ekrano viršaus (1) ir paspauskite **Sustabdyti** (2). „Samsung“ telefone paspauskite kvadratėlį ekrano viršuje dešinėje.
+    text: Paslinkite šį puslapį aukštyn ir žemyn – tarsi rodytumėte, kas negerai. Tada perbraukite žemyn nuo ekrano viršaus (1) ir paspauskite **Sustabdyti** (2). „Samsung“ telefone paspauskite kvadratėlį ekrano viršuje dešinėje.
     image:
       src: media/shared/screenrec/stop-android.svg
       alt: 'Du „Android“ telefonai. Kairėje pirštu slenkamas puslapis, viršuje raudonas ženklas: 1 – rodyklė žemyn nuo ekrano viršaus. Dešinėje – skydelis: 2 – apibrėžtas mygtukas eilutėje su raudonu ženklu.'

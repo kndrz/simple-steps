@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "ebe351ea91f8", practice: "06a8308d65ed"}
+translatedFrom: {lang: lt, source: "248b462f38e1", practice: "4e81252c4e07"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -67,7 +67,7 @@ steps:
       Press **Send me the code**.
     image:
       src: media/en/02-save-progress/4.webp
-      alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
+      alt: The page “Save my progress”. An email address is typed in the field marked 1. An arrow points at the button “Send me the code”.
       marked: [Your email address, Send me the code]
     tip: No email address yet? The lesson “Create an email address” makes one; then come back here.
   - title: Find the email with the code
@@ -104,7 +104,7 @@ steps:
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
       src: media/en/02-save-progress/6.webp
-      alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
+      alt: The page “Type the code from the email”. 6 numbers are typed in the field marked 1. An arrow points at the button “Check the code”.
       marked: [The code from the email (6 numbers), Check the code]
     tip: Still no email? Press **Send a new code**.
   - title: Continue on another device

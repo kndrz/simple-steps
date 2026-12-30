@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 390 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Kam pravers telefone įrašyta alergija penicilinui?
+  - question: Kuo pravers telefone įrašyta alergija penicilinui?
     answers:
       - text: Vaistinėje vaistus duos be recepto.
         why: Ši informacija skirta nelaimės atvejui.

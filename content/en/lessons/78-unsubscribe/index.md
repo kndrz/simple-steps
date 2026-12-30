@@ -8,7 +8,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/mail/unsub-*.svg).
 id: 78-unsubscribe
 status: published
-translatedFrom: {lang: lt, source: "3d9491d6f921", practice: "48b8da5f3ee2"}
+translatedFrom: {lang: lt, source: "1c6775733147", practice: "48b8da5f3ee2"}
 order: 306
 group: safe
 reviewed: 2026-12-25

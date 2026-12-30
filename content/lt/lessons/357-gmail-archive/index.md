@@ -18,7 +18,7 @@ order: 626
 group: talk
 reviewed: 2026-12-28
 title: Laiškas dingo iš gautųjų? Jis tik archyvuotas
-summary: Perbraukėte laišką ir jis dingo? Jis ne ištrintas, o archyvuotas. Štai kaip jį rasti ir grąžinti.
+summary: Perbraukėte laišką, ir jis dingo? Jis ne ištrintas, o archyvuotas. Štai kaip jį rasti ir grąžinti.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -29,8 +29,8 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Archyvuotas laiškas dingsta iš gautųjų, bet lieka jūsų paskyroje.
   - Telefone laišką archyvuosite perbraukę į šoną, kompiuteryje – pažymėję ir spustelėję „Archyvuoti“.
-  - Rasite jį skiltyje „Visi laiškai“ arba paieškoje.
-  - Atgal grąžinsite mygtuku „Perkelti į gautuosius“.
+  - Rasite jį skiltyje „Visi laiškai“ arba per paiešką.
+  - Grąžinsite jį mygtuku „Perkelti į gautuosius“.
 steps:
   - title: Archyvuoti – ne ištrinti
     kind: read
@@ -42,8 +42,8 @@ steps:
       - text: Laišką, į kurį dar turite atsakyti
         why: Ne. Gautuosiuose jis primins, kad reikia atsakyti.
         good: false
-      - text: Bilietą į koncertą kitą mėnesį
-        why: Verta. Jis nesimaišys po akimis, o koncerto dieną rasite jį paieškoje.
+      - text: Bilietą į kito mėnesio koncertą
+        why: Verta. Jis nesimaišys tarp kitų laiškų, o koncerto dieną rasite jį per paiešką.
         good: true
   - title: Archyvuokite laišką
     kind: do
@@ -53,7 +53,7 @@ steps:
     image:
       src: media/shared/archive/swipe.svg
       alt: 'Telefone – „Gmail“ laiškų sąrašas. 1 – apibrėžtas antrasis laiškas: jis pastumtas dešinėn, po juo matyti žalia juosta su dėžutės ženklu.'
-    tip: Persigalvojote? Apačioje trumpam atsiras „Anuliuoti“ – paspaudę laišką grąžinsite.
+    tip: Persigalvojote? Apačioje trumpam atsiras žodis „Anuliuoti“ – paspauskite jį, ir laiškas grįš.
   - title: Archyvuokite laišką
     kind: do
     away: true
@@ -63,7 +63,7 @@ steps:
       src: media/shared/archive/archive-computer.svg
       alt: 'Kompiuterio ekrane – „Gmail“ gautieji. 1 – apibrėžtas pažymėto laiško langelis. 2 – viršuje apibrėžtas pirmasis ženklų juostos ženklas: dėžutė.'
       marked: [Archyvuoti]
-    tip: Mygtuko pavadinimą pamatysite užvedę ant ženklo pelę.
+    tip: Mygtuko pavadinimą pamatysite užvedę pelės žymeklį ant ženklo.
   - title: Raskite archyvuotą laišką
     kind: do
     away: true
@@ -73,7 +73,7 @@ steps:
       src: media/shared/archive/menu-phone.svg
       alt: 'Telefone atidarytas šoninis „Gmail“ meniu su ženklų eilutėmis. 1 – apibrėžta eilutė su dviejų vokų ženklu.'
       marked: [Visi laiškai]
-    tip: Laiškų daug? Viršuje paieškoje įrašykite siuntėjo vardą – paieška randa ir archyvuotus laiškus.
+    tip: Laiškų daug? Viršuje, paieškos laukelyje, įrašykite siuntėjo vardą – paieška randa ir archyvuotus laiškus.
   - title: Raskite archyvuotą laišką
     kind: do
     away: true
@@ -83,8 +83,8 @@ steps:
       src: media/shared/archive/menu-computer.svg
       alt: 'Kompiuterio ekrane – „Gmail“. Kairėje stulpelyje 1 – apibrėžta eilutė su rodykle žemyn, 2 – žemiau apibrėžta eilutė su dviejų vokų ženklu.'
       marked: [Daugiau, Visi laiškai]
-    tip: Laiškų daug? Viršuje paieškoje įrašykite siuntėjo vardą – paieška randa ir archyvuotus laiškus.
-  - title: Grąžinkite į gautuosius
+    tip: Laiškų daug? Viršuje, paieškos laukelyje, įrašykite siuntėjo vardą – paieška randa ir archyvuotus laiškus.
+  - title: Grąžinkite laišką į gautuosius
     kind: do
     away: true
     only: [android, iphone]
@@ -93,7 +93,7 @@ steps:
       src: media/shared/archive/move-phone.svg
       alt: 'Telefone – „Gmail“ laiškų sąrašas. 1 – apibrėžtas pažymėtas laiškas su mėlyna varnele. 2 – viršuje dešinėje apibrėžti trys taškai. 3 – atsidariusiame meniu apibrėžta pirmoji eilutė.'
       marked: [Perkelti į gautuosius]
-  - title: Grąžinkite į gautuosius
+  - title: Grąžinkite laišką į gautuosius
     kind: do
     away: true
     only: [windows, mac, chromebook]
@@ -102,6 +102,6 @@ steps:
       src: media/shared/archive/move-computer.svg
       alt: 'Kompiuterio ekrane – „Gmail“ laiškų sąrašas. 1 – apibrėžtas pažymėto laiško langelis. 2 – viršuje apibrėžtas pirmasis ženklų juostos ženklas.'
       marked: [Perkelti į gautuosius]
-    tip: Mygtuko pavadinimą pamatysite užvedę ant ženklo pelę.
+    tip: Mygtuko pavadinimą pamatysite užvedę pelės žymeklį ant ženklo.
 ---
-Archyvuotas laiškas lauks tol, kol jį ištrinsite patys. Kaip rasti bet kurį seną laišką, rodo pamoka [Raskite seną el. laišką](lesson:114-search-email).
+Archyvuotas laiškas liks paskyroje tol, kol jį ištrinsite patys. Kaip rasti bet kurį seną laišką, rodo pamoka [„Raskite seną el. laišką“](lesson:114-search-email).

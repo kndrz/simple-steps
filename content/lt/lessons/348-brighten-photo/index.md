@@ -75,4 +75,4 @@ steps:
       marked: [Atlikta]
     tip: Persigalvojote? Vėl atidarykite redagavimą ir paspauskite „Atkurti“.
 ---
-Pašviesintą nuotrauką siųskite kaip įprasta. Nuotrauką galima ir apkirpti – tai rodo pamoka [„Apkirpkite ir pasukite nuotrauką prieš siųsdami“](lesson:172-crop-photo).
+Pašviesintą nuotrauką siųskite kaip įprasta. Nuotrauką galima ir apkirpti. Kaip tai padaryti, rodo pamoka [„Apkirpkite ir pasukite nuotrauką prieš siųsdami“](lesson:172-crop-photo).

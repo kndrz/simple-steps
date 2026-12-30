@@ -25,5 +25,5 @@ check:
         why: Mygtukas su perbrauktu mikrofonu pakeitęs spalvą? Paspauskite jį dar kartą.
       - text: Ar įjungtas garsiakalbis.
         why: Garsiakalbis lemia, kaip garsiai girdite jūs, o ne pašnekovas.
-      - text: Ar pakankamai ryškus ekranas.
+      - text: Ar pakankamai šviesus ekranas.
         why: Ekranas pokalbiui nesvarbus.

@@ -74,7 +74,7 @@ short:
   - Naudotis juo neprivalote. Agentą sustabdo mygtukas skydelyje, o DI išjungia jungiklis naršyklės nustatymuose.
 explain:
   image: media/shared/explain/at-your-desk.svg
-  alt: Žmogus ir pagalbininkas sėdi prie stalo. Tarp jų – laikraštis, pažymėtas žalia varnele. Kitoje pagalbininko pusėje guli banko kortelė ir laiškas su raudonu kryžiuku.
+  alt: Žmogus ir pagalbininkas sėdi prie stalo. Tarp jų – laikraštis, pažymėtas žalia varnele. Kitoje pagalbininko pusėje guli banko kortelė ir laiškas su raudonu kryželiu.
   lines:
     - DI naršyklėje – tarsi pagalbininkas, kuris skaito, kas guli ant jūsų stalo.
     - 'Laikraštis? Naudinga: jis pasako, kas straipsnyje parašyta.'
@@ -97,7 +97,7 @@ steps:
     image:
       src: media/shared/browser/ai-panel.svg
       alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
-    tip: Su juo kalbate taip pat kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar su jūsų paskyra jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
+    tip: Su juo kalbate taip pat kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar su jūsų paskyra jis dar neveikia. Lietuvoje 2026 metų gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Paklauskite apie puslapį
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}
@@ -124,15 +124,15 @@ steps:
   - title: Privačiuose puslapiuose jo neatidarykite
     kind: read
     text: |
-      Skydelį naudokite viešuose puslapiuose: naujienos, receptas, straipsnis.
+      Skydelį naudokite ten, kur viskas vieša: naujienos, receptas, straipsnis.
 
       Neatidarykite jo ten, kur jūsų duomenys: bankas, el. paštas, sveikata, valstybės paslaugos, mokėjimai.
 
       Prieš eidami ten, uždarykite skydelį.
     image:
       src: media/shared/browser/ai-private.svg
-      alt: Du naršyklės langai, abiejuose atidarytas DI skydelis. Kairėje – banko puslapis su kortele ir slaptažodžiu, pažymėtas raudonu kryžiuku. Dešinėje – straipsnis, pažymėtas žalia varnele.
-    tip: Skydelį uždaro kryžiukas jo viršuje.
+      alt: Du naršyklės langai, abiejuose atidarytas DI skydelis. Kairėje – banko puslapis su kortele ir slaptažodžiu, pažymėtas raudonu kryželiu. Dešinėje – straipsnis, pažymėtas žalia varnele.
+    tip: Skydelį uždaro kryželis jo viršuje.
     warning: Niekada nerašykite į skydelį slaptažodžių, kortelės numerių ar PIN kodų.
   - title: 'DI, kuris spaudžia už jus: agentas'
     kind: read
@@ -143,7 +143,7 @@ steps:
     image:
       src: media/shared/browser/agent.svg
       alt: 'Interneto puslapis su forma. Pelės žymeklis, šalia kurio mažas pokalbio debesėlis, pats spaudžia mygtuką po forma. Skydelyje dešinėje – žingsnių sąrašas: du pažymėti varnele, vienas dar vykdomas.'
-    tip: 'Šiuo metu daugumai naršyklės agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: automatinis naršymas, „naršyti už jus“, naršymas su „Copilot“, agento režimas. Visi reiškia tą patį.'
+    tip: 'Šiuo metu daugumai naršyklės agentų reikia mokamos versijos, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: automatinis naršymas, „naršyti už jus“, naršymas su „Copilot“, agento režimas. Visi reiškia tą patį.'
   - title: Trys taisyklės agentui
     kind: read
     text: |
@@ -154,7 +154,7 @@ steps:
       3. Slaptažodžius, kodus ir kortelės numerius rašykite patys.
     image:
       src: media/shared/browser/agent-rules.svg
-      alt: 'Trys taisyklės: 1 – banko pastatas su raudonu kryžiuku; 2 – akis virš pelės žymeklio; 3 – slaptažodžio laukelis ir banko kortelė su raudonu kryžiuku.'
+      alt: 'Trys taisyklės: 1 – banko pastatas su raudonu kryželiu; 2 – akis virš pelės žymeklio; 3 – slaptažodžio laukelis ir banko kortelė su raudonu kryželiu.'
     tip: 'Pasiekęs slaptažodžio ar kortelės laukelį, agentas turi sustoti ir leisti rašyti jums. Pradėkite nuo užduočių, kuriose jis tik žiūri: palyginti tris skalbykles, rasti parduotuvės darbo laiką. Pirkite ir siųskite patys.'
   - title: Žinokite, kur sustabdymo mygtukas
     kind: read
@@ -183,7 +183,7 @@ steps:
     kind: do
     away: browser
     text: |
-      Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su žodžiu „Copilot“ (3).
+      Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skiltį su žodžiu „Copilot“ (3).
 
       Išjunkite pirmąjį jungiklį (4) – jis leidžia „Copilot“ skaityti puslapius. Grįžkite į pamokos skirtuką lango viršuje.
 
@@ -191,7 +191,7 @@ steps:
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
-      marked: [tris taškus, nustatymus su krumpliaračiu, skyrių su žodžiu „Copilot“, pirmąjį jungiklį]
+      marked: [tris taškus, nustatymus su krumpliaračiu, skiltį su žodžiu „Copilot“, pirmąjį jungiklį]
     tip: Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaitys. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Copilot“.
   - title: Išjunkite naršyklėje „Chrome“
     kind: do

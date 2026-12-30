@@ -47,7 +47,7 @@ uses: [email-address]
 reviewed: 2026-12-24
 short:
   - „Gemini“ – bendrovės „Google“ DI programėlė, nemokama.
-  - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite – ji tinka ir „Gemini“.
+  - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite – ji tinka ir programėlei „Gemini“.
   - Klauskite paprastais žodžiais, kaip žmogaus. Svarbią datą ar skaičių pasitikrinkite kitur.
   - 'Išbandykite: žemiau paspauskite **Atidaryti gemini.google.com**.'
 open: https://gemini.google.com
@@ -55,7 +55,7 @@ explain:
   image: media/shared/explain/counter-second.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Antrasis, po kvadratu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Gemini“ – vienas iš keturių langelių. Šis priklauso „Google“.
+    - „Gemini“ – vienas iš keturių langelių. Šis priklauso bendrovei „Google“.
     - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, čia jau esate klientas.
     - Dalį pokalbių skaito darbuotojai. Nesakykite to, ko neturėtų girdėti nepažįstamasis.
 steps:
@@ -83,7 +83,7 @@ steps:
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje, dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [Prisijungti]
-    tip: Mygtuko „Prisijungti“ nėra? Vadinasi, jau esate prisijungę. Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašoma slaptažodžio? Įrašykite tą patį kaip „Gmail“. Siūlomas mokamas planas? Jo nereikia.
+    tip: Mygtuko „Prisijungti“ nėra? Vadinasi, jau esate prisijungę. Klausti galima ir neprisijungus, bet tada pokalbiai neišsaugomi. Prašoma slaptažodžio? Įrašykite tą patį kaip „Gmail“ pašte. Siūloma mokama versija? Jos nereikia.
   - title: Paklauskite „Gemini“
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
@@ -96,7 +96,7 @@ steps:
       alt: „Gemini“ puslapis, apačioje laukelyje įrašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
       marked: [rodyklę]
-    tip: 'Telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur.'
+    tip: 'Telefone palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį ir, laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V. Atsakymas per ilgas? Parašykite „Trumpiau“. Svarbią datą pasitikrinkite ir kitur.'
   - title: Dabar – jūsų klausimas
     kind: do
     text: |
@@ -107,6 +107,6 @@ steps:
       credit: Gemini yra Google LLC prekių ženklas.
     tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
 ---
-Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų – jų nereikia.
+Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų versijų – jų nereikia.
 
 Paveikslėliuose – tikras „Gemini“ puslapis prieš prisijungiant. Prisijungus vietoje mygtuko „Prisijungti“ bus jūsų paskyros ženklas.

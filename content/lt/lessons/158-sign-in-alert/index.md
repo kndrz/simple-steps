@@ -46,7 +46,7 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai jūs? Spauskite pilką mygtuką. Ne jūs? Mėlyną (2), tada iškart pakeiskite slaptažodį.
+    there: Tai jūs? Paspauskite pilką mygtuką. Ne jūs? Paspauskite mėlyną (2) ir keiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check.svg
       alt: 'Du telefonai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'
@@ -57,7 +57,7 @@ steps:
     open: {url: https://myaccount.google.com/notifications, name: Google}
     text: |
       Mygtukas žemiau atidaro jūsų paskyros saugos įvykius. Paspauskite naujausią su įspėjimo ženklu (1).
-    there: Tai jūs? Spauskite pilką mygtuką. Ne jūs? Mėlyną (2), tada iškart pakeiskite slaptažodį.
+    there: Tai jūs? Paspauskite pilką mygtuką. Ne jūs? Paspauskite mėlyną (2) ir keiskite slaptažodį.
     image:
       src: media/shared/alerts/alert-check-computer.svg
       alt: 'Du naršyklės langai su paskyros puslapiu. 1 – sąraše apibrėžta eilutė su įspėjimo trikampiu. 2 – įvykio puslapyje apibrėžti du mygtukai, pilkas ir mėlynas.'

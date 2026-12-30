@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 255 pamokai (docs/LESSONS.md): kiekvienas klausimas – nauja situacija. DI žodžiai čia sugalvoti.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: DI rašo, kad susirinkimas birželio 21 d., o laiške – birželio 20 d. Kuo tikėti?
+  - question: DI rašo, kad susirinkimas birželio 21 dieną, o laiške – birželio 20 dieną. Kuo tikėti?
     answers:
       - text: DI, nes jis skaito greičiau.
         why: Greičiau nereiškia tiksliau. Datą rodo pats laiškas.

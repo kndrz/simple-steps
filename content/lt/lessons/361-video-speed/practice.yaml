@@ -13,10 +13,10 @@ check:
   - question: Kuri sparta lėtesnė už įprastą?
     answers:
       - text: '1,25'
-        why: Didesnis nei 1 skaičius – greičiau.
+        why: Skaičius, didesnis už 1, reiškia greičiau.
       - text: '0,75'
         right: true
-        why: Mažesnis nei 1 skaičius – lėčiau.
+        why: Skaičius, mažesnis už 1, reiškia lėčiau.
       - text: '2,0'
         why: Tai dvigubai greičiau.
   - question: Kompiuteryje laikote nuspaustą Shift ir spaudžiate <, bet sparta nesikeičia. Ką darote?

@@ -17,7 +17,7 @@
 id: 277-nearby-share
 status: published
 unverified: "The steps and words come from Google's, Samsung's and Apple's help pages; nobody has seen the screens on a real phone"
-translatedFrom: {lang: lt, source: "c5f35515e958", practice: "42da0b24987b"}
+translatedFrom: {lang: lt, source: "7ab6f79d6d2d", practice: "bd80457dd0fa"}
 order: 546
 group: device
 reviewed: 2026-12-27

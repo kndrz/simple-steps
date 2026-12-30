@@ -49,7 +49,7 @@ steps:
   - title: Prijunkite telefoną prie to paties „Wi-Fi“
     kind: do
     away: true
-    text: Įjunkite televizorių ir atidarykite jame „YouTube“. Telefoną prijunkite prie to paties „Wi-Fi“ kaip televizorių. Tinklo pavadinimą rasite televizoriaus nustatymuose (1), o telefone pasirinkite tą patį tinklą (2).
+    text: Įjunkite televizorių ir atidarykite jame „YouTube“. Telefoną prijunkite prie to paties „Wi-Fi“ kaip ir televizorių. Tinklo pavadinimą rasite televizoriaus nustatymuose (1), o telefone pasirinkite tą patį tinklą (2).
     image:
       src: media/shared/tv/cast-wifi.svg
       alt: 'Televizorius ir telefonas. 1 – televizoriaus nustatymuose apibrėžta „Wi-Fi“ eilutė su namo ženklu. 2 – telefono tinklų sąraše apibrėžta eilutė su tokiu pat namo ženklu.'

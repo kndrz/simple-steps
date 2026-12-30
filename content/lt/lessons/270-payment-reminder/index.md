@@ -48,7 +48,7 @@ steps:
     text: |
       „ChatGPT“ parašys priminimą pagal mūsų sugalvotą sąskaitą.
     there: Ten palaikykite pirštą ant laukelio, paspauskite **Įklijuoti**, tada rodyklę.
-    prompt: Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Sąskaita Nr. 15 už vonios remontą, 450 eurų, apmokėti reikėjo iki kovo 10 d. Be grasinimų, iki 5 sakinių.
+    prompt: Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Sąskaita Nr. 15 už vonios remontą, 450 eurų, apmokėti reikėjo iki kovo 10 dienos. Be grasinimų, iki 5 sakinių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas ant teksto laukelio. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -61,7 +61,7 @@ steps:
     text: |
       „ChatGPT“ parašys priminimą pagal mūsų sugalvotą sąskaitą.
     there: Spustelėkite laukelį. Laikydami nuspaustą Ctrl („Mac“ – Cmd), paspauskite V, tada Enter.
-    prompt: Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Sąskaita Nr. 15 už vonios remontą, 450 eurų, apmokėti reikėjo iki kovo 10 d. Be grasinimų, iki 5 sakinių.
+    prompt: Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Sąskaita Nr. 15 už vonios remontą, 450 eurų, apmokėti reikėjo iki kovo 10 dienos. Be grasinimų, iki 5 sakinių.
     image:
       src: media/shared/chatgpt/type.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios teksto eilutės, laukelis apibrėžtas.'
@@ -70,7 +70,7 @@ steps:
     kind: do
     only: [android, iphone]
     text: |
-      Patikrinkite numerį, sumą ir datą: Nr. 15, 450 eurų, kovo 10 d. Norite švelniau ar trumpiau? Parašykite tai laukelyje (1) ir paspauskite rodyklę (2).
+      Patikrinkite numerį, sumą ir datą: Nr. 15, 450 eurų, kovo 10 diena. Norite švelniau ar trumpiau? Parašykite tai laukelyje (1) ir paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-phone.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pokalbis trumpomis eilutėmis. Dešinėje padidinta: 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -79,7 +79,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     text: |
-      Patikrinkite numerį, sumą ir datą: Nr. 15, 450 eurų, kovo 10 d. Norite švelniau ar trumpiau? Parašykite tai laukelyje (1) ir paspauskite rodyklę (2).
+      Patikrinkite numerį, sumą ir datą: Nr. 15, 450 eurų, kovo 10 diena. Norite švelniau ar trumpiau? Parašykite tai laukelyje (1) ir paspauskite rodyklę (2).
     image:
       src: media/shared/chatgpt/lang-reply-computer.svg
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Pokalbis trumpomis eilutėmis. 1 – laukelyje įrašytas trumpas atsakymas, 2 – apvalus mygtukas su rodykle.'
@@ -90,7 +90,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Paspauskite rodyklę.
+    there: Ten įklijuokite prašymą, pridėkite sąskaitos numerį, sumą ir terminą. Paspauskite rodyklę.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-phone.svg
@@ -102,7 +102,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Kliento vardo ir savo banko sąskaitos numerio DI nerašykite – juos įrašysite patys.
-    there: Ten įklijuokite prašymą, parašykite sąskaitos numerį, sumą ir terminą. Paspauskite Enter.
+    there: Ten įklijuokite prašymą, pridėkite sąskaitos numerį, sumą ir terminą. Paspauskite Enter.
     prompt: 'Parašyk mandagų, bet aiškų priminimą klientui dėl nesumokėtos sąskaitos. Be grasinimų, iki 5 sakinių. Sąskaitos numeris, darbas, suma ir terminas:'
     image:
       src: media/shared/chatgpt/lang-own-computer.svg

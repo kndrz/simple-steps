@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/permissions/perm-*.svg).
 id: 156-app-permissions
 status: published
-translatedFrom: {lang: lt, source: "aa2e44b38ff5", practice: "986101284209"}
+translatedFrom: {lang: lt, source: "c50c3b487815", practice: "986101284209"}
 order: 396
 group: safe
 reviewed: 2026-12-26

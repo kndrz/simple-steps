@@ -10,7 +10,7 @@ check:
         why: Jis matys, kad žinią gavote, o rašyti nieko nereikėjo.
       - text: Nieko – jis pats supras.
         why: Jis nežinos, ar matėte. Užtenka širdelės.
-  - question: Draugo anekdotas jus prajuokino. Kaip jam tai parodyti be žodžių?
+  - question: Draugo anekdotas jus prajuokino. Norite jam tai parodyti be žodžių. Ką darote?
     answers:
       - text: Paspaudžiu širdelę, nes ji tinka viskam.
         why: Širdelė reiškia „patinka“. Kai juokinga, palaikykite pirštą ant širdelės ir pasirinkite juoką.

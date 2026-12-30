@@ -14,7 +14,7 @@
 id: 306-whatsapp-privacy
 status: published
 unverified: "the WhatsApp words Settings, Privacy and My contacts not seen on a real phone; the steps come from articles"
-translatedFrom: {lang: lt, source: "0061322aa663", practice: "d953d072cc68"}
+translatedFrom: {lang: lt, source: "ef7d64aa5475", practice: "c4eae4a76937"}
 order: 575
 group: safe
 reviewed: 2026-12-27
@@ -67,7 +67,7 @@ steps:
   - title: Choose My contacts
     kind: do
     away: true
-    text: Choose **My contacts** (1). Go back and choose the same for the photo and the about line (2).
+    text: Choose **My contacts** (1). Go back with the arrow at the top left. Choose the same for the photo and the about line (2).
     image:
       src: media/shared/waprivacy/choose.svg
       alt: 'Two phones. 1 marks the second circle in the list of choices on the left. 2 marks the second and third lines of the privacy list on the right.'

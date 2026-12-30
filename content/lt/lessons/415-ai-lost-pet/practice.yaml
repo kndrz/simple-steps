@@ -6,7 +6,7 @@ check:
         right: true
         why: Pagal ją atpažinsite tikrąjį radėją.
       - text: Kada ir kur ji dingo.
-        why: Kitaip skelbimas nepadės.
+        why: Tai parašyti būtina – kitaip skelbimas nepadės.
       - text: Kokios ji spalvos.
         why: Spalvą verta parašyti – taip katę atpažins.
   - question: 'Skambina „radėjas“: šunį grąžins, jei pirmiausia pervesite pinigų už maistą. Nuotraukos nesiunčia. Ką darote?'
@@ -24,6 +24,6 @@ check:
         right: true
         why: Kodu sukčiai užvaldo paskyras.
       - text: Pasakau kodą – juk tai tik skaitmenys.
-        why: Kodu gali būti užvaldyta jūsų paskyra.
+        why: Žinodamas kodą, sukčius prisijungs prie jūsų paskyros.
       - text: Pasakau kodą, jei „radėjas“ atrodo malonus.
         why: Sukčiai dažnai būna labai malonūs.

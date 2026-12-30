@@ -4,7 +4,7 @@ check:
   - question: Taip jus dabar mato grupėje. Kas pasikeitė?
     image:
       src: media/shared/waprofile/group.svg
-      alt: 'Grupės pokalbis telefone. Abi žinutės – nuo žmonių su nuotrauka ir spalvotu vardu.'
+      alt: 'Grupės pokalbis telefone. Abi žinutes parašė žmonės su nuotrauka ir spalvotu vardu.'
     answers:
       - text: Matyti mano vardas ir nuotrauka.
         right: true
@@ -15,14 +15,14 @@ check:
         why: Ne – dabar matyti ir vardas, ir nuotrauka.
   - question: Kokią nuotrauką geriausia įdėti?
     answers:
-      - text: Kurioje gerai matyti veidas.
+      - text: Tokią, kurioje gerai matyti veidas.
         right: true
         why: Taip jus atpažins ir tie, kurie numerio neįsirašė.
       - text: Paso ar banko kortelės.
         why: Niekada – ją matytų ir nepažįstami.
       - text: Bet kokią iš interneto.
         why: Pagal ją jūsų niekas neatpažins.
-  - question: Draugas jus įrašė „Rasa darbas“. Ką jis matys, kai pakeisite vardą?
+  - question: Draugas jus įrašė kaip „Rasa darbas“. Ką jis matys, kai pakeisite vardą?
     answers:
       - text: Vis tiek „Rasa darbas“.
         right: true

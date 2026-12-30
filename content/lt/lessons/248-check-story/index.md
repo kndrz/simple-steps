@@ -39,7 +39,7 @@ steps:
       - text: Gydytojai slepia, kad šita arbata išgydo diabetą!
         why: Stebuklingas pažadas – dažnas melo ženklas. Pirmiausia patikrinkite.
         good: false
-  - title: Paieškokite kelių žodžių
+  - title: Ieškokite pagal kelis žodžius
     kind: do
     only: [android, iphone]
     open: {url: https://www.google.com, name: Google}
@@ -51,7 +51,7 @@ steps:
       src: media/shared/search/search-phone.svg
       alt: 'Telefonas su paieškos puslapiu. 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. Dešinėje padidinta klaviatūros apačia: 2 – apibrėžtas klavišas su didinamuoju stiklu.'
     tip: 'Norėdami įklijuoti, palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**.'
-  - title: Paieškokite kelių žodžių
+  - title: Ieškokite pagal kelis žodžius
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://www.google.com, name: Google}
@@ -81,4 +81,4 @@ Niekur neradote? Nepersiųskite. Jei žinią atsiuntė artimas žmogus, galite r
 
 Rezultatų viršuje gali būti DI atsakymas. Jis patogus, bet irgi gali būti klaidingas, todėl pažiūrėkite ir pačias svetaines.
 
-Žinioje yra nuoroda? Kaip pažiūrėti, kur ji veda, rodo pamoka [„Pažiūrėkite, kur veda nuoroda, prieš paspausdami“](lesson:165-check-link). Žinioje – nuotrauka? Ar ji tikra, padės patikrinti pamoka [„Ar ši nuotrauka tikra? Raskite, kur ji dar yra“](lesson:175-real-picture).
+Žinioje yra nuoroda? Kaip pažiūrėti, kur ji veda, rodo pamoka [„Pažiūrėkite, kur veda nuoroda, prieš paspausdami“](lesson:165-check-link). Žinioje – nuotrauka? Kaip patikrinti, ar ji tikra, rodo pamoka [„Ar ši nuotrauka tikra? Raskite, kur ji dar yra“](lesson:175-real-picture).

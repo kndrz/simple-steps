@@ -1,7 +1,7 @@
 # „Pasitikrinkite“ 297 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Apklausoje prie „Šeštadienį“ – 3, prie „Sekmadienį“ – 1. Ką tai reiškia?
+  - question: Apklausoje prie atsakymo „Šeštadienį“ parašyta 3, prie „Sekmadienį“ – 1. Ką tai reiškia?
     image:
       src: media/shared/poll/votes.svg
       alt: 'Grupės pokalbis telefone, jame apklausa su trimis atsakymais. Prie pirmo – ilgiausia žalia juostelė, prie antro – trumpa, prie trečio – jokios.'
@@ -19,9 +19,9 @@ check:
         right: true
         why: Tada kiekvienas galės pažymėti tik vieną atsakymą.
       - text: 'Parašau: „Rinkitės tik vieną!“'
-        why: Kas nors gali nepaisyti. Jungiklis tai užtikrins.
+        why: Kas nors gali prašymo nepaisyti. Jungiklis tai užtikrins.
       - text: Nieko – taip būna visada.
-        why: Iš pradžių galima žymėti kelis. Išjunkite jungiklį.
+        why: Jei nieko nekeičiate, galima žymėti kelis. Išjunkite jungiklį.
   - question: Ar kiti grupės nariai matys, už ką balsavote?
     answers:
       - text: Taip – balsai grupėje neslapti.
@@ -30,4 +30,4 @@ check:
       - text: Ne – apklausa slapta.
         why: Balsus mato visi grupėje.
       - text: Mato tik tas, kas ją sukūrė.
-        why: Ne tik – mato visi grupės nariai.
+        why: Ne tik jis – mato visi grupės nariai.

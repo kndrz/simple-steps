@@ -23,7 +23,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-quiz]
 uses: [copy-paste, ask-ai]
-skills: {ai-quiz: Mokytis su DI iš savo teksto}
+skills: {ai-quiz: Mokytis iš savo teksto padedant DI}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros dažniausiai nereikia.
@@ -110,7 +110,7 @@ steps:
       alt: '„ChatGPT“ puslapis, adreso eilutėje – chatgpt.com. Teksto laukelyje viršuje pilkos prašymo eilutės, po jomis apibrėžta jūsų parašyta eilutė.'
     tip: Tekstas laiške ar kitame lange? Pirma įklijuokite prašymą, bet Enter dar nespauskite. Tada laiške ar kitame lange nukopijuokite tekstą, grįžkite į „ChatGPT“ ir įklijuokite jį po prašymu.
 ---
-Prašymas „tik iš šio teksto“ ir sakinys iš teksto padeda DI nieko neišsigalvoti. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
+Žodžiai „tik iš šio teksto“ ir prašymas parodyti sakinį iš teksto padeda, kad DI nieko neišsigalvotų. Vis tiek, jei atsakymas atrodo keistas, susiraskite tą sakinį savo tekste. Kodėl DI kartais klysta, paaiškinta pamokoje [„Kiek galima tikėti DI“](lesson:13-what-is-ai).
 
 Ilgą tekstą geriau įklijuoti dalimis, po vieną skyrių. Tekstas popieriuje? Perrašykite tik tą pastraipą, kurios mokotės. Kai baigsite, parašykite: „Paklausk dar kartą to, į ką atsakiau neteisingai.“
 

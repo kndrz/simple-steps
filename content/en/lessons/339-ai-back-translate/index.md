@@ -21,7 +21,7 @@
 id: 339-ai-back-translate
 status: published
 unverified: "nobody sent these requests to ChatGPT: not seen on a real screen how AI translates the example, and how it translates it back"
-translatedFrom: {lang: lt, source: "0f84440e1320", practice: "3bba6dfe5eed"}
+translatedFrom: {lang: lt, source: "a802bc999e3a", practice: "105e133ff636"}
 order: 608
 group: ai
 reviewed: 2026-12-28

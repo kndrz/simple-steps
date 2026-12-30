@@ -4,10 +4,10 @@ check:
   - question: Prieš savaitę ištrynėte laišką su garantiniu talonu, o šiandien jo prireikė. Ką darote?
     answers:
       - text: Nieko – ištrinto laiško nebegrąžinsi.
-        why: Grąžinsite. 30 dienų jis laukia šiukšliadėžėje.
+        why: Grąžinsite. 30 dienų jis laikomas šiukšliadėžėje.
       - text: Ieškau šiukšliadėžėje.
         right: true
-        why: Ištrinti laiškai ten laukia 30 dienų.
+        why: Ištrinti laiškai ten laikomi 30 dienų.
       - text: Prašau parduotuvės atsiųsti jį iš naujo.
         why: Galima, bet ilgiau. Pirmiausia pažiūrėkite šiukšliadėžėje.
   - question: Laišką ištrynėte prieš du mėnesius. Ar jis dar šiukšliadėžėje?
@@ -18,7 +18,7 @@ check:
         why: Po 30 dienų ištrinami visi laiškai.
       - text: Greičiausiai ne – po 30 dienų jie ištrinami.
         right: true
-        why: Tokio laiško teks paprašyti siuntėjo iš naujo.
+        why: Teks paprašyti siuntėjo, kad laišką atsiųstų iš naujo.
   - question: Šiukšliadėžėje radote reikiamą laišką. Ką su juo darote?
     answers:
       - text: Perkeliu jį į gautuosius.

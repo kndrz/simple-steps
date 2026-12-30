@@ -10,19 +10,19 @@ check:
         why: Tada nematysite ir svarbių – kodų, žinučių, priminimų.
       - text: Nieko – jie ir taip saugomi.
         why: Be istorijos perbrauktas pranešimas dingsta.
-  - question: Vakar rytą perbraukėte pranešimą, o dabar jau vakaras. Ar jis dar yra istorijoje?
+  - question: Vakar rytą perbraukėte pranešimą, o šiandien vakare jo prireikė. Ar jis dar yra istorijoje?
     image:
       src: media/shared/nothist/open-android.svg
       alt: 'Du telefonai. 1 – nuleistų pranešimų apačioje kairėje apibrėžtas mygtukas su laikrodžio ženklu. 2 – istorijos sąraše apibrėžtas antrasis pranešimas.'
     answers:
       - text: Ne – istorija saugo tik parą.
         right: true
-        why: Žinutė ar laiškas tebelaukia programėlėje – ieškokite ten.
+        why: Žinutė ar laiškas tebėra programėlėje – ieškokite ten.
       - text: Taip – istorija saugo viską.
         why: Istorija saugo tik paskutinę parą.
       - text: Taip, jei telefonas buvo įkrautas.
         why: Įkrovimas čia nesvarbus – istorija saugo tik paskutinę parą.
-  - question: „iPhone“ išvalėte pranešimą apie gautus pinigus. Kur dabar juos pamatysite?
+  - question: „iPhone“ telefone išvalėte pranešimą apie gautus pinigus. Kur dabar juos pamatysite?
     answers:
       - text: Banko programėlėje.
         right: true

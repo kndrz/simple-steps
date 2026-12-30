@@ -6,7 +6,7 @@ status: published
 order: 552
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "eba08fbbf770", practice: "9fdaa155af11"}
+translatedFrom: {lang: lt, source: "91dc8acad783", practice: "2fd6b3338ca1"}
 countryChecked: [step 3 warning, step 3 tip]
 title: Told to move your money to a “safe account”? Hang up
 summary: The “bank” or the “police” call and say your money is in danger? Real staff never ask you to move your money.

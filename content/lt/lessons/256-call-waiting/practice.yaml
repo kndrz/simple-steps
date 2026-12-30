@@ -13,7 +13,7 @@ check:
       - text: Baigiu pokalbį su klientu ir atsiliepiu mokyklai.
         why: Klientas liks nebaigęs pokalbio. Užtenka jį sulaikyti.
       - text: Leidžiu mokyklai skambinti, kol nustos.
-        why: Gal kas nors skubaus. Atsiliepti galite ir neprarasdami kliento.
+        why: Gal nutiko kas nors skubaus. Atsiliepti galite ir neprarasdami kliento.
   - question: Kalbate su mokykla, o pokalbis su klientu sulaikytas. Klientui reikia trumpai atsakyti, bet mokykla dar nebaigė. Ką darote?
     answers:
       - text: Paspaudžiu mygtuką su dviem rodyklėmis.

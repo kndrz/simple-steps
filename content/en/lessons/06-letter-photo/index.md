@@ -26,7 +26,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "1d9a53557ff3", practice: "5ef0a531baa2"}
+translatedFrom: {lang: lt, source: "2b10acbfee57", practice: "a804ea089c92"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -41,7 +41,7 @@ platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
   - Take a photo of just the unclear part, without your ID number, bank account number or signature.
-  - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
+  - Press **Open chatgpt.com** below. There, press **+**, **Photos** (on an iPhone, **Photo Library**) and choose the photo.
   - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Ask about a word you do not know in the same chat.
   - Compare the date and the amount with the sheet. AI can be wrong.

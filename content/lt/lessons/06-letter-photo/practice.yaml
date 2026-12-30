@@ -2,13 +2,13 @@
 # pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: mokinys savo lapo nuotrauką iškart siunčia tikram DI (2–3 žingsniai).
 check:
-  - question: DI rašo, kad sumokėti reikia iki sausio 25 d. Laiške – iki sausio 15 d. Kuria data vadovaujatės?
+  - question: DI rašo, kad sumokėti reikia iki sausio 25 dienos. Laiške – iki sausio 15 dienos. Kuria data vadovaujatės?
     answers:
       - text: DI. Jis skaito tiksliau.
         why: DI skaito greitai ir gali supainioti skaičių. Vadovaukitės laišku.
       - text: Vėlesne. Taip ramiau.
         why: Pavėlavę mokėsite delspinigius. Galioja laiško data.
-      - text: Laiško – sausio 15 d.
+      - text: Laiško – sausio 15 diena.
         right: true
         why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
   - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
@@ -25,7 +25,7 @@ check:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Tame pačiame pokalbyje paklausiu, ką jis reiškia.
+      - text: Tame pačiame pokalbyje klausiu, ką jis reiškia.
         right: true
         why: DI prisimena pokalbį ir jūsų lapą. Paaiškins paprastais žodžiais.
       - text: Pradedu naują pokalbį ir siunčiu nuotrauką iš naujo.

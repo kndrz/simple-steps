@@ -16,7 +16,7 @@ order: 602
 group: life
 reviewed: 2026-12-27
 title: Užsisakėte automobilį programėlėje? Pirma patikrinkite numerį
-summary: Prie stoties laukia keli automobiliai, o vienas vairuotojas siūlosi pats? Programėlė rodo, kuris jūsų – sėskite tik į tą.
+summary: Prie stoties laukia keli automobiliai, o vienas vairuotojas siūlosi pats? Programėlė rodo, kuris jūsų, – sėskite tik į tą.
 minutes: 2
 recipe: stay-safe
 level: everyday
@@ -31,12 +31,12 @@ short:
 steps:
   - title: Kuris automobilis jūsų?
     kind: read
-    text: 'Prie stoties laukia keli automobiliai, o vienas vairuotojas moja: „Taksi?“ Jūsų automobilis tas, kurį rodo programėlė.'
+    text: 'Prie stoties laukia keli automobiliai, o vienas vairuotojas moja ir klausia: „Taksi?“ Jūsų automobilis – tas, kurį rodo programėlė.'
     compare:
       - text: Važiuoti su vairuotoju, kuris pasisiūlė pats
         why: Tai ne jūsų užsakymas. Programėlė nematys nei kelionės, nei kainos.
         good: false
-      - text: Palyginti numerį su programėle
+      - text: Palyginti numerį su numeriu programėlėje
         why: Tinka. Sėdate būtent į tą automobilį, kurį užsakėte.
         good: true
   - title: Pažiūrėkite programėlėje

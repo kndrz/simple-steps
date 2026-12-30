@@ -42,13 +42,13 @@ steps:
   - title: Paleiskite patikrą
     kind: do
     open: {url: https://passwords.google.com/checkup/start, label: passwords.google.com, name: Google}
-    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei paprašys, prisijunkite prie „Google“ paskyros.
+    text: Atsidarys „Google“ slaptažodžių tvarkyklė. Jei reikės, prisijunkite prie „Google“ paskyros.
     there: Ten paspauskite **Tikrinti slaptažodžius** (1).
     image:
       src: media/shared/pwcheck/pw-open.svg
       alt: 'Puslapis passwords.google.com. Dešinėje padidinta: skydas su varnele, po juo apibrėžtas mėlynas mygtukas, 1.'
       marked: [Tikrinti slaptažodžius]
-    tip: 'Naršyklėje „Chrome“ patikrą rasite ir taip: „Daugiau“, „Slaptažodžiai ir automatinis pildymas“, tada „Google“ slaptažodžių tvarkyklė, kairėje – „Patikra“. „iPhone“ slaptažodžius, išsaugotus „Apple“ programėlėje „Slaptažodžiai“, tikrina pati ta programėlė.'
+    tip: 'Naršyklėje „Chrome“ patikrą rasite ir taip: paspauskite „Daugiau“, tada „Slaptažodžiai ir automatinis pildymas“. Atidarykite „Google“ slaptažodžių tvarkyklę ir kairėje paspauskite „Patikra“. „iPhone“ telefone slaptažodžius, išsaugotus „Apple“ programėlėje „Slaptažodžiai“, tikrina pati ta programėlė.'
   - title: Pažiūrėkite, kas rasta
     kind: do
     text: 'Patikra rodo tris grupes: pažeisti (1), naudojami keliose paskyrose (2) ir silpni (3). Pirmiausia paspauskite eilutę su raudonu trikampiu (1).'

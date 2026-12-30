@@ -1,13 +1,13 @@
 # „Pasitikrinkite“ 342 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Svečiai atvažiuos į jūsų sodybą miške, kur nėra adreso. Kaip jiems parodyti vietą?
+  - question: Svečiai atvažiuos į jūsų sodybą miške, kur nėra adreso. Kaip jiems parodote vietą?
     answers:
       - text: Palaikau pirštą ant žemėlapio ir nusiunčiu smeigtuką.
         right: true
         why: Smeigtukas parodo vietą ir be adreso.
       - text: Nusiunčiu artimiausio kaimo pavadinimą.
-        why: Kaime jie dar ieškos. Smeigtukas parodo tikslią vietą.
-      - text: Paaiškinu kelią telefonu, kai jie jau važiuos.
+        why: Kaime jiems dar teks ieškoti. Smeigtukas parodo tikslią vietą.
+      - text: Paaiškinu kelią telefonu, kai jie jau važiuoja.
         why: Vairuojant sunku klausytis. Smeigtukas – tikslesnis.
   - question: Draugas paspaudė jūsų atsiųstą nuorodą. Ką jis pamatys?
     answers:

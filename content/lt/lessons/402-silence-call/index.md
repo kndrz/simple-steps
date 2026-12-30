@@ -31,9 +31,9 @@ short:
   - Kai jums skambinama, paspauskite garsumo mygtuką telefono šone – skambėjimas nutils.
   - „iPhone“ telefone tinka ir šoninis mygtukas.
   - Skambutis nenutrūksta – dar galite atsiliepti.
-  - Neatsiliepus, skambutis bus rodomas tarp praleistų. Perskambinsite, kai galėsite.
+  - Jei neatsiliepsite, skambutis bus rodomas tarp praleistų. Perskambinsite, kai galėsite.
 steps:
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Susirinkime suskamba jūsų telefonas. Atsiliepti dabar negalite.
@@ -43,7 +43,7 @@ steps:
         why: Kol ieškote, telefonas skamba toliau.
       - text: Paspausti mygtuką telefono šone
         good: true
-        why: Tinka. Telefonas iškart nutyla, o skambutis lieka – galėsite atsiliepti ar perskambinti.
+        why: Tinka. Telefonas iškart nutyla, o skambutis nenutrūksta – galėsite atsiliepti ar perskambinti.
   - title: Nutildykite skambutį
     kind: do
     only: [android]
@@ -63,7 +63,7 @@ steps:
   - title: Perskambinkite, kai galėsite
     kind: do
     away: true
-    text: Skambinantysis girdi įprastą signalą ir nežino, kad nutildėte. Vėliau atidarykite programėlę „Telefonas“ ir skambučių sąrašą (1). Praleistas skambutis – raudonas (2). Paspauskite ragelį šalia jo (3).
+    text: Skambinantysis girdi įprastą signalą ir nežino, kad skambutį nutildėte. Vėliau atidarykite programėlę „Telefonas“ ir skambučių sąrašą (1). Praleistas skambutis – raudonas (2). Paspauskite ragelį šalia jo (3).
     image:
       src: media/shared/call/call-missed.svg
       alt: 'Telefonas su skambučių sąrašu. 1 – apačioje apibrėžta skiltis su skambučių sąrašu. 2 – apibrėžtas raudonas įrašas. 3 – šalia jo apibrėžtas mažas ragelis.'

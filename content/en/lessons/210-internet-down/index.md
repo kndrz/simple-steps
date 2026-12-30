@@ -40,7 +40,7 @@
 id: 210-internet-down
 status: published
 unverified: "nobody walked the steps on a real device; the ways come from Google, Samsung, Microsoft and Apple help pages. Not seen: exactly where the airplane and Wi-Fi buttons sit in the panel; every maker's router has its own lights and cables"
-translatedFrom: {lang: lt, source: "d66cc4a5b621", practice: "b2509c4bae32"}
+translatedFrom: {lang: lt, source: "ce3a0351ce01", practice: "ea7838a8f5f4"}
 order: 480
 group: device
 reviewed: 2026-12-26
@@ -64,7 +64,7 @@ steps:
     kind: do
     only: [android, iphone]
     away: true
-    text: Open another website (1). If it works, probably only the first one has trouble, so wait. If not, try another device on the same Wi-Fi (2). On a phone, turn off mobile data for this test, then on again.
+    text: First turn off mobile data on the phone. Open another website (1). If it works, probably only the first one has trouble, so wait. If not, try another device on the same Wi-Fi (2). Then turn mobile data on again.
     image:
       src: media/shared/internet/compare-phone.svg
       alt: 'A phone and a computer screen. 1: the address bar in the phone''s browser is ringed; under it a warning sign, the website didn''t open. 2: the computer screen is ringed; the website opened there.'

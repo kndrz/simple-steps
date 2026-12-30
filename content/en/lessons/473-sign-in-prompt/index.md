@@ -15,7 +15,7 @@
 id: 473-sign-in-prompt
 status: published
 unverified: "the prompt is drawn from Google's help, not from a screenshot"
-translatedFrom: {lang: lt, source: "3f43aeff0fd0", practice: "eed9e0cd6d76"}
+translatedFrom: {lang: lt, source: "0e6bc302b748", practice: "eed9e0cd6d76"}
 order: 742
 group: safe
 reviewed: 2026-12-28

@@ -9,7 +9,7 @@
 # Pictures: drawings without words, shared by every language (media/shared/card/card-*.svg).
 id: 148-lock-card
 status: published
-translatedFrom: {lang: lt, source: "d31161e2c1ea", practice: "810341857c73"}
+translatedFrom: {lang: lt, source: "bd504a01443b", practice: "b3ab4bc6fc40"}
 order: 388
 group: services
 reviewed: 2026-12-26

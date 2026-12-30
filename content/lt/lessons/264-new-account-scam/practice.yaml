@@ -1,18 +1,18 @@
 # „Pasitikrinkite“ 264 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: 'Nuomotojo laiškas: „Nuo šio mėnesio mokėkite į naują banko sąskaitą. Numeris – prisegtame faile.“ Ką darote?'
+  - question: 'Nuomotojas laiške rašo: „Nuo šio mėnesio mokėkite į naują banko sąskaitą. Numeris – prisegtame faile.“ Ką darote?'
     image:
       src: media/shared/newaccount/email.svg
       alt: 'Telefone atidarytas laiškas: siuntėjo vardas, kelios teksto eilutės ir prisegtas dokumentas su raudonu ženklu.'
     answers:
       - text: Paskambinu nuomotojui jo senu numeriu.
         right: true
-        why: Tik jis pats patvirtins, kad sąskaita tikrai pasikeitė.
+        why: Tik jis pats pasakys, ar sąskaita tikrai pasikeitė.
       - text: Moku į naują sąskaitą, kaip prašo.
         why: Jei laišką parašė sukčius, pinigai dings, o nuoma liks nesumokėta.
       - text: Atsakau į laišką ir klausiu, ar tai tiesa.
-        why: Atsakymas nueitų tam, kuris laišką parašė – galbūt sukčiui.
+        why: Atsakymas nueitų tam, kas laišką parašė – galbūt sukčiui.
   - question: Laiške – naujas meistro telefono numeris ir prašymas skambinti, jei kyla klausimų. Kuriuo numeriu skambinate?
     answers:
       - text: Tuo, kurį turėjau anksčiau.

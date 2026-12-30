@@ -59,12 +59,12 @@ steps:
   - title: Pasirinkite „Chrome“
     kind: do
     away: true
-    text: Paieškos laukelyje įrašykite „Chrome“ ir spustelėkite **Google Chrome** (1). Viršuje, šalia užrašo „Padaryti „Google Chrome“ numatytąja naršykle“, spustelėkite **Nustatyti numatytąją** (2).
+    text: Paieškos laukelyje įrašykite „Chrome“ ir spustelėkite **Google Chrome** (1). Viršuje, šalia pasiūlymo padaryti „Google Chrome“ numatytąja naršykle, spustelėkite **Nustatyti numatytąją** (2).
     image:
       src: media/shared/defaultbrowser/chrome.svg
       alt: 'Du langai. Kairėje paieškos laukelis su įrašytu žodžiu ir 1 – apibrėžta eilutė su apskrita piktograma. Dešinėje, viršuje, 2 – apibrėžtas mygtukas.'
       marked: [Google Chrome, Nustatyti numatytąją]
-    tip: Paieška nieko nerado? Slinkite programėlių sąrašą žemyn iki „Google Chrome“.
+    tip: Paieška nieko nerado? Slinkite programėlių sąrašą žemyn iki eilutės „Google Chrome“.
   - title: Patikrinkite
     kind: read
     text: |
@@ -72,4 +72,4 @@ steps:
 ---
 Failas atsidaro ne ta programa? Padės pamoka [„Failas atsidaro ne ta programa? Pasirinkite tinkamą“](lesson:321-open-with).
 
-Svarbias svetaines išsaugokite „Chrome“ žymėse – kaip, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).
+Svarbias svetaines išsaugokite „Chrome“ žymėse. Kaip tai padaryti, rodo pamoka [„Išsaugokite svetainę, kad greitai ją rastumėte“](lesson:96-bookmark).

@@ -13,7 +13,7 @@
 id: 439-battery-percent
 status: published
 unverified: "Samsung and other phones may name the lines differently; the screens are drawn from the help pages"
-translatedFrom: {lang: lt, source: "50b31dd12dd5", practice: "c3cd1ed6be04"}
+translatedFrom: {lang: lt, source: "2c116b8dc8b0", practice: "2fe6af44fd5d"}
 order: 708
 group: device
 reviewed: 2026-12-28

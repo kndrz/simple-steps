@@ -13,7 +13,7 @@ order: 622
 group: life
 reviewed: 2026-12-28
 title: Pasitinkate artimąjį oro uoste? Patikrinkite, ar lėktuvas nevėluoja
-summary: Lėktuvai vėluoja dažnai, o oro uoste laukti ilgai nemalonu. Oro uosto svetainėje per minutę pamatysite, kada skrydis tikrai atvyks.
+summary: Lėktuvai vėluoja dažnai, o oro uoste laukti ilgai nemalonu. Oro uosto svetainėje per minutę pamatysite, kada lėktuvas iš tikrųjų atskris.
 minutes: 3
 recipe: how-to
 level: everyday
@@ -21,7 +21,7 @@ teaches: [flight-status]
 skills: {flight-status: Patikrinti atvykstančio skrydžio laiką}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Paklauskite skrydžio numerio – jis yra bilieto patvirtinime, pavyzdžiui, AB 1234.
+  - Paklauskite skrydžio numerio, pavyzdžiui, AB 1234. Jis yra bilieto patvirtinime.
   - Paieškoje parašykite oro uosto pavadinimą ir atidarykite paties oro uosto svetainę.
   - Atvykstančių skrydžių sąraše raskite tą numerį – šalia matysite laiką ir ar lėktuvas vėluoja.
   - Prieš išvažiuodami patikrinkite dar kartą.

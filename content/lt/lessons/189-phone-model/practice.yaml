@@ -13,7 +13,7 @@ check:
         why: Taip būna retai. Dažniausiai dėklas tiesiog skirtas kitam modeliui.
       - text: Telefonas per senas šiam dėklui.
         why: Telefono amžius nesvarbus. Svarbu, kad dėklas būtų skirtas jūsų modeliui.
-  - question: „iPhone“ nustatymuose parašyta „iPhone 13 Pro“. Kokio dėklo prašote parduotuvėje?
+  - question: „iPhone“ telefono nustatymuose parašyta „iPhone 13 Pro“. Kokio dėklo prašote parduotuvėje?
     answers:
       - text: „iPhone 13“ dėklo – „Pro“ nesvarbu.
         why: Svarbu. „iPhone 13 Pro“ nugarėlėje yra trys kameros, o „iPhone 13“ – dvi, todėl angos skiriasi.

@@ -38,7 +38,7 @@ steps:
     image:
       src: media/shared/fakeprofile/request.svg
       alt: 'Du profiliai su ta pačia nuotrauka. Kairėje – senas, su daug nuotraukų ir draugų. Dešinėje – naujas, beveik tuščias, su kvietimo draugauti mygtuku.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: Gal Rūta tiesiog susikūrė naują paskyrą?
     compare:
@@ -59,7 +59,7 @@ steps:
   - title: Praneškite apie netikrą paskyrą
     kind: do
     away: true
-    text: Atidarykite netikrą profilį ir paspauskite tris taškus (1). Pasirinkite pranešti apie profilį ir nurodykite, kad jis apsimeta jūsų draugu (2).
+    text: Atidarykite netikrą profilį ir paspauskite tris taškus (1). Meniu pasirinkite eilutę, kuria pranešama apie profilį, ir nurodykite, kad jis apsimeta jūsų draugu (2).
     image:
       src: media/shared/fakeprofile/report.svg
       alt: 'Du telefonai. 1 – kairėje, profilyje, apibrėžtas mygtukas su trimis taškais. 2 – dešinėje, atsidariusiame sąraše, apibrėžta eilutė su vėliavėle.'
@@ -67,7 +67,7 @@ steps:
     tip: Pasakykite ir draugui – jis įspės kitus savo draugus.
   - title: Jau patvirtinote?
     kind: read
-    text: „Draugas“ prašo pinigų, kodo iš SMS ar paspausti nuorodą? Nieko nesiųskite ir nespauskite. Pašalinkite tą paskyrą iš draugų ir praneškite apie ją.
+    text: „Draugas“ prašo pinigų, kodo iš SMS ar ragina paspausti nuorodą? Nieko nesiųskite ir nespauskite. Pašalinkite tą paskyrą iš draugų ir praneškite apie ją.
     image:
       src: media/shared/fakeprofile/remove.svg
       alt: 'Pokalbis su netikra paskyra. Žinutės su monetomis ir kodo langeliais perbrauktos raudonu kryžiumi.'
@@ -75,4 +75,4 @@ steps:
 ---
 Netikrų paskyrų pasitaiko ir „Instagram“, „Messenger“ ar „Viber“ programėlėse. Taisyklė ta pati: pažįstamas žmogus rašo iš naujos paskyros – pirmiausia paklauskite jo paties.
 
-Kai pinigų prašoma telefonu, padės pamoka [„Skambina „artimasis“ ir prašo pinigų“](lesson:75-voice-clone-call). Kai jų prašo internete sutiktas žmogus – pamoka [„Draugas internete prašo pinigų? Sustokite“](lesson:196-romance-scam).
+Ką daryti, kai pinigų prašoma telefonu, rodo pamoka [Skambina „artimasis“ ir prašo pinigų](lesson:75-voice-clone-call). Jei jų prašo internete sutiktas žmogus, skaitykite pamoką [Draugas internete prašo pinigų? Sustokite](lesson:196-romance-scam).

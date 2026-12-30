@@ -43,7 +43,7 @@ steps:
     image:
       src: media/shared/usedphone/idea.svg
       alt: 'Telefonas su spynos ir žmogaus ženklu ekrane. Šalia – pinigai, perbraukti raudonu kryžiumi.'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: 'Pardavėjas sako: „Telefonas išvalytas. Slaptažodžio neprisimenu, bet jums jo ir nereikės.“'
     compare:
@@ -80,7 +80,7 @@ steps:
     image:
       src: media/shared/usedphone/lock-iphone.svg
       alt: '„iPhone“ su nustatymo ekranu. 1 – apibrėžti spynos ženklas ir slaptažodžio laukelis.'
-    tip: Telefoną nusipirkote internetu ir jis rodo tokį ekraną? Grąžinkite jį pardavėjui.
+    tip: Telefoną nusipirkote internetu, ir jis rodo tokį ekraną? Grąžinkite jį pardavėjui.
   - title: Išbandykite telefoną
     kind: do
     away: none
@@ -92,4 +92,4 @@ steps:
 ---
 Pardavėjas siūlo atsiųsti telefoną paštu, jei sumokėsite iš anksto? Geriau susitikite – telefoną patikrinsite vietoje.
 
-Parduodate savo seną telefoną? Pirma jį išvalykite – kaip, rodo pamoka [„Išvalykite telefoną prieš parduodami ar atiduodami“](lesson:200-erase-phone).
+Parduodate savo seną telefoną? Pirma jį išvalykite. Kaip tai padaryti, rodo pamoka [„Išvalykite telefoną prieš parduodami ar atiduodami“](lesson:200-erase-phone).

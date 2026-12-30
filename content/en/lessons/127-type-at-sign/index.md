@@ -4,7 +4,7 @@ status: published
 order: 367
 group: device
 reviewed: 2026-12-26
-translatedFrom: {lang: lt, source: "015f499f821e", practice: "d661d6659b53"}
+translatedFrom: {lang: lt, source: "a96c44268c3f", practice: "d661d6659b53"}
 countryChecked: [short 1, short 2, short 3, short 4, step 2 tip]
 unverified: "The Lithuanian layout is checked only in the Linux and Chromebook layout files; no one has seen a Windows or Mac keyboard on a real screen"
 title: Type @ on a computer

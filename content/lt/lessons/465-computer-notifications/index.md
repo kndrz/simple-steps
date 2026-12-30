@@ -27,8 +27,8 @@ skills: {computer-notifications: Išjungti vienos programos pranešimus kompiute
 platforms: [windows, mac]
 short:
   - Išjunkite tik įkyrios programos pranešimus, ne visus – kitaip praleisite ir svarbius priminimus.
-  - „Windows“ – „Parametrai“ › „Sistema“ › „Pranešimai“. Programų sąraše išjunkite tos programos jungiklį.
-  - „Mac“ – „System Settings“ › „Notifications“. Spustelėkite programą ir išjunkite „Allow notifications“.
+  - „Windows“ kompiuteryje atidarykite programą „Parametrai“, spustelėkite „Sistema“, tada „Pranešimai“. Programų sąraše išjunkite tos programos jungiklį.
+  - „Mac“ kompiuteryje atidarykite nustatymus („System Settings“) ir spustelėkite „Notifications“. Tada spustelėkite programą ir išjunkite jungiklį „Allow notifications“.
   - Persigalvojote? Tą patį jungiklį vėl įjunkite.
 steps:
   - title: Ką išjungti?

@@ -8,7 +8,7 @@ unverified: "The Android path and switch names come from Google's help, the iPho
 order: 551
 group: safe
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "77800c61e6be", practice: "478fbbcf1e97"}
+translatedFrom: {lang: lt, source: "db74a5250b01", practice: "478fbbcf1e97"}
 title: Turn on your phone's theft protection
 summary: A thief can snatch your phone or watch you type your code. Turn on the protection now, and the phone locks itself.
 minutes: 3
@@ -62,7 +62,7 @@ steps:
       alt: 'Two phones. 1: in the list of settings, the row with a green face sign, outlined. 2: on the second phone, near the bottom of the list, a row under a grey heading, outlined.'
       marked: [Face ID & Passcode, Stolen Device Protection]
       unmarked: {Settings: earlier}
-    tip: Phone with a Home button? Look for **Touch ID & Passcode**.
+    tip: Phone with a Home button? Look for **Touch ID & Passcode**. No “Stolen Device Protection” row? Set up Face ID or Touch ID first.
   - title: Turn on the protection
     kind: do
     only: [iphone]
@@ -72,7 +72,6 @@ steps:
     image:
       src: media/shared/theft/iphone-switch.svg
       alt: 'A phone with a shield sign at the top. 1: below it, a switch, still off, outlined. Further down, two rows of choices.'
-    tip: No such row? Set up Face ID or Touch ID first.
 ---
 The protection doesn't work without a screen lock. Don't have one yet? [Lock your phone with a PIN](lesson:49-screen-lock). An iPhone also needs your face or finger: see [“Unlock your phone with your finger or face”](lesson:87-finger-face).
 

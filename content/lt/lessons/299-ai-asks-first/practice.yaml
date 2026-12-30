@@ -15,7 +15,7 @@ check:
         why: Tada ir patarimas bus bet koks. Geriau pasakykite, kad nežinote.
   - question: Kada verta paprašyti, kad DI pirma paklaustų?
     answers:
-      - text: Kai patarimas priklauso nuo jūsų.
+      - text: Kai patarimas priklauso nuo to, ko jums reikia.
         right: true
         why: Pavyzdžiui, renkantis pirkinį ar kelionę – DI sužinos, ko jums reikia.
       - text: Kai klausiate, ką reiškia žodis.

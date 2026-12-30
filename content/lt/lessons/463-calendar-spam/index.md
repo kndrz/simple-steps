@@ -31,8 +31,8 @@ platforms: [android, iphone]
 short:
   - Kalendoriuje gąsdinantys įvykiai, kurių nekūrėte? Tai sukčių šlamštas. Nespauskite jų nuorodų.
   - Telefonas neužkrėstas. Dažniausiai kurioje nors svetainėje buvo paspausta „Leisti“ ar „Prenumeruoti“.
-  - „iPhone“ – „Kalendorius“ › **Kalendoriai** › informacijos mygtukas prie keisto kalendoriaus › **Atsisakyti prenumeratos**.
-  - „Android“ – „Google“ kalendoriaus meniu nuimkite varnelę nuo keisto kalendoriaus. Nustatymuose leiskite kvietimus tik iš žinomų siuntėjų.
+  - „iPhone“ telefone atidarykite programėlę „Kalendorius“, paspauskite **Kalendoriai**, tada informacijos mygtuką prie keisto kalendoriaus ir **Atsisakyti prenumeratos**.
+  - „Android“ telefone „Google“ kalendoriaus meniu nuimkite varnelę nuo keisto kalendoriaus. Nustatymuose leiskite kvietimus tik iš žinomų siuntėjų.
 steps:
   - title: Kaip tai atrodo
     kind: read
@@ -68,7 +68,7 @@ steps:
       src: media/shared/calspam/iphone-unsubscribe.svg
       alt: '„iPhone“ ekranas su kalendoriaus nustatymais. 1 – apačioje apibrėžtas raudonas užrašas.'
       marked: [Atsisakyti prenumeratos]
-    tip: Tokio užrašo nėra? Šlamštas atėjo kaip nepažįstamo žmogaus kvietimas. Paspauskite patį įvykį – apačioje bus mygtukas pranešti apie šlamštą.
+    tip: Tokio užrašo nėra? Šlamštas atėjo kaip nepažįstamo žmogaus kvietimas. Paspauskite patį įvykį – apačioje bus mygtukas, kuriuo pranešite apie šlamštą.
   - title: Paslėpkite keistą kalendorių
     kind: do
     away: true

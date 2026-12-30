@@ -54,7 +54,7 @@ steps:
       src: media/shared/chat/wadl-iphone-you.svg
       alt: 'Telefonas su pokalbių sąrašu. 1 – apatinėje juostoje dešinėje apibrėžta apvali nuotrauka su žmogaus ženklu.'
       marked: [Nustatymai]
-  - title: Raskite atsisiuntimą
+  - title: Raskite automatinį atsisiuntimą
     kind: do
     away: true
     only: [android]
@@ -63,7 +63,7 @@ steps:
       src: media/shared/chat/wadl-open.svg
       alt: 'Du telefonai. 1 – nustatymuose apibrėžta ketvirtoji eilutė. 2 – kitame ekrane apibrėžtos trys eilutės po žalia antrašte.'
       marked: [Saugykla ir duomenys]
-  - title: Raskite atsisiuntimą
+  - title: Raskite automatinį atsisiuntimą
     kind: do
     away: true
     only: [iphone]
@@ -76,7 +76,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Trečioje eilutėje nuimkite varnelę prie žodžių **Vaizdo įrašai** (2) ir paspauskite **Gerai** (3). Kitose eilutėse prie vaizdo įrašų irgi yra varnelė? Nuimkite ir ją.
+    text: Paspauskite antrą eilutę, su „Wi-Fi“ (1). Lange, trečioje eilutėje, nuimkite varnelę prie žodžių **Vaizdo įrašai** (2) ir paspauskite **Gerai** (3). Kitose eilutėse prie vaizdo įrašų irgi yra varnelė? Nuimkite ir ją.
     image:
       src: media/shared/chat/wadl-android.svg
       alt: 'Du telefonai. 1 – sąraše apibrėžta antroji iš trijų eilučių. 2 – lange iš keturių pažymėtų eilučių apibrėžta trečioji. 3 – apačioje apibrėžtas žalias žodis dešinėje.'

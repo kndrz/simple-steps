@@ -13,7 +13,7 @@
 # The call, the people and the amount are made up. Fake messages and calls "from the bank": lesson 4; AI videos in
 # ads: lesson 30.
 id: 75-voice-clone-call
-translatedFrom: {lang: lt, source: "6c1df27ffaa0", practice: "fd35dc5e172f"}
+translatedFrom: {lang: lt, source: "ce4b9e656002", practice: "fd35dc5e172f"}
 countryChecked: [step 1 warning, step 1 tip]
 status: published
 order: 35

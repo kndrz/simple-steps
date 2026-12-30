@@ -26,8 +26,8 @@ check:
     answers:
       - text: Nustatymuose pasirinkti „Naršymas trim mygtukais“.
         right: true
-        why: Lengviausia rasti per nustatymų paiešką – parašykite „Naršymo režimas“.
+        why: Šį pasirinkimą rasite per nustatymų paiešką – įrašykite „Naršymo režimas“.
       - text: Atkurti gamyklinius telefono nustatymus.
         why: Taip ištrintumėte viską telefone – užtenka vieno pasirinkimo.
-      - text: Įdiegti programą, kuri grąžina mygtukus.
+      - text: Įdiegti programėlę, kuri grąžina mygtukus.
         why: Nieko diegti nereikia – mygtukai grąžinami nustatymuose.

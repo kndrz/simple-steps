@@ -18,7 +18,7 @@
 id: 475-battery-percent-computer
 status: published
 unverified: "the Windows and Chromebook panels are drawn from memory, not from the help pages' pictures"
-translatedFrom: {lang: lt, source: "c8dea6fffa43", practice: "fe9913bf2b17"}
+translatedFrom: {lang: lt, source: "e8638b054d2d", practice: "fe9913bf2b17"}
 order: 744
 group: device
 reviewed: 2026-12-28

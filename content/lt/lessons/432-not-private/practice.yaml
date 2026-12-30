@@ -1,8 +1,8 @@
 # „Pasitikrinkite“ 432 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Norite pirkti internetinėje parduotuvėje, o naršyklė rašo „Jūsų ryšys nėra privatus“. Ką darote?
+  - question: Norite pirkti internetinėje parduotuvėje, o naršyklė rodo užrašą „Jūsų ryšys nėra privatus“. Ką darote?
     answers:
-      - text: Grįžtu ir kortelės duomenų neįrašau.
+      - text: Grįžtu ir kortelės duomenų nerašau.
         right: true
         why: Tokiame puslapyje kortelės duomenys nesaugūs.
       - text: Spaudžiu „Išplėstiniai“ ir perku.
@@ -17,7 +17,7 @@ check:
       - text: Sugedusios svetainės.
         why: Vargu. Dažniausiai kaltas įrenginio laikrodis.
       - text: Dingęs internetas.
-        why: Be interneto naršyklė rašytų, kad ryšio nėra.
+        why: Be interneto naršyklė praneštų, kad ryšio nėra.
   - question: Skambina „banko darbuotojas“ ir liepia nekreipti dėmesio į naršyklės įspėjimą ir prisijungti. Ką darote?
     answers:
       - text: Padedu ragelį.

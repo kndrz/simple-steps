@@ -28,13 +28,13 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - „Gmail“ dalį laiškų pats sudeda į skiltis „Reklamos“ ir „Socialiniai tinklai“.
   - Kompiuteryje šios skiltys – skirtukai virš laiškų sąrašo.
-  - Telefone paspauskite meniu viršuje kairėje, tada **Reklamos**.
+  - Telefone viršuje kairėje paspauskite meniu ženklą, tada **Reklamos**.
   - Radote svarbų laišką? Perkelkite jį į skiltį **Pagrindiniai**.
 steps:
   - title: Kur dingsta laiškai?
     kind: read
     text: |
-      Laiškus „Gmail“ rūšiuoja pats. Parduotuvių laiškai keliauja į skiltį „Reklamos“, socialinių tinklų – į skiltį „Socialiniai tinklai“. Atidarę paštą, matote tik „Pagrindinius“ (1).
+      Laiškus „Gmail“ rūšiuoja pats. Parduotuvių laiškai keliauja į skiltį „Reklamos“, socialinių tinklų – į skiltį „Socialiniai tinklai“. Atidarę paštą, matote tik skiltį „Pagrindiniai“ (1).
     image:
       src: media/shared/gmailtabs/tabs.svg
       alt: 'Pašto langas kompiuteryje. Virš laiškų sąrašo trys skirtukai. 1 – apibrėžtas pirmasis, pažymėtas skirtukas.'
@@ -49,17 +49,17 @@ steps:
       - text: Pažiūriu skiltyje „Reklamos“
         why: Tinka. Parduotuvių laiškai dažnai keliauja ten.
         good: true
-  - title: Atidarykite „Reklamas“
+  - title: Atidarykite skiltį „Reklamos“
     kind: do
     only: [android, iphone]
     away: true
-    text: Atidarykite programėlę „Gmail“. Viršuje kairėje paspauskite meniu (1), tada **Reklamos** (2).
+    text: Atidarykite programėlę „Gmail“. Viršuje kairėje paspauskite meniu ženklą – tris brūkšnius (1), tada **Reklamos** (2).
     image:
       src: media/shared/gmailtabs/menu-phone.svg
       alt: 'Du telefonai. 1 – viršuje kairėje apibrėžtas trijų brūkšnių ženklas. 2 – atsidariusiame sąraše apibrėžta eilutė su etiketės ženklu.'
       marked: [Reklamos]
     tip: Laiško nėra ir ten? Pažiūrėkite skiltyje **Socialiniai tinklai** ir aplanke **Šlamštas**.
-  - title: Atidarykite „Reklamas“
+  - title: Atidarykite skiltį „Reklamos“
     kind: do
     only: [windows, mac, chromebook]
     away: true
@@ -69,7 +69,7 @@ steps:
       alt: 'Pašto langas. 1 – virš laiškų sąrašo apibrėžtas skirtukas su etiketės ženklu.'
       marked: [Reklamos]
     tip: Laiško nėra ir ten? Pažiūrėkite skirtuke **Socialiniai tinklai** ir aplanke **Šlamštas**.
-  - title: Perkelkite laišką į „Pagrindinius“
+  - title: Perkelkite laišką į skiltį „Pagrindiniai“
     kind: do
     only: [android, iphone]
     away: true
@@ -79,7 +79,7 @@ steps:
       alt: 'Du telefonai su atidarytu laišku. 1 – viršuje dešinėje apibrėžti trys taškai. 2 – atsidariusiame meniu apibrėžta eilutė.'
       marked: [Daugiau, Perkelti į]
       unmarked: {Pagrindiniai: later}
-  - title: Perkelkite laišką į „Pagrindinius“
+  - title: Perkelkite laišką į skiltį „Pagrindiniai“
     kind: do
     only: [windows, mac, chromebook]
     away: true

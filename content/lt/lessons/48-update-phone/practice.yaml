@@ -6,7 +6,7 @@ check:
     answers:
       - text: Prijungiu kroviklį ir tada atnaujinu.
         right: true
-        why: Diegimas užtrunka. Su krovikliu telefonas neišsijungs pusiaukelėje.
+        why: Diegimas užtrunka. Prijungtas prie kroviklio, telefonas neišsijungs pusiaukelėje.
       - text: Atidedu visam laikui.
         why: Be naujinių telefone lieka spragos, pro kurias lenda sukčiai.
       - text: Atnaujinu iškart, kol dar veikia.
@@ -17,7 +17,7 @@ check:
       alt: 'Telefone – žinutė su geltonu įspėjimo trikampiu ir nuoroda apačioje.'
     answers:
       - text: Spaudžiu nuorodą, kad greičiau sutvarkyčiau.
-        why: Taip sukčiai įkiša kenkėjišką programą. Nuorodos nespauskite.
+        why: Taip sukčiai įbruka kenkėjišką programą. Nuorodos nespauskite.
       - text: Nuorodos nespaudžiu. Naujinio ieškau telefono nustatymuose.
         right: true
         why: Tikri naujiniai ateina per telefono nustatymus, ne per nuorodas žinutėse.

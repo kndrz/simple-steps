@@ -31,7 +31,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Rašydami įrašą, po savo vardu pamatysite mažą mygtuką. Jo ženklas rodo, kas įrašą matys.
   - Gaublys – visi, net ir nepažįstami. Du žmonės – tik draugai. Spyna – tik jūs.
-  - Paspauskite tą mygtuką ir pasirinkite **Draugai**. Kitą kartą „Facebook“ tai prisimins.
+  - Paspauskite tą mygtuką ir pasirinkite **Draugai**. „Facebook“ šį pasirinkimą įsimins ir kitam kartui.
   - Kas mato jau paskelbtą įrašą, pakeisite paspaudę tris taškus jo viršuje – ten bus tie patys ženklai.
 steps:
   - title: Ką reiškia ženklas po vardu

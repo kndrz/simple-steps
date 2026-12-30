@@ -26,7 +26,7 @@ skills: {open-zip: Išskleisti ZIP failą}
 platforms: [windows, mac, chromebook]
 short:
   - ZIP – keli failai, supakuoti į vieną.
-  - „Windows“ ir „Chromebook“ kompiuteryje dešiniuoju pelės mygtuku spustelėkite ZIP, tada pasirinkite **Išskleisti viską**.
+  - „Windows“ ir „Chromebook“ kompiuteriuose dešiniuoju pelės mygtuku spustelėkite ZIP, tada pasirinkite **Išskleisti viską**.
   - „Mac“ kompiuteryje dukart spustelėkite ZIP. Šalia atsiras aplankas.
   - Failus atidarykite iš to naujo aplanko.
 steps:

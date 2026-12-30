@@ -35,7 +35,7 @@ steps:
     kind: do
     open: https://docs.new
     text: Paspauskite **Atidaryti docs.new** – naujame skirtuke atsidarys tuščias lapas (1).
-    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir „Gmail“.
+    there: Prašoma prisijungti? Prisijunkite prie „Google“ paskyros, kaip ir prie „Gmail“.
     image:
       src: media/shared/docs/docs-open.svg
       alt: 'Naršyklė. 1 – apibrėžtas tuščias lapas su mirksinčiu brūkšneliu.'
@@ -43,7 +43,7 @@ steps:
   - title: Įjunkite rašymą balsu
     kind: do
     away: true
-    text: Viršuje spustelėkite **Įrankiai** (1), tada **Rašymas balsu** (2). Kairėje atsiras langelis su mikrofonu.
+    text: Viršuje spustelėkite **Įrankiai** (1), tada **Rašymas balsu** (2). Kairėje atsiras nedidelis langas su mikrofonu.
     image:
       src: media/shared/docs/voice-menu.svg
       alt: 'Dokumentas su atidarytu meniu. 1 – viršuje apibrėžtas šeštasis meniu žodis. 2 – sąraše apibrėžta eilutė su mikrofono ženklu.'
@@ -54,7 +54,7 @@ steps:
     text: Spustelėkite mikrofoną (1) – jis taps raudonas. Kalbėkite ramiai, sakiniais, ir tekstas atsiras lape. Baigę spustelėkite mikrofoną dar kartą.
     image:
       src: media/shared/docs/voice-mic.svg
-      alt: 'Dokumentas, lape – kelios teksto eilutės. Kairėje – langelis, jame 1 – apibrėžtas raudonas mikrofonas.'
+      alt: 'Dokumentas, lape – kelios teksto eilutės. Kairėje – nedidelis langas, jame 1 – apibrėžtas raudonas mikrofonas.'
     tip: Naršyklė klausia, ar leisti naudoti mikrofoną? Leiskite. Tekstas rašomas ne ta kalba? Virš mikrofono pasirinkite lietuvių kalbą.
 ---
 Skyrybos ženklų lietuviškai balsu neužrašysite – taškus ir kablelius sudėkite patys, kai tekstas jau parašytas. Dokumentas išsisaugo savaime.

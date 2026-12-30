@@ -4,7 +4,7 @@ check:
     answers:
       - text: Įrašau vaistus į sąrašą.
         right: true
-        why: DI nežino, ką vartojate, todėl tai pridedate patys.
+        why: DI nežino, ką vartojate, todėl vaistus pridėkite patys.
       - text: Važiuoju be jų – nusipirksiu vietoje.
         why: Ten savo vaistų galite negauti. Įrašykite juos į sąrašą.
       - text: Prašau DI atspėti, kokius vaistus vartoju.
@@ -20,10 +20,10 @@ check:
         why: Nuo to priklauso drabužiai ir daiktai.
   - question: Skrendate tik su rankiniu bagažu. Kur patikrinsite, kokio dydžio krepšys tinka?
     answers:
-      - text: Paklausiu DI ir tikiu atsakymu.
+      - text: Paklausiu DI ir patikėsiu atsakymu.
         why: DI gali žinoti pasenusias taisykles.
-      - text: Oro linijų svetainėje.
+      - text: Oro bendrovės svetainėje.
         right: true
-        why: Taisykles nustato oro linijos, o DI gali suklysti.
+        why: Taisykles nustato oro bendrovė, o DI gali suklysti.
       - text: Paklausiu kaimyno, kuris neseniai skrido.
         why: Kiekviena bendrovė turi savo taisykles.

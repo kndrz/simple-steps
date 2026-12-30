@@ -20,7 +20,7 @@ status: published
 order: 563
 group: life
 reviewed: 2026-12-27
-translatedFrom: {lang: lt, source: "d2aa123867d3", practice: "fda246dd9875"}
+translatedFrom: {lang: lt, source: "9eaa17c672ec", practice: "5342ca260f3d"}
 unverified: "The steps come from Google Maps' help page; nobody has seen the row with a plus or the two short lines on a real screen"
 title: Several places in one trip? Put them in one route
 summary: Three clients in a morning, or the pharmacy, the shop and your mum on the way home? The map takes you through every place in turn.

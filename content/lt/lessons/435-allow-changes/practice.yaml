@@ -1,6 +1,6 @@
 # „Pasitikrinkite“ 435 pamokai (docs/LESSONS.md): kiekvienas klausimas – naujas pavyzdys.
 check:
-  - question: Įdiegiate spausdintuvo programą, atsisiųstą iš gamintojo svetainės. Ekranas patamsėja, lange – tos programos pavadinimas. Ką darote?
+  - question: Diegiate spausdintuvo programą, atsisiųstą iš gamintojo svetainės. Ekranas patamsėja, lange – tos programos pavadinimas. Ką darote?
     answers:
       - text: Spusteliu „Taip“.
         right: true

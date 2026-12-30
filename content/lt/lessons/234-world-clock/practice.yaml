@@ -13,7 +13,7 @@ check:
       - text: Parašau žinutę, o paskambinu vakare.
         right: true
         why: Pas kolegą naktis. Žinutę jis perskaitys atsikėlęs, o kai pas jus bus vakaras, ten jau bus diena.
-      - text: Laikrodis klysta – juk dabar rytas.
+      - text: Netikiu laikrodžiu – juk dabar rytas.
         why: Laikrodis neklysta. Kitoje pasaulio pusėje dabar naktis.
   - question: 'Draugė iš užsienio rašo: „Paskambink 19 valandą mano laiku.“ Pas jus dabar 18:00, o prie jos miesto laikrodis rodo 17:00. Kada skambinsite?'
     answers:

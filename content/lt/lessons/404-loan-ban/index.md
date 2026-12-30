@@ -34,7 +34,7 @@ skills: {loan-ban: Uždrausti paskolas savo vardu}
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Įsirašę į specialų sąrašą, apsisaugosite nuo paskolų, kurias sukčiai bandytų paimti jūsų vardu.
-  - Lietuvoje toks sąrašas vadinamas „STOP vartojimo kreditams“, įsirašyti nemokama.
+  - Lietuvoje toks sąrašas vadinamas „STOP vartojimo kreditams“, įsirašyti į jį galima nemokamai.
   - Įsirašykite internetu – prisijunkite taip, kaip prie banko.
   - Prireikus paskolos, išsibraukite tuo pačiu būdu.
 country:
@@ -50,9 +50,9 @@ steps:
     text: Turėdami jūsų asmens duomenis, sukčiai gali bandyti paimti paskolą jūsų vardu. Įsirašę į specialų sąrašą (1), užkirsite tam kelią – kreditorius, patikrinęs sąrašą, paskolos neduos (2).
     image:
       src: media/shared/creditstop/what.svg
-      alt: 'Kairėje – žmonių sąrašas. 1 – apibrėžta eilutė su nuotrauka ir spyna. Rodyklė į dešinę. Dešinėje – telefonas su suma 1000. 2 – apibrėžtas rausvas pranešimas su raudonu kryžiuku.'
+      alt: 'Kairėje – žmonių sąrašas. 1 – apibrėžta eilutė su nuotrauka ir spyna. Rodyklė į dešinę. Dešinėje – telefonas su suma 1000. 2 – apibrėžtas rausvas pranešimas su raudonu kryželiu.'
     tip: Lietuvoje sąrašą tvarko Lietuvos bankas. Sąrašas galioja vartojimo kreditams, lizingui ir kredito kortelėms, bet ne būsto paskoloms.
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Pametėte piniginę su asmens dokumentu. Paskolų imti neketinate.
@@ -90,4 +90,4 @@ steps:
 ---
 Įtariate, kad paskola jūsų vardu jau paimta? Nedelsdami praneškite kreditoriui ir policijai.
 
-Kaip prisijungti telefonu su „Smart-ID“, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).
+Kaip prisijungti naudojant „Smart-ID“, rodo [prisijungimo prie banko pamoka](lesson:29-confirm-on-phone).

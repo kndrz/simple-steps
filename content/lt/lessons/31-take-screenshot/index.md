@@ -70,7 +70,7 @@ steps:
       Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
     image:
       src: media/shared/basics/screenshot-iphone.svg
-      alt: „iPhone“ viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
+      alt: „iPhone“ telefono viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
     tip: Maža kopija ekrano kampe išsisaugo pati. Jūsų „iPhone“ turi apvalų pradžios mygtuką? Vienu metu paspauskite pradžios ir šoninį mygtukus. „iPad“ planšetėje vienu metu paspauskite viršutinį ir bet kurį garsumo mygtuką, o jei ji turi pradžios mygtuką – viršutinį ir pradžios.

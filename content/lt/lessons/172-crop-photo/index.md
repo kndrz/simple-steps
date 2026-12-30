@@ -27,18 +27,18 @@ short:
   - Atidarykite nuotrauką ir paspauskite redagavimo ženklą – slankiklius.
   - Paspauskite apkirpimo ženklą ir tempkite kampus.
   - Dokumentas guli šonu? Paspauskite pasukimo rodyklę.
-  - 'Išsaugokite: „Android“ telefone – varnele ir mygtuku, „iPhone“ – varnele ar „Atlikta“.'
+  - '„Android“ telefone paspauskite varnelę, tada „Išsaugoti“. „iPhone“ telefone paspauskite varnelę arba „Atlikta“.'
 steps:
   - title: Atidarykite redagavimą
     kind: do
     away: true
     only: [android]
-    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung Galerijoje“ paspauskite pieštuką – apkirpimo rėmelis atsiras iš karto.
+    text: „Google“ nuotraukose atidarykite nuotrauką. Apačioje paspauskite slankiklių ženklą – **Redaguoti** (1), tada **Apkirpti** (2). „Samsung“ programėlėje „Galerija“ paspauskite pieštuką – apkirpimo rėmelis atsiras iš karto.
     image:
       src: media/shared/crop/crop-android-edit.svg
       alt: 'Du telefonai. 1 – po nuotrauka apibrėžtas slankiklių ženklas. 2 – redagavimo juostoje apibrėžtas apkirpimo ženklas.'
       marked: [Redaguoti, Apkirpti]
-    tip: Kita nuotraukų programėlė? Ieškokite slankiklių ar pieštuko.
+    tip: Turite kitą nuotraukų programėlę? Ieškokite slankiklių ar pieštuko.
   - title: Atidarykite redagavimą
     kind: do
     away: true
@@ -51,7 +51,7 @@ steps:
     kind: do
     away: true
     only: [android]
-    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas guli šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). „Galerijoje“ varnelės nėra – iš karto spauskite **Išsaugoti**.
+    text: Tempkite kampą (1) į vidų, kol liks tik dokumentas. Dokumentas guli šonu? Paspauskite pasukimo rodyklę. Baigę paspauskite varnelę (2), tada **Išsaugoti** (3). Programėlėje „Galerija“ varnelės nėra – iš karto spauskite **Išsaugoti**.
     image:
       src: media/shared/crop/crop-android-crop.svg
       alt: 'Telefonas su nuotrauka rėmelyje. 1 – apibrėžtas viršutinis kairysis rėmelio kampas. 2 – po rėmeliu dešinėje apibrėžta mėlyna varnelė. 3 – apačioje dešinėje apibrėžtas mėlynas mygtukas.'

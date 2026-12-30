@@ -19,7 +19,7 @@ group: device
 reviewed: 2026-12-25
 unverified: "Žodžiai paimti iš lietuviškų Google ir Apple pagalbos puslapių; mygtukų vietos tikrame telefone niekas nematė"
 title: Parodykite artimajam, kur esate
-summary: Einate pasivaikščioti ar į ligoninę? Telefonas parodys artimam žmogui jūsų vietą žemėlapyje tiek laiko, kiek pasirinksite.
+summary: Einate pasivaikščioti ar į ligoninę? Telefonas rodys artimam žmogui jūsų vietą žemėlapyje tiek laiko, kiek pasirinksite.
 minutes: 4
 recipe: how-to
 level: everyday
@@ -29,7 +29,7 @@ uses: [find-way]
 platforms: [android, iphone]
 sensitive: true
 short:
-  - „Android“ telefone atidarykite programėlę „Google Žemėlapiai“, „iPhone“ – „Lokatorius“.
+  - „Android“ telefone atidarykite programėlę „Google Žemėlapiai“, „iPhone“ telefone – „Lokatorius“.
   - Pradėkite vietos bendrinimą ir pasirinkite artimą žmogų.
   - Pasirinkite, kiek laiko rodyti, pavyzdžiui, valandą.
   - Vietą rodykite tik tiems, kuriais pasitikite. Nebereikia? Sustabdykite.
@@ -66,6 +66,7 @@ steps:
       alt: 'Telefonas su pasirinkimais. 1 – apibrėžtas pirmasis pasirinkimas su laikrodžiu. 2 – apačioje apibrėžtas mėlynas mygtukas.'
       marked: [Bendrinti]
     tip: Rinkitės trumpiausią laiką, kurio užtenka. Žmogaus sąraše nėra? Paspauskite paieškos laukelį ir įrašykite jo vardą.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
   - title: Pasirinkite, kiek laiko
     kind: do
     only: [iphone]
@@ -75,6 +76,7 @@ steps:
       src: media/shared/basics/loc-time.svg
       alt: 'Telefonas su pasirinkimais. 1 – apibrėžtas pirmasis pasirinkimas su laikrodžiu. 2 – apačioje apibrėžtas mėlynas mygtukas.'
     tip: Rinkitės trumpiausią laiką, kurio užtenka.
+    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
   - title: Sustabdykite, kai nebereikia
     kind: do
     only: [android]
@@ -85,7 +87,6 @@ steps:
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
       marked: [Sustabdyti]
     tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jo vardą ir lygiai taip sustabdykite.
-    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
   - title: Sustabdykite, kai nebereikia
     kind: do
     only: [iphone]
@@ -96,6 +97,5 @@ steps:
       alt: Žmogaus puslapis telefone. 1 – apačioje apibrėžtas sustabdymo mygtukas.
       marked: [Stabdyti mano vietos bendrinimą]
     tip: Sąraše yra žmogus, kurio nesitikėjote? Paspauskite jo vardą ir lygiai taip sustabdykite.
-    warning: Vietą rodykite tik žmonėms, kuriais pasitikite. Nepažįstamasis prašo parodyti, kur esate? Nerodykite.
 ---
 Žmogus mato jūsų vietą tik tol, kol jūs leidžiate.

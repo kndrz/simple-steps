@@ -1,16 +1,16 @@
 # „Pasitikrinkite“ 263 pamokai (docs/LESSONS.md): kiekvienas klausimas duoda naują pavyzdį.
 # Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 check:
-  - question: Sesė šeimos grupėje atsiuntė nuotrauką iš vestuvių. Norite ją nusiųsti draugei. Kaip greičiausia?
+  - question: Sesė šeimos grupėje atsiuntė nuotrauką iš vestuvių. Norite ją kuo greičiau nusiųsti draugei. Ką darote?
     answers:
       - text: Palaikau pirštą ant nuotraukos ir ją persiunčiu.
         right: true
-        why: Keli palietimai, ir draugė gaus tą pačią nuotrauką.
-      - text: Nufotografuoju ekraną ir siunčiu tą nuotrauką.
-        why: Ekrano nuotraukoje matyti ir pokalbis, o pati nuotrauka prastesnė. Persiųsti greičiau.
+        why: Keli paspaudimai, ir draugė gaus tą pačią nuotrauką.
+      - text: Padarau ekrano kopiją ir siunčiu ją.
+        why: Ekrano kopijoje matyti ir pokalbis, o pati nuotrauka prastesnė. Persiųsti greičiau.
       - text: Išsaugau nuotrauką ir siunčiu ją iš galerijos.
-        why: Taip irgi veiks, bet ilgiau. Persiųsti galima iš karto.
-  - question: 'Šeimos grupėje – žinutė su dviem rodyklėmis: „Mieste užnuodytas vanduo, perduokite visiems!“ Ką darote?'
+        why: Taip irgi pavyks, bet užtruksite ilgiau. Persiųsti galima iš karto.
+  - question: 'Šeimos grupėje gavote žinutę su dviem rodyklėmis: „Mieste užnuodytas vanduo, perduokite visiems!“ Ką darote?'
     image:
       src: media/shared/forward/rumor.svg
       alt: 'Telefone – grupės pokalbis. Virš ilgos žinutės – dvi rodyklės, žinutės pradžioje – raudonas įspėjimo trikampis ir raudonos eilutės.'
@@ -27,7 +27,7 @@ check:
       - text: Ne, pirma jos paklausiu.
         right: true
         why: Ji rašė jums. Ar pasakoti kitiems, spręs ji pati.
-      - text: Taip, juk jie irgi rūpinasi.
+      - text: Taip, juk jiems ji irgi rūpi.
         why: Gal draugė nenori, kad kiti žinotų. Pirma paklauskite.
       - text: Taip, jei ištrinsiu jos vardą.
         why: Pažįstami vis tiek supras, apie ką kalbama. Pirma paklauskite.

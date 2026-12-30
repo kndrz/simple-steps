@@ -27,13 +27,13 @@ skills: {play-protect: Patikrinti „Play Protect“ apsaugą}
 platforms: [android]
 short:
   - Atidarykite „Google Play“ ir viršuje dešinėje paspauskite savo profilio piktogramą.
-  - Paspauskite „Play Protect“, tada krumpliaratį viršuje dešinėje.
+  - Paspauskite **Play Protect**, tada krumpliaratį viršuje dešinėje.
   - Jungiklis **Nuskaityti programas naudojant „Play Protect“** turi būti įjungtas.
   - „Valymo“ ar „antivirusinių“ programėlių iš reklamų nediekite – apsauga jau yra.
 steps:
   - title: Apsauga jau telefone
     kind: read
-    text: „Android“ telefone jau yra „Google Play Protect“. Ji tikrina programėles ir įspėja, radusi pavojingą. Reklama siūlo „išvalyti virusus“? Dažniausiai tai apgaulė.
+    text: „Android“ telefone jau yra apsauga „Google Play Protect“. Ji tikrina programėles ir įspėja, radusi pavojingą. Reklama siūlo „išvalyti virusus“? Dažniausiai tai apgaulė.
     compare:
       - text: Įdiegti „valymo“ programėlę iš reklamos
         why: Dažnai pati tokia programėlė rodo reklamas ar renka duomenis.

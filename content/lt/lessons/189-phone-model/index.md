@@ -110,7 +110,7 @@ steps:
       marked: [šoninį, garsumo didinimo]
       unmarked: {Išsaugoti programoje „Nuotraukos“: later}
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-    tip: „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
+    tip: „iPhone“ turi apvalų pradžios mygtuką? Vienu metu paspauskite pradžios ir šoninį mygtukus.
   - title: Ieškokite pagal modelį
     kind: do
     open: {url: https://www.google.com, name: Google}

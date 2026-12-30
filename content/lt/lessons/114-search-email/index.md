@@ -48,7 +48,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Atidarykite programėlę „Gmail“ ir viršuje paspauskite **Ieškoti pašte** (1). Įrašykite „Google“ – tokių laiškų turi beveik kiekvienas. Tada paspauskite klaviatūros paieškos mygtuką (2).
+      Atidarykite programėlę „Gmail“ ir viršuje paspauskite **Ieškoti pašte** (1). Įrašykite „Google“ – laiškų su šiuo žodžiu turi beveik kiekvienas. Tada paspauskite klaviatūros paieškos mygtuką (2).
 
       Sąraše liko tik laiškai su žodžiu „Google“? Pavyko.
     image:
@@ -60,8 +60,8 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://mail.google.com, name: Gmail}
-    text: Išbandysite „Gmail“ paiešką – ieškosite žodžio „Google“. Tokių laiškų turi beveik kiekvienas.
-    there: Ten spustelėkite paieškos laukelį (1) po adreso eilute. Įrašykite „Google“ ir paspauskite Enter. Liko tik laiškai su „Google“? Pavyko.
+    text: Išbandysite „Gmail“ paiešką – ieškosite laiškų su žodžiu „Google“. Tokių turi beveik kiekvienas.
+    there: Paieškos laukelyje (1) įrašykite „Google“ ir paspauskite Enter. Liks tik tokie laiškai.
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'
@@ -71,7 +71,7 @@ steps:
     only: [android, iphone]
     away: true
     sensitive: true
-    text: 'Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės ar įstaigos pavadinimą arba žmogaus vardą. Tada paspauskite paieškos mygtuką (2).'
+    text: 'Kokio laiško ieškote? Paieškos laukelyje (1) vietoj žodžio „Google“ įrašykite, kas jį atsiuntė: įmonės ar įstaigos pavadinimą arba žmogaus vardą. Tada paspauskite paieškos mygtuką (2).'
     image:
       src: media/shared/email/email-search-phone.svg
       alt: 'Du telefonai. Kairėje el. laiškų sąrašas, 1 – viršuje apibrėžtas paieškos laukelis. Dešinėje atsidariusi klaviatūra, 2 – apačioje dešinėje apibrėžtas mėlynas mygtukas su didinamuoju stiklu.'
@@ -80,7 +80,7 @@ steps:
     kind: do
     only: [windows, mac, chromebook]
     sensitive: true
-    text: 'Grįžkite į „Gmail“ skirtuką lango viršuje. Kokio laiško ieškote? Paieškos laukelyje (1) vietoj „Google“ įrašykite, kas jį atsiuntė: įmonės ar įstaigos pavadinimą arba žmogaus vardą. Paspauskite Enter.'
+    text: 'Grįžkite į „Gmail“ skirtuką lango viršuje. Kokio laiško ieškote? Paieškos laukelyje (1) vietoj žodžio „Google“ įrašykite, kas jį atsiuntė: įmonės ar įstaigos pavadinimą arba žmogaus vardą. Paspauskite Enter.'
     image:
       src: media/shared/email/email-search-computer.svg
       alt: 'El. paštas kompiuterio naršyklėje. 1 – po adreso eilute apibrėžtas ilgas paieškos laukelis su didinamuoju stiklu.'

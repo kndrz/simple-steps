@@ -15,7 +15,7 @@ order: 591
 group: safe
 reviewed: 2026-12-27
 title: Viešbutis žinute prašo kortelės duomenų? Pirma patikrinkite užsakymą
-summary: Viešbutis užsakymų programėlėje rašo, kad kortelė nepatvirtinta, ir duoda nuorodą? Taip rašo sukčiai. Atidarykite užsakymą patys.
+summary: Viešbutis užsakymų programėlėje rašo, kad kortelė nepatvirtinta, ir atsiunčia nuorodą? Taip rašo sukčiai. Atidarykite užsakymą patys.
 minutes: 3
 recipe: stay-safe
 level: everyday
@@ -37,7 +37,7 @@ steps:
       got:
         from: Viešbutis „Pajūris“
         text: 'Laba diena! **Nepavyko patvirtinti jūsų kortelės.** Patvirtinkite ją **per 12 valandų**, kitaip užsakymas bus atšauktas: **patvirtinti-uzsakyma.example**'
-  - title: Ką darote?
+  - title: Ką daryti?
     kind: read
     text: |
       Nuoroda atidaro puslapį, kuris atrodo kaip užsakymų svetainė. Jame prašoma kortelės duomenų.
