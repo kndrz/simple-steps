@@ -233,18 +233,15 @@ test("not found: besides home, the lessons' list one press away", async ({ page 
   await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
 });
 
-/** Every built step of every lesson (found in dist/, so a fork's lessons count), with its page. */
+/** Every built step of every lesson, per device too (found in dist/, so a fork's lessons count), with its page. */
+let stepsCache: { path: string; page: string }[] | undefined;
 function builtSteps(): { path: string; page: string }[] {
-  const lessons = existsSync('dist/lessons')
-    ? readdirSync('dist/lessons', { withFileTypes: true })
-        .filter((d) => d.isDirectory())
-        .map((d) => d.name)
+  stepsCache ??= existsSync('dist/lessons')
+    ? builtPages()
+        .filter((p) => /^lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p))
+        .map((path) => ({ path, page: readFileSync(`dist/${path}index.html`, 'utf8') }))
     : [];
-  return lessons.flatMap((id) =>
-    readdirSync(`dist/lessons/${id}`)
-      .filter((n) => /^\d+$/.test(n))
-      .map((n) => ({ path: `lessons/${id}/${n}/`, page: readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8') })),
-  );
+  return stepsCache;
 }
 
 /** The first built step whose player has just these classes (`has-media has-try`; `` for none), or undefined. */
@@ -363,6 +360,67 @@ test('one amber key per page: the one thing to press next', async ({ page }, inf
   expect(counts).toEqual([]);
 });
 
+/**
+ * Amber is safe only by habit (`.button` is amber unless told otherwise, and two amber keys have
+ * shipped before): on every kind of page, phone and laptop, light and dark, at most one pressable
+ * thing in view is painted the marker's colour, whatever its class (design council 2026-12-30,
+ * visual 10). "You are here" (the current stone, aria-current) is the marker's other job, not a key.
+ */
+test('at most one amber key in view on every kind of page, phone and laptop, light and dark', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  test.setTimeout(240_000);
+  const steps = builtSteps();
+  const stepWith = (mark: string) => steps.find((s) => s.page.includes(mark))?.path;
+  const kinds: Record<string, string | undefined> = {
+    home: '',
+    lessons: 'lessons/',
+    topics: existsSync('dist/lessons/topics/index.html') ? 'lessons/topics/' : undefined,
+    levels: 'levels/',
+    start: existsSync('dist/start/index.html') ? 'start/' : undefined,
+    practice: existsSync('dist/practice/index.html') ? 'practice/' : undefined,
+    progress: 'progress/',
+    cover: guideCover(),
+    step: `${guideUrl}2/`,
+    'step with Open': stepWith('data-open-site'),
+    'step with Copy': stepWith('data-prompt-copy'),
+    'step with a box': stepWith('class="practice-field'),
+    'step with Try it': tryItStep(),
+    'device question': steps.find((s) => s.page.includes('data-device-choices') && s.page.includes('player-nav'))?.path,
+    check: existsSync(`dist/${guideUrl}check/index.html`) ? `${guideUrl}check/` : undefined,
+    done: `${guideUrl}done/`,
+    card: 'card/',
+    'not found': 'no-such-page/',
+  };
+  const misses: string[] = [];
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme });
+    for (const size of [PHONE, LAPTOP]) {
+      await page.setViewportSize(size);
+      for (const [kind, path] of Object.entries(kinds)) {
+        if (path === undefined) continue;
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        const keys = await page.evaluate(() => {
+          const probe = document.createElement('i');
+          probe.style.color = 'var(--marker)';
+          document.body.append(probe);
+          const marker = getComputedStyle(probe).color;
+          probe.remove();
+          return [...document.querySelectorAll<HTMLElement>('a, button, label, summary, [role="button"]')]
+            .filter((el) => {
+              if (el.closest('[aria-current]') || el.checkVisibility?.() === false) return false;
+              const r = el.getBoundingClientRect();
+              const inView = r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+              return inView && getComputedStyle(el).backgroundColor === marker;
+            })
+            .map((el) => (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40));
+        });
+        if (keys.length > 1) misses.push(`${kind} (${path || 'home'}), ${size.width}px, ${colorScheme}: ${keys.join(' | ')}`);
+      }
+    }
+  }
+  expect(misses).toEqual([]);
+});
 test('phone: the skip key under "Where do I start?" reads from the left, its arrow at the end', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   test.skip(!existsSync('dist/where/index.html'), 'no "Where do I start?"');
