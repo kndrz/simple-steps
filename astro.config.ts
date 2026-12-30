@@ -126,7 +126,10 @@ export default defineConfig({
   build: { format: 'directory' },
   // Lessons have no code blocks; Shiki's inline styles would also clash with the CSP.
   markdown: { syntaxHighlight: false },
-  vite: { plugins: [fontInTime] },
+  // CSS for the oldest browsers we support (docs/DESIGN.md): left to its default, the build rewrites
+  // every `@media (max-width: …)` into range syntax `(width<=…)`, which Safari and iOS before 16.4
+  // and Chrome before 104 drop, so an old iPhone got no phone layout. check-dist fails on it.
+  vite: { plugins: [fontInTime], build: { cssTarget: ['safari15.4', 'ios15.4', 'chrome98', 'edge98', 'firefox94'] } },
   security: {
     // Privacy by design: the browser may only talk to this site (plus the sync backend, if on).
     // Astro puts this in a <meta> tag on every page and adds hashes for its own scripts; there is

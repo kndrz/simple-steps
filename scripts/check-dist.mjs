@@ -9,6 +9,7 @@
  *    never leaves the lesson's own tab
  *  - every email address comes with its "Copy" key (no bare mailto: link, no address as plain text)
  *  - no lookbehind in a script the browser gets (Safari and iOS before 16.4 drop the whole file)
+ *  - no media query in range syntax (`@media (width<=…)`: the same browsers drop the block)
  *  - every icon drawn from the page's sprite (<use href="#…">) has its <symbol> there, once
  *  - drawings (.svg) with shapes, words and colours only: opened by its own address, one is a document
  *    without the pages' policy; and no file of a kind that could be one too
@@ -26,6 +27,7 @@ import {
   lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
+  rangeMediaQueries,
   scanDist,
   strangeFiles,
   unlinkedMedia,
@@ -40,6 +42,9 @@ const { url } = loadConfigFile();
 const own = new URL(url).origin;
 const oldSafari = (found) =>
   `lookbehind ${found} in a script the browser gets: Safari and iOS before 16.4 cannot read it and drop the whole script (write the expression without it)`;
+
+const oldMedia = (found) =>
+  `media query in range syntax "${found}": Safari and iOS before 16.4 and Chrome before 104 drop the block (keep vite.build.cssTarget in astro.config.ts)`;
 
 const problems = [
   ...scanDist(dist, ['.html'], (html) => {
@@ -64,6 +69,7 @@ const problems = [
     );
     // "(?<" is rare in a page: only then are its inline scripts taken out and read.
     if (html.includes('(?<')) p.push(...inlineScripts(html).flatMap(lookbehindsInScript).map(oldSafari));
+    if (html.includes('@media')) p.push(...rangeMediaQueries(html).map(oldMedia));
     if (/\{\{[^}]*\}\}/.test(html)) p.push(`unfilled placeholder ${html.match(/\{\{[^}]*\}\}/)[0]}`);
     if (!/<html[^>]*\slang="[^"]+"/.test(html)) p.push('missing <html lang>');
     if (/<iframe\b/i.test(html)) p.push('<iframe> found');
@@ -72,6 +78,7 @@ const problems = [
   }),
   ...scanDist(dist, ['.js', '.css', '.mjs'], (text) => externalUrlsInAsset(text).map((u) => `external URL in asset ${u}`)),
   ...scanDist(dist, ['.js', '.mjs'], (text) => lookbehindsInScript(text).map(oldSafari)),
+  ...scanDist(dist, ['.css'], (text) => rangeMediaQueries(text).map(oldMedia)),
   ...scanDist(dist, ['.svg'], drawingProblems),
   ...strangeFiles(dist).map((f) => `${dist}/${f}: a kind of file this site does not publish (scripts/lib/scan.mjs › strangeFiles)`),
   // Only the media a page shows goes live (astro.config.ts › dropDisabledLocaleMedia).
@@ -83,5 +90,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, icons with their symbol, placeholders filled, lang + alt present, only media a page shows, plain drawings, no lookbehind in a script)',
+  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, icons with their symbol, placeholders filled, lang + alt present, only media a page shows, plain drawings, no lookbehind in a script, no range media query)',
 );

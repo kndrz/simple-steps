@@ -16,6 +16,7 @@ import {
   lookbehindsInScript,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
+  rangeMediaQueries,
   strangeFiles,
   unlinkedMedia,
   walk,
@@ -215,6 +216,23 @@ describe('no lookbehind in a script the browser gets (Safari and iOS before 16.4
       '<p>(?<=text)</p><script>document.title.split(/(?<=-)/)</script><script type="module">go()</script>';
     expect(inlineScripts(page)).toEqual(['document.title.split(/(?<=-)/)', 'go()']);
     expect(inlineScripts(page).flatMap(lookbehindsInScript)).toEqual(['(?<=-)']);
+  });
+});
+
+describe('no media query in range syntax (Safari and iOS before 16.4 drop the block)', () => {
+  it('finds width and height written as ranges, as the build would rewrite them', () => {
+    expect(rangeMediaQueries('@media (width<=33.99em){a{b:c}}@media (height>=40em) and (width<20em){d{e:f}}')).toEqual([
+      '@media (width<=33.99em)',
+      '@media (height>=40em) and (width<20em)',
+    ]);
+    expect(rangeMediaQueries('<style>@media (400px<width){x{y:z}}</style>')).toHaveLength(1);
+  });
+
+  it('lets through min-/max- queries, features and container queries', () => {
+    const css =
+      '@media (max-width:33.99em){a{b:c}}@media (min-height:40em) and (prefers-reduced-motion:reduce){d{e:f}}' +
+      '@media (forced-colors:active){g{h:i}}@container (max-width:12rem){j{k:l}}a>b{c:d}';
+    expect(rangeMediaQueries(css)).toEqual([]);
   });
 });
 

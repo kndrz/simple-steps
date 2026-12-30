@@ -1252,7 +1252,10 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
 Internet 18, Firefox 94 (`structuredClone`, `Object.hasOwn`, `.at()`; Astro ships them as written).
 No script the browser gets holds a regular expression lookbehind (`(?<=…)`, `(?<!…)`; Safari and iOS
 read one only from 16.4): an older iPhone drops the whole script file that has one, and `check-dist`
-fails on it.
+fails on it. The stylesheets are built for the same browsers (`vite.build.cssTarget` in
+`astro.config.ts`): left to its default the build writes `@media (max-width: …)` as `(width<=…)`,
+which Safari and iOS before 16.4 and Chrome before 104 drop, and an old iPhone gets no phone layout;
+`check-dist` fails on a media query in range syntax.
 The layout also uses `:has()` and container queries (Safari and iOS 16, Chrome and Edge 105, Firefox
 121); older browsers skip those rules (not tested). Checked automatically: only today's Chromium, as
 a desktop and an emulated Pixel 7 (`tests/config/playwright.config.ts`), and lesson 12 without

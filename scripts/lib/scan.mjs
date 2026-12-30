@@ -309,6 +309,16 @@ export function lookbehindsInScript(text) {
 }
 
 /**
+ * Media queries in range syntax ("@media (width<=33.99em)", "(400px<width)") in built CSS. Safari and
+ * iOS before 16.4, Chrome before 104 and Samsung Internet before 20 drop each such block, so an old
+ * phone gets no phone layout. The source writes min-/max-width; the build keeps them as long as its
+ * CSS target names those browsers (astro.config.ts, vite.build.cssTarget).
+ */
+export function rangeMediaQueries(text) {
+  return [...text.matchAll(/@media([^{;]*)\{/g)].filter((m) => /[<>]/.test(m[1])).map((m) => `@media${m[1]}`.trim());
+}
+
+/**
  * Content-Security-Policy problems in a built page: the policy must be there, must not allow
  * inline or eval'd code, and the page must not rely on things the policy blocks silently
  * (inline scripts without their hash in the policy, onclick="", style="", javascript: links).
