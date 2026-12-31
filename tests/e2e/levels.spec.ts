@@ -14,8 +14,16 @@ const levelIds = [...readFileSync('dist/levels/index.html', 'utf8').matchAll(/da
 /** Number of questions of "Where do I start?" (0: this site has none). */
 const questions = pages.filter((p) => /^where\/(\d+\/)?$/.test(p)).length;
 
-const cardIds = (page: Page) =>
-  page.locator('[data-lesson-list] [data-lesson-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')));
+/**
+ * Ids of the cards in the page's list, read once the page has loaded: right after a click the
+ * address is already the new page's while a long list (a level of some 400 lessons) is still
+ * arriving, and a read then sees only its first cards (main, 2026-12-31). tests/unit/e2e-reads.test.ts
+ * keeps such one-shot reads from coming back.
+ */
+const cardIds = async (page: Page) => {
+  await page.waitForLoadState('domcontentloaded');
+  return page.locator('[data-lesson-list] [data-lesson-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')));
+};
 
 test('lessons list: level by level, the guide first, each level leads to its own page', async ({ page }) => {
   await page.goto(`lessons/`);
@@ -240,6 +248,7 @@ test('levels: the ladder leads to each level; a level lists its lessons and the 
     await cards.nth(i).getByRole('link').click(); // the whole card opens the level
     await expect(page).toHaveURL(new RegExp(`${root}levels/${id}/$`));
     // The same lessons as its part of the list by level, in the same (suggested) order.
+    await expect(page.locator('[data-lesson-list] [data-lesson-id]')).toHaveCount(listed[i]!.length);
     expect(await cardIds(page)).toEqual(listed[i]);
     await expect(page.locator('[data-level-before]')).toHaveCount(i > 0 ? 1 : 0);
     await expect(page.locator('[data-level-after]')).toHaveCount(i < levelIds.length - 1 ? 1 : 0);
