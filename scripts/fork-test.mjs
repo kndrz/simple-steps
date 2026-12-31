@@ -602,8 +602,13 @@ for (let n = 1; n <= questions; n++) {
   must(read(where).includes(yes), `${where}: "Yes" does not lead on (${yes})`);
 }
 must(!existsSync(join(dist, `where/${questions + 1}`)), 'a "Where do I start?" page beyond the last question');
-// The lessons list links it (home's start flow asks its own questions, decision 014).
-must(read('lessons/index.html').includes(`href="${base}where/"`), 'the lessons list does not link to "Where do I start?"');
+// The levels page links it ("Which level fits me?"); the lessons list links the start flow when the
+// site has one, else this (design council 2026-12-30: one name, one flow).
+must(read('levels/index.html').includes(`href="${base}where/"`), 'the levels page does not link to "Which level fits me?"');
+must(
+  read('lessons/index.html').includes(existsSync(join(dist, 'start/index.html')) ? `href="${base}start/"` : `href="${base}where/"`),
+  'the lessons list does not link to "Where do I start?"',
+);
 must(
   existsSync(join(dist, 'en/levels/index.html')) && existsSync(join(dist, 'en/where/index.html')),
   'English lacks the levels or "Where do I start?"',
