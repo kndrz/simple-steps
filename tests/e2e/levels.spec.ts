@@ -239,6 +239,8 @@ test('levels: the ladder leads to each level; a level lists its lessons and the 
     await expect(cards.nth(i)).toContainText(t('levels.lessons', { n: listed[i]!.length }));
     await cards.nth(i).getByRole('link').click(); // the whole card opens the level
     await expect(page).toHaveURL(new RegExp(`${root}levels/${id}/$`));
+    // A long level page may still be arriving when its address changes: read its cards once it has loaded.
+    await page.waitForLoadState('load');
     // The same lessons as its part of the list by level, in the same (suggested) order.
     expect(await cardIds(page)).toEqual(listed[i]);
     await expect(page.locator('[data-level-before]')).toHaveCount(i > 0 ? 1 : 0);
